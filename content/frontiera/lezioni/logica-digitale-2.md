@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sommare senza sapere che cosa sono i numeri
+::: problema Addizione con porte logiche
 Una porta logica conosce due valori e ignora che cosa sia un numero. Eppure un processore somma due interi di sessantaquattro cifre in una frazione di miliardesimo di secondo. Come si insegna l'addizione a un mucchio di interruttori?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il riporto più lento
+::: previsione Ritardo della propagazione del riporto
 Un sommatore a sessantaquattro cifre è fatto di sessantaquattro pezzi uguali, ognuno dei quali aspetta il riporto da quello alla sua destra. Per sommare $111\dots1$ e $000\dots01$, quante porte attraversa una dopo l'altra il segnale prima che l'ultima cifra sia giusta?
 ( ) Tre, come in un pezzo solo, perché lavorano insieme.
 ( ) Sei, il logaritmo di sessantaquattro.
@@ -79,7 +79,7 @@ Collegando $n$ sommatori completi in fila si ottiene il **sommatore a propagazio
 
 Un circuito si giudica con due numeri: la **grandezza**, quante porte ha, e la **profondità**, quante ne incontra il segnale sul cammino più lungo. La prima si paga in superficie e in energia, la seconda in tempo.
 
-::: approfondimento Quasi tutte le funzioni sono difficili
+::: approfondimento Argomento di conteggio di Shannon
 Le tavole con $n$ ingressi hanno $2^n$ righe, e in ogni riga l'uscita può essere $0$ o $1$: le funzioni possibili sono $2^{2^n}$. Con sei ingressi sono già $2^{64}$, circa diciotto miliardi di miliardi. I circuiti con poche porte sono molti di meno, perché per descriverne uno basta dire per ogni porta il tipo e da dove arrivano i due ingressi. Confrontando i due numeri, Shannon dimostrò nel 1949 che **quasi tutte** le funzioni di $n$ ingressi richiedono circa $2^n/n$ porte. Il conto dice che le funzioni difficili abbondano, e lascia senza un esempio: di nessuna funzione interessante si sa dimostrare che richiede un numero enorme di porte. Colmare questa distanza è uno dei grandi problemi aperti dell'informatica teorica.
 :::
 
@@ -91,7 +91,7 @@ Le tavole con $n$ ingressi hanno $2^n$ righe, e in ogni riga l'uscita può esser
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il segmento di un display
+::: esempio Sintesi di un segmento di display
 In un orologio digitale il segmento orizzontale in basso è acceso per le cifre $0,2,3,5,6,8$ e, secondo il disegno, per il $9$. Le cifre arrivano in quattro bit $a\,b\,c\,d$. Trova una formula breve.
 
 **Le righe libere.** Le combinazioni da $10$ a $15$ sono impossibili, e lì l'uscita può valere ciò che conviene. Accendiamo anche il $9$.
@@ -101,7 +101,7 @@ In un orologio digitale il segmento orizzontale in basso è acceso per le cifre 
 **La formula.** $y=a\lor(\bar b\land\bar d)\lor(\bar b\land c)\lor(c\land\bar d)\lor(b\land\bar c\land d)$. La prova sulle cifre spente: $1=0001$, $4=0100$ e $7=0111$ danno $0$.
 :::
 
-::: esempio Tredici porte invece di centoventinove
+::: esempio Anticipo del riporto
 Quanto è profondo un sommatore a $64$ cifre costruito a catena, e quanto uno costruito a torneo?
 
 **A catena.** Il primo riporto arriva dopo tre porte, ogni colonna successiva ne aggiunge due: $3+2\cdot63=129$.
@@ -166,21 +166,21 @@ La catena resta la più economica e la profondità cresce insieme alle cifre. Il
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare il riporto in ingresso
+::: errore Riporto in ingresso omesso
 Due cifre sole si sommano con un semisommatore. In mezzo a un numero le cose da sommare sono **tre**, e il riporto è una di loro. Un circuito provato soltanto su addizioni senza riporto sembra giusto e sbaglia alla prima che ne ha uno.
 :::
 
-::: errore Contare le porte per misurare il tempo
+::: errore Numero di porte confuso con ritardo
 Un circuito con mille porte affiancate risponde in fretta quanto uno con una porta sola. Il tempo dipende dalla profondità. Aggiungere porte può rendere un circuito **più veloce**, come mostra il torneo.
 :::
 
-::: errore Fondere righe che differiscono in due ingressi
+::: errore Semplificazione di righe non adiacenti
 $011$ e $101$ hanno in comune l'ultimo ingresso acceso. Fonderle in «$c$» accenderebbe anche $001$, dove l'uscita doveva restare spenta. La fusione è lecita quando a cambiare è un ingresso solo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire i riporti [base]
+::: esercizio Propagazione dei riporti [base]
 Somma $0111$ e $0011$ colonna per colonna, scrivendo i riporti. Controlla in base dieci.
 >>> soluzione
 **Da destra.** $1+1=10$: $0$ e riporto $1$. $\;1+1+1=11$: $1$ e riporto $1$. $\;1+0+1=10$: $0$ e riporto $1$. $\;0+0+1=1$.
@@ -188,7 +188,7 @@ Somma $0111$ e $0011$ colonna per colonna, scrivendo i riporti. Controlla in bas
 **Il risultato.** $1010=10$, e infatti $7+3=10$.
 :::
 
-::: esercizio Una tavola, un circuito [base]
+::: esercizio Forma minima di una funzione [base]
 Un'uscita su tre ingressi $a\,b\,c$ è accesa per $010$, $011$ e $110$. Scrivi i riconoscitori, poi fondili.
 >>> soluzione
 **I riconoscitori.** $\bar a\land b\land\bar c$, $\;\bar a\land b\land c$, $\;a\land b\land\bar c$.
@@ -196,7 +196,7 @@ Un'uscita su tre ingressi $a\,b\,c$ è accesa per $010$, $011$ e $110$. Scrivi i
 **Le fusioni.** $010$ e $011$ danno $\bar a\land b$; $010$ e $110$ danno $b\land\bar c$. In tutto $y=b\land(\bar a\lor\bar c)=b\land\overline{a\land c}$: due porte, una NAND e una «e».
 :::
 
-::: esercizio Il più grande dei due [medio]
+::: esercizio Comparatore di due numeri [medio]
 Due numeri di due cifre, $a_1a_0$ e $b_1b_0$. Trova una formula accesa quando il primo è maggiore del secondo.
 >>> soluzione
 **Il ragionamento.** Decide la prima cifra in cui differiscono. $a>b$ se $a_1=1$ e $b_1=0$, oppure se $a_1=b_1$ e $a_0=1$, $b_0=0$.
@@ -204,7 +204,7 @@ Due numeri di due cifre, $a_1a_0$ e $b_1b_0$. Trova una formula accesa quando il
 **La formula.** $y=(a_1\land\bar b_1)\lor\big(\overline{a_1\oplus b_1}\land a_0\land\bar b_0\big)$. Accende $6$ righe su $16$: le coppie con $a>b$ sono $1+2+3=6$.
 :::
 
-::: esercizio Moltiplicare per tre [medio]
+::: esercizio Moltiplicazione per costanti [medio]
 Come si calcola $3x$ con un solo sommatore? E $10x$ con due spostamenti e un sommatore? Quanti bit servono al risultato se $x$ ne ha otto?
 >>> soluzione
 **Per tre.** $3x=2x+x$, e $2x$ è $x$ con i fili spostati di un posto: nessuna porta.
@@ -214,7 +214,7 @@ Come si calcola $3x$ con un solo sommatore? E $10x$ con due spostamenti e un som
 **I bit.** $3\cdot255=765<1024$: dieci. $\;10\cdot255=2550<4096$: dodici.
 :::
 
-::: esercizio Un controllo gratuito sul traboccamento [avanzato]
+::: esercizio Rilevazione del traboccamento [avanzato]
 In un sommatore a catena per numeri con il segno, sia $r_{n-1}$ il riporto che **entra** nell'ultima colonna e $r_n$ quello che ne **esce**. Dimostra che c'è traboccamento esattamente quando $r_{n-1}\oplus r_n=1$.
 >>> soluzione
 **L'ultima colonna.** Le cifre di segno sono $a$, $b$, e la cifra di segno del risultato è $s=a\oplus b\oplus r_{n-1}$. Il traboccamento vuol dire $a=b$ e $s\neq a$.
@@ -226,21 +226,21 @@ In un sommatore a catena per numeri con il segno, sia $r_{n-1}$ il riporto che *
 
 ## Hai capito? {#domande}
 
-::: domanda Quante righe
+::: domanda Dimensione di una tavola di verità
 Un circuito ha cinque ingressi e un'uscita. Quante righe ha la sua tavola?
 ( ) $10$ | Sarebbero due per ingresso, contando ogni ingresso da solo.
 ( ) $25$ | È il quadrato, che conta le coppie.
 (x) $32$ | Ogni ingresso raddoppia le combinazioni: $2^5$.
 :::
 
-::: domanda Il cammino critico
+::: domanda Cammino critico di un circuito
 Un circuito ha due parti affiancate: una con dieci porte in fila, una con tre. Come si accelera?
 (x) Accorciando la fila di dieci. | Il tempo del circuito è quello del cammino più lungo.
 ( ) Togliendo porte dalla parte con tre. | Quella parte ha già finito e aspetta l'altra.
 ( ) Riducendo il numero totale di porte. | Risparmia superficie, e il tempo dipende dalla fila più lunga.
 :::
 
-::: domanda La stessa macchina per sottrarre
+::: domanda Sottrazione con un sommatore
 Per calcolare $a-b$ con un sommatore si ribaltano i bit di $b$ e si mette a $1$ il primo riporto. Perché?
 ( ) Perché così i riporti vanno da sinistra a destra. | Il verso dei riporti resta lo stesso.
 (x) Perché $\bar b+1=-b$ in complemento a due. | Il riporto iniziale aggiunge l'uno che manca.

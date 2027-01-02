@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Still, at rest, forever
+::: problema Deadlock between two threads
 The visit counter has been corrected: whoever wants to change it takes a key and gives it back at the end. Since then the number has been right. One Friday at two minutes past $17$ the program stops responding. No error, processor at zero per cent, memory quiet. It has not crashed: **it is waiting**. It is waiting for itself.
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two locks, two orders
+::: previsione Locks taken in different orders
 Thread 1 takes A, then B, and releases them. Thread 2 takes B, then A, and releases them. If their actions alternate, does the program get stuck?
 ( ) Never: every lock is sooner or later released.
 ( ) Always, whatever the interleaving.
@@ -69,7 +69,7 @@ The most common remedy removes the fourth: the locks are numbered, and everyone 
 
 **Seeing what happened before.** To go faster, compilers and processors may swap actions of the same thread, provided it does not notice. **Another** thread may notice: it sees the "ready" sign before the data it announces. Releasing a lock and then taking it elsewhere re-establishes the order: everything the first wrote before releasing it is visible to the second after taking it.
 
-::: approfondimento Five philosophers and a locomotive
+::: approfondimento Semaphores and the dining philosophers
 Edsger Dijkstra proposed in $1965$ **semaphores**, counters on which a program can wait, and in the same year he set an examination problem about computers competing for a few tape drives. Told as a dinner it became famous: five philosophers around a table, five forks, two needed to eat. If all take the one on the left, all wait for the one on the right. Coffman, Elphick and Shoshani listed the four conditions in $1971$. There is also the road without locks: processors offer a single action, "if the value I read is still here, put this one, otherwise tell me". Whoever fails reads again and retries. Nobody waits for one that has stopped, and the reasoning becomes subtler.
 :::
 
@@ -81,7 +81,7 @@ Edsger Dijkstra proposed in $1965$ **semaphores**, counters on which a program c
 
 ## Worked examples {#esempi}
 
-::: esempio A transfer, two accounts
+::: esempio Transfer with two locks
 Transferring money from account $x$ to account $y$ changes two balances, and the [promise](unit:oggetti-e-funzioni-1) is that the sum stays the same. The locks of both accounts are needed.
 
 **The naive way.** Take that of $x$, then that of $y$. Ada sends $10$ euros from $17$ to $42$ while Alan sends $20$ from $42$ to $17$. Ada has $17$ and wants $42$, Alan has $42$ and wants $17$. Deadlock.
@@ -145,21 +145,21 @@ In the first case every philosopher has the fork with their own number and waits
 
 ## Common mistakes {#errori}
 
-::: errore Protecting the writes and leaving the reads free
+::: errore Unprotected reads
 Whoever reads without a lock can see a transfer halfway, with the money gone from one account and never arrived in the other. The sum read at that moment is false, even though no data have been spoiled.
 :::
 
-::: errore Holding the lock during a long wait
+::: errore Lock held during a wait
 Taking the lock, downloading a page from the network and then releasing it lines the whole program up behind a slow server. Download first, and take the lock only for the time needed to update the data.
 :::
 
-::: errore A different lock for each
+::: errore Distinct locks for the same resource
 If every thread creates its own lock, each has their own key and the toilet stays open. It must be the same object for all, created before the threads start.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following the arrows [base]
+::: esercizio Cycle in the wait-for graph [base]
 P waits for a lock held by Q, Q for one held by R, S for one held by P. R is working. Is there a deadlock? And if R starts waiting for a lock held by P?
 >>> soluzione
 **Not now.** From S we go to P, then to Q, then to R, who is working: when it finishes, the chain dissolves from the end.
@@ -167,7 +167,7 @@ P waits for a lock held by Q, Q for one held by R, S for one held by P. R is wor
 **Then yes.** P, Q, R form a loop. S is outside the loop, and waits forever too.
 :::
 
-::: esercizio Where to put the lock [base]
+::: esercizio Extent of the critical section [base]
 Two counters sell tickets with the lines: 1) `n = seats`; 2) `if n > 0:`; 3) `seats = n - 1`; 4) `print_ticket()`. Which lines must be in the critical section? Printing takes two seconds: is it worth including it?
 >>> soluzione
 **The lines.** From 1 to 3: reading, checking and writing must be a single gesture.
@@ -175,7 +175,7 @@ Two counters sell tickets with the lines: 1) `n = seats`; 2) `if n > 0:`; 3) `se
 **The printing.** Outside. Inside the lock the other counter would wait two seconds per ticket. It is enough to remember in a private name whether the sale succeeded, and print afterwards.
 :::
 
-::: esercizio Finding the loop [medio]
+::: esercizio Deadlock among three threads [medio]
 Three threads take the locks in this order: the first A, B; the second B, C; the third C, A. (a) Describe an interleaving that leads to deadlock. (b) Taken two at a time, can they get stuck? (c) Correct it by changing a single pair.
 >>> soluzione
 **(a)** Each takes its first lock: A, B, C are in three hands, and each waits for the next.
@@ -185,7 +185,7 @@ Three threads take the locks in this order: the first A, B; the second B, C; the
 **(c)** The third becomes A, C. Everyone follows alphabetical order, and the proof guarantees.
 :::
 
-::: esercizio The bottleneck [medio]
+::: esercizio Limit imposed by a critical section [medio]
 A request lasts $10$ milliseconds, and for $2$ of these the program holds the only lock. How many requests per second can be served at most, with (a) one thread, (b) four threads, (c) eight threads, assuming enough processors? Beyond what number of threads is adding more useless?
 >>> soluzione
 **Two limits.** With $k$ threads at most $k\cdot100$ requests per second can be completed. Through the lock one passes every $2$ milliseconds, so at most $500$ per second.
@@ -195,7 +195,7 @@ A request lasts $10$ milliseconds, and for $2$ of these the program holds the on
 **The meeting point.** $100k=500$ gives $k=5$. From the sixth on someone is always in the queue. Halving the critical section is worth more than doubling the threads.
 :::
 
-::: esercizio An empty seat at the table [avanzato]
+::: esercizio Philosophers with one free seat [avanzato]
 Around the table there are $n$ forks, and at most $n-1$ philosophers at a time are allowed to sit. Each takes first the left one and then the right one, and holds the left while waiting. Prove that at least one always manages to eat. Which of the four conditions has fallen?
 >>> soluzione
 **Counting.** Suppose that nobody eats and that all those seated are stuck. Whoever is stuck on the left fork finds it in the hand of the neighbour on the left, who holds it as their own right one: that neighbour has two forks and is eating, against the hypothesis. So each holds the left one and waits for the right one.
@@ -207,21 +207,21 @@ Around the table there are $n$ forks, and at most $n-1$ philosophers at a time a
 
 ## Did you get it? {#domande}
 
-::: domanda A lock around the write
+::: domanda Critical section too short
 Two threads do `a = x`, then take the lock, write `x = a + 1` and release it. Is the count right?
 ( ) Yes, the writes happen one at a time. | The trouble was already born before, in the read.
 (x) No, both may have read the same value. | The read and the write must be in the same section.
 ( ) It depends on who takes the lock first. | The order of the writes is irrelevant: they write the same number.
 :::
 
-::: domanda Why the order is enough
+::: domanda Global lock ordering
 All the threads take the locks in increasing order. Why is deadlock impossible?
 (x) Because along a loop of waits the numbers should grow and return to the starting point. | It is the contradiction in the proof.
 ( ) Because the locks are released faster. | The duration is the same.
 ( ) Because no thread has to wait any more. | They still wait, and sooner or later they pass.
 :::
 
-::: domanda A program at a standstill
+::: domanda Diagnosis of a stopped program
 A program stops responding, with the processor at zero per cent. What does it suggest?
 (x) A deadlock, or waiting for something that is late. | Waiting costs the processor nothing.
 ( ) A race. | A race gives wrong results, and the program goes on.

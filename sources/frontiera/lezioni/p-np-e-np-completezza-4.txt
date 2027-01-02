@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Installare un programma ¦ Installing a program
+::: problema Risoluzione delle dipendenze di un programma ¦ Dependency resolution of a program
 Premi «installa». Il programma vuole la libreria A dalla versione $2$ in su, A vuole B sotto la $5$, un altro programma già presente vuole B almeno $4$, e così via per migliaia di pezzi. Trovare versioni che vadano tutte d'accordo è un problema **NP-completo**. Eppure dopo un secondo è fatto. Dov'è finita la difficoltà?
 @ You press "install". The program wants library A from version $2$ upwards, A wants B below $5$, another program already present wants B at least $4$, and so on for thousands of pieces. Finding versions that all agree is an **NP-complete** problem. And yet after a second it is done. Where has the difficulty gone?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ Whoever undoes a wire sees the whole tangle. A program sees the constraints one at a time, and must discover the structure by searching.
 
 # esperimento
-::: previsione Dove si fatica ¦ Where the effort lies
+::: previsione Transizione di fase di 3-SAT ¦ Phase transition of 3-SAT
 Si prendono formule a caso con $20$ variabili e tre letterali per clausola, e si aumenta il numero delle clausole. Quando la ricerca incontra più vicoli ciechi?
 @ We take random formulas with $20$ variables and three literals per clause, and increase the number of clauses. When does the search meet the most dead ends?
 ( ) Con pochissime clausole.
@@ -86,7 +86,7 @@ $$\text{⟦passi¦steps⟧}\;\approx\;\parte{r}{2}^{\parte{k}{k}}\cdot\parte{m}{
 In una formula a caso con $n$ variabili e $m$ clausole da tre letterali, il numero medio di soluzioni è $2^n\left(\tfrac78\right)^m$. Se $\tfrac mn>5{,}2$, al crescere di $n$ la probabilità che esista una soluzione tende a zero.
 @ In a random formula with $n$ variables and $m$ clauses of three literals, the mean number of solutions is $2^n\left(\tfrac78\right)^m$. If $\tfrac mn>5.2$, as $n$ grows the probability that a solution exists tends to zero.
 :::
-::: approfondimento Una dimostrazione da duecento terabyte ¦ A proof of two hundred terabytes
+::: approfondimento Terne pitagoriche e risolutori SAT ¦ Pythagorean triples and SAT solvers
 Si possono colorare i numeri interi con due colori in modo che nessuna terna come $3,4,5$, con $a^2+b^2=c^2$, sia di un solo colore? Nel $2016$ Marijn Heule, Oliver Kullmann e Victor Marek tradussero la domanda in una formula e la affidarono a un programma per SAT, per due giorni, su ottocento processori. Fino a $7824$ una colorazione esiste. Con $7825$ è impossibile, e la prova di quel «no» occupava duecento terabyte, controllati da un secondo programma. Il segreto di questi programmi, dagli anni Novanta, è **imparare dagli errori**: davanti a un vicolo cieco ricavano una nuova clausola che ne spiega il motivo, e in quel vicolo non entrano più.
 @ Can the integers be coloured with two colours so that no triple like $3,4,5$, with $a^2+b^2=c^2$, is of a single colour? In $2016$ Marijn Heule, Oliver Kullmann and Victor Marek translated the question into a formula and handed it to a program for SAT, for two days, on eight hundred processors. Up to $7824$ a colouring exists. With $7825$ it is impossible, and the proof of that "no" took up two hundred terabytes, checked by a second program. The secret of these programs, since the nineteen-nineties, is **learning from mistakes**: faced with a dead end they derive a new clause that explains the reason for it, and never enter that dead end again.
 :::
@@ -103,7 +103,7 @@ La probabilità che ce ne sia almeno una è al più questa media. La parentesi �
 @ **And the true threshold?** Experiments put it at $4.27$, lower down. Between $4.27$ and $5.19$ the mean is large, because a few lucky formulas have a huge number of solutions, and all the others none.
 
 # esempi
-::: esempio Dodici telecamere in duecento sale ¦ Twelve cameras in two hundred rooms
+::: esempio Albero di ricerca limitato ¦ Bounded search tree
 Un museo con $200$ sale e $300$ corridoi vuole sapere se bastano $12$ telecamere.
 @ A museum with $200$ rooms and $300$ corridors wants to know whether $12$ cameras are enough.
 **A tappeto.** I gruppi di $12$ sale sono $\binom{200}{12}\approx6{,}1\cdot10^{18}$: a un miliardo al secondo, quasi due secoli.
@@ -160,21 +160,21 @@ Nelle prime quattro righe il grafo diventa otto volte più grande e le chiamate 
 @ In the first four rows the graph becomes eight times larger and the calls are always $63=2^6-1$: the whole tree of depth $5$. In the last three $k$ grows, and with every extra node the work doubles.
 
 # errori
-::: errore Arrendersi alla parola «NP-completo» ¦ Giving up at the word "NP-complete"
+::: errore Rinuncia davanti alla NP-completezza ¦ Giving up in the face of NP-completeness
 È una frase sul caso peggiore, al crescere di $n$ senza limite. Con $n=30$ si prova tutto; con $n=10\,000$ e una buona struttura spesso si risolve lo stesso. Prima di rinunciare si guardano i dati veri.
 @ It is a statement about the worst case, as $n$ grows without limit. With $n=30$ we try everything; with $n=10\,000$ and a good structure it is often solved all the same. Before giving up we look at the real data.
 :::
-::: errore Scambiare una buona abitudine per una garanzia ¦ Mistaking a good habit for a guarantee
+::: errore Euristica scambiata per garanzia ¦ Heuristic mistaken for a guarantee
 Un metodo che finora ha dato buone risposte è un'**euristica**: può fallire domani. Un algoritmo di approssimazione porta con sé una dimostrazione che il fallimento è limitato. In una relazione tecnica la differenza va scritta.
 @ A method that has given good answers so far is a **heuristic**: it can fail tomorrow. An approximation algorithm carries with it a proof that the failure is limited. In a technical report the difference must be written down.
 :::
-::: errore Fondare un segreto su un problema NP-completo qualunque ¦ Founding a secret on any NP-complete problem
+::: errore Crittografia fondata su un problema NP-completo ¦ Cryptography based on an NP-complete problem
 Alla crittografia serve che siano difficili i casi **estratti a caso** quando si crea una chiave. Molti problemi NP-completi hanno casi tipici facili, e i primi sistemi basati sullo zaino furono violati in pochi anni.
 @ Cryptography needs the cases **drawn at random** when a key is created to be hard. Many NP-complete problems have easy typical cases, and the first systems based on the knapsack were broken within a few years.
 :::
 
 # esercizi
-::: esercizio Scegliere la strada ¦ Choosing the road [base]
+::: esercizio Scelta della strategia ¦ Choice of the strategy [base]
 Che cosa consiglieresti? (a) Assegnare $9$ turni una volta all'anno. (b) Decidere ogni mattina il giro di $400$ consegne. (c) Invitare più dipendenti possibile a una cena, senza che ci siano insieme un capo e un suo diretto sottoposto.
 @ What would you recommend? (a) Assigning $9$ shifts once a year. (b) Deciding every morning the tour of $400$ deliveries. (c) Inviting as many employees as possible to a dinner, without a boss and a direct subordinate being there together.
 >>> soluzione
@@ -187,7 +187,7 @@ Che cosa consiglieresti? (a) Assegnare $9$ turni una volta all'anno. (b) Decider
 **(c)** La struttura: i rapporti fra capi e sottoposti formano un albero, e sugli alberi l'insieme indipendente è facile (esercizio $3$).
 @ **(c)** The structure: the relations between bosses and subordinates form a tree, and on trees the independent set is easy (exercise $3$).
 :::
-::: esercizio Due modi di essere esponenziali ¦ Two ways of being exponential [base]
+::: esercizio Esponenziale nel parametro e nella dimensione ¦ Exponential in the parameter and in the size [base]
 Una rete ha $n=1000$ nodi e $m=1000$ archi, e si cerca una copertura con $k=20$ nodi. A un miliardo di operazioni al secondo, quanto impiega l'algoritmo da $2^k\,m$ passi? E provare tutti i gruppi, che sono $3{,}4\cdot10^{41}$?
 @ A network has $n=1000$ nodes and $m=1000$ edges, and we look for a cover with $k=20$ nodes. At a billion operations per second, how long does the algorithm with $2^k\,m$ steps take? And trying all the groups, which are $3.4\cdot10^{41}$?
 >>> soluzione
@@ -197,7 +197,7 @@ Una rete ha $n=1000$ nodi e $m=1000$ archi, e si cerca una copertura con $k=20$ 
 **A tappeto.** Contando un'operazione per gruppo, $3{,}4\cdot10^{32}$ secondi, circa $10^{25}$ anni.
 @ **Exhaustively.** Counting one operation per group, $3.4\cdot10^{32}$ seconds, about $10^{25}$ years.
 :::
-::: esercizio La cena aziendale ¦ The company dinner [medio]
+::: esercizio Insieme indipendente in un albero ¦ Independent set in a tree [medio]
 In un albero, per ogni nodo $v$ sia $s(v)$ il massimo numero di invitati nel sottoalbero di $v$ se $v$ viene, e $a(v)$ se $v$ resta a casa. Scrivi le due regole e risolvi per un capo con due sottoposti, ciascuno con tre sottoposti.
 @ In a tree, for every node $v$ let $s(v)$ be the largest number of guests in the subtree of $v$ if $v$ comes, and $a(v)$ if $v$ stays at home. Write the two rules and solve for a boss with two subordinates, each with three subordinates.
 >>> soluzione
@@ -210,7 +210,7 @@ In un albero, per ogni nodo $v$ sia $s(v)$ il massimo numero di invitati nel sot
 **Il capo.** $s=1+3+3=7$, $a=3+3=6$. Si invitano il capo e i sei in fondo: sette persone. Il lavoro è proporzionale al numero dei nodi.
 @ **The boss.** $s=1+3+3=7$, $a=3+3=6$. We invite the boss and the six at the bottom: seven people. The work is proportional to the number of nodes.
 :::
-::: esercizio I nodi obbligati ¦ The forced nodes [medio]
+::: esercizio Nodi obbligati e riduzione a nucleo ¦ Forced nodes and kernelisation [medio]
 Cerchi una copertura con al più $k$ nodi. Dimostra che un nodo con più di $k$ archi va preso per forza. Dopo aver preso tutti i nodi di questo tipo, resta un budget $k'$: mostra che, se restano più di $k\,k'$ archi, la risposta è no.
 @ You are looking for a cover with at most $k$ nodes. Prove that a node with more than $k$ edges must be taken. After taking all the nodes of this kind, a budget $k'$ remains: show that, if more than $k\,k'$ edges remain, the answer is no.
 >>> soluzione
@@ -223,7 +223,7 @@ Cerchi una copertura con al più $k$ nodi. Dimostra che un nodo con più di $k$ 
 **La conseguenza.** Dopo una pulizia veloce, il problema si riduce a un **nocciolo** con al più $k^2$ archi, qualunque fosse la grandezza del grafo. $\square$
 @ **The consequence.** After a quick cleaning, the problem reduces to a **kernel** with at most $k^2$ edges, whatever the size of the graph. $\square$
 :::
-::: esercizio Clausole più lunghe ¦ Longer clauses [avanzato]
+::: esercizio Soglia per clausole più lunghe ¦ Threshold for longer clauses [avanzato]
 Ripeti il ragionamento sul numero medio di soluzioni per clausole con $q$ letterali. Dimostra che oltre $2^q\ln2$ clausole per variabile le formule a caso sono quasi sempre senza soluzione. Usa $\ln(1-t)\le-t$.
 @ Repeat the reasoning on the mean number of solutions for clauses with $q$ literals. Prove that beyond $2^q\ln2$ clauses per variable random formulas are almost always without solution. Use $\ln(1-t)\le-t$.
 >>> soluzione
@@ -238,7 +238,7 @@ Ripeti il ragionamento sul numero medio di soluzioni per clausole con $q$ letter
 :::
 
 # domande
-::: domanda Che cosa promette la NP-completezza ¦ What NP-completeness promises
+::: domanda Conclusioni lecite dalla NP-completezza ¦ Conclusions allowed by NP-completeness
 Il problema delle versioni compatibili è NP-completo, e il tuo computer lo risolve in un secondo. Come stanno insieme le due cose?
 @ The problem of compatible versions is NP-complete, and your computer solves it in a second. How do the two things fit together?
 (x) La difficoltà riguarda i casi peggiori, e quelli veri hanno di solito una struttura favorevole. | Il programma la sfrutta con deduzioni obbligate.
@@ -248,7 +248,7 @@ Il problema delle versioni compatibili è NP-completo, e il tuo computer lo riso
 ( ) La risposta trovata è soltanto approssimata. | Le versioni scelte rispettano tutti i vincoli.
 @ The answer found is only approximate. | The versions chosen respect all the constraints.
 :::
-::: domanda Il parametro giusto ¦ The right parameter
+::: domanda Trattabilità a parametro fissato ¦ Fixed-parameter tractability
 Due algoritmi per lo stesso problema impiegano $2^k\,n$ e $n^k$ passi. Con $n=10^6$ e $k=10$, quale scegli?
 @ Two algorithms for the same problem take $2^k\,n$ and $n^k$ steps. With $n=10^6$ and $k=10$, which do you choose?
 ( ) Il secondo, perché è un polinomio in $n$. | L'esponente cresce con $k$: $10^{60}$ passi.
@@ -258,7 +258,7 @@ Due algoritmi per lo stesso problema impiegano $2^k\,n$ e $n^k$ passi. Con $n=10
 (x) Il primo: circa un miliardo di passi. | $2^{10}\cdot10^6\approx10^9$, contro $10^{60}$.
 @ The first: about a billion steps. | $2^{10}\cdot10^6\approx10^9$, against $10^{60}$.
 :::
-::: domanda Dopo la soglia ¦ Beyond the threshold
+::: domanda Facilità oltre la soglia ¦ Ease beyond the threshold
 Con otto clausole per variabile quasi nessuna formula a caso ha soluzione. Perché la ricerca trova meno fatica che vicino a cinque?
 @ With eight clauses per variable almost no random formula has a solution. Why does the search meet less effort than near five?
 ( ) Perché ci sono più soluzioni. | Sono sparite quasi tutte.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattromila numeri in allegato
+::: problema Generazione automatica di casi di prova
 Una funzione che ordina ha venti prove scritte a mano, tutte superate. Un cliente scrive che sbaglia e allega il file che la mette in crisi: quattromila numeri. Il risultato è quasi ordinato, e «quasi» è tutto ciò che si riesce a vedere. Due domande: perché le venti prove non l'hanno trovato, e **quale parte** di quei quattromila numeri dà fastidio?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti casi a sorte servono?
+::: previsione Probabilità di scoprire un difetto
 Una funzione ordina una lista scambiando vicini, e ha un difetto: non confronta mai l'elemento al primo posto. Si tirano a sorte liste lunghe da $0$ a $9$ numeri. Quante ne servono, di solito, per trovare il difetto?
 (x) Una o due.
 ( ) Un centinaio.
@@ -74,7 +74,7 @@ $$\parte{t}{\text{fallisce: si tiene}}\qquad\parte{p}{\text{va bene: si torna in
 
 **Quando è cominciato.** La stessa idea di dimezzare funziona nel tempo. Se la versione di marzo andava bene e quella di oggi no, si prova quella di mezzo, poi la metà della metà. Con $1000$ versioni bastano $10$ prove per sapere quale ha introdotto l'errore: una [ricerca per dimezzamenti](unit:fondamenti-di-programmazione-3) nella storia del progetto.
 
-::: approfondimento Una notte di temporale
+::: approfondimento Barton Miller e il collaudo con dati casuali
 In una notte di temporale del $1988$ Barton Miller lavorava da casa, collegato all'università del Wisconsin attraverso il telefono. I disturbi sulla linea infilavano caratteri a caso nei suoi comandi, e lui rimase sorpreso: i programmi di sistema **cadevano**, invece di rifiutare con un messaggio. Ne fece un esercizio per gli studenti, che provarono decine di comandi di Unix con ingressi casuali e ne mandarono in crisi più di uno su quattro. Il metodo si chiama **fuzzing**, e oggi macchine intere lo usano giorno e notte sui programmi da cui dipende la sicurezza, guidate dalla copertura: un ingresso che accende righe nuove viene tenuto e variato. Le proprietà con la riduzione automatica nacquero nel $2000$ con QuickCheck, di Koen Claessen e John Hughes, per il linguaggio Haskell.
 :::
 
@@ -88,7 +88,7 @@ In una notte di temporale del $1988$ Barton Miller lavorava da casa, collegato a
 
 ## Esempi svolti {#esempi}
 
-::: esempio Da mille versioni a una
+::: esempio Bisezione della storia di un progetto
 Un sito è diventato lento. Un anno fa era veloce, e da allora ci sono state $1000$ versioni. Provarne una richiede sei minuti.
 
 **Una alla volta.** In media si guarda metà delle versioni: $500\cdot6$ minuti, cinquanta ore.
@@ -146,21 +146,21 @@ Con le sole lettere mille casi passano: il generatore era troppo gentile. Appena
 
 ## Gli errori tipici {#errori}
 
-::: errore Una proprietà che si accontenta
+::: errore Proprietà troppo debole
 «Il risultato ha la stessa lunghezza» è vero anche per una funzione che ordina restituendo tutti zeri. Prima di fidarsi conviene inventare due o tre programmi sbagliati e controllare che la proprietà li bocci, come con i [mutanti](unit:test-versioni-e-progettazione-1).
 :::
 
-::: errore Un caso che capita di rado per costruzione
+::: errore Precondizione raramente soddisfatta
 Due numeri a caso fra un miliardo sono quasi sempre diversi: un errore sui doppi resterebbe nascosto per sempre. Il generatore deve produrre spesso i casi scomodi, cioè liste vuote, elementi uguali, zero, negativi.
 :::
 
-::: errore Perdere il seme
+::: errore Seme casuale non registrato
 Una prova a caso che fallisce una notte e il mattino dopo passa lascia soltanto un sospetto. Il seme va stampato, e il caso ridotto diventa una prova fissa, che da quel giorno si ripete sempre.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trovare proprietà [base]
+::: esercizio Proprietà di tre funzioni [base]
 Scrivi due proprietà, senza conoscere l'esito atteso caso per caso, per: (a) una funzione che rovescia una lista; (b) una che calcola la radice quadrata; (c) una che traduce un numero in lettere e un'altra che fa il contrario.
 >>> soluzione
 **(a)** Rovesciare due volte restituisce la lista; il primo elemento diventa l'ultimo.
@@ -170,7 +170,7 @@ Scrivi due proprietà, senza conoscere l'esito atteso caso per caso, per: (a) un
 **(c)** Andata e ritorno: numero, lettere, numero. E due numeri diversi hanno scritture diverse.
 :::
 
-::: esercizio Quanti casi [base]
+::: esercizio Numero di casi casuali necessari [base]
 Un errore si mostra nell'uno per cento degli ingressi. (a) Qual è la probabilità di trovarlo con $100$ casi? (b) Quanti ne servono per arrivare al $95$ per cento? (c) Hai provato $3000$ casi senza errori: che cosa puoi dire?
 >>> soluzione
 **(a)** $1-0{,}99^{100}\approx1-0{,}366=0{,}634$.
@@ -180,7 +180,7 @@ Un errore si mostra nell'uno per cento degli ingressi. (a) Qual è la probabilit
 **(c)** Con fiducia del $95$ per cento, meno di un ingresso su mille rivela un errore. Vale per ingressi **estratti in quel modo**: se il generatore ignora un caso, il conto lo ignora con lui.
 :::
 
-::: esercizio Bocciare i falsi ordinamenti [medio]
+::: esercizio Proprietà che caratterizzano l'ordinamento [medio]
 Tre proprietà di un ordinamento: P, ogni elemento è al più il successivo; Q, la lunghezza resta la stessa; R, gli elementi sono gli stessi, con le stesse ripetizioni. Quali superano: (a) chi restituisce la lista vuota; (b) chi restituisce $0,1,2,\dots,n-1$; (c) chi restituisce l'ingresso com'è; (d) chi ordina e toglie i doppi? Quale coppia di proprietà basta?
 >>> soluzione
 **(a)** Soltanto P, senza coppie da confrontare. **(b)** P e Q.
@@ -190,7 +190,7 @@ Tre proprietà di un ordinamento: P, ogni elemento è al più il successivo; Q, 
 **Bastano P e R.** Una lista crescente con gli stessi elementi e le stesse ripetizioni è una sola: quella ordinata. Q segue da R.
 :::
 
-::: esercizio Dimezzare la storia [medio]
+::: esercizio Numero di passi della bisezione [medio]
 Fra una versione buona e una guasta ce ne sono $1023$ intermedie. (a) Quante prove servono al più? (b) Una prova su dieci dà un responso sbagliato. Con quale probabilità dieci prove di fila sono tutte giuste? (c) Se ogni prova si ripete tre volte e vince la maggioranza, quanto diventa?
 >>> soluzione
 **(a)** Le candidate a essere la prima guasta sono $1024=2^{10}$: dieci prove.
@@ -200,7 +200,7 @@ Fra una versione buona e una guasta ce ne sono $1023$ intermedie. (a) Quante pro
 **(c)** La maggioranza di tre sbaglia con probabilità $3\cdot0{,}1^2\cdot0{,}9+0{,}1^3=0{,}028$. Dieci giuste di fila: $0{,}972^{10}\approx0{,}75$. È il trucco delle [prove ripetute](unit:spazio-casualita-e-bqp-2).
 :::
 
-::: esercizio Quanto costa ridurre [avanzato]
+::: esercizio Costo della riduzione di un caso [avanzato]
 Una lista di $n=2^m$ elementi fallisce per colpa di **uno** solo. (a) Togliendo un elemento per volta, quanti tentativi servono al più in un giro? (b) Provando prima metà, poi quarti e così via, quanti tentativi portano a un elemento solo? (c) Se i colpevoli sono due, agli estremi opposti, che cosa succede al primo dimezzamento, e come si va avanti?
 >>> soluzione
 **(a)** $n$: ciascuno viene tolto una volta, e uno solo va rimesso.
@@ -212,21 +212,21 @@ Una lista di $n=2^m$ elementi fallisce per colpa di **uno** solo. (a) Togliendo 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa sostituisce l'esito atteso
+::: domanda Verifica senza esito atteso
 Con ingressi tirati a sorte, come si sa se il risultato è giusto?
 (x) Si controlla una proprietà che deve valere per tutti. | Per esempio l'andata e ritorno.
 ( ) Lo si calcola a mano per ciascuno. | Mille casi per notte sono troppi.
 ( ) Si guarda soltanto se il programma cade. | È la proprietà più debole, ed è già utile: il fuzzing comincia da lì.
 :::
 
-::: domanda Il caso ridotto
+::: domanda Minimalità locale di un caso ridotto
 La riduzione si è fermata su $[1,0]$. Che cosa è garantito?
 ( ) Che è l'unico caso che fallisce. | Ne esistono infiniti altri, anche $[2,1]$.
 ( ) Che l'errore sta nel numero $1$. | L'errore è nel programma: il caso lo mette in luce.
 (x) Che ogni semplificazione di un passo lo farebbe riuscire. | Tutto ciò che è rimasto serve a far fallire.
 :::
 
-::: domanda Mille casi e nessun errore
+::: domanda Limite superiore alla frequenza dei difetti
 Mille casi a sorte senza errori. Quale conclusione è corretta?
 ( ) Le prove a caso sono inutili per questo programma. | Hanno escluso ogni errore frequente.
 ( ) Il programma è corretto. | Il silenzio limita la frequenza degli errori, e li lascia possibili.

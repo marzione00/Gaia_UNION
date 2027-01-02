@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Prima del decollo
+::: problema Verifica del software di volo
 Il programma che comanda le superfici di un aereo ha centinaia di migliaia di righe. Prima di farlo volare qualcuno deve garantire che non dividerà mai per zero e non userà mai una casella fuori da una tabella. Per il [teorema di Rice](unit:indecidibilita-e-riduzioni-3) nessun programma può rispondere sempre e bene a domande così. Eppure quel controllo si fa, in automatico, e gli aerei volano. Che cosa si è ceduto?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 Una regola su un numero: se è pari dimezzalo, se è dispari triplicalo e aggiungi $1$. Si continua fino a $1$. Nessuno sa se ci si arriva **da ogni** partenza: è la congettura di Collatz.
 
-::: previsione Quanta pazienza
+::: previsione Scelta di un limite di passi
 Proviamo tutte le partenze da $1$ a $100$, ciascuna con un massimo di $50$ passi. Quante non avranno ancora finito?
 ( ) Nessuna.
 ( ) Una o due.
@@ -84,7 +84,7 @@ Se alla riga `100 / x` l'intervallo di $x$ esclude lo zero, la divisione è sicu
 - **Limitare il linguaggio.** Le [espressioni regolari](unit:automi-3) e molti linguaggi di configurazione si fermano sempre, per costruzione.
 - **Chiedere aiuto.** Il programmatore scrive un [invariante](unit:fondamenti-di-programmazione-2), e la macchina lo controlla: verificare una dimostrazione è decidibile, trovarla no.
 
-::: approfondimento L'antivirus perfetto
+::: approfondimento Fred Cohen e il riconoscimento dei virus
 Nel $1984$ Fred Cohen, studente all'università della California meridionale, studiò i programmi che si copiano dentro altri programmi, e il suo professore Leonard Adleman suggerì di chiamarli virus. Cohen dimostrò che un riconoscitore perfetto è impossibile, con il solito dispettoso: un programma che interroga il riconoscitore su sé stesso, e si diffonde soltanto se viene dichiarato innocuo. Gli antivirus veri cercano impronte già note, osservano comportamenti sospetti, fanno girare i programmi in un recinto con il tempo contato. Sbagliano da entrambe le parti, e per questo si aggiornano ogni giorno.
 :::
 
@@ -102,7 +102,7 @@ Se prima di un'istruzione ogni variabile sta nel suo intervallo, dopo l'istruzio
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un falso allarme
+::: esempio Falso allarme di un'analisi a intervalli
 Con $x$ intero in $[-5,5]$ si esegue `y = x * x`, poi `z = 100 / (y + 1)`. La divisione è sicura? Che cosa dice l'analisi?
 
 **La verità.** $x^2+1\ge1$: sempre sicura.
@@ -161,21 +161,21 @@ La seconda segnalazione è un difetto vero. La terza e l'ultima sono falsi allar
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere «nessun allarme» come garanzia senza sapere di che strumento si tratta
+::: errore Silenzio di uno strumento non corretto
 Vale soltanto per un'analisi corretta. Molti strumenti diffusi preferiscono pochi falsi allarmi e lasciano passare qualcosa: il loro silenzio dice «non ho trovato».
 :::
 
-::: errore Rinunciare perché è indecidibile
+::: errore Indecidibilità come motivo di rinuncia
 Il teorema esclude la perfezione su **tutti** i programmi. Su quelli che si scrivono davvero, con uno stile disciplinato, analisi corrette arrivano a pochissimi falsi allarmi, qualche volta a zero.
 :::
 
-::: errore Provare molti casi e credersi al sicuro
+::: errore Sicurezza dedotta dalle prove
 Le prove mostrano la presenza dei difetti, mai la loro assenza, a meno di provare ogni ingresso. Con due numeri da $64$ bit gli ingressi sono $2^{128}$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Classificare quattro strumenti [base]
+::: esercizio Classificazione di strumenti di analisi [base]
 Di' se ciascuno è corretto, completo, entrambi o nessuno dei due, per la proprietà «il programma divide per zero su qualche ingresso»: (a) segnala sempre; (b) tace sempre; (c) prova mille ingressi a caso e segnala se ne trova uno cattivo; (d) segnala se compare il simbolo `/`.
 >>> soluzione
 **(a)** Senza mancati allarmi: corretto, con molti falsi. **(b)** Senza falsi allarmi: completo, e inutile.
@@ -185,7 +185,7 @@ Di' se ciascuno è corretto, completo, entrambi o nessuno dei due, per la propri
 **(d)** Senza `/` nessuna divisione: corretto. `x / 2` è un falso allarme: incompleto.
 :::
 
-::: esercizio Intervalli a mano [base]
+::: esercizio Aritmetica degli intervalli [base]
 Con $x\in[1,4]$ e $y\in[-2,3]$ calcola gli intervalli di $x+y$, $x-y$, $x\cdot y$ e $2x+y$. Quali contengono lo zero? Per quali l'allarme sarebbe giustificato, con $x$ e $y$ interi?
 >>> soluzione
 **Gli intervalli.** $[-1,7]$; $[-2,6]$; i prodotti sono $-2,3,-8,12$: $[-8,12]$; $[2,8]+[-2,3]=[0,11]$.
@@ -193,7 +193,7 @@ Con $x\in[1,4]$ e $y\in[-2,3]$ calcola gli intervalli di $x+y$, $x-y$, $x\cdot y
 **Lo zero.** Tutti lo contengono. È raggiunto davvero: $1+(-1)$, $1-1$, $1\cdot0$, $2\cdot1+(-2)$. Quattro allarmi giusti.
 :::
 
-::: esercizio Una scadenza ragionevole [medio]
+::: esercizio Limite di tempo per programmi altrui [medio]
 Un sito fa girare i programmi degli studenti per al più $2$ secondi. Descrivi un caso in cui la scadenza dà un verdetto sbagliato, e uno in cui lo stesso programma è accettato un giorno e rifiutato un altro. Come si può misurare il lavoro in modo ripetibile?
 >>> soluzione
 **Il verdetto sbagliato.** Una soluzione giusta che impiega $2{,}1$ secondi su un ingresso grande è scambiata per un ciclo senza fine.
@@ -203,7 +203,7 @@ Un sito fa girare i programmi degli studenti per al più $2$ secondi. Descrivi u
 **Una misura stabile.** Contare le istruzioni eseguite, che a parità di programma e ingresso sono sempre le stesse. È ciò che fanno alcuni sistemi che pagano il calcolo a consumo.
 :::
 
-::: esercizio Riunire due strade [medio]
+::: esercizio Unione di due stati astratti [medio]
 Analizza: `if c: a = 1; b = -1` `else: a = -1; b = 1`, poi `s = a + b`. Che intervallo trova l'analisi per $s$? Qual è il valore vero? Che cosa bisognerebbe ricordare per essere precisi?
 >>> soluzione
 **Gli intervalli.** Dopo la riunione $a\in[-1,1]$ e $b\in[-1,1]$: $s\in[-2,2]$.
@@ -213,7 +213,7 @@ Analizza: `if c: a = 1; b = -1` `else: a = -1; b = 1`, poi `s = a + b`. Che inte
 **Che cosa manca.** Un legame **fra** le variabili, $a+b=0$. Analisi più ricche ricordano disuguaglianze fra coppie di variabili, e costano più tempo.
 :::
 
-::: esercizio Un riconoscitore di virus [avanzato]
+::: esercizio Impossibilità di un antivirus perfetto [avanzato]
 Sia $V$ un programma che si ferma sempre e risponde «virus» o «innocuo». Chiamiamo virus un programma che, eseguito, si copia in altri file. Costruisci un programma su cui $V$ sbaglia. Poi mostra che un riconoscitore **corretto** (segnala tutti i virus) esiste, e perché non basta.
 >>> soluzione
 **Il dispettoso.** $D$: ricava il [proprio testo](unit:macchine-di-turing-3) $d$; chiede $V(d)$; se la risposta è «virus» si ferma senza fare nulla; se è «innocuo» si copia in altri file.
@@ -225,21 +225,21 @@ Sia $V$ un programma che si ferma sempre e risponde «virus» o «innocuo». Chi
 
 ## Hai capito? {#domande}
 
-::: domanda Il silenzio di un'analisi corretta
+::: domanda Garanzia di un'analisi corretta
 Un'analisi corretta esamina un programma e non segnala divisioni per zero. Che cosa si può concludere?
 ( ) Che il programma è senza errori di alcun tipo. | La garanzia riguarda la proprietà esaminata.
 ( ) Che probabilmente il programma è a posto. | È più di una probabilità, se l'analisi è corretta.
 (x) Che nessuna esecuzione dividerà per zero. | È la definizione di corretta: nessun mancato allarme.
 :::
 
-::: domanda Da dove vengono i falsi allarmi
+::: domanda Origine dei falsi allarmi
 Perché un analizzatore a intervalli segnala programmi innocui?
 ( ) Perché prova pochi valori. | Calcola con insiemi di valori, senza provarne nessuno.
 ( ) Perché è scritto male. | Perfezionandolo diminuiscono, e per Rice qualcuno resta sempre.
 (x) Perché descrive i valori possibili per eccesso, includendone di irraggiungibili. | Se lo zero è fra quelli, l'allarme suona.
 :::
 
-::: domanda Limitare il linguaggio
+::: domanda Linguaggi con terminazione garantita
 Perché per certi compiti si usano linguaggi in cui ogni programma si ferma?
 ( ) Perché sono più veloci di tutti gli altri. | Un programma che si ferma può metterci moltissimo.
 (x) Perché si guadagnano garanzie in cambio di un po' di espressività. | Alcuni calcoli restano fuori, e per quei compiti va bene così.

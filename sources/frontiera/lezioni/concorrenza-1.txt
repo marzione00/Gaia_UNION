@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Le visite che mancano ¦ The missing visits
+::: problema Aggiornamenti perduti di un contatore ¦ Lost updates of a counter
 Un sito conta le visite con una variabile. Per reggere il traffico due parti del programma lavorano insieme, e ciascuna fa `visite = visite + 1` centomila volte. A fine prova il contatore dovrebbe dire $200\,000$. Dice $163\,482$. Si riprova: $171\,095$. La riga è giusta, nessuno ha cambiato niente, e il numero è diverso ogni volta. Dove sono finite le visite?
 @ A site counts its visits with a variable. To cope with the traffic two parts of the program work together, and each does `visits = visits + 1` a hundred thousand times. At the end of the trial the counter should say $200\,000$. It says $163\,482$. Another try: $171\,095$. The line is right, nobody has changed anything, and the number is different every time. Where have the visits gone?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ The blackboard is one, and everyone sees the same number. In a computer every processor keeps copies in its [cache](unit:memoria-e-cache-4), and without an explicit agreement a write may appear to the others late.
 
 # esperimento
-::: previsione Quante alternanze contano giusto? ¦ How many interleavings count right?
+::: previsione Numero di alternanze corrette ¦ Number of correct interleavings
 Due fili eseguono ciascuno tre righe: leggi `x`, aggiungi uno alla copia, riscrivi `x`. Si parte da $0$, e il risultato giusto è $2$. Le righe dei due si possono alternare in $20$ modi. In quanti il risultato è $2$?
 @ Two threads each execute three lines: read `x`, add one to the copy, write `x` back. We start from $0$, and the right result is $2$. The lines of the two can alternate in $20$ ways. In how many is the result $2$?
 ( ) In tutti, tranne qualche caso raro.
@@ -73,7 +73,7 @@ Con due fili di tre azioni sono $\binom63=20$. Con due di trenta sono $\binom{60
 @ With two threads of three actions they are $\binom63=20$. With two of thirty they are $\binom{60}{30}\approx1.18\cdot10^{17}$. Trying them all is out of the question, and one successful test has looked at **one**.
 Un risultato si considera corretto se è uguale a quello di **qualche** esecuzione in fila, un filo tutto intero e poi l'altro. È lo stesso criterio delle [transazioni](unit:basi-di-dati-4).
 @ A result is considered correct if it equals that of **some** execution in a row, one thread whole and then the other. It is the same criterion as for [transactions](unit:basi-di-dati-4).
-::: approfondimento Un allarme che tace ¦ An alarm that stays silent
+::: approfondimento Interruzione elettrica del 2003 ¦ Blackout of 2003
 Il $14$ agosto $2003$ un'interruzione di corrente lasciò al buio circa cinquanta milioni di persone fra gli Stati Uniti nordorientali e il Canada. Fra le cause ci fu un programma: nella sala di controllo di una compagnia dell'Ohio il sistema degli allarmi si era fermato da oltre un'ora, e gli operatori guardavano schermi che sembravano tranquilli. Dopo settimane di analisi si trovò una corsa fra parti del programma che scrivevano nella stessa struttura di dati nello stesso momento. Il sistema aveva funzionato per milioni di ore. La finestra di tempo in cui il guasto poteva accadere era di millesimi di secondo, e quel giorno gli allarmi erano molti più del solito.
 @ On $14$ August $2003$ a power failure left about fifty million people in the dark between the north-eastern United States and Canada. Among the causes was a program: in the control room of an Ohio company the alarm system had stopped more than an hour before, and the operators were looking at screens that seemed quiet. After weeks of analysis a race was found between parts of the program writing into the same data structure at the same moment. The system had worked for millions of hours. The window of time in which the fault could occur was thousandths of a second, and that day the alarms were many more than usual.
 :::
@@ -89,7 +89,7 @@ Il $14$ agosto $2003$ un'interruzione di corrente lasciò al buio circa cinquant
 @ **Less than two is impossible.** The very last write belongs to the last increment of one thread. Before reading, that thread has already written at least once, because $n\ge2$. Every value written is at least $1$, and once $x$ has been written it never goes back to $0$. The last read therefore finds at least $1$, and the last write puts at least $2$. $\square$
 
 # esempi
-::: esempio Due prelievi da ottanta euro ¦ Two withdrawals of eighty euros
+::: esempio Prelievi simultanei da un conto ¦ Simultaneous withdrawals from an account
 Un conto ha $100$ euro. Due sportelli chiedono insieme $80$ euro. Ciascuno legge il saldo, controlla che basti, consegna i soldi, scrive il saldo nuovo.
 @ An account has $100$ euros. Two cash machines ask together for $80$ euros. Each reads the balance, checks that it is enough, hands out the money, writes the new balance.
 **In fila.** Il primo legge $100$, consegna, scrive $20$. Il secondo legge $20$ e rifiuta. Usciti $80$, rimasti $20$.
@@ -139,21 +139,21 @@ Nella prima riga il conto giusto compare due volte su venti. Nella seconda, da $
 @ In the first line the right count appears twice out of twenty. In the second, from $3$, in a row we get $(3+1)\cdot2=8$ or $3\cdot2+1=7$: both are acceptable. The other eighteen interleavings give $4$ or $6$, values in which the work of one of the two has vanished.
 
 # errori
-::: errore Credere che una riga sia indivisibile ¦ Believing that a line is indivisible
+::: errore Atomicità attribuita a una riga di codice ¦ Atomicity attributed to a line of code
 `x += 1` è una riga di testo e più istruzioni. Che un linguaggio la esegua tutta intera può capitare, è un dettaglio dell'interprete che si ha in quel momento, e la versione successiva può cambiarlo.
 @ `x += 1` is one line of text and several instructions. It may happen that a language executes it whole, it is a detail of the interpreter one has at that moment, and the next version may change it.
 :::
-::: errore Fidarsi di mille prove riuscite ¦ Trusting a thousand successful trials
+::: errore Correttezza dedotta da molte prove ¦ Correctness inferred from many tests
 Mille prove guardano mille alternanze, spesso sempre le stesse. Una corsa si esclude con un ragionamento sulle variabili comuni: chi le tocca, chi le scrive, che cosa mette in ordine le due cose.
 @ A thousand trials look at a thousand interleavings, often always the same ones. A race is ruled out by reasoning about the shared variables: who touches them, who writes them, what puts the two things in order.
 :::
-::: errore Aggiungere una pausa ¦ Adding a pause
+::: errore Pausa usata come rimedio ¦ Pause used as a remedy
 Una pausa di un millisecondo rende l'incidente più raro, quindi più difficile da ritrovare. Il programma sbagliato resta sbagliato, con l'aggiunta della lentezza.
 @ A pause of one millisecond makes the accident rarer, therefore harder to find again. The wrong program stays wrong, and slow as well.
 :::
 
 # esercizi
-::: esercizio Contare le alternanze ¦ Counting interleavings [base]
+::: esercizio Conteggio delle alternanze ¦ Counting the interleavings [base]
 In quanti modi si alternano: (a) due fili di due azioni; (b) un filo di quattro e uno di due; (c) tre fili di due azioni?
 @ In how many ways do these alternate: (a) two threads of two actions; (b) one thread of four and one of two; (c) three threads of two actions?
 >>> soluzione
@@ -163,7 +163,7 @@ In quanti modi si alternano: (a) due fili di due azioni; (b) un filo di quattro 
 **(c)** $6!/(2!)^3=720/8=90$.
 @ **(c)** $6!/(2!)^3=720/8=90$.
 :::
-::: esercizio Sei casi soltanto ¦ Only six cases [base]
+::: esercizio Esiti di due incrementi ¦ Outcomes of two increments [base]
 Due fili eseguono ciascuno `leggi x` e poi `scrivi x + 1`, da $0$. Elenca le sei alternanze, scrivendo 1 e 2 per dire di chi è il turno, e di' quali danno $2$.
 @ Two threads each execute `read x` and then `write x + 1`, from $0$. List the six interleavings, writing 1 and 2 to say whose turn it is, and say which give $2$.
 >>> soluzione
@@ -173,7 +173,7 @@ Due fili eseguono ciascuno `leggi x` e poi `scrivi x + 1`, da $0$. Elenca le sei
 **I risultati.** Danno $2$ soltanto 1122 e 2211, in cui la seconda lettura viene dopo la prima scrittura. Nelle altre quattro le due letture precedono tutte e due le scritture, e il risultato è $1$.
 @ **The results.** Only 1122 and 2211 give $2$, in which the second read comes after the first write. In the other four the two reads precede both writes, and the result is $1$.
 :::
-::: esercizio Trovare le corse ¦ Finding the races [medio]
+::: esercizio Individuazione delle corse critiche ¦ Detection of race conditions [medio]
 Due fili lavorano su `v`, `w`, `s`. Il primo: `s = v + 1`, poi `t = w`. Il secondo: `w = v * 2`, poi `u = s`. Ogni nome diverso da `v`, `w`, `s` è privato. Su quali variabili c'è una corsa? E se il secondo filo partisse soltanto quando il primo ha finito?
 @ Two threads work on `v`, `w`, `s`. The first: `s = v + 1`, then `t = w`. The second: `w = v * 2`, then `u = s`. Every name other than `v`, `w`, `s` is private. On which variables is there a race? And if the second thread started only when the first has finished?
 >>> soluzione
@@ -186,7 +186,7 @@ Due fili lavorano su `v`, `w`, `s`. Il primo: `s = v + 1`, poi `t = w`. Il secon
 **In fila.** «Il secondo parte quando il primo ha finito» mette in ordine ogni coppia di azioni. Le corse spariscono, e con loro il vantaggio di avere due fili.
 @ **In a row.** "The second starts when the first has finished" puts every pair of actions in order. The races vanish, and with them the advantage of having two threads.
 :::
-::: esercizio Uno somma, l'altro raddoppia ¦ One adds, the other doubles [medio]
+::: esercizio Somma e raddoppio concorrenti ¦ Concurrent addition and doubling [medio]
 Da $x=3$, un filo fa `a = x`, `a = a + 1`, `x = a`; l'altro `b = x`, `b = 2 * b`, `x = b`. Quali finali sono possibili? Quali sono accettabili? Dai un'alternanza per ciascuno dei valori sbagliati.
 @ From $x=3$, one thread does `a = x`, `a = a + 1`, `x = a`; the other `b = x`, `b = 2 * b`, `x = b`. Which endings are possible? Which are acceptable? Give an interleaving for each of the wrong values.
 >>> soluzione
@@ -199,7 +199,7 @@ Da $x=3$, un filo fa `a = x`, `a = a + 1`, `x = a`; l'altro `b = x`, `b = 2 * b`
 **Due esempi.** 121212: tutti e due leggono $3$, e l'ultimo a scrivere è il secondo, $6$. 212121: l'ultimo è il primo, $4$.
 @ **Two examples.** 121212: both read $3$, and the last to write is the second, $6$. 212121: the last is the first, $4$.
 :::
-::: esercizio Due incrementi a testa ¦ Two increments each [avanzato]
+::: esercizio Due incrementi per filo ¦ Two increments per thread [avanzato]
 Due fili fanno ciascuno due incrementi, ognuno fatto di una lettura e di una scrittura, da $x=0$. (a) Quante alternanze ci sono? (b) Scrivi una che dia $2$, seguendo la dimostrazione. (c) Quante danno $4$? (d) Il risultato $1$ è impossibile: dove cade la dimostrazione se ogni filo fa un incremento solo?
 @ Two threads each do two increments, each made of a read and a write, from $x=0$. (a) How many interleavings are there? (b) Write one that gives $2$, following the proof. (c) How many give $4$? (d) The result $1$ is impossible: where does the proof fail if each thread does a single increment?
 >>> soluzione
@@ -217,7 +217,7 @@ Due fili fanno ciascuno due incrementi, ognuno fatto di una lettura e di una scr
 :::
 
 # domande
-::: domanda Che cosa serve per una corsa ¦ What a race needs
+::: domanda Condizioni per una corsa critica ¦ Conditions for a race condition
 Due fili leggono la stessa lista e nessuno la modifica. C'è una corsa?
 @ Two threads read the same list and nobody modifies it. Is there a race?
 (x) No, perché manca una scrittura. | In qualunque ordine leggano, vedono la stessa cosa.
@@ -227,7 +227,7 @@ Due fili leggono la stessa lista e nessuno la modifica. C'è una corsa?
 ( ) Dipende da quanto è lunga la lista. | La lunghezza cambia la durata, e il risultato resta lo stesso.
 @ It depends on how long the list is. | The length changes the duration, and the result stays the same.
 :::
-::: domanda Un errore che va e viene ¦ An error that comes and goes
+::: domanda Errore intermittente ¦ Intermittent error
 Un programma con più fili sbaglia una volta su diecimila. Qual è la spiegazione più probabile?
 @ A program with several threads goes wrong once in ten thousand times. What is the most likely explanation?
 ( ) Un errore di arrotondamento. | Gli arrotondamenti si ripetono identici a ogni esecuzione.
@@ -237,7 +237,7 @@ Un programma con più fili sbaglia una volta su diecimila. Qual è la spiegazion
 ( ) Un difetto del processore. | Accade, ed è incomparabilmente più raro di un difetto del programma.
 @ A defect of the processor. | It happens, and it is incomparably rarer than a defect of the program.
 :::
-::: domanda Controllare e poi agire ¦ Checking and then acting
+::: domanda Controllo e azione non atomici ¦ Non-atomic check and act
 Due clienti comprano insieme l'ultimo biglietto, e il programma controlla `if posti > 0` prima di vendere. Perché può venderne due?
 @ Two customers buy the last ticket together, and the program checks `if seats > 0` before selling. Why can it sell two?
 ( ) Perché `posti` diventa negativo. | È una conseguenza, e arriva dopo la vendita.

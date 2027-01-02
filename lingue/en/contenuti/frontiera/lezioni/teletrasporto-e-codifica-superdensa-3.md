@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Value of a damaged pair
+::: problema Value of an imperfect pair
 The two halves of a pair have travelled through twenty kilometres of fibre, and have stayed a few milliseconds in a memory. A check says that the bond is still the right one eight times out of ten. Ada uses it for a [teleportation](unit:teletrasporto-e-codifica-superdensa-2). Is the result better than what she would get by measuring the state and telling over the phone the digit she read?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the section of the sphere the grey arrow is the sent state, the yellow one the state that arrived. The green oval gathers the arrivals of all the possible states. On the right the dashed line is what is obtained without any pair.
 
-::: previsione One round of comparison
+::: previsione Distillation round
 Two pairs have fidelity $0.80$, with the defect shared equally among the three wrong bonds. Ada and Bruno make the comparison, the answers coincide, and one pair survives. What is its fidelity now?
 ( ) $0.94$, as for the digits of the lists.
 ( ) $0.64$: two defects add up.
@@ -111,7 +111,7 @@ Every round uses up on average $\tfrac2p$ pairs for each one it returns. Startin
 
 The cost is high because the shuffling, at every round, turns errors of one kind into errors of all kinds. Later recipes avoid it: they alternate the check of the digits with that of the signs, and exceed $0.98$ in four rounds, with forty pairs instead of two thousand.
 
-::: approfondimento Bonds that nobody can extract
+::: approfondimento Bound entanglement
 Distillation dates from $1996$, by Bennett, Brassard, Popescu, Schumacher, Smolin and Wootters. Two years later the Horodecki family, a father and two sons, found states of systems larger than two qubits that are entangled and yet sterile: no quantity of copies, local gates and phone calls extracts a single good pair from them. It was called **bound** entanglement. The bond is there, it cost something to produce, and it stays locked inside. For two qubits the case is excluded: if they are entangled, they can be distilled.
 :::
 
@@ -145,7 +145,7 @@ A group announces states teleported to a satellite with mean fidelity $0.80$. Wh
 **The reading.** Above $\tfrac12$, hence bonded. This estimate blames the pairs for the whole defect: part of it comes from Ada's measurement and from the source, and the pairs were better.
 :::
 
-::: esempio One round by hand
+::: esempio Computation of a distillation round
 From $F=0.75$, compute $p$ and $F'$. How many pairs are left out of a thousand?
 
 **The weights.** $g=\tfrac{0.25}3=0.0833$.
@@ -193,15 +193,15 @@ Every row has about a third of the pairs of the previous one. The fidelity rises
 
 ## Common mistakes {#errori}
 
-::: errore A 50% fidelity thought to be mediocre
+::: errore Fidelity of 50% thought mediocre
 A Werner pair with $F=\tfrac12$ seems half good, and is worth nothing: two people with a telephone make it on their own, each preparing their own qubit according to agreed digits. The bond begins beyond that value.
 :::
 
-::: errore Distilling from nothing
+::: errore Distillation from unentangled pairs
 Local gates and phone calls transform existing bonds, and create none. Starting from $F\le\tfrac12$ no recipe takes a Werner pair beyond $\tfrac12$.
 :::
 
-::: errore A single state used as a check
+::: errore Check on a single state
 A line that errs only on signs transmits $\ket0$ and $\ket1$ without defects. Whoever checks it with those two states declares it perfect. States in different directions of the sphere are needed, at least one per axis.
 :::
 

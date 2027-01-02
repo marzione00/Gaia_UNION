@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto manca alla prossima eruzione ¦ How long until the next eruption
+::: problema Tempi di attesa di Old Faithful ¦ Waiting times of Old Faithful
 A Yellowstone il geyser Old Faithful erutta più volte al giorno. Un visitatore chiede quanto si aspetta, in media, fra un'eruzione e la successiva. Quaranta attese misurate danno circa settanta minuti. Il visitatore si siede e conta di alzarsi dopo settanta minuti. Le attese vicine a settanta, però, sono fra le più rare. Che cosa ha nascosto la media, e quale disegno lo avrebbe mostrato?
 @ At Yellowstone the geyser Old Faithful erupts several times a day. A visitor asks how long one waits, on average, between one eruption and the next. Forty measured waits give about seventy minutes. The visitor sits down and expects to get up after seventy minutes. Waits near seventy, however, are among the rarest. What did the mean hide, and which drawing would have shown it?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The subject of the photograph is there. The distribution from which the data come is invisible, and every sample is an uncertain image of it.
 
 # esperimento
-::: previsione Quante gobbe ¦ How many humps
+::: previsione Numero di mode e larghezza delle classi ¦ Number of modes and class width
 Gli stessi quaranta tempi di attesa vengono divisi prima in classi di dieci minuti e poi in classi di venticinque. Che cosa succede al numero di picchi visibili?
 @ The same forty waiting times are divided first into classes of ten minutes and then into classes of twenty-five. What happens to the number of visible peaks?
 ( ) Resta uguale: i dati sono gli stessi.
@@ -94,7 +94,7 @@ Esiste infine un disegno senza alcuna scelta. La **funzione di ripartizione empi
 @ | box | none | many groups together | humps |
 | ripartizione | nessuna | i quantili | le gobbe, a un occhio poco allenato |
 @ | cumulative curve | none | quantiles | humps, to an untrained eye |
-::: approfondimento Una soglia consumata dai passi ¦ A threshold worn away by footsteps
+::: approfondimento Distribuzioni visibili nell'usura ¦ Distributions visible in wear
 Ci sono istogrammi che nessuno ha disegnato. La soglia di pietra di una chiesa antica è consumata al centro e quasi intatta ai lati: ogni passo ha tolto qualche granello nel punto in cui è caduto, e il profilo che resta è l'istogramma di tutti i passi. Lo stesso vale per i tasti di un telefono, per il sentiero che taglia un prato, per i bordi delle pagine più lette di un manuale. Chi cerca dati prima di raccoglierne farebbe bene a guardare dove il mondo si è già consumato.
 @ There are histograms that nobody has drawn. The stone threshold of an ancient church is worn in the centre and almost intact at the sides: every footstep removed a few grains at the point where it fell, and the profile that remains is the histogram of all the footsteps. The same goes for the keys of a telephone, for the path that cuts across a lawn, for the edges of the most read pages of a manual. Those who look for data before collecting any would do well to see where the world has already been worn away.
 :::
@@ -108,7 +108,7 @@ L'errore quadratico medio ha quindi la forma $\tfrac{A}{nh}+B\,h^2$. La derivata
 @ **The area of the estimated density.** Each bell $\tfrac1bK\!\left(\tfrac{x-x_i}b\right)$ has area $1$ by the change of variable $u=\tfrac{x-x_i}b$. The mean of $n$ curves of area $1$ has area $1$. $\square$
 
 # esempi
-::: esempio Una regola alla prova ¦ A rule put to the test
+::: esempio Regola di Freedman e Diaconis ¦ Freedman-Diaconis rule
 Le quaranta attese hanno $Q_1=54{,}75$ e $Q_3=80$. Quale larghezza propone la regola? Quante classi servono, e che cosa si vede?
 @ The forty waits have $Q_1=54.75$ and $Q_3=80$. What width does the rule propose? How many classes are needed, and what do we see?
 **Il conto.** $\sqrt[3]{40}\approx 3{,}42$, quindi $h\approx\tfrac{2\cdot 25{,}25}{3{,}42}\approx 14{,}8$ minuti.
@@ -118,7 +118,7 @@ Le quaranta attese hanno $Q_1=54{,}75$ e $Q_3=80$. Quale larghezza propone la re
 **La ragione.** Lo scarto interquartile qui misura la distanza fra le gobbe, molto più grande della larghezza di ognuna. Si parte dalla regola, poi si prova con la metà e con il doppio.
 @ **The reason.** Here the interquartile range measures the distance between the humps, much larger than the width of each. We start from the rule, then try with half and with double.
 :::
-::: esempio Classi di larghezza diversa ¦ Classes of different widths
+::: esempio Istogramma con classi di larghezza diversa ¦ Histogram with classes of different width
 Un'indagine su cento famiglie riporta la distanza dal supermercato: $40$ entro $1$ chilometro, $30$ fra $1$ e $3$, $30$ fra $3$ e $13$. Disegnare l'istogramma.
 @ A survey of a hundred families reports the distance from the supermarket: $40$ within $1$ kilometre, $30$ between $1$ and $3$, $30$ between $3$ and $13$. Draw the histogram.
 **Le densità.** $\tfrac{0{,}4}{1}=0{,}4$; $\tfrac{0{,}3}{2}=0{,}15$; $\tfrac{0{,}3}{10}=0{,}03$ per chilometro.
@@ -160,21 +160,21 @@ Nel primo disegno la valle fra $60$ e $70$ separa due tipi di attesa. Nel second
 @ In the first drawing the valley between $60$ and $70$ separates two kinds of wait. In the second it disappears. The mean, $69.55$ minutes, falls right in the valley.
 
 # errori
-::: errore Accettare la prima larghezza proposta ¦ Accepting the first width proposed
+::: errore Larghezza predefinita accettata senza esame ¦ Default width accepted without examination
 I programmi scelgono una larghezza e la applicano senza dirlo. Provane sempre almeno tre: una struttura vera resiste a scelte ragionevoli.
 @ Programs choose a width and apply it without saying so. Always try at least three: a true structure withstands reasonable choices.
 :::
-::: errore Leggere una curva liscia come se fosse la verità ¦ Reading a smooth curve as if it were the truth
+::: errore Densità stimata scambiata per densità vera ¦ Estimated density mistaken for the true density
 La densità stimata esce dai dati: con attese fra $47$ e $90$ dà probabilità positiva anche a $40$ minuti, e con grandezze positive può scendere sotto zero. La curva è un disegno, e la sua parte più debole sta ai bordi.
 @ The estimated density goes beyond the data: with waits between $47$ and $90$ it gives positive probability even to $40$ minutes, and with positive quantities it can go below zero. The curve is a drawing, and its weakest part lies at the edges.
 :::
-::: errore Contare le gobbe di un campione piccolo ¦ Counting the humps of a small sample
+::: errore Mode di un campione piccolo ¦ Modes of a small sample
 Con venti dati estratti da una campana sola, due o tre gobbe compaiono spesso per caso. Prima di raccontare una storia si raccolgono altri dati, o si controlla se la gobba torna in un secondo campione.
 @ With twenty data drawn from a single bell, two or three humps often appear by chance. Before telling a story we collect more data, or check whether the hump comes back in a second sample.
 :::
 
 # esercizi
-::: esercizio Contare e disegnare ¦ Counting and drawing [base]
+::: esercizio Costruzione di due istogrammi ¦ Construction of two histograms [base]
 Dati: $1,2,2,3,5,6,6,7,7,8$. Costruisci gli istogrammi con classi di larghezza $2$ che cominciano da $0$ e da $1$. Le due forme coincidono?
 @ Data: $1,2,2,3,5,6,6,7,7,8$. Build the histograms with classes of width $2$ starting from $0$ and from $1$. Do the two shapes coincide?
 >>> soluzione
@@ -187,7 +187,7 @@ Dati: $1,2,2,3,5,6,6,7,7,8$. Costruisci gli istogrammi con classi di larghezza $
 **Il confronto.** La valle attorno a $4$ compare in entrambi; il picco isolato fra $6$ e $8$ soltanto nel primo.
 @ **The comparison.** The valley around $4$ appears in both; the isolated peak between $6$ and $8$ only in the first.
 :::
-::: esercizio Dall'area alla quota ¦ From the area to the share [base]
+::: esercizio Frequenza da un istogramma di densità ¦ Frequency from a density histogram [base]
 In un istogramma di densità la colonna fra $20$ e $25$ è alta $0{,}06$. Quale quota dei dati contiene? Se i dati sono $200$, quanti sono?
 @ In a density histogram the column between $20$ and $25$ is $0.06$ high. What share of the data does it contain? If the data are $200$, how many are they?
 >>> soluzione
@@ -197,7 +197,7 @@ In un istogramma di densità la colonna fra $20$ e $25$ è alta $0{,}06$. Quale 
 **Il numero.** $0{,}30\cdot 200=60$.
 @ **The number.** $0.30\cdot 200=60$.
 :::
-::: esercizio La scala della ripartizione ¦ The staircase of the cumulative curve [medio]
+::: esercizio Funzione di ripartizione empirica ¦ Empirical distribution function [medio]
 Scrivi $\hat F$ per i dati $2,3,3,7$. Quanto vale $\hat F(3)$? E $\hat F(5)$? Leggi sul grafico la mediana.
 @ Write $\hat F$ for the data $2,3,3,7$. What is $\hat F(3)$? And $\hat F(5)$? Read the median off the graph.
 >>> soluzione
@@ -210,7 +210,7 @@ Scrivi $\hat F$ per i dati $2,3,3,7$. Quanto vale $\hat F(3)$? E $\hat F(5)$? Le
 **La mediana.** La scala attraversa il livello $0{,}5$ in $x=3$.
 @ **The median.** The staircase crosses the level $0.5$ at $x=3$.
 :::
-::: esercizio Quanti dati per una classe più fine ¦ How many data for a finer class [medio]
+::: esercizio Numerosità e larghezza delle classi ¦ Sample size and class width [medio]
 La larghezza ideale va come $n^{-1/3}$. Con cento dati hai usato classi di $4$ minuti. Quale larghezza conviene con ottocento? Quanti dati servono per scendere a un minuto?
 @ The ideal width goes like $n^{-1/3}$. With a hundred data you used classes of $4$ minutes. Which width is appropriate with eight hundred? How many data are needed to go down to one minute?
 >>> soluzione
@@ -223,7 +223,7 @@ La larghezza ideale va come $n^{-1/3}$. Con cento dati hai usato classi di $4$ m
 **La lettura.** Il dettaglio di una distribuzione costa molto più della sua media.
 @ **The reading.** The detail of a distribution costs much more than its mean.
 :::
-::: esercizio Quando due campane fanno due gobbe ¦ When two bells make two humps [avanzato]
+::: esercizio Bimodalità di una miscela di normali ¦ Bimodality of a mixture of normals [avanzato]
 Una popolazione è mescolata in parti uguali da due normali con la stessa deviazione $\sigma$ e medie $-d$ e $d$. Per quali $d$ la densità ha due massimi?
 @ A population is a mixture in equal parts of two normals with the same standard deviation $\sigma$ and means $-d$ and $d$. For which $d$ does the density have two maxima?
 >>> soluzione
@@ -241,7 +241,7 @@ Una popolazione è mescolata in parti uguali da due normali con la stessa deviaz
 :::
 
 # domande
-::: domanda Colonne alte e basse ¦ Tall and short columns
+::: domanda Altezza e area delle colonne ¦ Height and area of the columns
 In un istogramma con classi di larghezza diversa, che cosa rappresenta la quota di dati di una classe?
 @ In a histogram with classes of different widths, what represents the share of data of a class?
 ( ) La larghezza della colonna. | È scelta da chi disegna, prima di contare.
@@ -251,7 +251,7 @@ In un istogramma con classi di larghezza diversa, che cosa rappresenta la quota 
 (x) L'area della colonna. | L'altezza è una densità: quota divisa per larghezza.
 @ The area of the column. | The height is a density: share divided by width.
 :::
-::: domanda Una curva troppo nervosa ¦ A curve that is too nervous
+::: domanda Ampiezza di banda troppo piccola ¦ Bandwidth too small
 Una densità stimata con un nucleo ha un picco stretto su quasi ogni dato. Che cosa conviene fare?
 @ A kernel density estimate has a narrow peak on almost every datum. What should we do?
 ( ) Togliere i dati più lontani. | La curva resterebbe nervosa: il problema è la larghezza.
@@ -261,7 +261,7 @@ Una densità stimata con un nucleo ha un picco stretto su quasi ogni dato. Che c
 (x) Allargare le campane. | Con $b$ più grande ogni campana si fonde con le vicine e resta la struttura comune.
 @ Widen the bells. | With a larger $b$ every bell merges with its neighbours and the common structure remains.
 :::
-::: domanda Che cosa manca alla scatola ¦ What the box lacks
+::: domanda Informazione nascosta da una scatola ¦ Information hidden by a box plot
 Le quaranta attese del geyser vengono disegnate con una scatola con i baffi. Che cosa si perde?
 @ The forty waits of the geyser are drawn with a box with whiskers. What is lost?
 (x) L'esistenza di due gruppi di attese. | I cinque numeri sono compatibili con una gobba o con due.

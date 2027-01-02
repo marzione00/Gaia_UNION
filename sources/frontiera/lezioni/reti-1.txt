@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una sola strada per tutti ¦ A single road for everybody
+::: problema Commutazione di pacchetto ¦ Packet switching
 Mille persone vogliono parlare, scrivere e guardare film attraverso lo stesso cavo. La vecchia telefonia dava a ciascuno un filo tutto suo per la durata della chiamata, anche nei silenzi. Con mille persone e un cavo solo novecentonovantanove resterebbero fuori. Come può un cavo servire tutti, e come fa ogni parola ad arrivare alla persona giusta?
 @ A thousand people want to talk, write and watch films through the same cable. The old telephone system gave each a wire of their own for the length of the call, even during the silences. With a thousand people and a single cable nine hundred and ninety-nine would be left out. How can one cable serve everybody, and how does every word reach the right person?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The post keeps paper envelopes. The envelopes of the network are extra bytes in front of the message, and occupy the line as much as the rest.
 
 # esperimento
-::: previsione Un byte da solo ¦ A single byte
+::: previsione Costo delle intestazioni ¦ Cost of the headers
 Le buste aggiungono in tutto $58$ byte. Un programma spedisce ogni lettera appena la digiti: un byte per volta, ciascuno nelle sue buste. Quale parte della linea trasporta davvero lettere?
 @ The envelopes add $58$ bytes in all. A program sends every letter as soon as you type it: one byte at a time, each in its envelopes. What share of the line really carries letters?
 ( ) Circa il $98\%$
@@ -91,7 +91,7 @@ Un messaggio diviso in $k$ pacchetti da $L$ bit attraversa $n$ tratti uguali, ci
 @ A message divided into $k$ packets of $L$ bits crosses $n$ equal hops, each with rate $R$, delay $p$ and no queue, in a time
 $$T=(n+k-1)\,\frac LR+n\,p.$$
 :::
-::: approfondimento Due lettere ¦ Two letters
+::: approfondimento Primo messaggio su ARPANET ¦ First message on ARPANET
 La sera del 29 ottobre 1969, all'università della California a Los Angeles, uno studente di nome Charley Kline provò a collegarsi a un computer di Stanford, a cinquecento chilometri. Doveva scrivere «login». Al telefono confermarono la «l», poi la «o», e alla «g» il computer lontano si bloccò. Il primo messaggio di quella che sarebbe diventata Internet fu «lo». Un'ora dopo funzionò. L'idea di tagliare i messaggi era stata trovata indipendentemente da Paul Baran, che cercava una rete capace di sopravvivere alla distruzione di molti nodi, e da Donald Davies, nel laboratorio di fisica inglese, che cercava di far usare lo stesso computer a tante persone. Fu Davies a chiamare i pezzi «pacchetti», una parola scelta perché facile da tradurre.
 @ On the evening of 29 October 1969, at the University of California in Los Angeles, a student named Charley Kline tried to connect to a computer in Stanford, five hundred kilometres away. He had to write "login". Over the telephone they confirmed the "l", then the "o", and at the "g" the distant computer crashed. The first message of what was to become the Internet was "lo". An hour later it worked. The idea of cutting messages had been found independently by Paul Baran, who was looking for a network able to survive the destruction of many nodes, and by Donald Davies, at the English physics laboratory, who was trying to let many people use the same computer. It was Davies who called the pieces "packets", a word chosen because it was easy to translate.
 :::
@@ -103,7 +103,7 @@ La sera del 29 ottobre 1969, all'università della California a Los Angeles, uno
 @ **Why cutting pays.** A message of $M$ bits in a single piece requires $n\tfrac MR+np$. Divided into $k$ pieces, with $L=\tfrac Mk$, it requires $\big(1+\tfrac{n-1}k\big)\tfrac MR+np$. As $k$ grows the first term goes down towards $\tfrac MR$, as if the intermediate nodes had disappeared: all the hops work together. $\square$
 
 # esempi
-::: esempio Da Milano a New York ¦ From Milan to New York
+::: esempio Ritardo di trasmissione e di propagazione ¦ Transmission and propagation delay
 Un cavo di $6500$ km unisce le due città, a $100$ Mbit/s per chi lo usa. Quanto impiega un pacchetto di $1500$ byte? E un file da $10$ MB? Che cosa cambia con una linea dieci volte più veloce?
 @ A cable of $6500$ km joins the two cities, at $100$ Mbit/s for the user. How long does a packet of $1500$ bytes take? And a $10$ MB file? What changes with a line ten times faster?
 **Un pacchetto.** Trasmissione: $12\,000/10^8=0{,}12$ ms. Propagazione: $6500/200\,000=32{,}5$ ms. Quasi tutto è distanza.
@@ -113,7 +113,7 @@ Un cavo di $6500$ km unisce le due città, a $100$ Mbit/s per chi lo usa. Quanto
 **Dieci volte più veloce.** Il file scende a $0{,}11$ s, il pacchetto resta a $32{,}5$ ms. La velocità della luce è l'unico limite che nessun contratto migliora.
 @ **Ten times faster.** The file goes down to $0.11$ s, the packet stays at $32.5$ ms. The speed of light is the only limit that no contract improves.
 :::
-::: esempio Dividersi una linea ¦ Sharing a line
+::: esempio Condivisione statistica di una linea ¦ Statistical sharing of a line
 Su una linea da $10$ Mbit/s ogni utente, quando è attivo, chiede $1$ Mbit/s, ed è attivo il $10\%$ del tempo. Con fili riservati se ne servono dieci. Quanti con i pacchetti?
 @ On a $10$ Mbit/s line every user, when active, asks for $1$ Mbit/s, and is active $10\%$ of the time. With reserved wires ten are served. How many with packets?
 **Con $35$ utenti.** La linea si riempie soltanto se ne sono attivi insieme più di dieci. Con attività indipendenti è una legge binomiale, e la probabilità è circa $0{,}0004$: quattro volte su diecimila.
@@ -159,21 +159,21 @@ La seconda riga mostra a che cosa serve la coda: basta un bit cambiato e la tram
 @ The second line shows what the tail is for: one changed bit is enough and the frame is discarded. The third follows one megabyte across four hops: cutting it into a thousand pieces the time falls from a third of a second to a tenth.
 
 # errori
-::: errore Confondere velocità e ritardo ¦ Confusing speed and delay
+::: errore Velocità confusa con ritardo ¦ Bandwidth confused with latency
 Una linea «veloce» porta molti bit al secondo. Il ritardo dice quanto impiega il primo ad arrivare. Un camion pieno di dischi ha una velocità enorme e un ritardo di giorni; per una telefonata servono pochi bit e un ritardo piccolissimo.
 @ A "fast" line carries many bits per second. The delay says how long the first takes to arrive. A lorry full of disks has an enormous rate and a delay of days; a phone call needs few bits and a very small delay.
 :::
-::: errore Confondere bit e byte al secondo ¦ Confusing bits and bytes per second
+::: errore Bit al secondo confusi con byte al secondo ¦ Bits per second confused with bytes per second
 Le linee si vendono in megabit, i programmi mostrano megabyte. Cento megabit al secondo sono al più dodici megabyte e mezzo, buste comprese.
 @ Lines are sold in megabits, programs show megabytes. A hundred megabits per second are at most twelve and a half megabytes, envelopes included.
 :::
-::: errore Credere che la rete garantisca la consegna ¦ Believing that the network guarantees delivery
+::: errore Consegna garantita attribuita alla rete ¦ Guaranteed delivery attributed to the network
 Lo strato di rete fa del suo meglio: se un nodo è pieno butta il pacchetto, in silenzio. Chi vuole la certezza la costruisce agli estremi, con conferme e ripetizioni: è il tema della terza lezione.
 @ The network layer does its best: if a node is full it throws the packet away, in silence. Whoever wants certainty builds it at the ends, with acknowledgements and repetitions: it is the theme of the third lesson.
 :::
 
 # esercizi
-::: esercizio Contare le trame ¦ Counting the frames [base]
+::: esercizio Numero di trame ed efficienza ¦ Number of frames and efficiency [base]
 Con buste per $58$ byte e al più $1460$ byte di messaggio per trama, quante trame servono per $5000$ byte? Quanti byte passano sul filo? Quale quota è utile?
 @ With envelopes of $58$ bytes and at most $1460$ bytes of message per frame, how many frames are needed for $5000$ bytes? How many bytes pass on the wire? What share is useful?
 >>> soluzione
@@ -183,7 +183,7 @@ Con buste per $58$ byte e al più $1460$ byte di messaggio per trama, quante tra
 **Il filo.** $5000+4\cdot58=5232$ byte, e $5000/5232\approx95{,}6\%$.
 @ **The wire.** $5000+4\cdot58=5232$ bytes, and $5000/5232\approx95.6\%$.
 :::
-::: esercizio Due tempi ¦ Two times [base]
+::: esercizio Ritardi di un satellite geostazionario ¦ Delays of a geostationary satellite [base]
 Un satellite geostazionario sta a $36\,000$ km, e il segnale viaggia a $300\,000$ km/s. Quanto impiega un pacchetto a salire e scendere? E una domanda con risposta? Una linea più veloce aiuterebbe in una telefonata?
 @ A geostationary satellite is at $36\,000$ km, and the signal travels at $300\,000$ km/s. How long does a packet take to go up and down? And a question with an answer? Would a faster line help in a phone call?
 >>> soluzione
@@ -196,7 +196,7 @@ Un satellite geostazionario sta a $36\,000$ km, e il segnale viaggia a $300\,000
 **La linea.** Una voce occupa poche decine di kilobit al secondo: il ritardo è tutto distanza, e la velocità non lo tocca. I satelliti a $550$ km lo riducono di sessantacinque volte.
 @ **The line.** A voice takes a few tens of kilobits per second: the delay is all distance, and speed does not touch it. Satellites at $550$ km reduce it sixty-five times.
 :::
-::: esercizio Tagliare quanto basta ¦ Cutting just enough [medio]
+::: esercizio Dimensione ottimale del pacchetto ¦ Optimal packet size [medio]
 Un messaggio di $10^6$ bit attraversa $5$ tratti da $10^7$ bit/s, senza ritardi. Quanto dura intero? E in $100$ pezzi? Con $k$ pezzi, ognuno con $400$ bit di buste, scrivi il tempo e trova il $k$ migliore.
 @ A message of $10^6$ bits crosses $5$ hops of $10^7$ bit/s, without delays. How long does it take whole? And in $100$ pieces? With $k$ pieces, each with $400$ bits of envelopes, write the time and find the best $k$.
 >>> soluzione
@@ -209,7 +209,7 @@ Un messaggio di $10^6$ bit attraversa $5$ tratti da $10^7$ bit/s, senza ritardi.
 **Il migliore.** Il minimo è dove $400=4\cdot10^6/k^2$, cioè $k=100$. Con pezzi troppo piccoli vincono le buste, con pezzi troppo grandi l'attesa nei nodi.
 @ **The best.** The minimum is where $400=4\cdot10^6/k^2$, that is $k=100$. With pieces too small the envelopes win, with pieces too large the wait in the nodes.
 :::
-::: esercizio Quale busta legge chi ¦ Who reads which envelope [medio]
+::: esercizio Intestazioni lette dai router ¦ Headers read by routers [medio]
 Un messaggio va dal tuo computer a un server attraverso due router. Quante volte viene rifatta la busta di collegamento? Quante quella di rete e quella di trasporto? Che cosa succede se un router vuole sapere a quale programma è diretto il messaggio?
 @ A message goes from your computer to a server through two routers. How many times is the link envelope redone? How many the network one and the transport one? What happens if a router wants to know for which program the message is meant?
 >>> soluzione
@@ -222,7 +222,7 @@ Un messaggio va dal tuo computer a un server attraverso due router. Quante volte
 **Il curioso.** Può aprire una busta che spetta ad altri: lo fanno i filtri di sicurezza e i router di casa. Funziona finché il formato della busta interna resta quello previsto, e per questo rende la rete più rigida.
 @ **The curious one.** It can open an envelope meant for others: security filters and home routers do so. It works as long as the format of the inner envelope stays the expected one, and for this reason it makes the network more rigid.
 :::
-::: esercizio Il tratto più lento ¦ The slowest hop [avanzato]
+::: esercizio Collo di bottiglia su più tratti ¦ Bottleneck over several links [avanzato]
 Un messaggio di $k$ pacchetti attraversa tratti con velocità diverse $R_1,\dots,R_n$, senza ritardi di propagazione. Dimostra che il tempo totale è $\sum_i\tfrac L{R_i}+(k-1)\tfrac L{R_{\min}}$. Che cosa conviene migliorare per un file lungo?
 @ A message of $k$ packets crosses hops with different rates $R_1,\dots,R_n$, without propagation delays. Prove that the total time is $\sum_i\tfrac L{R_i}+(k-1)\tfrac L{R_{\min}}$. What should be improved for a long file?
 >>> soluzione
@@ -240,7 +240,7 @@ Un messaggio di $k$ pacchetti attraversa tratti con velocità diverse $R_1,\dots
 :::
 
 # domande
-::: domanda Il compito della porta ¦ The job of the port
+::: domanda Funzione del numero di porta ¦ Function of the port number
 Sullo stesso computer girano un server web e uno di posta. Chi decide a quale dei due va un pacchetto in arrivo?
 @ On the same computer a web server and a mail server are running. Who decides which of the two an incoming packet goes to?
 ( ) L'indirizzo di rete. | È lo stesso per tutti i programmi di quel computer.
@@ -250,7 +250,7 @@ Sullo stesso computer girano un server web e uno di posta. Chi decide a quale de
 ( ) L'indirizzo della scheda. | Serve per il passaggio fra due vicini.
 @ The address of the card. | It serves for handing over between two neighbours.
 :::
-::: domanda Una linea più veloce ¦ A faster line
+::: domanda Effetto di una velocità maggiore ¦ Effect of a higher bandwidth
 Si raddoppia la velocità di una linea fra due città lontane. Che cosa resta uguale?
 @ The rate of a line between two distant cities is doubled. What stays the same?
 ( ) Il numero di pacchetti al secondo. | Raddoppia.
@@ -260,7 +260,7 @@ Si raddoppia la velocità di una linea fra due città lontane. Che cosa resta ug
 (x) Il tempo impiegato dal primo bit ad arrivare. | Dipende dalla distanza e dalla velocità del segnale.
 @ The time taken by the first bit to arrive. | It depends on the distance and on the speed of the signal.
 :::
-::: domanda A che servono gli strati ¦ What layers are for
+::: domanda Indipendenza fra gli strati ¦ Independence between layers
 Una rete sostituisce i cavi con una radio. Quali programmi vanno riscritti?
 @ A network replaces its cables with a radio. Which programs must be rewritten?
 ( ) Tutti, perché i dati viaggiano in modo diverso. | Il viaggio è nascosto dagli strati inferiori.

@@ -113,7 +113,7 @@ $PD$ too is read by columns: multiplying on the right by a diagonal matrix multi
 
 **From the factorisation to the eigenvectors.** Let $A=PDP^{-1}$. Then $AP=PD$. The $i$-th column of this equality says $A\vect{p}_i=d_i\vect{p}_i$, where $\vect{p}_i$ is the $i$-th column of $P$. The columns of an invertible matrix are independent and therefore non-zero: they are $n$ independent eigenvectors. $\square$
 
-::: approfondimento Diagonalisability criterion
+::: approfondimento Diagonalisability and independent eigenvectors
 Eigenspaces of different eigenvalues share only the zero vector, and the union of their bases is an independent set. The independent eigenvectors are therefore as many as the sum of the geometric multiplicities. Over the complex numbers the sum of the algebraic multiplicities is $n$. The matrix is diagonalisable exactly when, for every eigenvalue, the two multiplicities coincide.
 :::
 

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Guess the next one
+::: problema Prediction by repetition of a pattern
 $7\;2\;5\;9\;1\;7\;2$ … Which number comes next? Almost everyone answers $5$. Yet nobody gave you a rule: you noticed that $7\,2$ had already gone by, and you picked up what came after it. Can a single attention head do the same reasoning?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A pattern never seen
+::: previsione Generalisation to new patterns
 The laboratory's network has two layers of attention only and $9600$ weights. It was trained on random sequences of ten symbols, in which a piece repeats. We show it a new pattern of seven symbols, all different, which then starts again. On the second pass, how often does it guess the next symbol?
 ( ) One time in ten: the pattern is random.
 ( ) About half the time.
@@ -91,7 +91,7 @@ In a single attention layer, the attention that place $i$ gives to place $j$ dep
 
 **Two uses of the same block.** With the mask the network predicts the next token and can write. Without the mask every place sees the whole sentence: that is good for understanding, classifying, searching. For translation the two are joined: one reads, the other writes and consults the first with an attention in which queries and keys come from different texts.
 
-::: approfondimento Learning by reading the request
+::: approfondimento In-context learning
 The two-layer mechanism was recognised in $2022$ by Catherine Olsson and colleagues in many networks trained on real texts. It appears suddenly, in a short stretch of training, and at the same moment the network becomes able to exploit the examples written in the request: we give it three words with their translation, and it translates the fourth, without a single weight changing. Theory says that two layers are enough to pick up a pattern. How much of what large networks do is explained this way is still an open question.
 :::
 
@@ -105,7 +105,7 @@ The two-layer mechanism was recognised in $2022$ by Catherine Olsson and colleag
 
 ## Worked examples {#esempi}
 
-::: esempio All the weights of a model
+::: esempio Parameters of GPT-2
 The smallest GPT-2 has $12$ blocks with $d=768$, a vocabulary of $50\,257$ tokens and texts up to $1024$. How many weights does it have? The output reuses the table of tokens.
 
 **The blocks.** $12\cdot7\,087\,872=85\,054\,464$.
@@ -117,7 +117,7 @@ The smallest GPT-2 has $12$ blocks with $d=768$, a vocabulary of $50\,257$ token
 **The reading.** It is the number declared by the authors, $124$ million. A model can be weighed with pen and paper.
 :::
 
-::: esempio The pattern, step by step
+::: esempio Two-layer induction mechanism
 Follow the two layers on the sequence A B C A. What does the file of every place contain after the first layer? What does the last place find in the second?
 
 **After the first**: A with nothing before; B after A; C after B; A after C.
@@ -127,7 +127,7 @@ Follow the two layers on the sequence A B C A. What does the file of every place
 **The reading.** If A had appeared twice with different continuations, there would be two answers, and the output would be a middle way: it is what we ask of a model that writes.
 :::
 
-::: esempio Eight heads, eight questions
+::: esempio Dimension of the heads
 A network has $d=512$ and $8$ heads. How long is every key? With a text of $100$ tokens, how many comparisons does one layer do?
 
 **The length.** $\tfrac{512}8=64$.
@@ -175,21 +175,21 @@ The sign ^ opens every text, so that the first symbol too has something before i
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that more heads mean more weights
+::: errore Number of heads and number of weights
 For the same $d$ the number of weights is the same with one head or with sixteen. What changes is how long each key is, and heads that are too short distinguish badly.
 :::
 
-::: errore Forgetting the dense layers
+::: errore Neglected dense layers
 Attention gave the family its name, and it only takes means of values. The transformations inside each place, and most of the weights, sit in the dense layers.
 :::
 
-::: errore Giving a head too human a trade
+::: errore Function of a head inferred from pictures
 “This is the pronoun head” is a hypothesis. We test it by switching the head off, and looking for the cases in which it does something else. Many heads can be switched off one at a time without visible damage.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Weighing a block [base]
+::: esercizio Parameters of a block [base]
 A block has $d=512$ and a middle layer $2048$ wide. How many weights does each part have, thresholds included? And in all?
 >>> soluzione
 **The heads.** $4\cdot512\cdot513=1\,050\,624$.
@@ -199,7 +199,7 @@ A block has $d=512$ and a middle layer $2048$ wide. How many weights does each p
 **In all** $3\,152\,384$.
 :::
 
-::: esercizio What the second layer delivers [base]
+::: esercizio Prediction with the induction mechanism [base]
 With the two-layer construction, what does the network predict after K M K P K? And after K M P?
 >>> soluzione
 **After K M K P K.** K was followed by M and by P: half and half.
@@ -207,7 +207,7 @@ With the two-layer construction, what does the network predict after K M K P K? 
 **After K M P.** P appears for the first time: no key matches, and the shares spread over all of them. A trained network has learned a fallback bet.
 :::
 
-::: esercizio The weight of the vocabulary [medio]
+::: esercizio Share of weights of the vocabulary [medio]
 A model has $V=32\,000$, $d=4096$ and $32$ blocks with a middle layer $4d$ wide. Estimate the weights of the blocks with $12d^2$ each and those of the table of tokens. What share does the table have? For what number of blocks would it weigh half the total?
 >>> soluzione
 **The blocks.** $12\cdot4096^2\approx 2.01\cdot10^8$ each; $32$ blocks: $6.44\cdot10^9$.
@@ -217,7 +217,7 @@ A model has $V=32\,000$, $d=4096$ and $32$ blocks with a middle layer $4d$ wide.
 **Half.** We would need $L\cdot12d^2=Vd$, that is $L=\tfrac{V}{12d}\approx 0.65$: at this width not even one block. In the small GPT-2 the ratio is $\tfrac{50\,257}{12\cdot768}\approx 5.5$ blocks.
 :::
 
-::: esercizio Keeping the keys [medio]
+::: esercizio Key-value cache [medio]
 A model with a mask writes one token at a time after a request of $n$ tokens. Why can the keys and values of the tokens already written be kept? How many comparisons does a head do to write $m$ tokens with and without this memory? Calculate with $n=1000$ and $m=500$.
 >>> soluzione
 **They can be kept** because with the mask the row of a place depends only on what comes before, and stays the same when the text grows.
@@ -227,7 +227,7 @@ A model with a mask writes one token at a time after a request of $n$ tokens. Wh
 **Without** we redo half a table every time: $\sum\tfrac{(n+i)^2}2\approx \tfrac{1500^3-1000^3}6\approx 3.96\cdot10^8$. Six hundred times more.
 :::
 
-::: esercizio Attention only [avanzato]
+::: esercizio Rank collapse with attention alone [avanzato]
 Remove from a network all the dense layers and the normalisations, and keep the shares of attention fixed. Show that the output is a linear function of the input, and write that of two layers as a sum of paths. Which term corresponds to the pattern mechanism?
 >>> soluzione
 **One layer.** $X'=X+\alpha XW_VW_O$: with $\alpha$ fixed it is linear in $X$.
@@ -239,21 +239,21 @@ Remove from a network all the dense layers and the normalisations, and keep the 
 
 ## Did you get it? {#domande}
 
-::: domanda Who talks to whom
+::: domanda Exchange of information between positions
 In a block, which part carries information from one word to another?
 ( ) The dense layer. | It works on one row at a time, with the same weights for all.
 ( ) Normalisation. | Mean and deviation are calculated inside the row of a single place.
 (x) Attention. | It is the only one that combines rows of different places.
 :::
 
-::: domanda Picking up a pattern
+::: domanda Need for two layers
 Why are two layers needed to continue a pattern just seen?
 (x) Because the second looks for a note written by the first. | The note says which symbol sat before every place.
 ( ) Because a single layer has too few weights. | With any number of weights a single layer ignores who sits next to whom.
 ( ) Because the pattern appears twice. | The number of appearances has nothing to do with the number of layers.
 :::
 
-::: domanda Removing the shortcuts
+::: domanda Effect of the residual connections
 What would happen to a transformer of twelve blocks without shortcuts?
 ( ) Nothing: attention already looks everywhere. | It looks everywhere inside its own layer, and the gradient must cross them all.
 ( ) It would become a filter network. | Filters come from looking nearby with fixed weights, shortcuts have nothing to do with it.

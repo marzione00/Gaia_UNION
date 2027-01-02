@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il doppio del tempo ¦ Twice the time
+::: problema Effetto di un tempo maggiore ¦ Effect of more time
 Due squadre ricevono lo stesso calcolatore. La prima può usarlo per $n^2$ passi, la seconda per $n^3$. Esiste un problema che la seconda risolve e la prima **mai**, con nessun programma, nemmeno uno che sarà inventato fra cent'anni? Sembra ovvio di sì. Ma come si dimostra una cosa su tutti i programmi futuri?
 @ Two teams receive the same computer. The first can use it for $n^2$ steps, the second for $n^3$. Is there a problem that the second solves and the first **never**, with no program, not even one that will be invented a hundred years from now? It seems obvious that there is. But how do you prove something about all future programs?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The problem he builds is artificial. To attribute the same difficulty to a natural problem reductions are needed.
 
 # esperimento
-::: previsione Un confine sicuro ¦ A certain border
+::: previsione Separazioni dimostrate ¦ Proved separations
 Quale di queste differenze è stata dimostrata?
 @ Which of these differences has been proved?
 ( ) $P\ne NP$.
@@ -96,7 +96,7 @@ Ecco che cosa si sa, e che cosa no.
 @ | $P=PSPACE$? | open; thought not |
 | $L=P$? | aperta; si pensa di no |
 @ | $L=P$? | open; thought not |
-::: approfondimento Perché è così difficile dimostrare P diverso da NP ¦ Why it is so hard to prove P different from NP
+::: approfondimento Relativizzazione ¦ Relativisation
 Si può provare a usare la diagonale. Nel $1975$ Theodore Baker, John Gill e Robert Solovay mostrarono perché da sola fallisce. Immaginarono di dare a tutti i calcolatori un **oracolo**, cioè una scatola che risponde in un passo a un certo tipo di domande. La diagonale funziona identica con qualunque oracolo. Eppure esiste un oracolo con cui P e NP diventano uguali, e un altro con cui diventano diverse. Un ragionamento che vale in entrambi i mondi è cieco proprio su questa domanda. Vent'anni dopo Alexander Razborov e Steven Rudich trovarono un secondo ostacolo per un'intera famiglia di metodi sui circuiti. Sapere **quali strade sono chiuse** è una delle parti più istruttive di questa storia.
 @ One can try to use the diagonal. In $1975$ Theodore Baker, John Gill and Robert Solovay showed why on its own it fails. They imagined giving all computers an **oracle**, that is a box that answers a certain kind of question in one step. The diagonal works identically with any oracle. And yet there is an oracle with which P and NP become equal, and another with which they become different. An argument that holds in both worlds is blind to precisely this question. Twenty years later Alexander Razborov and Steven Rudich found a second obstacle for a whole family of methods on circuits. Knowing **which roads are closed** is one of the most instructive parts of this story.
 :::
@@ -114,7 +114,7 @@ $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo
 @ **Teorema di Savitch.** The situations of a machine with $s$ cells are at most $2^{cs}$, and accepting means being able to go from the initial situation to one that accepts, in at most $2^{cs}$ steps. We define $\text{goes}(a,b,k)$: "from $a$ we reach $b$ in at most $2^k$ steps". For $k=0$ we look at the table. Otherwise we try all the half-way points $m$, one at a time, asking $\text{goes}(a,m,k-1)$ and then, reusing the memory, $\text{goes}(m,b,k-1)$. The depth is $cs$, and at every level we remember three situations, each about $s$ long: in all a number of cells proportional to $s^2$. $\square$
 
 # esempi
-::: esempio Dedurre un salto ¦ Deducing a jump
+::: esempio Separazioni dedotte dalla gerarchia ¦ Separations inferred from the hierarchy
 **Che cosa si sa.** $L\subseteq P\subseteq NP\subseteq PSPACE$, e $L\ne PSPACE$.
 @ **What is known.** $L\subseteq P\subseteq NP\subseteq PSPACE$, and $L\ne PSPACE$.
 **La deduzione.** Se le tre inclusioni fossero tutte uguaglianze, si avrebbe $L=PSPACE$, che è falso. Quindi **almeno una** delle tre è stretta.
@@ -122,7 +122,7 @@ $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo
 **Che cosa resta aperto.** Quale. Il candidato favorito di quasi tutti è: tutte e tre.
 @ **What remains open.** Which one. Almost everybody's favourite candidate is: all three.
 :::
-::: esempio Un gioco difficile per davvero ¦ A game that is truly hard
+::: esempio Problema completo per EXP ¦ EXP-complete problem
 **La domanda.** Esiste un problema **naturale** di cui si sappia con certezza che sta fuori da P?
 @ **The question.** Is there a **natural** problem known for certain to lie outside P?
 **Il candidato.** Gli scacchi su una scacchiera $n\times n$: data una posizione, chi vince? Nel $1981$ Aviezri Fraenkel e David Lichtenstein dimostrarono che è EXP-completo, cioè che ogni problema di EXP vi si riduce in tempo polinomiale.
@@ -130,7 +130,7 @@ $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo
 **La conclusione.** Se stesse in P, tutto EXP starebbe in P, contro il teorema. Per gli scacchi ingranditi, quindi, un metodo polinomiale è impossibile, senza bisogno di congetture. Per il problema dei giri o per 3-SAT una frase così nessuno sa ancora scriverla.
 @ **The conclusion.** If it were in P, all of EXP would be in P, against the theorem. For enlarged chess, then, a polynomial method is impossible, with no need for conjectures. For the tour problem or for 3-SAT nobody yet knows how to write such a sentence.
 :::
-::: esempio Un labirinto con pochi segnalibri ¦ A maze with few bookmarks
+::: esempio Raggiungibilità in poco spazio ¦ Reachability in little space
 **Il problema.** In un grafo orientato con un milione di nodi si può andare da $a$ a $b$?
 @ **The problem.** In a directed graph with a million nodes, can we go from $a$ to $b$?
 **Con la visita in ampiezza.** Si segnano i nodi già visti: un milione di bit, e pochi secondi.
@@ -187,21 +187,21 @@ Con sedici nodi il metodo di Savitch chiede perfino più memoria della visita. I
 @ With sixteen nodes the method of Savitch even asks for more memory than the search. The advantage comes with large numbers, and it is a difference of **growth**.
 
 # errori
-::: errore Leggere un'inclusione come una differenza ¦ Reading an inclusion as a difference
+::: errore Inclusione letta come inclusione stretta ¦ Inclusion read as strict inclusion
 $P\subseteq NP$ è un teorema facile, e lascia aperta la possibilità che siano uguali. La differenza si scrive $\subsetneq$, e per molti confini della mappa nessuno sa metterla.
 @ $P\subseteq NP$ is an easy theorem, and leaves open the possibility that they are equal. The difference is written $\subsetneq$, and for many borders of the map nobody knows how to put it there.
 :::
-::: errore Usare Savitch per il tempo ¦ Using Savitch for time
+::: errore Teorema di Savitch applicato al tempo ¦ Savitch's theorem applied to time
 Il teorema dice che indovinare fa risparmiare poca **memoria**. La seconda metà della strada riusa le caselle della prima; per il tempo questo è impossibile, e infatti il tempo del metodo esplode.
 @ The theorem says that guessing saves little **memory**. The second half of the road reuses the cells of the first; for time this is impossible, and in fact the time of the method explodes.
 :::
-::: errore Dire «EXP è difficile, quindi P è diversa da NP» ¦ Saying "EXP is hard, so P differs from NP"
+::: errore Separazione di P e NP dedotta da EXP ¦ Separation of P and NP inferred from EXP
 Il salto fra P ed EXP potrebbe stare tutto fra NP e PSPACE, o fra PSPACE ed EXP. Sapere che una scala sale non dice quale gradino sia alto.
 @ The jump between P and EXP could lie entirely between NP and PSPACE, or between PSPACE and EXP. Knowing that a staircase goes up does not say which step is high.
 :::
 
 # esercizi
-::: esercizio Conseguenze sulla mappa ¦ Consequences on the map [base]
+::: esercizio Conseguenze di $P=PSPACE$ ¦ Consequences of $P=PSPACE$ [base]
 Supponi che domani si dimostri $P=PSPACE$. Quali altre classi coincidono con P? Quale differenza resta certa?
 @ Suppose that tomorrow $P=PSPACE$ is proved. Which other classes coincide with P? Which difference remains certain?
 >>> soluzione
@@ -211,7 +211,7 @@ Supponi che domani si dimostri $P=PSPACE$. Quali altre classi coincidono con P? 
 **Resta certo.** $P\ne EXP$, quindi anche $PSPACE\ne EXP$. E $L\ne PSPACE$ darebbe $L\ne P$.
 @ **What remains certain.** $P\ne EXP$, hence also $PSPACE\ne EXP$. And $L\ne PSPACE$ would give $L\ne P$.
 :::
-::: esercizio Quando l'esponenziale vince ¦ When the exponential wins [base]
+::: esercizio Confronto fra polinomio ed esponenziale ¦ Comparison of polynomial and exponential [base]
 Trova il più piccolo $n_0$ tale che $n^{10}<2^n$ per ogni $n\ge n_0$. Suggerimento: confronta $10\log_2n$ con $n$.
 @ Find the smallest $n_0$ such that $n^{10}<2^n$ for every $n\ge n_0$. Hint: compare $10\log_2n$ with $n$.
 >>> soluzione
@@ -221,7 +221,7 @@ Trova il più piccolo $n_0$ tale che $n^{10}<2^n$ per ogni $n\ge n_0$. Suggerime
 **Le prove.** Per $n=58$: $58{,}58>58$. Per $n=59$: $58{,}83<59$. Da lì in poi $n$ cresce più in fretta di $10\log_2n$: $n_0=59$.
 @ **The trials.** For $n=58$: $58.58>58$. For $n=59$: $58.83<59$. From there on $n$ grows faster than $10\log_2n$: $n_0=59$.
 :::
-::: esercizio Metà strada, a mano ¦ Half-way, by hand [medio]
+::: esercizio Esecuzione del metodo di Savitch ¦ Execution of Savitch's method [medio]
 Nel grafo $1\to2\to3\to4\to5$ calcola $\text{va}(1,5,2)$. Quali punti di mezzo hanno successo a ogni livello? Quante situazioni si ricordano nel momento peggiore?
 @ In the graph $1\to2\to3\to4\to5$ compute $\text{goes}(1,5,2)$. Which half-way points succeed at every level? How many situations are remembered at the worst moment?
 >>> soluzione
@@ -234,7 +234,7 @@ Nel grafo $1\to2\to3\to4\to5$ calcola $\text{va}(1,5,2)$. Quali punti di mezzo h
 **La memoria.** Tre livelli aperti ($k=2,1,0$): al più $(1,5)$ con $m=3$, poi una coppia con il suo $m$, poi l'ultima coppia. Mai entrambe le metà insieme.
 @ **The memory.** Three open levels ($k=2,1,0$): at most $(1,5)$ with $m=3$, then a pair with its $m$, then the last pair. Never both halves together.
 :::
-::: esercizio Un'altra strada verso P diverso da NP ¦ Another road to P different from NP [medio]
+::: esercizio Relazione fra NP e coNP ¦ Relation between NP and coNP [medio]
 coNP raccoglie i problemi in cui è il **no** ad avere un certificato breve. Dimostra che, se $NP\ne coNP$, allora $P\ne NP$.
 @ coNP gathers the problems in which it is the **no** that has a short certificate. Prove that, if $NP\ne coNP$, then $P\ne NP$.
 >>> soluzione
@@ -244,7 +244,7 @@ coNP raccoglie i problemi in cui è il **no** ad avere un certificato breve. Dim
 **Il contrario.** Se fosse $P=NP$, anche NP sarebbe simmetrica, cioè $NP=coNP$. Letta al contrario, è la tesi. $\square$
 @ **The converse.** If $P=NP$, NP too would be symmetric, that is $NP=coNP$. Read backwards, it is the claim. $\square$
 :::
-::: esercizio Allungare gli ingressi ¦ Lengthening the inputs [avanzato]
+::: esercizio Argomento di riempimento ¦ Padding argument [avanzato]
 Sia NEXP la classe con certificati e controllo in tempo $2^{n^c}$. Dimostra che, se $P=NP$, allora $EXP=NEXP$. Suggerimento: aggiungi all'ingresso $2^{n^c}$ zeri.
 @ Let NEXP be the class with certificates and checking in time $2^{n^c}$. Prove that, if $P=NP$, then $EXP=NEXP$. Hint: add $2^{n^c}$ zeros to the input.
 >>> soluzione
@@ -259,7 +259,7 @@ Sia NEXP la classe con certificati e controllo in tempo $2^{n^c}$. Dimostra che,
 :::
 
 # domande
-::: domanda Perché serve più tempo ¦ Why more time is needed
+::: domanda Costo della simulazione diagonale ¦ Cost of the diagonal simulation
 Nella dimostrazione di $P\ne EXP$, perché $D$ ha bisogno di un tempo più grande di quello dei programmi che contraddice?
 @ In the proof of $P\ne EXP$, why does $D$ need a time larger than that of the programs it contradicts?
 ( ) Perché deve provare tutti i certificati. | Qui certificati non ce ne sono.
@@ -269,7 +269,7 @@ Nella dimostrazione di $P\ne EXP$, perché $D$ ha bisogno di un tempo più grand
 ( ) Perché il suo codice è più lungo. | La lunghezza del codice conta poco.
 @ Because its code is longer. | The length of the code matters little.
 :::
-::: domanda Almeno una ¦ At least one
+::: domanda Conseguenze della separazione di P ed EXP ¦ Consequences of the separation of P and EXP
 Da $P\ne EXP$ e dalle inclusioni segue che
 @ From $P\ne EXP$ and the inclusions it follows that
 ( ) $PSPACE\ne EXP$. | È possibile, e resta da dimostrare.
@@ -279,7 +279,7 @@ Da $P\ne EXP$ e dalle inclusioni segue che
 ( ) $P\ne NP$. | Il salto potrebbe trovarsi più in alto.
 @ $P\ne NP$. | The jump could be higher up.
 :::
-::: domanda Il segreto di Savitch ¦ Savitch's secret
+::: domanda Risparmio di memoria nel metodo di Savitch ¦ Memory saving in Savitch's method
 Perché il metodo di Savitch usa poca memoria?
 @ Why does Savitch's method use little memory?
 (x) Perché le due metà del cammino si controllano una dopo l'altra, nelle stesse caselle. | A ogni livello si aggiunge soltanto il punto di mezzo.

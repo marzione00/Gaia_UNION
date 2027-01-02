@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema I denti delle cavie
+::: problema Esperimento a due fattori
 Sessanta cavie ricevono vitamina C, come succo d'arancia oppure come vitamina pura, a tre dosi. Alla fine si misura la lunghezza delle cellule che fanno crescere i denti. Il succo è migliore della vitamina pura? Alle dosi basse di oltre cinque unità, alla dose alta di niente. La domanda «è migliore?» ha due risposte diverse. Come se ne accorge un'analisi?
 :::
 
@@ -31,7 +31,7 @@ L'immagine ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Leggere due spezzate
+::: previsione Grafico di interazione
 Si disegna la crescita media per dose, una spezzata per il succo e una per la vitamina pura. Che aspetto ha il disegno se i due fattori sono indipendenti nei loro effetti?
 ( ) Le due spezzate si incrociano.
 (x) Le due spezzate sono parallele.
@@ -78,7 +78,7 @@ $$\parte{a}{\bar y_{1j}}-\parte{v}{\bar y_{2j}}=\parte{d}{5{,}3},\ \parte{d}{5{,
 
 **L'ordine di lettura.** Si guarda prima l'interazione. Se c'è, gli effetti principali sono medie di cose diverse, e si raccontano gli effetti a ogni livello: il succo conviene fino a un milligrammo, oltre è indifferente.
 
-::: approfondimento Una domanda alla volta?
+::: approfondimento Disegni fattoriali
 La vecchia regola del laboratorio diceva di cambiare una cosa sola per volta. Nel $1926$ Fisher la rovesciò: la natura, scrisse, risponde meglio a un questionario ben costruito che a una domanda isolata, e spesso si rifiuta di rispondere a una finché non se ne pone un'altra. Provare insieme tutte le combinazioni dei fattori ha due vantaggi. Ogni osservazione serve a stimare tutti gli effetti, quindi se ne sprecano meno. E soltanto così si vedono le interazioni, che chi cambia una cosa per volta incontra di solito più tardi, in produzione o in corsia.
 :::
 
@@ -94,7 +94,7 @@ I tre termini, visti come vettori, sono perpendicolari: il primo dipende solo da
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quali piante sono diverse
+::: esempio Confronti a coppie con la correzione di Holm
 Per i tre gruppi di piante $QM_d=0{,}389$ con $27$ gradi e dieci piante per gruppo. Confrontare le coppie con la correzione di Holm.
 
 **L'errore.** $\sqrt{\tfrac{2\cdot 0{,}389}{10}}\approx 0{,}279$ per ogni coppia.
@@ -106,7 +106,7 @@ Per i tre gruppi di piante $QM_d=0{,}389$ con $27$ gradi e dieci piante per grup
 **La lettura.** I due trattamenti differiscono fra loro. Che uno dei due differisca dal controllo resta da dimostrare: una situazione strana solo in apparenza, perché il controllo sta in mezzo.
 :::
 
-::: esempio Tre farine, quattro forni
+::: esempio Analisi di un disegno a blocchi
 Altezza del pane in centimetri, dati costruiti. Forno $1$: $9{,}1;\ 10{,}2;\ 11{,}0$. Forno $2$: $7{,}3;\ 8{,}1;\ 9{,}3$. Forno $3$: $11{,}8;\ 12{,}6;\ 13{,}9$. Forno $4$: $8{,}2;\ 9{,}6;\ 10{,}1$. La farina conta?
 
 **Ignorando i forni.** Farine $7{,}8$ con $2$ gradi, resto $33{,}9$ con $9$: $F\approx 1{,}0$. Nessun indizio.
@@ -139,21 +139,21 @@ con i forni F = 102.5
 
 ## Gli errori tipici {#errori}
 
-::: errore Parlare di effetto medio quando c'è interazione
+::: errore Effetto medio in presenza di interazione
 «Il succo dà in media $3{,}7$ unità in più.» È la media di $5{,}3$, $5{,}9$ e $-0{,}1$, e nessuna cavia l'ha vista. Si descrive l'effetto a ogni dose.
 :::
 
-::: errore Dedurre un'interazione da due test separati
+::: errore Interazione dedotta da test separati
 «Nelle femmine l'effetto è significativo, nei maschi no, quindi dipende dal sesso.» I due effetti possono essere quasi uguali, con $p$ ai due lati della soglia. L'interazione va misurata direttamente, con il proprio errore.
 :::
 
-::: errore Dimenticare i blocchi nell'analisi
+::: errore Blocchi omessi dall'analisi
 Se le prove sono state organizzate per giorno, il giorno va nella tavola. Lasciarlo fuori gonfia il resto e butta la fatica fatta per organizzarle.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Parallele o no [base]
+::: esercizio Riconoscimento di un'interazione [base]
 Due tabelle di medie, con fertilizzante in riga e irrigazione in colonna. A: $10,14$ e $12,16$. B: $10,14$ e $12,20$. Calcola in entrambe l'interazione come differenza fra le due differenze di riga.
 >>> soluzione
 **A.** $(16-12)-(14-10)=0$: gli effetti si sommano, $4$ per l'acqua e $2$ per il fertilizzante.
@@ -161,7 +161,7 @@ Due tabelle di medie, con fertilizzante in riga e irrigazione in colonna. A: $10
 **B.** $(20-12)-(14-10)=4$: con il fertilizzante l'acqua rende il doppio.
 :::
 
-::: esercizio Quante coppie [base]
+::: esercizio Numero di confronti e soglie [base]
 Con quattro gruppi quante coppie si confrontano? Quali soglie usa Holm per il più piccolo e per il secondo valore $p$, con $\alpha=0{,}05$? Se interessa soltanto il confronto di tre trattamenti con il controllo, che cosa cambia?
 >>> soluzione
 **Le coppie.** Sei. Le soglie: $\tfrac{0{,}05}6\approx 0{,}0083$ e $\tfrac{0{,}05}5=0{,}010$.
@@ -169,7 +169,7 @@ Con quattro gruppi quante coppie si confrontano? Quali soglie usa Holm per il pi
 **Il controllo.** I confronti sono tre, decisi prima: si parte da $0{,}0167$. Chiedere meno rende le risposte più facili.
 :::
 
-::: esercizio Una tavola a due fattori [medio]
+::: esercizio Tavola della varianza a due fattori [medio]
 Caselle con tre dati ognuna: $8,10,12$; $11,13,15$ nella prima riga, $9,11,13$; $20,22,24$ nella seconda. Calcola le medie, le somme per righe, colonne, interazione e resto, e i tre rapporti $F$.
 >>> soluzione
 **Le medie.** Caselle $10,13,11,22$; righe $11{,}5$ e $16{,}5$; colonne $10{,}5$ e $17{,}5$; generale $14$.
@@ -181,7 +181,7 @@ Caselle con tre dati ognuna: $8,10,12$; $11,13,15$ nella prima riga, $9,11,13$; 
 **I rapporti.** $18{,}75$; $36{,}75$; $12$. Tutti oltre la soglia $5{,}32$. L'effetto delle righe viene quasi tutto dalla seconda colonna: $1$ nella prima, $9$ nella seconda.
 :::
 
-::: esercizio Quanto valgono i forni [medio]
+::: esercizio Efficienza dei blocchi [medio]
 Nell'esempio del pane il quadrato medio del resto è $0{,}038$ con i blocchi e $3{,}77$ senza. Quante cotture per farina servirebbero, senza blocchi, per la stessa precisione di quattro forni?
 >>> soluzione
 **La precisione.** L'errore di una media è $\sqrt{\tfrac{QM}n}$: serve $\tfrac{3{,}77}n=\tfrac{0{,}038}4$.
@@ -189,7 +189,7 @@ Nell'esempio del pane il quadrato medio del resto è $0{,}038$ con i blocchi e $
 **Il numero.** $n\approx 397$. I dati sono costruiti per essere estremi, e il principio è quello: organizzare bene sostituisce centinaia di prove.
 :::
 
-::: esercizio Un confronto su misura [avanzato]
+::: esercizio Contrasti lineari [avanzato]
 Un **contrasto** è $L=\sum c_i\bar y_i$ con $\sum c_i=0$. Trova la sua varianza con $n$ dati per gruppo. Per le piante calcola il contrasto fra controllo, $5{,}03$, e la media dei due trattamenti, $4{,}66$ e $5{,}53$, con il suo $t$. Che cosa ne concludi?
 >>> soluzione
 **La varianza.** $\tfrac{\sigma^2}n\sum c_i^2$, perché le medie sono indipendenti.
@@ -201,21 +201,21 @@ Un **contrasto** è $L=\sum c_i\bar y_i$ con $\sum c_i=0$. Trova la sua varianza
 
 ## Hai capito? {#domande}
 
-::: domanda Linee che si incrociano
+::: domanda Interazione con effetti opposti
 Un farmaco abbassa la pressione nei giovani e la alza negli anziani, della stessa quantità. Che cosa mostra la tavola?
 ( ) Niente: gli effetti si cancellano. | Si cancellano nella media, e l'interazione li conserva.
 ( ) Un forte effetto del farmaco. | In media sui due gruppi l'effetto è zero.
 (x) Nessun effetto principale del farmaco e una forte interazione. | Chi guardasse soltanto la media lo direbbe inutile.
 :::
 
-::: domanda A che cosa serve un blocco
+::: domanda Vantaggio dei blocchi
 Quale vantaggio porta provare ogni trattamento in ogni giorno di lavoro?
 ( ) Raddoppia i dati. | Il numero resta lo stesso; cambia la loro disposizione.
 ( ) Permette di fare a meno del sorteggio. | L'ordine dentro il giorno va comunque sorteggiato.
 (x) Le differenze fra giorni escono dal resto, e il confronto fra trattamenti diventa più preciso. | Il giorno influisce ugualmente su tutti.
 :::
 
-::: domanda Il caso delle dosi
+::: domanda Raccomandazione condizionata alla dose
 Nell'esperimento sui denti, che cosa si può raccomandare?
 ( ) Sempre il succo: il suo effetto medio è significativo. | Alla dose alta la differenza è nulla.
 ( ) Una sostanza qualsiasi: gli effetti si compensano. | Alle dosi basse la differenza è di oltre cinque unità.

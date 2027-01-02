@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il conto alla romana ¦ Splitting the bill
+::: problema Somma di un sottoinsieme ¦ Subset sum
 Hai in tasca otto scontrini: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euro. Ne devi scegliere alcuni che facciano **esattamente** $150$. Provaci: ci vuole un po'. Ora qualcuno ti dice «$14+23+45+68$». Fai la somma: $150$. Due secondi. Con otto scontrini anche la ricerca finisce presto. Con sessanta, controllare una risposta richiede sempre pochi secondi. E trovarla?
 @ You have eight receipts in your pocket: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euros. You must choose some that make **exactly** $150$. Try: it takes a while. Now someone tells you "$14+23+45+68$". You do the sum: $150$. Two seconds. With eight receipts the search too ends soon. With sixty, checking an answer still takes a few seconds. And finding it?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ If the door is walled up, no key proves it to you. A certificate convinces when the answer is **yes**; for no there may be no short proof at all.
 
 # esperimento
-::: previsione Sessanta scontrini ¦ Sixty receipts
+::: previsione Crescita del numero di scelte ¦ Growth of the number of choices
 Con $8$ numeri le scelte possibili sono $256$. Un calcolatore ne prova un miliardo al secondo. Quanto impiega a provarle tutte con $60$ numeri?
 @ With $8$ numbers the possible choices are $256$. A computer tries a billion per second. How long does it take to try them all with $60$ numbers?
 ( ) Un minuto.
@@ -99,7 +99,7 @@ $$P\subseteq NP\subseteq EXP,$$
 dove $EXP$ raccoglie i problemi che si decidono in tempo $2^{p(n)}$, con $p$ un polinomio. Se la prima inclusione sia un'uguaglianza è ignoto.
 @ where $EXP$ gathers the problems decided in time $2^{p(n)}$, with $p$ a polynomial. Whether the first inclusion is an equality is unknown.
 :::
-::: approfondimento Una lettera ritrovata ¦ A letter found again
+::: approfondimento Lettera di Gödel a von Neumann ¦ Gödel's letter to von Neumann
 Il $20$ marzo $1956$ Kurt Gödel scrisse a John von Neumann, gravemente malato, una lettera di auguri con una domanda. Supponiamo che una macchina cerchi una dimostrazione lunga al più $n$ righe: di quanto si può migliorare la ricerca alla cieca? Se bastassero $n$, o $n^2$ passi, scriveva, il lavoro mentale di un matematico davanti a una domanda da sì o no potrebbe essere sostituito del tutto da una macchina. È il problema P e NP, con quindici anni di anticipo. La lettera restò fra le carte e fu riscoperta alla fine degli anni Ottanta. Nel frattempo Stephen Cook, nel $1971$, e Leonid Levin, a Mosca, avevano posto la stessa domanda. Dal $2000$ la fondazione Clay offre un milione di dollari a chi risponde, in un senso o nell'altro.
 @ On $20$ March $1956$ Kurt Gödel wrote to John von Neumann, gravely ill, a letter of good wishes with a question. Suppose that a machine looks for a proof at most $n$ lines long: how much can blind search be improved? If $n$, or $n^2$ steps were enough, he wrote, the mental work of a mathematician faced with a yes or no question could be completely replaced by a machine. It is the P and NP problem, fifteen years early. The letter stayed among the papers and was rediscovered at the end of the nineteen-eighties. In the meantime Stephen Cook, in $1971$, and Leonid Levin, in Moscow, had asked the same question. Since $2000$ the Clay foundation has offered a million dollars to whoever answers, one way or the other.
 :::
@@ -113,7 +113,7 @@ Il $20$ marzo $1956$ Kurt Gödel scrisse a John von Neumann, gravemente malato, 
 @ **Why polynomials.** If a polynomial algorithm calls another a polynomial number of times, the result is still polynomial: $n^a$ steps on data $n^b$ long are $n^{ab}$. And [passing](unit:macchine-di-turing-2) from one kind of computer to another the time changes at most by a power. The class P stays the same whatever machine we choose: it is a property of the problem.
 
 # esempi
-::: esempio Scrivere un verificatore ¦ Writing a verifier
+::: esempio Verificatore per la colorazione di un grafo ¦ Verifier for graph colouring
 **Il problema.** Dato un grafo, si possono colorare i nodi con tre colori in modo che i vicini siano diversi?
 @ **The problem.** Given a graph, can the nodes be coloured with three colours so that neighbours differ?
 **Il certificato.** Un colore per nodo: $n$ simboli.
@@ -167,21 +167,21 @@ A ogni riga ci sono due scontrini in più: controllare costa un'addizione in pi�
 @ At every row there are two more receipts: checking costs one more addition, finding costs, on average, almost **five times** as much.
 
 # errori
-::: errore «NP vuol dire non polinomiale» ¦ "NP means non-polynomial"
+::: errore Significato errato della sigla NP ¦ Wrong meaning of the acronym NP
 Vuol dire non deterministico polinomiale. Tutti i problemi di P stanno in NP. Se esistano problemi in NP fuori da P è proprio la domanda aperta.
 @ It means non-deterministic polynomial. All the problems of P are in NP. Whether there are problems in NP outside P is precisely the open question.
 :::
-::: errore Dare un certificato per il no ¦ Giving a certificate for the no
+::: errore Certificato per una risposta negativa ¦ Certificate for a negative answer
 «Questi numeri **non** fanno $100$» ha la stessa forma della domanda, e nessun esempio basta a dimostrarlo. I problemi con un certificato breve per il no formano un'altra classe, **coNP**. Se le due coincidano è ignoto.
 @ "These numbers do **not** make $100$" has the same form as the question, and no example is enough to prove it. The problems with a short certificate for no form another class, **coNP**. Whether the two coincide is unknown.
 :::
-::: errore Contare il valore al posto della lunghezza ¦ Counting the value instead of the length
+::: errore Valore di un numero e lunghezza dell'ingresso ¦ Value of a number and input length
 La lunghezza di un numero $N$ è il numero delle sue cifre, circa $\log_2N$ bit. Un algoritmo che fa $N$ passi è **esponenziale** nella lunghezza dell'ingresso.
 @ The length of a number $N$ is the number of its digits, about $\log_2N$ bits. An algorithm that takes $N$ steps is **exponential** in the length of the input.
 :::
 
 # esercizi
-::: esercizio Trovare il certificato ¦ Finding the certificate [base]
+::: esercizio Certificati per quattro problemi ¦ Certificates for four problems [base]
 Per ciascun problema proponi un certificato e il controllo: (a) $n$ è il prodotto di due numeri maggiori di $1$; (b) in una classe ci sono cinque persone che si conoscono tutte; (c) un testo contiene la parola `gaia`.
 @ For each problem propose a certificate and the check: (a) $n$ is the product of two numbers greater than $1$; (b) in a class there are five people who all know one another; (c) a text contains the word `gaia`.
 >>> soluzione
@@ -194,7 +194,7 @@ Per ciascun problema proponi un certificato e il controllo: (a) $n$ è il prodot
 **(c)** La posizione. Qui il certificato è superfluo: cercare la parola è già veloce, e il problema sta in P.
 @ **(c)** The position. Here the certificate is superfluous: looking for the word is already fast, and the problem is in P.
 :::
-::: esercizio Quanto si guadagna con una macchina migliore ¦ How much is gained with a better machine [base]
+::: esercizio Effetto di una macchina più veloce ¦ Effect of a faster machine [base]
 Con un algoritmo da $2^n$ passi, in un'ora si risolvono problemi con $n=50$. Con un calcolatore $1000$ volte più veloce, a quale $n$ si arriva? E con un algoritmo da $n^2$ passi, partendo da $n=50\,000$?
 @ With an algorithm of $2^n$ steps, in an hour we solve problems with $n=50$. With a computer $1000$ times faster, which $n$ do we reach? And with an algorithm of $n^2$ steps, starting from $n=50\,000$?
 >>> soluzione
@@ -204,7 +204,7 @@ Con un algoritmo da $2^n$ passi, in un'ora si risolvono problemi con $n=50$. Con
 **Quadratico.** $n^2=1000\cdot50\,000^2$: $n=50\,000\sqrt{1000}\approx1{,}58$ milioni. Trentadue volte tanto.
 @ **Quadratic.** $n^2=1000\cdot50\,000^2$: $n=50\,000\sqrt{1000}\approx1.58$ million. Thirty-two times as much.
 :::
-::: esercizio Dal sì alla soluzione ¦ From the yes to the solution [medio]
+::: esercizio Ricerca ricondotta alla decisione ¦ Search reduced to decision [medio]
 Una funzione magica $S(\text{numeri},T)$ risponde soltanto sì o no: esiste una scelta che fa $T$? Usala per **trovare** la scelta con al più $n+1$ domande.
 @ A magic function $S(\text{numbers},T)$ answers only yes or no: is there a choice that makes $T$? Use it to **find** the choice with at most $n+1$ questions.
 >>> soluzione
@@ -217,7 +217,7 @@ Una funzione magica $S(\text{numeri},T)$ risponde soltanto sì o no: esiste una 
 **La morale.** Decidere e trovare hanno, qui, la stessa difficoltà a meno di un fattore $n$. È per questo che si può studiare la sola domanda da sì o no.
 @ **The moral.** Deciding and finding have, here, the same difficulty up to a factor $n$. This is why we can study only the yes or no question.
 :::
-::: esercizio Il doppio certificato ¦ The double certificate [medio]
+::: esercizio Divisori limitati in NP e coNP ¦ Bounded divisors in NP and coNP [medio]
 Mostra che «il numero $N$ ha un divisore $d$ con $1<d\le k$» sta sia in NP sia in coNP. Suggerimento: per il no serve la scomposizione in fattori primi, e dal $2002$ sappiamo controllare in tempo polinomiale che un numero è primo.
 @ Show that "the number $N$ has a divisor $d$ with $1<d\le k$" is both in NP and in coNP. Hint: for no we need the factorisation into primes, and since $2002$ we can check in polynomial time that a number is prime.
 >>> soluzione
@@ -230,7 +230,7 @@ Mostra che «il numero $N$ ha un divisore $d$ con $1<d\le k$» sta sia in NP sia
 **Che cosa se ne ricava.** Scomporre in fattori è difficile per quanto si sa, e ha certificati brevi per entrambe le risposte: è un indizio che stia in una zona intermedia, fuori dai problemi più difficili di NP.
 @ **What follows.** Factoring is hard as far as we know, and has short certificates for both answers: it is a clue that it lies in an intermediate zone, outside the hardest problems of NP.
 :::
-::: esercizio Se P fosse uguale a NP ¦ If P were equal to NP [avanzato]
+::: esercizio Conseguenze di $P=NP$ ¦ Consequences of $P=NP$ [avanzato]
 Supponi $P=NP$. Dimostra che allora anche questo problema sarebbe in P: «esistono valori di $x_1,\dots,x_n$ tali che **per ogni** valore di $y_1,\dots,y_n$ la formula $\varphi(x,y)$ è vera?».
 @ Suppose $P=NP$. Prove that then this problem too would be in P: "are there values of $x_1,\dots,x_n$ such that **for every** value of $y_1,\dots,y_n$ the formula $\varphi(x,y)$ is true?".
 >>> soluzione
@@ -245,7 +245,7 @@ Supponi $P=NP$. Dimostra che allora anche questo problema sarebbe in P: «esisto
 :::
 
 # domande
-::: domanda Che cosa vuol dire stare in NP ¦ What being in NP means
+::: domanda Significato dell'appartenenza a NP ¦ Meaning of membership in NP
 Un problema sta in NP. Che cosa sappiamo con certezza?
 @ A problem is in NP. What do we know for certain?
 ( ) Che ogni no ha una prova breve. | Questo riguarda coNP.
@@ -255,7 +255,7 @@ Un problema sta in NP. Che cosa sappiamo con certezza?
 ( ) Che nessun algoritmo veloce lo risolve. | Anche i problemi di P stanno in NP.
 @ That no fast algorithm solves it. | The problems of P are in NP too.
 :::
-::: domanda Il certificato sbagliato ¦ The wrong certificate
+::: domanda Certificato non valido ¦ Invalid certificate
 Il verificatore riceve gli scontrini, il totale e una scelta che **non** fa il totale. Risponde no. Che cosa si conclude?
 @ The verifier receives the receipts, the total and a choice that does **not** make the total. It answers no. What do we conclude?
 ( ) Che nessuna scelta funziona. | Quella non funziona; altre potrebbero.
@@ -265,7 +265,7 @@ Il verificatore riceve gli scontrini, il totale e una scelta che **non** fa il t
 (x) Soltanto che quel certificato è sbagliato. | Per il sì ne basta uno buono, per il no servirebbe escluderli tutti.
 @ Only that that certificate is wrong. | For yes one good one is enough, for no all of them would have to be excluded.
 :::
-::: domanda Perché i polinomi ¦ Why polynomials
+::: domanda Motivazione del tempo polinomiale ¦ Rationale of polynomial time
 Perché si sceglie il tempo polinomiale come confine di «trattabile»?
 @ Why is polynomial time chosen as the boundary of "tractable"?
 (x) Perché regge quando si combinano algoritmi e quando si cambia macchina. | Polinomi composti con polinomi danno polinomi.

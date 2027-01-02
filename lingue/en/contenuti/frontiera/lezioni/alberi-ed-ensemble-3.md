@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A hundred unstable trees
+::: problema Aggregation of unstable trees
 A tree changes its face as soon as a few data change. It looks like a defect without remedy. What if instead of one tree you grew a hundred, each on slightly different data, and had them vote?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Less choice, better result?
+::: previsione Random selection of the variables
 Every tree grows on a hundred points drawn again at random. At every cut it may choose between the two available measurements, or must use one drawn at random. In which case does the vote of a hundred trees err less?
 ( ) When it can choose: every tree is better.
 (x) When the measurement is drawn at random: every tree is a little worse, and they are more different.
@@ -80,7 +80,7 @@ Here $\sigma^2$ is the variance of one tree and $\rho$ the correlation between t
 | readable | yes | hardly |
 | choices to make | how much to prune | $m$, and enough trees |
 
-::: approfondimento Vox populi
+::: approfondimento Galton and collective judgement
 In $1907$ Francis Galton studied the tickets of a competition at the cattle fair in Plymouth: $787$ people had looked at an ox and estimated how much it would weigh once slaughtered. The middle estimate was $1207$ pounds, the weight $1198$. Galton, sceptical about the judgement of ordinary people, was struck by it and wrote so. In $1996$ Leo Breiman made it a method for unstable models. The idea of drawing the measurements at random too came from Tin Kam Ho in $1995$, and in $2001$ Breiman joined the two in today's random forests.
 :::
 
@@ -100,7 +100,7 @@ We obtain it by expanding $(t_b-\bar t+\bar t-y)^2$, where the cross term vanish
 
 ## Worked examples {#esempi}
 
-::: esempio An independent jury
+::: esempio Majority of independent jurors
 Every juror errs with probability $0.3$, and on their own account. How often is the majority of $3$, of $11$, of $101$ wrong?
 
 **Three.** $3\cdot0.3^2\cdot0.7+0.3^3=0.216$.
@@ -110,7 +110,7 @@ Every juror errs with probability $0.3$, and on their own account. How often is 
 **The reading.** With independent jurors the error plummets. It is Condorcet's jury theorem, of $1785$. A forest falls much more slowly, because its trees resemble each other.
 :::
 
-::: esempio More trees or more different trees
+::: esempio Number of trees and correlation
 A tree has variance $1$ and the correlation is $0.5$. What is the variance with $10$, $100$, infinitely many trees? And if we lower the correlation to $0.3$ paying a variance of $1.1$, with $100$ trees?
 
 **With $\rho=0.5$.** $0.55$; $0.505$; $0.5$.
@@ -120,7 +120,7 @@ A tree has variance $1$ and the correlation is $0.5$. What is the variance with 
 **The reading.** Beyond a hundred trees we gain almost nothing. Diversity, instead, moves the floor.
 :::
 
-::: esempio Two estimates of the same error
+::: esempio Out-of-bag error
 In the laboratory, with a hundred trees and one measurement at random, the out-of-bag error is $9\%$ and that on the thousand new points $13.4\%$. Do they contradict each other?
 
 **The uncertainty.** The first comes from a hundred cases: the standard error is $\sqrt{\tfrac{0.09\cdot0.91}{100}}\approx 2.9$ points. The second from a thousand: about $1.1$.
@@ -157,21 +157,21 @@ Every juror, with probability $c$, repeats a common rumour instead of judging. T
 
 ## Common mistakes {#errori}
 
-::: errore Fearing too many trees
+::: errore Overfitting attributed to the number of trees
 Adding trees does not lead to learning by heart: the error settles. The limit is computing time. What may be too large are the individual trees, and the mean usually forgives it.
 :::
 
-::: errore Expecting a crowd from a hundred copies
+::: errore Aggregation of identical models
 A hundred models trained on the same data in the same way give the same answer. The gain comes from disagreement, so it must be provoked.
 :::
 
-::: errore Predicting outside the data
+::: errore Extrapolation with a forest
 A forest averages leaves, and every leaf is a mean of data seen. However far away we ask, the answer stays inside the range of the observed values.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three jurors [base]
+::: esercizio Error of three jurors [base]
 Three independent jurors each err with probability $0.2$. How often is the majority wrong? And if they err with probability $0.6$?
 >>> soluzione
 **Good ones.** $3\cdot0.04\cdot0.8+0.008=0.104$: about half.
@@ -179,7 +179,7 @@ Three independent jurors each err with probability $0.2$. How often is the major
 **Worse than a coin.** $3\cdot0.36\cdot0.4+0.216=0.648$: the vote amplifies incompetence too.
 :::
 
-::: esercizio Who judges whom [base]
+::: esercizio Trees that exclude a datum [base]
 A forest of $300$ trees grows on $1000$ cases. On average, how many different cases does a tree see? How many trees judge a case in the out-of-bag test?
 >>> soluzione
 **The cases.** $1000\,(1-0.999^{1000})\approx 632$.
@@ -187,7 +187,7 @@ A forest of $300$ trees grows on $1000$ cases. On average, how many different ca
 **The trees.** $300\cdot0.368\approx 110$.
 :::
 
-::: esercizio A bossy measurement [medio]
+::: esercizio Dominant variable and correlation [medio]
 Among $16$ measurements one is much more useful than the others. In bagging, from which question do almost all the trees begin? With $m=4$ measurements at random, in how many trees is the strong measurement available at the root? Why can it be a good thing?
 >>> soluzione
 **In bagging** almost all begin from the strong measurement: very similar trees, high $\rho$.
@@ -197,7 +197,7 @@ Among $16$ measurements one is much more useful than the others. In bagging, fro
 **The good.** The weak measurements can speak, and the errors resemble each other less. Lower down the strong measurement will have other chances.
 :::
 
-::: esercizio How many trees are enough [medio]
+::: esercizio Sufficient number of trees [medio]
 With $\rho=0.4$ and $\sigma^2=1$, how many trees are needed for the variance to exceed its limit by less than $5\%$? With which $\rho$ is the limit halved?
 >>> soluzione
 **The limit** is $0.4$. We need $\tfrac{0.6}B<0.05\cdot0.4=0.02$, that is $B>30$.
@@ -205,7 +205,7 @@ With $\rho=0.4$ and $\sigma^2=1$, how many trees are needed for the variance to 
 **Halving.** With $\rho=0.2$, if $\sigma^2$ stays the same: no number of trees would do it alone.
 :::
 
-::: esercizio The value of disagreement [avanzato]
+::: esercizio Decomposition into error and disagreement [avanzato]
 Three models predict $8$, $11$, $14$; the true value is $12$. Check that the squared error of the mean is the mean error minus the disagreement. Then show with an example that for the **vote** between classes a similar guarantee is missing.
 >>> soluzione
 **The individuals.** $16$, $1$, $4$: on average $7$. **The mean** is $11$, with error $1$.
@@ -217,21 +217,21 @@ Three models predict $8$, $11$, $14$; the true value is $12$. Check that the squ
 
 ## Did you get it? {#domande}
 
-::: domanda From a hundred to ten thousand trees
+::: domanda Effect of many more trees
 With a hundred trees the error has settled at $12\%$. What happens with ten thousand?
 ( ) It falls towards zero. | It would happen with independent errors, as in Condorcet's jury.
 (x) Almost nothing. | The common part of the errors, $\rho\sigma^2$, remains, plus the bias and the noise.
 ( ) It rises, because the model is a hundred times more complex. | The mean of trees settles: adding more changes less and less.
 :::
 
-::: domanda The strength of the vote
+::: domanda Share of votes and probability
 For a patient $51$ trees out of $100$ say “ill”. How do we read it?
 ( ) Ill, with the confidence of a majority vote. | There is a majority, and it is of a single vote.
 ( ) The forest is broken. | A split vote is information: the case lies near the border.
 (x) The case is uncertain, and the share of votes signals it. | As a score, $0.51$ is worth much more than the verdict alone.
 :::
 
-::: domanda Two twin columns
+::: domanda Importance of redundant variables
 Shuffling the column “height in cm” the error stays the same. In the data there is also “height in inches”. What do you conclude?
 ( ) Height is irrelevant. | The two columns cover for each other.
 ( ) Centimetres are worse than inches. | For a tree the two columns are identical.

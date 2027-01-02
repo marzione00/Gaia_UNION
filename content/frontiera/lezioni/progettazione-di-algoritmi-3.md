@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Guadagnare girando in tondo
+::: problema Arbitraggio fra valute
 Un euro si cambia in $1{,}10$ dollari, un dollaro in $150$ yen, uno yen in $0{,}0061$ euro. Moltiplicando, $1{,}10\cdot150\cdot0{,}0061=1{,}0065$: chi fa il giro torna con più denaro di prima. Con tre monete si vede a occhio. Le monete sono più di cento, i cambi migliaia, e i giri possibili più delle stelle della galassia. Come si trova, in un istante, un giro che guadagna?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti giri di correzioni
+::: previsione Numero di passate di Bellman e Ford
 Un grafo ha $6$ nodi e nessun ciclo di peso negativo. Guardando **tutti** gli archi a ogni giro, dopo quanti giri le distanze sono sicuramente giuste, nel caso peggiore?
 ( ) $1$.
 ( ) $3$.
@@ -76,7 +76,7 @@ $$\parte{f}{\max_{\text{flussi}}|f|}\;=\;\parte{t}{\min_{\text{tagli}}\;\sum_{u\
 Al terzo passo il flusso vale $9$ e nessun cammino in avanti ha posto. Quale arco viene percorso al contrario? Alla fine, quali archi formano la strozzatura?
 :::
 
-::: approfondimento La ferrovia e il segreto
+::: approfondimento Harris e Ross sulla rete ferroviaria sovietica
 Nel $1955$ due ricercatori americani, Harris e il generale Ross, scrissero un rapporto segreto sulla rete ferroviaria sovietica verso l'Europa orientale: quarantaquattro nodi, centocinque tratti, ciascuno con le tonnellate che poteva portare. Volevano sapere quanto poteva passare al massimo, e soprattutto quali tratti colpire per fermare tutto al minor costo. Trovarono una strozzatura di $163\,000$ tonnellate al giorno. Lester Ford e Delbert Fulkerson lavoravano nello stesso istituto, e da quel problema ricavarono il teorema: la quantità massima e la strozzatura minima sono lo stesso numero. Il rapporto fu reso pubblico nel $1999$. Oggi il teorema si usa per i trasporti, per assegnare turni, per separare una figura dallo sfondo in una fotografia, e per decidere quale squadra è già fuori da un campionato.
 :::
 
@@ -90,7 +90,7 @@ Nel $1955$ due ricercatori americani, Harris e il generale Ross, scrissero un ra
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto dura una costruzione
+::: esempio Cammino critico di un progetto
 Lavori in giorni: fondamenta $A$ $4$; muri $B$ $6$, dopo $A$; impianti $C$ $3$, dopo $B$; tetto $D$ $5$, dopo $B$; finiture $E$ $2$, dopo $C$ e $D$. In quanto si finisce, lavorando in parallelo? Quali lavori non possono ritardare?
 
 **Un ordine topologico.** $A,B,C,D,E$.
@@ -100,7 +100,7 @@ Lavori in giorni: fondamenta $A$ $4$; muri $B$ $6$, dopo $A$; impianti $C$ $3$, 
 **I lavori critici.** $A,B,D,E$ formano la strada più lunga: un giorno perso lì è un giorno perso in tutto. $C$ può ritardare di $2$.
 :::
 
-::: esempio Assegnare i turni
+::: esempio Assegnazione di turni come flusso
 Anna può fare lunedì o martedì, Bruno lunedì, Carla lunedì. Ogni giorno serve una persona sola. Quanti turni si coprono?
 
 **La rete.** Da $s$ un arco da $1$ verso ogni persona; archi da $1$ dalle persone ai giorni possibili; da ogni giorno un arco da $1$ verso $t$.
@@ -181,21 +181,21 @@ Abbassando il cambio dello yen di un decimillesimo il giro sparisce. Nei mercati
 
 ## Gli errori tipici {#errori}
 
-::: errore Sommare una costante per togliere i pesi negativi
+::: errore Costante aggiunta ai pesi
 Aggiungere $10$ a ogni arco penalizza le strade con molti archi: una strada con tre archi paga $30$, una con uno $10$. Il cammino minimo cambia, e Dijkstra risponde a un'altra domanda.
 :::
 
-::: errore Riempire i tubi e fermarsi
+::: errore Flusso privo di archi di ritorno
 Se si cercano soltanto cammini in avanti ci si può bloccare sotto il massimo: nella rete del laboratorio a $9$. La possibilità di **tornare indietro** è ciò che rende giusto il metodo.
 :::
 
-::: errore Cercare la strada più lunga cambiando i segni
+::: errore Cammino più lungo con segni cambiati
 Funziona nei grafi senza cicli. Con i cicli, cambiando segno, quelli positivi diventano negativi e il minimo smette di esistere. Trovare il cammino più lungo senza ripetere nodi è uno dei problemi difficili.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Gli esami in ordine [base]
+::: esercizio Ordinamento topologico degli esami [base]
 Analisi prima di Fisica; Algebra prima di Fisica e di Statistica; Fisica prima di Meccanica; Statistica prima di Dati. Scrivi un ordine valido. Che cosa succede aggiungendo «Meccanica prima di Algebra»?
 >>> soluzione
 **Un ordine.** Analisi, Algebra, Fisica, Statistica, Meccanica, Dati. Ce ne sono altri.
@@ -203,7 +203,7 @@ Analisi prima di Fisica; Algebra prima di Fisica e di Statistica; Fisica prima d
 **Con il vincolo in più.** Algebra, Fisica, Meccanica, Algebra: un ciclo. Dopo Analisi nessun esame è senza precedenze in sospeso, e l'algoritmo si ferma dicendo che un ordine manca.
 :::
 
-::: esercizio Correggere i cartelli [base]
+::: esercizio Esecuzione dell'algoritmo di Bellman-Ford [base]
 Archi, guardati in quest'ordine: $B\to C$ peso $-2$, $A\to B$ peso $4$, $A\to C$ peso $3$. Scrivi le distanze da $A$ dopo ogni giro. Quanti giri servono? E guardando prima $A\to B$?
 >>> soluzione
 **Primo giro.** $B\to C$ è ancora inutile, perché $B$ vale $\infty$; $B=4$; $C=3$.
@@ -213,7 +213,7 @@ Archi, guardati in quest'ordine: $B\to C$ peso $-2$, $A\to B$ peso $4$, $A\to C$
 **Con l'altro ordine.** $A\to B$, $B\to C$, $A\to C$ è un ordine topologico: $B=4$, $C=2$, e $3$ non migliora. Un giro basta.
 :::
 
-::: esercizio Un acquedotto [medio]
+::: esercizio Flusso massimo di un acquedotto [medio]
 Capienze: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$. Trova un flusso massimo e un taglio che lo prova. Quale tubo conviene allargare?
 >>> soluzione
 **Il flusso.** $4$ per $S,A,T$; $5$ per $S,B,T$; $1$ per $S,A,B,T$: totale $10$.
@@ -223,7 +223,7 @@ Capienze: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$. 
 **Che cosa allargare.** Uno di quelli del taglio. Da $S$ escono al più $12$, quindi si può arrivare a $12$: allargando $B\to T$ a $8$ passano altri $2$, da $A$ a $B$. Allargare $S\to A$ da solo è inutile.
 :::
 
-::: esercizio Strade che non si toccano [medio]
+::: esercizio Cammini disgiunti in una rete [medio]
 In una rete di computer si vogliono quante più strade possibile da $s$ a $t$, senza che due usino lo stesso collegamento. Come si trovano con un flusso? Che cosa dice allora il teorema del taglio?
 >>> soluzione
 **Le capienze.** Tutte uguali a $1$. Con capienze intere l'algoritmo dà un flusso intero: ogni arco è usato oppure libero.
@@ -233,7 +233,7 @@ In una rete di computer si vogliono quante più strade possibile da $s$ a $t$, s
 **Il teorema.** Il massimo numero di strade separate è uguale al minimo numero di collegamenti da rompere per isolare $t$ da $s$. È un risultato di Karl Menger, del $1927$: misura quanto è robusta una rete.
 :::
 
-::: esercizio Orari impossibili [avanzato]
+::: esercizio Sistemi di vincoli alle differenze [avanzato]
 Si cercano numeri $x_1,\dots,x_n$ che soddisfino condizioni del tipo $x_j-x_i\le c$. Disegna un arco $i\to j$ di peso $c$ per ognuna, più un nodo $s$ con archi di peso $0$ verso tutti. Dimostra che una soluzione esiste se e solo se il grafo è senza cicli negativi, e che le distanze da $s$ ne danno una. Prova con $x_2-x_1\le3$, $x_3-x_2\le-2$, $x_1-x_3\le-2$.
 >>> soluzione
 **Se ci sono le distanze.** Senza cicli negativi $d$ esiste, e per ogni arco $d(j)\le d(i)+c$: è proprio la condizione, con $x_i=d(i)$.
@@ -245,21 +245,21 @@ Si cercano numeri $x_1,\dots,x_n$ che soddisfino condizioni del tipo $x_j-x_i\le
 
 ## Hai capito? {#domande}
 
-::: domanda Perché più giri
+::: domanda Motivazione delle passate ripetute
 Perché Bellman e Ford riguardano tutti gli archi più volte?
 (x) Perché un cartello migliorato può migliorare quelli dopo di lui. | Ogni giro allunga di un arco i cammini sistemati.
 ( ) Perché i pesi cambiano durante il calcolo. | I pesi restano fissi; cambiano le stime.
 ( ) Per scoprire gli archi dimenticati. | Al primo giro li ha già visti tutti.
 :::
 
-::: domanda Un flusso e un taglio uguali
+::: domanda Certificato di ottimalità di un flusso
 In una rete trovi un flusso di valore $12$ e un taglio di capienza $12$. Che cosa ne segue?
 ( ) Che tutti gli archi sono pieni. | Lo sono quelli del taglio, dalla parte di $s$ all'altra.
 ( ) Che il massimo può essere ancora più grande. | Nessun flusso supera un taglio.
 (x) Che il flusso è massimo e il taglio è minimo. | Ciascuno è la prova dell'altro.
 :::
 
-::: domanda Un solo giro basta
+::: domanda Distanze con una sola passata
 In quale caso una sola passata sugli archi dà le distanze giuste?
 ( ) I nodi sono meno di dieci. | Anche con tre nodi possono servire due giri.
 (x) Il grafo è senza cicli, e gli archi si guardano in ordine topologico. | Quando si lascia un nodo, il suo valore è definitivo.

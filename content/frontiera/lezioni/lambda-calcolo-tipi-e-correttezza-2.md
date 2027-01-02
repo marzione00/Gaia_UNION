@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due studenti, due risultati
+::: problema Cattura di una variabile
 Il termine è $(\lambda x.\lambda y.\,x)\;y$: una funzione che ricorda il primo argomento e ignora il secondo. Il primo studente sostituisce $x$ con $y$ e scrive $\lambda y.\,y$. Il secondo cambia prima nome alla variabile interna, e ottiene $\lambda z.\,y$. Applicati ad $a$, il primo termine dà $a$ e il secondo dà $y$. La regola era una sola. Chi ha sbagliato?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Da dove si comincia
+::: previsione Ordine di riduzione e terminazione
 $\Omega=(\lambda x.\,x\;x)\,(\lambda x.\,x\;x)$ si riduce a sé stesso, per sempre. Che cosa succede a $(\lambda x\,y.\,x)\;a\;\Omega$?
 ( ) Gira per sempre, qualunque cosa si faccia.
 ( ) Dà $a$, qualunque cosa si faccia.
@@ -86,7 +86,7 @@ Sia $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. Per ogni $
 
 È la ricorsione, senza dare un nome alla funzione. $F$ è un «passo» che riceve sé stesso già finito, per esempio $F=\lambda g\,n.\;\text{se }n=0\text{ allora }1\text{ altrimenti }n\cdot g(n-1)$, e $Y\,F$ è il fattoriale.
 
-::: approfondimento Pigri e solerti
+::: approfondimento Valutazione pigra e valutazione stretta
 La maggior parte dei linguaggi calcola gli argomenti **prima** di chiamare la funzione: ogni argomento si calcola una volta sola, anche se è usato dieci volte. Il linguaggio Haskell fa il contrario, con un'astuzia. Rimanda ogni calcolo a quando serve, e se lo ha già fatto lo riusa. Così può contenere liste infinite: `take 5 [1..]` prende cinque numeri da un elenco senza fine. Lo stesso accade in piccolo quasi ovunque. In `if x != 0 and 10 / x > 1` la divisione resta in attesa, e con $x=0$ nessuno la calcola mai.
 :::
 
@@ -104,7 +104,7 @@ D'altra parte $F\,(Y\,F)\longrightarrow F\,(W\,W)$, riducendo dentro. I due term
 
 ## Esempi svolti {#esempi}
 
-::: esempio Contare i passi in due ordini
+::: esempio Passi di riduzione in due ordini
 **Il termine.** $(\lambda x.\,x\;x)\,(I\;b)$, con $I=\lambda x.\,x$.
 
 **Da fuori.** $(I\;b)\,(I\;b)\to b\,(I\;b)\to b\;b$: tre passi. L'argomento è stato copiato prima di essere calcolato, e il lavoro è doppio.
@@ -114,7 +114,7 @@ D'altra parte $F\,(Y\,F)\longrightarrow F\,(W\,W)$, riducendo dentro. I due term
 **La morale.** Da fuori si arriva sempre, se si può arrivare. Dagli argomenti si va spesso più in fretta, con il rischio di non arrivare.
 :::
 
-::: esempio Lo stesso guasto in un programma vero
+::: esempio Macro e cattura in C
 **La macro.** In C si può definire una regola di riscrittura per scambiare due variabili: `#define SCAMBIA(a, b) { int t = a; a = b; b = t; }`. Il compilatore copia il testo al posto della chiamata, sostituendo $a$ e $b$.
 
 **Il guasto.** Con le variabili `x` e `y` funziona. Con `t` e `y` diventa `{ int t = t; t = y; y = t; }`: la `t` di chi chiama è stata catturata da quella della macro, e lo scambio fallisce in silenzio.
@@ -196,21 +196,21 @@ Nella prima riga soltanto un ordine arriva in fondo. Nella terza vince chi comin
 
 ## Gli errori tipici {#errori}
 
-::: errore Sostituire senza guardare i nomi
+::: errore Sostituzione senza cambio di nomi
 Se una $\lambda y$ sta sopra il posto in cui si mette un termine con una $y$ libera, quella $y$ cambia padrone. Cambiare prima nome alla variabile legata è sempre lecito, e basta.
 :::
 
-::: errore Sostituire anche le variabili legate
+::: errore Sostituzione di variabili legate
 In $(\lambda x.\,x\;(\lambda x.\,x))\;a$ la $x$ interna appartiene alla seconda lambda. Il risultato è $a\;(\lambda x.\,x)$, con la funzione interna intatta.
 :::
 
-::: errore Credere che ridurre accorci
+::: errore Riduzione creduta sempre abbreviante
 Se il nome compare molte volte, il termine **cresce**. $(\lambda x.\,x\;x\;x)\,(\lambda x.\,x\;x\;x)$ si allunga a ogni passo, per sempre.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Libere e legate [base]
+::: esercizio Variabili libere e legate [base]
 In $\lambda x.\;x\;y\;(\lambda y.\;y\;x\;z)$ quali variabili sono libere? Scrivi il termine senza nomi, lasciando il nome alle libere.
 >>> soluzione
 **Libere.** La prima $y$, che sta fuori dalla $\lambda y$, e $z$.
@@ -218,7 +218,7 @@ In $\lambda x.\;x\;y\;(\lambda y.\;y\;x\;z)$ quali variabili sono libere? Scrivi
 **Senza nomi.** $\lambda.\;1\;y\;(\lambda.\;1\;2\;z)$: dentro la seconda lambda $x$ è due livelli più su.
 :::
 
-::: esercizio Evitare lo scontro [base]
+::: esercizio Ridenominazione delle variabili legate [base]
 Riduci in modo corretto $(\lambda x\,y.\;x\;y)\;y$ e poi $(\lambda x\,y.\;x\;y)\;y\;a$.
 >>> soluzione
 **Il nome nuovo.** $\lambda x\,y.\;x\;y=\lambda x\,w.\;x\;w$. Allora il primo dà $\lambda w.\;y\;w$.
@@ -226,7 +226,7 @@ Riduci in modo corretto $(\lambda x\,y.\;x\;y)\;y$ e poi $(\lambda x\,y.\;x\;y)\
 **Con $a$.** $(\lambda w.\;y\;w)\;a\longrightarrow y\;a$. Senza cambiare nome sarebbe uscito $a\;a$.
 :::
 
-::: esercizio Un punto fisso con risultato [medio]
+::: esercizio Forma normale di un punto fisso [medio]
 $Y\,F$ può avere una forma normale? Calcola $Y\,(\lambda g.\,a)$ riducendo da fuori. Che cosa succede partendo dagli argomenti?
 >>> soluzione
 **Da fuori.** Con $F=\lambda g.\,a$: $Y\,F\to W\,W\to F\,(W\,W)\to a$. In tre passi.
@@ -234,7 +234,7 @@ $Y\,F$ può avere una forma normale? Calcola $Y\,(\lambda g.\,a)$ riducendo da f
 **Dagli argomenti.** Prima di applicare $F$ si vorrebbe calcolare $W\,W$, che produce un altro $F\,(W\,W)$, e così via per sempre. Per questo i linguaggi che calcolano prima gli argomenti hanno bisogno di una versione di $Y$ che rimandi.
 :::
 
-::: esercizio Il fattoriale di due [medio]
+::: esercizio Fattoriale con il combinatore $Y$ [medio]
 Con $F=\lambda g\,n.\;\text{se }n=0\text{ allora }1\text{ altrimenti }n\cdot g(n-1)$ calcola $Y\,F\;2$, usando $Y\,F=F\,(Y\,F)$ e facendo i conti con i numeri ordinari.
 >>> soluzione
 **Primo giro.** $Y\,F\;2=F\,(Y\,F)\;2=2\cdot(Y\,F\;1)$.
@@ -244,7 +244,7 @@ Con $F=\lambda g\,n.\;\text{se }n=0\text{ allora }1\text{ altrimenti }n\cdot g(n
 **Il risultato.** $2\cdot1\cdot1=2$. Ogni richiamo ha preso una copia fresca di $F$.
 :::
 
-::: esercizio Uguali a sé stessi dopo la riduzione [avanzato]
+::: esercizio Teorema del punto fisso [avanzato]
 Dimostra che per ogni $F$ esiste un termine $X$ tale che $F\,X$ e $X$ si riducono a uno stesso termine. Applicalo a SUCC: quale numero sarebbe uguale al proprio successivo? Come si spiega?
 >>> soluzione
 **L'esistenza.** $X=Y\,F$, per la legge.
@@ -256,21 +256,21 @@ Dimostra che per ogni $F$ esiste un termine $X$ tale che $F\,X$ e $X$ si riducon
 
 ## Hai capito? {#domande}
 
-::: domanda Due strade diverse
+::: domanda Confluenza
 Riducendo lo stesso termine in due ordini diversi, uno studente arriva a $a$ e un altro a $b$, due variabili diverse, entrambe in forma normale. Che cosa si conclude?
 (x) Che almeno uno dei due ha sbagliato una sostituzione. | Il teorema di Church e Rosser esclude due risultati diversi.
 ( ) Che il termine gira per sempre. | Entrambi si sono fermati.
 ( ) Che il termine ha due risultati. | La forma normale, se esiste, è unica.
 :::
 
-::: domanda L'ordine sicuro
+::: domanda Strategia normalizzante
 Vuoi essere certo di trovare la forma normale, se esiste. Che cosa riduci a ogni passo?
 ( ) Una qualunque, tanto il risultato è lo stesso. | È lo stesso quando ci si arriva, e certi ordini falliscono.
 ( ) Gli argomenti, prima di passarli. | Un argomento che gira per sempre bloccherebbe tutto.
 (x) La funzione più esterna, quella più a sinistra. | È l'ordine garantito dal teorema.
 :::
 
-::: domanda A che cosa serve Y
+::: domanda Funzione del combinatore $Y$
 Che cosa permette di fare il termine $Y$?
 (x) Definire funzioni ricorsive in un linguaggio in cui nessuna funzione ha un nome. | $Y\,F$ fornisce a $F$ una copia di sé stesso.
 ( ) Evitare gli scontri fra nomi. | Per questo si cambia nome alle variabili legate.

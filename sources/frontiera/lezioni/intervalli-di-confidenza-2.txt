@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una rete troppo corta ¦ A net that is too short
+::: problema Copertura con deviazione stimata ¦ Coverage with an estimated deviation
 Per il tragitto delle otto mattine la formula chiede $\sigma$, la deviazione vera, e nessuno la conosce. Viene spontaneo metterci quella del campione, $s=3{,}1$ minuti, e tenere il moltiplicatore $1{,}96$. Con quattro dati soli, però, una rete costruita così prende il palo $85$ volte su cento, invece di $95$. Dove si perdono le altre dieci?
 @ For the journey of the eight mornings the formula asks for $\sigma$, the true standard deviation, and nobody knows it. It comes naturally to put in that of the sample, $s=3.1$ minutes, and keep the multiplier $1.96$. With only four data, however, a net built this way catches the post $85$ times out of a hundred, instead of $95$. Where are the other ten lost?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The error of the tape and that of the measurement could be related. For bell-shaped data $\bar x$ and $s$ are independent, and it is this stroke of luck that makes the calculation simple.
 
 # esperimento
-::: previsione Di quanto allargare ¦ How much to widen
+::: previsione Moltiplicatore per campioni piccoli ¦ Multiplier for small samples
 Con quattro dati, per riavere il $95\%$, quale moltiplicatore deve prendere il posto di $1{,}96$?
 @ With four data, to get the $95\%$ back, which multiplier must take the place of $1.96$?
 ( ) Circa $2{,}0$: la differenza è un dettaglio.
@@ -88,7 +88,7 @@ Per dati normali $\dfrac{(n-1)s^2}{\sigma^2}$ segue la legge **chi quadro** con 
 :::
 Per il tragitto: la durata media sta fra $28{,}4$ e $33{,}6$ minuti, il tragitto di domani fra $23{,}2$ e $38{,}8$. Chi deve prendere un treno guarda il secondo.
 @ For the journey: the mean duration lies between $28.4$ and $33.6$ minutes, tomorrow's journey between $23.2$ and $38.8$. Whoever must catch a train looks at the second.
-::: approfondimento Il chimico della birra ¦ The brewery chemist
+::: approfondimento William Gosset e la distribuzione $t$ ¦ William Gosset and the $t$ distribution
 William Gosset lavorava per la Guinness di Dublino e doveva giudicare orzo e malto da pochissime prove, perché ognuna costava un raccolto. I metodi dell'epoca erano pensati per centinaia di dati. Nel $1908$ pubblicò la legge che porta il suo pseudonimo: la fabbrica permetteva ai dipendenti di pubblicare soltanto sotto altro nome, e lui scelse «Student». Trovò la formula in parte per intuizione, e la controllò mescolando a mano tremila cartellini con le misure di altrettanti detenuti, divisi in gruppi di quattro. Fu una delle prime simulazioni della statistica. La dimostrazione completa arrivò pochi anni dopo, da Fisher.
 @ William Gosset worked for Guinness in Dublin and had to judge barley and malt from very few trials, because each cost a harvest. The methods of the time were designed for hundreds of data. In $1908$ he published the law that bears his pseudonym: the company allowed employees to publish only under another name, and he chose “Student”. He found the formula partly by intuition, and checked it by shuffling by hand three thousand cards with the measurements of as many prisoners, divided into groups of four. It was one of the first simulations in statistics. The complete proof came a few years later, from Fisher.
 :::
@@ -105,7 +105,7 @@ con $Z$ normale standard e $V$ chi quadro con $g$ gradi, indipendenti: niente di
 @ **The density.** With $V=v$ fixed, $T$ is normal with standard deviation $\sqrt{g/v}$. Averaging over $v$ we integrate $\int_0^\infty v^{\frac{g+1}2-1}e^{-\frac v2\left(1+\frac{t^2}g\right)}dv$, which is proportional to $\left(1+\tfrac{t^2}g\right)^{-\frac{g+1}2}$. The tails fall like a power, whereas those of the bell fall like $e^{-t^2/2}$. $\square$
 
 # esempi
-::: esempio Dieci notti di sonno ¦ Ten nights of sleep
+::: esempio Intervallo per differenze accoppiate ¦ Interval for paired differences
 Uno dei due esempi di Gosset: dieci pazienti provano due sostanze per dormire. Le ore di sonno in più della seconda rispetto alla prima sono $1{,}2;\ 2{,}4;\ 1{,}3;\ 1{,}3;\ 0;\ 1{,}0;\ 1{,}8;\ 0{,}8;\ 4{,}6;\ 1{,}4$. Quanto vale il vantaggio medio?
 @ One of Gosset's two examples: ten patients try two sleeping substances. The extra hours of sleep of the second compared with the first are $1.2;\ 2.4;\ 1.3;\ 1.3;\ 0;\ 1.0;\ 1.8;\ 0.8;\ 4.6;\ 1.4$. What is the mean advantage?
 **I riassunti.** $\bar x=1{,}58$, $s=1{,}23$, errore standard $\tfrac{1{,}23}{\sqrt{10}}\approx 0{,}389$.
@@ -115,7 +115,7 @@ Uno dei due esempi di Gosset: dieci pazienti provano due sostanze per dormire. L
 **Il prossimo paziente.** $1{,}58\pm 2{,}26\cdot 1{,}23\cdot\sqrt{1{,}1}$: da $-1{,}3$ a $4{,}5$ ore. In media il vantaggio c'è; per una persona sola può mancare.
 @ **The next patient.** $1.58\pm 2.26\cdot 1.23\cdot\sqrt{1.1}$: from $-1.3$ to $4.5$ hours. On average there is an advantage; for a single person it may be missing.
 :::
-::: esempio Quanto è incerta una deviazione ¦ How uncertain a standard deviation is
+::: esempio Intervallo per la deviazione standard ¦ Interval for the standard deviation
 Per gli stessi dieci dati trovare l'intervallo al $95\%$ per $\sigma$. I quantili della legge chi quadro con nove gradi sono $2{,}70$ e $19{,}02$.
 @ For the same ten data find the interval at $95\%$ for $\sigma$. The quantiles of the chi-square law with nine degrees are $2.70$ and $19.02$.
 **Il pivot.** $2{,}70\le\tfrac{9\,s^2}{\sigma^2}\le 19{,}02$, con $9s^2\approx 13{,}6$.
@@ -155,21 +155,21 @@ L'ultima riga conferma quanto si vede nel laboratorio: quasi tutte le reti che m
 @ The last line confirms what we see in the laboratory: almost all the nets that miss the target come from samples with a standard deviation smaller than the true one.
 
 # errori
-::: errore Scegliere 1,96 per abitudine ¦ Choosing 1.96 out of habit
+::: errore Quantile normale con pochi dati ¦ Normal quantile with few data
 Il numero vale per $\sigma$ nota o per campioni grandi. Con sei dati il moltiplicatore è $2{,}57$, e la differenza cambia le conclusioni.
 @ The number holds for $\sigma$ known or for large samples. With six data the multiplier is $2.57$, and the difference changes the conclusions.
 :::
-::: errore Confondere errore standard e deviazione ¦ Confusing standard error and standard deviation
+::: errore Errore standard confuso con deviazione ¦ Standard error confused with standard deviation
 $s$ descrive quanto variano i singoli dati e resta circa uguale quando $n$ cresce. $\tfrac s{\sqrt n}$ descrive quanto è incerta la media e diminuisce. Un grafico con barrette deve dire quale delle due mostra.
 @ $s$ describes how much the single data vary and stays about the same when $n$ grows. $\tfrac s{\sqrt n}$ describes how uncertain the mean is and decreases. A chart with error bars must say which of the two it shows.
 :::
-::: errore Promettere al singolo la precisione della media ¦ Promising the individual the precision of the mean
+::: errore Precisione della media estesa al singolo ¦ Precision of the mean extended to the individual
 «Con questa cura si dorme da $0{,}7$ a $2{,}5$ ore in più» vale per la media di molti pazienti. Per uno solo serve l'intervallo di previsione, qui oltre tre volte più largo.
 @ “With this treatment you sleep $0.7$ to $2.5$ hours more” holds for the mean of many patients. For a single one we need the prediction interval, here more than three times wider.
 :::
 
 # esercizi
-::: esercizio Cinque misure ¦ Five measurements [base]
+::: esercizio Intervallo $t$ per cinque misure ¦ $t$ interval for five measurements [base]
 Le misure sono $12,15,11,14,13$. Calcola media, deviazione e intervallo al $95\%$ per la media, con $t_4=2{,}776$.
 @ The measurements are $12,15,11,14,13$. Calculate mean, standard deviation and interval at $95\%$ for the mean, with $t_4=2.776$.
 >>> soluzione
@@ -179,7 +179,7 @@ Le misure sono $12,15,11,14,13$. Calcola media, deviazione e intervallo al $95\%
 **L'intervallo.** $\tfrac{1{,}58}{\sqrt5}\approx 0{,}707$ e $2{,}776\cdot 0{,}707\approx 1{,}96$: da $11{,}04$ a $14{,}96$.
 @ **The interval.** $\tfrac{1.58}{\sqrt5}\approx 0.707$ and $2.776\cdot 0.707\approx 1.96$: from $11.04$ to $14.96$.
 :::
-::: esercizio Quale intervallo serve ¦ Which interval is needed [base]
+::: esercizio Scelta fra tre intervalli ¦ Choice among three intervals [base]
 Per ogni situazione scegli fra intervallo per la media, per la deviazione e di previsione: (a) garantire la durata della prossima pila; (b) confrontare la durata media di due marche; (c) decidere se una macchina è diventata meno regolare.
 @ For each situation choose between interval for the mean, for the standard deviation and for prediction: (a) guaranteeing the duration of the next battery; (b) comparing the mean duration of two brands; (c) deciding whether a machine has become less regular.
 >>> soluzione
@@ -192,7 +192,7 @@ Per ogni situazione scegli fra intervallo per la media, per la deviazione e di p
 **La regolarità.** Deviazione: la media potrebbe essere rimasta uguale.
 @ **The regularity.** Standard deviation: the mean may have stayed the same.
 :::
-::: esercizio La deviazione di cinque misure ¦ The standard deviation of five measurements [medio]
+::: esercizio Intervallo per la deviazione di cinque misure ¦ Interval for the deviation of five measurements [medio]
 Per i dati del primo esercizio costruisci l'intervallo al $95\%$ per $\sigma$. I quantili della chi quadro con quattro gradi sono $0{,}484$ e $11{,}14$. Commenta la larghezza.
 @ For the data of the first exercise build the interval at $95\%$ for $\sigma$. The quantiles of the chi-square with four degrees are $0.484$ and $11.14$. Comment on the width.
 >>> soluzione
@@ -205,7 +205,7 @@ Per i dati del primo esercizio costruisci l'intervallo al $95\%$ per $\sigma$. I
 **Il commento.** Un fattore quasi cinque fra gli estremi. Cinque dati dicono poco sulla dispersione, e quel poco dipende dall'ipotesi che siano normali.
 @ **The comment.** A factor of almost five between the ends. Five data say little about the spread, and that little depends on the hypothesis that they are normal.
 :::
-::: esercizio Aggiungere un dato ¦ Adding a datum [medio]
+::: esercizio Riduzione dell'ampiezza con un dato in più ¦ Reduction of the width with one more datum [medio]
 Con $n=3$ il moltiplicatore è $4{,}30$, con $n=4$ è $3{,}18$. A parità di $s$, di quanto si accorcia l'intervallo aggiungendo il quarto dato? E passando da $30$ a $31$, con $2{,}045$ e $2{,}042$?
 @ With $n=3$ the multiplier is $4.30$, with $n=4$ it is $3.18$. For the same $s$, by how much does the interval shorten when the fourth datum is added? And going from $30$ to $31$, with $2.045$ and $2.042$?
 >>> soluzione
@@ -218,7 +218,7 @@ Con $n=3$ il moltiplicatore è $4{,}30$, con $n=4$ è $3{,}18$. A parità di $s$
 **La lettura.** All'inizio ogni dato vale moltissimo, perché aiuta due volte: precisa la media e irrigidisce il metro.
 @ **The reading.** At the beginning every datum is worth a great deal, because it helps twice: it sharpens the mean and stiffens the ruler.
 :::
-::: esercizio Due dati soli ¦ Only two data [avanzato]
+::: esercizio Distribuzione $t$ con due dati ¦ $t$ distribution with two data [avanzato]
 Con $n=2$ mostra che $T=\dfrac{X_1+X_2-2\mu}{|X_1-X_2|}$. Sapendo che $\tfrac{X_1+X_2-2\mu}{X_1-X_2}$ è il rapporto di due normali indipendenti di uguale varianza, cioè la tangente di un angolo uniforme, ritrova il moltiplicatore $12{,}7$.
 @ With $n=2$ show that $T=\dfrac{X_1+X_2-2\mu}{|X_1-X_2|}$. Knowing that $\tfrac{X_1+X_2-2\mu}{X_1-X_2}$ is the ratio of two independent normals of equal variance, that is the tangent of a uniform angle, recover the multiplier $12.7$.
 >>> soluzione
@@ -233,7 +233,7 @@ Con $n=2$ mostra che $T=\dfrac{X_1+X_2-2\mu}{|X_1-X_2|}$. Sapendo che $\tfrac{X_
 :::
 
 # domande
-::: domanda Il motivo delle code pesanti ¦ The reason for the heavy tails
+::: domanda Origine delle code pesanti ¦ Origin of the heavy tails
 Perché $T$ assume valori lontani più spesso di $Z$?
 @ Why does $T$ take far values more often than $Z$?
 ( ) Perché i dati sono asimmetrici. | La legge vale per dati a campana, simmetrici.
@@ -243,7 +243,7 @@ Perché $T$ assume valori lontani più spesso di $Z$?
 ( ) Perché la media di pochi dati è più incerta. | Di questo tiene già conto $\sqrt n$, uguale in entrambe.
 @ Because the mean of few data is more uncertain. | $\sqrt n$, the same in both, already accounts for this.
 :::
-::: domanda Le barrette del grafico ¦ The error bars of the chart
+::: domanda Significato delle barre d'errore ¦ Meaning of error bars
 Un grafico mostra due gruppi con barrette lunghe $s$. Nella versione successiva le barrette sono lunghe $\tfrac s{\sqrt n}$, con $n=100$. Che cosa è cambiato?
 @ A chart shows two groups with error bars of length $s$. In the next version the bars have length $\tfrac s{\sqrt n}$, with $n=100$. What has changed?
 ( ) Nulla: sono due modi di dire la stessa cosa. | Una descrive i singoli, l'altra la media.
@@ -253,7 +253,7 @@ Un grafico mostra due gruppi con barrette lunghe $s$. Nella versione successiva 
 ( ) I dati sono diventati più precisi. | Sono gli stessi dati.
 @ The data have become more precise. | They are the same data.
 :::
-::: domanda Dati lontani dalla campana ¦ Data far from the bell
+::: domanda Intervallo $t$ con dati asimmetrici ¦ $t$ interval with skewed data
 Con $12$ redditi, molto asimmetrici, si calcola un intervallo di Student al $95\%$. Che cosa aspettarsi?
 @ With $12$ incomes, very asymmetric, a Student interval at $95\%$ is calculated. What should we expect?
 ( ) Un intervallo privo di senso. | Resta un'approssimazione utile, con una promessa un po' indebolita.

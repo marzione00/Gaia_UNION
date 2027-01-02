@@ -178,7 +178,7 @@ Calcola $f_x$ e $f_y$ per $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 **La terza.** $h_x=\tfrac{2x}{x^2+y^2}$, $h_y=\tfrac{2y}{x^2+y^2}$. Il gradiente punta lontano dall'origine.
 :::
 
-::: esercizio Derivata direzionale [base]
+::: esercizio Calcolo di una derivata direzionale [base]
 Per $f=x^2y$ nel punto $(2,1)$ trova la pendenza nella direzione $(3,4)$ e la pendenza massima.
 >>> soluzione
 **Il gradiente.** $(2xy,x^2)=(4,4)$.

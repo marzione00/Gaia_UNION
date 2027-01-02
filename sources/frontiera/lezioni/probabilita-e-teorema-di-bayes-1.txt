@@ -184,7 +184,7 @@ Con un malato su cento e sensibilità del $90\%$, quale tasso di falsi positivi 
 **La regola.** Per eventi rari i falsi positivi devono essere rari quanto l'evento stesso.
 @ **The rule.** For rare events the false positives must be as rare as the event itself.
 :::
-::: esercizio Paradosso di Bertrand ¦ Bertrand's box paradox [medio]
+::: esercizio Paradosso dei cassetti di Bertrand ¦ Bertrand's box paradox [medio]
 Tre cassetti contengono due monete ciascuno: due d'oro nel primo, due d'argento nel secondo, una d'oro e una d'argento nel terzo. Si apre un cassetto a caso e si estrae una moneta a caso: è d'oro. Quanto è probabile che l'altra moneta dello stesso cassetto sia d'oro?
 @ Three drawers contain two coins each: two gold in the first, two silver in the second, one gold and one silver in the third. A drawer is opened at random and a coin drawn at random: it is gold. How likely is it that the other coin in the same drawer is gold?
 >>> soluzione

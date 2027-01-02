@@ -95,7 +95,7 @@ The first hypothesis hides the secret in the public key. The second hides the gr
 
 **The defect.** A single bit costs $n+1$ numbers, and the key contains $m(n+1)$ of them. With $n=512$ and $q=3329$ they are about $770$ bytes for every bit sent, and more than four million for the key. The [next lesson](unit:crittografia-su-reticoli-4) reduces both more than a thousand times.
 
-::: approfondimento Computations on numbers that nobody sees
+::: approfondimento Homomorphic encryption
 Adding two encrypted messages, component by component, one obtains a valid encrypted message: its bit is the sum modulo $2$ of the two, and whoever made the sum knows none of the three. In $2009$ Craig Gentry showed how to add the product, and with sum and product one computes anything. This is **homomorphic encryption**: a hospital can have its data analysed by an external service without showing them. At every operation the error grows, and Gentry's central trick is a periodic cleaning, in which the cipher decrypts itself from within, while staying encrypted.
 :::
 

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The same address, two values
+::: problema Virtual and physical addresses
 The same program is started twice. Each of the two copies writes a number at address $4\,210\,688$, its own, and then rereads it. The first finds $1$, the second finds $2$, for as long as we like. In a computer there is a single memory. How can two different values be at the same address?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where the address ends up
+::: previsione Translation of an address
 The pages are of $16$ bytes. The table of a program says: page $0$ in frame $5$, page $1$ in frame $2$. Where in the real memory is address $27$ of the program?
 ( ) At $27$
 ( ) At $59$
@@ -77,7 +77,7 @@ With four levels every access would require four more for the translation. The p
 
 With $h=0.99$ the translation costs on average $4\%$ more. It works for the usual reason: a program stays for a long time on the same pages.
 
-::: approfondimento Copying without copying
+::: approfondimento Copy-on-write
 To start a program Unix systems create a copy of the process that asks for it. Copying a gigabyte of memory at every start would be absurd, and indeed only the **table** is copied. Parent and child point to the same frames, all marked "read only". As long as they read, the single copy is enough for both. When one of the two writes, the processor denies the permission and calls the system. The system recognises the case, copies that page only, updates the table of the writer and lets it resume. The program notices nothing. The same mechanism allows an enormous file to be opened as if it were already in memory: its pages arrive from the disk one by one, when somebody touches them.
 :::
 
@@ -89,7 +89,7 @@ To start a program Unix systems create a copy of the process that asks for it. C
 
 ## Worked examples {#esempi}
 
-::: esempio Translating by hand
+::: esempio Manual translation with $4096$-byte pages
 With pages of $4096$ bytes, page `0x403` is in frame `0x1F2`. Translate address `0x403A2C`.
 
 **The cut.** $4096=2^{12}$: twelve bits, that is the last three hexadecimal digits, are the place in the page. The page is `0x403`, the place `0xA2C`.
@@ -97,7 +97,7 @@ With pages of $4096$ bytes, page `0x403` is in frame `0x1F2`. Translate address 
 **The translation.** Change the left part: `0x1F2A2C`. In hexadecimal it is a replacement of digits, and this is why addresses are written this way.
 :::
 
-::: esempio How much memory the TLB covers
+::: esempio Memory covered by the TLB
 A TLB has $1536$ translations. How much memory does it cover with pages of $4$ KiB? And with pages of $2$ MiB?
 
 **Small pages.** $1536\cdot4$ KiB $=6$ MiB. A program that jumps at random in ten gigabytes misses almost always here too, besides in the cache.
@@ -148,21 +148,21 @@ At the beginning the two processes share frame $2$. At the first write each rece
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that virtual memory is the disk
+::: errore Virtual memory identified with the disk
 The disk space used when memory is full is often called this. Virtual memory is the translation of addresses, and it is always there, even on a machine with abundant memory. Keeping some pages on disk is one of its uses.
 :::
 
-::: errore Sending an address to another program
+::: errore Pointer passed to another process
 A pointer makes sense only within the process that created it. In another the same number indicates another page, or none. Between processes data are passed, or the system is asked for a shared area.
 :::
 
-::: errore Translating the place in the page too
+::: errore Offset changed by the translation
 The table changes only the page number. If a translation made by hand gives an address whose last digits differ from the initial ones, there is a mistake.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Translating with pages of a thousand [base]
+::: esercizio Translation with thousand-byte pages [base]
 Pages of $1000$ bytes, to calculate mentally. The table says $0\to3$, $1\to7$, $2$ absent, $3\to0$. Translate $1234$, $3999$ and $2500$.
 >>> soluzione
 **The first.** Page $1$, place $234$: $7234$.
@@ -172,7 +172,7 @@ Pages of $1000$ bytes, to calculate mentally. The table says $0\to3$, $1\to7$, $
 **The third.** Page $2$, absent: page fault, the system steps in.
 :::
 
-::: esercizio Counting pages and bits [base]
+::: esercizio Number of pages and offset bits [base]
 A virtual address has $32$ bits and the pages are of $4$ KiB. How many pages are there? How much does a single-level table take, with $4$ bytes per row? And for a hundred processes?
 >>> soluzione
 **The pages.** $2^{32-12}=2^{20}$, over a million.
@@ -182,7 +182,7 @@ A virtual address has $32$ bits and the pages are of $4$ KiB. How many pages are
 **A hundred processes.** $400$ MiB, almost all of empty rows. Here too a table of tables pays.
 :::
 
-::: esercizio The time with the TLB [medio]
+::: esercizio Mean access time with the TLB [medio]
 Memory answers in $100$ ns and the table has four levels. How long does an access last on average with the TLB covering $99.5\%$ of the requests? And with $90\%$? Which coverage keeps the slowdown below $10\%$?
 >>> soluzione
 **The means.** $100+0.005\cdot400=102$ ns. With $90\%$: $100+40=140$ ns.
@@ -190,7 +190,7 @@ Memory answers in $100$ ns and the table has four levels. How long does an acces
 **The threshold.** $4(1-h)\le0.1$ gives $h\ge0.975$.
 :::
 
-::: esercizio What is really copied [medio]
+::: esercizio Actual cost of copying a process [medio]
 A process uses $1$ GiB in pages of $4$ KiB and creates a copy of itself with postponed copying. The copy modifies $100$ pages and ends. How much memory has been copied, tables aside? And if both modified the same $100$ pages? And if the process had pages of $2$ MiB?
 >>> soluzione
 **Only one side writes.** $100$ pages: $400$ KiB, less than a two-thousandth of the total.
@@ -200,7 +200,7 @@ A process uses $1$ GiB in pages of $4$ KiB and creates a copy of itself with pos
 **Large pages.** With $100$ scattered writes up to $200$ MiB are copied. Postponed copying prefers small pages.
 :::
 
-::: esercizio How many levels [avanzato]
+::: esercizio Number of table levels [avanzato]
 Pages of $2^p$ bytes, rows of $8$ bytes, addresses of $n$ bits. Every table must fit in a single page. How many levels are needed? Calculate for $n=48$ and $n=57$ with $p=12$, and for $n=48$ with $p=14$. What is gained and what is lost with larger pages?
 >>> soluzione
 **In general.** A page contains $2^{p-3}$ rows, that is $p-3$ bits per level. The bits to be translated are $n-p$: $\Big\lceil\dfrac{n-p}{p-3}\Big\rceil$ levels are needed.
@@ -212,21 +212,21 @@ Pages of $2^p$ bytes, rows of $8$ bytes, addresses of $n$ bits. Every table must
 
 ## Did you get it? {#domande}
 
-::: domanda Who can read other people's memory
+::: domanda Protection between processes
 A faulty program writes at a random address. Why do the other programs stay intact?
 ( ) Because the compiler checks every address. | Many addresses are known only while the program runs.
 (x) Because the frames of the others do not appear in its table. | Whatever number it writes, the translation leads to its own home or to a fault.
 ( ) Because every program has a separate memory card. | Physical memory is a single one.
 :::
 
-::: domanda The last digits
+::: domanda Invariance of the last digits
 With pages of $4096$ bytes, which pair can be a virtual address and its translation?
 (x) `0x12345` and `0x98345` | The page changes, the last three digits stay.
 ( ) `0x12345` and `0x12000` | The place in the page has been lost.
 ( ) `0x12345` and `0x98346` | The place in the page has changed, from `345` to `346`.
 :::
 
-::: domanda What the levels are for
+::: domanda Advantage of a multi-level table
 Why is the page table divided into levels?
 (x) To avoid building the parts that describe memory never used. | An empty row at the top saves whole tables at the bottom.
 ( ) To give every process one level. | Every process has a complete table, with all the levels.

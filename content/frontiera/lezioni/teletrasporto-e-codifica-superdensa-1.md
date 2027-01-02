@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio il qubit $1$ è di Ada, lo $0$ di Bruno. Le prime due porte creano la coppia. Seguono quelle di Ada, che dipendono dal messaggio, e infine le due di Bruno, sempre le stesse. Le barre dicono che cosa si leggerebbe fermandosi a quel punto.
 
-::: previsione Un ladro sulla linea
+::: previsione Intercettazione del qubit in viaggio
 Ada ha codificato il messaggio $10$ e spedisce il suo qubit. Un ladro lo cattura a metà strada e lo misura, senza possedere la metà di Bruno. Che cosa legge?
 ( ) La prima cifra del messaggio, cioè $1$.
 (x) $0$ o $1$ con la stessa probabilità, qualunque fosse il messaggio.
@@ -100,7 +100,7 @@ $$I=2-\sum_ip_i\log_2\tfrac1{p_i}\ \text{bit}.$$
 
 Il termine tolto è l'[entropia](unit:entropia-e-informazione-2) dei pesi: quanto si ignora della coppia, tanto manca al messaggio. Con il difetto ripartito in parti uguali fra i tre stati sbagliati, $I$ scende sotto un bit quando $F$ scende sotto $0{,}811$. Da quel punto in giù conviene spedire un qubit qualunque e dimenticare la coppia.
 
-::: approfondimento Un articolo arrivato in ritardo
+::: approfondimento Wiesner e la codifica coniugata
 Wiesner aveva pensato alle prime comunicazioni quantistiche già verso il $1970$, in un manoscritto intitolato «Conjugate coding» che una rivista respinse. Uscì soltanto nel $1983$. Conteneva banconote impossibili da falsificare, perché portano qubit che nessuno sa copiare, e un modo di spedire due messaggi di cui il destinatario può leggerne uno solo. Da quelle pagine Bennett e Gilles Brassard trassero nel $1984$ la [distribuzione di chiavi](unit:distribuzione-di-chiavi-bb84-1). La prima codifica superdensa in laboratorio, con fotoni, è del $1996$, a Innsbruck.
 :::
 

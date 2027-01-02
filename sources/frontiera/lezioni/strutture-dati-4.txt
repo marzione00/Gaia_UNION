@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il prossimo paziente ¦ The next patient
+::: problema Coda con priorità in un pronto soccorso ¦ Priority queue in an emergency department
 In un pronto soccorso arrivano persone con urgenze diverse. In ogni momento serve sapere chi è il **più urgente**, e soltanto quello: l'ordine degli altri cambierà ancora. Un elenco ordinato farebbe troppo lavoro, un elenco qualunque troppo poco. C'è una struttura che tiene in ordine quel tanto che basta?
 @ In an emergency department people arrive with different urgencies. At every moment we need to know who is the **most urgent**, and only that one: the order of the others will still change. A sorted list would do too much work, any old list too little. Is there a structure that keeps just enough order?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A player has a strength that changes from one day to the next. Here the comparison always gives the same answer, and this is what allows us not to play again.
 
 # esperimento
-::: previsione Dove può stare il massimo ¦ Where the maximum can be
+::: previsione Posizione del massimo in un mucchio ¦ Position of the maximum in a heap
 In un mucchio con il **minimo** in cima ci sono $15$ numeri diversi, su quattro piani pieni. In quanti posti può trovarsi il numero più grande?
 @ In a heap with the **minimum** on top there are $15$ different numbers, on four full levels. In how many places can the largest number be?
 ( ) In uno solo, l'ultimo.
@@ -98,7 +98,7 @@ Le quattro domande e le loro strutture:
 @ | who has gone unused the longest? | hash table and double list | $1$ on average |
 | quali parole cominciano così? | albero di prefissi | la lunghezza del prefisso |
 @ | which words begin like this? | prefix tree | the length of the prefix |
-::: approfondimento Una funzione che cresce quasi mai ¦ A function that almost never grows
+::: approfondimento Funzione inversa di Ackermann ¦ Inverse Ackermann function
 L'idea dei gruppi collegati alla radice è del $1964$, di Bernard Galler e Michael Fischer. I programmatori aggiunsero presto i due accorgimenti, perché funzionavano benissimo, senza sapere quanto. Ci vollero undici anni. Nel $1975$ Robert Tarjan dimostrò che il costo medio di un'operazione cresce come l'inversa della funzione di Ackermann: una funzione che vale al più $4$ per qualunque numero di oggetti si possa mai mettere in un calcolatore, e che eppure tende all'infinito. Sembrava un difetto della dimostrazione, e qualcuno cercò di abbassarla fino a una costante. Nel $1989$ si provò che è impossibile: nessuna struttura può fare meglio. Un programma di dieci righe nasconde una delle funzioni più lente della matematica.
 @ The idea of groups connected to the root dates from $1964$, by Bernard Galler and Michael Fischer. Programmers soon added the two devices, because they worked very well, without knowing how well. It took eleven years. In $1975$ Robert Tarjan proved that the average cost of an operation grows like the inverse of the Ackermann function: a function worth at most $4$ for any number of objects that could ever be put in a computer, and which nevertheless tends to infinity. It looked like a defect of the proof, and some tried to lower it to a constant. In $1989$ it was proved impossible: no structure can do better. A ten-line program hides one of the slowest functions in mathematics.
 :::
@@ -112,7 +112,7 @@ L'idea dei gruppi collegati alla radice è del $1964$, di Bernard Galler e Micha
 @ **The groups stay low.** A node $x$ moves one step away from the root only when its group is hung under one at least as large: the group of $x$ at least doubles. Starting from $1$ and without exceeding $n$, it can double at most $\log_2n$ times. $\square$
 
 # esempi
-::: esempio Le ultime cento pagine ¦ The last hundred pages
+::: esempio Memoria LRU con tempo costante ¦ LRU cache in constant time
 Un programma tiene in memoria le ultime $100$ pagine viste. Quando ne serve una nuova e il posto è finito, si butta quella che **non si usa da più tempo**. Come si fa in un numero fisso di passi?
 @ A program keeps in memory the last $100$ pages seen. When a new one is needed and there is no room left, we throw away the one **unused for the longest time**. How is it done in a fixed number of steps?
 **La lista.** Le pagine stanno in una lista con le frecce nei due sensi: in testa l'ultima usata, in coda la più vecchia. Togliere un nodo di cui si ha l'indirizzo cambia due frecce, e così rimetterlo in testa.
@@ -122,7 +122,7 @@ Un programma tiene in memoria le ultime $100$ pagine viste. Quando ne serve una 
 **Insieme.** La lista da sola saprebbe chi buttare e perderebbe tempo a cercare; la tabella da sola il contrario. Unite, fanno entrambe le cose. Quasi tutte le strutture su misura sono due strutture semplici che si coprono i difetti.
 @ **Together.** The list alone would know whom to throw away and would waste time searching; the table alone the opposite. United, they do both. Almost all made-to-measure structures are two simple structures that cover each other's defects.
 :::
-::: esempio Completare mentre si scrive ¦ Completing while one types
+::: esempio Albero dei prefissi ¦ Prefix tree
 Un telefono deve proporre le parole che cominciano con «ma» fra duecentomila. Che cosa cambia mettendo le parole in un albero in cui ogni freccia è una lettera?
 @ A phone must suggest the words that begin with "ma" among two hundred thousand. What changes if the words are put in a tree in which every arrow is a letter?
 **La discesa.** Dalla radice si segue `m`, poi `a`: due passi. Tutte le parole cercate sono sotto quel nodo.
@@ -194,21 +194,21 @@ Novanta stanze, ottantanove muri abbattuti: il labirinto è un albero, e fra due
 @ Ninety rooms, eighty-nine walls knocked down: the maze is a tree, and between two rooms there is a single road. The podium changes fewer than a hundred and fifty times in a million arrivals, because beating the ten best becomes rarer and rarer.
 
 # errori
-::: errore Leggere un mucchio come un elenco ordinato ¦ Reading a heap as a sorted list
+::: errore Mucchio letto come elenco ordinato ¦ Heap read as a sorted list
 $[1,5,2,9,6,3]$ è un mucchio, e il terzo elemento è più piccolo del secondo. È garantito soltanto il primo posto. Per avere tutto in ordine bisogna togliere il minimo $n$ volte.
 @ $[1,5,2,9,6,3]$ is a heap, and the third element is smaller than the second. Only the first place is guaranteed. To have everything in order the minimum must be removed $n$ times.
 :::
-::: errore Usare il mucchio sbagliato per il podio ¦ Using the wrong heap for the podium
+::: errore Mucchio errato per i valori più grandi ¦ Wrong heap for the largest values
 Per tenere i dieci **più grandi** serve un mucchio con il **minimo** in cima: è il decimo del podio, quello da battere e da mandare via.
 @ To keep the ten **largest** we need a heap with the **minimum** on top: it is the tenth on the podium, the one to beat and to send away.
 :::
-::: errore Voler dividere i gruppi ¦ Wanting to split the groups
+::: errore Separazione di gruppi con unisci e trova ¦ Splitting of groups with union-find
 Unisci e trova sa soltanto unire. Se i legami si possono anche rompere serve un'altra struttura, molto più complicata. Prima di sceglierla si controlla se basta leggere gli eventi al contrario: una rottura vista all'indietro è un'unione.
 @ Union-find can only merge. If links can also be broken another structure is needed, much more complicated. Before choosing it we check whether it is enough to read the events backwards: a break seen in reverse is a union.
 :::
 
 # esercizi
-::: esercizio Mucchio o no ¦ Heap or not [base]
+::: esercizio Riconoscimento di un mucchio ¦ Recognition of a heap [base]
 Quali di queste file sono mucchi con il minimo in cima: $[2,4,3,7,5,9]$; $[2,6,3,7,5,9]$; $[1,1,1]$? Dove sono i figli del posto $2$ nella prima?
 @ Which of these rows are heaps with the minimum on top: $[2,4,3,7,5,9]$; $[2,6,3,7,5,9]$; $[1,1,1]$? Where are the children of place $2$ in the first?
 >>> soluzione
@@ -221,7 +221,7 @@ Quali di queste file sono mucchi con il minimo in cima: $[2,4,3,7,5,9]$; $[2,6,3
 **I figli.** Posti $5$ e $6$: c'è soltanto il primo, con $9$.
 @ **The children.** Places $5$ and $6$: only the first exists, with $9$.
 :::
-::: esercizio Quanti gruppi ¦ How many groups [base]
+::: esercizio Componenti di una rete di legami ¦ Components of a network of links [base]
 Otto persone, e i legami $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. Quanti gruppi restano? Quale legame era inutile? Quanti altri ne servono, al minimo, per unire tutti?
 @ Eight people, and the links $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. How many groups remain? Which link was useless? How many more are needed, at least, to unite everybody?
 >>> soluzione
@@ -234,7 +234,7 @@ Otto persone, e i legami $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. Quanti gruppi resta
 **Ne servono.** Due: ogni unione toglie un gruppo.
 @ **Needed.** Two: every union removes a group.
 :::
-::: esercizio Tre posti in memoria ¦ Three places in memory [medio]
+::: esercizio Politica LRU con tre posti ¦ LRU policy with three slots [medio]
 Una memoria tiene $3$ pagine e butta quella non usata da più tempo. Arrivano le richieste $A,B,C,A,D,B,A,C$. Quante pagine vanno ricaricate? E con quattro posti?
 @ A memory holds $3$ pages and throws away the one unused for the longest time. The requests $A,B,C,A,D,B,A,C$ arrive. How many pages must be reloaded? And with four places?
 >>> soluzione
@@ -247,7 +247,7 @@ Una memoria tiene $3$ pagine e butta quella non usata da più tempo. Arrivano le
 **Osservazione.** Con questa regola un posto in più non peggiora mai le cose. Le tre pagine più recenti sono sempre fra le quattro più recenti.
 @ **Remark.** With this rule one more place never makes things worse. The three most recent pages are always among the four most recent.
 :::
-::: esercizio La mediana di un flusso ¦ The median of a stream [medio]
+::: esercizio Mediana di un flusso di dati ¦ Median of a data stream [medio]
 I numeri arrivano uno alla volta e a ogni arrivo si vuole la mediana. Descrivi un metodo con due mucchi, uno con il massimo in cima e uno con il minimo. Seguilo su $5,2,9,4,7$.
 @ The numbers arrive one at a time and at every arrival we want the median. Describe a method with two heaps, one with the maximum on top and one with the minimum. Follow it on $5,2,9,4,7$.
 >>> soluzione
@@ -260,7 +260,7 @@ I numeri arrivano uno alla volta e a ogni arrivo si vuole la mediana. Descrivi u
 **Il costo.** Al più un numero fisso di operazioni sui mucchi per ogni arrivo, circa $\log_2n$ ciascuna; leggere la mediana è immediato.
 @ **The cost.** At most a fixed number of heap operations for every arrival, about $\log_2n$ each; reading the median is immediate.
 :::
-::: esercizio Un mucchio in tempo lineare ¦ A heap in linear time [avanzato]
+::: esercizio Costruzione di un mucchio in tempo lineare ¦ Linear-time heap construction [avanzato]
 Si parte da un array qualunque di $n$ elementi e, dal posto $\lfloor\tfrac n2\rfloor-1$ fino a $0$, si fa **scendere** ogni elemento. Perché alla fine è un mucchio? Dimostra che gli scambi sono meno di $n$. Quanti possono essere, invece, inserendo gli elementi uno alla volta?
 @ We start from any array of $n$ elements and, from place $\lfloor\tfrac n2\rfloor-1$ down to $0$, make every element **sink**. Why is it a heap at the end? Prove that the exchanges are fewer than $n$. How many can they be, instead, inserting the elements one at a time?
 >>> soluzione
@@ -278,7 +278,7 @@ Quasi tutti i nodi sono in basso, e scendono poco. Per $n$ qualunque la somma de
 :::
 
 # domande
-::: domanda Il secondo più piccolo ¦ The second smallest
+::: domanda Posizione del secondo minimo ¦ Position of the second minimum
 In un mucchio con il minimo in cima e numeri diversi, dove si trova il secondo più piccolo?
 @ In a heap with the minimum on top and different numbers, where is the second smallest?
 (x) Al posto $1$ o al posto $2$. | Il suo genitore è più piccolo di lui, e di più piccoli c'è solo la cima.
@@ -288,7 +288,7 @@ In un mucchio con il minimo in cima e numeri diversi, dove si trova il secondo p
 ( ) Ovunque tranne in cima. | Più in basso avrebbe almeno due antenati più piccoli.
 @ Anywhere except on top. | Lower down it would have at least two smaller ancestors.
 :::
-::: domanda Amici di amici ¦ Friends of friends
+::: domanda Scelta della struttura per i legami ¦ Choice of the structure for the links
 Si leggono milioni di amicizie, una alla volta, e a volte si chiede se due persone sono collegate da una catena. Quale struttura conviene?
 @ Millions of friendships are read, one at a time, and at times it is asked whether two people are connected by a chain. Which structure pays?
 ( ) Un mucchio con le persone in ordine di arrivo. | L'ordine di arrivo è estraneo alla domanda.
@@ -298,7 +298,7 @@ Si leggono milioni di amicizie, una alla volta, e a volte si chiede se due perso
 ( ) Una visita del grafo a ogni domanda. | Funziona, e rilegge ogni volta gran parte del grafo.
 @ A visit of the graph at every question. | It works, and rereads a large part of the graph every time.
 :::
-::: domanda Perché due strutture insieme ¦ Why two structures together
+::: domanda Combinazione di tabella e lista ¦ Combination of table and list
 Nella memoria delle ultime pagine, che cosa succede togliendo la tabella hash e tenendo la lista?
 @ In the memory of the last pages, what happens if we remove the hash table and keep the list?
 ( ) Si perde l'ordine di uso. | L'ordine è proprio ciò che la lista conserva.

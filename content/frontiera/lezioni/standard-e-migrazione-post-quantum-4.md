@@ -103,7 +103,7 @@ Un sistema è **agile** quando l'algoritmo si può sostituire senza riscrivere i
 
 Oggi si prepara la migrazione presente, e anche la prossima.
 
-::: approfondimento Il caso SIKE
+::: approfondimento Caduta di SIKE
 SIKE proteggeva le chiavi con percorsi fra curve ellittiche. Aveva le chiavi più corte del concorso, ed era arrivato fra i finalisti di riserva. Wouter Castryck e Thomas Decru usarono un teorema di geometria del $1997$ e lo aprirono con un solo processore. Tre anni prima due grandi aziende della rete lo avevano provato con milioni di utenti, in forma **ibrida** con una curva ordinaria: il giorno dell'annuncio nessuna di quelle conversazioni risultò leggibile. L'episodio spiega perché l'agenzia francese e quella tedesca raccomandino la forma ibrida. Altre, come quella statunitense per le reti di sicurezza nazionale, la ritengono facoltativa, perché due sistemi sono anche due programmi in cui sbagliare.
 :::
 
@@ -115,7 +115,7 @@ SIKE proteggeva le chiavi con percorsi fra curve ellittiche. Aveva le chiavi pi�
 
 ## Esempi svolti {#esempi}
 
-::: esempio Peso dello scambio ibrido
+::: esempio Dimensioni dello scambio ibrido
 Ricava i byte delle due parti di X25519MLKEM768 dalle [misure di ML-KEM](unit:crittografia-su-reticoli-4). Quanti pacchetti da $1460$ byte occupa il primo messaggio del programma, che ne contiene altri $250$?
 
 **Le parti.** Chiave pubblica e punto della curva: $1184+32=1216$. Messaggio cifrato e punto: $1088+32=1120$.
@@ -191,11 +191,11 @@ Cambiare lo scambio sposta appena i numeri. Cambiare le firme li moltiplica per 
 Offrire al programma **uno** dei due scambi, a seconda di quello che conosce, dà la sicurezza del peggiore: un intruso sulla linea può cancellare dall'elenco quello nuovo. Ibrido significa eseguirli entrambi, sempre.
 :::
 
-::: errore Migrazione chiusa con lo scambio
+::: errore Migrazione limitata allo scambio di chiavi
 Con lo scambio ibrido le conversazioni sono protette, e il servizio si presenta ancora con una firma vecchia. Il giorno della macchina un intruso potrà fingersi quel servizio. Il lavoro finisce quando le firme vecchie vengono rifiutate.
 :::
 
-::: errore Algoritmo scritto in casa
+::: errore Realizzazione propria di un algoritmo
 La matematica di ML-KEM sta in una pagina, e un programma che la esegue in tempi leggermente diversi secondo il segreto lo rivela a chi cronometra. Si usano librerie esaminate da molti, e si controllano con gli esempi ufficiali.
 :::
 
@@ -252,7 +252,7 @@ In uno scambio X25519MLKEM768 qualcuno trova un modo di infrangere ML-KEM con un
 ( ) Restano protette per sempre. | La curva cadrà con l'algoritmo di Shor.
 :::
 
-::: domanda Parte più pesante della migrazione
+::: domanda Parte più onerosa della migrazione
 In una stretta di mano, perché le firme nuove pesano più dello scambio nuovo?
 (x) Lo scambio è uno, le firme sono di solito cinque, e portano con sé le chiavi per verificarle. | Insieme superano il primo invio.
 ( ) I reticoli sono inadatti a firmare. | ML-DSA è una firma su reticoli.

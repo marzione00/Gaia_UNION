@@ -31,7 +31,7 @@ The analogy has two limits.
 
 Qubit $2$ carries the state to be sent. Qubits $1$ and $0$ are the pair: the first is Ada's, the second Bruno's. Each section of the sphere shows what a qubit, looked at alone, has to say. The grey arrow is the starting state.
 
-::: previsione Bruno's qubit before the phone call
+::: previsione Bruno's state before the communication
 Ada has just measured her two qubits, and Bruno does not know it yet. Bruno measures his own at once, in the basis he prefers. What does he get?
 ( ) Ada's state, already complete.
 ( ) Ada's state three times out of four.
@@ -128,7 +128,7 @@ The state is $0.6\ket0+0.8\ket1$, and Ada reads $m_2=1$, $m_1=0$. What does Brun
 **The correction.** $m_1=0$: no $X$. $m_2=1$: one $Z$, which gives back $0.6\ket0+0.8\ket1$.
 :::
 
-::: esempio Bruno forgetting to correct
+::: esempio Teleportation without correction
 Bruno keeps his qubit as it is, whatever Ada says. How similar is it on average to the sent state?
 
 **The four cases.** The probabilities of recognising $\ket\psi$ in $\ket\psi$, $X\ket\psi$, $Z\ket\psi$, $XZ\ket\psi$ are $1$, $x^2$, $z^2$, $y^2$, with $(x,y,z)$ the point of $\ket\psi$ on the sphere.
@@ -187,7 +187,7 @@ Before the correction the similarity depends on the reading and on the state. Af
 Ada's measurement instantly changes the description of Bruno's qubit. As long as the two digits are missing that qubit answers like a coin, in every basis. The transfer is completed when the phone call arrives, which goes at the speed of light or less.
 :::
 
-::: errore The two digits as a description of the state
+::: errore Classical digits taken as a description of the state
 The digits $m_2m_1$ are four equally probable cases for every $\ket\psi$. A listener who hears them learns nothing. They tell Bruno which mirror to remove, and are silent on what the mirror reflects.
 :::
 
@@ -223,7 +223,7 @@ The source distributes $\ket{\Psi^-}=\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ instead 
 **The correction.** He adds $1$ to both digits, modulo $2$: he applies $X$ if $m_1=0$ and $Z$ if $m_2=0$. At most a sign in front of the whole state is left, which no measurement sees.
 :::
 
-::: esercizio One digit lost on the phone [medio]
+::: esercizio Loss of one classical digit [medio]
 The line drops and Bruno receives only $m_1$. He corrects with $X$ when needed, and knows nothing of $m_2$. Which states arrive unharmed? What is the mean fidelity over the whole sphere?
 >>> soluzione
 **The state.** With probability one half Bruno has $\ket\psi$, otherwise $Z\ket\psi$: his arrow $(x,y,z)$ becomes $(0,0,z)$.

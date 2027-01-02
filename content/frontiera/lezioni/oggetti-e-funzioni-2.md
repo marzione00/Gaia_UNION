@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'esagono che misura zero
+::: problema Caso non previsto in una catena di scelte
 Un programma di disegno conosce cinque figure. Dodici funzioni cominciano allo stesso modo: «se è un cerchio fai questo, se è un quadrato fai quest'altro…». Si aggiunge l'esagono, e bisogna ritoccare tutte e dodici. Undici sono a posto. Nella dodicesima, quella che calcola il costo della vernice, nessuno si è ricordato: per mesi gli esagoni escono dal conto con un'area di $0$. Si poteva chiedere l'area **alla figura**?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una chiamata dentro l'altra
+::: previsione Invio dinamico all'interno di una classe
 La classe Figura ha due metodi: `area`, che restituisce $0$, e `descrivi`, che stampa «area» seguito da ciò che restituisce `self.area()`. Quadrato discende da Figura e scrive una sua `area`, con il lato al quadrato; `descrivi` la eredita. Un quadrato di lato $3$ riceve `descrivi()`. Che cosa stampa?
 ( ) «area 0», perché `descrivi` è scritto dentro Figura.
 (x) «area 9», perché l'oggetto è un quadrato.
@@ -74,7 +74,7 @@ $S$ chiede al più ciò che chiede $T$, e garantisce almeno ciò che garantisce 
 
 **È, oppure ha.** Un quadrato **è** una figura: discendere ha senso. Un'automobile **ha** un motore: il motore sta in un campo, e l'automobile gli passa le richieste. Questo secondo modo si chiama **composizione**. È più libero, perché il motore si può cambiare anche a programma avviato, e per riusare un pezzo di codice è quasi sempre la scelta giusta.
 
-::: approfondimento Quanto costa scegliere all'ultimo momento
+::: approfondimento Costo di una chiamata virtuale
 In C++ e in Java il compilatore prepara per ogni classe una **tabella** di indirizzi, uno per metodo, sempre nello stesso ordine: `area` sta, per esempio, al posto $1$ in tutte le figure. Ogni oggetto porta l'indirizzo della tabella della sua classe. Chiamare `f.area()` vuol dire leggere quell'indirizzo, leggere il posto $1$ e [saltare lì](unit:istruzioni-e-assembly-3): due letture in memoria e un salto. La ricerca verso l'alto è già stata fatta, una volta per tutte, durante la compilazione. In Python le classi si possono cambiare mentre il programma gira, e la ricerca passa da dizionari; l'interprete ricorda l'ultima risposta trovata in ogni punto del programma e la riusa se la classe è la stessa.
 :::
 
@@ -86,7 +86,7 @@ In C++ e in Java il compilatore prepara per ogni classe una **tabella** di indir
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre canali e un tentativo in più
+::: esempio Interfaccia comune per tre canali
 Un negozio avvisa i clienti per posta elettronica, per messaggio o sul telefono, in quattro occasioni: ordine, spedizione, consegna, reso.
 
 **Con le domande.** In ognuna delle quattro occasioni c'è un «se è posta, se è messaggio, se è telefono»: $4\cdot3=12$ rami. Un canale nuovo ne aggiunge quattro, sparsi in quattro punti.
@@ -148,21 +148,21 @@ Il quadrato eredita `area` dal rettangolo, e la sua `descrivi` allunga quella di
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiedere il tipo invece di chiamare
+::: errore Controllo esplicito del tipo
 Una catena di `if type(f) == Cerchio` ripetuta in più punti dice che manca un metodo. Il giorno in cui arriva un tipo nuovo, ogni catena va ritrovata a mano, e quella dimenticata tace. Con un metodo mancante, invece, il programma si ferma e dice il nome.
 :::
 
-::: errore Discendere per risparmiare righe
+::: errore Ereditarietà per riuso del codice
 Una Pila che discende da `list` ha gratis `append` e `pop`, e con loro `insert`, che infila un elemento in mezzo: la [promessa della pila](unit:strutture-dati-1) è già rotta. Una Pila che **contiene** una lista offre soltanto i metodi che vuole.
 :::
 
-::: errore Credere che dentro la classe madre si resti nella classe madre
+::: errore Invio statico presunto nella classe madre
 Chi scrive `self.area()` in Figura chiama la versione dell'oggetto, che forse sarà scritta fra dieci anni da un altro. È il punto di forza del meccanismo e la sua fragilità: riscrivere un metodo può cambiare il comportamento di altri che lo chiamano.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre generazioni [base]
+::: esercizio Risoluzione su tre generazioni [base]
 A ha i metodi `f` e `g`; B discende da A e riscrive `g`; C discende da B e riscrive `f`. Il metodo `f` di A chiama `self.g()`. Chi risponde a: (a) `f` su un oggetto B; (b) `g` su un oggetto C; (c) la `g` chiamata da `f` su un oggetto B?
 >>> soluzione
 **(a)** B è senza `f`: si sale, risponde A.
@@ -172,7 +172,7 @@ A ha i metodi `f` e `g`; B discende da A e riscrive `g`; C discende da B e riscr
 **(c)** Si riparte dalla classe dell'oggetto, B: risponde B, anche se la chiamata è scritta in A.
 :::
 
-::: esercizio È oppure ha [base]
+::: esercizio Ereditarietà e composizione [base]
 Discendere o contenere? (a) Gatto e Animale; (b) Playlist e lista di brani; (c) Ascensore e Porta; (d) FileCompresso e File, se tutto ciò che si fa con un file si può fare con uno compresso.
 >>> soluzione
 **(a)** Un gatto è un animale: discendere.
@@ -182,7 +182,7 @@ Discendere o contenere? (a) Gatto e Animale; (b) Playlist e lista di brani; (c) 
 **(c)** Contenere: anzi, ne ha una per piano. **(d)** Discendere va bene, perché la condizione è proprio quella della sostituzione.
 :::
 
-::: esercizio Chi può sostituire [medio]
+::: esercizio Contratti compatibili con la sostituzione [medio]
 Il metodo `radice(x)` di T chiede $x\ge0$ e garantisce $|r^2-x|\le0{,}01$. Quali classi possono stare al posto di T? $S_1$ chiede $x\ge0$ e garantisce $|r^2-x|\le0{,}001$. $S_2$ chiede $x\ge1$ e garantisce $|r^2-x|\le0{,}01$. $S_3$ accetta ogni $x$, garantisce $|r^2-x|\le0{,}01$ se $x\ge0$ e restituisce $0$ altrimenti.
 >>> soluzione
 **$S_1$ sì.** Chiede lo stesso e garantisce di più.
@@ -192,7 +192,7 @@ Il metodo `radice(x)` di T chiede $x\ge0$ e garantisce $|r^2-x|\le0{,}01$. Quali
 **$S_3$ sì.** Chiede meno, e per ogni $x$ che T avrebbe accettato garantisce lo stesso. Il comportamento sui numeri negativi è in più, e chi conosce soltanto T non lo vede.
 :::
 
-::: esercizio Due madri [medio]
+::: esercizio Ereditarietà multipla e linearizzazione [medio]
 In Python una classe può discendere da due. A è in cima; B e C discendono da A; D si dichiara `class D(B, C)`. Python cerca nell'ordine D, B, C, A. Se `m` è scritto in A e in C, chi risponde a un oggetto D? Che cosa succederebbe con l'ordine D, B, A, C, e perché sarebbe scomodo?
 >>> soluzione
 **Con l'ordine di Python.** D e B sono senza `m`; C ce l'ha: risponde C.
@@ -202,7 +202,7 @@ In Python una classe può discendere da due. A è in cima; B e C discendono da A
 **La regola.** Una classe viene sempre dopo tutte quelle che discendono da lei: A aspetta sia B sia C. È un [ordine compatibile con le frecce](unit:insiemi-e-relazioni-4) del disegno.
 :::
 
-::: esercizio Contare due volte [avanzato]
+::: esercizio Classe base fragile [avanzato]
 Un Insieme ha `aggiungi(x)` e `aggiungi_tutti(v)`; il secondo chiama `self.aggiungi` per ogni elemento. Una sottoclasse vuole contare quante aggiunte sono state chieste: riscrive `aggiungi` (conta uno e chiama `super`) e `aggiungi_tutti` (conta la lunghezza di `v` e chiama `super`). Si aggiungono tre elementi con `aggiungi_tutti`. Quanto vale il contatore? Perché chi scrive la sottoclasse non può accorgersene leggendo l'interfaccia? Proponi una soluzione che resti giusta comunque sia scritta la classe madre.
 >>> soluzione
 **Il conto.** `aggiungi_tutti` conta $3$, poi la versione madre chiama tre volte `self.aggiungi`, che è quella nuova e conta ancora $3$. Il contatore vale $6$.
@@ -214,21 +214,21 @@ Un Insieme ha `aggiungi(x)` e `aggiungi_tutti(v)`; il secondo chiama `self.aggiu
 
 ## Hai capito? {#domande}
 
-::: domanda Da dove si comincia a cercare
+::: domanda Punto di partenza della ricerca di un metodo
 Un metodo scritto nella classe madre chiama `self.colore()`. Quale versione risponde?
 ( ) Quella della classe madre, perché la chiamata è scritta lì. | Succederebbe se la scelta fosse fatta prima di eseguire.
 (x) La prima che si trova salendo dalla classe dell'oggetto. | Il posto in cui è scritta la chiamata è indifferente.
 ( ) Quella scritta per ultima nel file. | L'ordine nel file è indifferente.
 :::
 
-::: domanda Una promessa più debole
+::: domanda Garanzia indebolita in una sottoclasse
 Un metodo di T garantisce una lista ordinata. Il metodo di S, che discende da T, restituisce gli stessi elementi in disordine e ci mette metà del tempo. S può sostituire T?
 (x) No: chi si fida dell'ordine si troverebbe con risultati sbagliati. | Garantisce meno di T.
 ( ) Sì, perché il nome e i parametri sono uguali. | È ciò che controlla il linguaggio, ed è poco.
 ( ) Sì, perché è più veloce. | Una risposta sbagliata in fretta resta sbagliata.
 :::
 
-::: domanda Aggiungere un tipo
+::: domanda Estensione con un tipo nuovo
 Dodici funzioni chiamano `f.area()` su figure qualunque. Si aggiunge la classe Esagono, con la sua `area`. Quante delle dodici vanno cambiate?
 ( ) Dodici. | Succede quando ogni funzione chiede il tipo.
 (x) Nessuna. | Mandano il segnale, e risponde la classe nuova.

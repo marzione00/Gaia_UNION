@@ -111,7 +111,7 @@ Il quadrato è una buona notizia: la parte finale della migrazione riguarda poch
 
 Le date del NIST sono del $30$ dicembre $2026$, e ne anticipano altre fissate appena due mesi prima. Verificare firme vecchie e aprire dati già protetti resta permesso. Questi calendari cambiano: prima di usarli conviene controllare l'originale.
 
-::: approfondimento Una sostituzione lunga vent'anni
+::: approfondimento Durata storica della sostituzione di un algoritmo
 Cambiare un algoritmo sembra questione di un aggiornamento. L'esperienza dice altro. La funzione d'impronta MD5 fu dichiarata debole nel $1996$, rotta nel $2004$, e nel $2012$ il programma spia Flame ne sfruttò un residuo, dimenticato nei certificati di un servizio, per fingersi un aggiornamento legittimo. SHA-1, rotta sulla carta nel $2005$, fu abbandonata dai programmi di navigazione nel $2017$. Gli algoritmi vivono nei distributori di biglietti, nei passaporti, nelle centraline, nei contratti firmati. Il ritardo viene da lì.
 :::
 
@@ -195,7 +195,7 @@ L'ordine delle righe è lo stesso in ogni colonna. La data della macchina cambia
 
 ## Gli errori tipici {#errori}
 
-::: errore Attesa della macchina
+::: errore Rinvio della migrazione
 «Cambieremo quando la macchina sarà vicina.» Con $s$ e $m$ di anni, il momento utile è già passato quando i giornali ne parlano. E chi possiede la prima macchina potrebbe tacere.
 :::
 

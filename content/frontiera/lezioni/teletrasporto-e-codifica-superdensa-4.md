@@ -114,7 +114,7 @@ Ecco mille chilometri, con fedeltà $0{,}98$ per tratto e memorie perfette:
 | $16$ | $5{,}6\%$ | $18$ millisecondi | $0{,}737$ |
 | $32$ | $24\%$ | $2{,}4$ millisecondi | $0{,}566$ |
 
-::: approfondimento Stato delle costruzioni
+::: approfondimento Stato delle realizzazioni
 Lo scambio di entanglement fu osservato nel $1998$. Una linea completa, con memorie abbastanza longeve e misure abbastanza precise da battere la fibra diretta su lunghe distanze, alla fine del $2026$ manca ancora. Ne esistono i pezzi: nel $2021$ a Delft tre nodi con difetti del diamante sono stati collegati in una piccola rete, e nel $2024$ tre gruppi, in Cina, negli Stati Uniti e nei Paesi Bassi, hanno intrecciato memorie distanti attraverso le fibre già posate sotto le città. Un'altra via evita la fibra. Nel $2017$ il satellite Micius ha distribuito coppie fra due stazioni lontane $1200$ chilometri: nel vuoto la luce si allarga e non viene assorbita, e le perdite crescono con il quadrato della distanza invece che esponenzialmente.
 :::
 
@@ -257,7 +257,7 @@ Perché una linea divisa in tratti con memorie è tanto più veloce di una fibra
 ( ) Le stazioni rinforzano i fotoni indeboliti. | Un fotone c'è o manca: indebolito vuol dire meno probabile.
 :::
 
-::: domanda Compito della misura centrale
+::: domanda Funzione della misura centrale
 Una stazione misura i suoi due qubit uno alla volta nella base $0,1$, invece di fare una misura di Bell. Che cosa resta ad Ada e Bruno?
 ( ) Una coppia di Bell, da correggere. | Serviva una domanda sui due qubit insieme.
 ( ) Una coppia di fedeltà $0{,}75$. | Le cifre note non formano alcun legame quantistico.

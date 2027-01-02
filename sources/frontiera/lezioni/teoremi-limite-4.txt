@@ -100,7 +100,7 @@ Nel 1936 la rivista americana *Literary Digest* spedì dieci milioni di schede e
 @ **The total error.** Let $m=E(\hat I)$ and $b=m-I$. Then $E((\hat I-I)^2)=E((\hat I-m)^2)+2b\,E(\hat I-m)+b^2$, and the middle term is zero. $\square$
 
 # esempi
-::: esempio Riduzione della varianza ¦ Variance reduction
+::: esempio Confronto fra stime Monte Carlo ¦ Comparison of Monte Carlo estimates
 $\pi$ si può scrivere anche come $\int_0^1 4\sqrt{1-x^2}\,dx$. Confrontare la stima per media di $4\sqrt{1-U^2}$ con il conteggio dei punti.
 @ $\pi$ can also be written as $\int_0^1 4\sqrt{1-x^2}\,dx$. Compare the estimate by averaging $4\sqrt{1-U^2}$ with the counting of points.
 **La varianza della media.** $E(16(1-U^2))-\pi^2=16\cdot\tfrac23-\pi^2\approx 0{,}797$.

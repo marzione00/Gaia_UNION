@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Confronto fra serrature diverse
+::: problema Confronto fra cifrari diversi
 ML-KEM esiste in tre taglie, $512$, $768$ e $1024$. AES in tre, $128$, $192$ e $256$. RSA ne ha una da $2048$, che vale quanto AES con $112$. I numeri misurano cose diverse: incognite, bit di chiave, cifre di un prodotto. Un amministratore deve sceglierne uno per ciascun sistema, e deve giustificarlo. Con quale metro si confrontano?
 :::
 
@@ -103,7 +103,7 @@ I numeri quantistici sono quelli di un'analisi del $2020$; il bando originale de
 4. Tutti gli anelli della catena devono avere categoria simile: vale quella del più debole.
 :::
 
-::: approfondimento Una porta quantistica costa cara
+::: approfondimento Costo di una porta quantistica
 Contare allo stesso modo porte ordinarie e quantistiche è un regalo a chi attacca. Un processore ordinario esegue miliardi di porte al secondo per ciascuna delle sue unità, con una spesa di energia minuscola per ciascuna. Una porta Toffoli protetta da un [codice correttore](unit:correzione-degli-errori-4) occupa migliaia di qubit per qualche microsecondo, dentro un impianto che li raffredda e li sorveglia. Il divario è di molti ordini di grandezza, e si traduce in decine di bit che le tabelle lasciano fuori. Il silenzio è voluto: se un giorno le porte quantistiche diventassero economiche, i livelli resterebbero validi.
 :::
 
@@ -135,7 +135,7 @@ Se una porta durasse un nanosecondo, come cambierebbe il conto?
 **Le macchine.** $2^{157-2\cdot58{,}13}=2^{40{,}7}$: quasi duemila miliardi. La velocità entra al quadrato, e il numero resta fuori portata.
 :::
 
-::: esempio Anello più debole
+::: esempio Sicurezza dell'anello più debole
 Un servizio usa ML-KEM-1024 per scambiare la chiave, AES-128 per cifrare e firma con ECDSA a $256$ bit. Qual è il suo livello?
 
 **Contro macchine ordinarie.** $128$ bit, per AES e per la firma: la categoria $5$ dello scambio è sprecata.

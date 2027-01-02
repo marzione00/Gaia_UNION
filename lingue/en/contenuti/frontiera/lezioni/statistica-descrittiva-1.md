@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three counters, the same mean
+::: problema Equal means and different distributions
 An office has three counters. At each of them the mean wait is ten minutes, and the sign at the entrance states it proudly. At counter A you almost always wait ten minutes. At counter B half of the people are out within five, and somebody stays for almost an hour. At counter C the wait is either very short or long, never in between. Which one do you choose, and what is missing from the sign?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The richest in the bar
+::: previsione Sensitivity of the mean to extreme values
 In a bar there are nine people with a yearly income between twenty and forty thousand euros. Someone who earns ten million walks in. What happens to the mean and to the median of the incomes?
 ( ) Both rise a lot.
 (x) The mean exceeds a million, the median barely moves.
@@ -76,7 +76,7 @@ $$\parte{m}{\bar x}=\frac{\parte{x}{2+2+3+4+5+5+6+8+15+50}}{10}=\parte{m}{10}\qq
 
 The mean has an advantage that the median envies: knowing the means and the sizes of two groups, we immediately obtain that of the joint group, $\bar x=\dfrac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}$. With medians we have to go back to the data.
 
-::: approfondimento An astronomer and the average man
+::: approfondimento Adolphe Quetelet and the average man
 In $1835$ the Belgian astronomer Adolphe Quetelet applied to people the tools born for the measurements of the sky. He collected heights, weights, marriages, crimes, and proposed the “average man”, in whom he saw the model of which every individual would be an imperfect copy. The idea was enormously successful and left a misunderstanding. For the measurements of a star the mean approaches a value that really exists. For the heights of a people the mean describes the people, and the variety around it is the phenomenon to be understood.
 :::
 
@@ -98,7 +98,7 @@ The first step says that the absolute value of a mean does not exceed the mean o
 
 ## Worked examples {#esempi}
 
-::: esempio Three counters in six numbers
+::: esempio Measures of location and spread compared
 The waits at counter A are $8,9,9,10,10,10,10,11,11,12$; at counter C they are $1,2,3,4,5,15,16,17,18,19$. Calculate mean, median and standard deviation.
 
 **The means.** The sums are $100$ in both cases: $\bar x=10$.
@@ -110,7 +110,7 @@ The waits at counter A are $8,9,9,10,10,10,10,11,11,12$; at counter C they are $
 **The reading.** Mean and median are identical at the two counters. Only the spread tells them apart, and the double hump of C is seen only by drawing the data.
 :::
 
-::: esempio A mean with weights
+::: esempio Weighted mean
 A course has two classes. The first, $30$ students, has mean $24$; the second, $10$ students, has mean $28$. What is the mean of the course?
 
 **The temptation.** $\tfrac{24+28}2=26$ treats the two groups as if they were equal.
@@ -143,21 +143,21 @@ The columns are mean, median, standard deviation and number of waits within five
 
 ## Common mistakes {#errori}
 
-::: errore Saying “on average” and thinking “usually”
+::: errore Mean confused with typical value
 At counter B eight people out of ten wait less than the mean. With very asymmetric data the majority lies on one side, and the mean describes the total divided into equal parts.
 :::
 
-::: errore Averaging the averages
+::: errore Mean of the group means
 If the groups have different sizes we must weight. The same holds for percentages: $50\%$ of two and $10\%$ of a thousand do not give $30\%$ of something.
 :::
 
-::: errore Giving the centre without the spread
+::: errore Location without spread
 A river one metre deep on average can drown whoever crosses it. Beside every centre we must write how far the data move away from it, and with which measure.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Five temperatures [base]
+::: esercizio Summary measures of five temperatures [base]
 The temperatures of five days are $18,21,19,25,17$ degrees. Calculate mean, median and standard deviation.
 >>> soluzione
 **The mean.** The sum is $100$, so $\bar x=20$.
@@ -167,7 +167,7 @@ The temperatures of five days are $18,21,19,25,17$ degrees. Calculate mean, medi
 **The deviation.** The squared deviations are $4,1,1,25,9$, in all $40$. $s=\sqrt{40/4}\approx 3.16$ degrees.
 :::
 
-::: esercizio The missing datum [base]
+::: esercizio Reconstruction of a datum from the mean [base]
 Six measurements have mean $12$. Five of them are $10,11,12,12,14$. What is the sixth? Does the median change when it is added to the other five?
 >>> soluzione
 **The sixth.** The total must be $72$, and the five known ones add up to $59$: $13$ is missing.
@@ -175,7 +175,7 @@ Six measurements have mean $12$. Five of them are $10,11,12,12,14$. What is the 
 **The median.** With five data it is $12$. With $10,11,12,12,13,14$ the two central ones are $12$ and $12$: it stays $12$.
 :::
 
-::: esercizio Changing units [medio]
+::: esercizio Linear transformation of the measures [medio]
 A series of temperatures has mean $20\,^\circ\mathrm C$ and standard deviation $5\,^\circ\mathrm C$. In degrees Fahrenheit $y=1.8\,x+32$. What are the mean, standard deviation and variance of the converted series?
 >>> soluzione
 **The mean.** It follows the same formula: $1.8\cdot 20+32=68\,^\circ\mathrm F$.
@@ -185,7 +185,7 @@ A series of temperatures has mean $20\,^\circ\mathrm C$ and standard deviation $
 **The variance.** $9^2=81$, that is $1.8^2=3.24$ times the $25$ square degrees we started from.
 :::
 
-::: esercizio Updating on the fly [medio]
+::: esercizio Running update of the mean [medio]
 A counter knows only how many measurements it has seen, $n$, and their mean $\bar x_n$. $x_{n+1}$ arrives. Write the new mean without rereading the data, and apply it: after nine measurements of mean $10$ a $20$ arrives.
 >>> soluzione
 **The formula.** $\bar x_{n+1}=\dfrac{n\bar x_n+x_{n+1}}{n+1}=\bar x_n+\dfrac{x_{n+1}-\bar x_n}{n+1}$.
@@ -195,7 +195,7 @@ A counter knows only how many measurements it has seen, $n$, and their mean $\ba
 **The reading.** The mean moves towards the new datum by a fraction $\tfrac1{n+1}$ of the distance: the more data it has seen, the less it lets itself be surprised. For the median a similar rule is missing, because the queue must be remembered.
 :::
 
-::: esercizio How many can be far away [avanzato]
+::: esercizio Chebyshev's inequality for data [avanzato]
 Let $\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. Prove that the share of data with $|x_i-\bar x|\ge k\sigma$ is at most $\tfrac1{k^2}$. How many data of counter B lie beyond two standard deviations?
 >>> soluzione
 **The inequality.** Let $q$ be the number of far data. In the sum of squares they contribute at least $q\,k^2\sigma^2$, so $n\sigma^2\ge q\,k^2\sigma^2$ and $\tfrac qn\le\tfrac1{k^2}$.
@@ -207,21 +207,21 @@ Let $\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. Prove that the share of data with $
 
 ## Did you get it? {#domande}
 
-::: domanda The price of houses
+::: domanda Mean and median in skewed data
 In a city the mean of house prices is much higher than the median. What does this suggest?
 ( ) More than half of the houses cost more than the mean. | The opposite happens: half of them cost less than the median, which is already below the mean.
 (x) A few extremely expensive houses raise the mean. | The median counts them like any other house, the mean feels how much they cost.
 ( ) There is a calculation error: the two figures should coincide. | They coincide when the data are symmetric around the centre.
 :::
 
-::: domanda The same rise for everyone
+::: domanda Effect of a shift
 A company adds a hundred euros to every salary. What changes?
 (x) Mean and median rise by a hundred, the standard deviation stays the same. | All the data move together, and the distances between them stay as they were.
 ( ) Only the mean increases. | The median moves by the same amount too.
 ( ) The mean and the standard deviation increase by a hundred. | The deviations from the mean stay the same, because the mean moves too.
 :::
 
-::: domanda What to write on the sign
+::: domanda Choice of the measure to report
 You want to inform those who enter an office where waits are often short and sometimes very long. Which sentence is more useful?
 ( ) “Maximum wait: fifty minutes.” | The maximum depends on a single person, and will grow as we keep observing.
 (x) “Half of the people are out within five minutes, nine out of ten within fifteen.” | It gives the typical case and how badly it can go.

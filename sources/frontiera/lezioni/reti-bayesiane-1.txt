@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'erba è bagnata ¦ The grass is wet
+::: problema Cause alternative di un effetto ¦ Alternative causes of an effect
 Esci e trovi l'erba bagnata. Ha piovuto, o si è acceso l'irrigatore? Poi noti che anche la strada è bagnata, e la pioggia diventa quasi certa. E dell'irrigatore, che cosa pensi ora? Nessuno te ne ha parlato, eppure la tua opinione su di lui è cambiata.
 @ You go out and find the grass wet. Did it rain, or did the sprinkler come on? Then you notice that the road is wet too, and rain becomes almost certain. And what do you now think about the sprinkler? Nobody has mentioned it, yet your opinion about it has changed.
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ An arrow says on whom a table depends. That it also points to a cause is a further claim, to be defended.
 
 # esperimento
-::: previsione Trovare il colpevole ¦ Finding the culprit
+::: previsione Spiegazione per esclusione ¦ Explaining away
 L'erba è bagnata: la probabilità che abbia piovuto è salita dal $34\%$ al $58\%$. Ora qualcuno ti dice che l'irrigatore era acceso. La probabilità della pioggia…
 @ The grass is wet: the probability that it rained has risen from $34\%$ to $58\%$. Now somebody tells you that the sprinkler was on. The probability of rain…
 ( ) resta al $58\%$: irrigatore e pioggia non si toccano.
@@ -100,7 +100,7 @@ Sono le frecce **assenti** a contenere l'informazione. Fra nuvole e strada manca
 @ | the grass is wet and the sprinkler was on | $20\%$ | certain |
 **Da dove vengono le frecce e i numeri.** Le frecce si chiedono di solito a chi conosce il campo, partendo dalle cause e scendendo agli effetti. I numeri si stimano dai dati contando: fra i giorni con le nuvole, in quanti è piovuto. Se una combinazione non si è mai vista si aggiunge un caso immaginario per ogni risposta, così nessuna casella resta a zero. Esistono anche metodi che cercano le frecce nei dati, e trovano al più una famiglia di mappe equivalenti.
 @ **Where the arrows and the numbers come from.** The arrows are usually asked of those who know the field, starting from the causes and going down to the effects. The numbers are estimated from data by counting: among the days with clouds, on how many it rained. If a combination has never been seen we add one imaginary case for every answer, so that no box stays at zero. There are also methods that look for the arrows in the data, and find at most a family of equivalent maps.
-::: approfondimento Porcellini d'India e diagnosi ¦ Guinea pigs and diagnoses
+::: approfondimento Sewall Wright e Judea Pearl ¦ Sewall Wright and Judea Pearl
 Nel $1920$ il genetista Sewall Wright disegnò frecce fra le cause delle macchie nel pelo dei porcellini d'India, e calcolò quanto passava lungo ciascuna. Gli statistici diffidarono delle frecce per mezzo secolo. Negli anni ottanta Judea Pearl cercava un modo di far ragionare i computer con fatti incerti: i programmi di allora usavano regole con «fattori di certezza» sommati a mano, che contavano due volte lo stesso indizio. Le sue reti, chiamate bayesiane nel $1985$, risolvevano il problema con la sola probabilità. Uno dei primi usi fu la diagnosi delle malattie dei linfonodi, al livello degli specialisti.
 @ In $1920$ the geneticist Sewall Wright drew arrows between the causes of the spots in the coat of guinea pigs, and calculated how much passed along each. Statisticians distrusted arrows for half a century. In the eighties Judea Pearl was looking for a way of making computers reason with uncertain facts: the programs of the time used rules with “certainty factors” added by hand, which counted the same clue twice. His networks, called Bayesian in $1985$, solved the problem with probability alone. One of the first uses was the diagnosis of diseases of the lymph nodes, at the level of specialists.
 :::
@@ -112,7 +112,7 @@ Nel $1920$ il genetista Sewall Wright disegnò frecce fra le cause delle macchie
 @ **The product really is a probability.** The factors are positive. Summing over the last variable, which is a parent of none, its factor sums to $1$ and disappears; we repeat with the last but one, down to the first. The total is $1$. $\square$
 
 # esempi
-::: esempio Una giornata precisa ¦ A precise day
+::: esempio Probabilità congiunta di una configurazione ¦ Joint probability of a configuration
 Quanto è probabile: nuvole, irrigatore spento, pioggia, erba bagnata, strada bagnata?
 @ How probable is: clouds, sprinkler off, rain, wet grass, wet road?
 **Il prodotto.** $0{,}40\cdot0{,}90\cdot0{,}70\cdot0{,}90\cdot0{,}92\approx 0{,}209$.
@@ -120,7 +120,7 @@ Quanto è probabile: nuvole, irrigatore spento, pioggia, erba bagnata, strada ba
 **La lettura.** Una riga su $32$ prende un quinto della probabilità. Ogni fattore viene da una tabella diversa, e si può discutere da solo.
 @ **The reading.** One row out of $32$ takes a fifth of the probability. Every factor comes from a different table, and can be discussed on its own.
 :::
-::: esempio Un ladro o un temporale ¦ A burglar or a storm
+::: esempio Allarme con due cause ¦ Alarm with two causes
 Un allarme suona con probabilità $0{,}95$ se c'è un intruso, $0{,}20$ se c'è un temporale, $0{,}97$ con entrambi, $0{,}002$ senza. Intrusi: $2\%$ delle notti. Temporali: $10\%$. L'allarme suona. Quanto è probabile l'intruso? E se senti tuonare?
 @ An alarm rings with probability $0.95$ if there is an intruder, $0.20$ if there is a storm, $0.97$ with both, $0.002$ without. Intruders: $2\%$ of nights. Storms: $10\%$. The alarm rings. How probable is the intruder? And if you hear thunder?
 **Le quattro notti con l'allarme.** Entrambi: $0{,}02\cdot0{,}1\cdot0{,}97=0{,}00194$. Solo intruso: $0{,}01710$. Solo temporale: $0{,}01960$. Nessuno: $0{,}00176$. Totale $0{,}0404$.
@@ -130,7 +130,7 @@ Un allarme suona con probabilità $0{,}95$ se c'è un intruso, $0{,}20$ se c'è 
 **Con il tuono.** $\tfrac{0{,}00194}{0{,}00194+0{,}0196}\approx 9\%$. Il temporale ha spiegato l'allarme.
 @ **With thunder.** $\tfrac{0.00194}{0.00194+0.0196}\approx 9\%$. The storm has explained the alarm.
 :::
-::: esempio Frecce girate ¦ Turned arrows
+::: esempio Orientazione delle frecce e numero di parametri ¦ Arrow orientation and number of parameters
 La stessa storia dell'allarme, con le due telefonate dei vicini, si può disegnare partendo dagli effetti: prima le telefonate, poi l'allarme, poi intruso e temporale. Quanti numeri servono?
 @ The same story of the alarm, with the two phone calls from the neighbours, can be drawn starting from the effects: first the calls, then the alarm, then intruder and storm. How many numbers are needed?
 **Dalle cause.** Intruso $1$, temporale $1$, allarme $4$, due telefonate $2+2$: dieci.
@@ -181,21 +181,21 @@ Ogni domanda si risponde sommando le righe della tabella completa. Funziona con 
 @ Every question is answered by summing the rows of the full table. It works with five nodes. With forty we need the methods of the third lesson.
 
 # errori
-::: errore Moltiplicare probabilità come se fossero indipendenti ¦ Multiplying probabilities as if they were independent
+::: errore Indizi dipendenti moltiplicati ¦ Dependent evidence multiplied
 Erba e strada bagnate sono due indizi della stessa pioggia. Trattarli come estranei darebbe $0{,}54\cdot0{,}35\approx 0{,}19$ invece di $0{,}30$: insieme capitano molto più spesso.
 @ Wet grass and wet road are two clues of the same rain. Treating them as strangers would give $0.54\cdot0.35\approx 0.19$ instead of $0.30$: together they happen much more often.
 :::
-::: errore Leggere le frecce come sicure cause ¦ Reading the arrows as certain causes
+::: errore Frecce lette come cause ¦ Arrows read as causes
 Una rete ricavata dai dati descrive dipendenze. Girando una freccia le risposte possono restare identiche. Per dire che cosa accadrebbe **intervenendo** serve sapere che le frecce sono cause.
 @ A network derived from data describes dependencies. Turning an arrow the answers may stay identical. To say what would happen by **intervening** we must know that the arrows are causes.
 :::
-::: errore Scrivere zero in una tabella ¦ Writing zero in a table
+::: errore Probabilità nulla in una tabella ¦ Zero probability in a table
 Un $0$ dice «impossibile», e nessun indizio potrà mai farlo risalire. Se l'evento è soltanto molto raro si scrive un numero piccolo.
 @ A $0$ says “impossible”, and no clue will ever raise it. If the event is only very rare we write a small number.
 :::
 
 # esercizi
-::: esercizio Contare i numeri ¦ Counting the numbers [base]
+::: esercizio Numero di parametri di una rete ¦ Number of parameters of a network [base]
 Una rete ha otto variabili a due valori: due senza genitori, quattro con un genitore, due con tre genitori. Quanti numeri servono? E per una tabella unica?
 @ A network has eight two-valued variables: two without parents, four with one parent, two with three parents. How many numbers are needed? And for a single table?
 >>> soluzione
@@ -205,7 +205,7 @@ Una rete ha otto variabili a due valori: due senza genitori, quattro con un geni
 **La tabella unica.** $2^8-1=255$.
 @ **The single table.** $2^8-1=255$.
 :::
-::: esercizio Il cielo e l'irrigatore ¦ The sky and the sprinkler [base]
+::: esercizio Inferenza dalle tabelle ¦ Inference from the tables [base]
 Dalle tabelle del giardino calcola $P(I)$, $P(P)$ e $P(N\mid P)$.
 @ From the garden tables calculate $P(I)$, $P(P)$ and $P(N\mid P)$.
 >>> soluzione
@@ -215,7 +215,7 @@ Dalle tabelle del giardino calcola $P(I)$, $P(P)$ e $P(N\mid P)$.
 **La terza.** $\tfrac{0{,}28}{0{,}34}\approx 0{,}82$.
 @ **The third.** $\tfrac{0.28}{0.34}\approx 0.82$.
 :::
-::: esercizio Dalla strada al cielo ¦ From the road to the sky [medio]
+::: esercizio Inferenza dall'effetto alla causa ¦ Inference from effect to cause [medio]
 La strada è bagnata. Calcola $P(P\mid S)$ e poi $P(N\mid S)$, usando il fatto che la strada dipende soltanto dalla pioggia.
 @ The road is wet. Calculate $P(P\mid S)$ and then $P(N\mid S)$, using the fact that the road depends only on the rain.
 >>> soluzione
@@ -225,7 +225,7 @@ La strada è bagnata. Calcola $P(P\mid S)$ e poi $P(N\mid S)$, usando il fatto c
 **Il cielo.** Dato se ha piovuto, la strada diventa superflua: $0{,}905\cdot0{,}824+0{,}095\cdot P(N\mid\bar P)$, con $P(N\mid\bar P)=\tfrac{0{,}12}{0{,}66}\approx 0{,}182$. In tutto $0{,}762$.
 @ **The sky.** Given whether it rained, the road becomes superfluous: $0.905\cdot0.824+0.095\cdot P(N\mid\bar P)$, with $P(N\mid\bar P)=\tfrac{0.12}{0.66}\approx 0.182$. In all $0.762$.
 :::
-::: esercizio Due monete e un campanello ¦ Two coins and a bell [medio]
+::: esercizio Dipendenza indotta da un effetto comune ¦ Dependence induced by a common effect [medio]
 Lanci due monete oneste. Un campanello suona se sono uguali. Disegna la rete, con le sue tabelle. Che cosa sai della prima moneta se senti il campanello? E se poi vedi la seconda?
 @ You toss two fair coins. A bell rings if they are equal. Draw the network, with its tables. What do you know about the first coin if you hear the bell? And if you then see the second?
 >>> soluzione
@@ -238,7 +238,7 @@ Lanci due monete oneste. Un campanello suona se sono uguali. Disegna la rete, co
 **Con la seconda** la prima è determinata. Due cause indipendenti diventano legate quando si conosce il loro effetto.
 @ **With the second** the first is determined. Two independent causes become tied when their effect is known.
 :::
-::: esercizio Spiegare via, sempre? ¦ Explaining away, always? [avanzato]
+::: esercizio Condizioni per la spiegazione per esclusione ¦ Conditions for explaining away [avanzato]
 Due cause indipendenti $A$ e $B$, con probabilità $a$ e $b$, e un effetto certo se almeno una è presente, impossibile altrimenti. Mostra che, osservato l'effetto, sapere $B$ riporta $A$ alla sua probabilità iniziale. Che cosa accade invece se l'effetto richiede entrambe?
 @ Two independent causes $A$ and $B$, with probabilities $a$ and $b$, and an effect certain if at least one is present, impossible otherwise. Show that, once the effect is observed, knowing $B$ brings $A$ back to its initial probability. What happens instead if the effect requires both?
 >>> soluzione
@@ -253,7 +253,7 @@ Due cause indipendenti $A$ e $B$, con probabilità $a$ e $b$, e un effetto certo
 :::
 
 # domande
-::: domanda Una freccia che manca ¦ A missing arrow
+::: domanda Significato di una freccia assente ¦ Meaning of a missing arrow
 Nella mappa del giardino manca una freccia da «irrigatore» a «strada bagnata». Che cosa afferma chi l'ha disegnata?
 @ In the garden map there is no arrow from “sprinkler” to “wet road”. What does whoever drew it claim?
 ( ) Che irrigatore e strada sono indipendenti. | Sono legati attraverso le nuvole: chi annaffia lo fa quando è sereno.
@@ -263,7 +263,7 @@ Nella mappa del giardino manca una freccia da «irrigatore» a «strada bagnata�
 (x) Che, sapendo se ha piovuto, l'irrigatore non dice nulla di nuovo sulla strada. | È la promessa: dati i genitori, il resto che non discende diventa superfluo.
 @ That, knowing whether it rained, the sprinkler says nothing new about the road. | It is the promise: given the parents, the rest that does not descend becomes superfluous.
 :::
-::: domanda Due sintomi, una malattia ¦ Two symptoms, one disease
+::: domanda Indipendenza condizionata di due sintomi ¦ Conditional independence of two symptoms
 Febbre e tosse sono entrambe effetti dell'influenza, e nient'altro le lega. Sai già che il paziente ha l'influenza. Scopri che ha la febbre. La tosse diventa più probabile?
 @ Fever and cough are both effects of flu, and nothing else ties them. You already know the patient has flu. You discover they have a fever. Does the cough become more probable?
 ( ) Sì, i sintomi vanno insieme. | Vanno insieme finché la malattia è ignota.
@@ -273,7 +273,7 @@ Febbre e tosse sono entrambe effetti dell'influenza, e nient'altro le lega. Sai 
 (x) No: la febbre parlava della tosse soltanto attraverso l'influenza. | Conoscendo la causa comune, il legame si interrompe.
 @ No: the fever spoke of the cough only through the flu. | Knowing the common cause, the tie is broken.
 :::
-::: domanda Il motivo del risparmio ¦ The reason for the saving
+::: domanda Origine del risparmio di parametri ¦ Origin of the parameter saving
 Perché una rete può descrivere quaranta variabili con poche centinaia di numeri?
 @ Why can a network describe forty variables with a few hundred numbers?
 ( ) Perché le combinazioni improbabili si buttano via. | Tutte le combinazioni hanno la loro probabilità, calcolata dal prodotto.

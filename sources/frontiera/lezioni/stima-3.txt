@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Otto lampade e un calendario ¦ Eight lamps and a calendar
+::: problema Durata stimata da dati censurati ¦ Lifetime estimated from censored data
 Otto lampade dello stesso tipo vengono accese insieme. La prova dura dieci mesi. Sei si guastano, dopo $1{,}2$, $2{,}5$, $3{,}1$, $4{,}7$, $6{,}0$ e $8{,}5$ mesi. Le altre due, alla fine, sono ancora accese. Quanto dura in media una lampada di questo tipo?
 @ Eight lamps of the same type are switched on together. The test lasts ten months. Six fail, after $1.2$, $2.5$, $3.1$, $4.7$, $6.0$ and $8.5$ months. The other two, at the end, are still on. How long does a lamp of this type last on average?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The altimeter is imprecise, whereas $L$ is calculated exactly. The uncertainty lies in the chance that produced the data.
 
 # esperimento
-::: previsione Lo stesso risultato, quattro volte più dati ¦ The same result, four times as many data
+::: previsione Precisione e quantità di dati ¦ Precision and amount of data
 Con $7$ successi su $10$ la stima è $0{,}7$. Con $28$ su $40$ è ancora $0{,}7$. Che cosa cambia nella curva di $\ln L$?
 @ With $7$ successes out of $10$ the estimate is $0.7$. With $28$ out of $40$ it is still $0.7$. What changes in the curve of $\ln L$?
 ( ) Niente: la stima è la stessa.
@@ -94,7 +94,7 @@ Per $n$ grande, sotto condizioni che le leggi della tabella soddisfano, la stima
 @ It is **efficient**: no centred estimator has variance smaller than $\tfrac1{I(\theta)}$, as we shall see in the next lesson.
 - **Segue i cambi di variabile**: la stima di $g(\theta)$ è $g(\hat\theta)$. Se una lampada dura in media $7{,}7$ mesi, il tasso di guasto stimato è $\tfrac1{7{,}7}$ al mese.
 @ It **follows changes of variable**: the estimate of $g(\theta)$ is $g(\hat\theta)$. If a lamp lasts $7.7$ months on average, the estimated failure rate is $\tfrac1{7.7}$ per month.
-::: approfondimento Gli aerei che mancavano ¦ The aircraft that were missing
+::: approfondimento Abraham Wald e la selezione dei sopravvissuti ¦ Abraham Wald and survivorship bias
 Nel $1943$ Abraham Wald, matematico fuggito dall'Austria, lavorava a New York in un gruppo di statistici al servizio delle forze armate americane e affrontò un problema di dati incompleti. Si conoscevano i fori di proiettile sugli aerei rientrati, e nulla di quelli abbattuti. Wald scrisse la probabilità di tutto ciò che si vedeva, aerei mancanti compresi, e ne ricavò quanto era pericoloso un colpo in ogni zona. Le parti con pochi fori sugli aerei tornati erano le più vulnerabili: chi veniva colpito lì di solito non tornava. Il ragionamento è quello delle lampade ancora accese. Ciò che manca dai dati ha una probabilità, e quella probabilità entra nel conto.
 @ In $1943$ Abraham Wald, a mathematician who had fled Austria, was working in New York in a group of statisticians serving the American armed forces and faced a problem of incomplete data. The bullet holes on the aircraft that returned were known, and nothing about those shot down. Wald wrote the probability of everything that was seen, missing aircraft included, and derived from it how dangerous a hit was in each area. The parts with few holes on the returning aircraft were the most vulnerable: those hit there usually did not return. The reasoning is that of the lamps still on. What is missing from the data has a probability, and that probability enters the calculation.
 :::
@@ -110,7 +110,7 @@ Nel $1943$ Abraham Wald, matematico fuggito dall'Austria, lavorava a New York in
 @ **The threshold.** In that approximation $2\big(\ell(\hat\theta)-\ell(\theta)\big)\approx I\,(\hat\theta-\theta)^2$ is the square of a standard normal, less than $1.96^2=3.84$ in $95\%$ of the samples. Dividing by two we find $1.92$. $\square$
 
 # esempi
-::: esempio Le lampade, con carta e penna ¦ The lamps, with pen and paper
+::: esempio Stima di massima verosimiglianza di una durata ¦ Maximum-likelihood estimate of a lifetime
 Con durate esponenziali di media $\theta$, una lampada guasta al tempo $t$ contribuisce con la densità $\tfrac1\theta e^{-t/\theta}$, una ancora accesa al tempo $t$ con la probabilità $e^{-t/\theta}$ di durare di più. Trovare la stima e il suo errore.
 @ With exponential durations of mean $\theta$, a lamp that failed at time $t$ contributes the density $\tfrac1\theta e^{-t/\theta}$, one still on at time $t$ the probability $e^{-t/\theta}$ of lasting longer. Find the estimate and its error.
 **La curva.** Con $d$ guasti e tempo totale $T$ di accensione, $\ell(\theta)=-d\ln\theta-\tfrac T\theta$.
@@ -120,7 +120,7 @@ Con durate esponenziali di media $\theta$, una lampada guasta al tempo $t$ contr
 **L'errore.** $\tfrac{\hat\theta}{\sqrt d}\approx 3{,}1$ mesi. Contano i guasti visti, sei, e il numero di lampade entra soltanto attraverso il tempo totale.
 @ **The error.** $\tfrac{\hat\theta}{\sqrt d}\approx 3.1$ months. What counts is the failures seen, six, and the number of lamps enters only through the total time.
 :::
-::: esempio Due modi di dare una fascia ¦ Two ways of giving a band
+::: esempio Intervallo di Wald e intervallo di verosimiglianza ¦ Wald interval and likelihood interval
 Per le lampade confrontare $\hat\theta\pm 1{,}96\cdot\text{errore}$ con la fascia della soglia $1{,}92$.
 @ For the lamps compare $\hat\theta\pm 1.96\cdot\text{error}$ with the band of the threshold $1.92$.
 **La prima.** $7{,}67\pm 6{,}13$: da $1{,}5$ a $13{,}8$ mesi.
@@ -159,21 +159,21 @@ La media delle pagine viste esagera il tasso di errore, perché le pagine pulite
 @ The mean of the pages seen exaggerates the error rate, because the clean pages have vanished from the data. The estimate corrects it and, as a gift, says roughly how many clean pages there were.
 
 # errori
-::: errore Buttare i dati incompleti ¦ Throwing away incomplete data
+::: errore Dati censurati scartati ¦ Censored data discarded
 Le lampade ancora accese, i pazienti ancora vivi, i clienti ancora abbonati sono informazione. Toglierli accorcia ogni durata stimata.
 @ The lamps still on, the patients still alive, the customers still subscribed are information. Removing them shortens every estimated duration.
 :::
-::: errore Dare la cima senza la larghezza ¦ Giving the peak without the width
+::: errore Stima senza incertezza ¦ Estimate without uncertainty
 «La durata media è $7{,}67$ mesi» promette una precisione che sei guasti non hanno. Accanto alla stima va l'errore, o meglio la fascia dei valori credibili.
 @ “The mean duration is $7.67$ months” promises a precision that six failures do not have. Beside the estimate goes the error, or better the band of credible values.
 :::
-::: errore Fidarsi del modello perché il calcolo è riuscito ¦ Trusting the model because the calculation worked
+::: errore Modello accettato senza verifica ¦ Model accepted without checking
 La cima esiste anche quando il modello è sbagliato: è il meno peggiore fra i valori di quel modello. Lampade che invecchiano hanno durate lontane dall'esponenziale, e la formula darebbe comunque un numero.
 @ The peak exists even when the model is wrong: it is the least bad among the values of that model. Lamps that age have durations far from exponential, and the formula would still give a number.
 :::
 
 # esercizi
-::: esercizio Messaggi all'ora ¦ Messages per hour [base]
+::: esercizio Stima della media di Poisson ¦ Estimate of the Poisson mean [base]
 In nove ore arrivano in tutto $36$ messaggi, con conteggi di Poisson. Stima il tasso orario e il suo errore standard.
 @ In nine hours $36$ messages arrive in all, with Poisson counts. Estimate the hourly rate and its standard error.
 >>> soluzione
@@ -183,7 +183,7 @@ In nove ore arrivano in tutto $36$ messaggi, con conteggi di Poisson. Stima il t
 **L'errore.** $\sqrt{\tfrac{\hat\lambda}n}=\sqrt{\tfrac49}\approx 0{,}67$ messaggi all'ora.
 @ **The error.** $\sqrt{\tfrac{\hat\lambda}n}=\sqrt{\tfrac49}\approx 0.67$ messages per hour.
 :::
-::: esercizio Batterie sotto prova ¦ Batteries under test [base]
+::: esercizio Durata di batterie con prova interrotta ¦ Lifetime of batteries in a truncated test [base]
 Venti batterie lavorano per $100$ ore ciascuna, o fino al guasto. Quattro si guastano, dopo $30,50,70,90$ ore. Con durate esponenziali, stima la durata media.
 @ Twenty batteries work for $100$ hours each, or until failure. Four fail, after $30,50,70,90$ hours. With exponential durations, estimate the mean duration.
 >>> soluzione
@@ -193,7 +193,7 @@ Venti batterie lavorano per $100$ ore ciascuna, o fino al guasto. Quattro si gua
 **La stima.** $\tfrac{1840}4=460$ ore, con errore $\tfrac{460}{\sqrt4}=230$. La media dei soli guasti, $60$, sarebbe sbagliata di quasi otto volte.
 @ **The estimate.** $\tfrac{1840}4=460$ hours, with error $\tfrac{460}{\sqrt4}=230$. The mean of the failures alone, $60$, would be wrong by almost eight times.
 :::
-::: esercizio Cambiare variabile ¦ Changing variable [medio]
+::: esercizio Invarianza della stima di massima verosimiglianza ¦ Invariance of the maximum-likelihood estimate [medio]
 Per le lampade del problema stima la probabilità che una duri più di un anno. Perché basta sostituire $\hat\theta$?
 @ For the lamps of the problem estimate the probability that one lasts more than a year. Why is it enough to substitute $\hat\theta$?
 >>> soluzione
@@ -206,7 +206,7 @@ Per le lampade del problema stima la probabilità che una duri più di un anno. 
 **Il motivo.** Ogni valore di $\theta$ corrisponde a un solo valore di $q=e^{-12/\theta}$ con la stessa verosimiglianza. La cima si trova quindi nel punto corrispondente. Anche la fascia si trasporta: da $e^{-12/3{,}78}\approx 0{,}04$ a $e^{-12/19{,}3}\approx 0{,}54$.
 @ **The reason.** Every value of $\theta$ corresponds to a single value of $q=e^{-12/\theta}$ with the same likelihood. The peak is therefore at the corresponding point. The band is carried over too: from $e^{-12/3.78}\approx 0.04$ to $e^{-12/19.3}\approx 0.54$.
 :::
-::: esercizio Dove una moneta insegna di più ¦ Where a coin teaches the most [medio]
+::: esercizio Informazione di Fisher di una proporzione ¦ Fisher information of a proportion [medio]
 L'informazione di $n$ lanci è $\tfrac n{p(1-p)}$. Per quale $p$ è minima? Quanti lanci servono per un errore di $0{,}01$ con $p=\tfrac12$ e con $p=0{,}02$? Che cosa resta scomodo nel secondo caso?
 @ The information of $n$ tosses is $\tfrac n{p(1-p)}$. For which $p$ is it minimal? How many tosses are needed for an error of $0.01$ with $p=\tfrac12$ and with $p=0.02$? What remains awkward in the second case?
 >>> soluzione
@@ -219,7 +219,7 @@ L'informazione di $n$ lanci è $\tfrac n{p(1-p)}$. Per quale $p$ è minima? Quan
 **Lo scomodo.** Con $p=0{,}02$ un errore di $0{,}01$ è metà del valore da stimare. Per le quote piccole conta l'errore relativo, $\sqrt{\tfrac{1-p}{np}}$, che dipende dal numero di successi attesi $np$.
 @ **The awkward part.** With $p=0.02$ an error of $0.01$ is half of the value to be estimated. For small shares what matters is the relative error, $\sqrt{\tfrac{1-p}{np}}$, which depends on the expected number of successes $np$.
 :::
-::: esercizio Due parametri insieme ¦ Two parameters together [avanzato]
+::: esercizio Stima congiunta di media e varianza ¦ Joint estimate of mean and variance [avanzato]
 Per $n$ dati normali con $\mu$ e $\sigma^2$ ignoti trova le stime di massima verosimiglianza. La stima di $\sigma^2$ è centrata?
 @ For $n$ normal data with $\mu$ and $\sigma^2$ unknown find the maximum likelihood estimates. Is the estimate of $\sigma^2$ centred?
 >>> soluzione
@@ -237,7 +237,7 @@ Per $n$ dati normali con $\mu$ e $\sigma^2$ ignoti trova le stime di massima ver
 :::
 
 # domande
-::: domanda Una prova più lunga ¦ A longer test
+::: domanda Precisione e numero di guasti ¦ Precision and number of failures
 Nella prova delle lampade l'errore relativo è $\tfrac1{\sqrt d}$, con $d$ guasti. Che cosa lo riduce?
 @ In the lamp test the relative error is $\tfrac1{\sqrt d}$, with $d$ failures. What reduces it?
 ( ) Fermare la prova al primo guasto. | Con un guasto solo l'errore relativo è del cento per cento.
@@ -247,7 +247,7 @@ Nella prova delle lampade l'errore relativo è $\tfrac1{\sqrt d}$, con $d$ guast
 (x) Più lampade, oppure una prova più lunga: entrambe producono più guasti. | Conta quanti guasti si vedono in tutto, comunque si ottengano.
 @ More lamps, or a longer test: both produce more failures. | What counts is how many failures are seen in all, however they are obtained.
 :::
-::: domanda Una cima piatta ¦ A flat peak
+::: domanda Verosimiglianza piatta ¦ Flat likelihood
 La curva $\ell(\theta)$ è quasi orizzontale fra $2$ e $9$, con il massimo in $5$. Che cosa scrivi nel rapporto?
 @ The curve $\ell(\theta)$ is almost horizontal between $2$ and $9$, with the maximum at $5$. What do you write in the report?
 ( ) $\theta=5$. | Nasconde che quasi ogni valore fra $2$ e $9$ spiega i dati altrettanto bene.
@@ -257,7 +257,7 @@ La curva $\ell(\theta)$ è quasi orizzontale fra $2$ e $9$, con il massimo in $5
 ( ) Che il metodo ha fallito. | Il metodo ha funzionato: ha mostrato che i dati sono poco informativi.
 @ That the method has failed. | The method has worked: it has shown that the data are not very informative.
 :::
-::: domanda La stima di una radice ¦ The estimate of a square root
+::: domanda Stima di una funzione del parametro ¦ Estimate of a function of the parameter
 La stima di massima verosimiglianza di un'area è $\hat A=49$ metri quadri. Quale è quella del lato del quadrato?
 @ The maximum likelihood estimate of an area is $\hat A=49$ square metres. What is that of the side of the square?
 ( ) Un po' meno di $7$, per via della distorsione. | La distorsione può esserci, e la definizione di massimo resta quella: $7$.

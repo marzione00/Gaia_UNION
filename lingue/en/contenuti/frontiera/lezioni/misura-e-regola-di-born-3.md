@@ -249,7 +249,7 @@ Before measuring, the same well-chosen unitary gate is applied to the two states
 ( ) Yes, if the gate moves them apart. | A gate preserves inner products, and so angles.
 :::
 
-::: domanda Unambiguous discrimination
+::: domanda Role of unambiguous discrimination
 With two states at $60°$, on $1000$ photons the three-answer instrument gives $500$ “I don't know”. What are the other $500$ answers like?
 ( ) Half right. | Someone guessing would have this share.
 ( ) $93\%$ right. | That is the share of the best two-answer measurement.

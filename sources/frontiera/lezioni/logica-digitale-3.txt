@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il pulsante dell'ascensore ¦ The lift button
+::: problema Necessità di un elemento di memoria ¦ Need for a memory element
 Premi il pulsante dell'ascensore e lo lasci. La spia resta accesa finché la cabina arriva. Il pulsante è tornato come prima, eppure il circuito si comporta diversamente da un minuto fa. Come può un insieme di interruttori ricordare che qualcuno è passato?
 @ You press the lift button and let go. The light stays on until the cabin arrives. The button is back as before, and yet the circuit behaves differently from a minute ago. How can a set of switches remember that somebody has been there?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A hand moves one switch at a time. In a processor millions of bits change at the same instant, each looking at the values of the others, and somebody is needed to beat time.
 
 # esperimento
-::: previsione Una fila che si passa la voce ¦ A line passing the word along
+::: previsione Registro a scorrimento ¦ Shift register
 Quattro memorie sono in fila. A ogni colpo di orologio ciascuna prende il valore che aveva quella alla sua sinistra; la prima prende l'ingresso. Partono tutte da $0$ e l'ingresso è $1$ per un colpo solo. Che cosa si vede dopo tre colpi?
 @ Four memories are in a line. At every clock tick each takes the value that the one on its left had; the first takes the input. They all start from $0$ and the input is $1$ for a single tick. What is seen after three ticks?
 ( ) $1111$
@@ -87,7 +87,7 @@ Fra due fronti il segnale deve uscire da un registro, attraversare le porte e ar
 :::
 Un processore da $4$ GHz batte ogni $0{,}25$ nanosecondi. In quel tempo la luce percorre sette centimetri e mezzo, e un segnale in un filo sottile molto meno. Per andare più veloce si accorciano i cammini, anche spezzandone uno lungo con un registro a metà strada.
 @ A $4$ GHz processor ticks every $0.25$ nanoseconds. In that time light travels seven and a half centimetres, and a signal in a thin wire much less. To go faster the paths are shortened, also by splitting a long one with a register halfway.
-::: approfondimento In bilico ¦ In the balance
+::: approfondimento Metastabilità ¦ Metastability
 Che cosa accade se $d$ cambia proprio sul fronte? L'anello può fermarsi per qualche istante in una posizione di mezzo, né acceso né spento, come una matita in piedi sulla punta. Prima o poi cade da una parte, e quando lo farà è incerto: la probabilità di trovarlo ancora in bilico dopo un tempo $t$ cala come $e^{-t/\tau}$, con $\tau$ di qualche picosecondo. Dentro un circuito con un solo orologio il problema si evita rispettando la finestra. Quando arriva un segnale da fuori, un tasto o un altro chip, l'incontro sfortunato è inevitabile. Il rimedio è far passare il segnale per due memorie di seguito: la prima ha un periodo intero per decidersi, e la seconda vede quasi sempre un valore già fermo. «Quasi sempre» si può rendere lungo come l'età dell'universo, e resta un quasi.
 @ What happens if $d$ changes right at the edge? The loop may stop for a few instants in a middle position, neither on nor off, like a pencil standing on its tip. Sooner or later it falls to one side, and when it will do so is uncertain: the probability of finding it still in the balance after a time $t$ falls like $e^{-t/\tau}$, with $\tau$ of a few picoseconds. Inside a circuit with a single clock the problem is avoided by respecting the window. When a signal arrives from outside, a key or another chip, the unlucky encounter is inevitable. The remedy is to pass the signal through two flip-flops in a row: the first has a whole period to make up its mind, and the second almost always sees a value already still. "Almost always" can be made as long as the age of the universe, and it remains an almost.
 :::
@@ -101,7 +101,7 @@ Che cosa accade se $d$ cambia proprio sul fronte? L'anello può fermarsi per qua
 @ **The line moves by one place.** At the edge all the flip-flops read the values present **before** the edge, because the outputs change after a delay $t_q$ longer than the time during which the input must be held still. Hence the new $q_i$ equals the old $q_{i-1}$. After $k$ ticks $q_i$ contains what $d$ was $i+1$ ticks ago. $\square$
 
 # esempi
-::: esempio La spia dell'ascensore ¦ The lift light
+::: esempio Memoria SR per una spia ¦ SR latch for an indicator
 Come si collega un anello di due NOR alla spia del problema?
 @ How is a loop of two NORs connected to the light of the problem?
 **I comandi.** Il pulsante fa da $s$: una pressione breve porta $q$ a $1$. Il sensore del piano fa da $r$: quando la cabina arriva $q$ torna a $0$. La spia è $q$.
@@ -109,7 +109,7 @@ Come si collega un anello di due NOR alla spia del problema?
 **Il caso scomodo.** Se qualcuno preme mentre la cabina è al piano, $s=r=1$. Conviene decidere chi vince, per esempio usando $s\land\bar r$ al posto di $s$: con la cabina presente il pulsante è ignorato.
 @ **The awkward case.** If somebody presses while the cabin is at the floor, $s=r=1$. It pays to decide who wins, for example using $s\land\bar r$ in place of $s$: with the cabin present the button is ignored.
 :::
-::: esempio La frequenza di un piccolo circuito ¦ The frequency of a small circuit
+::: esempio Frequenza massima di un circuito ¦ Maximum frequency of a circuit
 Un registro risponde in $30$ ps e vuole l'ingresso pronto $20$ ps prima del fronte. Fra due registri c'è un sommatore a catena da $32$ bit, con porte da $10$ ps. A quale frequenza può lavorare? E con un sommatore a torneo?
 @ A register answers in $30$ ps and wants the input ready $20$ ps before the edge. Between two registers is a $32$-bit ripple adder, with $10$ ps gates. At what frequency can it work? And with a tournament adder?
 **A catena.** La profondità è $2\cdot32+1=65$ porte, cioè $650$ ps. $T\ge30+650+20=700$ ps, e $f\le1{,}43$ GHz.
@@ -156,21 +156,21 @@ Con $s=r=0$ l'uscita dipende da ciò che è successo prima: $1$ dopo l'accension
 @ With $s=r=0$ the output depends on what happened before: $1$ after switching on, $0$ after switching off. Releasing the two commands together, two perfectly equal gates oscillate; in a real circuit one is slightly quicker, and wins. In the last lines the column on the right shows a line of latches left open: the one passes through them all in one tick and disappears at the next.
 
 # errori
-::: errore Credere che l'uscita cambi quando cambia l'ingresso ¦ Believing that the output changes when the input changes
+::: errore Variazione immediata dell'uscita ¦ Immediate change of the output
 In una memoria sincrona l'ingresso può fare qualunque cosa fra due fronti, e l'uscita resta ferma. Chi legge un programma per circuiti come una lista di istruzioni eseguite in fila sbaglia quasi sempre su questo punto: gli aggiornamenti avvengono tutti insieme.
 @ In a flip-flop the input can do anything between two edges, and the output stays still. Whoever reads a program for circuits as a list of instructions executed in order almost always goes wrong on this point: the updates happen all together.
 :::
-::: errore Alzare la frequenza per andare più veloci ¦ Raising the frequency to go faster
+::: errore Frequenza oltre il limite dei ritardi ¦ Frequency beyond the delay limit
 Se il periodo scende sotto $t_q+t_p+t_s$ alcuni registri leggono valori provvisori, e i risultati diventano sbagliati in modo imprevedibile. Con il caldo le porte rallentano, e un circuito al limite funziona al mattino e sbaglia al pomeriggio.
 @ If the period goes below $t_q+t_p+t_s$ some registers read provisional values, and the results become wrong in an unpredictable way. With heat the gates slow down, and a circuit at the limit works in the morning and goes wrong in the afternoon.
 :::
-::: errore Dimenticare lo stato iniziale ¦ Forgetting the initial state
+::: errore Stato iniziale non definito ¦ Undefined initial state
 All'accensione ogni anello cade da una parte a caso. Un circuito con memoria ha bisogno di un segnale che lo porti a uno stato noto, e senza quel segnale una prova riuscita dice poco.
 @ When power comes on every loop falls to a random side. A circuit with memory needs a signal that takes it to a known state, and without that signal a successful test says little.
 :::
 
 # esercizi
-::: esercizio Seguire i comandi ¦ Following the commands [base]
+::: esercizio Evoluzione di una memoria SR ¦ Evolution of an SR latch [base]
 Un anello di NOR parte con $q=0$. I comandi $(s,r)$ sono in ordine $(0,0)$, $(1,0)$, $(0,0)$, $(0,1)$, $(1,0)$, $(0,0)$. Scrivi $q$ dopo ciascuno.
 @ A loop of NORs starts with $q=0$. The commands $(s,r)$ are in order $(0,0)$, $(1,0)$, $(0,0)$, $(0,1)$, $(1,0)$, $(0,0)$. Write $q$ after each.
 >>> soluzione
@@ -180,7 +180,7 @@ Un anello di NOR parte con $q=0$. I comandi $(s,r)$ sono in ordine $(0,0)$, $(1,
 **I valori.** $0,1,1,0,1,1$.
 @ **The values.** $0,1,1,0,1,1$.
 :::
-::: esercizio Otto fili, un filo ¦ Eight wires, one wire [base]
+::: esercizio Trasmissione seriale di un byte ¦ Serial transmission of a byte [base]
 Un registro a scorrimento di $8$ memorie spedisce un byte su un filo solo. L'orologio va a $1$ MHz. Quanto dura la spedizione? Quanti byte al secondo passano?
 @ A shift register of $8$ flip-flops sends a byte on a single wire. The clock runs at $1$ MHz. How long does sending take? How many bytes per second pass?
 >>> soluzione
@@ -190,7 +190,7 @@ Un registro a scorrimento di $8$ memorie spedisce un byte su un filo solo. L'oro
 **Il ritmo.** $10^6/8=125\,000$ byte al secondo.
 @ **The rate.** $10^6/8=125\,000$ bytes per second.
 :::
-::: esercizio Dimezzare l'orologio ¦ Halving the clock [medio]
+::: esercizio Divisore di frequenza ¦ Frequency divider [medio]
 Una memoria sincrona ha l'ingresso collegato alla propria uscita negata, $d=\bar q$. Che cosa fa $q$ nel tempo? Che cosa si ottiene mettendone tre in cascata, ognuna con l'orologio preso dall'uscita della precedente?
 @ A flip-flop has its input connected to its own negated output, $d=\bar q$. What does $q$ do over time? What do we get by putting three in cascade, each with its clock taken from the output of the previous one?
 >>> soluzione
@@ -200,7 +200,7 @@ Una memoria sincrona ha l'ingresso collegato alla propria uscita negata, $d=\bar
 **Tre.** Ognuna dimezza di nuovo: $f/2$, $f/4$, $f/8$. Un quarzo da $32\,768$ Hz seguito da quindici di queste memorie dà un colpo al secondo, perché $2^{15}=32\,768$: è il cuore di un orologio da polso.
 @ **Three.** Each halves again: $f/2$, $f/4$, $f/8$. A $32\,768$ Hz quartz followed by fifteen of these flip-flops gives one tick per second, because $2^{15}=32\,768$: it is the heart of a wristwatch.
 :::
-::: esercizio Spezzare un cammino ¦ Splitting a path [medio]
+::: esercizio Suddivisione di un cammino in stadi ¦ Division of a path into stages [medio]
 Fra due registri ci sono $800$ ps di porte. Il registro costa in tutto $50$ ps fra ritardo e anticipo. Qual è la frequenza massima? E inserendo registri in modo da dividere le porte in quattro tratti da $200$ ps? Quanto impiega un dato ad arrivare in fondo nei due casi?
 @ Between two registers there are $800$ ps of gates. The register costs $50$ ps in all between delay and advance. What is the maximum frequency? And inserting registers so as to divide the gates into four stretches of $200$ ps? How long does a datum take to reach the end in the two cases?
 >>> soluzione
@@ -213,7 +213,7 @@ Fra due registri ci sono $800$ ps di porte. Il registro costa in tutto $50$ ps f
 **Il singolo dato.** Impiega $850$ ps nel primo caso e $4\cdot250=1000$ ps nel secondo. Aumentano i risultati al secondo, e ciascuno viaggia un po' più a lungo.
 @ **The single datum.** It takes $850$ ps in the first case and $4\cdot250=1000$ ps in the second. The results per second increase, and each travels a little longer.
 :::
-::: esercizio Una fila che si morde la coda ¦ A line that bites its own tail [avanzato]
+::: esercizio Registro a retroazione lineare ¦ Linear-feedback shift register [avanzato]
 Tre memorie in fila $q_2,q_1,q_0$ avanzano a ogni colpo: $q_0$ prende $q_1$, $q_1$ prende $q_2$, e $q_2$ prende $q_1\oplus q_0$. Parti da $001$ e scrivi gli stati successivi. Quanti colpi passano prima di tornare all'inizio? Quale stato è escluso, e perché?
 @ Three flip-flops in a line $q_2,q_1,q_0$ move on at every tick: $q_0$ takes $q_1$, $q_1$ takes $q_2$, and $q_2$ takes $q_1\oplus q_0$. Start from $001$ and write the following states. How many ticks pass before returning to the beginning? Which state is excluded, and why?
 >>> soluzione
@@ -228,7 +228,7 @@ Tre memorie in fila $q_2,q_1,q_0$ avanzano a ogni colpo: $q_0$ prende $q_1$, $q_
 :::
 
 # domande
-::: domanda Il segno della memoria ¦ The mark of memory
+::: domanda Riconoscimento di un circuito sequenziale ¦ Recognition of a sequential circuit
 Con gli stessi ingressi un circuito dà a volte $0$ e a volte $1$, sempre in modo prevedibile. Che cosa si può dire?
 @ With the same inputs a circuit gives sometimes $0$ and sometimes $1$, always in a predictable way. What can be said?
 (x) Contiene un anello, e conserva qualcosa del passato. | Senza anelli l'uscita dipende dai soli ingressi presenti.
@@ -238,7 +238,7 @@ Con gli stessi ingressi un circuito dà a volte $0$ e a volte $1$, sempre in mod
 ( ) Ha più di un'uscita. | Il numero di uscite lascia aperta la questione.
 @ It has more than one output. | The number of outputs leaves the question open.
 :::
-::: domanda Il ruolo dell'orologio ¦ The role of the clock
+::: domanda Funzione del segnale di orologio ¦ Function of the clock signal
 Perché in un processore quasi tutte le memorie cambiano sullo stesso fronte?
 @ Why do almost all the memories in a processor change on the same edge?
 (x) Perché così tutti leggono valori ormai fermi, usciti dal passo precedente. | I valori provvisori si esauriscono fra un fronte e l'altro.
@@ -248,7 +248,7 @@ Perché in un processore quasi tutte le memorie cambiano sullo stesso fronte?
 ( ) Perché i transistor sanno cambiare soltanto a orario. | Cambiano appena cambia il loro comando.
 @ Because transistors can change only on schedule. | They change as soon as their control changes.
 :::
-::: domanda Accorciare un cammino ¦ Shortening a path
+::: domanda Ottimizzazione fuori dal cammino critico ¦ Optimisation off the critical path
 Si raddoppia la velocità di un sommatore che **non** sta sul cammino più lungo. Di quanto può salire la frequenza dell'orologio?
 @ The speed of an adder that is **not** on the longest path is doubled. By how much can the clock frequency rise?
 ( ) Della metà del guadagno. | Le migliorie fuori dal cammino critico lasciano il periodo com'è.

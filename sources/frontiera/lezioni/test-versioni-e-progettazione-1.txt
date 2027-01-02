@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Trecento prove, tutte verdi ¦ Three hundred tests, all green
+::: problema Errore ai confini di una tariffa ¦ Error at the boundaries of a tariff
 Una piscina calcola il prezzo del biglietto dall'età: gratis sotto i sei anni, ridotto da sessantacinque in su. Il programma ha trecento prove automatiche, tutte superate. Il primo giorno un bambino che compie sei anni entra gratis. Si aprono le prove: età $30$, $31$, $32$, $33$… Trecento persone intorno ai quarant'anni. Quante prove servivano davvero, e **quali**?
 @ A swimming pool computes the ticket price from the age: free under six, reduced from sixty-five up. The program has three hundred automatic tests, all passed. On the first day a child turning six gets in free. The tests are opened: age $30$, $31$, $32$, $33$… Three hundred people around forty. How many tests were really needed, and **which**?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ A guard who sees nobody assures that nobody is passing there. A passed test assures one thing only: that case, that time, is fine.
 
 # esperimento
-::: previsione Tutte le righe percorse ¦ All the lines visited
+::: previsione Copertura delle righe e delle scelte ¦ Line coverage and branch coverage
 La funzione `prezzo` ha due scelte. Tre prove, età $30$, $4$ e $70$, ne percorrono ogni riga e ogni uscita. Si mettono apposta nel codice dieci errori piccoli, uno alla volta: un segno scambiato, un numero spostato di uno. Quanti ne scoprono le tre prove?
 @ The function `price` has two choices. Three tests, ages $30$, $4$ and $70$, visit every line and every exit of it. Ten small errors are planted in the code on purpose, one at a time: a sign swapped, a number shifted by one. How many do the three tests catch?
 ( ) Tutti e dieci: ogni riga è stata eseguita.
@@ -71,7 +71,7 @@ Un mutante sfuggito dice una di due cose. O manca una prova, e il mutante sugger
 @ An escaped mutant says one of two things. Either a test is missing, and the mutant suggests which; or the change is **harmless**, because the changed program always does the same thing. Deciding in general which of the two it is is [impossible](unit:indecidibilita-e-riduzioni-3), and usually a look is enough.
 **Piccole e grandi.** Le prove di una singola funzione sono svelte e dicono dove guardare. Quelle di più parti insieme trovano gli errori nati **fra** le parti, sono più lente, e quando falliscono indicano una zona larga. Servono molte delle prime e poche, scelte, delle seconde.
 @ **Small and large.** The tests of a single function are quick and say where to look. Those of several parts together find the errors born **between** the parts, are slower, and when they fail they point to a wide area. Many of the former are needed and a few, chosen, of the latter.
-::: approfondimento Trentasette secondi ¦ Thirty-seven seconds
+::: approfondimento Primo volo dell'Ariane 5 ¦ First flight of Ariane 5
 Il $4$ giugno $1996$ il primo Ariane $5$ decollò dalla Guyana francese, e dopo circa trentasette secondi deviò e si distrusse. Il sistema che misurava l'assetto era quello di Ariane $4$, provato in anni di voli. Convertiva la velocità orizzontale da un numero a $64$ bit in un intero a $16$, e sul vecchio razzo il valore era sempre abbastanza piccolo. Il nuovo accelerava di più. L'intero [traboccò](unit:rappresentazione-dellinformazione-2), il calcolatore si fermò, e quello di riserva, con lo stesso programma, si era fermato un istante prima. La commissione d'inchiesta notò che nessuna prova aveva usato la traiettoria del razzo nuovo. Il codice riusato era corretto nella regione in cui era nato, e il volo ne aveva superato il confine.
 @ On $4$ June $1996$ the first Ariane $5$ took off from French Guiana, and after about thirty-seven seconds it veered and destroyed itself. The system measuring its attitude was that of Ariane $4$, tested in years of flights. It converted the horizontal velocity from a $64$-bit number into a $16$-bit integer, and on the old rocket the value was always small enough. The new one accelerated more. The integer [overflowed](unit:rappresentazione-dellinformazione-2), the computer stopped, and the backup one, with the same program, had stopped an instant before. The inquiry board noted that no test had used the trajectory of the new rocket. The reused code was correct in the region where it was born, and the flight had crossed its border.
 :::
@@ -83,7 +83,7 @@ Il $4$ giugno $1996$ il primo Ariane $5$ decollò dalla Guyana francese, e dopo 
 @ **The hypothesis that holds everything up.** We supposed that the error was a shifted threshold. A program that answers wrongly only at $x=1234567$ passes those two tests, and a billion others. No finite number of tests rules out every wrong program: for every series of tests we can write a program that passes them all and is wrong elsewhere. Tests find the errors one can imagine; for the absence of errors a [proof](unit:lambda-calcolo-tipi-e-correttezza-4) is needed. $\square$
 
 # esempi
-::: esempio Quattro prove invece di otto ¦ Four tests instead of eight
+::: esempio Combinazioni a coppie di opzioni ¦ Pairwise combinations of options
 Una stampante ha tre opzioni: colore sì o no, fronte e retro sì o no, carta A$4$ o A$3$. Le combinazioni sono $2^3=8$. Con venti opzioni sarebbero $2^{20}$, più di un milione.
 @ A printer has three options: colour yes or no, double-sided yes or no, paper A$4$ or A$3$. The combinations are $2^3=8$. With twenty options they would be $2^{20}$, more than a million.
 **Un'osservazione dai registri dei guasti.** La maggior parte degli errori dipende da una sola opzione o da una **coppia** di opzioni. Si può allora chiedere meno: che per ogni coppia di opzioni compaiano tutte e quattro le possibilità.
@@ -134,21 +134,21 @@ La regola è una riga sola, e la prima prova la percorre tutta: copertura comple
 @ The rule is a single line, and the first test visits all of it: complete coverage, five errors caught out of eleven. Every year added is a border of the rule, and the surviving mutants say each time which one is missing. With four well-chosen years none is left.
 
 # errori
-::: errore Inseguire il cento per cento di copertura ¦ Chasing one hundred per cent coverage
+::: errore Copertura come obiettivo ¦ Coverage as a goal
 Se il numero diventa l'obiettivo, si scrivono prove che eseguono le righe senza controllare niente. La copertura è utile quando è bassa: indica dove nessuno ha guardato.
 @ If the number becomes the goal, people write tests that run the lines without checking anything. Coverage is useful when it is low: it points to where nobody has looked.
 :::
-::: errore Scrivere l'esito atteso copiandolo dal programma ¦ Writing the expected outcome by copying it from the program
+::: errore Esito atteso ricavato dal programma ¦ Expected result taken from the program
 Una prova nata così passa sempre, e difende l'errore da chi vorrà correggerlo. L'esito si calcola a mano, o con un secondo metodo, prima di eseguire.
 @ A test born this way always passes, and defends the error from whoever wants to correct it. The outcome is computed by hand, or by a second method, before running.
 :::
-::: errore Provare soltanto i casi che dovrebbero andare bene ¦ Testing only the cases that should go well
+::: errore Casi limite trascurati ¦ Neglected edge cases
 La lista vuota, il nome con un apostrofo, l'età di $-1$, il file che manca: sono ingressi anche loro, e il programma deve rispondere qualcosa di sensato. Ogni richiesta ha le sue classi di ingressi sbagliati.
 @ The empty list, the name with an apostrophe, the age of $-1$, the missing file: they are inputs too, and the program must answer something sensible. Every request has its classes of wrong inputs.
 :::
 
 # esercizi
-::: esercizio Trovare le classi ¦ Finding the classes [base]
+::: esercizio Classi di equivalenza degli ingressi ¦ Equivalence classes of the inputs [base]
 Una password è accettata se ha da $8$ a $64$ caratteri. Elenca le classi, scegli il minor numero di prove che metta due sentinelle a ogni confine e una in ogni classe, e di' l'esito atteso.
 @ A password is accepted if it has from $8$ to $64$ characters. List the classes, choose the smallest number of tests that puts two sentries at every border and one in every class, and say the expected outcome.
 >>> soluzione
@@ -158,7 +158,7 @@ Una password è accettata se ha da $8$ a $64$ caratteri. Elenca le classi, scegl
 **Le prove.** $7$ rifiutata, $8$ accettata, $64$ accettata, $65$ rifiutata: quattro, e ogni classe ne contiene almeno una. Conviene aggiungere la password vuota, che spesso segue un'altra strada nel codice.
 @ **The tests.** $7$ refused, $8$ accepted, $64$ accepted, $65$ refused: four, and every class contains at least one. It is worth adding the empty password, which often follows another path in the code.
 :::
-::: esercizio Quale prova manca ¦ Which test is missing [base]
+::: esercizio Mutante non rilevato ¦ Undetected mutant [base]
 La funzione restituisce il più grande fra `a` e `b`: `if a > b: return a`, poi `return b`. Le prove sono $(3,1)$ e $(1,3)$. (a) Sono coperte tutte le uscite? (b) Il mutante `if a >= b:` viene scoperto? (c) Quale prova lo scoprirebbe?
 @ The function returns the larger of `a` and `b`: `if a > b: return a`, then `return b`. The tests are $(3,1)$ and $(1,3)$. (a) Are all the exits covered? (b) Is the mutant `if a >= b:` caught? (c) Which test would catch it?
 >>> soluzione
@@ -171,7 +171,7 @@ La funzione restituisce il più grande fra `a` e `b`: `if a > b: return a`, poi 
 **(c)** Nessuna. L'unico caso in cui i due programmi seguono strade diverse è $a=b$, e lì restituiscono lo stesso numero. Il mutante è innocuo.
 @ **(c)** None. The only case in which the two programs follow different paths is $a=b$, and there they return the same number. The mutant is harmless.
 :::
-::: esercizio Il mutante che resiste ¦ The mutant that resists [medio]
+::: esercizio Mutante equivalente ¦ Equivalent mutant [medio]
 Nella funzione `sconto` del laboratorio `s` vale $0$, oppure $20$ se i pezzi sono almeno dieci; poi si aggiunge $5$ se `socio and s < 15`. Dimostra che cambiare $15$ in $16$, o `<` in `<=`, è innocuo. Quale messaggio dà questo al programmatore?
 @ In the function `discount` of the laboratory `s` is $0$, or $20$ if the items are at least ten; then $5$ is added if `member and s < 15`. Prove that changing $15$ to $16$, or `<` to `<=`, is harmless. What message does this give the programmer?
 >>> soluzione
@@ -181,7 +181,7 @@ Nella funzione `sconto` del laboratorio `s` vale $0$, oppure $20$ se i pezzi son
 **Il messaggio.** Il numero $15$ è arbitrario: qualunque soglia fra $1$ e $20$ farebbe lo stesso. Forse si voleva dire «se lo sconto grande manca», e scriverlo così sarebbe più chiaro. Un mutante resistente è spesso un pezzo di codice da semplificare.
 @ **The message.** The number $15$ is arbitrary: any threshold from $1$ to $20$ would do the same. Perhaps what was meant was "if the large discount is missing", and writing it that way would be clearer. A resistant mutant is often a piece of code to be simplified.
 :::
-::: esercizio Coppie di opzioni ¦ Pairs of options [medio]
+::: esercizio Collaudo a coppie di tre fattori ¦ Pairwise testing of three factors [medio]
 Un programma gira su $3$ sistemi, con $3$ browser e in $3$ lingue. (a) Quante combinazioni ci sono? (b) Dimostra che per coprire tutte le coppie servono almeno $9$ prove. (c) Costruiscine nove, prendendo la lingua $\ell=(s+b)\bmod 3$.
 @ A program runs on $3$ systems, with $3$ browsers and in $3$ languages. (a) How many combinations are there? (b) Prove that to cover all the pairs at least $9$ tests are needed. (c) Build nine, taking the language $\ell=(s+b)\bmod 3$.
 >>> soluzione
@@ -191,7 +191,7 @@ Un programma gira su $3$ sistemi, con $3$ browser e in $3$ lingue. (a) Quante co
 **(c)** Le nove prove sono $(s,b,(s+b)\bmod3)$. Ogni coppia $(s,b)$ compare. Data una coppia $(s,\ell)$, c'è un solo $b=(\ell-s)\bmod3$ che la produce, quindi compare; lo stesso per $(b,\ell)$. Un terzo del lavoro, e nessuna coppia dimenticata. $\square$
 @ **(c)** The nine tests are $(s,b,(s+b)\bmod3)$. Every pair $(s,b)$ appears. Given a pair $(s,\ell)$, there is a single $b=(\ell-s)\bmod3$ that produces it, so it appears; the same for $(b,\ell)$. A third of the work, and no pair forgotten. $\square$
 :::
-::: esercizio Quanti cammini? ¦ How many paths? [avanzato]
+::: esercizio Numero di cammini di una funzione ¦ Number of paths of a function [avanzato]
 Una funzione ha $n$ scelte `if` una dopo l'altra, ciascuna senza `else`. (a) Quante prove bastano per percorrere tutte le righe? E tutte le uscite? (b) Quanti cammini diversi ci sono? (c) Con $n=2$, costruisci un errore che due prove con tutte le uscite coperte lasciano passare. (d) Se una scelta sta dentro un ciclo ripetuto dieci volte, quanti cammini ha il ciclo?
 @ A function has $n$ `if` choices one after the other, each without `else`. (a) How many tests are enough to visit all the lines? And all the exits? (b) How many different paths are there? (c) With $n=2$, build an error that two tests with all the exits covered let through. (d) If a choice sits inside a loop repeated ten times, how many paths does the loop have?
 >>> soluzione
@@ -209,7 +209,7 @@ Una funzione ha $n$ scelte `if` una dopo l'altra, ciascuna senza `else`. (a) Qua
 :::
 
 # domande
-::: domanda Che cosa dice una prova superata ¦ What a passed test says
+::: domanda Conclusioni da prove superate ¦ Conclusions from passed tests
 Mille prove diverse sono tutte superate. Che cosa si può concludere?
 @ A thousand different tests are all passed. What can be concluded?
 ( ) Che gli errori rimasti sono rari. | Dipende da come sono state scelte le mille: le trecento della piscina erano quasi la stessa.
@@ -219,7 +219,7 @@ Mille prove diverse sono tutte superate. Che cosa si può concludere?
 ( ) Che il programma è corretto. | Può sbagliare sul caso milleuno.
 @ That the program is correct. | It may be wrong on case one thousand and one.
 :::
-::: domanda Righe eseguite e righe controllate ¦ Lines run and lines checked
+::: domanda Copertura e mutanti scoperti ¦ Coverage and killed mutants
 Una serie di prove copre tutte le righe e scopre il dieci per cento dei mutanti. Che cosa sta succedendo?
 @ A series of tests covers all the lines and catches ten per cent of the mutants. What is going on?
 ( ) I mutanti sono sbagliati. | Sono sbagliati apposta: il punto è accorgersene.
@@ -229,7 +229,7 @@ Una serie di prove copre tutte le righe e scopre il dieci per cento dei mutanti.
 ( ) Il codice è perfetto. | I mutanti misurano le prove, e del codice dicono poco.
 @ The code is perfect. | Mutants measure the tests, and say little about the code.
 :::
-::: domanda Dove mettere una prova in più ¦ Where to put one more test
+::: domanda Valori di confine ¦ Boundary values
 Una tariffa cambia a $100$ chilometri: «oltre i $100$ si paga di più». Hai già provato $50$ e $300$. Quali due prove aggiungi?
 @ A fare changes at $100$ kilometres: "over $100$ one pays more". You have already tested $50$ and $300$. Which two tests do you add?
 (x) $100$ e $101$. | «Oltre» esclude il $100$: una prova per lato del confine.

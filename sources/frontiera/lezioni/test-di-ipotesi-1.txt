@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La signora del tè ¦ The lady of the tea
+::: problema Esperimento della signora del tè ¦ Lady tasting tea experiment
 Una signora sostiene di riconoscere dal sapore se nella tazza è stato versato prima il latte o prima il tè. Le si preparano otto tazze, quattro per tipo, in ordine casuale, e le si dice che sono quattro e quattro. Le indovina tutte. Le credi?
 @ A lady claims to recognise from the taste whether the milk or the tea was poured into the cup first. Eight cups are prepared for her, four of each kind, in random order, and she is told that there are four and four. She gets them all right. Do you believe her?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Four aces are noticed because they were expected as a sign of cheating. If we go hunting for oddities after seeing the cards, every hand has one.
 
 # esperimento
-::: previsione Rimescolare le etichette ¦ Shuffling the labels
+::: previsione Test di permutazione ¦ Permutation test
 Dieci piante simili: cinque a caso ricevono un concime, le altre no. Le concimate crescono in media $4{,}4$ centimetri in più. Per giudicare il concime senza formule, che cosa conviene fare con i dieci numeri?
 @ Ten similar plants: five at random receive a fertiliser, the others do not. The fertilised ones grow on average $4.4$ centimetres more. To judge the fertiliser without formulas, what is best to do with the ten numbers?
 ( ) Controllare se $4{,}4$ è un numero grande.
@@ -73,7 +73,7 @@ Con tre tazze giuste su quattro il conto cambia: vanno sommate le scelte con tre
 @ **A threshold.** Whoever must decide fixes in advance a level $\alpha$, often $0.05$, and declares the result **significant** if $p\le\alpha$. The word means “hard to attribute to chance”, and is silent about the importance of the effect.
 **Test e intervalli.** Un intervallo al $95\%$ contiene proprio i valori che un test al $5\%$ non rifiuterebbe. L'intervallo dice di più, perché mostra anche quanto può essere grande l'effetto.
 @ **Tests and intervals.** An interval at $95\%$ contains precisely the values that a test at $5\%$ would not reject. The interval says more, because it also shows how large the effect may be.
-::: approfondimento Un tè alla stazione di Rothamsted ¦ A tea at Rothamsted
+::: approfondimento Ronald Fisher a Rothamsted ¦ Ronald Fisher at Rothamsted
 L'episodio è vero, o quasi. Negli anni venti, alla stazione agricola di Rothamsted, l'algologa Muriel Bristol rifiutò una tazza offerta da Ronald Fisher perché il latte era stato versato per primo. Fisher disse che la differenza era impossibile da sentire, e un collega propose di provare. Nel $1935$ Fisher aprì con questa storia il secondo capitolo di *The Design of Experiments*, senza nominare la signora e senza dire come era andata. Un testimone raccontò molti anni dopo che le aveva riconosciute tutte. Il capitolo spiega soprattutto come preparare la prova: quante tazze, in quale ordine, e perché soltanto il sorteggio protegge dalle differenze a cui nessuno ha pensato.
 @ The episode is true, or almost. In the nineteen-twenties, at the agricultural station of Rothamsted, the algae specialist Muriel Bristol refused a cup offered by Ronald Fisher because the milk had been poured in first. Fisher said that the difference was impossible to taste, and a colleague proposed a trial. In $1935$ Fisher opened with this story the second chapter of *The Design of Experiments*, without naming the lady and without saying how it had gone. A witness recounted many years later that she had recognised them all. The chapter explains above all how to prepare the trial: how many cups, in what order, and why only the draw protects against the differences nobody has thought of.
 :::
@@ -87,7 +87,7 @@ L'episodio è vero, o quasi. Negli anni venti, alla stazione agricola di Rothams
 @ **Tests and intervals correspond.** The two-sided test of $H_0:\mu=m$ rejects when $|\bar x-m|>t\,\tfrac s{\sqrt n}$. The values $m$ that survive are those with $|\bar x-m|\le t\,\tfrac s{\sqrt n}$, that is Student's interval. $\square$
 
 # esempi
-::: esempio Quindici teste su venti ¦ Fifteen heads out of twenty
+::: esempio Test sull'equità di una moneta ¦ Test for the fairness of a coin
 Una moneta lanciata venti volte dà quindici teste. Si vuole sapere se è truccata, in un verso o nell'altro.
 @ A coin tossed twenty times gives fifteen heads. We want to know whether it is loaded, in one direction or the other.
 **L'ipotesi nulla.** $p_{\text{testa}}=\tfrac12$. La statistica è la distanza da dieci: $5$.
@@ -99,7 +99,7 @@ Una moneta lanciata venti volte dà quindici teste. Si vuole sapere se è trucca
 **La lettura.** Se la moneta viene dalla tua tasca, il sospetto resta debole. Se viene dal banco di un giocoliere, basta per chiederne un'altra.
 @ **The reading.** If the coin comes from your pocket, the suspicion stays weak. If it comes from a juggler's stall, it is enough to ask for another.
 :::
-::: esempio Il sonno, di nuovo ¦ Sleep, again
+::: esempio Test $t$ per dati accoppiati ¦ Paired $t$ test
 Le dieci differenze di sonno hanno media $1{,}58$ ed errore standard $0{,}389$. Verificare l'ipotesi che la seconda sostanza equivalga alla prima.
 @ The ten sleep differences have mean $1.58$ and standard error $0.389$. Test the hypothesis that the second substance is equivalent to the first.
 **La statistica.** $t=\tfrac{1{,}58-0}{0{,}389}\approx 4{,}06$, con nove gradi di libertà.
@@ -140,21 +140,21 @@ Con gruppi più grandi le divisioni diventano troppe: venti contro venti ne ha o
 @ With larger groups the divisions become too many: twenty against twenty has over a hundred billion. We then draw a few thousand shuffles at random, and the frequency approximates $p$.
 
 # errori
-::: errore «p è la probabilità che l'ipotesi nulla sia vera» ¦ “p is the probability that the null hypothesis is true”
+::: errore Valore $p$ letto come probabilità dell'ipotesi ¦ $p$-value read as the probability of the hypothesis
 $p$ si calcola supponendo $H_0$ vera, quindi tace sulla sua probabilità. È lo stesso scambio fra $P(A\mid B)$ e $P(B\mid A)$ delle [malattie rare](unit:probabilita-e-teorema-di-bayes-1).
 @ $p$ is calculated supposing $H_0$ true, so it is silent about its probability. It is the same exchange between $P(A\mid B)$ and $P(B\mid A)$ as for [rare diseases](unit:probabilita-e-teorema-di-bayes-1).
 :::
-::: errore Prendere un p grande per una prova di uguaglianza ¦ Taking a large p as proof of equality
+::: errore Valore $p$ elevato letto come prova di uguaglianza ¦ Large $p$-value read as proof of equality
 Con $p=0{,}40$ i dati sono compatibili con l'assenza di effetto, e forse anche con un effetto notevole. Un esperimento piccolo dà quasi sempre un $p$ grande. Per sostenere «nessuna differenza» si guarda se l'intervallo è stretto attorno allo zero.
 @ With $p=0.40$ the data are compatible with the absence of effect, and perhaps also with a considerable effect. A small experiment almost always gives a large $p$. To maintain “no difference” we look at whether the interval is narrow around zero.
 :::
-::: errore Scegliere il verso dopo aver visto i dati ¦ Choosing the direction after seeing the data
+::: errore Verso scelto dopo i dati ¦ Direction chosen after the data
 Contare una coda sola perché la differenza è risultata positiva dimezza $p$ senza alcun merito. Se si era disposti a dichiarare anche il verso opposto, le code sono due.
 @ Counting only one tail because the difference turned out positive halves $p$ without any merit. If we were also willing to declare the opposite direction, there are two tails.
 :::
 
 # esercizi
-::: esercizio Dodici tazze ¦ Twelve cups [base]
+::: esercizio Numero di scelte con dodici tazze ¦ Number of choices with twelve cups [base]
 Con dodici tazze, sei per tipo, quante scelte ci sono? Quanto vale $p$ se la signora le riconosce tutte? E se ne sbaglia una per tipo?
 @ With twelve cups, six of each kind, how many choices are there? What is $p$ if the lady recognises them all? And if she gets one of each kind wrong?
 >>> soluzione
@@ -167,7 +167,7 @@ Con dodici tazze, sei per tipo, quante scelte ci sono? Quanto vale $p$ se la sig
 **Cinque su sei.** $\binom65\binom61=36$ scelte, più quella perfetta: $\tfrac{37}{924}\approx 0{,}040$. Con dodici tazze un errore è ancora tollerabile.
 @ **Five out of six.** $\binom65\binom61=36$ choices, plus the perfect one: $\tfrac{37}{924}\approx 0.040$. With twelve cups one mistake is still tolerable.
 :::
-::: esercizio Vero o falso, su p ¦ True or false, about p [base]
+::: esercizio Affermazioni corrette sul valore $p$ ¦ Correct statements about the $p$-value [base]
 Uno studio trova $p=0{,}03$. Quali frasi sono giuste? (a) C'è il $3\%$ di probabilità che l'effetto manchi. (b) Senza effetto, un risultato almeno così estremo capiterebbe $3$ volte su $100$. (c) L'effetto è importante. (d) Al livello $0{,}01$ il risultato non sarebbe dichiarato significativo.
 @ A study finds $p=0.03$. Which sentences are right? (a) There is a $3\%$ probability that the effect is absent. (b) Without an effect, a result at least this extreme would happen $3$ times in $100$. (c) The effect is important. (d) At the level $0.01$ the result would not be declared significant.
 >>> soluzione
@@ -177,7 +177,7 @@ Uno studio trova $p=0{,}03$. Quali frasi sono giuste? (a) C'è il $3\%$ di proba
 **Le sbagliate.** La prima scambia la condizione. La terza confonde quanto un effetto è visibile con quanto è grande.
 @ **The wrong ones.** The first swaps the condition. The third confuses how visible an effect is with how large it is.
 :::
-::: esercizio Tre contro tre ¦ Three against three [medio]
+::: esercizio Valore $p$ minimo con sei piante ¦ Minimum $p$-value with six plants [medio]
 Un esperimento ha tre piante trattate e tre di controllo. Qual è il più piccolo $p$ a due versi che il rimescolamento può dare? Che cosa ne deduci?
 @ An experiment has three treated plants and three controls. What is the smallest two-sided $p$ that shuffling can give? What do you deduce?
 >>> soluzione
@@ -190,7 +190,7 @@ Un esperimento ha tre piante trattate e tre di controllo. Qual è il più piccol
 **La deduzione.** Con tre per gruppo nessun risultato può scendere sotto $0{,}05$: l'esperimento era deciso prima di cominciare.
 @ **The deduction.** With three per group no result can go below $0.05$: the experiment was decided before it began.
 :::
-::: esercizio Dall'intervallo al test ¦ From the interval to the test [medio]
+::: esercizio Corrispondenza fra intervallo e test ¦ Correspondence between interval and test [medio]
 Un intervallo al $95\%$ per una differenza media è $[0{,}4;\ 3{,}6]$, da un campione grande. Ricava l'errore standard, la statistica del test di «nessuna differenza» e un'approssimazione di $p$.
 @ An interval at $95\%$ for a mean difference is $[0.4;\ 3.6]$, from a large sample. Derive the standard error, the statistic of the test of “no difference” and an approximation of $p$.
 >>> soluzione
@@ -203,7 +203,7 @@ Un intervallo al $95\%$ per una differenza media è $[0{,}4;\ 3{,}6]$, da un cam
 **Il valore p.** $P(|Z|\ge 2{,}45)\approx 0{,}014$, minore di $0{,}05$ come doveva.
 @ **The p-value.** $P(|Z|\ge 2.45)\approx 0.014$, less than $0.05$ as it had to be.
 :::
-::: esercizio La legge di p ¦ The law of p [avanzato]
+::: esercizio Distribuzione del valore $p$ ¦ Distribution of the $p$-value [avanzato]
 In un test con statistica continua a coda destra mostra che, se l'effetto esiste e la densità di $T$ si sposta verso destra, i $p$ piccoli diventano più frequenti dei grandi. Che aspetto ha l'istogramma di mille valori $p$ quando in $700$ casi l'effetto manca?
 @ In a test with a continuous right-tailed statistic show that, if the effect exists and the density of $T$ shifts to the right, small $p$ become more frequent than large ones. What does the histogram of a thousand $p$-values look like when in $700$ cases the effect is absent?
 >>> soluzione
@@ -218,7 +218,7 @@ In un test con statistica continua a coda destra mostra che, se l'effetto esiste
 :::
 
 # domande
-::: domanda Perché sorteggiare ¦ Why draw lots
+::: domanda Motivazione del sorteggio ¦ Rationale of randomisation
 Nel confronto fra piante, perché il concime va assegnato per sorteggio?
 @ In the comparison between plants, why must the fertiliser be assigned by lot?
 ( ) Per avere due gruppi identici. | Il sorteggio produce gruppi diversi, con differenze governate da una legge nota.
@@ -228,7 +228,7 @@ Nel confronto fra piante, perché il concime va assegnato per sorteggio?
 ( ) Perché serve a nascondere il trattamento a chi misura. | È un'altra precauzione, utile anch'essa, che si ottiene con le etichette coperte.
 @ Because it serves to hide the treatment from whoever measures. | It is another precaution, also useful, which is obtained with covered labels.
 :::
-::: domanda Due studi, due p ¦ Two studies, two p-values
+::: domanda Confronto fra due valori $p$ ¦ Comparison of two $p$-values
 Lo studio A ha $p=0{,}04$, lo studio B $p=0{,}06$, sulla stessa cura e con stime simili. Che cosa si conclude?
 @ Study A has $p=0.04$, study B $p=0.06$, on the same treatment and with similar estimates. What do we conclude?
 ( ) A conferma la cura e B la smentisce. | La differenza fra i due è minima; la soglia la ingigantisce.
@@ -238,7 +238,7 @@ Lo studio A ha $p=0{,}04$, lo studio B $p=0{,}06$, sulla stessa cura e con stime
 ( ) B ha usato meno dati. | Possibile, ma dai soli $p$ è impossibile saperlo.
 @ B used fewer data. | Possible, but from the $p$ alone it is impossible to know.
 :::
-::: domanda Una sorpresa di troppo ¦ One surprise too many
+::: domanda Interpretazione giornalistica di un test ¦ Journalistic interpretation of a test
 Un quotidiano scrive: «Risultato significativo: la probabilità che sia dovuto al caso è del $2\%$». Come va corretta la frase?
 @ A newspaper writes: “Significant result: the probability that it is due to chance is $2\%$”. How should the sentence be corrected?
 ( ) «La cura funziona nel $98\%$ dei pazienti.» | Confonde la prova con l'efficacia.

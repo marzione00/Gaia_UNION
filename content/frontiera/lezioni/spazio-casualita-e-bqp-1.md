@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tutte le partite di tris
+::: problema Ricerca completa di un gioco in poca memoria
 Vuoi sapere se a tris chi comincia può sempre vincere. Decidi di guardare **tutte** le partite possibili: sono $255\,168$. Un amico ti offre un magazzino di fogli per scriverle. Ti servono davvero? E se il gioco fosse più grande, e le partite un miliardo di miliardi?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione L'ordine delle scelte
+::: previsione Ordine dei quantificatori in un gioco
 Anna vuole che $x$ e $y$ siano uguali, Bruno che siano diverse. Ognuno sceglie il valore di una delle due. Chi vince?
 ( ) Sempre Anna.
 ( ) Sempre Bruno.
@@ -79,7 +79,7 @@ TQBF è **PSPACE-completo**: sta in PSPACE, e ogni problema di PSPACE vi si ridu
 
 Il certificato di SAT è un elenco di valori. Per un gioco serve una **strategia**, cioè una risposta a ogni mossa dell'altro, e scriverla per intero può richiedere uno spazio enorme. È la ragione per cui si pensa che PSPACE sia più grande di NP. Nessuno lo ha dimostrato: è aperto persino se sia diversa da P.
 
-::: approfondimento Il gioco delle città
+::: approfondimento Geografia generalizzata
 Uno dice «Napoli», l'altro deve dire una città che cominci con I, e così via senza ripetizioni; perde chi resta senza parole. Su un atlante qualunque, sapere chi vince è un problema PSPACE-completo, come lo sono le versioni ingrandite di molti giochi da tavolo. Il legame fra tempo e memoria ha avuto una sorpresa recente. Dal $1975$ si sapeva risparmiare soltanto un pochino di memoria rispetto al tempo. Nel $2025$ Ryan Williams ha dimostrato che ogni calcolo di $t$ passi, su una macchina a più nastri, si può rifare con circa $\sqrt{t\log t}$ caselle: un conto da un milione di passi, con poche migliaia. La memoria è ancora più preziosa di quanto si credesse.
 :::
 
@@ -99,7 +99,7 @@ Ora ogni livello **aggiunge** una lunghezza fissa. Bastano $cs$ livelli per arri
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre segnalibri per una parola
+::: esempio Palindromi in spazio logaritmico
 **Il problema.** Decidere se una parola lunga $n$ è palindroma usando memoria logaritmica.
 
 **La memoria.** Un contatore $i$ da $1$ a $n$, e un simbolo. Il posto simmetrico $n+1-i$ si ricava spostandosi e contando, con un secondo contatore.
@@ -155,21 +155,21 @@ Il tris finisce pari. Senza quaderno si visitano più di mezzo milione di posizi
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare la memoria ogni volta che si riscrive
+::: errore Spazio confuso con numero di scritture
 Mille scritture nella stessa casella occupano una casella. Il tempo conta le scritture, lo spazio conta le caselle diverse.
 :::
 
-::: errore Scambiare l'ordine dei quantificatori
+::: errore Scambio di quantificatori alternati
 $\forall y\,\exists x$ lascia scegliere $x$ **dopo** aver visto $y$; $\exists x\,\forall y$ chiede un solo $x$ che vada bene per tutti. La seconda frase implica la prima, e il viceversa è falso.
 :::
 
-::: errore Credere che poca memoria voglia dire poco tempo
+::: errore Poca memoria e tempo breve
 Con $s$ bit si può contare fino a $2^s$. Venti caselle permettono un milione di passi senza mai ripetersi; cento, più passi di quanti ne farebbe qualunque calcolatore.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Prima di ripetersi [base]
+::: esercizio Numero di configurazioni [base]
 Una macchina ha $5$ stati, un nastro di $10$ caselle e due simboli. Dopo quanti passi, al massimo, deve fermarsi o ripetersi?
 >>> soluzione
 **Le situazioni.** Stato, posto della testina, contenuto: $5\cdot10\cdot2^{10}=51\,200$.
@@ -177,7 +177,7 @@ Una macchina ha $5$ stati, un nastro di $10$ caselle e due simboli. Dopo quanti 
 **La conclusione.** Dopo $51\,200$ passi, se è ancora in moto, una situazione è già comparsa due volte.
 :::
 
-::: esercizio Vere o false [base]
+::: esercizio Valore di formule quantificate [base]
 Decidi: (a) $\exists x\,\forall y\,(x\lor y)$; (b) $\forall x\,\exists y\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$; (c) $\exists y\,\forall x\,\bigl((x\lor y)\land(\neg x\lor\neg y)\bigr)$.
 >>> soluzione
 **(a)** Vera: basta $x$ vera.
@@ -187,7 +187,7 @@ Decidi: (a) $\exists x\,\forall y\,(x\lor y)$; (b) $\forall x\,\exists y\,\bigl(
 **(c)** Falsa: nessun $y$ è diverso sia da vero sia da falso.
 :::
 
-::: esercizio Quaranta turni [medio]
+::: esercizio Costo di quaranta quantificatori [medio]
 Una formula ha $40$ variabili con quantificatori alternati, e valutarla per valori fissati costa un miliardesimo di secondo. Quanto dura la visita completa? E con $80$ variabili? Quanti valori si ricordano?
 >>> soluzione
 **Quaranta.** $2^{40}\approx1{,}1\cdot10^{12}$ finali: $1100$ secondi, circa $18$ minuti.
@@ -197,7 +197,7 @@ Una formula ha $40$ variabili con quantificatori alternati, e valutarla per valo
 **La memoria.** $40$ valori e poi $80$. Raddoppia, mentre il tempo si eleva al quadrato.
 :::
 
-::: esercizio Sommare con un riporto [medio]
+::: esercizio Addizione in spazio logaritmico [medio]
 Due numeri di $n$ cifre stanno nell'ingresso. Descrivi una macchina che scrive la somma, una cifra alla volta su un'uscita di sola scrittura, con memoria logaritmica. Quanto occupa in memoria per $n=1000$?
 >>> soluzione
 **Il metodo.** Si parte dalle unità. Un contatore dice a quale cifra si è; si leggono le due cifre in quella posizione, si sommano con il riporto, si scrive la cifra e si tiene il nuovo riporto.
@@ -205,7 +205,7 @@ Due numeri di $n$ cifre stanno nell'ingresso. Descrivi una macchina che scrive l
 **La memoria.** Il contatore (e uno d'aiuto per raggiungere la posizione), una cifra e il riporto: per $n=1000$ circa $10+10+4+1=25$ bit.
 :::
 
-::: esercizio Con memoria limitata l'arresto si decide [avanzato]
+::: esercizio Arresto con memoria limitata [avanzato]
 L'[arresto](unit:indecidibilita-e-riduzioni-2) è indecidibile in generale. Dimostra che è decidibile per le macchine che, su ogni ingresso lungo $n$, usano al più $n^2$ caselle.
 >>> soluzione
 **Il limite.** Le situazioni sono al più $T=|Q|\cdot n^2\cdot k^{n^2}$, un numero che si calcola da $M$ e da $n$.
@@ -217,21 +217,21 @@ L'[arresto](unit:indecidibilita-e-riduzioni-2) è indecidibile in generale. Dimo
 
 ## Hai capito? {#domande}
 
-::: domanda Perché NP sta in PSPACE
+::: domanda Inclusione di NP in PSPACE
 I certificati da provare sono un numero esponenziale. Perché la memoria resta polinomiale?
 ( ) Perché se ne provano soltanto alcuni. | Si provano tutti: è il tempo a crescere.
 (x) Perché ogni prova riusa lo spazio della precedente. | Si cancella e si ricomincia.
 ( ) Perché i certificati si comprimono. | Ciascuno ha già lunghezza polinomiale, e ne basta uno per volta.
 :::
 
-::: domanda Una strategia al posto di un elenco
+::: domanda Certificati e strategie
 Perché per TQBF manca un certificato breve evidente?
 (x) Perché chi vince deve avere una risposta a ogni mossa dell'altro. | Le mosse possibili si moltiplicano a ogni turno.
 ( ) Perché il problema è indecidibile. | Si decide con poca memoria e molta pazienza.
 ( ) Perché la formula è più lunga. | La lunghezza è la stessa che in SAT.
 :::
 
-::: domanda Una situazione che ritorna
+::: domanda Ripetizione di una configurazione
 Una macchina deterministica passa due volte per la stessa situazione: stesso stato, stesse testine, stesso nastro. Che cosa succede?
 ( ) Sta per fermarsi. | Se si fermasse, lo avrebbe fatto già la prima volta.
 ( ) Dipende da quanto tempo è passato. | Il tempo trascorso è estraneo alla situazione.

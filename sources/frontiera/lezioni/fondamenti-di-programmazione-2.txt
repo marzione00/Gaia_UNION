@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Nove anni di errore ¦ Nine years of error
+::: problema Errore nascosto nella ricerca binaria ¦ Hidden error in binary search
 Cercare in un elenco ordinato aprendolo sempre a metà è un'idea vecchia quanto i vocabolari. Il linguaggio Java ne aveva una versione scritta da un esperto, usata da milioni di programmi, provata per anni. Nel $2006$ si scoprì che su elenchi molto lunghi si fermava con un errore: la somma di due posti, calcolata prima di dividere per due, usciva dai trentadue bit. Le prove erano andate tutte bene. Come si può essere **sicuri** di un programma, se provarlo è insufficiente?
 @ Searching a sorted list by always opening it in the middle is an idea as old as dictionaries. The Java language had a version written by an expert, used by millions of programs, tested for years. In $2006$ it was discovered that on very long lists it stopped with an error: the sum of two places, calculated before dividing by two, went outside thirty-two bits. The tests had all gone well. How can one be **sure** of a program, if trying it out is not enough?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A habit is discovered by watching. The right invariant must be invented, and this is the creative part: it says **why** the loop works.
 
 # esperimento
-::: previsione Quale frase regge ¦ Which sentence holds
+::: previsione Riconoscimento di un invariante ¦ Recognition of an invariant
 Il ciclo somma i numeri: `s = 0`, `i = 0`, e finché `i < n` esegue `s = s + i`, `i = i + 1`. Quale frase è vera **ogni** volta che si guarda la condizione?
 @ The loop adds the numbers: `s = 0`, `i = 0`, and as long as `i < n` it runs `s = s + i`, `i = i + 1`. Which sentence is true **every** time the condition is looked at?
 ( ) $s=n(n-1)/2$.
@@ -77,7 +77,7 @@ Un ciclo è corretto se si trovano un **invariante** $I$ e una **variante** $t$,
 :::
 In un programma vero l'invariante si può scrivere come `assert`: la macchina lo controlla a ogni giro e si ferma alla prima bugia. È una prova, più severa delle altre, perché denuncia l'errore **dove nasce**.
 @ In a real program the invariant can be written as an `assert`: the machine checks it at every round and stops at the first lie. It is a test, stricter than the others, because it denounces the mistake **where it is born**.
-::: approfondimento Assegnare un significato ¦ Assigning a meaning
+::: approfondimento Logica di Floyd e Hoare ¦ Floyd-Hoare logic
 Nel $1967$ Robert Floyd propose di attaccare a ogni freccia di un diagramma una proposizione, vera ogni volta che l'esecuzione ci passa. Due anni dopo Tony Hoare ne fece un piccolo sistema di regole, una per ogni costrutto, e scrisse che un programma si può trattare come un oggetto matematico. Per anni sembrò un esercizio da lavagna: le dimostrazioni erano più lunghe dei programmi, e chi garantiva le dimostrazioni? La svolta venne quando a controllarle furono altri programmi. Oggi si dimostrano corretti nuclei di sistemi operativi, compilatori, protocolli di sicurezza, i comandi di linee ferroviarie senza conducente. Sono pochi, e costano. Per tutti gli altri l'eredità è un modo di pensare: prima di scrivere un ciclo, dire a parole che cosa resta vero.
 @ In $1967$ Robert Floyd proposed attaching to every arrow of a diagram a proposition, true every time the execution passes there. Two years later Tony Hoare turned it into a small system of rules, one for each construct, and wrote that a program can be treated as a mathematical object. For years it looked like a blackboard exercise: the proofs were longer than the programs, and who guaranteed the proofs? The turning point came when other programs checked them. Today kernels of operating systems, compilers, security protocols, the controls of driverless railway lines are proved correct. They are few, and expensive. For all the others the legacy is a way of thinking: before writing a loop, say in words what stays true.
 :::
@@ -91,7 +91,7 @@ Nel $1967$ Robert Floyd propose di attaccare a ogni freccia di un diagramma una 
 @ **The division is right.** At the beginning $q=0$, $r=a$: $a=0\cdot b+a$. A round starts with $r\ge b$ and leads to $q'=q+1$, $r'=r-b\ge0$, and $q'b+r'=qb+b+r-b=a$. The variant is $r$, which decreases by $b>0$. On leaving $0\le r<b$. The precondition is therefore $a\ge0$, $b>0$: with $b=0$ the loop turns forever, and the contract had excluded it. $\square$
 
 # esempi
-::: esempio La potenza veloce, spiegata dal suo invariante ¦ Fast powers, explained by their invariant
+::: esempio Invariante della potenza veloce ¦ Invariant of fast exponentiation
 Per calcolare $x^n$ si parte da `r = 1`, `b = x`, `e = n`; finché `e > 0`, se `e` è dispari `r = r * b`, poi `b = b * b` ed `e = e // 2`. Perché funziona? Seguilo per $3^{13}$.
 @ To calculate $x^n$ we start from `r = 1`, `b = x`, `e = n`; as long as `e > 0`, if `e` is odd `r = r * b`, then `b = b * b` and `e = e // 2`. Why does it work? Follow it for $3^{13}$.
 **L'invariante.** $r\cdot b^e=x^n$. All'inizio è $1\cdot x^n$.
@@ -101,7 +101,7 @@ Per calcolare $x^n$ si parte da `r = 1`, `b = x`, `e = n`; finché `e > 0`, se `
 **I valori.** $e$: $13,6,3,1,0$. $b$: $3,9,81,6561,\dots$ $r$: $1,3,3,243,1\,594\,323$. All'uscita $e=0$ e $r=x^n$. Quattro giri al posto di dodici moltiplicazioni.
 @ **The values.** $e$: $13,6,3,1,0$. $b$: $3,9,81,6561,\dots$ $r$: $1,3,3,243,1\,594\,323$. On leaving $e=0$ and $r=x^n$. Four rounds in place of twelve multiplications.
 :::
-::: esempio La radice intera, costruita dall'invariante ¦ The integer square root, built from the invariant
+::: esempio Radice quadrata intera ¦ Integer square root
 Si cerca il più grande intero $a$ con $a^2\le n$. Scrivi il ciclo partendo dalla frase che deve restare vera.
 @ We look for the largest integer $a$ with $a^2\le n$. Write the loop starting from the sentence that must stay true.
 **La frase.** $a^2\le n<b^2$: la risposta sta fra $a$, compreso, e $b$, escluso. All'inizio vanno bene $a=0$, $b=n+1$.
@@ -156,21 +156,21 @@ La somma dei due posti esce dai trentadue bit e il posto di mezzo diventa negati
 @ The sum of the two places goes outside thirty-two bits and the middle place becomes negative. Written as $a+\tfrac{b-a}2$ the calculation always stays in range. The invariant of the search was right; a condition on the **size** of the numbers was missing.
 
 # errori
-::: errore Un invariante vero e inutile ¦ A true and useless invariant
+::: errore Invariante troppo debole ¦ Invariant too weak
 $0\le i\le n$ resta vero a ogni giro della somma, e all'uscita dice $i=n$: niente su $s$. Un invariante deve essere abbastanza **forte** da dare, insieme all'uscita, ciò che si vuole.
 @ $0\le i\le n$ stays true at every round of the sum, and on leaving it says $i=n$: nothing about $s$. An invariant must be **strong** enough to give, together with the exit, what we want.
 :::
-::: errore Dimenticare di arrivare in fondo ¦ Forgetting to get to the end
+::: errore Terminazione non dimostrata ¦ Termination not proved
 Un ciclo può conservare la sua promessa per sempre senza mai finire. Invariante e variante sono due dimostrazioni diverse, e servono entrambe.
 @ A loop can keep its promise forever without ever ending. Invariant and variant are two different proofs, and both are needed.
 :::
-::: errore Chiedere scusa dopo ¦ Apologising afterwards
+::: errore Precondizione non rispettata ¦ Precondition not respected
 Una funzione che riceve un elenco disordinato e cerca a metà restituisce una risposta sbagliata, e la colpa è di chi l'ha chiamata. Il contratto va scritto dove chi chiama lo legge: nella prima riga della funzione, in parole.
 @ A function that receives an unsorted list and searches by halves returns a wrong answer, and the fault lies with the caller. The contract must be written where the caller reads it: in the first line of the function, in words.
 :::
 
 # esercizi
-::: esercizio Ragionare all'indietro ¦ Reasoning backwards [base]
+::: esercizio Precondizione più debole ¦ Weakest precondition [base]
 Quale condizione prima di `x = 2 * x + 1` garantisce $x>9$ dopo? E quale, prima di `x = x + y`, garantisce $x=10$? E prima di `x = 5`, per avere $x>3$?
 @ Which condition before `x = 2 * x + 1` guarantees $x>9$ after? And which, before `x = x + y`, guarantees $x=10$? And before `x = 5`, to have $x>3$?
 >>> soluzione
@@ -183,7 +183,7 @@ Quale condizione prima di `x = 2 * x + 1` garantisce $x>9$ dopo? E quale, prima 
 **La terza.** $5>3$, sempre vera: qualunque stato di partenza va bene.
 @ **The third.** $5>3$, always true: any initial state will do.
 :::
-::: esercizio La frase del massimo ¦ The sentence of the maximum [base]
+::: esercizio Invariante della ricerca del massimo ¦ Invariant of the maximum search [base]
 Il programma parte da `m = v[0]`, `i = 1`, e finché `i < len(v)` aggiorna `m` se `v[i] > m` e aumenta `i`. Scrivi l'invariante e controlla che dia la postcondizione.
 @ The program starts from `m = v[0]`, `i = 1`, and as long as `i < len(v)` it updates `m` if `v[i] > m` and increases `i`. Write the invariant and check that it gives the postcondition.
 >>> soluzione
@@ -193,7 +193,7 @@ Il programma parte da `m = v[0]`, `i = 1`, e finché `i < len(v)` aggiorna `m` s
 **All'uscita.** $i\ge n$ e $i\le n$ danno $i=n$: `m` è il massimo di tutti. La precondizione è che la lista abbia almeno un elemento.
 @ **On leaving.** $i\ge n$ and $i\le n$ give $i=n$: `m` is the maximum of all. The precondition is that the list has at least one element.
 :::
-::: esercizio Sommare contando ¦ Adding by counting [medio]
+::: esercizio Correttezza di una somma per incrementi ¦ Correctness of addition by increments [medio]
 Con `x = a`, `y = b`, finché `y > 0` si esegue `x = x + 1`, `y = y - 1`. Trova l'invariante e la variante. Per quali $a,b$ il programma calcola $a+b$? Che cosa restituisce per gli altri?
 @ With `x = a`, `y = b`, as long as `y > 0` we run `x = x + 1`, `y = y - 1`. Find the invariant and the variant. For which $a,b$ does the program calculate $a+b$? What does it return for the others?
 >>> soluzione
@@ -206,7 +206,7 @@ Con `x = a`, `y = b`, finché `y > 0` si esegue `x = x + 1`, `y = y - 1`. Trova 
 **Gli altri casi.** Se $b<0$ il ciclo non fa nemmeno un giro e resta $x=a$. La precondizione $b\ge0$ è necessaria, e serve anche nell'invariante: $y\ge0$.
 @ **The other cases.** If $b<0$ the loop does not make even one round and $x=a$ remains. The precondition $b\ge0$ is necessary, and is needed in the invariant too: $y\ge0$.
 :::
-::: esercizio Un polinomio senza potenze ¦ A polynomial without powers [medio]
+::: esercizio Schema di Horner ¦ Horner's scheme [medio]
 Per calcolare $c_0x^n+c_1x^{n-1}+\dots+c_n$ si parte da `r = 0` e per ogni coefficiente `c`, dal primo, si esegue `r = r * x + c`. Trova l'invariante. Calcola $2x^3-x+5$ per $x=3$. Quante moltiplicazioni servono?
 @ To calculate $c_0x^n+c_1x^{n-1}+\dots+c_n$ we start from `r = 0` and for every coefficient `c`, from the first, we run `r = r * x + c`. Find the invariant. Calculate $2x^3-x+5$ for $x=3$. How many multiplications are needed?
 >>> soluzione
@@ -219,7 +219,7 @@ Per calcolare $c_0x^n+c_1x^{n-1}+\dots+c_n$ si parte da `r = 0` e per ogni coeff
 **Quante.** Una per coefficiente dopo il primo: $n$. Calcolando ogni potenza da capo sarebbero circa $\tfrac{n^2}2$.
 @ **How many.** One per coefficient after the first: $n$. Calculating every power from scratch they would be about $\tfrac{n^2}2$.
 :::
-::: esercizio Scendere una scala con i pianerottoli ¦ Going down stairs with landings [avanzato]
+::: esercizio Terminazione con ordine lessicografico ¦ Termination by lexicographic order [avanzato]
 Un programma ha due interi $m,n\ge0$. Finché $m>0$ oppure $n>0$: se $n>0$ toglie $1$ a $n$; altrimenti toglie $1$ a $m$ e mette in $n$ un numero **qualsiasi**, scelto da qualcun altro. Dimostra che termina sempre. Perché è impossibile dire prima quanti giri farà?
 @ A program has two integers $m,n\ge0$. As long as $m>0$ or $n>0$: if $n>0$ it takes $1$ from $n$; otherwise it takes $1$ from $m$ and puts in $n$ **any** number, chosen by somebody else. Prove that it always ends. Why is it impossible to say beforehand how many rounds it will make?
 >>> soluzione
@@ -234,7 +234,7 @@ Un programma ha due interi $m,n\ge0$. Finché $m>0$ oppure $n>0$: se $n>0$ togli
 :::
 
 # domande
-::: domanda Quando deve valere ¦ When it must hold
+::: domanda Momenti in cui vale un invariante ¦ Points at which an invariant holds
 In quali momenti un invariante deve essere vero?
 @ At which moments must an invariant be true?
 (x) Ogni volta che si guarda la condizione del ciclo. | All'arrivo e dopo ogni giro, compreso l'ultimo.
@@ -244,7 +244,7 @@ In quali momenti un invariante deve essere vero?
 ( ) Soltanto alla fine del ciclo. | Alla fine serve, e ci si arriva perché valeva a ogni giro.
 @ Only at the end of the loop. | At the end it is needed, and we get there because it held at every round.
 :::
-::: domanda Diecimila prove riuscite ¦ Ten thousand successful tests
+::: domanda Collaudo e dimostrazione ¦ Testing and proof
 Un programma dà la risposta giusta su diecimila ingressi scelti a caso. Che cosa se ne può concludere?
 @ A program gives the right answer on ten thousand randomly chosen inputs. What can be concluded?
 ( ) Che è corretto. | Gli ingressi sono infiniti, e le prove ne toccano diecimila.
@@ -254,7 +254,7 @@ Un programma dà la risposta giusta su diecimila ingressi scelti a caso. Che cos
 ( ) Che le prove a caso sono inutili. | Trovano presto gli errori frequenti, ed è molto.
 @ That random tests are useless. | They soon find the frequent mistakes, and that is a lot.
 :::
-::: domanda Manca un pezzo ¦ A piece is missing
+::: domanda Correttezza parziale e totale ¦ Partial and total correctness
 Di un ciclo si è dimostrato che conserva $I$ e che $I\wedge\lnot c$ dà il risultato voluto. Che cosa manca?
 @ Of a loop it has been proved that it preserves $I$ and that $I\wedge\lnot c$ gives the desired result. What is missing?
 ( ) Una prova su un esempio grande. | Un esempio aggiunge poco a una dimostrazione completa.

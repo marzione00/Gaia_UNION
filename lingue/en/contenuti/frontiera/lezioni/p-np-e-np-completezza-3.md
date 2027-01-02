@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three wishes each
+::: problema Satisfiability with three literals
 A party is being organised. Every guest expresses three wishes, such as "let there be music", "no fireworks", "let us eat outdoors", and is happy if **at least one** is respected. With four guests an agreement is found by eye. With two hundred guests and sixty decisions to take, can everybody be made happy? And what does this party have to do with a group of people without quarrels, that is with a drawing of points and lines?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Pleasing four clauses
+::: previsione Unsatisfiable formula of four clauses
 The four requests are $x\lor y$, $x\lor\neg y$, $\neg x\lor y$, $\neg x\lor\neg y$. In the drawing there are four groups of two nodes. How many nodes can be chosen with no two connected?
 ( ) Two.
 (x) Three.
@@ -73,7 +73,7 @@ $$\varphi=\parte{i}{\varphi_{\text{start}}}\land\parte{f}{\varphi_{\text{windows
 
 It is the idea of the theorem: the history of a computation is a **table**, and the rules of a [Turing machine](unit:macchine-di-turing-1) are local. To know whether the table is honest it is enough to look at it in small pieces, and every piece is a small formula.
 
-::: approfondimento Two distant discoveries
+::: approfondimento Independent discovery by Cook and Levin
 Stephen Cook presented the theorem at a conference in May $1971$, in Shaker Heights, Ohio. Leonid Levin arrived at it in Moscow in those same years and published two pages in $1973$, with six problems in place of one; in the West the news arrived very late. The year after Cook's paper, Karp showed how contagious it was. Today the theorem is used every day **in the opposite direction** to the one it was born for: instead of saying "this problem is as hard as SAT", people translate their own problem into SAT and hand it to a specialised program. It is the subject of the [next lesson](unit:p-np-e-np-completezza-4).
 :::
 
@@ -100,7 +100,7 @@ If some $a_i$ is true, we make the $u$ before it true and those after it false. 
 
 ## Worked examples {#esempi}
 
-::: esempio Translating by hand
+::: esempio Reduction of a given formula
 $\varphi=(x\lor y\lor z)\land(\neg x\lor\neg y\lor z)$.
 
 **The nodes.** Six: $x_1,y_1,z_1$ and $\bar x_2,\bar y_2,z_2$.
@@ -159,21 +159,21 @@ The two methods agree every time. With few clauses the formulas are always satis
 
 ## Common mistakes {#errori}
 
-::: errore Connecting equal literals too
+::: errore Edges between equal literals
 Two nodes with the same label $z$ in different groups must be left **without** an edge: they can testify together. The edges between groups join only a literal to its opposite.
 :::
 
-::: errore Treating 2-SAT like 3-SAT
+::: errore Difference between 2-SAT and 3-SAT
 With two literals per clause the problem is in P. $a\lor b$ means "if $a$ is false then $b$", that is two arrows, and the formula is satisfiable when no variable reaches its opposite and comes back: a visit of the graph. The third literal changes everything.
 :::
 
-::: errore Splitting a clause without new variables
+::: errore Clause splitting without auxiliary variables
 $(a\lor b\lor c\lor d)$ differs from $(a\lor b)\land(c\lor d)$: with $a$ true and the rest false the first is true and the second is false. We need the variable $u$ that carries the promise from one piece to the other.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting nodes and edges [base]
+::: esercizio Size of the graph of a formula [base]
 For $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ how many nodes and how many edges does the graph have? Find three independent nodes.
 >>> soluzione
 **The nodes.** $3\cdot3=9$.
@@ -183,7 +183,7 @@ For $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ how m
 **Three nodes.** $x$ in the first, $y$ in the second, $x$ in the third: with $x$ and $y$ true the clauses are satisfied.
 :::
 
-::: esercizio Splitting a clause [base]
+::: esercizio Clauses with five literals [base]
 Rewrite $(a\lor b\lor c\lor d\lor e)$ as clauses with three literals. Check the case in which only $d$ is true.
 >>> soluzione
 **The clauses.** $(a\lor b\lor u)\land(\neg u\lor c\lor v)\land(\neg v\lor d\lor e)$.
@@ -191,7 +191,7 @@ Rewrite $(a\lor b\lor c\lor d\lor e)$ as clauses with three literals. Check the 
 **Only $d$ true.** $u$ true satisfies the first, $v$ true the second, $d$ the third.
 :::
 
-::: esercizio A colouring as a formula [medio]
+::: esercizio Colouring expressed as a formula [medio]
 Reduce "can this graph be coloured with three colours?" to SAT. How many variables and how many clauses are needed for $n$ nodes and $m$ edges?
 >>> soluzione
 **The variables.** $c_{v,k}$: node $v$ has colour $k$. They are $3n$.
@@ -201,7 +201,7 @@ Reduce "can this graph be coloured with three colours?" to SAT. How many variabl
 **Different neighbours.** For every edge $vw$ and colour $k$: $(\neg c_{v,k}\lor\neg c_{w,k})$. They are $3m$, in all $n+3m$ clauses.
 :::
 
-::: esercizio Inequalities with integers [medio]
+::: esercizio Integer programming [medio]
 **Integer programming**: are there integers that satisfy a system of linear inequalities? Reduce 3-SAT to this problem.
 >>> soluzione
 **The unknowns.** For every variable an integer with $0\le x\le1$: $1$ means true.
@@ -211,7 +211,7 @@ Reduce "can this graph be coloured with three colours?" to SAT. How many variabl
 **The double arrow.** The sum is at least $1$ when at least one term equals $1$, that is when a literal is true. With real numbers in place of integers the system is solved quickly: it is the obligation to be integers that makes it hard.
 :::
 
-::: esercizio Three colours that make an "or" [avanzato]
+::: esercizio Gadget for the disjunction [avanzato]
 A graph has a base triangle with the colours T (true), F (false), N. The "or" piece for $a$, $b$ has three new nodes $p,q,r$ connected to one another, with the edges $ap$ and $bq$. The nodes $a$, $b$ are T or F. Prove that $r$ can be coloured T when at least one of $a$ and $b$ is T, and is forced to F when both are F.
 >>> soluzione
 **Both F.** $p$ and $q$ differ from F, and from each other: they take T and N. F is left for $r$.
@@ -223,21 +223,21 @@ A graph has a base triangle with the colours T (true), F (false), N. The "or" pi
 
 ## Did you get it? {#domande}
 
-::: domanda Why triangles
+::: domanda Function of the triangles in the reduction
 What is the edge between two literals of the same clause for?
 ( ) To prevent both from being true. | They may be; the graph chooses one as witness.
 ( ) To remember the order of the literals. | The order makes no difference.
 (x) To make every clause give at most one node. | So $m$ nodes force all the clauses to be covered.
 :::
 
-::: domanda The certificate in the table
+::: domanda Certificate in the Cook-Levin table
 In the proof of Cook and Levin, where does the search for the certificate hide?
 ( ) In the number of steps $p(n)$. | It is a measure fixed beforehand.
 ( ) In the $2\times3$ windows. | Those check that every step follows the rules.
 (x) In the cells of the first row left free. | Satisfying the formula means filling them in well.
 :::
 
-::: domanda One more reduction
+::: domanda Reduction to SAT
 A colleague reduces her timetable problem to SAT in polynomial time. What has she proved?
 (x) That timetables can be handed to a program for SAT. | It is the most common practical use.
 ( ) That SAT is easy. | From timetables nothing is learned about SAT.

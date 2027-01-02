@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due mezzelune incastrate
+::: problema Gruppi di forma non convessa
 Guardi due mezzelune di punti, una abbracciata all'altra. Per l'occhio i gruppi sono due, evidenti. Le medie li tagliano con una retta e mandano dalla parte sbagliata $26$ punti su $110$. Che cosa vede l'occhio che le medie ignorano?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due punti nel mezzo
+::: previsione Effetto di due punti isolati
 Tre gruppi compatti di sei punti, più due punti isolati che stanno fra due di loro, come pietre in un guado. Si fondono i gruppi misurando la distanza fra i punti **più vicini**. Che cosa succede?
 ( ) I tre gruppi restano separati fino alla fine.
 (x) I due gruppi uniti dalle pietre si fondono presto, come se fossero uno.
@@ -84,7 +84,7 @@ Chiedere $m$ vicini serve a rompere i ponti: due pietre in un guado hanno pochi 
 | punti isolati | assegnati a forza | assegnati, tardi | lasciati fuori |
 | lavoro | $nk$ a giro | $n^2$ distanze | $n^2$, meno con un indice |
 
-::: approfondimento L'albero della vita, e un premio dopo diciotto anni
+::: approfondimento Tassonomia numerica e DBSCAN
 Alla fine degli anni cinquanta Robert Sokal, prima con Charles Michener e poi con Peter Sneath, propose di classificare gli esseri viventi contando le somiglianze e fondendo i più simili: il legame medio nacque lì, per la biologia. Gli alberi evolutivi di oggi usano metodi più raffinati, perché specie che cambiano a velocità diverse ingannano le distanze. Il metodo della densità, DBSCAN, è del $1996$, opera di Martin Ester, Hans-Peter Kriegel, Jörg Sander e Xiaowei Xu. Nel $2014$ ricevette un premio per avere retto alla prova del tempo: con dati geografici, dove i gruppi hanno le forme dei fiumi e delle strade, resta fra i primi da provare.
 :::
 
@@ -98,7 +98,7 @@ Se stanno insieme, ogni fusione ha aggiunto un ponte fra due punti a distanza $\
 
 ## Esempi svolti {#esempi}
 
-::: esempio Cinque numeri, tre alberi
+::: esempio Confronto fra tre criteri di legame
 Fondi $0,1,3,7,8$ con i tre legami. A quali altezze avvengono le fusioni?
 
 **I primi due passi** sono uguali: $\{0,1\}$ e $\{7,8\}$, ad altezza $1$.
@@ -110,7 +110,7 @@ Fondi $0,1,3,7,8$ con i tre legami. A quali altezze avvengono le fusioni?
 **La lettura.** I gruppi sono gli stessi, le altezze cambiano. Il salto più grande è sempre l'ultimo: due gruppi.
 :::
 
-::: esempio Le mezzelune, con tre metodi
+::: esempio Confronto di tre metodi sulle mezzelune
 Sulle mezzelune del laboratorio il legame singolo separa le due forme senza un errore, il medio e il completo le mescolano. La densità con $m=4$ dà due gruppi interi per un raggio fra $0{,}8$ e $1{,}0$. Che cosa succede fuori da quell'intervallo?
 
 **Raggio $0{,}3$.** Undici gruppetti e $44$ punti lasciati fuori.
@@ -120,7 +120,7 @@ Sulle mezzelune del laboratorio il legame singolo separa le due forme senza un e
 **La lettura.** L'intervallo buono è stretto. Si trova disegnando, per ogni punto, la distanza dal quarto vicino in ordine crescente, e cercando il gomito.
 :::
 
-::: esempio Interni, bordo, rumore
+::: esempio Classificazione dei punti in DBSCAN
 Punti $0;\,0{,}5;\,1;\,1{,}8;\,5$ con $\varepsilon=1$ e $m=3$. Classificali.
 
 **I vicinati.** $0$: $\{0;0{,}5;1\}$. $0{,}5$: $\{0;0{,}5;1\}$. $1$: $\{0;0{,}5;1;1{,}8\}$. $1{,}8$: $\{1;1{,}8\}$. $5$: solo se stesso.
@@ -174,21 +174,21 @@ Al crescere del raggio i frammenti si uniscono, le due mezzelune emergono, e all
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere le distanze in orizzontale
+::: errore Distanze lette in orizzontale
 In un dendrogramma due foglie vicine sulla carta possono essere lontane nei dati: ogni nodo si può girare senza cambiare nulla. Conta l'altezza a cui i loro rami si incontrano.
 :::
 
-::: errore Un raggio solo per densità diverse
+::: errore Raggio unico per densità diverse
 Un gruppo fitto e uno rado chiedono raggi diversi. Con quello piccolo il rado diventa rumore, con quello grande il fitto inghiotte i vicini.
 :::
 
-::: errore Buttare via il rumore
+::: errore Eliminazione dei punti di rumore
 I punti lasciati fuori sono spesso i più interessanti: una transazione strana, uno strumento guasto, una specie nuova. Vanno guardati, prima di toglierli.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un albero a mano [base]
+::: esercizio Costruzione di un dendrogramma [base]
 Fondi $1,2,6,9$ con il legame singolo e con il completo. Scrivi le altezze. Con quale taglio si hanno due gruppi, nei due casi?
 >>> soluzione
 **Singolo.** $\{1,2\}$ a $1$; $\{6,9\}$ a $3$; tutti a $4$. Taglio fra $3$ e $4$.
@@ -196,7 +196,7 @@ Fondi $1,2,6,9$ con il legame singolo e con il completo. Scrivi le altezze. Con 
 **Completo.** $1$; $3$; $8$. Taglio fra $3$ e $8$.
 :::
 
-::: esercizio Tre specie di punti [base]
+::: esercizio Tipi di punto al variare di $m$ [base]
 Punti $0,1,2,3,7,8$ con $\varepsilon=1$. Classificali per $m=3$ e per $m=2$.
 >>> soluzione
 **Con $m=3$.** Interni $1$ e $2$; bordo $0$ e $3$; rumore $7$ e $8$, che hanno due punti ciascuno.
@@ -204,7 +204,7 @@ Punti $0,1,2,3,7,8$ con $\varepsilon=1$. Classificali per $m=3$ e per $m=2$.
 **Con $m=2$.** Tutti interni: gruppi $\{0,1,2,3\}$ e $\{7,8\}$.
 :::
 
-::: esercizio La catena [medio]
+::: esercizio Effetto catena [medio]
 Cento punti su una retta, a distanza $1$ l'uno dall'altro. Quanto distano, con legame singolo e con legame completo, i due estremi dell'albero? Che cosa vede ciascuno, se la catena unisce due nuvole compatte?
 >>> soluzione
 **Singolo.** Tutto si fonde ad altezza $1$. **Completo.** L'ultima fusione è a $99$.
@@ -212,7 +212,7 @@ Cento punti su una retta, a distanza $1$ l'uno dall'altro. Quanto distano, con l
 **Le nuvole.** Il singolo vede una cosa sola, nuvole e catena insieme. Il completo spezza la catena in pezzi e tiene distinte le nuvole.
 :::
 
-::: esercizio Aggiornare le distanze [medio]
+::: esercizio Formula di aggiornamento di Lance e Williams [medio]
 Dopo avere fuso $A$ e $B$, mostra che la distanza media fra $A\cup B$ e $C$ è $\tfrac{|A|\,\bar d(A,C)+|B|\,\bar d(B,C)}{|A|+|B|}$. Perché questa formula fa risparmiare molto lavoro?
 >>> soluzione
 **Il conto.** La somma delle distanze fra $A\cup B$ e $C$ è $|A||C|\bar d(A,C)+|B||C|\bar d(B,C)$. Si divide per $(|A|+|B|)|C|$.
@@ -220,7 +220,7 @@ Dopo avere fuso $A$ e $B$, mostra che la distanza media fra $A\cup B$ e $C$ è $
 **Il risparmio.** Le distanze fra i punti si calcolano una volta. Poi ogni fusione aggiorna una riga della tabella.
 :::
 
-::: esercizio L'ordine dei punti [avanzato]
+::: esercizio Indipendenza dall'ordine dei dati [avanzato]
 Nel metodo della densità mostra che i gruppi di punti interni dipendono soltanto da $\varepsilon$ e $m$, mentre un punto di bordo può cambiare gruppo secondo l'ordine in cui si leggono i dati. Costruisci un esempio su una retta.
 >>> soluzione
 **Gli interni.** Essere interno dipende dalle distanze. I gruppi di interni sono le parti connesse del grafo che li unisce a distanza $\le\varepsilon$: nessun ordine vi compare.
@@ -232,21 +232,21 @@ Nel metodo della densità mostra che i gruppi di punti interni dipendono soltant
 
 ## Hai capito? {#domande}
 
-::: domanda Senza dire quanti
+::: domanda Riconoscimento dell'assenza di gruppi
 Quale metodo può rispondere «qui non ci sono gruppi, soltanto punti sparsi»?
 ( ) Le $k$ medie. | Restituiscono sempre $k$ gruppi, anche in una nuvola uniforme.
 ( ) L'albero, tagliato a un'altezza qualunque. | Mette ogni punto in un gruppo, magari da solo, e tocca a chi guarda decidere.
 (x) La densità. | Se nessun punto ha abbastanza vicini, tutti sono rumore.
 :::
 
-::: domanda Un salto lungo
+::: domanda Livello di taglio di un dendrogramma
 In un dendrogramma le fusioni avvengono a $0{,}4$; $0{,}5$; $0{,}6$; $0{,}7$; $3{,}1$. Quanti gruppi suggerisce?
 ( ) Cinque, quante le fusioni. | Le fusioni sono sempre una in meno dei punti.
 ( ) Uno, perché alla fine tutto si fonde. | Succede in ogni albero. Conta a quale prezzo.
 (x) Due: fra $0{,}7$ e $3{,}1$ non accade nulla. | Tagliando in quel vuoto manca una sola fusione.
 :::
 
-::: domanda Le case lungo il fiume
+::: domanda Scelta del metodo per dati geografici
 Vuoi trovare i paesi a partire dalla posizione delle case. I paesi seguono valli e coste, e ci sono cascine isolate. Da dove cominci?
 ( ) Dal legame singolo, senza altro. | Bastano poche cascine in fila per unire due paesi.
 (x) Dalla densità. | Forme qualunque, numero ignoto, punti isolati da lasciare fuori: è il suo terreno.

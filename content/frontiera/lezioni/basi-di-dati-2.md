@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un foglio che si contraddice
+::: problema Ridondanza e anomalie di aggiornamento
 La segreteria di una scuola tiene gli esami in un foglio unico: matricola, nome, corso, aula, voto. L'aula di fisica cambia, e qualcuno corregge la riga che ha davanti. Le altre duecento restano com'erano. Per un corso appena istituito, ancora senza esami, il posto manca. Si cancella l'unico esame di un corso, e con lui scompare l'aula. I dati erano tutti giusti. Che cosa era sbagliato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quali colonne bastano
+::: previsione Chiusura e chiavi
 Si sa che la matricola determina il nome, il corso determina l'aula, e matricola e corso insieme determinano il voto. Quale gruppo di colonne basta a individuare una riga intera?
 ( ) La matricola.
 ( ) Matricola e nome.
@@ -79,7 +79,7 @@ $$\parte{s}{\text{matricola}\to\text{nome}}\qquad\parte{c}{\text{corso}\to\text{
 
 Le tabelle nascono di solito prima, da un disegno delle **cose** e dei loro **legami**. Studenti e corsi sono cose, e ognuna diventa una tabella. Un legame «uno a molti», come un reparto con i suoi dipendenti, diventa una colonna dalla parte dei molti. Un legame «molti a molti», come studenti e corsi, diventa una tabella propria con le due chiavi, ed è lì che si scrivono le informazioni del legame.
 
-::: approfondimento Quando la forma perfetta costa qualcosa
+::: approfondimento Forma di Boyce-Codd e dipendenze perdute
 Una tabella dice quale insegnante di quale corso segue ciascuno studente. Ogni insegnante tiene un corso solo, quindi «insegnante $\to$ corso». E uno studente ha un insegnante per corso, quindi «studente, corso $\to$ insegnante». La prima freccia viola la forma normale. Dividendo in (insegnante, corso) e (studente, insegnante) le ripetizioni spariscono, e però la **seconda** regola sfugge al controllo di una tabella sola, e nulla impedisce di assegnare a uno studente due insegnanti di fisica. Esiste una forma un po' più permissiva, la **terza**, che tollera frecce dirette verso colonne di qualche chiave: si può sempre raggiungere conservando ogni regola dentro una tabella. La scelta fra le due è fra zero ripetizioni e zero controlli incrociati.
 :::
 
@@ -93,7 +93,7 @@ Senza la dipendenza la riunione può **inventare** righe. Con studente, sport, l
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trovare chiavi e difetti
+::: esempio Normalizzazione di una biblioteca
 Una biblioteca annota: codice del libro, titolo, editore, città dell'editore, lettore, data del prestito. Valgono codice $\to$ titolo, editore; editore $\to$ città; codice, data $\to$ lettore. Trova la chiave e dividi.
 
 **La chiave.** Codice e data: danno titolo ed editore, poi la città, poi il lettore. Nessuna freccia arriva a codice o data, quindi ogni chiave li contiene: è l'unica.
@@ -103,7 +103,7 @@ Una biblioteca annota: codice del libro, titolo, editore, città dell'editore, l
 **La divisione.** Editori (editore, città). Libri (codice, titolo, editore). Prestiti (codice, data, lettore). Tre fatti diversi, tre tabelle.
 :::
 
-::: esempio Le regole affidate alla macchina
+::: esempio Vincoli dichiarati nelle tabelle
 Le chiavi dichiarate diventano controlli automatici. Le tre tabelle degli esami, con una riga giusta e tre sbagliate.
 :::
 
@@ -181,21 +181,21 @@ L'ultima riga è il caso dell'approfondimento, con $S$ studente, $C$ corso, $I$ 
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere le dipendenze dai dati presenti
+::: errore Dipendenze dedotte dai dati presenti
 In un elenco di dieci persone nessun cognome si ripete, e si conclude che il cognome determina la persona. All'undicesima il programma si rompe. Le dipendenze si chiedono a chi conosce la materia; i dati possono soltanto smentirle.
 :::
 
-::: errore Mettere un elenco in una casella
+::: errore Elenco in una sola casella
 Una colonna `corsi` con dentro «fisica, logica» impedisce di cercare, contare e collegare. Un legame con molti elementi vuole una tabella propria, con una riga per ciascuno.
 :::
 
-::: errore Usare come chiave qualcosa che cambia
+::: errore Chiave soggetta a modifiche
 Un indirizzo di posta o un numero di telefono sembrano unici. Quando cambiano bisogna correggere tutti i rimandi. Un codice privo di significato resta valido per sempre.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Calcolare chiusure [base]
+::: esercizio Calcolo di chiusure e chiavi [base]
 Con $A\to B$, $\;BC\to D$, $\;D\to E$, trova $A^+$, $\;AC^+$ e tutte le chiavi di $ABCDE$.
 >>> soluzione
 **Le chiusure.** $A^+=AB$. $\;AC^+=ACBDE$, tutto.
@@ -203,7 +203,7 @@ Con $A\to B$, $\;BC\to D$, $\;D\to E$, trova $A^+$, $\;AC^+$ e tutte le chiavi d
 **Le chiavi.** Nessuna freccia arriva ad $A$ o a $C$: ogni chiave li contiene, e insieme bastano. L'unica è $AC$.
 :::
 
-::: esercizio Riconoscere la ripetizione [base]
+::: esercizio Dipendenza che causa una ripetizione [base]
 Una tabella ha CAP, città, via, numero, abitante. Con le regole CAP $\to$ città, e via, numero, CAP $\to$ abitante, quale fatto si ripete? Come si divide?
 >>> soluzione
 **La ripetizione.** La città è riscritta per ogni casa con lo stesso CAP: la freccia CAP $\to$ città parte da una parte della chiave.
@@ -211,7 +211,7 @@ Una tabella ha CAP, città, via, numero, abitante. Con le regole CAP $\to$ citt�
 **La divisione.** (CAP, città) e (CAP, via, numero, abitante).
 :::
 
-::: esercizio Dal racconto alle tabelle [medio]
+::: esercizio Progetto delle tabelle di un cinema [medio]
 Un cinema ha sale con un numero di posti, film con titolo e durata, proiezioni di un film in una sala a una certa ora, e biglietti per una proiezione, ciascuno con un posto. Quali tabelle, chiavi e rimandi servono? Come si vieta di vendere due volte lo stesso posto?
 >>> soluzione
 **Le tabelle.** Sale (**sala**, posti). Film (**film**, titolo, durata). Proiezioni (**proiezione**, film, sala, ora). Biglietti (**proiezione, posto**, prezzo).
@@ -221,7 +221,7 @@ Un cinema ha sale con un numero di posti, film con titolo e durata, proiezioni d
 **Il divieto.** La chiave dei biglietti è la coppia proiezione e posto: una seconda vendita viene respinta. Allo stesso modo, sala e ora insieme vanno dichiarate uniche fra le proiezioni.
 :::
 
-::: esercizio Una divisione che mente [medio]
+::: esercizio Scomposizione con perdita [medio]
 La tabella (studente, sport, lingua) contiene (Ada, vela, inglese) e (Ada, nuoto, greco). La si divide in (studente, sport) e (studente, lingua). Che cosa si ottiene riunendole? In quale situazione reale la divisione sarebbe invece corretta?
 >>> soluzione
 **Riunendo.** Quattro righe: vela e nuoto, ciascuno con inglese e greco. Due sono inventate, e quali fossero vere è perso.
@@ -229,7 +229,7 @@ La tabella (studente, sport, lingua) contiene (Ada, vela, inglese) e (Ada, nuoto
 **Quando è corretta.** Se sport e lingue sono fatti **indipendenti**, e la riga unica voleva dire soltanto «Ada pratica questo e studia quello». Allora la tabella di partenza avrebbe dovuto contenere tutte e quattro le combinazioni, e la divisione toglie la ripetizione. Se invece la riga voleva dire «Ada fa vela con un allenatore inglese», i due valori vanno tenuti insieme.
 :::
 
-::: esercizio Tabelle di due colonne [avanzato]
+::: esercizio Forma normale delle tabelle binarie [avanzato]
 Dimostra che ogni tabella con due sole colonne è in forma normale di Boyce e Codd, qualunque siano le dipendenze. Deduci che il metodo di divisione termina sempre. Perché allora non dividere tutto in tabelle di due colonne?
 >>> soluzione
 **Due colonne.** Siano $A$ e $B$. Una dipendenza non banale è $A\to B$ oppure $B\to A$. Se vale $A\to B$, allora $A^+=AB$ e $A$ è una superchiave; lo stesso per l'altra. Un punto di partenza vuoto vorrebbe dire una colonna costante, caso che si tratta a parte. Nessuna freccia viola la regola.
@@ -241,21 +241,21 @@ Dimostra che ogni tabella con due sole colonne è in forma normale di Boyce e Co
 
 ## Hai capito? {#domande}
 
-::: domanda Che cos'è una dipendenza
+::: domanda Significato di una dipendenza funzionale
 In una tabella vale corso $\to$ aula. Che cosa si può dire?
 ( ) Il corso è una chiave della tabella. | Lo è soltanto se determina tutte le colonne.
 (x) Due righe con lo stesso corso hanno la stessa aula. | È la definizione, letta sulle righe.
 ( ) Ogni aula ospita un corso solo. | Sarebbe la freccia opposta.
 :::
 
-::: domanda Il sintomo
+::: domanda Indizi di una tabella da dividere
 Quale segnale indica che una tabella andrebbe divisa?
 (x) Per correggere un fatto bisogna modificare molte righe. | Quel fatto dipende da qualcosa che nella tabella si ripete.
 ( ) Ha molte colonne. | Cento colonne che dipendono tutte dalla chiave vanno bene insieme.
 ( ) Ha milioni di righe. | La quantità riguarda gli indici e i dischi.
 :::
 
-::: domanda Molti a molti
+::: domanda Relazione molti a molti
 Un attore recita in molti film, un film ha molti attori. Dove si scrive il nome del personaggio?
 ( ) Nella tabella degli attori. | Un attore ha un personaggio diverso per ogni film.
 (x) In una tabella con attore e film come rimandi. | Il personaggio dipende dalla coppia.

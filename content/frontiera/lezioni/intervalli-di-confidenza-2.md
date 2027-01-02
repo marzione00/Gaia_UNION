@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una rete troppo corta
+::: problema Copertura con deviazione stimata
 Per il tragitto delle otto mattine la formula chiede $\sigma$, la deviazione vera, e nessuno la conosce. Viene spontaneo metterci quella del campione, $s=3{,}1$ minuti, e tenere il moltiplicatore $1{,}96$. Con quattro dati soli, però, una rete costruita così prende il palo $85$ volte su cento, invece di $95$. Dove si perdono le altre dieci?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Di quanto allargare
+::: previsione Moltiplicatore per campioni piccoli
 Con quattro dati, per riavere il $95\%$, quale moltiplicatore deve prendere il posto di $1{,}96$?
 ( ) Circa $2{,}0$: la differenza è un dettaglio.
 (x) Circa $3{,}2$.
@@ -84,7 +84,7 @@ Per dati normali $\dfrac{(n-1)s^2}{\sigma^2}$ segue la legge **chi quadro** con 
 
 Per il tragitto: la durata media sta fra $28{,}4$ e $33{,}6$ minuti, il tragitto di domani fra $23{,}2$ e $38{,}8$. Chi deve prendere un treno guarda il secondo.
 
-::: approfondimento Il chimico della birra
+::: approfondimento William Gosset e la distribuzione $t$
 William Gosset lavorava per la Guinness di Dublino e doveva giudicare orzo e malto da pochissime prove, perché ognuna costava un raccolto. I metodi dell'epoca erano pensati per centinaia di dati. Nel $1908$ pubblicò la legge che porta il suo pseudonimo: la fabbrica permetteva ai dipendenti di pubblicare soltanto sotto altro nome, e lui scelse «Student». Trovò la formula in parte per intuizione, e la controllò mescolando a mano tremila cartellini con le misure di altrettanti detenuti, divisi in gruppi di quattro. Fu una delle prime simulazioni della statistica. La dimostrazione completa arrivò pochi anni dopo, da Fisher.
 :::
 
@@ -102,7 +102,7 @@ con $Z$ normale standard e $V$ chi quadro con $g$ gradi, indipendenti: niente di
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dieci notti di sonno
+::: esempio Intervallo per differenze accoppiate
 Uno dei due esempi di Gosset: dieci pazienti provano due sostanze per dormire. Le ore di sonno in più della seconda rispetto alla prima sono $1{,}2;\ 2{,}4;\ 1{,}3;\ 1{,}3;\ 0;\ 1{,}0;\ 1{,}8;\ 0{,}8;\ 4{,}6;\ 1{,}4$. Quanto vale il vantaggio medio?
 
 **I riassunti.** $\bar x=1{,}58$, $s=1{,}23$, errore standard $\tfrac{1{,}23}{\sqrt{10}}\approx 0{,}389$.
@@ -112,7 +112,7 @@ Uno dei due esempi di Gosset: dieci pazienti provano due sostanze per dormire. L
 **Il prossimo paziente.** $1{,}58\pm 2{,}26\cdot 1{,}23\cdot\sqrt{1{,}1}$: da $-1{,}3$ a $4{,}5$ ore. In media il vantaggio c'è; per una persona sola può mancare.
 :::
 
-::: esempio Quanto è incerta una deviazione
+::: esempio Intervallo per la deviazione standard
 Per gli stessi dieci dati trovare l'intervallo al $95\%$ per $\sigma$. I quantili della legge chi quadro con nove gradi sono $2{,}70$ e $19{,}02$.
 
 **Il pivot.** $2{,}70\le\tfrac{9\,s^2}{\sigma^2}\le 19{,}02$, con $9s^2\approx 13{,}6$.
@@ -153,21 +153,21 @@ L'ultima riga conferma quanto si vede nel laboratorio: quasi tutte le reti che m
 
 ## Gli errori tipici {#errori}
 
-::: errore Scegliere 1,96 per abitudine
+::: errore Quantile normale con pochi dati
 Il numero vale per $\sigma$ nota o per campioni grandi. Con sei dati il moltiplicatore è $2{,}57$, e la differenza cambia le conclusioni.
 :::
 
-::: errore Confondere errore standard e deviazione
+::: errore Errore standard confuso con deviazione
 $s$ descrive quanto variano i singoli dati e resta circa uguale quando $n$ cresce. $\tfrac s{\sqrt n}$ descrive quanto è incerta la media e diminuisce. Un grafico con barrette deve dire quale delle due mostra.
 :::
 
-::: errore Promettere al singolo la precisione della media
+::: errore Precisione della media estesa al singolo
 «Con questa cura si dorme da $0{,}7$ a $2{,}5$ ore in più» vale per la media di molti pazienti. Per uno solo serve l'intervallo di previsione, qui oltre tre volte più largo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Cinque misure [base]
+::: esercizio Intervallo $t$ per cinque misure [base]
 Le misure sono $12,15,11,14,13$. Calcola media, deviazione e intervallo al $95\%$ per la media, con $t_4=2{,}776$.
 >>> soluzione
 **I riassunti.** $\bar x=13$; quadrati degli scarti $1,4,4,1,0$, somma $10$; $s=\sqrt{2{,}5}\approx 1{,}58$.
@@ -175,7 +175,7 @@ Le misure sono $12,15,11,14,13$. Calcola media, deviazione e intervallo al $95\%
 **L'intervallo.** $\tfrac{1{,}58}{\sqrt5}\approx 0{,}707$ e $2{,}776\cdot 0{,}707\approx 1{,}96$: da $11{,}04$ a $14{,}96$.
 :::
 
-::: esercizio Quale intervallo serve [base]
+::: esercizio Scelta fra tre intervalli [base]
 Per ogni situazione scegli fra intervallo per la media, per la deviazione e di previsione: (a) garantire la durata della prossima pila; (b) confrontare la durata media di due marche; (c) decidere se una macchina è diventata meno regolare.
 >>> soluzione
 **La prossima pila.** Previsione: riguarda un solo pezzo.
@@ -185,7 +185,7 @@ Per ogni situazione scegli fra intervallo per la media, per la deviazione e di p
 **La regolarità.** Deviazione: la media potrebbe essere rimasta uguale.
 :::
 
-::: esercizio La deviazione di cinque misure [medio]
+::: esercizio Intervallo per la deviazione di cinque misure [medio]
 Per i dati del primo esercizio costruisci l'intervallo al $95\%$ per $\sigma$. I quantili della chi quadro con quattro gradi sono $0{,}484$ e $11{,}14$. Commenta la larghezza.
 >>> soluzione
 **Il pivot.** $4s^2=10$, quindi $\tfrac{10}{11{,}14}\le\sigma^2\le\tfrac{10}{0{,}484}$.
@@ -195,7 +195,7 @@ Per i dati del primo esercizio costruisci l'intervallo al $95\%$ per $\sigma$. I
 **Il commento.** Un fattore quasi cinque fra gli estremi. Cinque dati dicono poco sulla dispersione, e quel poco dipende dall'ipotesi che siano normali.
 :::
 
-::: esercizio Aggiungere un dato [medio]
+::: esercizio Riduzione dell'ampiezza con un dato in più [medio]
 Con $n=3$ il moltiplicatore è $4{,}30$, con $n=4$ è $3{,}18$. A parità di $s$, di quanto si accorcia l'intervallo aggiungendo il quarto dato? E passando da $30$ a $31$, con $2{,}045$ e $2{,}042$?
 >>> soluzione
 **Da tre a quattro.** $\tfrac{4{,}30}{\sqrt3}\approx 2{,}48$ e $\tfrac{3{,}18}2=1{,}59$: il $36\%$ in meno.
@@ -205,7 +205,7 @@ Con $n=3$ il moltiplicatore è $4{,}30$, con $n=4$ è $3{,}18$. A parità di $s$
 **La lettura.** All'inizio ogni dato vale moltissimo, perché aiuta due volte: precisa la media e irrigidisce il metro.
 :::
 
-::: esercizio Due dati soli [avanzato]
+::: esercizio Distribuzione $t$ con due dati [avanzato]
 Con $n=2$ mostra che $T=\dfrac{X_1+X_2-2\mu}{|X_1-X_2|}$. Sapendo che $\tfrac{X_1+X_2-2\mu}{X_1-X_2}$ è il rapporto di due normali indipendenti di uguale varianza, cioè la tangente di un angolo uniforme, ritrova il moltiplicatore $12{,}7$.
 >>> soluzione
 **La formula.** $\bar X-\mu=\tfrac{X_1+X_2-2\mu}2$ e $s=\tfrac{|X_1-X_2|}{\sqrt2}$, quindi $\tfrac s{\sqrt2}=\tfrac{|X_1-X_2|}2$. Il rapporto è quello scritto.
@@ -217,21 +217,21 @@ Con $n=2$ mostra che $T=\dfrac{X_1+X_2-2\mu}{|X_1-X_2|}$. Sapendo che $\tfrac{X_
 
 ## Hai capito? {#domande}
 
-::: domanda Il motivo delle code pesanti
+::: domanda Origine delle code pesanti
 Perché $T$ assume valori lontani più spesso di $Z$?
 ( ) Perché i dati sono asimmetrici. | La legge vale per dati a campana, simmetrici.
 (x) Perché $s$ a volte è per caso molto piccola, e sta al denominatore. | Un metro che si accorcia fa sembrare grande la stessa distanza.
 ( ) Perché la media di pochi dati è più incerta. | Di questo tiene già conto $\sqrt n$, uguale in entrambe.
 :::
 
-::: domanda Le barrette del grafico
+::: domanda Significato delle barre d'errore
 Un grafico mostra due gruppi con barrette lunghe $s$. Nella versione successiva le barrette sono lunghe $\tfrac s{\sqrt n}$, con $n=100$. Che cosa è cambiato?
 ( ) Nulla: sono due modi di dire la stessa cosa. | Una descrive i singoli, l'altra la media.
 (x) La domanda a cui rispondono: prima la varietà dei singoli, poi l'incertezza della media. | Le barrette sono dieci volte più corte senza alcun dato nuovo.
 ( ) I dati sono diventati più precisi. | Sono gli stessi dati.
 :::
 
-::: domanda Dati lontani dalla campana
+::: domanda Intervallo $t$ con dati asimmetrici
 Con $12$ redditi, molto asimmetrici, si calcola un intervallo di Student al $95\%$. Che cosa aspettarsi?
 ( ) Un intervallo privo di senso. | Resta un'approssimazione utile, con una promessa un po' indebolita.
 ( ) Esattamente il $95\%$: Student vale sempre. | La dimostrazione usa dati normali.

@@ -7,7 +7,7 @@ applica: formalismo esempi esercizi
 ---
 ## The problem {#problema}
 
-::: problema A probe lost for a unit of measurement
+::: problema Loss of the Mars Climate Orbiter
 On $23$ September $1999$ the probe Mars Climate Orbiter reached Mars after a journey of nine months, passed behind the planet and never came back. The instructions were correct, and so were the calculations. A program on the ground wrote the thrust of the small engines in a file in pound-force seconds; another read it believing it to be in newton seconds, $4.45$ times smaller. That number passed from one program to the other for months. What would have been needed to stop it?
 :::
 
@@ -28,7 +28,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Ten ten-cent coins
+::: previsione Decimal amounts in floating point
 A program starts from `s = 0.0` and ten times runs `s = s + 0.1`. What does `s == 1.0` answer?
 ( ) True.
 (x) False, because of a tiny difference.
@@ -77,13 +77,13 @@ If a datum is wrong, the closer to its entrance the error appears, the fewer lin
 
 **Units and formats.** A bare number is half a piece of information. The name of the column must say the unit, `thrust_N_s`, `price_cent`; dates are written `2027-03-04`, which has a single reading and sorts as text; the encoding of the characters is declared.
 
-::: approfondimento The file nobody challenged
+::: approfondimento Contracts between components
 The inquiry on the lost probe tells of more than a wrong unit. The specification of the file existed and asked for newton seconds. For the first months the file was unusable because of other defects, and the values arrived by mail. When the data began to flow, the navigators noticed that the trajectory was shifting more than expected, and said so aloud, without opening a formal report. The last correction led the probe to pass at about $57$ kilometres from the ground instead of over $200$: too low for the atmosphere. The board wrote that the causes were the lack of end-to-end tests and the trust in a program already used. A customs post on the unit of measurement would have cost one line: a column with the right name and a comparison with an expected value.
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio Reading a price
+::: esempio Reading and validation of a price
 A shop receives prices as text: "12,50", "12.5", " 7 ", "1.250,00", "free". Write the rules of the customs post and the value in cents.
 
 **The rule.** Spaces at the edges are removed. One or more digits are accepted, then optionally a separator, comma or point, and **one or two** digits. Everything else is refused.
@@ -93,7 +93,7 @@ A shop receives prices as text: "12,50", "12.5", " 7 ", "1.250,00", "free". Writ
 **The insidious case.** "1.250": for an Italian it is one thousand two hundred and fifty, for an English speaker one and a quarter. Three digits after the separator are refused. A customs post prefers asking to guessing.
 :::
 
-::: esempio A warning light for the wrong unit
+::: esempio Plausibility check of a measurement
 A small engine gives a thrust between $3$ and $5$ newton seconds at every firing. The file contains $0.81$, $0.95$, $1.02$. What can the program do?
 
 **The interval.** The values are outside $[3,5]$: the customs post refuses them. This alone is enough to stop everything.
@@ -156,21 +156,21 @@ The core, the loop that adds, is two lines long and ignores commas, spaces and w
 
 ## Common mistakes {#errori}
 
-::: errore Catching everything and keeping silent
+::: errore Indiscriminate exception catching
 A block that catches **any** error and goes on also hides the programmer's own mistakes: a misspelt name becomes a skipped line. We catch the expected kind of error, and note it.
 :::
 
-::: errore Replacing a missing datum with zero
+::: errore Missing value replaced by zero
 A missing temperature recorded as $0$ lowers the average and looks like a freezing day. "Missing" is a value of its own, to be kept distinct to the end.
 :::
 
-::: errore Cutting a known format by hand
+::: errore Manual parsing of a standard format
 Splitting a line at the comma works until the day a name contains a comma between quotation marks. For CSV, JSON, dates there are readers already tested by millions of people.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio What passes [base]
+::: esercizio Texts accepted by a validation [base]
 A customs post accepts a mark if the text, with the spaces removed, is made of digits only and the number lies between $1$ and $10$. What happens to "8", " 10 ", "7,5", "011", "zero", ""?
 >>> soluzione
 **Accepted.** "8" and " 10 ".
@@ -178,7 +178,7 @@ A customs post accepts a mark if the text, with the spaces removed, is made of d
 **Refused.** "7,5" for the comma, "zero" for the letters, the empty text because it has no digits. "011" has digits only and is worth $11$: refused by the interval. "07" would have passed, and one must decide whether that is fine.
 :::
 
-::: esercizio The change in cents [base]
+::: esercizio Computation of the change in cents [base]
 A coffee costs $1.10$ euros and is paid for with $2$. In floating point `2 - 1.10` prints `0.8999999999999999`. Rewrite the calculation and explain why the result is exact.
 >>> soluzione
 **In cents.** $200-110=90$. To print: quotient and remainder by one hundred, `0,90`.
@@ -186,7 +186,7 @@ A coffee costs $1.10$ euros and is paid for with $2$. In floating point `2 - 1.1
 **Why.** Integers are represented without approximations and subtraction between integers is exact. The only division takes place at the end, to show the number.
 :::
 
-::: esercizio A date that does not exist [medio]
+::: esercizio Validation of a date [medio]
 Write in words the customs post for a date `yyyy-mm-dd`. What does it answer to `2027-02-29`, `2028-02-29`, `2027-13-01`, `27-1-5`? Which function of the previous lesson is needed?
 >>> soluzione
 **The form.** Four digits, hyphen, two digits, hyphen, two digits. `27-1-5` falls here.
@@ -196,7 +196,7 @@ Write in words the customs post for a date `yyyy-mm-dd`. What does it answer to 
 **The order.** The month is checked before the day: asking how many days the thirteenth month has would break the contract of the function.
 :::
 
-::: esercizio Inverting a dictionary [medio]
+::: esercizio Inversion of a dictionary [medio]
 A dictionary associates every student with his or her class. We want the list of the students of every class. Describe the loop. What happens if we use a dictionary that associates with every class **one** student?
 >>> soluzione
 **The loop.** We start from an empty dictionary. For every pair student, class: if the class is missing we create an empty list, then add the student to the list.
@@ -206,7 +206,7 @@ A dictionary associates every student with his or her class. We want the list of
 **With a single value.** Every new student erases the previous one, and the last of each class remains. If a function gives the same value to several people, its inverse stops being a function: we need the sets of the preimages.
 :::
 
-::: esercizio What a check digit is worth [avanzato]
+::: esercizio Errors detected by a check digit [avanzato]
 The code of an article has twelve digits $c_1,\dots,c_{12}$ and a thirteenth chosen so that $c_1+3c_2+c_3+3c_4+\dots+3c_{12}+c_{13}$ is a multiple of $10$. Prove that a mistake in a single digit is always discovered. Which swaps of two adjacent digits escape?
 >>> soluzione
 **One digit.** The sum changes by $\delta$ or by $3\delta$, with $\delta$ between $-9$ and $9$, different from zero. $\delta$ alone is less than $10$ in absolute value: it cannot be a multiple. $3\delta$ is a multiple of $10$ only if $\delta$ is, because $3$ and $10$ are coprime.
@@ -218,21 +218,21 @@ The code of an article has twelve digits $c_1,\dots,c_{12}$ and a thirteenth cho
 
 ## Did you get it? {#domande}
 
-::: domanda Where to put the checks
+::: domanda Position of the checks in a program
 A program with twenty functions uses quantities read from a file. Where is it best to check that they are positive?
 ( ) Nowhere: the file is reliable. | So was that of the probe, until somebody changed it.
 ( ) At the start of each of the twenty functions. | Twenty copies of the same rule, and the twenty-first forgotten.
 (x) Where the text becomes a number, once only. | From there on every function can count on it.
 :::
 
-::: domanda An unreadable line
+::: domanda Handling of unreadable rows
 Out of ten thousand lines three are unreadable. What is the best behaviour?
 ( ) Reading them as zero. | An invented zero cannot be told from a true one.
 (x) Listing them with number and reason, and declaring that the total is partial. | The reader can correct the file and repeat.
 ( ) Skipping them without saying anything. | The total would be wrong, and nobody would know.
 :::
 
-::: domanda What an exception is for
+::: domanda Function of an exception
 Why does a function that receives an unreadable amount raise an exception?
 (x) So that the caller cannot mistake a fault for a result. | Any value would be used without suspicion.
 ( ) To make the program faster. | Speed makes no difference here.

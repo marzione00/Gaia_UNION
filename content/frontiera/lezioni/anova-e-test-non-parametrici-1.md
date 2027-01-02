@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre vasi, tre medie
+::: problema Confronto fra tre trattamenti
 Trenta piante sono divise a caso in tre gruppi: nessun trattamento, trattamento $1$, trattamento $2$. Alla fine il peso secco medio è $5{,}03$, $4{,}66$ e $5{,}53$ grammi. Le tre medie sono diverse, come sarebbero comunque tre medie di dieci piante qualsiasi. Quanto devono essere diverse per dire che il trattamento conta?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Che cosa muove il rapporto
+::: previsione Grandezze che determinano $F$
 Sia $F$ il rapporto fra la dispersione fra i gruppi e quella dentro. Nei dati delle piante vale $4{,}8$. Si raddoppiano gli scarti di ogni pianta dalla media del proprio gruppo, lasciando ferme le medie. $F$ diventa
 ( ) $9{,}7$
 ( ) $4{,}8$, perché le medie sono le stesse
@@ -73,7 +73,7 @@ Per le trenta piante: fra i gruppi $3{,}77$ con $2$ gradi, dentro $10{,}49$ con 
 
 **Che cosa si suppone.** Dati indipendenti; uguale varianza nei gruppi; scarti a campana, che contano poco se i gruppi sono abbastanza grandi. La prima ipotesi è la più importante, e la garantisce il modo di raccogliere i dati.
 
-::: approfondimento Settant'anni di grano
+::: approfondimento Origine dell'analisi della varianza
 Il metodo nacque in campagna. Nel $1919$ la stazione agricola di Rothamsted, vicino a Londra, assunse Ronald Fisher per cavare qualcosa da oltre settant'anni di registri: ogni estate, dal $1843$, si pesava il grano di parcelle concimate in modi diversi. I raccolti variavano per il concime, per la pioggia, per il terreno, per le erbacce, tutto insieme. Fisher capì che la varianza, a differenza della deviazione, si lascia sommare e quindi anche dividere: tanto al concime, tanto alla pioggia, tanto al resto. Poi andò oltre, e si chiese come disporre le parcelle perché la divisione fosse netta. L'arte di progettare gli esperimenti è cominciata lì.
 :::
 
@@ -89,7 +89,7 @@ Il secondo termine è $k\sigma^2$, contributo dei $\bar\varepsilon_i$, meno $\si
 
 ## Esempi svolti {#esempi}
 
-::: esempio Nove dati a mano
+::: esempio Analisi della varianza su nove dati
 Tre gruppi: $4,5,6$; $7,8,9$; $7,9,11$. Eseguire l'analisi, sapendo che la soglia al $5\%$ per $2$ e $6$ gradi è $5{,}14$.
 
 **Le medie.** $5$, $8$, $9$; quella di tutti $\tfrac{66}9\approx 7{,}33$.
@@ -101,7 +101,7 @@ Tre gruppi: $4,5,6$; $7,8,9$; $7,9,11$. Eseguire l'analisi, sapendo che la sogli
 **Il rapporto.** $F=6{,}5$, oltre la soglia. I gruppi differiscono, e il test si ferma qui.
 :::
 
-::: esempio Con due gruppi soli
+::: esempio Equivalenza con il test $t$
 Mostrare sui gruppi $4,5,6$ e $7,8,9$ che l'analisi della varianza ripete il test di Student con varianza comune.
 
 **Student.** Varianza comune $1$, errore standard $\sqrt{\tfrac23}\approx 0{,}816$, $t=\tfrac{-3}{0{,}816}\approx -3{,}67$.
@@ -144,21 +144,21 @@ Il rimescolamento usa soltanto il sorteggio delle piante e dà quasi lo stesso $
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che si confrontino varianze di gruppi
+::: errore Confronto fra varianze presunto dal nome
 Il nome inganna. Si usano due stime della varianza per decidere sulle **medie**. Per confrontare la dispersione dei gruppi servono altri test.
 :::
 
-::: errore Dedurre che tutti i gruppi sono diversi
+::: errore Differenza estesa a tutti i gruppi
 Un $F$ grande dice che le medie vere non sono tutte uguali. Può bastare un gruppo fuori posto. Quali siano diversi si cerca dopo, con le dovute correzioni.
 :::
 
-::: errore Contare le foglie come piante
+::: errore Pseudoreplicazione
 Misurando dieci foglie su ognuna di tre piante per trattamento si hanno tre osservazioni, e trenta numeri. Le foglie della stessa pianta si somigliano: usarle come indipendenti gonfia i gradi di libertà e i falsi allarmi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Completare i conti [base]
+::: esercizio Completamento di una tavola della varianza [base]
 Quattro gruppi di cinque dati: dispersione fra i gruppi $60$, totale $140$. Trova i gradi di libertà, i due quadrati medi e $F$. La soglia al $5\%$ è $3{,}24$.
 >>> soluzione
 **Dentro.** $140-60=80$.
@@ -168,7 +168,7 @@ Quattro gruppi di cinque dati: dispersione fra i gruppi $60$, totale $140$. Trov
 **Il rapporto.** $\tfrac{60}3=20$ e $\tfrac{80}{16}=5$: $F=4$, oltre la soglia.
 :::
 
-::: esercizio Prevedere F [base]
+::: esercizio Previsione qualitativa di $F$ [base]
 Senza calcoli completi, di' se $F$ è zero, piccolo o grande: (a) $1,2,3$; $1,2,3$; $1,2,3$. (b) $1,2,3$; $11,12,13$; $21,22,23$. (c) $0,10,20$; $1,11,21$; $2,12,22$.
 >>> soluzione
 **(a)** Zero: le medie coincidono.
@@ -178,7 +178,7 @@ Senza calcoli completi, di' se $F$ è zero, piccolo o grande: (a) $1,2,3$; $1,2,
 **(c)** Quasi zero: medie $10,11,12$ e varianza interna $100$. $F=\tfrac3{100}=0{,}03$.
 :::
 
-::: esercizio Tanti test di Student [medio]
+::: esercizio Confronti a coppie e falsi positivi [medio]
 Con cinque gruppi quanti confronti a coppie esistono? Se fossero indipendenti e senza differenze vere, con soglia $0{,}05$, quale sarebbe la probabilità di almeno un falso allarme? Perché l'analisi della varianza evita il problema?
 >>> soluzione
 **I confronti.** $\tfrac{5\cdot4}2=10$.
@@ -188,7 +188,7 @@ Con cinque gruppi quanti confronti a coppie esistono? Se fossero indipendenti e 
 **Il motivo.** Fa una domanda sola e spende il $5\%$ una volta sola.
 :::
 
-::: esercizio Quanta parte è spiegata [medio]
+::: esercizio Quota di varianza spiegata [medio]
 La quota $\eta^2=\tfrac{\text{fra}}{\text{totale}}$ dice quanta dispersione va attribuita ai gruppi. Calcolala per le piante, con $3{,}77$ e $10{,}49$. Mostra che $F=\tfrac{\eta^2}{1-\eta^2}\cdot\tfrac{N-k}{k-1}$, e di' quanto varrebbe $F$ con la stessa quota e trecento piante.
 >>> soluzione
 **La quota.** $\tfrac{3{,}77}{14{,}26}\approx 0{,}26$.
@@ -198,7 +198,7 @@ La quota $\eta^2=\tfrac{\text{fra}}{\text{totale}}$ dice quanta dispersione va a
 **Trecento piante.** $0{,}359\cdot\tfrac{297}2\approx 53$. La quota misura l'effetto, $F$ misura quanto è sicuro.
 :::
 
-::: esercizio Il modello con le indicatrici [avanzato]
+::: esercizio Analisi della varianza come regressione [avanzato]
 Scrivi l'analisi con tre gruppi come regressione con due colonne indicatrici. Quali sono i coefficienti e le previsioni? Perché l'$F$ delle due colonne è lo stesso della scomposizione?
 >>> soluzione
 **Il modello.** $y=b_0+b_1g_1+b_2g_2$, con $g_1$ e $g_2$ uguali a uno nel secondo e nel terzo gruppo.
@@ -210,21 +210,21 @@ Scrivi l'analisi con tre gruppi come regressione con due colonne indicatrici. Qu
 
 ## Hai capito? {#domande}
 
-::: domanda Un rapporto più piccolo di uno
+::: domanda Rapporto $F$ inferiore a uno
 Un'analisi dà $F=0{,}4$. Come si legge?
 ( ) C'è un errore: $F$ è almeno uno. | Vale circa uno in media, e spesso scende sotto.
 (x) Le medie sono sparse meno di quanto il rumore farebbe di solito: nessun indizio di differenze. | Con medie uguali capita di frequente.
 ( ) Le medie sono dimostrate uguali. | Manca la prova: forse l'esperimento è troppo piccolo.
 :::
 
-::: domanda Da dove viene il fattore dieci
+::: domanda Fattore di numerosità nella dispersione fra gruppi
 Perché la dispersione fra le medie si moltiplica per il numero di dati del gruppo?
 (x) Perché la media di $n$ dati ha varianza $\tfrac{\sigma^2}n$, e così si torna a $\sigma^2$. | Le due stime diventano confrontabili.
 ( ) Per dare più importanza ai gruppi grandi. | Lo fa, ed è una conseguenza.
 ( ) Perché la somma va estesa a tutti i dati, per convenzione. | La somma lo mostra; il motivo per cui il rapporto funziona è un altro.
 :::
 
-::: domanda Quale ipotesi conta di più
+::: domanda Ipotesi critica dell'analisi
 Quale violazione rovina di più l'analisi?
 (x) Osservazioni ripetute sulla stessa persona trattate come persone diverse. | I dati sono molti meno di quelli contati.
 ( ) Gruppi con $18$, $20$ e $22$ dati. | La formula ammette gruppi di grandezza diversa.

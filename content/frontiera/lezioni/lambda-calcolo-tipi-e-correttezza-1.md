@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il linguaggio più piccolo
+::: problema Linguaggio minimo di sole funzioni
 Prendi un linguaggio di programmazione e comincia a togliere. Via i cicli, che si fanno con le [funzioni ricorsive](unit:ricorsione-1). Via le liste, via i valori veri e falsi, via perfino i numeri. Resta una cosa sola: **funzioni** che ricevono una funzione e ne restituiscono un'altra. Con questo soltanto si può ancora calcolare $2+1$? E tutto il resto?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Si scrive $\lambda x.\,t$ la funzione che riceve $x$ e restituisce $t$, e $f\;a$ la funzione $f$ applicata ad $a$. $\text{VERO}=\lambda a.\lambda b.\,a$ sceglie il primo, $\text{FALSO}=\lambda a.\lambda b.\,b$ il secondo.
 
-::: previsione Una negazione
+::: previsione Negazione come termine
 $\text{NON}=\lambda p.\;p\;\text{FALSO}\;\text{VERO}$. Che cosa diventa $\text{NON}\;\text{VERO}$?
 (x) FALSO.
 ( ) VERO.
@@ -88,7 +88,7 @@ $$\text{SUCC}=\lambda n\,f\,x.\,f\,(n\,f\,x),\qquad\text{PIU}=\lambda m\,n\,f\,x
 
 **Perché calcola tutto.** Per imitare una macchina di Turing servono quattro ingredienti. Lo stato e i simboli sono scelte fra poche possibilità, come VERO e FALSO. Il nastro è una coppia: la parte a sinistra della testina e quella a destra, ognuna fatta di coppie dentro coppie. La tabella è una cascata di «se». Il quarto ingrediente è ripetere finché serve, senza sapere quante volte, e lo dà un termine sorprendente che incontreremo nella [prossima lezione](unit:lambda-calcolo-tipi-e-correttezza-2).
 
-::: approfondimento Dal 1936 ai fogli di calcolo
+::: approfondimento Alonzo Church e la programmazione funzionale
 Alonzo Church inventò il lambda calcolo a Princeton negli anni Trenta, per dare un fondamento alla logica, e nel $1936$ lo usò per mostrare che alcune domande sono senza algoritmo, pochi mesi prima di Turing. Turing dimostrò poi che le due definizioni di «calcolabile» coincidono. Alla fine degli anni Cinquanta John McCarthy ne prese la notazione per il linguaggio Lisp. Oggi le funzioni senza nome sono quasi dappertutto: in Python si scrivono `lambda x: x + 1`, e dalla fine del $2020$ anche i fogli di calcolo più diffusi hanno una funzione `LAMBDA`, con cui una cella può definire una funzione nuova e perfino richiamare sé stessa.
 :::
 
@@ -104,7 +104,7 @@ Sia $\bar n$ il termine del numero $n$. Per definizione $\bar n\;f\;y$ si riduce
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due per tre, senza moltiplicare
+::: esempio Prodotto di numeri di Church
 **La partenza.** $\text{PER}\;2\;3\longrightarrow\lambda f.\,2\,(3\,f)$ in due passi.
 
 **Il due all'opera.** $2\,g\longrightarrow\lambda x.\,g\,(g\,x)$, con $g=3\,f$, «ripeti $f$ tre volte».
@@ -112,7 +112,7 @@ Sia $\bar n$ il termine del numero $n$. Per definizione $\bar n\;f\;y$ si riduce
 **La fine.** Tre volte e poi altre tre: $\lambda f\,x.\,f(f(f(f(f(f\,x)))))$, il sei. Il laboratorio ci arriva in sette riduzioni.
 :::
 
-::: esempio Il «se» gratis
+::: esempio Condizionale e test dello zero
 **La definizione.** «Se $p$ allora $a$ altrimenti $b$» è semplicemente $p\;a\;b$: sceglie la condizione stessa.
 
 **L'«e».** $\text{E}=\lambda p\,q.\;p\;q\;\text{FALSO}$: se $p$ è vero la risposta è $q$, altrimenti falso.
@@ -122,7 +122,7 @@ Sia $\bar n$ il termine del numero $n$. Per definizione $\bar n\;f\;y$ si riduce
 **Un controllo passo per passo.** Sia $k=\lambda z.\,\text{FALSO}$. Allora $\text{EZERO}\;2\longrightarrow2\;k\;\text{VERO}$, che in due passi diventa $k\,(k\;\text{VERO})$. La $k$ più esterna butta via il suo argomento, qualunque sia, e risponde FALSO. Con zero al posto di due si ha $0\;k\;\text{VERO}\longrightarrow\text{VERO}$, perché lo zero ignora l'azione e restituisce il punto di partenza.
 :::
 
-::: esempio Una lista è il modo di percorrerla
+::: esempio Liste codificate come funzioni
 **L'idea.** Come un numero ripete un'azione, una lista $[a,b,c]$ può essere la funzione che combina i suoi elementi, dall'ultimo al primo:
 
 $$[a,b,c]=\lambda k\,v.\;k\;a\;(k\;b\;(k\;c\;v)).$$
@@ -171,21 +171,21 @@ Togliere uno è molto più difficile che aggiungerlo, perché una ripetizione gi
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere l'applicazione da destra
+::: errore Applicazione associata a destra
 $f\;x\;y$ vuol dire $(f\;x)\;y$: prima $f$ riceve $x$, poi il risultato riceve $y$. Il termine $f\;(x\;y)$ è un altro, e lì $x$ viene applicata a $y$.
 :::
 
-::: errore Dimenticare le parentesi intorno alla funzione
+::: errore Parentesi omesse attorno a un'astrazione
 $\lambda x.\,x\;y$ è una funzione il cui corpo è $x\;y$. $(\lambda x.\,x)\;y$ è un'applicazione, e si riduce a $y$.
 :::
 
-::: errore Aspettarsi che zero e falso siano diversi
+::: errore Coincidenza fra zero e falso
 $\lambda f\,x.\,x$ e $\lambda a\,b.\,b$ sono lo stesso termine con altri nomi. Nel lambda calcolo puro il significato sta nell'uso che se ne fa. Per impedire di sommare un numero e un valore di verità servono i [tipi](unit:lambda-calcolo-tipi-e-correttezza-3).
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Ridurre a mano [base]
+::: esercizio Riduzioni manuali [base]
 Riduci fino in fondo: (a) $(\lambda x.\,x\;x)\;(\lambda y.\,y)$; (b) $(\lambda x\,y.\,y\;x)\;a\;b$; (c) $\text{FALSO}\;a\;b$.
 >>> soluzione
 **(a)** $(\lambda y.\,y)\;(\lambda y.\,y)\longrightarrow\lambda y.\,y$.
@@ -195,7 +195,7 @@ Riduci fino in fondo: (a) $(\lambda x.\,x\;x)\;(\lambda y.\,y)$; (b) $(\lambda x
 **(c)** $(\lambda a\,b.\,b)\;a\;b\longrightarrow b$.
 :::
 
-::: esercizio L'«oppure» [base]
+::: esercizio Disgiunzione come termine [base]
 Scrivi $\text{O}$ usando soltanto $p$, $q$ e VERO, e controlla i quattro casi.
 >>> soluzione
 **Il termine.** $\text{O}=\lambda p\,q.\;p\;\text{VERO}\;q$: se $p$ è vero la risposta è vero, altrimenti è $q$.
@@ -203,7 +203,7 @@ Scrivi $\text{O}$ usando soltanto $p$, $q$ e VERO, e controlla i quattro casi.
 **I casi.** Con $p$ vero esce VERO, qualunque sia $q$. Con $p$ falso esce $q$, cioè VERO o FALSO. È la tavola dell'oppure.
 :::
 
-::: esercizio Il due applicato al tre [medio]
+::: esercizio Applicazione di un numero a un altro [medio]
 Che numero è $2\;3$, il due applicato al tre? E in generale $\bar n\;\bar m$?
 >>> soluzione
 **Il calcolo.** $2\;3\longrightarrow\lambda x.\,3\,(3\,x)$. Applicato a $f$: $3\,(3\,f)$, cioè «ripeti tre volte l'azione di ripetere $f$ tre volte»: nove.
@@ -211,7 +211,7 @@ Che numero è $2\;3$, il due applicato al tre? E in generale $\bar n\;\bar m$?
 **In generale.** $\bar n\;\bar m$ applica $n$ volte «moltiplica per $m$»: è $m^n$. Per questo $\text{ALLA}=\lambda m\,n.\,n\;m$.
 :::
 
-::: esercizio Una coppia [medio]
+::: esercizio Proiezioni di una coppia [medio]
 $\text{COPPIA}=\lambda a\,b\,s.\;s\;a\;b$. Trova due termini PRIMO e SECONDO tali che $\text{PRIMO}\;(\text{COPPIA}\;a\;b)\longrightarrow a$ e lo stesso per il secondo.
 >>> soluzione
 **L'idea.** $\text{COPPIA}\;a\;b\longrightarrow\lambda s.\;s\;a\;b$ aspetta qualcuno che scelga. Chi sa scegliere sono VERO e FALSO.
@@ -221,7 +221,7 @@ $\text{COPPIA}=\lambda a\,b\,s.\;s\;a\;b$. Trova due termini PRIMO e SECONDO tal
 **Il controllo.** $(\lambda s.\,s\;a\;b)\;\text{VERO}\longrightarrow\text{VERO}\;a\;b\longrightarrow a$.
 :::
 
-::: esercizio Togliere uno [avanzato]
+::: esercizio Funzione predecessore [avanzato]
 Sia $\Phi$ la funzione che porta la coppia $(a,b)$ in $(b,b+1)$. Dimostra che $\Phi^{\,n}(0,0)=(n-1,n)$ per $n\ge1$, e ricavane il predecessore. Che cosa succede per $n=0$? Come si sottrae $m$?
 >>> soluzione
 **Per induzione.** $\Phi(0,0)=(0,1)$. Se $\Phi^{\,n}(0,0)=(n-1,n)$, allora $\Phi^{\,n+1}(0,0)=\Phi(n-1,n)=(n,n+1)$.
@@ -233,21 +233,21 @@ Sia $\Phi$ la funzione che porta la coppia $(a,b)$ in $(b,b+1)$. Dimostra che $\
 
 ## Hai capito? {#domande}
 
-::: domanda Che cos'è il numero tre
+::: domanda Numero di Church come iterazione
 Nel lambda calcolo il termine $3$ è
 ( ) un simbolo speciale del linguaggio. | Il linguaggio ha soltanto variabili, funzioni e applicazioni.
 ( ) una lista di tre elementi. | Le liste vanno costruite, e qui sono assenti.
 (x) una funzione che applica tre volte ciò che riceve. | $\lambda f\,x.\,f(f(f\,x))$.
 :::
 
-::: domanda Una sostituzione
+::: domanda Passo di riduzione
 A che cosa si riduce, in un passo, $(\lambda x.\,x\;(x\;b))\;a$?
 (x) $a\;(a\;b)$ | L'argomento prende il posto di ogni $x$.
 ( ) $a\;a\;b$ | Senza parentesi vuol dire $(a\;a)\;b$, un altro termine.
 ( ) $a\;(x\;b)$ | Va sostituita ogni $x$ del corpo, in un colpo solo.
 :::
 
-::: domanda Due argomenti
+::: domanda Applicazione parziale
 $\text{PIU}\;2$, con un argomento soltanto, è
 (x) la funzione che aggiunge due. | Aspetta il secondo numero e poi somma.
 ( ) il numero due. | Aspetta ancora un numero: è una funzione da numeri a numeri.

@@ -29,7 +29,7 @@ The analogy has two limits.
 
 Eve stops the photons, measures them with a filter at a certain angle, and sends Bruno what she has read. With the filter at $0°$ she questions the basis $+$, at $45°$ the basis $\times$. The blue and yellow curves tell how many errors she leaves in the two bases, the green one how often she guesses Ada's digit.
 
-::: previsione The most discreet angle
+::: previsione Least detectable interception angle
 Eve measures all the photons. At which angle of the filter does she leave fewest errors, on average between the two bases?
 ( ) At $0°$ or at $45°$: at least one basis stays intact.
 ( ) At $22.5°$, halfway.
@@ -102,7 +102,7 @@ This ceiling holds for **any** attack that physics allows: even if Eve keeps her
 4. All the errors are attributed to Eve. If the limit exceeds $11\%$, the key is thrown away.
 :::
 
-::: approfondimento The better fibre
+::: approfondimento Line errors attributed to the interceptor
 Why attribute to Eve even the errors of the fibre? Because Eve might have replaced it. Imagine a line that gets $3\%$ of the digits wrong by itself, and always has. At night someone swaps it for a perfect one, and uses that $3\%$ to listen. Ada and Bruno see the same errors as yesterday. The only defence is a rule that ignores the history of the line: what is observed is what counts, and one supposes the worst compatible with the observation.
 :::
 
@@ -195,7 +195,7 @@ Whoever always uses the same basis leaves that one intact and destroys the other
 
 ## Common mistakes {#errori}
 
-::: errore Search for the culprit
+::: errore Origin of the errors attributed with certainty
 "The errors are few and come from the fibre, so the key is secure." No observation can prove the innocence of the fibre. Even $2\%$ of errors requires shortening the key.
 :::
 
@@ -203,7 +203,7 @@ Whoever always uses the same basis leaves that one intact and destroys the other
 A clean sample excludes the Eve who measures everything. One who stops one photon in twenty leaves $Q=1.25\%$, and passes twenty comparisons almost eight times in ten. The number of comparisons decides which intruders can be excluded.
 :::
 
-::: errore Preventing the listening
+::: errore Detection confused with prevention
 The protocol lets anyone listen, and makes it possible to notice. A stubborn intruder can block the line for ever, by cutting the fibre: confidentiality holds, communication stops.
 :::
 
@@ -233,7 +233,7 @@ Eve keeps all the photons in a perfect memory and sends Bruno photons prepared a
 **The errors.** Bruno's readings are coins: $Q=50\%$. In fact Bruno has no key in common with Ada, and ten comparisons are enough to notice.
 :::
 
-::: esercizio Filter halfway [medio]
+::: esercizio Filter at an intermediate angle [medio]
 With the filter at $22.5°$ Eve guesses $85.4\%$ of the digits, against $75\%$ for whoever chooses a basis. Yet she obtains less information, $0.40$ bits against $0.50$. Check the two numbers and explain the difference.
 >>> soluzione
 **Halfway.** Every reading is right with probability $0.854$: the information is $1-h(0.146)=1-0.601=0.399$.
@@ -262,7 +262,7 @@ A line installed years ago has always shown $3\%$ of errors. How must the same s
 ( ) As proof that nobody is listening. | No error rate proves it, except zero.
 :::
 
-::: domanda Halving the stopped photons
+::: domanda Interception of half the photons
 Eve goes from stopping all the photons to stopping half. What changes?
 (x) Both the errors and the bits she obtains are halved. | The two quantities are tied together.
 ( ) She becomes invisible. | She leaves $12.5\%$ of errors, clearly visible.

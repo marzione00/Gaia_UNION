@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due richieste quasi uguali
+::: problema Due condizioni sul numero di occorrenze
 Consideriamo le parole formate da $a$ e $b$. Un primo cliente chiede un automa che accetti quelle in cui la coppia $ab$ compare tante volte quanto la coppia $ba$. Un secondo cliente chiede un automa che accetti quelle in cui la lettera $a$ compare tante volte quanto la lettera $b$. Quale dei due si può accontentare?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 Riconosciamo in binario i multipli di $4$. La regola dei resti, vista nella prima lezione, suggerisce quattro stati: $r'=(2r+b)\bmod 4$.
 
-::: previsione Quattro resti, quanti stati?
+::: previsione Automa minimo per i multipli di quattro
 L'automa del laboratorio ha uno stato per ogni resto della divisione per $4$, e accetta quando il resto è $0$. Qual è il numero minimo di stati con cui si può riconoscere lo stesso linguaggio?
 ( ) Quattro, perché i resti sono quattro.
 (x) Tre.
@@ -113,7 +113,7 @@ Le parole sono più degli stati, quindi almeno due di esse, $a^i$ e $a^j$ con $i
 
 L'argomento usa il **principio dei cassetti**: se si ripongono $k+1$ oggetti in $k$ cassetti, un cassetto ne contiene almeno due. La macchina ha perso il conto delle $a$, e nulla di ciò che legge dopo può restituirglielo.
 
-::: approfondimento Il lemma di iterazione
+::: approfondimento Lemma di iterazione
 La stessa idea si può formulare come proprietà di tutti i linguaggi regolari. Se $L$ è riconosciuto da un automa con $p$ stati, ogni parola $w\in L$ lunga almeno $p$ passa due volte per lo stesso stato entro i primi $p$ simboli. Il tratto compreso fra i due passaggi è un ciclo, e si può percorrere quante volte si vuole. Quindi $w=xyz$, con $y$ diversa dalla parola vuota e $xy$ lunga al massimo $p$, e tutte le parole $xy^mz$ con $m\ge 0$ appartengono a $L$.
 
 Il lemma serve a dimostrare che un linguaggio **è fuori** dai regolari: si trova una parola per cui ogni divisione possibile porta a una contraddizione.
@@ -121,7 +121,7 @@ Il lemma serve a dimostrare che un linguaggio **è fuori** dai regolari: si trov
 
 ## Esempi svolti {#esempi}
 
-::: esempio Accontentare il primo cliente
+::: esempio Uguaglianza fra occorrenze di $ab$ e $ba$
 Costruire l'automa per le parole in cui $ab$ e $ba$ compaiono lo stesso numero di volte.
 
 **Che cosa ricordare.** La prima lettera e l'ultima. Prima di leggere mancano entrambe.
@@ -141,7 +141,7 @@ Costruire l'automa per le parole in cui $ab$ e $ba$ compaiono lo stesso numero d
 **L'espressione.** $\varepsilon\mid a\mid b\mid a(a\mid b)^*a\mid b(a\mid b)^*b$.
 :::
 
-::: esempio Ridurre passo per passo
+::: esempio Minimizzazione di un automa
 Applicare il metodo all'automa dei multipli di $4$.
 
 **I primi due gruppi.** Finali $\{r_0\}$; non finali $\{r_1,r_2,r_3\}$.
@@ -153,7 +153,7 @@ Applicare il metodo all'automa dei multipli di $4$.
 **Il risultato.** Tre stati. Ogni coppia è separata da una continuazione: $r_0$ e $r_2$ dalla parola vuota, $r_2$ e $r_1$ dalla parola $0$, $r_0$ e $r_1$ ancora dalla parola vuota.
 :::
 
-::: esempio Contare parole con un'espressione
+::: esempio Parole prive di due uno consecutivi
 Quante parole binarie di lunghezza $n$ sono prive di due $1$ consecutivi?
 
 **L'espressione.** Ogni $1$ deve essere seguito da $0$, tranne eventualmente l'ultimo: $(0\mid 10)^*(1\mid\varepsilon)$.
@@ -185,21 +185,21 @@ True
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare la precedenza della stella
+::: errore Precedenza dell'operatore stella
 $ab^*$ descrive $a$, $ab$, $abb$, $abbb$: la stella riguarda soltanto $b$. Per ripetere la coppia occorrono le parentesi: $(ab)^*$ descrive $\varepsilon$, $ab$, $abab$.
 :::
 
-::: errore Credere che infinito significhi irregolare
+::: errore Linguaggio infinito creduto non regolare
 Quasi tutti gli automi interessanti accettano infinite parole. Un linguaggio esce dai regolari quando richiede di distinguere infinite situazioni passate, mentre il numero delle parole conta poco. Al contrario, ogni linguaggio finito è regolare: basta elencare le sue parole con l'unione.
 :::
 
-::: errore Usare il lemma di iterazione alla rovescia
+::: errore Lemma di iterazione usato come condizione sufficiente
 Il lemma dice che i linguaggi regolari hanno una certa proprietà. Esistono linguaggi irregolari che la possiedono ugualmente. Averla verificata lascia quindi la questione aperta. Per dimostrare che un linguaggio è regolare si costruisce un automa o un'espressione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Scrivere e leggere [base]
+::: esercizio Scrittura e lettura di espressioni regolari [base]
 Scrivi un'espressione regolare per le parole su $\{a,b\}$ che cominciano con $a$ e finiscono con $b$. Elenca poi le parole di lunghezza $3$ descritte da $(ab\mid b)^*$.
 >>> soluzione
 **L'espressione.** $a(a\mid b)^*b$. La parola più breve è $ab$.
@@ -209,7 +209,7 @@ Scrivi un'espressione regolare per le parole su $\{a,b\}$ che cominciano con $a$
 **L'elenco.** $abb$, $bab$, $bbb$. Sono le parole in cui ogni $a$ è seguita da $b$.
 :::
 
-::: esercizio Dopo ogni uno, uno zero [base]
+::: esercizio Automa da un'espressione regolare [base]
 Costruisci un automa deterministico per il linguaggio $(0\mid 10)^*$, cioè le parole in cui ogni $1$ è seguito immediatamente da $0$.
 >>> soluzione
 **Che cosa ricordare.** Se c'è un $1$ in attesa del suo $0$, e se una regola è già stata violata.
@@ -221,7 +221,7 @@ Costruisci un automa deterministico per il linguaggio $(0\mid 10)^*$, cioè le p
 **Il confronto.** Rendendo finale anche $B$ si ottiene il linguaggio dell'esempio svolto, in cui l'ultimo $1$ può restare senza seguito.
 :::
 
-::: esercizio Una combinazione da ridurre [medio]
+::: esercizio Automa di una congiunzione e sua riduzione [medio]
 Costruisci un automa per le parole su $\{a,b\}$ che contengono un numero pari di $a$ e finiscono con $b$. Parti dal prodotto di due automi, poi riduci. Quanti stati restano?
 >>> soluzione
 **Il prodotto.** Gli stati sono coppie: parità delle $a$ (pari o dispari) e ultimo simbolo uguale a $b$ (sì o no). In tutto quattro, con (pari, sì) finale e (pari, no) iniziale.
@@ -233,7 +233,7 @@ Costruisci un automa per le parole su $\{a,b\}$ che contengono un numero pari di
 **Il risultato.** Tre stati: dispari; pari senza $b$ finale; pari con $b$ finale. Finché il numero di $a$ è dispari, l'ultima lettera è ininfluente.
 :::
 
-::: esercizio Che cosa manca [medio]
+::: esercizio Non regolarità dei palindromi [medio]
 Dimostra che il linguaggio dei palindromi su $\{a,b\}$, cioè delle parole uguali lette nei due versi, è fuori dai regolari.
 >>> soluzione
 **Le parole di prova.** Supponiamo che un automa con $k$ stati riconosca i palindromi. Consideriamo $b$, $ab$, $aab$, fino a $a^kb$: sono $k+1$ parole.
@@ -245,7 +245,7 @@ Dimostra che il linguaggio dei palindromi su $\{a,b\}$, cioè delle parole ugual
 **La ragione.** Per controllare un palindromo bisogna ricordare tutta la prima metà, che può essere lunga quanto si vuole.
 :::
 
-::: esercizio Il secondo cliente [avanzato]
+::: esercizio Non regolarità dell'uguaglianza fra conteggi [avanzato]
 Dimostra che le parole con tante $a$ quante $b$, in qualunque ordine, formano un linguaggio irregolare. Usa il risultato su $a^nb^n$ e il prodotto di automi.
 >>> soluzione
 **L'ipotesi.** Supponiamo che un automa $M$ riconosca le parole con tante $a$ quante $b$.
@@ -261,21 +261,21 @@ Dimostra che le parole con tante $a$ quante $b$, in qualunque ordine, formano un
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere un'espressione
+::: domanda Parole descritte da un'espressione
 Quale di queste parole è descritta da $a(b\mid c)^*$?
 ( ) $bca$ | Ogni parola descritta comincia con $a$, che compare una volta sola, all'inizio.
 ( ) $aab$ | Dopo la prima lettera sono ammesse soltanto $b$ e $c$.
 (x) $acbbc$ | Dopo $a$ si susseguono $c$, $b$, $b$, $c$: quattro scelte fra $b$ e $c$.
 :::
 
-::: domanda Un linguaggio fuori portata
+::: domanda Riconoscimento di un linguaggio non regolare
 Quale di questi linguaggi nessun automa finito riconosce?
 ( ) Le parole con almeno mille $a$. | Servono $1001$ stati, uno per ogni conteggio fino a mille. Sono molti, e in numero finito.
 ( ) Le parole la cui lunghezza è multipla di $7$. | Bastano sette stati, uno per ogni resto.
 (x) Le parole con più $a$ che $b$. | Bisogna ricordare la differenza fra i due conteggi, che può assumere infiniti valori.
 :::
 
-::: domanda Perché due stati si fondono
+::: domanda Equivalenza fra stati
 Due stati non finali di un automa deterministico hanno, per ogni simbolo, le stesse transizioni. Che cosa si può concludere?
 (x) Si possono fondere: ogni continuazione produce la stessa risposta da entrambi. | Dopo il primo simbolo si trovano nello stesso stato, e prima di leggere altro sono entrambi rifiutati.
 ( ) Uno dei due è irraggiungibile. | Possono essere entrambi raggiungibili, come i resti $1$ e $3$ nell'automa dei multipli di $4$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un allarme troppo prudente
+::: problema Compromesso fra falsi allarmi e omissioni
 Un controllo dà a ogni persona un punteggio: più è alto, più la malattia è probabile. Con una soglia bassa trovi quasi tutti i malati e richiami centinaia di sani. Con una soglia alta richiami pochi sani e lasci andare molti malati. Qual è la soglia giusta?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un malato mancato costa venti
+::: previsione Soglia con costi asimmetrici
 Nel laboratorio ci sono cento malati e quattrocento sani. Se un caso mancato costa come un falso allarme, la soglia migliore è $1{,}63$. Che cosa succede se costa venti volte tanto?
 ( ) Sale, per essere più sicuri di ogni allarme.
 ( ) Resta uguale: il punteggio è lo stesso.
@@ -82,7 +82,7 @@ Con costi uguali la soglia è $\tfrac12$. Se mancare costa nove volte tanto, è 
 
 **Un numero solo?** L'area riassume tutte le soglie, anche quelle che nessuno userebbe. La media armonica di precisione e richiamo, $F_1=\tfrac{2VP}{2VP+FP+FN}$, ignora i veri negativi e dà lo stesso peso alle due quote. Entrambe servono a confrontare in fretta. Per decidere si torna ai costi.
 
-::: approfondimento Una curva nata per ascoltare gli aerei
+::: approfondimento Origine della curva ROC
 Durante la Seconda guerra mondiale chi sedeva davanti a un radar doveva decidere se una macchia sullo schermo era un aereo o un disturbo. Negli anni cinquanta gli ingegneri formalizzarono il problema come rivelazione di un segnale nel rumore, e la curva prese il nome di *receiver operating characteristic*, caratteristica operativa del ricevitore. Gli psicologi la usarono subito per separare due cose che si confondevano: quanto una persona sente bene un suono debole, e quanto è incline a dire «l'ho sentito». La prima è la curva, la seconda è il punto scelto su di essa.
 :::
 
@@ -96,7 +96,7 @@ Durante la Seconda guerra mondiale chi sedeva davanti a un radar doveva decidere
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere le quattro caselle
+::: esempio Misure dalla matrice di confusione
 Con soglia $1$, fra cento malati e quattrocento sani, il controllo del laboratorio dà $77$ veri positivi, $62$ falsi positivi, $23$ falsi negativi, $338$ veri negativi. Quanto valgono le tre quote?
 
 **Richiamo.** $\tfrac{77}{100}=77\%$. **Falsi allarmi.** $\tfrac{62}{400}=15{,}5\%$.
@@ -106,7 +106,7 @@ Con soglia $1$, fra cento malati e quattrocento sani, il controllo del laborator
 **La lettura.** Le risposte giuste sono l'$83\%$. Dire «sano» a tutti ne darebbe l'$80\%$ senza trovare nessun malato.
 :::
 
-::: esempio Lo stesso controllo, altrove
+::: esempio Precisione e frequenza della malattia
 Con quelle stesse quote, $77\%$ e $15{,}5\%$, il controllo si usa dove i malati sono $1$ su $200$. Quanto vale la precisione?
 
 **Su mille persone.** Cinque malati, di cui $3{,}85$ trovati. Dei $995$ sani, $154$ allarmati.
@@ -116,7 +116,7 @@ Con quelle stesse quote, $77\%$ e $15{,}5\%$, il controllo si usa dove i malati 
 **La lettura.** Il controllo è lo stesso. Un allarme, qui, chiede quasi sempre soltanto un secondo esame.
 :::
 
-::: esempio L'area contando le coppie
+::: esempio Area sotto la curva come conteggio di coppie
 Tre positivi hanno punteggi $0{,}9$, $0{,}6$, $0{,}4$. Quattro negativi hanno $0{,}7$, $0{,}4$, $0{,}3$, $0{,}1$. Quanto vale l'area?
 
 **Le vittorie.** $0{,}9$ ne batte quattro, $0{,}6$ ne batte tre, $0{,}4$ ne batte due e pareggia con uno.
@@ -153,21 +153,21 @@ Per ogni costo il programma prova tutte le soglie possibili: fra un punteggio e 
 
 ## Gli errori tipici {#errori}
 
-::: errore Giudicare con la quota di risposte giuste
+::: errore Accuratezza con classi sbilanciate
 Se i positivi sono l'$1\%$, dire sempre «negativo» è giusto il $99\%$ delle volte. Con gruppi così diversi quella quota va letta accanto a richiamo e precisione.
 :::
 
-::: errore Confondere richiamo e precisione
+::: errore Richiamo confuso con precisione
 «Trova il $95\%$ dei malati» e «il $95\%$ di chi riceve l'allarme è malato» sono frasi diverse. La prima ha i malati al denominatore, la seconda gli allarmi.
 :::
 
-::: errore Lasciare la soglia a un mezzo
+::: errore Soglia predefinita
 Molti programmi dichiarano positivo chi supera $0{,}5$. È la scelta giusta soltanto se i due errori costano uguale e le probabilità sono attendibili.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalle caselle alle quote [base]
+::: esercizio Calcolo di richiamo e precisione [base]
 $VP=40$, $FN=10$, $FP=30$, $VN=120$. Calcola richiamo, falsi allarmi, precisione e $F_1$.
 >>> soluzione
 **Le prime.** Richiamo $\tfrac{40}{50}=0{,}80$; falsi allarmi $\tfrac{30}{150}=0{,}20$.
@@ -175,7 +175,7 @@ $VP=40$, $FN=10$, $FP=30$, $VN=120$. Calcola richiamo, falsi allarmi, precisione
 **Le altre.** Precisione $\tfrac{40}{70}\approx 0{,}57$; $F_1=\tfrac{80}{120}\approx 0{,}67$.
 :::
 
-::: esercizio Soglie dai costi [base]
+::: esercizio Soglie ottimali dai costi [base]
 Trova la soglia sulla probabilità quando (a) i due errori costano uguale; (b) mancare costa $4$ volte un falso allarme; (c) un falso allarme costa $9$ volte mancare.
 >>> soluzione
 **(a)** $0{,}5$. **(b)** $\tfrac1{1+4}=0{,}2$.
@@ -183,7 +183,7 @@ Trova la soglia sulla probabilità quando (a) i due errori costano uguale; (b) m
 **(c)** $\tfrac9{9+1}=0{,}9$. È il caso di chi blocca un pagamento: si vuole quasi la certezza.
 :::
 
-::: esercizio Due curve che si incrociano [medio]
+::: esercizio Scelta fra curve che si incrociano [medio]
 Il controllo A passa per $(0{,}05;\,0{,}60)$ e $(0{,}30;\,0{,}80)$, il controllo B per $(0{,}05;\,0{,}40)$ e $(0{,}30;\,0{,}95)$. I positivi sono il $20\%$. Quale scegli se mancare costa come un falso allarme? E se costa $10$ volte tanto?
 >>> soluzione
 **Il costo per caso.** $c_M\cdot0{,}2(1-R)+0{,}8F$.
@@ -193,7 +193,7 @@ Il controllo A passa per $(0{,}05;\,0{,}60)$ e $(0{,}30;\,0{,}80)$, il controllo
 **Dieci a uno.** A: $0{,}84$ e $0{,}64$. B: $1{,}24$ e $0{,}34$. Vince B al secondo punto. Il controllo migliore dipende dall'uso.
 :::
 
-::: esercizio Un punteggio qualunque [medio]
+::: esercizio Invarianza per trasformazioni monotone [medio]
 Al posto del punteggio $s$ si usa $s^3$, oppure $\sigma(s)$, oppure $-s$. Che cosa succede alla curva e all'area?
 >>> soluzione
 **I primi due** sono crescenti: l'ordine dei casi resta, e con lui la curva e l'area. Cambiano soltanto i valori delle soglie.
@@ -201,7 +201,7 @@ Al posto del punteggio $s$ si usa $s^3$, oppure $\sigma(s)$, oppure $-s$. Che co
 **Il terzo** rovescia l'ordine: l'area diventa $1$ meno quella di prima. Un'area di $0{,}2$ indica un punteggio buono letto al contrario.
 :::
 
-::: esercizio Due campane e la loro area [avanzato]
+::: esercizio Area sotto la curva per due normali [avanzato]
 I punteggi dei negativi sono $N(0,1)$, quelli dei positivi $N(d,1)$. Mostra che l'area è $\Phi\big(\tfrac d{\sqrt2}\big)$ e calcolala per $d=1{,}8$. Quale $d$ serve per arrivare a $0{,}95$?
 >>> soluzione
 **La differenza.** Positivo meno negativo è normale con media $d$ e varianza $2$, quindi è positiva con probabilità $\Phi\big(\tfrac d{\sqrt2}\big)$.
@@ -213,21 +213,21 @@ I punteggi dei negativi sono $N(0,1)$, quelli dei positivi $N(d,1)$. Mostra che 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa cambia con la frequenza
+::: domanda Misure dipendenti dalla frequenza
 Lo stesso controllo, con la stessa soglia, passa da un ospedale a un esame per tutti, dove i malati sono molto più rari. Quale quota cambia di più?
 ( ) Il richiamo. | Si calcola fra i soli malati, quindi il numero dei sani lo lascia uguale.
 ( ) La quota di falsi allarmi fra i sani. | Riguarda i soli sani: resta la stessa.
 (x) La precisione. | Con pochi malati, gli allarmi vengono quasi tutti dai sani.
 :::
 
-::: domanda Un'area di un mezzo
+::: domanda Significato di un'area pari a un mezzo
 Un punteggio ha area $0{,}5$. Che cosa vuol dire?
 ( ) Indovina metà dei casi, quindi va bene per la metà della gente. | L'area riguarda coppie di casi, e un mezzo è ciò che dà la sorte.
 (x) Mette un positivo davanti a un negativo una volta su due, come una moneta. | Un punteggio diverso può funzionare; questo non ordina.
 ( ) La soglia è sbagliata. | L'area guarda tutte le soglie insieme.
 :::
 
-::: domanda Abbassare la soglia
+::: domanda Effetti di una soglia più bassa
 Abbassando la soglia, che cosa si può dire con certezza?
 (x) Il richiamo e i falsi allarmi salgono, oppure restano uguali. | Chi era già dichiarato positivo lo resta, e se ne aggiungono altri.
 ( ) La precisione scende. | Di solito sì, e può salire se i nuovi dichiarati sono quasi tutti malati.

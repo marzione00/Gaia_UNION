@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Venti traduttori, oppure nove
+::: problema Rappresentazione intermedia comune
 Una ditta usa cinque linguaggi di programmazione e quattro tipi di macchina. Vuole poter eseguire ogni programma su ogni macchina: sembrano servire $5\cdot4=20$ traduttori, ciascuno costato anni. Arriva una macchina nuova, e ne servono altri cinque. Un ingegnere propone di scriverne nove in tutto, e uno solo per ogni novità. Come si fa?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un nome scritto male
+::: previsione Nome non dichiarato
 La riga `costo = pezi * 3` doveva dire `pezzi`. Un compilatore la legge in fasi: divide i caratteri in pezzi, costruisce l'albero, controlla i nomi, traduce. Quale fase si ferma?
 ( ) La divisione in pezzi, perché la parola è sbagliata.
 ( ) La costruzione dell'albero.
@@ -75,7 +75,7 @@ $$\parte{m}{M}\cdot\parte{n}{N}\qquad\longrightarrow\qquad\parte{m}{M}+\parte{n}
 
 In fondo resta il caso più comune: un programma che supera tutte le fasi e calcola **un'altra cosa**. Per quello servono le [prove](unit:test-versioni-e-progettazione-1), o una dimostrazione.
 
-::: approfondimento Scettici da convincere
+::: approfondimento Compilatore FORTRAN
 Nei primi anni Cinquanta quasi tutti i programmatori scrivevano istruzioni di macchina, e pochi credevano che un programma potesse scriverne di buone. Grace Hopper costruì nel $1952$ un sistema, A-0, che metteva insieme pezzi già pronti a partire da un elenco simbolico, e per anni dovette ripetere che funzionava. Nel $1957$ il gruppo di John Backus all'IBM consegnò il primo compilatore FORTRAN, costato circa diciotto anni di lavoro di una persona: il codice che produceva reggeva il confronto con quello degli esperti, e il dibattito finì. La lingua di mezzo ha avuto il suo successo più grande con LLVM, nato come progetto universitario intorno al $2000$ da Chris Lattner e Vikram Adve: compilatori per C, Swift, Rust e molti altri linguaggi condividono oggi le stesse metà di dietro.
 :::
 
@@ -91,7 +91,7 @@ Se $M=1$ oppure $N=1$ vale $-1$: con un solo linguaggio la lingua di mezzo è un
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quale x?
+::: esempio Ambito delle variabili
 Un programma dichiara `x = 1`, poi una funzione `f` in cui si dichiara `x = 2`, e dentro `f` una funzione `g` che dichiara `y = 5` e stampa `x + y`. Dopo la definizione di `f`, il programma stampa `x`.
 
 **Dentro `g`** la pila ha tre tabelle: in cima $\{y\}$, sotto $\{x,g\}$ di `f`, in fondo $\{x,f\}$ del programma. `y` si trova subito. `x` manca in cima e si trova nella seconda: vale $2$, e `g` stampa $7$.
@@ -151,21 +151,21 @@ Il primo errore è una svista di battitura. Il secondo è più sottile: `sconto`
 
 ## Gli errori tipici {#errori}
 
-::: errore Correggere la riga indicata senza guardare quella prima
+::: errore Posizione segnalata di un errore
 Il compilatore dice dove si è **accorto** del guasto. Una parentesi dimenticata alla riga $10$ si scopre quando la riga $11$ comincia con qualcosa di impossibile. Se la riga indicata sembra perfetta, il colpevole di solito sta sopra.
 :::
 
-::: errore Leggere gli errori dal fondo
+::: errore Ordine di lettura degli errori
 Dopo il primo errore il compilatore cerca di riprendersi e va avanti a tentoni. Venti messaggi sono spesso uno solo, il primo, seguito dalle sue conseguenze. Si corregge quello e si riprova.
 :::
 
-::: errore Chiamare un linguaggio «compilato» o «interpretato»
+::: errore Linguaggio compilato e linguaggio interpretato
 È una proprietà dei programmi che lo eseguono. Python traduce il testo in istruzioni per una macchina a pila e poi le interpreta; esistono interpreti per C e compilatori per Python.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Chi si ferma? [base]
+::: esercizio Fase che rileva un errore [base]
 Per ciascuna riga di Python di' quale fase se ne accorge, supponendo che `a` valga $3$: (a) `x = a + * 2`; (b) `x = a ? 2`; (c) `x = a / (a - 3)`; (d) `x = (a + 2) / 2`, scritta al posto di `a + 2 / 2`.
 >>> soluzione
 **(a)** La sintattica: i pezzi sono tutti buoni, la loro fila no. **(b)** La lessicale: `?` non è un segno di Python.
@@ -173,7 +173,7 @@ Per ciascuna riga di Python di' quale fase se ne accorge, supponendo che `a` val
 **(c)** L'esecuzione: divisione per zero, che dipende dal valore. **(d)** Nessuna. Il programma è corretto e calcola un'altra formula.
 :::
 
-::: esercizio Contare le metà [base]
+::: esercizio Numero di componenti con una lingua intermedia [base]
 Una comunità mantiene compilatori per $7$ linguaggi e $6$ macchine. (a) Quanti pezzi con e senza lingua di mezzo? (b) Quanto costa aggiungere un linguaggio nei due casi? (c) Un miglioramento che accorcia il codice si scrive nella lingua di mezzo: quante coppie ne beneficiano?
 >>> soluzione
 **(a)** $42$ senza, $13$ con. **(b)** Sei traduttori, oppure una metà davanti.
@@ -181,7 +181,7 @@ Una comunità mantiene compilatori per $7$ linguaggi e $6$ macchine. (a) Quanti 
 **(c)** Tutte e $42$, scrivendolo una volta. È il vantaggio più grande, più ancora del numero di pezzi.
 :::
 
-::: esercizio Seguire la pila [medio]
+::: esercizio Tabella dei simboli a blocchi [medio]
 Un blocco dichiara `a` e `b`; dentro, un secondo blocco dichiara `b` e `c`; dentro il secondo, un terzo dichiara `a`. In ogni blocco si legge `a + b`. Di' per ciascuno a quale dichiarazione portano i due nomi. In quale blocco leggere `c` è un errore?
 >>> soluzione
 **Primo.** `a` e `b` del primo. **Secondo.** `a` del primo, `b` del secondo.
@@ -191,7 +191,7 @@ Un blocco dichiara `a` e `b`; dentro, un secondo blocco dichiara `b` e `c`; dent
 **`c`** è ignoto nel primo blocco, che non contiene il secondo fra i suoi antenati. Nel terzo si trova risalendo.
 :::
 
-::: esercizio Tre indirizzi [medio]
+::: esercizio Codice a tre indirizzi [medio]
 Traduci in codice a tre indirizzi `y = (a + b) * (a - b) / 2`. Quanti nomi di passaggio servono? Riconosci poi l'espressione da cui viene: `t1 = c * c`, `t2 = a - t1`, `t3 = t2 / b`, `z = t3 + a`.
 >>> soluzione
 **La traduzione.** `t1 = a + b`, `t2 = a - b`, `t3 = t1 * t2`, `y = t3 / 2`. Le operazioni sono quattro e i nomi di passaggio tre: l'ultima scrive direttamente in `y`.
@@ -199,7 +199,7 @@ Traduci in codice a tre indirizzi `y = (a + b) * (a - b) / 2`. Quanti nomi di pa
 **All'indietro.** Si sostituisce dal fondo: `z = (a - c * c) / b + a`.
 :::
 
-::: esercizio Numeri di due specie [avanzato]
+::: esercizio Conversioni di tipo implicite [avanzato]
 In un linguaggio `i` e `j` sono interi, e un'operazione fra un intero e un numero con la virgola converte prima l'intero. (a) Quante conversioni servono in `i + 2.5 * j`? (b) E in `i * 2.5 + j * 2.5`? E in `(i + j) * 2.5`? (c) Un compilatore può sostituire la prima forma con la seconda?
 >>> soluzione
 **(a)** Il prodotto converte `j`, la somma converte `i`: due. L'albero si percorre dal basso, e ogni nodo ha il tipo più ricco fra i suoi figli.
@@ -211,21 +211,21 @@ In un linguaggio `i` e `j` sono interi, e un'operazione fra un intero e un numer
 
 ## Hai capito? {#domande}
 
-::: domanda Chi conosce i nomi
+::: domanda Limiti dell'analisi sintattica
 Perché l'analisi sintattica accetta `costo = pezi * 3`?
 (x) Perché per lei contano le specie dei pezzi: nome, segno, numero. | Quale nome sia, lo guarda la fase seguente.
 ( ) Perché il nome è sbagliato in modo leggero. | La gravità è indifferente.
 ( ) Perché corregge da sola le parole simili. | Alcuni compilatori suggeriscono un nome vicino, più tardi e senza correggere.
 :::
 
-::: domanda Una macchina nuova
+::: domanda Aggiunta di una macchina di arrivo
 Con una lingua di mezzo e $5$ linguaggi, arriva una macchina nuova. Che cosa si scrive?
 (x) Una metà di dietro. | I cinque linguaggi arrivano già alla lingua di mezzo.
 ( ) Una nuova lingua di mezzo. | Il suo pregio è restare la stessa.
 ( ) Cinque compilatori. | Servirebbero senza la lingua di mezzo.
 :::
 
-::: domanda Compilato vuol dire corretto?
+::: domanda Compilazione e correttezza
 Un programma supera tutte le fasi. Che cosa si sa?
 ( ) Che dà il risultato voluto. | Il compilatore ignora che cosa si voleva.
 ( ) Che non si fermerà mai per un errore. | Restano i guasti che dipendono dai valori.

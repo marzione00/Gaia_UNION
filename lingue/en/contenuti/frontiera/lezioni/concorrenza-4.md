@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Sixty-four processors, nine times faster
+::: problema Speedup below the number of processors
 A laboratory has a program that takes ten hours. It buys a machine with $64$ processors, rewrites the code so that they all work, and expects the result in less than ten minutes. It arrives after an hour and eight minutes. The processors work, the program is correct. Where have the other fifty-five gone?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One twentieth in line
+::: previsione Limit of a sequential fraction
 Five per cent of a program must necessarily be executed in line; the rest divides perfectly. How many times faster can it become, at most, with an unlimited number of processors?
 ( ) As much as one likes: it is enough to add more.
 ( ) $95$ times.
@@ -72,7 +72,7 @@ With $s=0.1$ and $p=64$ we have $S=1/(0.1+0.9/64)\approx8.8$: ten hours become a
 
 **The other question.** Whoever buys a bigger machine usually uses it for bigger problems. If in a fixed time the share in line is $s$, and the part that divides is enlarged to keep $p$ hands busy, the work done is $s+(1-s)\,p$ times as much. With the same numbers that makes $57.7$. The two laws agree, and answer different questions.
 
-::: approfondimento The day the clocks stopped
+::: approfondimento End of the growth of clock rates
 For thirty years programs became faster by themselves: every new processor had a quicker clock. Around $2005$ the frequency stopped at a few billion beats per second, because the heat produced could no longer be carried away. Transistors kept doubling, and the makers used them to put more processors in the same piece. Since then a program written in line runs almost as it did then. Gene Amdahl had published his observation in $1967$, to argue that a single fast processor was worth more. In $1988$ John Gustafson, in front of a machine with $1024$ processors that sped up some computations more than a thousand times, proposed the other reading.
 :::
 
@@ -86,7 +86,7 @@ For thirty years programs became faster by themselves: every new processor had a
 
 ## Worked examples {#esempi}
 
-::: esempio Adding a thousand numbers as a tree
+::: esempio Parallel tree sum
 Adding $1024$ numbers in line is a chain of $1023$ additions. Addition is [associative](unit:oggetti-e-funzioni-3), so the order can be changed: first $512$ pairs, then $256$ pairs of results, and so on.
 
 **The work** is the same: $512+256+\dots+1=1023$ additions.
@@ -145,21 +145,21 @@ With three hands the critical path is reached, and the fourth stands and watches
 
 ## Common mistakes {#errori}
 
-::: errore Adding hands without looking at the chain
+::: errore Processors added without measurement
 First measure what is in line: the reading of a file, a contended [lock](unit:concorrenza-2), the gathering of the results. Halving $s$ from $0.1$ to $0.05$ doubles the limit; doubling the processors often barely grazes it.
 :::
 
-::: errore Dividing into pieces that are too small
+::: errore Too fine a subdivision
 Entrusting a job to another thread costs a few thousand operations. If the piece contains ten, the time is spent delivering. The pieces must be large with respect to the cost of giving them away, and numerous enough to keep everyone busy.
 :::
 
-::: errore Measuring the speed-up against the wrong version
+::: errore Speedup against a wrong reference
 The right comparison is with the best program in line. A parallel algorithm run with $p=1$ has all the costs of dividing and none of the advantages: beating that one is easy.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Applying the law [base]
+::: esercizio Application of Amdahl's law [base]
 A program has a share in line of $20$ per cent. (a) How much does it speed up with $4$ processors? (b) With $16$? (c) What is the limit? (d) If it lasts an hour, what is the shortest time one can hope for?
 >>> soluzione
 **(a)** $1/(0.2+0.8/4)=1/0.4=2.5$. **(b)** $1/(0.2+0.05)=4$.
@@ -167,7 +167,7 @@ A program has a share in line of $20$ per cent. (a) How much does it speed up wi
 **(c)** $1/0.2=5$. **(d)** A fifth of an hour: $12$ minutes, without ever reaching them.
 :::
 
-::: esercizio Work and chain [base]
+::: esercizio Total work and critical path [base]
 Four jobs: A lasts $3$; B lasts $2$ and comes after A; C lasts $5$; D lasts $1$ and comes after B and C. Find $T_1$ and $T_\infty$. With two hands how long does it take?
 >>> soluzione
 **The two numbers.** $T_1=3+2+5+1=11$. The chains are A, B, D with $6$ and C, D with $6$: $T_\infty=6$.
@@ -175,7 +175,7 @@ Four jobs: A lasts $3$; B lasts $2$ and comes after A; C lasts $5$; D lasts $1$ 
 **Two hands.** One does A and B, the other C: they finish together at $5$. Then D: $6$. It is the critical path, and a third hand would be useless.
 :::
 
-::: esercizio Deducing the share from a measurement [medio]
+::: esercizio Sequential fraction from a measurement [medio]
 With $8$ processors a program goes $4$ times faster. Assuming Amdahl's law holds, find $s$. How much will it speed up with $32$?
 >>> soluzione
 **The equation.** $s+\dfrac{1-s}{8}=\dfrac14$, that is $8s+1-s=2$, from which $s=\dfrac17\approx0.143$.
@@ -183,7 +183,7 @@ With $8$ processors a program goes $4$ times faster. Assuming Amdahl's law holds
 **The forecast.** $S(32)=\dfrac{1}{\frac17+\frac{6}{7\cdot32}}=\dfrac{7}{1+\frac{6}{32}}=\dfrac{224}{38}\approx5.9$. Quadrupling the processors takes us from $4$ to less than $6$; the limit is $7$.
 :::
 
-::: esercizio Two laws, two questions [medio]
+::: esercizio Amdahl's and Gustafson's laws [medio]
 A weather model runs in an hour: $6$ minutes in line, $54$ of computation that divides. With $60$ processors: (a) in how long would the same model finish? (b) Keeping the hour fixed, how many times more computation could be done? (c) Why does the first answer disappoint those who want the forecast sooner, and the second cheer those who want it more precise?
 >>> soluzione
 **(a)** $6+54/60=6.9$ minutes: speed-up $60/6.9\approx8.7$.
@@ -193,7 +193,7 @@ A weather model runs in an hour: $6$ minutes in line, $54$ of computation that d
 **(c)** The minimum time is fixed by the six minutes in line. Precision grows with computation, and that can be multiplied, provided the six minutes stay six even with a larger problem.
 :::
 
-::: esercizio How much an unlucky order can cost [avanzato]
+::: esercizio Unfavourable case of greedy scheduling [avanzato]
 With $p$ hands we must do $p(p-1)$ jobs of $1$ and one of $p$, without precedences. (a) What is the best duration? (b) What happens if the long job is taken last? (c) Compare with the factor $2$ of the proof, and say which simple rule avoids the trouble.
 >>> soluzione
 **(a)** One hand does the long job, the other $p-1$ do $p$ short jobs each: in all $p(p-1)$. Duration $p$, and it is the minimum, because the long one alone lasts $p$.
@@ -205,21 +205,21 @@ With $p$ hands we must do $p(p-1)$ jobs of $1$ and one of $p$, without precedenc
 
 ## Did you get it? {#domande}
 
-::: domanda Amdahl's limit
+::: domanda Maximum speedup
 A share $s=0.25$ of the work is in line. What is the maximum speed-up?
 ( ) $25$. | One must divide by $s$, which is a fraction.
 ( ) $75$. | It is the percentage that divides.
 (x) $4$. | A quarter of the starting time remains anyway.
 :::
 
-::: domanda Extra hands
+::: domanda Priority to the critical path
 A project has work $60$ and critical path $15$. If it can be finished in $15$, at least how many hands are needed?
 (x) At least $4$. | In $15$ units of time $p$ hands do at most $15p$ of work, and $60$ are needed.
 ( ) One is enough. | It would take $60$.
 ( ) At least $15$. | That is the duration: the number of hands comes from a ratio.
 :::
 
-::: domanda Slower with two
+::: domanda False sharing
 A program with two threads is slower than with one. Which explanation is plausible?
 ( ) It is impossible: two hands always do at least as much as one. | The time to deliver and to agree counts too.
 (x) The pieces are small, and delivering them costs more than doing them. | Or the two keep contending for the same data.

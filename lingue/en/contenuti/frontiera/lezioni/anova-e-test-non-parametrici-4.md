@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A value gone mad
+::: problema Effect of an outlier on the $t$ test
 Two groups of five measurements: $3.1;\ 4.2;\ 5.0;\ 6.4;\ 7.7$ and $5.6;\ 6.9;\ 8.1;\ 9.3;\ 12$. The second is higher, and Student's test gives $p=0.055$. If the last value were $60$ in place of $12$ the difference between the means would be much larger, and Student's $p$ would rise to $0.29$. One more clue in favour has weakened the conclusion. Why?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione From twelve to sixty
+::: previsione Invariance of the ranks
 The values are replaced with their places in the queue, from $1$ to $10$, and the sums of the places of the two groups are compared. Going from the last value $12$ to $60$, the $p$ of the test on the places
 (x) stays identical.
 ( ) falls, because the difference is larger.
@@ -73,7 +73,7 @@ For large groups $U$ is almost normal, with mean $\tfrac{nm}2$ and variance $\tf
 
 **What it tests.** “The two populations are equal.” If one differs only by a shift, the test also concerns the medians. If the shapes are different it may signal a difference even with equal medians.
 
-::: approfondimento A chemist and four pages
+::: approfondimento Frank Wilcoxon
 Frank Wilcoxon was a chemist and tested insecticides and fungicides for an American company. He had to compare treatments by the dozen, and Student's calculations by hand were long. In $1945$ he proposed in four pages to replace the numbers with their places and add those: a pencil and a small table were enough. He was convinced he had found a somewhat rough shortcut. Two years later Henry Mann and his student Donald Whitney studied the same idea with the tools of mathematics, and in the following years it was discovered that the shortcut loses very little when Student is at its best, and often beats it when it is in difficulty.
 :::
 
@@ -87,7 +87,7 @@ Frank Wilcoxon was a chemist and tested insecticides and fungicides for an Ameri
 
 ## Worked examples {#esempi}
 
-::: esempio The pairs won
+::: esempio Application of the Mann-Whitney test
 Carry out the Mann and Whitney test on the two groups of the problem, counting the arrangements.
 
 **The pairs.** $6.4$ beats $5.6$; $7.7$ beats $5.6$ and $6.9$; the other three values of A always lose. $U=3$ out of $25$.
@@ -97,7 +97,7 @@ Carry out the Mann and Whitney test on the two groups of the problem, counting t
 **The p-value.** With the two tails $\tfrac{14}{252}\approx 0.056$.
 :::
 
-::: esempio The maize, third reading
+::: esempio Signed-rank test
 Darwin's fifteen differences had $p=0.050$ with Student and $0.007$ with the signs alone. What does Wilcoxon's test say?
 
 **The ranks.** The differences are sorted without sign. The two negative ones, $-6.0$ and $-8.375$, occupy places $10$ and $14$: sum $24$. The positive ones have the rest, $120-24=96$.
@@ -141,21 +141,21 @@ The last line shows the limit of tiny samples: with three against three even per
 
 ## Common mistakes {#errori}
 
-::: errore Believing that changing test is enough to save bad data
+::: errore Rank test with invalid data
 Ranks defend against far values and strange shapes. Observations linked to one another or badly chosen groups deceive them as much as Student.
 :::
 
-::: errore Giving only the p-value
+::: errore $p$-value without an effect size
 A test on the ranks is silent about the size of the effect. Beside it we write the medians, the typical difference and the share of pairs won.
 :::
 
-::: errore Saying “without hypotheses”
+::: errore Complete absence of assumptions presumed
 The hypothesis of the bell falls. There remain the independence of the data and, to speak of medians, that the two shapes are similar.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Putting in a queue [base]
+::: esercizio Assignment of ranks with ties [base]
 Assign the ranks to $3;\ 5;\ 5;\ 8;\ 1$. What is their sum, and why does it stay the same even with ties?
 >>> soluzione
 **The ranks.** $2;\ 3.5;\ 3.5;\ 5;\ 1$.
@@ -163,7 +163,7 @@ Assign the ranks to $3;\ 5;\ 5;\ 8;\ 1$. What is their sum, and why does it stay
 **The sum.** $15=\tfrac{5\cdot6}2$. Giving two data the mean of places $3$ and $4$ keeps their sum.
 :::
 
-::: esercizio Counting the wins [base]
+::: esercizio Computation of the $U$ statistic [base]
 For $A=\{2,4,5\}$ and $B=\{1,3,6\}$ calculate $U$ by counting the pairs and then with the formula of the ranks. What share of pairs does A win?
 >>> soluzione
 **The pairs.** $2$ beats $1$; $4$ beats $1$ and $3$; $5$ beats $1$ and $3$: $U=5$.
@@ -173,7 +173,7 @@ For $A=\{2,4,5\}$ and $B=\{1,3,6\}$ calculate $U$ by counting the pairs and then
 **The share.** $\tfrac59\approx 0.56$: almost even.
 :::
 
-::: esercizio The smallest possible p [medio]
+::: esercizio Minimum attainable $p$-value [medio]
 Calculate the minimum two-tailed $p$ for $3$ against $3$, $4$ against $4$ and $5$ against $5$. From which number can an experiment get below $0.05$? And below $0.01$?
 >>> soluzione
 **The minimums.** $\tfrac2{20}=0.10$; $\tfrac2{70}\approx 0.029$; $\tfrac2{252}\approx 0.0079$.
@@ -181,7 +181,7 @@ Calculate the minimum two-tailed $p$ for $3$ against $3$, $4$ against $4$ and $5
 **The answers.** From four per group, and from five.
 :::
 
-::: esercizio Six differences [medio]
+::: esercizio Wilcoxon test on six differences [medio]
 The differences of six pairs are $1.2;\ -0.4;\ 2.1;\ 0.9;\ 3.0;\ 0.7$. Carry out Wilcoxon's test counting the possible signs.
 >>> soluzione
 **The ranks.** In absolute value: $0.4\to1$, $0.7\to2$, $0.9\to3$, $1.2\to4$, $2.1\to5$, $3.0\to6$. The sum of the negative ones is $1$.
@@ -191,7 +191,7 @@ The differences of six pairs are $1.2;\ -0.4;\ 2.1;\ 0.9;\ 3.0;\ 0.7$. Carry out
 **The p-value.** $\tfrac{2\cdot 2}{64}\approx 0.063$.
 :::
 
-::: esercizio The correlation of the places [avanzato]
+::: esercizio Spearman's coefficient [avanzato]
 Without ties show that the correlation between two lists of ranks is $1-\dfrac{6\sum d_i^2}{n(n^2-1)}$, with $d_i$ the difference of the places. Calculate it for the orders $1,2,3,4,5$ and $2,1,4,3,5$.
 >>> soluzione
 **The basis.** The two lists contain the same numbers from $1$ to $n$, so they have the same mean and the same sum of squared deviations, $S=\tfrac{n(n^2-1)}{12}$.
@@ -205,21 +205,21 @@ Without ties show that the correlation between two lists of ranks is $1-\dfrac{6
 
 ## Did you get it? {#domande}
 
-::: domanda When it is better
+::: domanda Settings favourable to ranks
 In which situation is the test on the ranks clearly preferable to Student's?
 ( ) Two groups of three observations. | With three against three ranks cannot go below $0.1$.
 (x) Fifteen waiting times per group, with a few huge values. | The huge values inflate the standard deviation and leave the places still.
 ( ) A thousand almost normal measurements per group. | The two tests would give the same answer, and means are easier to tell.
 :::
 
-::: domanda A scale of judgements
+::: domanda Ordinal data
 The customers answer “poor, fair, good, excellent”. Why are ranks suitable?
 ( ) The answers are words, and with words every calculation is forbidden. | They can be counted and, here, ordered.
 ( ) Because there are no ties. | With four answers there are very many ties, and the formula corrects for them.
 (x) The answers have an order, and nobody knows whether the step from fair to good is worth as much as that from good to excellent. | Ranks use only what is known.
 :::
 
-::: domanda A change of scale
+::: domanda Monotone transformations and ranks
 The logarithm of all the data, positive, is taken. What happens to $U$ and to Student's $t$?
 (x) $U$ stays the same, $t$ changes. | The logarithm is increasing and keeps the order; the distances change.
 ( ) Both stay the same. | Means and standard deviations of the logarithms are different.

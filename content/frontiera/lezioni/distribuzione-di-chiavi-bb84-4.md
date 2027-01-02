@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Impulsi con un fotone di troppo
+::: problema Impulsi con più di un fotone
 Il [protocollo BB84](unit:distribuzione-di-chiavi-bb84-1) chiede un fotone alla volta. Le sorgenti commerciali usano un laser attenuato fino a mezzo fotone per impulso, in media. In media, appunto: molti impulsi sono vuoti, alcuni portano un fotone, qualcuno ne porta due, **uguali**. Eva può tenersene uno e lasciare passare l'altro. Aspetta la telefonata, misura il suo nella base giusta, senza lasciare un solo errore. La sicurezza dimostrata nelle lezioni precedenti è svanita?
 :::
 
@@ -108,7 +108,7 @@ Lo dimostrarono nel $2017$ Stefano Pirandola e colleghi. A cinquecento chilometr
 
 **Oltre il limite.** Serve qualcosa a metà strada. I [ripetitori](unit:teletrasporto-e-codifica-superdensa-4) lo faranno, un giorno. Dal $2018$ esiste uno schema più semplice, a **campi gemelli**: Ada e Bruno spediscono entrambi luce verso una stazione centrale, che la fa interferire e annuncia l'esito senza conoscere le cifre. Ogni fotone percorre metà della strada, e la resa cala come $\sqrt\eta$. Così si sono superati gli $800$ chilometri di fibra nel $2022$ e i $1000$ nel $2023$, con rivelatori quasi a zero assoluto e rese di laboratorio.
 
-::: approfondimento Apparecchi da credere sulla parola
+::: approfondimento Sicurezza indipendente dai dispositivi
 Una dimostrazione riguarda un modello. Nel $2010$ il gruppo di Vadim Makarov abbagliò con una luce intensa i rivelatori di due sistemi in commercio, e li fece scattare a comando: la chiave passava intera nelle sue mani, senza errori. La falla fu chiusa, e ne restò una domanda: come fidarsi di una scatola? Esiste una risposta estrema, in cui la sicurezza si legge dalla violazione della [disuguaglianza CHSH](unit:sistemi-composti-ed-entanglement-4) e gli apparecchi possono essere stati costruiti da Eva. All'inizio del $2026$ un gruppo cinese l'ha realizzata con singoli atomi legati da fibre, fino a cento chilometri in condizioni ideali di conteggio. Per l'uso quotidiano, le agenzie di sicurezza francese, tedesca, olandese e svedese raccomandavano nel $2024$ di dare la precedenza alla [crittografia post-quantum](unit:crittografia-su-reticoli-1), che gira sulle reti esistenti: la distribuzione quantistica richiede linee dedicate, stazioni intermedie fidate, e un modo di autenticare la telefonata.
 :::
 
@@ -213,7 +213,7 @@ Ottanta chilometri di fibra, rivelatori al $20\%$, $\mu=0{,}5$, un miliardo di i
 **Le rivelazioni.** $10^9\cdot0{,}5\cdot0{,}0251\cdot0{,}2=2{,}5\cdot10^6$ al secondo, e metà restano dopo il confronto delle basi: $1{,}26\cdot10^6$.
 :::
 
-::: esercizio Distanza massima per il buio [medio]
+::: esercizio Distanza massima e conteggi di buio [medio]
 Un rivelatore scatta al buio una volta su un milione di impulsi, e quello scatto è giusto metà delle volte. Con $\mu=0{,}5$ e rivelatori al $20\%$, a quale distanza il buio da solo porta gli errori all'$11\%$?
 >>> soluzione
 **La condizione.** Con segnale $s$ e buio $d=10^{-6}$ l'errore è $\tfrac{d/2}{d+s}$. Vale $0{,}11$ quando $s=3{,}55\,d$.
@@ -245,14 +245,14 @@ A $500$ chilometri, con un miliardo di impulsi al secondo e rivelatori perfetti,
 
 ## Hai capito? {#domande}
 
-::: domanda Silenzio dell'attacco
+::: domanda Invisibilità dell'attacco
 Perché l'attacco sugli impulsi doppi non lascia errori?
 ( ) Eva misura nella base giusta prima di rispedire. | Al momento della spedizione la base è segreta.
 (x) Il fotone che arriva a Bruno non è mai stato toccato. | Eva ha tenuto l'altra copia.
 ( ) Gli errori ci sono, troppo piccoli per vederli. | Sono esattamente zero.
 :::
 
-::: domanda Forza delle esche
+::: domanda Efficacia delle esche
 Che cosa impedisce a Eva di trattare le esche in modo diverso dai segnali?
 ( ) Le esche sono sempre vuote. | Sarebbero inutili per contare i fotoni soli.
 (x) Un impulso con due fotoni è identico nei due gruppi, e l'annuncio arriva dopo. | Cambiano soltanto le frequenze.

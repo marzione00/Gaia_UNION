@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre righe da scambiare ¦ Three lines to exchange
+::: problema Ordine dei cicli in un prodotto di matrici ¦ Loop order in a matrix product
 Il prodotto di due matrici si scrive con tre cicli, uno dentro l'altro. Con matrici $1024\times1024$ la versione dei libri impiega $7{,}15$ secondi su una macchina di prova. Scambiando le ultime due righe `for`, e null'altro, ne impiega $0{,}50$. Le moltiplicazioni sono le stesse, un miliardo abbondante. Come si trova l'ordine buono senza provarli tutti e sei?
 @ The product of two matrices is written with three loops, one inside the other. With $1024\times1024$ matrices the textbook version takes $7.15$ seconds on a test machine. Exchanging the last two `for` lines, and nothing else, it takes $0.50$. The multiplications are the same, over a billion. How is the good order found without trying all six?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The shopper knows how large the desk is. A program runs on different machines, and the right tile for one can be wrong for another.
 
 # esperimento
-::: previsione Il ciclo più interno ¦ The innermost loop
+::: previsione Passi in memoria del ciclo interno ¦ Memory strides of the inner loop
 Nel prodotto $c_{ij}=\sum_k a_{ik}b_{kj}$ il ciclo più interno scorre $k$. Le matrici sono scritte riga dopo riga. Quale delle tre viene letta nel modo peggiore?
 @ In the product $c_{ij}=\sum_k a_{ik}b_{kj}$ the innermost loop runs over $k$. The matrices are written row after row. Which of the three is read in the worst way?
 ( ) $c$, perché viene scritta.
@@ -94,7 +94,7 @@ Rispetto all'ordine $i,k,j$ si guadagna un fattore vicino a $q$. Le librerie di 
 @ With respect to the order $i,k,j$ a factor close to $q$ is gained. Numerical libraries use tiles within tiles, one for every level of cache.
 **Disporre i dati.** L'altra metà del lavoro è scegliere che cosa mettere vicino a che cosa. Un elenco di particelle si può scrivere una particella dopo l'altra, con posizione, velocità, massa e nome, oppure con tutte le posizioni di fila, poi tutte le velocità. Se un calcolo usa soltanto le posizioni, la seconda disposizione riempie i blocchi di dati utili.
 @ **Arranging the data.** The other half of the work is choosing what to put near what. A list of particles can be written one particle after another, with position, velocity, mass and name, or with all the positions in a row, then all the velocities. If a calculation uses only the positions, the second arrangement fills the blocks with useful data.
-::: approfondimento Andar bene senza conoscere la cache ¦ Doing well without knowing the cache
+::: approfondimento Algoritmi indipendenti dalla cache ¦ Cache-oblivious algorithms
 Scegliere $q$ richiede di sapere quanto è grande la cache, e i piani sono tre. Un'idea di fine anni Novanta aggira il problema. Si divide la matrice in quattro parti, e per ciascuna si ripete, finché i pezzi sono minuscoli. A un certo punto della discesa i pezzi stanno in L3, più giù in L2, più giù ancora in L1: a ogni piano tocca il suo quadretto, e il programma ignora quale sia. Il numero di mancati è dello stesso ordine di quello ottenuto con il $q$ migliore, su **ogni** cache. Questi algoritmi si dicono ignari della cache, e la ricorsione, che di solito si studia per la sua eleganza, qui vince per ragioni pratiche.
 @ Choosing $q$ requires knowing how large the cache is, and the levels are three. An idea of the late Nineties gets round the problem. The matrix is divided into four parts, and for each we repeat, until the pieces are tiny. At a certain point of the descent the pieces fit in L3, further down in L2, further still in L1: every level gets its own tile, and the program ignores which one it is. The number of misses is of the same order as that obtained with the best $q$, on **every** cache. These algorithms are called cache-oblivious, and recursion, usually studied for its elegance, here wins for practical reasons.
 :::
@@ -106,7 +106,7 @@ Scegliere $q$ richiede di sapere quanto è grande la cache, e i piani sono tre. 
 @ **When it is lawful to exchange two loops.** The exchange changes the order of the rounds and leaves the same set of operations. The result stays the same if, every time a round uses a value written by another, the order between those two is preserved. In the product every $c_{ij}$ is a sum, and reordering its terms leaves it unchanged: all six orders are correct. In floating point the last digits change. $\square$
 
 # esempi
-::: esempio Trasporre una matrice ¦ Transposing a matrix
+::: esempio Trasposizione a blocchi ¦ Blocked transposition
 Si copia $a_{ij}$ in $b_{ji}$ per una matrice $32\times32$. Un blocco tiene $8$ elementi e la cache $16$ blocchi. Quanti mancati ci sono?
 @ We copy $a_{ij}$ into $b_{ji}$ for a $32\times32$ matrix. A block holds $8$ elements and the cache $16$ blocks. How many misses are there?
 **In modo diretto.** $a$ si legge in fila: $1024/8=128$ mancati. $b$ si scrive a salti: scendere una sua colonna tocca $32$ blocchi, troppi, e tutte le $1024$ scritture mancano. In tutto $1152$. Scambiare i cicli sposta il guaio da $b$ ad $a$.
@@ -114,7 +114,7 @@ Si copia $a_{ij}$ in $b_{ji}$ per una matrice $32\times32$. Un blocco tiene $8$ 
 **A quadretti $8\times8$.** Servono insieme $8$ blocchi di $a$ e $8$ di $b$: sedici, ci stanno. Ogni blocco si carica una volta: $128+128=256$ mancati, quattro volte e mezzo di meno.
 @ **By $8\times8$ tiles.** $8$ blocks of $a$ and $8$ of $b$ are needed together: sixteen, they fit. Every block is loaded once: $128+128=256$ misses, four and a half times fewer.
 :::
-::: esempio Particelle in fila o a colonne ¦ Particles in rows or columns
+::: esempio Strutture di vettori e vettori di strutture ¦ Structures of arrays and arrays of structures
 Una particella occupa $64$ byte: tre coordinate, tre velocità, massa e un codice, da $8$ byte ciascuno. Si somma la prima coordinata di un milione di particelle.
 @ A particle takes $64$ bytes: three coordinates, three velocities, mass and a code, of $8$ bytes each. We add up the first coordinate of a million particles.
 **Una dopo l'altra.** Ogni particella riempie un blocco, e se ne usano $8$ byte su $64$: un milione di mancati.
@@ -164,21 +164,21 @@ Le formule trovano conferma: $n^3=32\,768$, e i tre ordini stanno vicino a $1$, 
 @ The formulas are confirmed: $n^3=32\,768$, and the three orders are close to $1$, $\tfrac18$ and $2$ times that number, because some rows stay in the cache longer than the prudent estimate allows. With $q=16$ three tiles are $96$ blocks, the cache has $32$, the condition fails and the misses exceed the estimate.
 
 # errori
-::: errore Migliorare ciò che sta già in cache ¦ Improving what is already in the cache
+::: errore Ottimizzazione di dati già in cache ¦ Optimisation of data already in cache
 Con matrici $30\times30$ tutto sta in L1 e l'ordine dei cicli è quasi indifferente. I quadretti aggiungono soltanto complicazioni. Prima si confronta la grandezza dei dati con quella della cache.
 @ With $30\times30$ matrices everything fits in L1 and the order of the loops hardly matters. Tiles only add complications. First compare the size of the data with that of the cache.
 :::
-::: errore Scambiare cicli che si aspettano ¦ Exchanging loops that wait for each other
+::: errore Scambio di cicli dipendenti ¦ Exchange of dependent loops
 In `a[i][j] = a[i-1][j+1] + 1` il giro $(i,j)$ usa un valore scritto dal giro $(i-1,j+1)$. Con $i$ all'esterno quel giro viene prima. Con $j$ all'esterno verrebbe dopo, e il risultato cambierebbe. Lo scambio è vietato.
 @ In `a[i][j] = a[i-1][j+1] + 1` round $(i,j)$ uses a value written by round $(i-1,j+1)$. With $i$ outermost that round comes first. With $j$ outermost it would come later, and the result would change. The exchange is forbidden.
 :::
-::: errore Scegliere il quadretto più grande che ci sta ¦ Choosing the largest tile that fits
+::: errore Blocco grande quanto la cache ¦ Block as large as the cache
 Riempire la cache fino all'orlo lascia fuori tutto il resto: variabili, istruzioni di altri programmi, blocchi mandati nello stesso insieme. In pratica si sceglie un quadretto più piccolo del limite e si misura.
 @ Filling the cache to the brim leaves out everything else: variables, other programs' data, blocks sent to the same set. In practice a tile smaller than the limit is chosen and measured.
 :::
 
 # esercizi
-::: esercizio Raddrizzare un ciclo ¦ Straightening a loop [base]
+::: esercizio Riordino di un ciclo su una tabella ¦ Reordering of a loop over a table [base]
 Una tabella `t[1000][500]` di numeri da $8$ byte è sommata con `for (j…) for (i…) s += t[i][j]`. Che cosa va cambiato? Da quanti mancati a quanti si passa, con blocchi da $64$ byte e una cache da $512$ blocchi?
 @ A table `t[1000][500]` of $8$-byte numbers is added up with `for (j…) for (i…) s += t[i][j]`. What must be changed? From how many to how many misses do we go, with blocks of $64$ bytes and a cache of $512$ blocks?
 >>> soluzione
@@ -191,7 +191,7 @@ Una tabella `t[1000][500]` di numeri da $8$ byte è sommata con `for (j…) for 
 **Dopo.** Otto numeri per blocco: $62\,500$.
 @ **After.** Eight numbers per block: $62\,500$.
 :::
-::: esercizio Posti vuoti ¦ Empty places [base]
+::: esercizio Allineamento e spazio inutilizzato ¦ Alignment and unused space [base]
 In C un campo da $8$ byte deve cominciare a un indirizzo multiplo di $8$, e la struttura intera ha lunghezza multipla di $8$. Quanto occupa una struttura con i campi, nell'ordine, `char`, `long`, `char`? E mettendo prima `long`? Quante ne entrano in un blocco da $64$ byte nei due casi?
 @ In C an $8$-byte field must begin at an address multiple of $8$, and the whole structure has a length multiple of $8$. How much does a structure take with the fields, in order, `char`, `long`, `char`? And putting `long` first? How many fit in a $64$-byte block in the two cases?
 >>> soluzione
@@ -204,7 +204,7 @@ In C un campo da $8$ byte deve cominciare a un indirizzo multiplo di $8$, e la s
 **In un blocco.** $2$ intere nel primo caso, $4$ nel secondo.
 @ **In a block.** $2$ whole ones in the first case, $4$ in the second.
 :::
-::: esercizio Due passate o una ¦ Two passes or one [medio]
+::: esercizio Fusione di due cicli ¦ Fusion of two loops [medio]
 Un programma scorre un vettore di $10^7$ numeri da $8$ byte per trovarne il massimo, poi lo riscorre per trovarne il minimo. La cache tiene un megabyte. Quanti mancati risparmia una passata sola? E se il secondo calcolo avesse bisogno del massimo già trovato?
 @ A program goes through an array of $10^7$ numbers of $8$ bytes to find its maximum, then goes through it again to find its minimum. The cache holds one megabyte. How many misses does a single pass save? And if the second calculation needed the maximum already found?
 >>> soluzione
@@ -214,7 +214,7 @@ Un programma scorre un vettore di $10^7$ numeri da $8$ byte per trovarne il mass
 **Con la dipendenza.** Il massimo si conosce soltanto alla fine della prima passata: per esempio, sottrarlo a ogni elemento ne richiede una seconda.
 @ **With the dependency.** The maximum is known only at the end of the first pass: for example, subtracting it from every element requires a second one.
 :::
-::: esercizio Vicini su una griglia ¦ Neighbours on a grid [medio]
+::: esercizio Aggiornamento di una griglia ¦ Update of a grid [medio]
 Una simulazione aggiorna ogni punto di una griglia $n\times n$ con la media dei quattro vicini, leggendo da una griglia vecchia e scrivendo in una nuova, per righe. Quante righe della vecchia devono stare in cache perché ogni blocco si carichi una volta sola? Quanti mancati ci sono allora per punto?
 @ A simulation updates every point of an $n\times n$ grid with the average of its four neighbours, reading from an old grid and writing into a new one, by rows. How many rows of the old one must fit in the cache so that every block is loaded once only? How many misses are there then per point?
 >>> soluzione
@@ -227,7 +227,7 @@ Una simulazione aggiorna ogni punto di una griglia $n\times n$ con la media dei 
 **Se le righe sono troppo lunghe.** Si lavora a strisce verticali, larghe quanto basta perché tre pezzi di riga ci stiano.
 @ **If the rows are too long.** Work in vertical strips, just narrow enough for three pieces of row to fit.
 :::
-::: esercizio Il quadretto migliore ¦ The best tile [avanzato]
+::: esercizio Dimensione ottimale del blocco ¦ Optimal block size [avanzato]
 Con una cache da $Z$ elementi, scegli $q$ per rendere minima la stima $\tfrac{3n^3}{qB}$. Quanti mancati risultano? Se la cache quadruplica, di quanto calano? Confronta con ciò che accade all'ordine $i,k,j$.
 @ With a cache of $Z$ elements, choose $q$ to minimise the estimate $\tfrac{3n^3}{qB}$. How many misses result? If the cache becomes four times larger, by how much do they fall? Compare with what happens to the order $i,k,j$.
 >>> soluzione
@@ -242,7 +242,7 @@ Con una cache da $Z$ elementi, scegli $q$ per rendere minima la stima $\tfrac{3n
 :::
 
 # domande
-::: domanda Che cosa cambia lo scambio ¦ What the exchange changes
+::: domanda Invarianti dello scambio di cicli ¦ Invariants of loop exchange
 Scambiando due cicli di un prodotto di matrici, quale di queste quantità cambia?
 @ Exchanging two loops of a matrix product, which of these quantities changes?
 ( ) Il valore di $c_{ij}$ con numeri interi. | Una somma di interi è indifferente all'ordine.
@@ -252,7 +252,7 @@ Scambiando due cicli di un prodotto di matrici, quale di queste quantità cambia
 ( ) Il numero di moltiplicazioni. | Resta $n^3$ in ogni ordine.
 @ The number of multiplications. | It stays $n^3$ in every order.
 :::
-::: domanda Un quadretto troppo grande ¦ A tile too large
+::: domanda Blocco superiore alla cache ¦ Block larger than the cache
 Raddoppiando il lato del quadretto, tre quadretti escono dalla cache. Che cosa ci si aspetta?
 @ Doubling the side of the tile, three tiles no longer fit in the cache. What is to be expected?
 ( ) Nulla cambia. | Il vantaggio viene proprio dal riuso dentro la cache.
@@ -262,7 +262,7 @@ Raddoppiando il lato del quadretto, tre quadretti escono dalla cache. Che cosa c
 (x) I mancati aumentano molto. | I blocchi escono prima di essere riusati.
 @ The misses increase a lot. | The blocks leave before being reused.
 :::
-::: domanda Come disporre un elenco di clienti ¦ How to arrange a list of customers
+::: domanda Disposizione di un archivio di clienti ¦ Layout of a customer archive
 Un programma apre un cliente alla volta, scelto dall'utente, e ne mostra tutti i dati. Quale disposizione conviene?
 @ A program opens one customer at a time, chosen by the user, and shows all their data. Which arrangement pays?
 ( ) Un elenco per ogni campo. | Aiuta quando un calcolo usa un campo solo di tutti i clienti.

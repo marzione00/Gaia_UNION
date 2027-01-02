@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Fermo, a riposo, per sempre ¦ Still, at rest, forever
+::: problema Stallo fra due fili ¦ Deadlock between two threads
 Il contatore delle visite è stato corretto: chi vuole cambiarlo prende una chiave e la rende alla fine. Da allora il numero è giusto. Un venerdì alle $17$ e $02$ il programma smette di rispondere. Nessun errore, processore allo zero per cento, memoria tranquilla. È ancora in piedi, e **sta aspettando**. Aspetta se stesso.
 @ The visit counter has been corrected: whoever wants to change it takes a key and gives it back at the end. Since then the number has been right. One Friday at two minutes past $17$ the program stops responding. No error, processor at zero per cent, memory quiet. It has not crashed: **it is waiting**. It is waiting for itself.
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ Two stuck people talk after a minute. Two threads wait until someone switches the program off.
 
 # esperimento
-::: previsione Due serrature, due ordini ¦ Two locks, two orders
+::: previsione Serrature prese in ordine diverso ¦ Locks taken in different orders
 Il filo 1 prende A, poi B, e le lascia. Il filo 2 prende B, poi A, e le lascia. Se le loro azioni si alternano, il programma si blocca?
 @ Thread 1 takes A, then B, and releases them. Thread 2 takes B, then A, and releases them. If their actions alternate, does the program get stuck?
 ( ) Mai: ogni serratura prima o poi viene lasciata.
@@ -73,7 +73,7 @@ Il rimedio più usato toglie la quarta: si numerano le serrature, e tutti le pre
 :::
 **Vedere ciò che è successo prima.** Per andare più svelti, compilatori e processori possono scambiare azioni di uno stesso filo, purché lui non se ne accorga. Un **altro** filo se ne può accorgere: vede il cartello «pronto» prima del dato che annuncia. Lasciare una serratura e poi prenderla da un'altra parte ristabilisce l'ordine: tutto ciò che il primo ha scritto prima di lasciarla è visibile al secondo dopo che l'ha presa.
 @ **Seeing what happened before.** To go faster, compilers and processors may swap actions of the same thread, provided it does not notice. **Another** thread may notice: it sees the "ready" sign before the data it announces. Releasing a lock and then taking it elsewhere re-establishes the order: everything the first wrote before releasing it is visible to the second after taking it.
-::: approfondimento Cinque filosofi e una locomotiva ¦ Five philosophers and a locomotive
+::: approfondimento Semafori e cena dei filosofi ¦ Semaphores and the dining philosophers
 Edsger Dijkstra propose nel $1965$ i **semafori**, contatori su cui un programma può aspettare, e nello stesso anno diede all'esame un problema di calcolatori che si contendono poche unità a nastro. Raccontato come una cena è diventato celebre: cinque filosofi attorno a un tavolo, cinque forchette, due per mangiare. Se tutti prendono quella di sinistra, tutti aspettano quella di destra. Coffman, Elphick e Shoshani elencarono le quattro condizioni nel $1971$. Esiste anche la strada senza serrature: i processori offrono un'azione unica, «se qui c'è ancora il valore che ho letto, metti questo, altrimenti dimmelo». Chi fallisce rilegge e riprova. Nessuno aspetta chi si è fermato, e il ragionamento diventa più sottile.
 @ Edsger Dijkstra proposed in $1965$ **semaphores**, counters on which a program can wait, and in the same year he set an examination problem about computers competing for a few tape drives. Told as a dinner it became famous: five philosophers around a table, five forks, two needed to eat. If all take the one on the left, all wait for the one on the right. Coffman, Elphick and Shoshani listed the four conditions in $1971$. There is also the road without locks: processors offer a single action, "if the value I read is still here, put this one, otherwise tell me". Whoever fails reads again and retries. Nobody waits for one that has stopped, and the reasoning becomes subtler.
 :::
@@ -85,7 +85,7 @@ Edsger Dijkstra propose nel $1965$ i **semafori**, contatori su cui un programma
 @ **Finding a deadlock that has already happened.** Draw an arrow from every waiting thread to the one that has what it needs. Every thread waits for at most one lock, so it has at most one outgoing arrow: start from one, follow the arrows, and either we arrive at someone who is working, or we pass again through a thread already seen. In the second case the loop is the deadlock. It is what a database does when it announces that a transaction has been cancelled to let the others finish. $\square$
 
 # esempi
-::: esempio Un bonifico, due conti ¦ A transfer, two accounts
+::: esempio Bonifico con due serrature ¦ Transfer with two locks
 Trasferire denaro dal conto $x$ al conto $y$ cambia due saldi, e la [promessa](unit:oggetti-e-funzioni-1) è che la somma resti la stessa. Servono le serrature di tutti e due i conti.
 @ Transferring money from account $x$ to account $y$ changes two balances, and the [promise](unit:oggetti-e-funzioni-1) is that the sum stays the same. The locks of both accounts are needed.
 **Il modo ingenuo.** Prendi quella di $x$, poi quella di $y$. Ada manda $10$ euro da $17$ a $42$ mentre Alan ne manda $20$ da $42$ a $17$. Ada ha la $17$ e vuole la $42$, Alan ha la $42$ e vuole la $17$. Stallo.
@@ -148,21 +148,21 @@ Nel primo caso ogni filosofo ha la forchetta con il proprio numero e aspetta la 
 @ In the first case every philosopher has the fork with their own number and waits for the next: a loop of five waits. In the second the last philosopher, who sits between $4$ and $0$, starts from $0$ like the first. They find it taken, wait empty-handed, and $4$ stays free for their neighbour.
 
 # errori
-::: errore Proteggere le scritture e lasciare libere le letture ¦ Protecting the writes and leaving the reads free
+::: errore Letture prive di protezione ¦ Unprotected reads
 Chi legge senza serratura può vedere un bonifico a metà, con i soldi usciti da un conto e mai arrivati nell'altro. La somma letta in quel momento è falsa, anche se nessun dato è stato rovinato.
 @ Whoever reads without a lock can see a transfer halfway, with the money gone from one account and never arrived in the other. The sum read at that moment is false, even though no data have been spoiled.
 :::
-::: errore Tenere la serratura durante un'attesa lunga ¦ Holding the lock during a long wait
+::: errore Serratura tenuta durante un'attesa ¦ Lock held during a wait
 Prendere la serratura, scaricare una pagina dalla rete e poi lasciarla mette in fila l'intero programma dietro a un server lento. Si scarica prima, e si prende la serratura per il solo tempo di aggiornare il dato.
 @ Taking the lock, downloading a page from the network and then releasing it lines the whole program up behind a slow server. Download first, and take the lock only for the time needed to update the data.
 :::
-::: errore Una serratura diversa per ciascuno ¦ A different lock for each
+::: errore Serrature distinte per la stessa risorsa ¦ Distinct locks for the same resource
 Se ogni filo crea la propria serratura, ciascuno ha la sua chiave e il bagno resta aperto. Deve essere lo stesso oggetto per tutti, creato prima che i fili partano.
 @ If every thread creates its own lock, each has their own key and the toilet stays open. It must be the same object for all, created before the threads start.
 :::
 
 # esercizi
-::: esercizio Seguire le frecce ¦ Following the arrows [base]
+::: esercizio Ciclo nel grafo delle attese ¦ Cycle in the wait-for graph [base]
 P aspetta una serratura tenuta da Q, Q una tenuta da R, S una tenuta da P. R lavora. C'è uno stallo? E se R comincia ad aspettare una serratura tenuta da P?
 @ P waits for a lock held by Q, Q for one held by R, S for one held by P. R is working. Is there a deadlock? And if R starts waiting for a lock held by P?
 >>> soluzione
@@ -172,7 +172,7 @@ P aspetta una serratura tenuta da Q, Q una tenuta da R, S una tenuta da P. R lav
 **Dopo sì.** P, Q, R formano un giro. S è fuori dal giro, e aspetta per sempre anche lui.
 @ **Then yes.** P, Q, R form a loop. S is outside the loop, and waits forever too.
 :::
-::: esercizio Dove mettere la serratura ¦ Where to put the lock [base]
+::: esercizio Estensione della sezione critica ¦ Extent of the critical section [base]
 Due sportelli vendono biglietti con le righe: 1) `n = posti`; 2) `if n > 0:`; 3) `posti = n - 1`; 4) `stampa_biglietto()`. Quali righe devono stare nella sezione critica? La stampa dura due secondi: conviene includerla?
 @ Two counters sell tickets with the lines: 1) `n = seats`; 2) `if n > 0:`; 3) `seats = n - 1`; 4) `print_ticket()`. Which lines must be in the critical section? Printing takes two seconds: is it worth including it?
 >>> soluzione
@@ -182,7 +182,7 @@ Due sportelli vendono biglietti con le righe: 1) `n = posti`; 2) `if n > 0:`; 3)
 **La stampa.** Fuori. Dentro la serratura l'altro sportello aspetterebbe due secondi a biglietto. Basta ricordare in un nome privato se la vendita è riuscita, e stampare dopo.
 @ **The printing.** Outside. Inside the lock the other counter would wait two seconds per ticket. It is enough to remember in a private name whether the sale succeeded, and print afterwards.
 :::
-::: esercizio Trovare il giro ¦ Finding the loop [medio]
+::: esercizio Stallo fra tre fili ¦ Deadlock among three threads [medio]
 Tre fili prendono le serrature in quest'ordine: il primo A, B; il secondo B, C; il terzo C, A. (a) Descrivi un'alternanza che porta allo stallo. (b) Presi a due a due, possono bloccarsi? (c) Correggi cambiando una sola coppia.
 @ Three threads take the locks in this order: the first A, B; the second B, C; the third C, A. (a) Describe an interleaving that leads to deadlock. (b) Taken two at a time, can they get stuck? (c) Correct it by changing a single pair.
 >>> soluzione
@@ -195,7 +195,7 @@ Tre fili prendono le serrature in quest'ordine: il primo A, B; il secondo B, C; 
 **(c)** Il terzo diventa A, C. Tutti seguono l'ordine alfabetico, e la dimostrazione garantisce.
 @ **(c)** The third becomes A, C. Everyone follows alphabetical order, and the proof guarantees.
 :::
-::: esercizio Il collo della bottiglia ¦ The bottleneck [medio]
+::: esercizio Limite imposto da una sezione critica ¦ Limit imposed by a critical section [medio]
 Una richiesta dura $10$ millisecondi, e per $2$ di questi il programma tiene l'unica serratura. Quante richieste al secondo si possono servire al massimo, con (a) un filo, (b) quattro fili, (c) otto fili, supponendo processori a sufficienza? Oltre quale numero di fili aggiungerne è inutile?
 @ A request lasts $10$ milliseconds, and for $2$ of these the program holds the only lock. How many requests per second can be served at most, with (a) one thread, (b) four threads, (c) eight threads, assuming enough processors? Beyond what number of threads is adding more useless?
 >>> soluzione
@@ -208,7 +208,7 @@ Una richiesta dura $10$ millisecondi, e per $2$ di questi il programma tiene l'u
 **Il punto d'incontro.** $100k=500$ dà $k=5$. Dal sesto in poi qualcuno è sempre in coda. Dimezzare la sezione critica vale più di raddoppiare i fili.
 @ **The meeting point.** $100k=500$ gives $k=5$. From the sixth on someone is always in the queue. Halving the critical section is worth more than doubling the threads.
 :::
-::: esercizio Un posto vuoto a tavola ¦ An empty seat at the table [avanzato]
+::: esercizio Filosofi con un posto libero ¦ Philosophers with one free seat [avanzato]
 Attorno al tavolo ci sono $n$ forchette, e si lasciano sedere al più $n-1$ filosofi alla volta. Ognuno prende prima la sinistra e poi la destra, e tiene la sinistra mentre aspetta. Dimostra che almeno uno riesce sempre a mangiare. Quale delle quattro condizioni è caduta?
 @ Around the table there are $n$ forks, and at most $n-1$ philosophers at a time are allowed to sit. Each takes first the left one and then the right one, and holds the left while waiting. Prove that at least one always manages to eat. Which of the four conditions has fallen?
 >>> soluzione
@@ -223,7 +223,7 @@ Attorno al tavolo ci sono $n$ forchette, e si lasciano sedere al più $n-1$ filo
 :::
 
 # domande
-::: domanda Una serratura attorno alla scrittura ¦ A lock around the write
+::: domanda Sezione critica troppo breve ¦ Critical section too short
 Due fili fanno `a = x`, poi prendono la serratura, scrivono `x = a + 1` e la lasciano. Il conto è giusto?
 @ Two threads do `a = x`, then take the lock, write `x = a + 1` and release it. Is the count right?
 ( ) Sì, le scritture avvengono una per volta. | Il guaio era già nato prima, nella lettura.
@@ -233,7 +233,7 @@ Due fili fanno `a = x`, poi prendono la serratura, scrivono `x = a + 1` e la las
 ( ) Dipende da chi prende la serratura per primo. | L'ordine delle scritture è indifferente: scrivono lo stesso numero.
 @ It depends on who takes the lock first. | The order of the writes is irrelevant: they write the same number.
 :::
-::: domanda Perché l'ordine basta ¦ Why the order is enough
+::: domanda Ordinamento globale delle serrature ¦ Global lock ordering
 Tutti i fili prendono le serrature in ordine crescente. Perché lo stallo è impossibile?
 @ All the threads take the locks in increasing order. Why is deadlock impossible?
 (x) Perché lungo un giro di attese i numeri dovrebbero crescere e tornare al punto di partenza. | È la contraddizione della prova.
@@ -243,7 +243,7 @@ Tutti i fili prendono le serrature in ordine crescente. Perché lo stallo è imp
 ( ) Perché nessun filo deve più aspettare. | Si aspetta ancora, e prima o poi si passa.
 @ Because no thread has to wait any more. | They still wait, and sooner or later they pass.
 :::
-::: domanda Un programma fermo ¦ A program at a standstill
+::: domanda Diagnosi di un programma fermo ¦ Diagnosis of a stopped program
 Un programma smette di rispondere, con il processore allo zero per cento. Che cosa suggerisce?
 @ A program stops responding, with the processor at zero per cent. What does it suggest?
 (x) Uno stallo, oppure l'attesa di qualcosa che tarda. | Aspettare costa zero al processore.

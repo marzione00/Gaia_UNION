@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A net that is too short
+::: problema Coverage with an estimated deviation
 For the journey of the eight mornings the formula asks for $\sigma$, the true standard deviation, and nobody knows it. It comes naturally to put in that of the sample, $s=3.1$ minutes, and keep the multiplier $1.96$. With only four data, however, a net built this way catches the post $85$ times out of a hundred, instead of $95$. Where are the other ten lost?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How much to widen
+::: previsione Multiplier for small samples
 With four data, to get the $95\%$ back, which multiplier must take the place of $1.96$?
 ( ) About $2.0$: the difference is a detail.
 (x) About $3.2$.
@@ -84,7 +84,7 @@ For normal data $\dfrac{(n-1)s^2}{\sigma^2}$ follows the **chi-square** law with
 
 For the journey: the mean duration lies between $28.4$ and $33.6$ minutes, tomorrow's journey between $23.2$ and $38.8$. Whoever must catch a train looks at the second.
 
-::: approfondimento The brewery chemist
+::: approfondimento William Gosset and the $t$ distribution
 William Gosset worked for Guinness in Dublin and had to judge barley and malt from very few trials, because each cost a harvest. The methods of the time were designed for hundreds of data. In $1908$ he published the law that bears his pseudonym: the company allowed employees to publish only under another name, and he chose “Student”. He found the formula partly by intuition, and checked it by shuffling by hand three thousand cards with the measurements of as many prisoners, divided into groups of four. It was one of the first simulations in statistics. The complete proof came a few years later, from Fisher.
 :::
 
@@ -102,7 +102,7 @@ with $Z$ standard normal and $V$ chi-square with $g$ degrees, independent: nothi
 
 ## Worked examples {#esempi}
 
-::: esempio Ten nights of sleep
+::: esempio Interval for paired differences
 One of Gosset's two examples: ten patients try two sleeping substances. The extra hours of sleep of the second compared with the first are $1.2;\ 2.4;\ 1.3;\ 1.3;\ 0;\ 1.0;\ 1.8;\ 0.8;\ 4.6;\ 1.4$. What is the mean advantage?
 
 **The summaries.** $\bar x=1.58$, $s=1.23$, standard error $\tfrac{1.23}{\sqrt{10}}\approx 0.389$.
@@ -112,7 +112,7 @@ One of Gosset's two examples: ten patients try two sleeping substances. The extr
 **The next patient.** $1.58\pm 2.26\cdot 1.23\cdot\sqrt{1.1}$: from $-1.3$ to $4.5$ hours. On average there is an advantage; for a single person it may be missing.
 :::
 
-::: esempio How uncertain a standard deviation is
+::: esempio Interval for the standard deviation
 For the same ten data find the interval at $95\%$ for $\sigma$. The quantiles of the chi-square law with nine degrees are $2.70$ and $19.02$.
 
 **The pivot.** $2.70\le\tfrac{9\,s^2}{\sigma^2}\le 19.02$, with $9s^2\approx 13.6$.
@@ -153,21 +153,21 @@ The last line confirms what we see in the laboratory: almost all the nets that m
 
 ## Common mistakes {#errori}
 
-::: errore Choosing 1.96 out of habit
+::: errore Normal quantile with few data
 The number holds for $\sigma$ known or for large samples. With six data the multiplier is $2.57$, and the difference changes the conclusions.
 :::
 
-::: errore Confusing standard error and standard deviation
+::: errore Standard error confused with standard deviation
 $s$ describes how much the single data vary and stays about the same when $n$ grows. $\tfrac s{\sqrt n}$ describes how uncertain the mean is and decreases. A chart with error bars must say which of the two it shows.
 :::
 
-::: errore Promising the individual the precision of the mean
+::: errore Precision of the mean extended to the individual
 “With this treatment you sleep $0.7$ to $2.5$ hours more” holds for the mean of many patients. For a single one we need the prediction interval, here more than three times wider.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Five measurements [base]
+::: esercizio $t$ interval for five measurements [base]
 The measurements are $12,15,11,14,13$. Calculate mean, standard deviation and interval at $95\%$ for the mean, with $t_4=2.776$.
 >>> soluzione
 **The summaries.** $\bar x=13$; squared deviations $1,4,4,1,0$, sum $10$; $s=\sqrt{2.5}\approx 1.58$.
@@ -175,7 +175,7 @@ The measurements are $12,15,11,14,13$. Calculate mean, standard deviation and in
 **The interval.** $\tfrac{1.58}{\sqrt5}\approx 0.707$ and $2.776\cdot 0.707\approx 1.96$: from $11.04$ to $14.96$.
 :::
 
-::: esercizio Which interval is needed [base]
+::: esercizio Choice among three intervals [base]
 For each situation choose between interval for the mean, for the standard deviation and for prediction: (a) guaranteeing the duration of the next battery; (b) comparing the mean duration of two brands; (c) deciding whether a machine has become less regular.
 >>> soluzione
 **The next battery.** Prediction: it concerns a single item.
@@ -185,7 +185,7 @@ For each situation choose between interval for the mean, for the standard deviat
 **The regularity.** Standard deviation: the mean may have stayed the same.
 :::
 
-::: esercizio The standard deviation of five measurements [medio]
+::: esercizio Interval for the deviation of five measurements [medio]
 For the data of the first exercise build the interval at $95\%$ for $\sigma$. The quantiles of the chi-square with four degrees are $0.484$ and $11.14$. Comment on the width.
 >>> soluzione
 **The pivot.** $4s^2=10$, so $\tfrac{10}{11.14}\le\sigma^2\le\tfrac{10}{0.484}$.
@@ -195,7 +195,7 @@ For the data of the first exercise build the interval at $95\%$ for $\sigma$. Th
 **The comment.** A factor of almost five between the ends. Five data say little about the spread, and that little depends on the hypothesis that they are normal.
 :::
 
-::: esercizio Adding a datum [medio]
+::: esercizio Reduction of the width with one more datum [medio]
 With $n=3$ the multiplier is $4.30$, with $n=4$ it is $3.18$. For the same $s$, by how much does the interval shorten when the fourth datum is added? And going from $30$ to $31$, with $2.045$ and $2.042$?
 >>> soluzione
 **From three to four.** $\tfrac{4.30}{\sqrt3}\approx 2.48$ and $\tfrac{3.18}2=1.59$: $36\%$ less.
@@ -205,7 +205,7 @@ With $n=3$ the multiplier is $4.30$, with $n=4$ it is $3.18$. For the same $s$, 
 **The reading.** At the beginning every datum is worth a great deal, because it helps twice: it sharpens the mean and stiffens the ruler.
 :::
 
-::: esercizio Only two data [avanzato]
+::: esercizio $t$ distribution with two data [avanzato]
 With $n=2$ show that $T=\dfrac{X_1+X_2-2\mu}{|X_1-X_2|}$. Knowing that $\tfrac{X_1+X_2-2\mu}{X_1-X_2}$ is the ratio of two independent normals of equal variance, that is the tangent of a uniform angle, recover the multiplier $12.7$.
 >>> soluzione
 **The formula.** $\bar X-\mu=\tfrac{X_1+X_2-2\mu}2$ and $s=\tfrac{|X_1-X_2|}{\sqrt2}$, so $\tfrac s{\sqrt2}=\tfrac{|X_1-X_2|}2$. The ratio is the one written.
@@ -217,21 +217,21 @@ With $n=2$ show that $T=\dfrac{X_1+X_2-2\mu}{|X_1-X_2|}$. Knowing that $\tfrac{X
 
 ## Did you get it? {#domande}
 
-::: domanda The reason for the heavy tails
+::: domanda Origin of the heavy tails
 Why does $T$ take far values more often than $Z$?
 ( ) Because the data are asymmetric. | The law holds for bell-shaped, symmetric data.
 (x) Because $s$ is sometimes very small by chance, and it is in the denominator. | A ruler that shortens makes the same distance look large.
 ( ) Because the mean of few data is more uncertain. | $\sqrt n$, the same in both, already accounts for this.
 :::
 
-::: domanda The error bars of the chart
+::: domanda Meaning of error bars
 A chart shows two groups with error bars of length $s$. In the next version the bars have length $\tfrac s{\sqrt n}$, with $n=100$. What has changed?
 ( ) Nothing: they are two ways of saying the same thing. | One describes the individuals, the other the mean.
 (x) The question they answer: first the variety of the individuals, then the uncertainty of the mean. | The bars are ten times shorter without any new datum.
 ( ) The data have become more precise. | They are the same data.
 :::
 
-::: domanda Data far from the bell
+::: domanda $t$ interval with skewed data
 With $12$ incomes, very asymmetric, a Student interval at $95\%$ is calculated. What should we expect?
 ( ) A meaningless interval. | It remains a useful approximation, with a slightly weakened promise.
 ( ) Exactly $95\%$: Student always holds. | The proof uses normal data.

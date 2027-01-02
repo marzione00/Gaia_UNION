@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One number in place of two
+::: problema Reduction of two measurements to one
 Of a hundred petals you have length and width. The two numbers almost always go together: whoever is long is also wide. You may keep only one per flower. Which? The length throws something away, so does the width. Perhaps a **new** number is better, a mixture of the two.
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Spread or close
+::: previsione Variance and projection error
 You turn an axis around the centre of the cloud. At every angle you measure two things: how spread out the shadows of the points on the axis are, and how far the points are from the axis. When the shadows are most spread out, how are the distances?
 ( ) They too are largest.
 (x) Smallest.
@@ -75,7 +75,7 @@ With two measurements we do it by hand. If $S=\begin{pmatrix}a&b\\b&c\end{pmatri
 
 **What the new number is for.** To order the flowers by size, to draw them on a line, to feed them to another method with one column fewer. It is also useful to discover strange cases: a flower may have a normal length and a normal width, and be unusual in the combination. The **second** component reveals it, which for almost all the flowers is small and for that one is large. With two measurements the saving is modest. The real gain comes when there are dozens of measurements and they tell, in the end, only two or three things: it is the situation of the next lesson, where sixty-four squares are reduced to twenty numbers.
 
-::: approfondimento Maps of genes
+::: approfondimento Cavalli-Sforza's genetic maps
 Karl Pearson described the line nearest to a cloud in $1901$; Harold Hotelling, in $1933$, gave it the name we use, studying school tests. In $1978$ Paolo Menozzi, Alberto Piazza and Luca Cavalli-Sforza summarised the frequencies of dozens of genes in Europe with a few components, and drew them on a map. The first shaded from the Middle East towards the north-west, like the arrival of agriculture. Thirty years later it was shown that similar waves appear even in data simulated without any migration: it is enough that neighbouring peoples resemble each other. The component was real. The story it told had to be proved with other evidence, and in part it has been, with ancient DNA.
 :::
 
@@ -91,7 +91,7 @@ with equality for $u=u_1$. Asking $u$ to be perpendicular to $u_1$ we have $c_1=
 
 ## Worked examples {#esempi}
 
-::: esempio The petals, by hand
+::: esempio Principal axis from the covariance matrix
 The covariance matrix is $\begin{pmatrix}0.6816&0.2887\\0.2887&0.1804\end{pmatrix}$. Find the eigenvalues, the angle and the share of variance of the first axis.
 
 **The eigenvalues.** Sum $0.8620$, product $0.1230-0.0833\approx 0.0396$: $0.431\pm\sqrt{0.1858-0.0396}$, that is $0.813$ and $0.049$.
@@ -101,7 +101,7 @@ The covariance matrix is $\begin{pmatrix}0.6816&0.2887\\0.2887&0.1804\end{pmatri
 **The share.** $\tfrac{0.813}{0.862}\approx 94\%$.
 :::
 
-::: esempio One flower, one number
+::: esempio Score of a flower
 The means are $4.906$ and $1.676$, the axis $(0.910,\,0.415)$. Which number describes the petal $4.7\times1.4$? Which petal is rebuilt?
 
 **The shadow.** $-0.206\cdot0.910-0.276\cdot0.415\approx-0.302$.
@@ -111,7 +111,7 @@ The means are $4.906$ and $1.676$, the axis $(0.910,\,0.415)$. Which number desc
 **The reading.** A slightly narrow petal comes back with the typical width of its size. What is lost is precisely its peculiarity.
 :::
 
-::: esempio When the long shadow deceives
+::: esempio Maximum variance and class separation
 Two classes have the same elongated shape, $10$ of deviation horizontally and $0.5$ vertically, and centres separated by $4$ vertically. What does the first component show?
 
 **The variances.** Horizontally $100$. Vertically $0.25+2^2=4.25$.
@@ -155,21 +155,21 @@ The third column is always the same: what a shadow gains, the distances lose.
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting to centre
+::: errore Data not centred
 Without subtracting the mean, the axis points from the origin towards the centre of the cloud, and describes where the data are instead of how they vary.
 :::
 
-::: errore Using it as a regression
+::: errore Principal component used as regression
 To predict the width from the length we need regression. The principal component distributes the error over both, and its predictions are worse.
 :::
 
-::: errore Naming the axis too quickly
+::: errore Premature interpretation of an axis
 $0.91\,\ell+0.42\,w$ may be called “size”. With thirteen measurements and mixed signs the name is an interpretation, and should be presented as such.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Simple shadows [base]
+::: esercizio Projections onto three directions [base]
 Project $(3,4)$ on the directions $(1,0)$, $(0.6,\,0.8)$ and $(0.8,\,-0.6)$. Find the shadow and the distance from the axis in every case, and check Pythagoras.
 >>> soluzione
 **The shadows.** $3$; $5$; $0$.
@@ -177,7 +177,7 @@ Project $(3,4)$ on the directions $(1,0)$, $(0.6,\,0.8)$ and $(0.8,\,-0.6)$. Fin
 **The distances.** $4$; $0$; $5$. The sum of the squares is always $25$.
 :::
 
-::: esercizio Variance at thirty degrees [base]
+::: esercizio Variance in a given direction [base]
 With $S=\begin{pmatrix}4&0\\0&1\end{pmatrix}$ find the variance of the shadow at $0°$, $30°$, $90°$. Which is the first component?
 >>> soluzione
 **The values.** $4$; $4\cdot0.75+0.25=3.25$; $1$.
@@ -185,7 +185,7 @@ With $S=\begin{pmatrix}4&0\\0&1\end{pmatrix}$ find the variance of the shadow at
 **The first component** is the horizontal axis, with $80\%$ of the variance.
 :::
 
-::: esercizio A full matrix [medio]
+::: esercizio Complete analysis of a covariance matrix [medio]
 $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Find eigenvalues, axes, share of the first, and the variance of the shadow at $45°$.
 >>> soluzione
 **The eigenvalues.** Sum $7$, product $6$: $6$ and $1$.
@@ -195,7 +195,7 @@ $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Find eigenvalues, axes, share of the f
 **At $45°$.** $\tfrac{5+4+2}2=5.5$, below the maximum $6$.
 :::
 
-::: esercizio Three lines [medio]
+::: esercizio Principal component and regression lines [medio]
 With variances $a=0.682$, $c=0.180$ and covariance $b=0.289$ find the slopes of the two regressions and of the principal component. Show that the third always lies between the other two, if $b>0$.
 >>> soluzione
 **The regressions.** $\tfrac ba\approx 0.42$; that of $x$ on $y$, drawn in the same plane, has slope $\tfrac cb\approx 0.62$.
@@ -205,7 +205,7 @@ With variances $a=0.682$, $c=0.180$ and covariance $b=0.289$ find the slopes of 
 **Always in between.** From the first row of $Su=\lambda u$: $a+bm=\lambda$ with $m$ the slope, from the second $b+cm=\lambda m$. So $m=\tfrac{b+cm}{a+bm}$, which is a weighted mean of $\tfrac ba$ and $\tfrac cb$ with weights $a$ and $bm$.
 :::
 
-::: esercizio The best plane [avanzato]
+::: esercizio Optimality of the principal subspace [avanzato]
 Show that among all the pairs of perpendicular directions $u,v$ the one with the largest sum of variances is given by the first two eigenvectors, and that the sum is $\lambda_1+\lambda_2$.
 >>> soluzione
 **The weights.** With $w_k=(u\cdot u_k)^2+(v\cdot u_k)^2$ the sum of the variances is $\sum_k\lambda_kw_k$.
@@ -217,21 +217,21 @@ Show that among all the pairs of perpendicular directions $u,v$ the one with the
 
 ## Did you get it? {#domande}
 
-::: domanda A round cloud
+::: domanda Equal eigenvalues
 The cloud is perfectly round: the eigenvalues are equal. Which is the first component?
 (x) Any direction: the shadows are all equally spread out. | When two eigenvalues are almost equal, the axes are uncertain.
 ( ) The horizontal axis, by convention. | A program returns one, and another would give a different one.
 ( ) No direction has variance. | All have some, and the same.
 :::
 
-::: domanda Millimetres for one measurement only
+::: domanda Change of units of a single variable
 You write the width of the petals in millimetres and leave the length in centimetres. What happens to the axis?
 ( ) It lengthens and stays in the same direction. | It lengthens in one direction only, so it turns.
 ( ) It stays the same: the flowers are the same. | The numbers have changed, and the method sees those.
 (x) It turns almost entirely towards the width. | Its variance has become a hundred times larger.
 :::
 
-::: domanda The sign of the axis
+::: domanda Sign ambiguity of an axis
 Your program gives the axis $(0.91,\,0.42)$, a colleague's $(-0.91,\,-0.42)$. Who is right?
 (x) Both: it is the same line, travelled in the two directions. | The scores all change sign together.
 ( ) Neither: a third program is needed. | The orientation is a convention.

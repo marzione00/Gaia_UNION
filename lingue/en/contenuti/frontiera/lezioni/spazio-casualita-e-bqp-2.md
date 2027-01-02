@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The same archive, on two continents
+::: problema Comparison of remote copies
 An archive of a thousand billion bytes has one copy in Milan and one in Sydney. Are they still identical, or has a bit gone bad? Sending an entire copy takes hours. On the phone, with **thirty-two** bytes, the answer can be had with a probability of error smaller than one in a thousand billion. How can a thousand billion things be compared by looking at thirty-two?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 A [test for prime numbers](unit:aritmetica-modulare-3), due to Miller and Rabin, takes a base $a$ at random and does a few calculations: either it proves that $n$ is composite, without finding its divisors, or it keeps silent. The bases that prove it are called **witnesses**.
 
-::: previsione How many witnesses
+::: previsione Witness bases of a composite number
 $91=7\cdot13$ looks prime. The possible bases go from $1$ to $90$. How many unmask its nature?
 ( ) $2$, the two divisors.
 ( ) $18$, the multiples of $7$ and of $13$.
@@ -77,7 +77,7 @@ $$P\Bigl(\sum_i a_i r^i\equiv\sum_i b_i r^i\pmod p\Bigr)\le\frac{n-1}{p}.$$
 
 A bad bit anywhere changes the polynomial, and a polynomial different from zero has few zeros. It is the "question that notices a single byte".
 
-::: approfondimento Are the coins really needed?
+::: approfondimento Relation between P and BPP
 It is certain that $P\subseteq BPP\subseteq PSPACE$. Whether $BPP$ is inside $NP$ is unknown. Most scholars think, however, that $P=BPP$: the coins would be convenient, and could always be done without. For prime numbers it has happened: since $2002$ they are recognised without drawing lots. There is also a deep reason. Noam Nisan, Avi Wigderson and Russell Impagliazzo showed that difficulty can be **turned** into chance: if certain problems require enormous circuits, then there are sequences built at the desk which no fast algorithm tells apart from those drawn by lot, and those are enough. Wigderson received the Abel prize in $2021$ and the Turing award for $2023$.
 :::
 
@@ -95,7 +95,7 @@ With $p<\tfrac12$ the base is less than $1$. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio Milan calls Sydney
+::: esempio Comparison of two archives
 **The numbers.** $n=2^{40}\approx1.1\cdot10^{12}$ bytes, $p=2^{61}-1$, which is prime.
 
 **The call.** Milan draws $r$, computes its fingerprint and dictates the two numbers: $8+8$ bytes. Sydney computes its own with the same $r$ and compares.
@@ -147,21 +147,21 @@ Against the worst possible difference the limit $\tfrac{n-1}{p}$ is reached, and
 
 ## Common mistakes {#errori}
 
-::: errore Putting the chance in the inputs
+::: errore Randomness attributed to the inputs
 "It is wrong on ten per cent of files" and "on every file it is wrong one time in ten" are different statements. The second is that of BPP: repeating cures it. With the first, on the unlucky files it is always wrong.
 :::
 
-::: errore Repeating with the same coins
+::: errore Repetition with the same randomness
 Redoing the trial with the same $r$ gives the same answer and no new information. The powers $p^k$ hold for **independent** draws.
 :::
 
-::: errore Distrusting every error, however small
+::: errore Distrust of negligible errors
 A probability of $2^{-100}$ is much smaller than that of a cosmic ray changing a bit of memory during the computation. The "exact" algorithm too runs on a machine that can fail.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How many bases are enough [base]
+::: esercizio Number of bases for Miller-Rabin [base]
 For every odd composite number at least $\tfrac34$ of the bases are witnesses. How many independent bases are needed for a composite to pass as prime with probability less than one in a million?
 >>> soluzione
 **The condition.** $k$ silences: at most $4^{-k}<10^{-6}$.
@@ -169,7 +169,7 @@ For every odd composite number at least $\tfrac34$ of the bases are witnesses. H
 **The calculation.** $4^{10}=1\,048\,576>10^6$: $10$ bases are enough.
 :::
 
-::: esercizio A small fingerprint [base]
+::: esercizio Error of a fingerprint modulo a prime [base]
 Two different lists of $1000$ numbers less than $10\,007$, which is prime, are compared with a fingerprint modulo $10\,007$. What is at most the probability of believing them equal? And with three independent values of $r$?
 >>> soluzione
 **One trial.** $\tfrac{999}{10\,007}\approx0.0998$.
@@ -177,7 +177,7 @@ Two different lists of $1000$ numbers less than $10\,007$, which is prime, are c
 **Three trials.** The error is on one side only, so we multiply: $0.0998^3\approx0.000995$, less than one in a thousand.
 :::
 
-::: esercizio The majority of three [medio]
+::: esercizio Majority of three trials [medio]
 One trial is wrong, on both sides, with probability $p$. Compute the probability that the majority of three is wrong and prove that it is less than $p$ when $0<p<\tfrac12$. What is it for $p=\tfrac14$?
 >>> soluzione
 **The calculation.** Two errors or three: $3p^2(1-p)+p^3=3p^2-2p^3$.
@@ -187,7 +187,7 @@ One trial is wrong, on both sides, with probability $p$. Compute the probability
 **With $\tfrac14$.** $\tfrac3{16}-\tfrac2{64}=\tfrac5{32}=0.15625$.
 :::
 
-::: esercizio Checking a product of matrices [medio]
+::: esercizio Freivalds' algorithm [medio]
 Someone claims that $AB=C$, with $n\times n$ matrices. Draw a random vector $r$ of zeros and ones and compare $A(Br)$ with $Cr$. How many multiplications are needed? Prove that, if $AB\ne C$, the error has probability at most $\tfrac12$.
 >>> soluzione
 **The cost.** Three products of a matrix by a vector: $3n^2$, against the $n^3$ needed to redo the product in the usual way.
@@ -197,7 +197,7 @@ Someone claims that $AB=C$, with $n\times n$ matrices. Draw a random vector $r$ 
 **The conclusion.** $Dr=0$ with probability at most $\tfrac12$. Twenty trials: less than one in a million. $\square$
 :::
 
-::: esercizio Polynomials with many variables [avanzato]
+::: esercizio Schwartz-Zippel lemma [avanzato]
 Let $f(x_1,\dots,x_m)$ be a polynomial different from zero over the field $\mathbb Z_p$, of total degree $d$. With $r_1,\dots,r_m$ drawn at random, prove by induction on $m$ that $P(f(r)=0)\le\tfrac dp$.
 >>> soluzione
 **Base.** With one variable, at most $d$ roots out of $p$ values.
@@ -211,21 +211,21 @@ Let $f(x_1,\dots,x_m)$ be a polynomial different from zero over the field $\math
 
 ## Did you get it? {#domande}
 
-::: domanda Where the chance is
+::: domanda Meaning of the probability in BPP
 An algorithm of BPP answers correctly with probability at least $\tfrac23$. Probability with respect to what?
 ( ) To whoever runs the program. | The program gives the same guarantees to everybody.
 (x) To the coins tossed, for any fixed input. | The guarantee holds even for the input chosen by an adversary.
 ( ) To the inputs, drawn at random. | Then some input could always go wrong.
 :::
 
-::: domanda A disagreement
+::: domanda Conclusion from different fingerprints
 The fingerprints of Milan and Sydney turn out different. What can be said of the archives?
 ( ) That they are probably different. | It is more than probable: it is certain.
 (x) That they are certainly different. | Equal archives always give equal fingerprints.
 ( ) Nothing, as long as there is a single trial. | A single disagreement is enough.
 :::
 
-::: domanda Why two thirds
+::: domanda Arbitrariness of the constant two thirds
 In the definition we replace $\tfrac23$ with $0.51$. What happens to the class?
 ( ) It becomes smaller. | The requirement is weaker, so at most it would grow.
 ( ) It also includes all of NP. | Nothing of the kind is proved.

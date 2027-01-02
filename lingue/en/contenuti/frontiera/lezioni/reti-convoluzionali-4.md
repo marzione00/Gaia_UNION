@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Thirty photos of mushrooms
+::: problema Classification with few images
 An association of foragers wants a program that tells two similar mushrooms apart, one good and one poisonous. It has thirty photos per species. A network for images has millions of weights. Can anything be learned from sixty photos? And if the program works, is it looking at the mushroom or at the meadow?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Switching off a map
+::: previsione Ablation of a map
 The laboratory's filter network recognises $189$ digits out of two hundred. Its last layer has twenty maps. If we switch off **one**, how many digits does it recognise?
 ( ) About $180$ in every case: one twentieth less.
 (x) It depends on the map: from $125$ to $191$.
@@ -86,7 +86,7 @@ A network uses **any** regularity that accompanies the label in the training dat
 
 The error on data collected the same way stays very low, and the trouble shows only on photos taken elsewhere. To find out earlier we cover part of the image and see whether the answer changes: covering the mushroom must matter more than covering the meadow.
 
-::: approfondimento Three eyes that were looking elsewhere
+::: approfondimento Shortcuts in three diagnostic models
 In $2018$ a network looking for pneumonia in X-rays worked well in the hospitals the data came from and worse in others: it had also learned to recognise **which hospital** the plate came from, because the hospitals had different shares of patients. In $2019$ Robert Geirhos and colleagues showed a network trained on ImageNet a cat with an elephant's skin: it answered “elephant”. For it texture counted more than shape. In the same period it became clear that keeping together photos from the most varied contexts, and turning them into many styles, reduces the defect without erasing it.
 :::
 
@@ -100,7 +100,7 @@ In $2018$ a network looking for pneumonia in X-rays worked well in the hospitals
 
 ## Worked examples {#esempi}
 
-::: esempio The mushrooms with a ready-made network
+::: esempio Transfer learning for mushrooms
 A network trained on a million photos describes every image with $512$ numbers. How many weights do we learn to tell two species apart? Are sixty photos enough?
 
 **The weights.** A single logistic: $512+1=513$.
@@ -110,7 +110,7 @@ A network trained on a million photos describes every image with $512$ numbers. 
 **The reading.** With a suitable brake it is an ordinary problem. Learning from scratch the millions of weights of the other layers with the same photos would be impossible. For a decision on which a poisoning depends, in any case, the program helps and an expert decides.
 :::
 
-::: esempio Two boxes
+::: esempio Intersection over union
 The true box goes from $(2,2)$ to $(8,6)$, the predicted one from $(4,3)$ to $(10,7)$. Has the object been found?
 
 **The common part** goes from $(4,3)$ to $(8,6)$: $4\cdot3=12$.
@@ -120,7 +120,7 @@ The true box goes from $(2,2)$ to $(8,6)$, the predicted one from $(4,3)$ to $(1
 **The reading.** With the threshold of $0.5$ no, even if to the eye the two boxes cover each other by half: half of each, a third of the total.
 :::
 
-::: esempio A suspicious test
+::: esempio Dependence between test images
 A model tells two species of birds apart with $98\%$ right answers. Covering the bird with a grey rectangle we fall to $91\%$. What do we deduce?
 
 **The count.** With two equally frequent species guessing gives $50\%$. Without the bird we would expect that.
@@ -172,21 +172,21 @@ The filter looks for the junction of a T. The table says how much its score fall
 
 ## Common mistakes {#errori}
 
-::: errore Giving every map a human name
+::: errore Human interpretation of a map
 Looking at the ten images that light up a map most, it comes naturally to say “it is the cat map”. The thousands of others that light it up a little less often tell another story. The name is checked by looking for the exceptions.
 :::
 
-::: errore Transferring to a world that is too different
+::: errore Transfer between distant domains
 A description born from photos of streets and animals helps with mushrooms, less with X-rays, little with the spectra of a star. We try it: if with few data the reused description does worse than a simple model, it is the wrong one.
 :::
 
-::: errore Trusting a test collected in the same way
+::: errore Test collected under the same conditions
 Splitting the same sixty photos at random between learning and testing leaves in both groups the same meadow and the same camera. The test that counts uses photos from another place, another day, another hand.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The last layer [base]
+::: esercizio Parameters of the last layer [base]
 A ready-made network describes an image with $1280$ numbers. How many weights do we train to recognise $5$ kinds of leaves? How many examples per weight do we have with $2000$ photos?
 >>> soluzione
 **The weights.** $5\cdot1281=6405$.
@@ -194,7 +194,7 @@ A ready-made network describes an image with $1280$ numbers. How many weights do
 **The examples per weight.** $\tfrac{2000}{6405}\approx 0.31$: we need a brake, and after the test we can think of freeing some other layer.
 :::
 
-::: esercizio Overlapping boxes [base]
+::: esercizio Box contained in another [base]
 A predicted box entirely contains the true one and is twice as large. What is the IoU? And if it is half as large and contained in the true one?
 >>> soluzione
 **Twice.** Common part $1$, union $2$: $0.5$.
@@ -202,7 +202,7 @@ A predicted box entirely contains the true one and is twice as large. What is th
 **Half.** Common part $0.5$, union $1$: again $0.5$. The measure punishes excess and shortfall alike.
 :::
 
-::: esercizio Three maps, seven tests [medio]
+::: esercizio Ablation of pairs of maps [medio]
 A network with three maps recognises $90$ images out of $100$. Without $A$ it recognises $88$, without $B$ $87$, without $C$ $70$. Without $A$ and $B$ together $40$. What can we say about $A$, $B$ and $C$? Which test is missing for a complete picture?
 >>> soluzione
 **$A$ and $B$** lose $2$ and $3$ alone and $50$ together: they say almost the same thing, and the network needs at least one.
@@ -212,7 +212,7 @@ A network with three maps recognises $90$ images out of $100$. Without $A$ it re
 **Missing** are the pairs with $C$ and the case with none, which gives the starting point.
 :::
 
-::: esercizio Uncovering the shortcut [medio]
+::: esercizio Verification of a shortcut [medio]
 A model for dangerous moles does very well in testing. A doctor notices that a ruler appears in almost all the photos of dangerous moles. Propose two tests, without collecting new photos, to know whether the model looks at the ruler. Then propose a remedy.
 >>> soluzione
 **First test.** Cover the ruler in the photos that have one: if the probability of danger falls a lot, the model was using it.
@@ -222,7 +222,7 @@ A model for dangerous moles does very well in testing. A doctor notices that a r
 **The remedy.** Crop the photos around the mole, or add rulers at random in both classes, so that they stop pointing to the answer. Then test again, also on photos from another clinic.
 :::
 
-::: esercizio One class per square [avanzato]
+::: esercizio Segmentation and unbalanced classes [avanzato]
 A $256\times256$ photo must be divided into “road” and “other”. The road takes up $10\%$. A model always answers “other”. How many squares does it get right? What is the IoU of the road? A second model finds $80\%$ of the road and also marks as road $5\%$ of the rest: calculate the same measures.
 >>> soluzione
 **The first.** It gets $90\%$ of the squares right, and the IoU of the road is $0$: the share of right squares is misleading here.
@@ -234,21 +234,21 @@ A $256\times256$ photo must be divided into “road” and “other”. The road
 
 ## Did you get it? {#domande}
 
-::: domanda Which layers to reuse
+::: domanda Choice of the layers to reuse
 You have two hundred photos of shells and a network trained on photos of every kind. Where does it pay to start?
 (x) Keep the filter layers still and train the last. | Edges, textures and shapes serve for shells too; what remains is to learn how to read them.
 ( ) Keep the last layer still and train the first ones. | The last one speaks of the old classes: it is precisely the one to change.
 ( ) Retrain everything from random weights. | Millions of weights with two hundred photos: it would learn everything by heart.
 :::
 
-::: domanda A useless map
+::: domanda Redundant map
 Switching off a map the right answers stay the same. What can we conclude?
 (x) On these data the others are enough to replace it. | It is a statement about the map and its companions, on these cases.
 ( ) The map can be deleted together with all those with the same result. | Several maps may cover for each other: together they count.
 ( ) The map rarely lights up. | It may light up often and repeat what the others say.
 :::
 
-::: domanda Ninety-nine per cent
+::: domanda Reliability of a high accuracy
 A network tells photos of cows and camels apart with $99\%$ success. You show it a cow on a beach and it answers “camel”. What is the most likely explanation?
 ( ) The network has too few layers. | More layers would use the same shortcut, perhaps better.
 ( ) One error in a hundred is normal, and this one happened. | It may be, and the kind of error suggests a cause to check.

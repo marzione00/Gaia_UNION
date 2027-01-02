@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dieci squadre, dieci curve ¦ Ten teams, ten curves
+::: problema Variabilità fra campioni diversi ¦ Variability between different samples
 Dieci squadre ripetono lo stesso esperimento, ognuna con dodici misure proprie, e adattano una curva. Con le rette le dieci risposte quasi coincidono, e sono tutte lontane dal vero. Con i polinomi di grado sette il vero sta nel mezzo, e le dieci curve sono una diversa dall'altra. Quale metodo sceglieresti, potendo fare l'esperimento una volta sola?
 @ Ten teams repeat the same experiment, each with twelve measurements of its own, and fit a curve. With lines the ten answers almost coincide, and are all far from the truth. With polynomials of degree seven the truth lies in the middle, and the ten curves all differ from one another. Which method would you choose, if you could run the experiment only once?
 :::
@@ -27,7 +27,7 @@ L'immagine della rosa ha due limiti.
 @ Bias and variance change from point to point: a curve may be precise in the centre and unreliable at the edges.
 
 # esperimento
-::: previsione Dove sta il minimo ¦ Where the minimum lies
+::: previsione Grado di errore minimo ¦ Degree of minimum error
 Nel laboratorio duecento squadre adattano polinomi alla stessa onda, con dodici punti e parecchio rumore. Passando dal grado $1$ al grado $7$, che cosa fanno distorsione e varianza?
 @ In the laboratory two hundred teams fit polynomials to the same wave, with twelve points and plenty of noise. Going from degree $1$ to degree $7$, what do bias and variance do?
 ( ) Calano entrambe, perché la curva è sempre più adatta.
@@ -96,7 +96,7 @@ Il secondo pezzo svanisce con molte regole, il primo resta. Conviene quindi rend
 @ | brake $\lambda$ | large | zero |
 | profondità dell'albero | poca | molta |
 @ | depth of the tree | small | large |
-::: approfondimento Il paradosso di Stein ¦ Stein's paradox
+::: approfondimento Paradosso di Stein ¦ Stein's paradox
 Nel $1956$ Charles Stein dimostrò una cosa che molti statistici faticarono a credere. Se si devono stimare almeno tre quantità senza alcun legame fra loro, ciascuna misurata una volta con lo stesso errore, usare le misure così come sono è una scelta che si può battere: esiste una ricetta con errore totale medio più piccolo, qualunque siano i valori veri. Con Willard James, nel $1961$, la scrisse in modo esplicito: basta tirare tutte le misure verso uno stesso punto, tanto di più quanto più sono vicine a quel punto. Ogni singola quantità può andarci peggio. L'insieme ci guadagna sempre, perché la varianza tolta supera la distorsione aggiunta.
 @ In $1956$ Charles Stein proved something that many statisticians found hard to believe. If we have to estimate at least three quantities with no link between them, each measured once with the same error, using the measurements as they are is a choice that can be beaten: there is a recipe with a smaller average total error, whatever the true values. With Willard James, in $1961$, he wrote it explicitly: it is enough to pull all the measurements towards the same point, the more so the closer they are to that point. Any single quantity may come off worse. The whole always gains, because the variance removed exceeds the bias added.
 :::
@@ -110,7 +110,7 @@ Nel $1956$ Charles Stein dimostrò una cosa che molti statistici faticarono a cr
 @ **The mean of many.** The variance of the sum is $Bv+B(B-1)\rho v$. Dividing by $B^2$ we get $\tfrac vB+\tfrac{B-1}B\rho v=\rho v+\tfrac{1-\rho}Bv$. $\square$
 
 # esempi
-::: esempio Leggere la tabella del laboratorio ¦ Reading the laboratory's table
+::: esempio Scomposizione dell'errore atteso ¦ Decomposition of the expected error
 Con dodici punti equidistanti sull'onda e rumore $\sigma=0{,}4$, rifacendo l'esperimento quattrocento volte si trovano questi valori medi.
 @ With twelve equally spaced points on the wave and noise $\sigma=0.4$, repeating the experiment four hundred times gives these average values.
 | Grado | Distorsione² | Varianza | Rumore | Totale |
@@ -124,7 +124,7 @@ Con dodici punti equidistanti sull'onda e rumore $\sigma=0{,}4$, rifacendo l'esp
 **Le cure.** Per la retta serve un'altra forma. Per il grado $7$ servono altri dati, oppure un freno.
 @ **The cures.** The line needs another shape. Degree $7$ needs more data, or a brake.
 :::
-::: esempio Quanti vicini ascoltare ¦ How many neighbours to listen to
+::: esempio Numero ottimale di vicini ¦ Optimal number of neighbours
 Vicino a $x=0$ la verità è $g(x)=x^2$. Gli esempi stanno a distanza $0{,}1$ uno dall'altro, simmetrici attorno a zero, con rumore $\sigma=0{,}3$. La regola è la media dei $k$ più vicini. Quale $k$, fra $1$, $5$ e $15$?
 @ Near $x=0$ the truth is $g(x)=x^2$. The examples are $0.1$ apart, symmetric around zero, with noise $\sigma=0.3$. The rule is the mean of the $k$ nearest. Which $k$, among $1$, $5$ and $15$?
 **La distorsione.** La media dei quadrati delle posizioni è $0{,}01\cdot\tfrac{k^2-1}{12}$: vale $0$, $0{,}02$ e $0{,}187$.
@@ -134,7 +134,7 @@ Vicino a $x=0$ la verità è $g(x)=x^2$. Gli esempi stanno a distanza $0{,}1$ un
 **La somma.** Distorsione al quadrato più varianza: $0{,}090$, $0{,}018$, $0{,}041$. Vince $k=5$.
 @ **The sum.** Squared bias plus variance: $0.090$, $0.018$, $0.041$. The winner is $k=5$.
 :::
-::: esempio Dieci regole che si somigliano ¦ Ten rules that resemble one another
+::: esempio Media di regole correlate ¦ Mean of correlated rules
 Ogni regola ha varianza $1$. Quanto vale la varianza della media di dieci regole, se fra loro sono scorrelate, e se hanno correlazione $0{,}6$? E con cento?
 @ Every rule has variance $1$. What is the variance of the mean of ten rules, if they are uncorrelated, and if they have correlation $0.6$? And with a hundred?
 **Dieci.** $0{,}10$ se sono scorrelate, $0{,}6+\tfrac{0{,}4}{10}=0{,}64$ se si somigliano.
@@ -179,21 +179,21 @@ Un esperimento così si può fare solo dove la verità è nota, perché la si è
 @ An experiment like this can be done only where the truth is known, because we wrote it. With real data we measure the sum of the three pieces, never each one alone.
 
 # errori
-::: errore Cercare a ogni costo una stima centrata ¦ Seeking an unbiased estimate at any cost
+::: errore Assenza di distorsione come unico obiettivo ¦ Unbiasedness as the only goal
 Una stima centrata con varianza enorme sbaglia di molto quasi ogni volta, e la sua media corretta consola poco chi ha un campione solo. Ciò che conta è la somma dei due pezzi.
 @ An unbiased estimate with an enormous variance is far off almost every time, and its correct mean is little comfort to someone with a single sample. What matters is the sum of the two pieces.
 :::
-::: errore Chiamare varianza il rumore ¦ Calling the noise variance
+::: errore Varianza confusa con rumore ¦ Variance confused with noise
 Il rumore $\sigma^2$ appartiene al mondo, e nessun metodo lo toglie. La varianza appartiene alla regola: cala con più dati, con un freno, con una media.
 @ The noise $\sigma^2$ belongs to the world, and no method removes it. The variance belongs to the rule: it falls with more data, with a brake, with a mean.
 :::
-::: errore Frenare colonne con unità diverse ¦ Braking columns with different units
+::: errore Penalità su variabili non standardizzate ¦ Penalty on non-standardised variables
 Il freno $\lambda\sum b_j^2$ confronta coefficienti fra loro. Se una lunghezza passa da metri a millimetri il suo coefficiente si divide per mille e il freno smette di vederlo. Prima si divide ogni colonna per la sua deviazione.
 @ The brake $\lambda\sum b_j^2$ compares coefficients with one another. If a length goes from metres to millimetres its coefficient is divided by a thousand and the brake stops seeing it. First we divide every column by its deviation.
 :::
 
 # esercizi
-::: esercizio Quale pezzo ¦ Which piece [base]
+::: esercizio Effetto di una modifica sulle tre componenti ¦ Effect of a change on the three components [base]
 Di' se ognuna di queste mosse agisce soprattutto su distorsione, varianza o rumore: (a) raccogliere il doppio dei dati; (b) aggiungere il quadrato di una colonna che serve; (c) usare uno strumento di misura migliore per $y$; (d) alzare $\lambda$.
 @ Say whether each of these moves acts mainly on bias, variance or noise: (a) collecting twice the data; (b) adding the square of a column that is needed; (c) using a better measuring instrument for $y$; (d) raising $\lambda$.
 >>> soluzione
@@ -203,7 +203,7 @@ Di' se ognuna di queste mosse agisce soprattutto su distorsione, varianza o rumo
 **(c)** Rumore, e con lui anche la varianza, che gli è proporzionale. **(d)** Varianza in giù, distorsione in su.
 @ **(c)** Noise, and with it the variance too, which is proportional to it. **(d)** Variance down, bias up.
 :::
-::: esercizio Tre metodi a confronto ¦ Three methods compared [base]
+::: esercizio Confronto fra tre metodi ¦ Comparison of three methods [base]
 Con rumore $\sigma^2=1$, tre metodi hanno in un punto distorsione e varianza: A $(0,\,0{,}9)$, B $(0{,}5,\,0{,}3)$, C $(1{,}2,\,0{,}05)$. Ordina i loro errori medi.
 @ With noise $\sigma^2=1$, three methods have at one point bias and variance: A $(0,\,0.9)$, B $(0.5,\,0.3)$, C $(1.2,\,0.05)$. Order their average errors.
 >>> soluzione
@@ -213,7 +213,7 @@ Con rumore $\sigma^2=1$, tre metodi hanno in un punto distorsione e varianza: A 
 **L'ordine.** B, A, C. Il metodo centrato arriva secondo.
 @ **The order.** B, A, C. The unbiased method comes second.
 :::
-::: esercizio Quanto tirare indietro ¦ How far to pull back [medio]
+::: esercizio Fattore di contrazione ottimale ¦ Optimal shrinkage factor [medio]
 Una stima centrata di $\theta=2$ ha varianza $1$. Trova il fattore $c$ migliore, l'errore che ne risulta e il guadagno rispetto a $c=1$. Che cosa succede con $c=0{,}5$?
 @ An unbiased estimate of $\theta=2$ has variance $1$. Find the best factor $c$, the resulting error and the gain with respect to $c=1$. What happens with $c=0.5$?
 >>> soluzione
@@ -223,7 +223,7 @@ Una stima centrata di $\theta=2$ ha varianza $1$. Trova il fattore $c$ migliore,
 **Con un mezzo.** $0{,}25\cdot4+0{,}25\cdot1=1{,}25$: peggio che lasciarla stare. Il freno va dosato.
 @ **With one half.** $0.25\cdot4+0.25\cdot1=1.25$: worse than leaving it alone. The brake must be measured out.
 :::
-::: esercizio Il freno su una colonna ¦ The brake on one column [medio]
+::: esercizio Regressione ridge con una variabile ¦ Ridge regression with one variable [medio]
 Con una colonna sola e senza costante, trova il $b$ che rende minima $\sum(y_i-bx_i)^2+\lambda b^2$. Mostra che è la stima dei minimi quadrati moltiplicata per $\tfrac{S}{S+\lambda}$, con $S=\sum x_i^2$. Con $S=20$ e $\lambda=5$, di quanto si accorcia?
 @ With a single column and no constant, find the $b$ that minimises $\sum(y_i-bx_i)^2+\lambda b^2$. Show that it is the least-squares estimate multiplied by $\tfrac{S}{S+\lambda}$, with $S=\sum x_i^2$. With $S=20$ and $\lambda=5$, how much does it shrink?
 >>> soluzione
@@ -236,7 +236,7 @@ Con una colonna sola e senza costante, trova il $b$ che rende minima $\sum(y_i-b
 **I numeri.** $\tfrac{20}{25}=0{,}8$: il $20\%$ in meno. Con più dati $S$ cresce e il freno si sente meno.
 @ **The numbers.** $\tfrac{20}{25}=0.8$: $20\%$ less. With more data $S$ grows and the brake is felt less.
 :::
-::: esercizio Il freno lungo gli assi ¦ The brake along the axes [avanzato]
+::: esercizio Regressione ridge lungo gli assi principali ¦ Ridge regression along the principal axes [avanzato]
 Sia $X^{\mathsf T}X=V\operatorname{diag}(d_1,\dots,d_p)V^{\mathsf T}$, con $V$ ortogonale. Scrivi $b_\lambda$ nelle coordinate $a=V^{\mathsf T}b$ e di' quali direzioni il freno accorcia di più. Che cosa succede se una $d_j$ è quasi zero?
 @ Let $X^{\mathsf T}X=V\operatorname{diag}(d_1,\dots,d_p)V^{\mathsf T}$, with $V$ orthogonal. Write $b_\lambda$ in the coordinates $a=V^{\mathsf T}b$ and say which directions the brake shortens most. What happens if some $d_j$ is almost zero?
 >>> soluzione
@@ -251,7 +251,7 @@ Sia $X^{\mathsf T}X=V\operatorname{diag}(d_1,\dots,d_p)V^{\mathsf T}$, con $V$ o
 :::
 
 # domande
-::: domanda Raddoppiare i dati ¦ Doubling the data
+::: domanda Quantità di dati ed errore di modello ¦ Amount of data and model error
 Una retta è adattata a dati che seguono una curva. Raddoppiando i dati, sparsi allo stesso modo, che cosa succede?
 @ A line is fitted to data that follow a curve. If we double the data, spread in the same way, what happens?
 ( ) Distorsione e varianza si dimezzano entrambe. | La distorsione dipende dalla forma scelta, e la forma è rimasta una retta.
@@ -261,7 +261,7 @@ Una retta è adattata a dati che seguono una curva. Raddoppiando i dati, sparsi 
 (x) La varianza circa si dimezza, la distorsione resta. | Molte squadre con più dati darebbero rette più simili fra loro, tutte lontane dalla curva.
 @ The variance roughly halves, the bias stays. | Many teams with more data would give lines more alike, all far from the curve.
 :::
-::: domanda Il pavimento ¦ The floor
+::: domanda Errore irriducibile ¦ Irreducible error
 Sui casi nuovi la regola migliore che conosci ha errore quadratico medio $0{,}17$, e due misure ripetute dello stesso caso differiscono con varianza $0{,}32$. C'è ancora molto da guadagnare?
 @ On new cases the best rule you know has mean squared error $0.17$, and two repeated measurements of the same case differ with variance $0.32$. Is there still much to gain?
 (x) Quasi nulla: il rumore vale $0{,}16$. | La differenza di due misure ha varianza $2\sigma^2$.
@@ -271,7 +271,7 @@ Sui casi nuovi la regola migliore che conosci ha errore quadratico medio $0{,}17
 ( ) È impossibile: l'errore dovrebbe essere almeno $0{,}32$. | $0{,}32$ è la varianza di una differenza, doppia di quella di una misura.
 @ It is impossible: the error should be at least $0.32$. | $0.32$ is the variance of a difference, twice that of one measurement.
 :::
-::: domanda Fare la media ¦ Taking the mean
+::: domanda Media di regole con la stessa distorsione ¦ Mean of rules with the same bias
 Cento regole molto rigide sbagliano tutte nello stesso verso. Che cosa si ottiene facendone la media?
 @ A hundred very rigid rules all err in the same direction. What do we get by taking their mean?
 (x) Lo stesso errore di prima, o quasi. | La media toglie varianza, e qui il difetto è la distorsione.

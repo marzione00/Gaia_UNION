@@ -103,7 +103,7 @@ A system is **agile** when the algorithm can be replaced without rewriting the r
 
 Today one prepares the present migration, and also the next one.
 
-::: approfondimento The SIKE case
+::: approfondimento Fall of SIKE
 SIKE protected keys with paths between elliptic curves. It had the shortest keys of the competition, and had reached the reserve finalists. Wouter Castryck and Thomas Decru used a theorem of geometry of $1997$ and opened it with a single processor. Three years earlier two large network companies had tried it with millions of users, in **hybrid** form with an ordinary curve: on the day of the announcement none of those conversations turned out to be readable. The episode explains why the French and the German agencies recommend the hybrid form. Others, like the United States one for national security networks, consider it optional, because two systems are also two programs in which to make mistakes.
 :::
 
@@ -115,7 +115,7 @@ SIKE protected keys with paths between elliptic curves. It had the shortest keys
 
 ## Worked examples {#esempi}
 
-::: esempio Weight of the hybrid exchange
+::: esempio Size of the hybrid exchange
 Derive the bytes of the two parts of X25519MLKEM768 from the [sizes of ML-KEM](unit:crittografia-su-reticoli-4). How many packets of $1460$ bytes does the first message of the program take, which contains another $250$?
 
 **The parts.** Public key and point of the curve: $1184+32=1216$. Ciphertext and point: $1088+32=1120$.
@@ -191,11 +191,11 @@ Changing the exchange barely moves the numbers. Changing the signatures multipli
 Offering the program **one** of the two exchanges, depending on which it knows, gives the security of the worse one: an intruder on the line can erase the new one from the list. Hybrid means performing them both, always.
 :::
 
-::: errore Migration closed with the exchange
+::: errore Migration limited to key exchange
 With the hybrid exchange the conversations are protected, and the service still introduces itself with an old signature. On the day of the machine an intruder will be able to pose as that service. The work ends when the old signatures are refused.
 :::
 
-::: errore Home-made algorithm
+::: errore In-house implementation of an algorithm
 The mathematics of ML-KEM fits on a page, and a program that performs it in slightly different times depending on the secret reveals it to whoever holds a stopwatch. One uses libraries examined by many, and checks them against the official examples.
 :::
 
@@ -252,7 +252,7 @@ In an X25519MLKEM768 exchange someone finds a way of breaking ML-KEM with an ord
 ( ) They stay protected for ever. | The curve will fall to Shor's algorithm.
 :::
 
-::: domanda Heaviest part of the migration
+::: domanda Most demanding part of the migration
 In a handshake, why do the new signatures weigh more than the new exchange?
 (x) The exchange is one, the signatures are usually five, and bring with them the keys to verify them. | Together they exceed the first sending.
 ( ) Lattices are unsuited to signing. | ML-DSA is a signature on lattices.

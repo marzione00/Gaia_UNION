@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 Eva ferma i fotoni, li misura con un filtro a un certo angolo, e spedisce a Bruno ciò che ha letto. Con il filtro a $0°$ interroga la base $+$, a $45°$ la base $\times$. Le curve azzurra e gialla dicono quanti errori lascia nelle due basi, quella verde quante volte indovina la cifra di Ada.
 
-::: previsione Angolo più discreto
+::: previsione Angolo di intercettazione meno rilevabile
 Eva misura tutti i fotoni. A quale angolo del filtro lascia meno errori, in media fra le due basi?
 ( ) A $0°$ o a $45°$: almeno una base resta intatta.
 ( ) A $22{,}5°$, a metà strada.
@@ -102,7 +102,7 @@ Questo tetto vale per **qualunque** attacco che la fisica ammetta: anche se Eva 
 4. Tutti gli errori si attribuiscono a Eva. Se il limite supera l'$11\%$, la chiave si butta.
 :::
 
-::: approfondimento La fibra migliore
+::: approfondimento Errori della linea attribuiti all'intercettatore
 Perché attribuire a Eva anche gli errori della fibra? Perché Eva potrebbe averla sostituita. Immaginiamo una linea che sbaglia da sola il $3\%$ delle cifre, e lo ha sempre fatto. Di notte qualcuno la cambia con una perfetta, e usa quel $3\%$ per ascoltare. Ada e Bruno vedono gli stessi errori di ieri. La sola difesa è una regola che ignori la storia della linea: conta ciò che si osserva, e si suppone il peggio compatibile con l'osservazione.
 :::
 
@@ -195,7 +195,7 @@ Chi usa sempre la stessa base lascia intatta quella e distrugge l'altra. Per que
 
 ## Gli errori tipici {#errori}
 
-::: errore Ricerca del colpevole
+::: errore Origine degli errori attribuita con certezza
 «Gli errori sono pochi e vengono dalla fibra, quindi la chiave è sicura.» Nessuna osservazione può provare l'innocenza della fibra. Anche un $2\%$ di errori chiede di accorciare la chiave.
 :::
 
@@ -203,7 +203,7 @@ Chi usa sempre la stessa base lascia intatta quella e distrugge l'altra. Per que
 Un campione pulito esclude l'Eva che misura tutto. Una che ferma un fotone su venti lascia $Q=1{,}25\%$, e passa venti confronti quasi otto volte su dieci. La quantità di confronti decide quali intrusi si possono escludere.
 :::
 
-::: errore Impedire l'ascolto
+::: errore Rilevazione confusa con impedimento
 Il protocollo lascia che chiunque ascolti, e permette di accorgersene. Un intruso testardo può bloccare la linea per sempre, tagliando la fibra: la riservatezza regge, la comunicazione si ferma.
 :::
 
@@ -233,7 +233,7 @@ Eva trattiene tutti i fotoni in una memoria perfetta e spedisce a Bruno fotoni p
 **Gli errori.** Le letture di Bruno sono monete: $Q=50\%$. In realtà Bruno non ha nessuna chiave in comune con Ada, e dieci confronti bastano ad accorgersene.
 :::
 
-::: esercizio Filtro a metà strada [medio]
+::: esercizio Filtro ad angolo intermedio [medio]
 Con il filtro a $22{,}5°$ Eva indovina l'$85{,}4\%$ delle cifre, contro il $75\%$ di chi sceglie una base. Eppure ricava meno informazione, $0{,}40$ bit contro $0{,}50$. Verifica i due numeri e spiega la differenza.
 >>> soluzione
 **A metà strada.** Ogni lettura è giusta con probabilità $0{,}854$: l'informazione è $1-h(0{,}146)=1-0{,}601=0{,}399$.
@@ -262,7 +262,7 @@ Una linea installata da anni mostra da sempre il $3\%$ di errori. Come va tratta
 ( ) Come prova che nessuno ascolta. | Nessun tasso di errore lo prova, tranne zero.
 :::
 
-::: domanda Dimezzare i fotoni fermati
+::: domanda Intercettazione di metà dei fotoni
 Eva passa dal fermare tutti i fotoni a fermarne la metà. Che cosa cambia?
 (x) Si dimezzano sia gli errori sia i bit che ricava. | Le due grandezze sono legate.
 ( ) Diventa invisibile. | Lascia il $12{,}5\%$ di errori, ben visibili.

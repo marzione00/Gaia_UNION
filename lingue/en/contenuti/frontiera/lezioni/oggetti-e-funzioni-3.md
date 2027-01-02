@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three buttons, a single discount
+::: problema Variable shared by closures
 A shop has three buttons: a discount of ten, twenty, thirty per cent. The program builds them in a loop, and at every turn it hands the button a small function that will apply the discount when someone presses it. The first button is tried on an item of $200$ euros and out come $140$: thirty per cent. The second does thirty too. The three functions were written with the right line. What do they **remember**?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many squares are computed?
+::: previsione Lazy evaluation and number of computations
 From eight numbers we keep the even ones, compute their square and take the first two results. The numbers are $3,8,5,12,7,10,4,9$. If each element goes through the whole chain before the next one starts, how many squares are computed?
 ( ) Eight, one per number.
 ( ) Four, one for each even number.
@@ -70,7 +70,7 @@ If the functions are pure:
 
 **Lazy computation.** A **generator** produces a value when someone asks for it, then waits. This way a chain keeps one element at a time in memory, stops as soon as the result is ready, and can start from an **endless** row, such as all the integers.
 
-::: approfondimento From two words to thousands of machines
+::: approfondimento MapReduce model
 The names `map` and `reduce` come from Lisp, the language that John McCarthy presented in $1960$ taking inspiration from the [lambda calculus](unit:lambda-calcolo-tipi-e-correttezza-1). In $2004$ Jeffrey Dean and Sanjay Ghemawat told how Google indexed the web with a system called MapReduce: the programmer writes two pure functions, and the system decides on which machines to run them, repeats them if one breaks, gathers the pieces. Purity is what makes repeating harmless. The language Haskell, born in $1990$, made a more radical choice: everything is pure and everything is lazy, and a program can define the infinite list of the prime numbers and then read ten of them.
 :::
 
@@ -82,7 +82,7 @@ The names `map` and `reduce` come from Lisp, the language that John McCarthy pre
 
 ## Worked examples {#esempi}
 
-::: esempio Remaking a loop
+::: esempio Loop rewritten as a chain of transformations
 From the receipts of a day we want the sum of those above twenty euros, without VAT. The amounts are $12$, $61$, $8$, $36.60$, $24.40$, and the price without VAT is obtained by dividing by $1.22$.
 
 **The three questions.** Which ones? Those with $x>20$: $61$, $36.60$, $24.40$. What is done with them? $x/1.22$: $50$, $30$, $20$. How are they gathered? With the sum, starting from zero: $100$.
@@ -140,21 +140,21 @@ Writing `s=s` among the parameters photographs the value at the moment the funct
 
 ## Common mistakes {#errori}
 
-::: errore Creating functions in a loop and trusting the name
+::: errore Capture of a loop variable
 All the functions born in the same stretch of program see the same name, and read it **when they are called**. The value must be fixed at birth, with a parameter already filled in or with a function that builds another.
 :::
 
-::: errore Going through a generator twice
+::: errore Generator traversed twice
 A generator is used up. If the first pass computes the sum and the second counts the elements, the second finds zero, without any warning. If the data are needed twice they are kept in a list, or the chain is created again.
 :::
 
-::: errore Hiding an effect inside a transformation
+::: errore Side effect in a transformation
 If the function given to `map` sends a letter, a lazy chain sends as many as are needed, perhaps none. Transformations are kept pure, and effects are put in an explicit loop, at the end, where they can be seen.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three questions [base]
+::: esercizio Filter, map and reduce [base]
 Write with filter, transformation and gathering: (a) the length of the longest word among those that start with a vowel; (b) how many numbers of a list are negative. Compute both on `["onda", "sale", "aquilone", "eco"]` and on $[3,-1,-4,0]$.
 >>> soluzione
 **(a)** Filter: starts with a vowel, leaving onda, aquilone, eco. Transformation: the length, $4,8,3$. Gathering: the maximum, $8$.
@@ -162,7 +162,7 @@ Write with filter, transformation and gathering: (a) the length of the longest w
 **(b)** Filter: $x<0$, leaving $-1$ and $-4$. Transformation: every element becomes $1$. Gathering: the sum, $2$.
 :::
 
-::: esercizio What they print [base]
+::: esercizio Values printed by a closure [base]
 The function `times(k)` returns the function that sends $x$ to $k\,x$. We write `d = times(2)` and `t = times(3)`. What are `d(5)`, `t(5)`, `d(t(5))`? Does the composition of `d` and `t` depend on the order?
 >>> soluzione
 **The values.** $10$, $15$, $30$. Each function has its own $k$ in its backpack.
@@ -170,7 +170,7 @@ The function `times(k)` returns the function that sends $x$ to $k\,x$. We write 
 **The order.** Here it is irrelevant, because $2(3x)=3(2x)$. In general it matters: with $f(x)=x+1$ and $g(x)=2x$ we have $f(g(5))=11$ and $g(f(5))=12$.
 :::
 
-::: esercizio Counting the calls [medio]
+::: esercizio Number of calls in a lazy chain [medio]
 From the numbers from $1$ to $1000$ we keep the multiples of $7$, compute their square, take the first $3$. How many calls to the filter and how many to the square, (a) with the whole row at a time, (b) one element at a time? (c) If the square is put before the filter, does the result change? And the counts of the lazy case?
 >>> soluzione
 **(a)** The filter looks at $1000$ numbers; the multiples of $7$ are $\lfloor1000/7\rfloor=142$, and as many are the squares. In all $1142$.
@@ -180,7 +180,7 @@ From the numbers from $1$ to $1000$ we keep the multiples of $7$, compute their 
 **(c)** $7$ is prime, so it divides $x^2$ if and only if it divides $x$: the result is the same. In the lazy case $21$ squares and $21$ checks are computed, $42$ in all. It pays to filter early.
 :::
 
-::: esercizio Pure or not [medio]
+::: esercizio Recognition of pure functions [medio]
 Which are pure? (a) the maximum of a list; (b) today's date; (c) a function that sorts the received list in place and returns it; (d) a function that remembers in a private dictionary the results already computed of a pure function. For each impure one say what breaks if it is called twice.
 >>> soluzione
 **(a)** Pure.
@@ -192,7 +192,7 @@ Which are pure? (a) the maximum of a list; (b) today's date; (c) a function that
 **(d)** Inside it changes a dictionary, from outside the same result is always seen: for whoever uses it, it is pure. If we trust only what can be observed, the memory is invisible. It is the same trick as the [remembered subproblems](unit:progettazione-di-algoritmi-2).
 :::
 
-::: esercizio Gathering in pieces [avanzato]
+::: esercizio Parallel reduction and associativity [avanzato]
 A list is split into two halves, each gathered with $\oplus$ on a different machine, then the two results are gathered together. (a) Prove that the result is the usual one for every list and every cut if $\oplus$ is associative. (b) With subtraction, what happens on $[1,2,3,4]$? (c) Is the average of two averages the average? Propose an associative gathering that makes it possible to compute the average.
 >>> soluzione
 **(a)** Write $R(v)$ for the gathering from the left. We show $R(u)\oplus R(v)=R(uv)$ by induction on the length of $v$. If $v$ is a single element it is the definition. If $v=wx$, then $R(u)\oplus R(wx)=R(u)\oplus(R(w)\oplus x)=(R(u)\oplus R(w))\oplus x=R(uw)\oplus x=R(uwx)$. The second step uses associativity, the third the hypothesis. $\square$
@@ -204,21 +204,21 @@ A list is split into two halves, each gathered with $\oplus$ on a different mach
 
 ## Did you get it? {#domande}
 
-::: domanda What is in the backpack
+::: domanda Value captured by a closure
 A function born inside another uses an outer name. Which value does it find when it is called?
 ( ) The one the name had when the function was born. | It is what one expects of the three buttons, and to have it one must fix it.
 (x) The one the name has at the moment of the call. | In the backpack there is the name.
 ( ) None, because the outer function has ended. | Its names stay alive as long as someone keeps them in a backpack.
 :::
 
-::: domanda Merging two transformations
+::: domanda Fusion of two maps
 When can `map(f, map(g, v))` be replaced by a single transformation?
 ( ) Only if $f\circ g=g\circ f$. | The order between $f$ and $g$ stays the same: first $g$.
 ( ) Always. | If $f$ and $g$ write on the screen, the lines come out in another order.
 (x) When $f$ and $g$ are pure. | Then only the values matter, and the values coincide.
 :::
 
-::: domanda An endless row
+::: domanda Infinite sequences and lazy evaluation
 From all the integers, one at a time, we filter the perfect squares and take five of them. What happens?
 ( ) The program runs forever, because the row is infinite. | It would if every stage wanted the whole row first.
 (x) We get the first five, looking at few numbers. | The chain stops as soon as the fifth has arrived.

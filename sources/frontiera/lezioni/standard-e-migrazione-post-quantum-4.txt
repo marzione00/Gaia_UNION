@@ -110,7 +110,7 @@ Un sistema è **agile** quando l'algoritmo si può sostituire senza riscrivere i
 :::
 Oggi si prepara la migrazione presente, e anche la prossima.
 @ Today one prepares the present migration, and also the next one.
-::: approfondimento Il caso SIKE ¦ The SIKE case
+::: approfondimento Caduta di SIKE ¦ Fall of SIKE
 SIKE proteggeva le chiavi con percorsi fra curve ellittiche. Aveva le chiavi più corte del concorso, ed era arrivato fra i finalisti di riserva. Wouter Castryck e Thomas Decru usarono un teorema di geometria del $1997$ e lo aprirono con un solo processore. Tre anni prima due grandi aziende della rete lo avevano provato con milioni di utenti, in forma **ibrida** con una curva ordinaria: il giorno dell'annuncio nessuna di quelle conversazioni risultò leggibile. L'episodio spiega perché l'agenzia francese e quella tedesca raccomandino la forma ibrida. Altre, come quella statunitense per le reti di sicurezza nazionale, la ritengono facoltativa, perché due sistemi sono anche due programmi in cui sbagliare.
 @ SIKE protected keys with paths between elliptic curves. It had the shortest keys of the competition, and had reached the reserve finalists. Wouter Castryck and Thomas Decru used a theorem of geometry of $1997$ and opened it with a single processor. Three years earlier two large network companies had tried it with millions of users, in **hybrid** form with an ordinary curve: on the day of the announcement none of those conversations turned out to be readable. The episode explains why the French and the German agencies recommend the hybrid form. Others, like the United States one for national security networks, consider it optional, because two systems are also two programs in which to make mistakes.
 :::
@@ -122,7 +122,7 @@ SIKE proteggeva le chiavi con percorsi fra curve ellittiche. Aveva le chiavi pi�
 @ **Why the hash is used.** The sum protects from whoever listens. Whoever can also **alter** the messages modifies that of the broken exchange, and observes how $K$ changes: with the sum it changes predictably. With $K=H(K_1\Vert K_2\Vert\text{messages})$ every change, even of one bit, gives a key unrelated to the previous one. If $H$ is a random function, whoever does not know $K_2$ has never asked for its value at that point, and $K$ appears random to them. $\square$
 
 # esempi
-::: esempio Peso dello scambio ibrido ¦ Weight of the hybrid exchange
+::: esempio Dimensioni dello scambio ibrido ¦ Size of the hybrid exchange
 Ricava i byte delle due parti di X25519MLKEM768 dalle [misure di ML-KEM](unit:crittografia-su-reticoli-4). Quanti pacchetti da $1460$ byte occupa il primo messaggio del programma, che ne contiene altri $250$?
 @ Derive the bytes of the two parts of X25519MLKEM768 from the [sizes of ML-KEM](unit:crittografia-su-reticoli-4). How many packets of $1460$ bytes does the first message of the program take, which contains another $250$?
 **Le parti.** Chiave pubblica e punto della curva: $1184+32=1216$. Messaggio cifrato e punto: $1088+32=1120$.
@@ -197,11 +197,11 @@ Cambiare lo scambio sposta appena i numeri. Cambiare le firme li moltiplica per 
 Offrire al programma **uno** dei due scambi, a seconda di quello che conosce, dà la sicurezza del peggiore: un intruso sulla linea può cancellare dall'elenco quello nuovo. Ibrido significa eseguirli entrambi, sempre.
 @ Offering the program **one** of the two exchanges, depending on which it knows, gives the security of the worse one: an intruder on the line can erase the new one from the list. Hybrid means performing them both, always.
 :::
-::: errore Migrazione chiusa con lo scambio ¦ Migration closed with the exchange
+::: errore Migrazione limitata allo scambio di chiavi ¦ Migration limited to key exchange
 Con lo scambio ibrido le conversazioni sono protette, e il servizio si presenta ancora con una firma vecchia. Il giorno della macchina un intruso potrà fingersi quel servizio. Il lavoro finisce quando le firme vecchie vengono rifiutate.
 @ With the hybrid exchange the conversations are protected, and the service still introduces itself with an old signature. On the day of the machine an intruder will be able to pose as that service. The work ends when the old signatures are refused.
 :::
-::: errore Algoritmo scritto in casa ¦ Home-made algorithm
+::: errore Realizzazione propria di un algoritmo ¦ In-house implementation of an algorithm
 La matematica di ML-KEM sta in una pagina, e un programma che la esegue in tempi leggermente diversi secondo il segreto lo rivela a chi cronometra. Si usano librerie esaminate da molti, e si controllano con gli esempi ufficiali.
 @ The mathematics of ML-KEM fits on a page, and a program that performs it in slightly different times depending on the secret reveals it to whoever holds a stopwatch. One uses libraries examined by many, and checks them against the official examples.
 :::
@@ -272,7 +272,7 @@ In uno scambio X25519MLKEM768 qualcuno trova un modo di infrangere ML-KEM con un
 ( ) Restano protette per sempre. | La curva cadrà con l'algoritmo di Shor.
 @ They stay protected for ever. | The curve will fall to Shor's algorithm.
 :::
-::: domanda Parte più pesante della migrazione ¦ Heaviest part of the migration
+::: domanda Parte più onerosa della migrazione ¦ Most demanding part of the migration
 In una stretta di mano, perché le firme nuove pesano più dello scambio nuovo?
 @ In a handshake, why do the new signatures weigh more than the new exchange?
 (x) Lo scambio è uno, le firme sono di solito cinque, e portano con sé le chiavi per verificarle. | Insieme superano il primo invio.

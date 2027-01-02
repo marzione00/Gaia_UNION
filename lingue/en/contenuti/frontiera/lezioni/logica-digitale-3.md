@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The lift button
+::: problema Need for a memory element
 You press the lift button and let go. The light stays on until the cabin arrives. The button is back as before, and yet the circuit behaves differently from a minute ago. How can a set of switches remember that somebody has been there?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A line passing the word along
+::: previsione Shift register
 Four memories are in a line. At every clock tick each takes the value that the one on its left had; the first takes the input. They all start from $0$ and the input is $1$ for a single tick. What is seen after three ticks?
 ( ) $1111$
 ( ) $1000$
@@ -82,7 +82,7 @@ Between two edges the signal must leave a register, cross the gates and arrive a
 
 A $4$ GHz processor ticks every $0.25$ nanoseconds. In that time light travels seven and a half centimetres, and a signal in a thin wire much less. To go faster the paths are shortened, also by splitting a long one with a register halfway.
 
-::: approfondimento In the balance
+::: approfondimento Metastability
 What happens if $d$ changes right at the edge? The loop may stop for a few instants in a middle position, neither on nor off, like a pencil standing on its tip. Sooner or later it falls to one side, and when it will do so is uncertain: the probability of finding it still in the balance after a time $t$ falls like $e^{-t/\tau}$, with $\tau$ of a few picoseconds. Inside a circuit with a single clock the problem is avoided by respecting the window. When a signal arrives from outside, a key or another chip, the unlucky encounter is inevitable. The remedy is to pass the signal through two flip-flops in a row: the first has a whole period to make up its mind, and the second almost always sees a value already still. "Almost always" can be made as long as the age of the universe, and it remains an almost.
 :::
 
@@ -96,7 +96,7 @@ What happens if $d$ changes right at the edge? The loop may stop for a few insta
 
 ## Worked examples {#esempi}
 
-::: esempio The lift light
+::: esempio SR latch for an indicator
 How is a loop of two NORs connected to the light of the problem?
 
 **The commands.** The button acts as $s$: a brief press takes $q$ to $1$. The floor sensor acts as $r$: when the cabin arrives $q$ returns to $0$. The light is $q$.
@@ -104,7 +104,7 @@ How is a loop of two NORs connected to the light of the problem?
 **The awkward case.** If somebody presses while the cabin is at the floor, $s=r=1$. It pays to decide who wins, for example using $s\land\bar r$ in place of $s$: with the cabin present the button is ignored.
 :::
 
-::: esempio The frequency of a small circuit
+::: esempio Maximum frequency of a circuit
 A register answers in $30$ ps and wants the input ready $20$ ps before the edge. Between two registers is a $32$-bit ripple adder, with $10$ ps gates. At what frequency can it work? And with a tournament adder?
 
 **As a chain.** The depth is $2\cdot32+1=65$ gates, that is $650$ ps. $T\ge30+650+20=700$ ps, and $f\le1.43$ GHz.
@@ -152,21 +152,21 @@ With $s=r=0$ the output depends on what happened before: $1$ after switching on,
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the output changes when the input changes
+::: errore Immediate change of the output
 In a flip-flop the input can do anything between two edges, and the output stays still. Whoever reads a program for circuits as a list of instructions executed in order almost always goes wrong on this point: the updates happen all together.
 :::
 
-::: errore Raising the frequency to go faster
+::: errore Frequency beyond the delay limit
 If the period goes below $t_q+t_p+t_s$ some registers read provisional values, and the results become wrong in an unpredictable way. With heat the gates slow down, and a circuit at the limit works in the morning and goes wrong in the afternoon.
 :::
 
-::: errore Forgetting the initial state
+::: errore Undefined initial state
 When power comes on every loop falls to a random side. A circuit with memory needs a signal that takes it to a known state, and without that signal a successful test says little.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following the commands [base]
+::: esercizio Evolution of an SR latch [base]
 A loop of NORs starts with $q=0$. The commands $(s,r)$ are in order $(0,0)$, $(1,0)$, $(0,0)$, $(0,1)$, $(1,0)$, $(0,0)$. Write $q$ after each.
 >>> soluzione
 **The rule.** $(1,0)$ switches on, $(0,1)$ switches off, $(0,0)$ keeps.
@@ -174,7 +174,7 @@ A loop of NORs starts with $q=0$. The commands $(s,r)$ are in order $(0,0)$, $(1
 **The values.** $0,1,1,0,1,1$.
 :::
 
-::: esercizio Eight wires, one wire [base]
+::: esercizio Serial transmission of a byte [base]
 A shift register of $8$ flip-flops sends a byte on a single wire. The clock runs at $1$ MHz. How long does sending take? How many bytes per second pass?
 >>> soluzione
 **The duration.** One bit per tick, one tick every microsecond: $8$ microseconds.
@@ -182,7 +182,7 @@ A shift register of $8$ flip-flops sends a byte on a single wire. The clock runs
 **The rate.** $10^6/8=125\,000$ bytes per second.
 :::
 
-::: esercizio Halving the clock [medio]
+::: esercizio Frequency divider [medio]
 A flip-flop has its input connected to its own negated output, $d=\bar q$. What does $q$ do over time? What do we get by putting three in cascade, each with its clock taken from the output of the previous one?
 >>> soluzione
 **One.** At every edge $q$ flips: $0,1,0,1,\dots$ The period of $q$ is twice that of the clock, hence the frequency is half.
@@ -190,7 +190,7 @@ A flip-flop has its input connected to its own negated output, $d=\bar q$. What 
 **Three.** Each halves again: $f/2$, $f/4$, $f/8$. A $32\,768$ Hz quartz followed by fifteen of these flip-flops gives one tick per second, because $2^{15}=32\,768$: it is the heart of a wristwatch.
 :::
 
-::: esercizio Splitting a path [medio]
+::: esercizio Division of a path into stages [medio]
 Between two registers there are $800$ ps of gates. The register costs $50$ ps in all between delay and advance. What is the maximum frequency? And inserting registers so as to divide the gates into four stretches of $200$ ps? How long does a datum take to reach the end in the two cases?
 >>> soluzione
 **One stretch.** $T=850$ ps, $f\approx1.18$ GHz.
@@ -200,7 +200,7 @@ Between two registers there are $800$ ps of gates. The register costs $50$ ps in
 **The single datum.** It takes $850$ ps in the first case and $4\cdot250=1000$ ps in the second. The results per second increase, and each travels a little longer.
 :::
 
-::: esercizio A line that bites its own tail [avanzato]
+::: esercizio Linear-feedback shift register [avanzato]
 Three flip-flops in a line $q_2,q_1,q_0$ move on at every tick: $q_0$ takes $q_1$, $q_1$ takes $q_2$, and $q_2$ takes $q_1\oplus q_0$. Start from $001$ and write the following states. How many ticks pass before returning to the beginning? Which state is excluded, and why?
 >>> soluzione
 **The steps.** $001\to100\to010\to101\to110\to111\to011\to001$.
@@ -212,21 +212,21 @@ Three flip-flops in a line $q_2,q_1,q_0$ move on at every tick: $q_0$ takes $q_1
 
 ## Did you get it? {#domande}
 
-::: domanda The mark of memory
+::: domanda Recognition of a sequential circuit
 With the same inputs a circuit gives sometimes $0$ and sometimes $1$, always in a predictable way. What can be said?
 (x) It contains a loop, and keeps something of the past. | Without loops the output depends on the present inputs alone.
 ( ) A gate is broken. | A fault would be less predictable, and memory explains everything.
 ( ) It has more than one output. | The number of outputs leaves the question open.
 :::
 
-::: domanda The role of the clock
+::: domanda Function of the clock signal
 Why do almost all the memories in a processor change on the same edge?
 (x) Because in this way everybody reads values already still, produced by the previous step. | The provisional values die out between one edge and the next.
 ( ) To use less energy. | The clock is among the largest items of consumption.
 ( ) Because transistors can change only on schedule. | They change as soon as their control changes.
 :::
 
-::: domanda Shortening a path
+::: domanda Optimisation off the critical path
 The speed of an adder that is **not** on the longest path is doubled. By how much can the clock frequency rise?
 ( ) By half the gain. | Improvements off the critical path leave the period as it is.
 ( ) By a factor of two. | It would happen if the whole circuit were that adder.

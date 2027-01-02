@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dove finisce la tazza
+::: problema Rilevazione dei contorni
 In una fotografia riconosci subito il contorno di una tazza. Per il calcolatore la fotografia è una tabella di toni, uno per quadretto. Quali conti, fatti sui toni, dicono dove finisce la tazza e comincia il tavolo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un quadrato pieno
+::: previsione Risposta di un filtro a un quadrato
 Al centro del foglio c'è un quadrato tutto bianco su fondo nero. Il filtro ha una colonna di pesi negativi a sinistra, zeri al centro, una colonna di pesi positivi a destra. Dove la mappa è diversa da zero?
 ( ) Su tutto il quadrato.
 ( ) Lungo i quattro lati.
@@ -79,7 +79,7 @@ Questa proprietà si chiama **equivarianza** per traslazioni: ciò che un filtro
 
 **Filtri famosi.** Nove pesi uguali a $\tfrac19$ fanno la media dei vicini e sfumano l'immagine. Il filtro con $8$ al centro e $-1$ attorno risponde a ogni variazione, in qualunque direzione. Quello dell'esperimento prende il nome di Irwin Sobel. In tutti e due i cercatori di bordi la somma dei pesi è zero: su un tono uniforme tacciono.
 
-::: approfondimento Perché si chiama convoluzione
+::: approfondimento Convoluzione e correlazione incrociata
 In matematica la convoluzione di due funzioni scorre una delle due **rovesciata**: $(f*g)(t)=\sum_sf(s)\,g(t-s)$. È la somma che dà la distribuzione di due dadi, o il suono di una voce in una stanza con l'eco. Le reti saltano il rovesciamento, che sarebbe inutile: i pesi si imparano, e un filtro rovesciato è un altro filtro. A rigore il loro conto si chiama correlazione incrociata. Il nome più bello è rimasto.
 :::
 
@@ -101,7 +101,7 @@ Quindi equivale a due passaggi: prima la differenza fra destra e sinistra, poi u
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una posizione a mano
+::: esempio Calcolo in una singola posizione
 La finestra copre i toni $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, riga per riga. Quanto risponde il filtro dei bordi verticali?
 
 **I prodotti.** Conta la colonna destra: $1\cdot1+2\cdot1+1\cdot1=4$. La colonna sinistra dà zero e quella centrale ha pesi nulli.
@@ -109,7 +109,7 @@ La finestra copre i toni $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, riga per riga. Quanto 
 **La lettura.** È la risposta massima possibile con toni fra $0$ e $1$. Il quadretto diverso al centro in basso è invisibile a questo filtro.
 :::
 
-::: esempio Quattro misure
+::: esempio Dimensioni della mappa di uscita
 Un'immagine ha lato $28$. Quanto è larga la mappa con $k=5$ senza cornice? Con $k=5$ e $p=2$? Con $k=3$, $p=1$ e $s=2$? Con $k=28$?
 
 **I conti.** $28-5+1=24$; $28+4-5+1=28$; $\lfloor\tfrac{28+2-3}2\rfloor+1=13+1=14$; $28-28+1=1$.
@@ -117,7 +117,7 @@ Un'immagine ha lato $28$. Quanto è larga la mappa con $k=5$ senza cornice? Con 
 **La lettura.** L'ultimo caso è un neurone qualunque: guarda tutta l'immagine una volta sola. Uno strato denso è un filtro grande quanto il foglio.
 :::
 
-::: esempio Trentadue filtri a colori
+::: esempio Pesi di uno strato con tre canali
 Il primo strato di una rete legge immagini $64\times64$ a tre canali con $32$ filtri $5\times5$ e cornice $2$. Quanti pesi ha? Quante moltiplicazioni fa?
 
 **I pesi.** Ogni filtro ne ha $5\cdot5\cdot3+1=76$; in tutto $32\cdot76=2432$.
@@ -175,21 +175,21 @@ L'asta della lettera F accende la prima colonna della mappa dei bordi verticali.
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere le misure della mappa e il numero delle mappe
+::: errore Lato delle mappe e numero delle mappe
 Il lato della mappa dipende da filtro, cornice e passo. Quante mappe escono dipende da quanti filtri si sono messi. Il numero dei pesi dipende da filtri e canali, e il lato dell'immagine non c'entra.
 :::
 
-::: errore Dimenticare i canali in entrata
+::: errore Canali di ingresso trascurati
 Un filtro «$3\times3$» sul secondo strato, dopo uno strato di $64$ mappe, ha $3\cdot3\cdot64$ pesi. La profondità del filtro è sempre quella di ciò che riceve.
 :::
 
-::: errore Fidarsi dei margini
+::: errore Effetti di bordo del riempimento
 La cornice di zeri inventa un fondo nero attorno all'immagine. Vicino ai margini il filtro vede un bordo che nella scena manca, e la mappa mente per una striscia larga quanto la cornice.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quanto è grande la mappa [base]
+::: esercizio Mappa di un'immagine rettangolare [base]
 Un'immagine è $100\times60$. Trova le misure della mappa con un filtro $7\times7$ senza cornice, e con lo stesso filtro, cornice $3$ e passo $2$.
 >>> soluzione
 **Senza cornice.** $94\times54$.
@@ -197,7 +197,7 @@ Un'immagine è $100\times60$. Trova le misure della mappa con un filtro $7\times
 **Con cornice e passo.** $\lfloor\tfrac{100+6-7}2\rfloor+1=49+1=50$ e $\lfloor\tfrac{60+6-7}2\rfloor+1=29+1=30$: $50\times30$.
 :::
 
-::: esercizio Un filtro su misura [base]
+::: esercizio Filtro per punti isolati [base]
 Scrivi un filtro $3\times3$ che dia la risposta massima su un punto bianco isolato e zero su ogni tono uniforme. Quanto risponde al centro di una riga bianca orizzontale larga un quadretto?
 >>> soluzione
 **Il filtro.** $8$ al centro e $-1$ negli altri otto fori: la somma è zero.
@@ -205,7 +205,7 @@ Scrivi un filtro $3\times3$ che dia la risposta massima su un punto bianco isola
 **Sulla riga.** Il centro e i due vicini laterali sono bianchi: $8-1-1=6$. Sul punto isolato risponde $8$.
 :::
 
-::: esercizio Due filtri in fila [medio]
+::: esercizio Composizione di due filtri [medio]
 Applichi il filtro $(1,1)$, largo due, e poi di nuovo $(1,1)$ a una riga di toni. Quale filtro unico fa lo stesso lavoro? E tre volte? Che cosa succede ripetendo molte volte?
 >>> soluzione
 **Due volte.** $(x_c+x_{c+1})+(x_{c+1}+x_{c+2})$: il filtro è $(1,2,1)$.
@@ -215,7 +215,7 @@ Applichi il filtro $(1,1)$, largo due, e poi di nuovo $(1,1)$ a una riga di toni
 **Molte volte.** I coefficienti binomiali, divisi per la loro somma, si avvicinano a una campana: sfumare tante volte equivale a sfumare con una gaussiana.
 :::
 
-::: esercizio Il filtro come matrice [medio]
+::: esercizio Convoluzione come matrice di Toeplitz [medio]
 Su una riga di cinque toni il filtro $(a,b,c)$ senza cornice dà tre uscite. Scrivi la matrice $3\times5$ che fa lo stesso conto. Quanti pesi diversi contiene, e quanti ne avrebbe uno strato denso?
 >>> soluzione
 **La matrice.** Le righe sono $(a,b,c,0,0)$, $(0,a,b,c,0)$, $(0,0,a,b,c)$.
@@ -225,7 +225,7 @@ Su una riga di cinque toni il filtro $(a,b,c)$ senza cornice dà tre uscite. Scr
 **La lettura.** Un filtro è uno strato denso con due regole in più: molti pesi sono fissati a zero, e gli altri sono obbligati a essere uguali.
 :::
 
-::: esercizio Leggere la direzione [avanzato]
+::: esercizio Direzione del gradiente di luminosità [avanzato]
 Un tono cresce lentamente: $I(x,y)=\alpha x+\beta y$, con $x$ verso destra e $y$ verso il basso. Quanto rispondono i filtri dei bordi verticali e orizzontali? Come ricavi dai due numeri la direzione e la rapidità della crescita?
 >>> soluzione
 **Il primo filtro.** Su ogni riga la differenza fra destra e sinistra è $2\alpha$; con i pesi $1,2,1$ si ottiene $8\alpha$, e la parte in $y$ si annulla.
@@ -237,21 +237,21 @@ Un tono cresce lentamente: $I(x,y)=\alpha x+\beta y$, con $x$ verso destra e $y$
 
 ## Hai capito? {#domande}
 
-::: domanda Una mappa tutta nera
+::: domanda Risposta nulla su una regione uniforme
 Un filtro dà zero in tutti i punti di una parete dipinta di grigio uniforme. Che cosa si può concludere?
 (x) La somma dei suoi pesi è zero. | Su un tono costante la risposta è il tono per la somma dei pesi.
 ( ) Tutti i suoi pesi sono nulli. | Basta che si compensino, come nei cercatori di bordi.
 ( ) La parete è troppo grande per il filtro. | Il filtro guarda solo la sua finestra, qualunque sia la parete.
 :::
 
-::: domanda Un'immagine più grande
+::: domanda Parametri e dimensioni dell'immagine
 Lo stesso strato di filtri viene usato su immagini di lato doppio. Che cosa cambia?
 ( ) Il numero dei pesi, che diventa quattro volte più grande. | Accadrebbe con uno strato denso.
 ( ) Nulla. | Le mappe raddoppiano il lato, e i conti diventano circa quattro volte tanti.
 (x) Il numero dei conti e le misure delle mappe. | I pesi restano gli stessi: scorrono su più posti.
 :::
 
-::: domanda Pesi negativi
+::: domanda Funzione dei pesi negativi
 Perché un cercatore di bordi ha bisogno di pesi negativi?
 ( ) Per rendere più scura l'immagine. | Conta la differenza fra due zone, il tono medio della mappa è una conseguenza.
 (x) Per confrontare: sommare da un lato e togliere dall'altro. | Con pesi tutti positivi risponderebbe anche a una zona chiara e uniforme.

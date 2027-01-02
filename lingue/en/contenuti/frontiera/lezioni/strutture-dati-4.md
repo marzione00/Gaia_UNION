@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The next patient
+::: problema Priority queue in an emergency department
 In an emergency department people arrive with different urgencies. At every moment we need to know who is the **most urgent**, and only that one: the order of the others will still change. A sorted list would do too much work, any old list too little. Is there a structure that keeps just enough order?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where the maximum can be
+::: previsione Position of the maximum in a heap
 In a heap with the **minimum** on top there are $15$ different numbers, on four full levels. In how many places can the largest number be?
 ( ) In one only, the last.
 ( ) In fourteen: anywhere except on top.
@@ -90,7 +90,7 @@ The four questions and their structures:
 | who has gone unused the longest? | hash table and double list | $1$ on average |
 | which words begin like this? | prefix tree | the length of the prefix |
 
-::: approfondimento A function that almost never grows
+::: approfondimento Inverse Ackermann function
 The idea of groups connected to the root dates from $1964$, by Bernard Galler and Michael Fischer. Programmers soon added the two devices, because they worked very well, without knowing how well. It took eleven years. In $1975$ Robert Tarjan proved that the average cost of an operation grows like the inverse of the Ackermann function: a function worth at most $4$ for any number of objects that could ever be put in a computer, and which nevertheless tends to infinity. It looked like a defect of the proof, and some tried to lower it to a constant. In $1989$ it was proved impossible: no structure can do better. A ten-line program hides one of the slowest functions in mathematics.
 :::
 
@@ -104,7 +104,7 @@ The idea of groups connected to the root dates from $1964$, by Bernard Galler an
 
 ## Worked examples {#esempi}
 
-::: esempio The last hundred pages
+::: esempio LRU cache in constant time
 A program keeps in memory the last $100$ pages seen. When a new one is needed and there is no room left, we throw away the one **unused for the longest time**. How is it done in a fixed number of steps?
 
 **The list.** The pages lie in a list with arrows both ways: at the head the last used, at the tail the oldest. Removing a node whose address is known changes two arrows, and so does putting it back at the head.
@@ -114,7 +114,7 @@ A program keeps in memory the last $100$ pages seen. When a new one is needed an
 **Together.** The list alone would know whom to throw away and would waste time searching; the table alone the opposite. United, they do both. Almost all made-to-measure structures are two simple structures that cover each other's defects.
 :::
 
-::: esempio Completing while one types
+::: esempio Prefix tree
 A phone must suggest the words that begin with "ma" among two hundred thousand. What changes if the words are put in a tree in which every arrow is a letter?
 
 **The descent.** From the root we follow `m`, then `a`: two steps. All the words looked for are under that node.
@@ -187,21 +187,21 @@ Ninety rooms, eighty-nine walls knocked down: the maze is a tree, and between tw
 
 ## Common mistakes {#errori}
 
-::: errore Reading a heap as a sorted list
+::: errore Heap read as a sorted list
 $[1,5,2,9,6,3]$ is a heap, and the third element is smaller than the second. Only the first place is guaranteed. To have everything in order the minimum must be removed $n$ times.
 :::
 
-::: errore Using the wrong heap for the podium
+::: errore Wrong heap for the largest values
 To keep the ten **largest** we need a heap with the **minimum** on top: it is the tenth on the podium, the one to beat and to send away.
 :::
 
-::: errore Wanting to split the groups
+::: errore Splitting of groups with union-find
 Union-find can only merge. If links can also be broken another structure is needed, much more complicated. Before choosing it we check whether it is enough to read the events backwards: a break seen in reverse is a union.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Heap or not [base]
+::: esercizio Recognition of a heap [base]
 Which of these rows are heaps with the minimum on top: $[2,4,3,7,5,9]$; $[2,6,3,7,5,9]$; $[1,1,1]$? Where are the children of place $2$ in the first?
 >>> soluzione
 **The first.** $2\le4,3$; $4\le7,5$; $3\le9$: yes.
@@ -211,7 +211,7 @@ Which of these rows are heaps with the minimum on top: $[2,4,3,7,5,9]$; $[2,6,3,
 **The children.** Places $5$ and $6$: only the first exists, with $9$.
 :::
 
-::: esercizio How many groups [base]
+::: esercizio Components of a network of links [base]
 Eight people, and the links $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. How many groups remain? Which link was useless? How many more are needed, at least, to unite everybody?
 >>> soluzione
 **The groups.** $\{A,B,C,D\}$, $\{E,F,G\}$, $\{H\}$: three.
@@ -221,7 +221,7 @@ Eight people, and the links $AB$, $CD$, $BC$, $EF$, $AD$, $GF$. How many groups 
 **Needed.** Two: every union removes a group.
 :::
 
-::: esercizio Three places in memory [medio]
+::: esercizio LRU policy with three slots [medio]
 A memory holds $3$ pages and throws away the one unused for the longest time. The requests $A,B,C,A,D,B,A,C$ arrive. How many pages must be reloaded? And with four places?
 >>> soluzione
 **With three.** $A,B,C$ loaded: $3$. $A$ present. $D$ throws out $B$: $4$. $B$ throws out $C$: $5$. $A$ present. $C$ throws out $D$: $6$. Six loadings.
@@ -231,7 +231,7 @@ A memory holds $3$ pages and throws away the one unused for the longest time. Th
 **Remark.** With this rule one more place never makes things worse. The three most recent pages are always among the four most recent.
 :::
 
-::: esercizio The median of a stream [medio]
+::: esercizio Median of a data stream [medio]
 The numbers arrive one at a time and at every arrival we want the median. Describe a method with two heaps, one with the maximum on top and one with the minimum. Follow it on $5,2,9,4,7$.
 >>> soluzione
 **The idea.** The lower half in a heap with the maximum on top, the upper half in one with the minimum. The sizes differ by at most one: if they get out of balance, the top of the larger moves to the other.
@@ -241,7 +241,7 @@ The numbers arrive one at a time and at every arrival we want the median. Descri
 **The cost.** At most a fixed number of heap operations for every arrival, about $\log_2n$ each; reading the median is immediate.
 :::
 
-::: esercizio A heap in linear time [avanzato]
+::: esercizio Linear-time heap construction [avanzato]
 We start from any array of $n$ elements and, from place $\lfloor\tfrac n2\rfloor-1$ down to $0$, make every element **sink**. Why is it a heap at the end? Prove that the exchanges are fewer than $n$. How many can they be, instead, inserting the elements one at a time?
 >>> soluzione
 **It is a heap.** Invariant: after treating place $k$, every place $\ge k$ respects the rule with its children. The places from the middle on have no children. When $k$ is treated the two branches below are already heaps, and the sinking repairs the only missing relation.
@@ -257,21 +257,21 @@ Almost all the nodes are at the bottom, and sink little. For any $n$ the sum of 
 
 ## Did you get it? {#domande}
 
-::: domanda The second smallest
+::: domanda Position of the second minimum
 In a heap with the minimum on top and different numbers, where is the second smallest?
 (x) At place $1$ or at place $2$. | Its parent is smaller than it, and only the top is smaller.
 ( ) At place $1$, always. | It can also be the other child of the top.
 ( ) Anywhere except on top. | Lower down it would have at least two smaller ancestors.
 :::
 
-::: domanda Friends of friends
+::: domanda Choice of the structure for the links
 Millions of friendships are read, one at a time, and at times it is asked whether two people are connected by a chain. Which structure pays?
 ( ) A heap with the people in order of arrival. | The order of arrival is foreign to the question.
 (x) Union-find. | Every friendship merges, every question compares two roots.
 ( ) A visit of the graph at every question. | It works, and rereads a large part of the graph every time.
 :::
 
-::: domanda Why two structures together
+::: domanda Combination of table and list
 In the memory of the last pages, what happens if we remove the hash table and keep the list?
 ( ) The order of use is lost. | The order is precisely what the list keeps.
 (x) To know whether a page is present we go through the list. | The rule stays right, the time grows with the number of pages.

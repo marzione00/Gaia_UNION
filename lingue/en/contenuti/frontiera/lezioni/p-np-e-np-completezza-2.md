@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Cameras, invitations, friendships
+::: problema Three equivalent graph problems
 A museum has rooms connected by corridors. **First**: put as few cameras as possible in the rooms, so that every corridor has one at one end. **Second**: invite to dinner as many people as possible, without any two of them being at odds. **Third**: find the largest group of friends who all know one another. Three different offices have been working on this for months. One day one of them finds a fast method. Should the other two close down, or celebrate?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Who is left out
+::: previsione Complement of an independent set
 In a graph choose a group of nodes in which **no** pair is connected. What can be said of the nodes left out?
 ( ) They are all connected to one another.
 ( ) There are no edges among them either.
@@ -85,7 +85,7 @@ $$\parte{p}{P}\subseteq\parte{n}{NP},\qquad\parte{c}{\text{NP-complete}}\subsete
 
 The third line is the practical recipe: to add a problem to the list **one** reduction is enough, from a problem already there. The first of the list, though, must be conquered without help, and is the subject of the [next lesson](unit:p-np-e-np-completezza-3).
 
-::: approfondimento A drawing in a book of 1979
+::: approfondimento Karp's list and the Garey-Johnson book
 In $1972$ Richard Karp took Cook's result on formulas and showed, with a chain of reductions, that twenty-one famous problems, the knapsack, the cover, the tours, the colouring, were all NP-complete. Problems studied by communities that did not talk to one another turned out to be the same one. In $1979$ Michael Garey and David Johnson gathered more than three hundred cases in a book that has a cartoon in its first pages: an employee tells the boss that a fast algorithm has escaped both him and the whole queue of celebrities behind him. It is exactly the practical value of a proof of NP-completeness: it says where to stop searching. Today the known problems on the list are thousands.
 :::
 
@@ -101,7 +101,7 @@ In $1972$ Richard Karp took Cook's result on formulas and showed, with a chain o
 
 ## Worked examples {#esempi}
 
-::: esempio From the cameras to the invitations
+::: esempio Vertex cover and independent set
 The museum has $7$ rooms and we ask whether $3$ cameras are enough.
 
 **The translation.** Same graph, threshold $7-3=4$: are there $4$ rooms no two of which have a direct corridor?
@@ -111,7 +111,7 @@ The museum has $7$ rooms and we ask whether $3$ cameras are enough.
 **The cost.** We copy the graph and do a subtraction. The two offices of the museum can celebrate together.
 :::
 
-::: esempio Dividing an inheritance
+::: esempio Partition problem
 **Partition**: can some numbers be divided into two groups with the same sum? It reduces to the [fixed sum](unit:p-np-e-np-completezza-1).
 
 **The translation.** If the total $s$ is even, the same numbers and target $\tfrac s2$. If it is odd, we produce a question whose answer is no, for example numbers $\{2\}$ and target $1$.
@@ -165,21 +165,21 @@ The first two numbers of every triple add up to the number of nodes: it is the f
 
 ## Common mistakes {#errori}
 
-::: errore Reducing from the new problem to the hard one
+::: errore Wrong direction of a reduction
 It shows that the new one is at most as hard as the other. To say that it is **at least** as hard the arrow starts from the known NP-complete problem and arrives at the new one.
 :::
 
-::: errore Forgetting half of the double arrow
+::: errore Equivalence proved in one direction only
 Turning solutions into solutions is half the work. We must also show that, when the translated question has answer yes, the starting one had it too.
 :::
 
-::: errore Believing that the three faces are approximated equally well
+::: errore Approximability of equivalent problems
 A cover at most **twice** as large as the best is found at once. For independent sets no such guarantee is possible, if $P\ne NP$. With $100$ nodes, covers of $49$ and of $98$ leave out $51$ and $2$ nodes: a factor of two has become twenty-five.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The three answers on a cycle [base]
+::: esercizio Three parameters of a cycle [base]
 In a cycle of $5$ nodes find the size of the largest independent set, of the smallest cover, of the largest clique. And in a cycle of $6$?
 >>> soluzione
 **Five.** Independent: $2$. Cover: $5-2=3$. Clique: $2$, an edge.
@@ -187,7 +187,7 @@ In a cycle of $5$ nodes find the size of the largest independent set, of the sma
 **Six.** Every other node: $3$. Cover $3$. Clique $2$.
 :::
 
-::: esercizio The right direction [base]
+::: esercizio Use of a known NP-complete problem [base]
 You know that $X$ is NP-complete. Which statement proves that $Y$ is NP-hard: $X\le_pY$ or $Y\le_pX$? And which follows from the mere fact that $Y\in NP$?
 >>> soluzione
 **NP-hard.** $X\le_pY$: whoever solves $Y$ solves $X$, and hence all of NP.
@@ -195,7 +195,7 @@ You know that $X$ is NP-complete. Which statement proves that $Y$ is NP-hard: $X
 **From merely being in NP.** $Y\le_pX$, because every problem of NP reduces to an NP-complete problem.
 :::
 
-::: esercizio From the clique to a subgraph [medio]
+::: esercizio Subgraph isomorphism [medio]
 **Subgraph**: given two graphs $G$ and $M$, is there a copy of $M$ inside $G$ (different nodes, with at least the edges of $M$)? Prove that it is NP-complete, knowing that clique is.
 >>> soluzione
 **In NP.** Certificate: to which node of $G$ each node of $M$ corresponds. We check the edges.
@@ -205,7 +205,7 @@ You know that $X$ is NP-complete. Which statement proves that $Y$ is NP-hard: $X
 **The double arrow.** A copy of $M$ in $G$ is a clique of $k$ nodes, and vice versa.
 :::
 
-::: esercizio Twice as much, effortlessly [medio]
+::: esercizio Vertex cover within factor two [medio]
 While an uncovered edge remains, take **both** its ends. Prove that the cover obtained has at most twice as many nodes as the best.
 >>> soluzione
 **The chosen edges.** Two edges chosen at different moments have no ends in common: the second was uncovered. Let them be $m$: the cover has $2m$ nodes.
@@ -215,7 +215,7 @@ While an uncovered edge remains, take **both** its ends. Prove that the cover ob
 **The ratio.** $2m\le2\cdot OPT$. $\square$
 :::
 
-::: esercizio From the fixed sum to partition [avanzato]
+::: esercizio Reduction from subset sum to partition [avanzato]
 Reduce the fixed sum (positive numbers $a_1,\dots,a_n$, target $T$, total $s\ge T$) to partition, adding two numbers. Prove the double arrow.
 >>> soluzione
 **The two numbers.** $u=2s-T$ and $v=s+T$. The new total is $s+2s-T+s+T=4s$: every group must make $2s$.
@@ -227,21 +227,21 @@ Reduce the fixed sum (positive numbers $a_1,\dots,a_n$, target $T$, total $s\ge 
 
 ## Did you get it? {#domande}
 
-::: domanda The museum and the dinner
+::: domanda Consequences of a polynomial algorithm
 Someone finds a polynomial algorithm for the cover of a graph. What follows?
 ( ) That undecidable problems become decidable. | They stay out: NP contains only decidable problems.
 ( ) That independent set is fast too, and nothing else. | Cover is NP-complete: much more follows.
 (x) That every problem of NP is in P. | Each one reduces to cover.
 :::
 
-::: domanda What is asked of the translation
+::: domanda Requirements of a polynomial reduction
 Which conditions must $f$ respect for $A\le_pB$?
 (x) To preserve the answer in both directions and be computed in polynomial time. | They are the two parts of the definition.
 ( ) To turn only the yes into yes. | The no must become no as well.
 ( ) To be invertible. | It can send different questions to the same one.
 :::
 
-::: domanda What knowing it is NP-complete is for
+::: domanda Practical use of NP-completeness
 Your boss asks you for a fast and exact method for a problem, and you prove that it is NP-complete. What have you told them?
 ( ) That every concrete case of the problem is intractable. | Many real cases are solved well.
 ( ) That the method is impossible. | Nobody has proved it: it depends on P and NP.

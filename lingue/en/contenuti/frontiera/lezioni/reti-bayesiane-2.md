@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Handsome actors without talent
+::: problema Correlation produced by a selection
 Among famous actors, the very handsome ones seem to act worse. Do beauty and talent exclude each other? In the population, as far as we know, they have no tie. Yet among the famous the tie is there, and it is negative. Where does it come from?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two taps together
+::: previsione Dependence between causes with a common effect
 In the garden, does knowing whether the sprinkler was on say something about the **road**? There are two paths: one goes through the grass, where two arrows collide; the other goes up to the clouds and down through the rain. You know the sky, and see the wet grass. Then…
 ( ) no information passes: the sky closes everything.
 (x) it passes through the grass, which is now open.
@@ -83,7 +83,7 @@ The converse holds almost always: if a path is open, for almost all choices of t
 
 **Choosing what to hold fixed.** To compare as in an experiment we hold the common source fixed. Holding fixed the point of a collision does the opposite harm: it creates a tie that was not there.
 
-::: approfondimento The hospital paradox
+::: approfondimento Berkson's paradox
 In $1946$ the doctor and statistician Joseph Berkson observed that, among **hospital patients**, two unrelated diseases appear related. One enters hospital for one or for the other, so whoever is inside without the first is more likely to have the second. Every study made only on those who have passed through a filter runs the same risk: the people hired by a company, the articles published, those who answer a survey. The criterion for reading the independences on the map arrived forty years later, with Judea Pearl, Dan Geiger and Thomas Verma.
 :::
 
@@ -99,7 +99,7 @@ The general law is obtained by composing these three cases along the paths; the 
 
 ## Worked examples {#esempi}
 
-::: esempio Sprinkler and road
+::: esempio Paths between sprinkler and road
 In the network $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, which nodes separate $I$ from $S$?
 
 **The paths.** $I\,E\,P\,S$, with a collision at $E$; $I\,N\,P\,S$, with a source at $N$ and a chain at $P$.
@@ -109,7 +109,7 @@ In the network $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, which nodes s
 **If the grass is seen** the first opens, and we need $P$: it lies on both paths.
 :::
 
-::: esempio Fame, beauty, talent
+::: esempio Dependence conditional on fame
 Beauty and talent are independent, each present in $10\%$ of people. One becomes famous by having at least one of the two. How many famous handsome people have talent? And among the famous who are not handsome?
 
 **The famous.** $0.1+0.1-0.01=19\%$. Among them talent is at $\tfrac{0.10}{0.19}\approx 53\%$.
@@ -119,7 +119,7 @@ Beauty and talent are independent, each present in $10\%$ of people. One becomes
 **The reading.** Fame is the point of the collision. Whoever looks only at the famous has already opened the tap.
 :::
 
-::: esempio Predicting with few measurements
+::: esempio Markov blanket
 You want to predict whether it rained and may question all the other nodes of the garden. Which are really needed?
 
 **The blanket of $P$.** Parent $N$, children $E$ and $S$, other parent of $E$: $I$. Here they are all.
@@ -170,21 +170,21 @@ No probability appears in the program. The independences are all in the drawing,
 
 ## Common mistakes {#errori}
 
-::: errore Believing that knowing more always separates
+::: errore Separation attributed to every conditioning
 One more node may close one path and open another. Adding columns to a model “to be safe” may create the tie we wanted to avoid.
 :::
 
-::: errore Forgetting the descendants
+::: errore Descendants of a collider
 To open a collision an indirect clue is enough: a phone call from the neighbour who heard the alarm ties the intruder to the storm, even if you did not hear the alarm yourself.
 :::
 
-::: errore Holding fixed the point of arrival
+::: errore Conditioning on the outcome
 To study whether a diet is good for the heart, comparing only the survivors after ten years holds fixed an effect of the diet and of many other causes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Recognising the pieces [base]
+::: esercizio Recognition of the three elementary patterns [base]
 For every triple say which piece it is, and whether knowing the middle node opens or closes: smoking, tar in the lungs, tumour; heat, ice creams sold and drownings (heat in the middle); identical twin A, gene, twin B; no petrol, car stopped, flat battery.
 >>> soluzione
 **The first three.** Chain, closes. Common source, closes. Common source, closes.
@@ -192,7 +192,7 @@ For every triple say which piece it is, and whether knowing the middle node open
 **The last.** Collision, opens: if the car is stopped and there is petrol, the battery becomes suspect.
 :::
 
-::: esercizio Reading a map [base]
+::: esercizio Independences read from a network [base]
 $A\to B\to D$, $A\to C\to D$, $D\to E$. Are $B$ and $C$ independent knowing nothing? Given $A$? Given $A$ and $E$?
 >>> soluzione
 **Nothing.** No: the path through $A$ is open.
@@ -202,7 +202,7 @@ $A\to B\to D$, $A\to C\to D$, $D\to E$. Are $B$ and $C$ independent knowing noth
 **Given $A$ and $E$.** No: $E$ descends from $D$ and opens the collision.
 :::
 
-::: esercizio The university filter [medio]
+::: esercizio Negative correlation after a selection [medio]
 Mathematics and literature are independent, each with score $0$ or $1$ in equal parts. A university admits those with a sum of at least $1$. Find, among those admitted, the probability of being good at literature for those good at mathematics and for those who are not. What is the correlation?
 >>> soluzione
 **Those admitted.** $(1,0)$, $(0,1)$, $(1,1)$, one third each.
@@ -212,7 +212,7 @@ Mathematics and literature are independent, each with score $0$ or $1$ in equal 
 **The correlation.** Mean $\tfrac23$ for each, mean product $\tfrac13$: covariance $\tfrac13-\tfrac49=-\tfrac19$, variances $\tfrac29$, correlation $-\tfrac12$.
 :::
 
-::: esercizio Twin maps [medio]
+::: esercizio Equivalent networks [medio]
 Which of these maps on three nodes promise the same independences: $A\to B\to C$; $A\leftarrow B\to C$; $A\to B\leftarrow C$; $A\leftarrow B\leftarrow C$? What should we observe to recognise the different one?
 >>> soluzione
 **The three alike.** First, second and fourth: $A$ and $C$ independent given $B$, tied without it.
@@ -220,7 +220,7 @@ Which of these maps on three nodes promise the same independences: $A\to B\to C$
 **The different one.** The collision: $A$ and $C$ independent on their own, tied given $B$. Observed data are enough, if there are enough of them.
 :::
 
-::: esercizio The blanket is enough [avanzato]
+::: esercizio Sufficiency of the Markov blanket [avanzato]
 Show, using the product of the tables, that the probability of a node $X$ given **all** the others depends only on parents, children and other parents of the children. Why is this precious for drawing one node at a time at random?
 >>> soluzione
 **The product.** $P(x\mid\text{rest})$ is proportional to the product of all the tables, seen as a function of $x$. The tables in which $x$ does not appear are constants and cancel.
@@ -232,21 +232,21 @@ Show, using the product of the tables, that the probability of a node $X$ given 
 
 ## Did you get it? {#domande}
 
-::: domanda Adding a column
+::: domanda Control for a common effect
 You are studying the effect of education on income. You also have the neighbourhood where the person lives **today**, chosen according to income and culture. Do you hold it fixed in the comparison?
 ( ) It makes no difference. | Comparing people from the same neighbourhood changes the answer, and by a lot.
 (x) No: it is an effect of both, and holding it fixed creates an artificial tie. | It is a point of collision.
 ( ) Yes: the more things are held fixed, the better. | It depends on where they are on the map.
 :::
 
-::: domanda The sky closes
+::: domanda Blocking of a path
 You know the sky. Does discovering that the sprinkler was off change your opinion about the rain?
 ( ) Yes, it makes it less probable. | No open path carries that information.
 (x) No, if you have not looked at the grass. | The common source is known and the collision is closed.
 ( ) Yes, it makes it more probable. | It happens without knowing the sky: a sprinkler off suggests clouds.
 :::
 
-::: domanda What is left for the numbers to say
+::: domanda Open path and numerical dependence
 On the map a path between two nodes is open. What can we conclude?
 ( ) That one is the cause of the other. | The path may pass through a common source.
 ( ) That the tie is strong. | The map says whether it may be there, and the tables say how much.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dentro, e ancora dentro ¦ Inside, and inside again
+::: problema Strutture annidate ¦ Nested structures
 Una lista può contenere numeri, e può contenere altre liste: `[1,[2,3],[[4]]]`. Una pagina web ha elementi dentro elementi. Una frase può ospitarne un'altra: «il libro **che mi ha prestato l'amica che abita qui** è finito». Quanto si può scendere? Quanto si vuole. Un [automa finito](unit:automi-3) si perde già con $a^nb^n$, perché dovrebbe contare. Eppure chi scrive un linguaggio di programmazione deve dire con precisione, in poche righe, quali testi sono ben formati. Come si descrive un insieme infinito di parole annidate?
 @ A list can contain numbers, and it can contain other lists: `[1,[2,3],[[4]]]`. A web page has elements inside elements. A sentence can host another: "the book **that the friend who lives here lent me** is finished". How deep can we go? As deep as we like. A [finite automaton](unit:automi-3) already gets lost with $a^nb^n$, because it would have to count. And yet whoever designs a programming language must say precisely, in a few lines, which texts are well formed. How do we describe an infinite set of nested words?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Prendiamo un nome solo, $S$, e due regole: $S\to(\,S\,)\,S$ oppure $S\to\varepsilon$, la parola vuota.
 @ Let us take a single name, $S$, and two rules: $S\to(\,S\,)\,S$ or $S\to\varepsilon$, the empty word.
-::: previsione Quante parole con sei parentesi ¦ How many words with six parentheses
+::: previsione Numero di parole di parentesi bilanciate ¦ Number of balanced parenthesis words
 Partendo da $S$ e applicando le due regole quante volte vuoi, quante parole diverse di **sei** parentesi puoi ottenere?
 @ Starting from $S$ and applying the two rules as many times as you like, how many different words of **six** parentheses can you obtain?
 ( ) Una sola, `((()))`.
@@ -96,7 +96,7 @@ Ogni linguaggio regolare ha una grammatica libera dal contesto. Il contrario è 
 :::
 Per il primo verso si prende un automa deterministico: una variabile per stato, una regola $q\to a\,q'$ per ogni freccia, e $q\to\varepsilon$ per ogni stato finale. Una derivazione ripercorre la lettura dell'automa.
 @ For the first direction we take a deterministic automaton: one variable per state, a rule $q\to a\,q'$ for every arrow, and $q\to\varepsilon$ for every final state. A derivation retraces the reading of the automaton.
-::: approfondimento Quasi quattromila regole, a memoria ¦ Almost four thousand rules, by heart
+::: approfondimento Grammatica di Pāṇini ¦ Pāṇini's grammar
 Verso il quarto secolo avanti Cristo, in India, Pāṇini descrisse il sanscrito con quasi quattromila regole brevissime, da imparare a memoria. Usano sostituzioni, simboli ausiliari, regole che richiamano altre regole. Nel $1956$ Noam Chomsky, studiando le lingue, diede alle grammatiche la forma matematica usata qui e le ordinò per potenza. Nel $1959$ John Backus dovette descrivere un nuovo linguaggio di programmazione e inventò una notazione quasi uguale, che Peter Naur rese più agile l'anno dopo nel rapporto su ALGOL $60$. Da allora quasi ogni linguaggio di programmazione è definito da una grammatica. Nel $1967$ qualcuno propose di chiamarla «forma di Pāṇini e Backus».
 @ Around the fourth century BC, in India, Pāṇini described Sanskrit with almost four thousand very short rules, to be learnt by heart. They use replacements, auxiliary symbols, rules that call other rules. In $1956$ Noam Chomsky, studying languages, gave grammars the mathematical form used here and ordered them by power. In $1959$ John Backus had to describe a new programming language and invented an almost identical notation, which Peter Naur made nimbler the following year in the report on ALGOL $60$. Since then almost every programming language is defined by a grammar. In $1967$ someone proposed calling it "Pāṇini Backus form".
 :::
@@ -114,7 +114,7 @@ Le parole generate da $S\to(S)S\mid\varepsilon$ sono esattamente le file in pari
 @ **Every balanced row is generated.** Induction on the length. The empty row comes from $\varepsilon$. If $w$ is balanced and non-empty, it starts with an open one. Let $w=(x)y$, where the closed one shown is the **first** that brings the count back to zero. Before that point the count stayed at least at one: removing the initial open one, $x$ is balanced. The count starts again from zero, and $y$ is balanced. They are shorter than $w$: they are derived from $S$, so $S\Rightarrow(S)S\Rightarrow^*(x)y$. $\square$
 
 # esempi
-::: esempio Le liste di un file JSON ¦ The lists of a JSON file
+::: esempio Grammatica per liste JSON ¦ Grammar for JSON lists
 Scrivere una grammatica per liste come `[]`, `[n]`, `[n,[n,n]]`, dove $n$ sta per un numero.
 @ Write a grammar for lists such as `[]`, `[n]`, `[n,[n,n]]`, where $n$ stands for a number.
 **I pezzi.** Una lista $L$, il suo contenuto $E$ (almeno un valore), un valore $V$.
@@ -124,7 +124,7 @@ Scrivere una grammatica per liste come `[]`, `[n]`, `[n,[n,n]]`, dove $n$ sta pe
 **Il controllo.** $L\Rightarrow[E]\Rightarrow[V,E]\Rightarrow[n,E]\Rightarrow[n,V]\Rightarrow[n,L]\Rightarrow[n,[E]]\Rightarrow^*[n,[n]]$. La fila `[n,]` è esclusa: dopo la virgola serve $E$, che contiene almeno un valore.
 @ **The check.** $L\Rightarrow[E]\Rightarrow[V,E]\Rightarrow[n,E]\Rightarrow[n,V]\Rightarrow[n,L]\Rightarrow[n,[E]]\Rightarrow^*[n,[n]]$. The row `[n,]` is excluded: after the comma $E$ is needed, which contains at least one value.
 :::
-::: esempio Contare le parole generate ¦ Counting the generated words
+::: esempio Numeri di Catalan ¦ Catalan numbers
 Sia $c_n$ il numero di file in pari con $n$ coppie. La regola $S\to(S)S$ divide le altre $n-1$ coppie fra il primo $S$ e il secondo:
 @ Let $c_n$ be the number of balanced rows with $n$ pairs. The rule $S\to(S)S$ divides the other $n-1$ pairs between the first $S$ and the second:
 $$c_0=1,\qquad c_n=\sum_{k=0}^{n-1}c_k\,c_{n-1-k}.$$
@@ -168,21 +168,21 @@ Le file di otto parentesi sono $14$, e i palindromi lunghi $7$ e $8$ sono $2^4=1
 @ The rows of eight parentheses are $14$, and the palindromes of length $7$ and $8$ are $2^4=16$: half the word decides everything.
 
 # errori
-::: errore Dimenticare l'uscita ¦ Forgetting the way out
+::: errore Regola priva di caso terminale ¦ Rule without a terminal case
 Con la sola regola $S\to(S)$ nessuna derivazione finisce, e il linguaggio è vuoto. Ogni variabile ha bisogno di una strada che porti a soli terminali.
 @ With the single rule $S\to(S)$ no derivation ends, and the language is empty. Every variable needs a road that leads to terminals only.
 :::
-::: errore Confondere la grammatica con il linguaggio ¦ Confusing the grammar with the language
+::: errore Grammatica confusa con il linguaggio ¦ Grammar confused with the language
 $S\to(S)S\mid\varepsilon$ e $S\to SS\mid(S)\mid\varepsilon$ generano le stesse parole con alberi diversi. Il linguaggio è un insieme, la grammatica è un modo di costruirlo, e ce ne sono infiniti.
 @ $S\to(S)S\mid\varepsilon$ and $S\to SS\mid(S)\mid\varepsilon$ generate the same words with different trees. The language is a set, the grammar is a way of building it, and there are infinitely many.
 :::
-::: errore Sostituire due variabili uguali allo stesso modo ¦ Replacing two equal variables in the same way
+::: errore Sostituzione simultanea di variabili uguali ¦ Simultaneous substitution of equal variables
 In $(S)S$ le due $S$ sono indipendenti: la prima può diventare `()` e la seconda $\varepsilon$. Il nome dice quali regole si possono usare, e la scelta si rifà ogni volta.
 @ In $(S)S$ the two $S$ are independent: the first can become `()` and the second $\varepsilon$. The name says which rules can be used, and the choice is made anew each time.
 :::
 
 # esercizi
-::: esercizio Una derivazione completa ¦ A complete derivation [base]
+::: esercizio Derivazione sinistra completa ¦ Complete leftmost derivation [base]
 Ricava `(()())` da $S\to(S)S\mid\varepsilon$, sviluppando sempre la variabile più a sinistra. Quanti passi servono?
 @ Derive `(()())` from $S\to(S)S\mid\varepsilon$, always expanding the leftmost variable. How many steps are needed?
 >>> soluzione
@@ -192,7 +192,7 @@ Ricava `(()())` da $S\to(S)S\mid\varepsilon$, sviluppando sempre la variabile pi
 **Il conto.** Sette. In generale $n$ usi della prima regola, uno per coppia, e $n+1$ della seconda: ogni uso della prima aggiunge una $S$ in più. In tutto $2n+1$.
 @ **The count.** Seven. In general $n$ uses of the first rule, one per pair, and $n+1$ of the second: every use of the first adds one more $S$. In all $2n+1$.
 :::
-::: esercizio Piccole varianti ¦ Small variants [base]
+::: esercizio Grammatiche per varianti di $a^nb^n$ ¦ Grammars for variants of $a^nb^n$ [base]
 Scrivi una grammatica per $\{a^nb^n:n\ge1\}$, una per $\{a^nb^{2n}:n\ge0\}$ e una per $\{a^nb^m:n\ge m\}$.
 @ Write a grammar for $\{a^nb^n:n\ge1\}$, one for $\{a^nb^{2n}:n\ge0\}$ and one for $\{a^nb^m:n\ge m\}$.
 >>> soluzione
@@ -205,7 +205,7 @@ Scrivi una grammatica per $\{a^nb^n:n\ge1\}$, una per $\{a^nb^{2n}:n\ge0\}$ e un
 **Più a che b.** $S\to aS\mid T$, $T\to aTb\mid\varepsilon$: prima le $a$ in più, poi le coppie.
 @ **More a than b.** $S\to aS\mid T$, $T\to aTb\mid\varepsilon$: first the extra $a$, then the pairs.
 :::
-::: esercizio Due tipi di parentesi ¦ Two kinds of parentheses [medio]
+::: esercizio Due tipi di parentesi bilanciate ¦ Two kinds of balanced parentheses [medio]
 Estendi la grammatica alle parentesi tonde e quadre, in modo che `([])[]` vada bene e `([)]` no. Quante parole di quattro simboli genera?
 @ Extend the grammar to round and square brackets, so that `([])[]` is fine and `([)]` is not. How many words of four symbols does it generate?
 >>> soluzione
@@ -215,7 +215,7 @@ Estendi la grammatica alle parentesi tonde e quadre, in modo che `([])[]` vada b
 **Il conto.** Le forme con due coppie sono $c_2=2$, e ogni coppia ha due tipi possibili: $2\cdot2^2=8$.
 @ **The count.** The shapes with two pairs are $c_2=2$, and every pair has two possible kinds: $2\cdot2^2=8$.
 :::
-::: esercizio Dall'automa alla grammatica ¦ From the automaton to the grammar [medio]
+::: esercizio Grammatica da un automa finito ¦ Grammar from a finite automaton [medio]
 Un automa sulle cifre $0$ e $1$ ha gli stati $P$, iniziale e finale, e $D$; leggendo $1$ passa dall'uno all'altro, leggendo $0$ resta. Scrivi la grammatica e ricava $1001$.
 @ An automaton on the digits $0$ and $1$ has the states $P$, initial and final, and $D$; reading $1$ it passes from one to the other, reading $0$ it stays. Write the grammar and derive $1001$.
 >>> soluzione
@@ -225,7 +225,7 @@ Un automa sulle cifre $0$ e $1$ ha gli stati $P$, iniziale e finale, e $D$; legg
 **La derivazione.** $P\Rightarrow1D\Rightarrow10D\Rightarrow100D\Rightarrow1001P\Rightarrow1001$. Sono le parole con un numero pari di $1$, e in ogni riga c'è una sola variabile, in fondo: è lo stato dell'automa.
 @ **The derivation.** $P\Rightarrow1D\Rightarrow10D\Rightarrow100D\Rightarrow1001P\Rightarrow1001$. They are the words with an even number of $1$, and in every line there is a single variable, at the end: it is the state of the automaton.
 :::
-::: esercizio Tante a quante b, in qualunque ordine ¦ As many a as b, in any order [avanzato]
+::: esercizio Parole con lo stesso numero di $a$ e di $b$ ¦ Words with equal numbers of $a$ and $b$ [avanzato]
 Dimostra che $S\to aSbS\mid bSaS\mid\varepsilon$ genera tutte le parole con tante $a$ quante $b$.
 @ Prove that $S\to aSbS\mid bSaS\mid\varepsilon$ generates all the words with as many $a$ as $b$.
 >>> soluzione
@@ -240,7 +240,7 @@ Dimostra che $S\to aSbS\mid bSaS\mid\varepsilon$ genera tutte le parole con tant
 :::
 
 # domande
-::: domanda Che cosa vuol dire libera dal contesto ¦ What context-free means
+::: domanda Significato di libertà dal contesto ¦ Meaning of context-freeness
 Perché queste grammatiche si chiamano libere dal contesto?
 @ Why are these grammars called context-free?
 (x) Perché una variabile si sostituisce senza guardare i simboli vicini. | A sinistra della freccia c'è una variabile sola.
@@ -250,7 +250,7 @@ Perché queste grammatiche si chiamano libere dal contesto?
 ( ) Perché le regole si applicano in un ordine fisso. | L'ordine è libero, e l'albero resta lo stesso.
 @ Because the rules are applied in a fixed order. | The order is free, and the tree stays the same.
 :::
-::: domanda Le regole del doppio cappio ¦ The rules of the double loop
+::: domanda Linguaggio generato da una grammatica ¦ Language generated by a grammar
 $S\to aS\mid Sb\mid\varepsilon$ quale linguaggio genera?
 @ $S\to aS\mid Sb\mid\varepsilon$ generates which language?
 (x) Le parole $a^nb^m$, con $n$ e $m$ qualunque. | Le due regole si usano quante volte si vuole, in modo indipendente.
@@ -260,7 +260,7 @@ $S\to aS\mid Sb\mid\varepsilon$ quale linguaggio genera?
 ( ) Tutte le parole di $a$ e $b$. | Una $b$ si aggiunge soltanto a destra di tutto: $ba$ è irraggiungibile.
 @ All the words of $a$ and $b$. | A $b$ is added only to the right of everything: $ba$ is unreachable.
 :::
-::: domanda A chi serve la pila ¦ Who needs the stack
+::: domanda Controlli che richiedono una pila ¦ Checks that require a stack
 Quale di questi controlli chiede una grammatica, perché un automa finito fallisce?
 @ Which of these checks requires a grammar, because a finite automaton fails?
 (x) Un testo in cui ogni parentesi aperta è chiusa, a qualunque profondità. | Il numero di parentesi aperte può superare qualunque numero di stati.

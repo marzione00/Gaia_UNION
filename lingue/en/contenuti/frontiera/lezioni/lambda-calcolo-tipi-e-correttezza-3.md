@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Stopped at three in the morning
+::: problema Type error at run time
 A program has been checking a hotel's bookings for eleven months. One night it stops: in a branch never taken before, someone had added a guest's **name** to the number of nights. The mistake had been there since the first day, written in plain sight. To find it people had to wait for it to happen. Could it have been discovered **without running** the program?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The shape of "twice"
+::: previsione Type of double application
 $\lambda f\,x.\;f\,(f\,x)$ receives a function and applies it twice. What can be said of $f$, by looking only at the term?
 ( ) That it goes from numbers to numbers.
 (x) That its output has the same shape as its input.
@@ -72,7 +72,7 @@ To **deduce** a type we give an unknown to every piece, write an equation for ev
 
 The second promise has a price. If every term arrives, the [term $Y$](unit:lambda-calcolo-tipi-e-correttezza-2) has no type, and with it free recursion. Real languages add it as a separate ingredient, and give up the guarantee of arriving.
 
-::: approfondimento A program is a proof
+::: approfondimento Curry-Howard correspondence
 Read $A\to B$ as "if $A$ then $B$". The application rule becomes: from "if $A$ then $B$" and from $A$ we deduce $B$, the oldest reasoning in logic. The function rule is: to prove "if $A$ then $B$" assume $A$ and derive $B$. Haskell Curry noticed the likeness in the nineteen-thirties and William Howard completed it in $1969$. A type is a statement, and a program of that type is a proof of it. On this idea proof assistants are built, such as Coq (today Rocq) and Lean, in which verifying a theorem means checking a type. In $1978$ Robin Milner brought type deduction into languages in common use, with a slogan that has remained famous: well-typed programs "cannot go wrong".
 :::
 
@@ -86,7 +86,7 @@ Read $A\to B$ as "if $A$ then $B$". The application rule becomes: from "if $A$ t
 
 ## Worked examples {#esempi}
 
-::: esempio Deducing the type of S by hand
+::: esempio Type inference for $S$
 $S=\lambda x\,y\,z.\;x\;z\;(y\;z)$.
 
 **The unknowns.** $z:a$. Then $y$ receives $z$: $y:a\to b$. Finally $x$ receives $z$ and then $y\;z:b$, so $x:a\to b\to c$.
@@ -171,21 +171,21 @@ The first three types are the most general possible: every concrete use is obtai
 
 ## Common mistakes {#errori}
 
-::: errore Believing that a well-typed program is correct
+::: errore Well-typedness confused with correctness
 Addition and subtraction have the same type, $\text{Num}\to\text{Num}\to\text{Num}$. The type rules out impossible fits; to know that the result is the one wanted we need a [proof](unit:lambda-calcolo-tipi-e-correttezza-4), or at least some tests.
 :::
 
-::: errore Believing that a rejected program is always wrong
+::: errore Harmless programs rejected
 `(1 if True else "hello") + 2` would always give $3$, and is rejected all the same. The check looks at the shapes and ignores which branch is taken: by Rice's theorem, a check that accepts **all** the harmless programs is impossible.
 :::
 
-::: errore Grouping the arrows to the left
+::: errore Arrows associated to the left
 $A\to B\to C$ receives an $A$ and then a $B$. $(A\to B)\to C$ receives a **function**. The arrow groups to the right, application to the left, and so they agree.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading and assigning [base]
+::: esercizio Most general type of three terms [base]
 Find the most general type of: (a) $\lambda x\,y.\,x$; (b) $\lambda x\,y.\,y$; (c) $\lambda x.\,\text{succ}\,(\text{succ}\;x)$.
 >>> soluzione
 **(a)** $a\to b\to a$. **(b)** $a\to b\to b$.
@@ -193,7 +193,7 @@ Find the most general type of: (a) $\lambda x\,y.\,x$; (b) $\lambda x\,y.\,y$; (
 **(c)** $\text{succ}$ accepts and returns numbers: $\text{Num}\to\text{Num}$.
 :::
 
-::: esercizio Accepting or rejecting [base]
+::: esercizio Typable and untypable terms [base]
 Which have a type? (a) $\text{even}\,(\text{even}\;\text{zero})$; (b) $\lambda g.\,\text{succ}\,(g\;\text{true})$; (c) $\lambda x.\;x\;(x\;\text{zero})$.
 >>> soluzione
 **(a)** Rejected: the inner part is a Bool, and outside a Num is needed.
@@ -203,7 +203,7 @@ Which have a type? (a) $\text{even}\,(\text{even}\;\text{zero})$; (b) $\lambda g
 **(c)** Accepted. $x:\text{Num}\to a$, and the result goes back into $x$, so $a=\text{Num}$: $(\text{Num}\to\text{Num})\to\text{Num}$.
 :::
 
-::: esercizio Composing [medio]
+::: esercizio Type of composition [medio]
 Deduce the type of $\lambda f\,g\,x.\,f\,(g\,x)$ by writing the equations. Which law of logic does it express?
 >>> soluzione
 **The equations.** With $x:a$: $g:a\to b$, because it receives $x$. $f$ receives $g\,x:b$, so $f:b\to c$.
@@ -213,7 +213,7 @@ Deduce the type of $\lambda f\,g\,x.\,f\,(g\,x)$ by writing the equations. Which
 **The logic.** If $b$ implies $c$ and $a$ implies $b$, then $a$ implies $c$: the chain of implications.
 :::
 
-::: esercizio A statement without a program [medio]
+::: esercizio Type without terms [medio]
 Write a term of type $a\to(a\to b)\to b$. Then explain why no term has type $a\to b$ with arbitrary $a$ and $b$.
 >>> soluzione
 **The term.** $\lambda x\,f.\;f\;x$.
@@ -223,7 +223,7 @@ Write a term of type $a\to(a\to b)\to b$. Then explain why no term has type $a\t
 **The practical reading.** We receive something of unknown shape and must produce an entirely different shape, with no ingredients: nothing in the term can have type $b$. Endless recursion, instead, would allow it: this is why it is forbidden in systems for proving theorems.
 :::
 
-::: esercizio Counting the programs of a type [avanzato]
+::: esercizio Inhabitants of a polymorphic type [avanzato]
 Prove that the normal forms of type $a\to a\to a$, with $a$ arbitrary and no free variables, are exactly two. And those of type $(a\to a)\to a\to a$?
 >>> soluzione
 **The shape.** A normal form of type $a\to a\to a$ starts with two lambdas, $\lambda x\,y.\,t$, with $t:a$. (One that stops at one lambda is completed: $\lambda x.\,s=\lambda x\,y.\,s\,y$.)
@@ -235,21 +235,21 @@ Prove that the normal forms of type $a\to a\to a$, with $a$ arbitrary and no fre
 
 ## Did you get it? {#domande}
 
-::: domanda What has been checked
+::: domanda Guarantees of a type system
 A language with types accepts your program. What is guaranteed?
 ( ) That the result is the one you wanted. | An addition in place of a subtraction passes the check.
 (x) That no function will ever receive an argument of the wrong shape. | It is the family of faults ruled out by types.
 ( ) That the program is fast. | The type is silent about the steps.
 :::
 
-::: domanda The impossible equation
+::: domanda Infinite type in self-application
 Why is $\lambda x.\,x\;x$ rejected?
 ( ) Because it uses $x$ twice. | $\lambda x.\,\text{add}\;x\;x$ uses it twice and is fine.
 (x) Because $x$ should have a type that contains itself. | $A=A\to B$ has no solution.
 ( ) Because when reduced it runs forever. | It is already in normal form; it runs when applied to itself.
 :::
 
-::: domanda Types and statements
+::: domanda Programs and proofs
 In the logical reading of types, what corresponds to a program of type $A\to B$?
 (x) A proof that from $A$ follows $B$. | It turns every proof of $A$ into a proof of $B$.
 ( ) The statement "$A$ is true". | The program waits for $A$ and does not provide it.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Mille miliardi di strade insieme
+::: problema Parallelismo quantistico frainteso
 Un articolo di giornale spiega: «un calcolatore quantistico con quaranta qubit prova mille miliardi di soluzioni **contemporaneamente**». Se fosse così, basterebbe scrivere tutti i certificati possibili, controllarli insieme e leggere quello buono: ogni problema di NP sarebbe risolto. Eppure chi li progetta dice il contrario. Dov'è l'errore?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quattro mosse uguali
+::: previsione Somma sui cammini di quattro porte
 Partendo da $\ket0$ si applica $H$ quattro volte. I cammini sono $16$, e otto arrivano in $1$. Con quale probabilità si misura $1$?
 ( ) $\tfrac12$, otto cammini su sedici.
 (x) $0$.
@@ -78,7 +78,7 @@ L'ultima inclusione ha una conseguenza importante: ciò che è [indecidibile](un
 | Trovare un oggetto fra $N$ senza ordine | circa $\sqrt N$ domande (Grover, $1996$), ed è dimostrato che è il meglio possibile |
 | Problemi NP-completi | ignoto; si pensa che restino fuori da BQP |
 
-::: approfondimento Una domanda di Feynman
+::: approfondimento Proposta di Feynman
 Nel $1981$ Richard Feynman fece notare che simulare la natura su un calcolatore ordinario sembra costare un tempo esponenziale, perché le ampiezze da seguire raddoppiano a ogni particella. Propose di rovesciare il problema: costruire calcolatori fatti di materia quantistica. Nel $1993$ Ethan Bernstein e Umesh Vazirani diedero alla classe BQP la sua definizione, e l'anno dopo Peter Shor mostrò che cosa se ne poteva fare. Che BQP sia più grande di BPP lo suggeriscono molti indizi, e una dimostrazione manca: proverebbe anche che P è diversa da PSPACE. Le stazioni di [Quantumbra](unit:qubit-1) raccontano gli algoritmi, uno per uno.
 :::
 
@@ -92,7 +92,7 @@ Nel $1981$ Richard Feynman fece notare che simulare la natura su un calcolatore 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Perché leggere non basta
+::: esempio Informazione estraibile da quaranta qubit
 **Il tentativo.** Con $H$ su ognuno dei quaranta qubit si ottengono tutte le stringhe di quaranta bit, ciascuna con ampiezza $2^{-20}$. Un circuito calcola accanto a ognuna se è un certificato valido.
 
 **La misura.** Esce **una** stringa, con probabilità $2^{-40}$ ciascuna. Se il certificato buono è uno solo, lo si vede una volta su mille miliardi: come tirare quaranta monete.
@@ -146,21 +146,21 @@ Il secondo metodo tiene in memoria un solo cammino: al più trenta stati. Lo pag
 
 ## Gli errori tipici {#errori}
 
-::: errore Prova tutte le soluzioni insieme e prende quella giusta
+::: errore Ricerca simultanea fra tutte le soluzioni
 La misura sceglie a caso secondo le ampiezze. Senza un'interferenza che spenga i risultati sbagliati, il calcolatore quantistico vale quanto un mazzo di monete.
 :::
 
-::: errore Credere che risolva i problemi NP-completi
+::: errore Soluzione attribuita ai problemi NP-completi
 Nessun algoritmo quantistico veloce è noto per loro. Per la ricerca alla cieca è dimostrato che il guadagno si ferma alla radice quadrata: con chiavi da $256$ bit restano $2^{128}$ tentativi.
 :::
 
-::: errore Contare come informazione tutte le ampiezze
+::: errore Ampiezze contate come informazione
 Descrivere $n$ qubit richiede $2^n$ numeri; misurarli ne restituisce $n$ bit. Le ampiezze lavorano durante il calcolo, e nessuna si può leggere direttamente.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro cammini [base]
+::: esercizio Cammini di una sequenza di tre porte [base]
 La porta $X$ scambia $0$ e $1$. Elenca i cammini di $H,X,H$ partendo da $\ket0$, con i loro pesi, e trova le probabilità.
 >>> soluzione
 **Verso $0$.** $0\to0\to1\to0$ e $0\to1\to0\to0$: pesi $\tfrac12$ e $\tfrac12$, somma $1$.
@@ -170,7 +170,7 @@ La porta $X$ scambia $0$ e $1$. Elenca i cammini di $H,X,H$ partendo da $\ket0$,
 **Il risultato.** Si misura sempre $0$. Scambiare due ampiezze uguali le lascia uguali.
 :::
 
-::: esercizio Contare i cammini [base]
+::: esercizio Numero di cammini su trenta qubit [base]
 Su $30$ qubit si applica $H$ a ognuno, poi alcune porte $Z$, poi di nuovo $H$ a ognuno. Quanti sono i cammini? Qual è il modulo del peso di ciascuno? Quanti arrivano nello stesso risultato?
 >>> soluzione
 **I cammini.** Ogni $H$ raddoppia: $60$ porte $H$, quindi $2^{60}$.
@@ -180,7 +180,7 @@ Su $30$ qubit si applica $H$ a ognuno, poi alcune porte $Z$, poi di nuovo $H$ a 
 **Per risultato.** I risultati sono $2^{30}$, e in ciascuno ne arrivano $2^{30}$. Se hanno tutti lo stesso segno l'ampiezza è $1$.
 :::
 
-::: esercizio Quanto vale una radice quadrata [medio]
+::: esercizio Ricerca quantistica di una chiave [medio]
 Una chiave ha $128$ bit. A un miliardo di tentativi al secondo, quanto dura una ricerca quantistica da $2^{64}$ giri? E quella ordinaria, in media $2^{127}$? Come si difende chi crea la chiave?
 >>> soluzione
 **Quantistica.** $2^{64}\approx1{,}8\cdot10^{19}$, cioè $1{,}8\cdot10^{10}$ secondi: circa $585$ anni.
@@ -190,7 +190,7 @@ Una chiave ha $128$ bit. A un miliardo di tentativi al secondo, quanto dura una 
 **La difesa.** Raddoppiare i bit: con $256$ la ricerca quantistica torna a $2^{128}$ giri.
 :::
 
-::: esercizio Chi lascia tracce smette di interferire [medio]
+::: esercizio Tracce e perdita di interferenza [medio]
 Due qubit partono da $00$. Al bit di destra si applica $H$; poi il suo valore si copia nel bit di sinistra con un NOT controllato; poi di nuovo $H$ a destra. Elenca i cammini e trova la probabilità che il bit di destra valga $1$. Confronta con $H,H$ senza copia.
 >>> soluzione
 **I cammini.** $00\to00\to00\to\{00,01\}$ con pesi $\tfrac12,\tfrac12$; $00\to01\to11\to\{10,11\}$ con pesi $\tfrac12,-\tfrac12$.
@@ -200,7 +200,7 @@ Due qubit partono da $00$. Al bit di destra si applica $H$; poi il suo valore si
 **Il confronto.** Senza la copia la probabilità è $0$. I cammini interferiscono soltanto se arrivano nello stesso stato di **tutti** i qubit: per questo gli algoritmi quantistici cancellano con cura i conti intermedi.
 :::
 
-::: esercizio Senza il meno niente quantistica [avanzato]
+::: esercizio Porte reali con elementi non negativi [avanzato]
 Una porta reale $U$ ha colonne di lunghezza $1$ e perpendicolari fra loro. Supponi che tutti i suoi numeri siano maggiori o uguali a zero. Dimostra che $U$ si limita a permutare gli stati di base.
 >>> soluzione
 **Una riga.** Due colonne perpendicolari hanno $\sum_x U_{xy}U_{xz}=0$. I termini sono tutti maggiori o uguali a zero, quindi sono tutti nulli: in ogni riga **al più una** colonna ha un numero diverso da zero.
@@ -212,21 +212,21 @@ Una porta reale $U$ ha colonne di lunghezza $1$ e perpendicolari fra loro. Suppo
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa rende utile un algoritmo quantistico
+::: domanda Ruolo dell'interferenza in un algoritmo
 Dopo aver creato una sovrapposizione di tutte le risposte possibili, che cosa serve ancora?
 (x) Far interferire i cammini, in modo che quelli sbagliati si annullino. | È la parte difficile, e dipende dalla struttura del problema.
 ( ) Leggere tutte le ampiezze e prendere la più grande. | Le ampiezze sono inaccessibili.
 ( ) Soltanto misurare. | La misura darebbe una risposta a caso.
 :::
 
-::: domanda Che cosa dice BQP dentro PSPACE
+::: domanda Conseguenze dell'inclusione in PSPACE
 Dall'inclusione $BQP\subseteq PSPACE$ segue che
 (x) l'arresto resta indecidibile anche per un calcolatore quantistico. | Tutto ciò che fa si simula con un calcolatore ordinario.
 ( ) un calcolatore ordinario è veloce quanto uno quantistico. | La simulazione usa poca memoria e un tempo esponenziale.
 ( ) i problemi NP-completi sono in BQP. | Il rapporto fra NP e BQP è ignoto.
 :::
 
-::: domanda Il segno meno
+::: domanda Assenza di interferenza nelle probabilità
 Perché le probabilità di una moneta non danno mai interferenza distruttiva?
 ( ) Perché una moneta ha due facce sole. | Anche un qubit ha due risultati soltanto.
 ( ) Perché i cammini di una moneta sono meno. | Possono essere altrettanti.

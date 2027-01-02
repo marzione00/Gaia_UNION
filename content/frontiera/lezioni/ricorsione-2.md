@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La torre di Hanoi
+::: problema Torre di Hanoi
 Tre pioli e una pila di dischi forati, dal più grande in basso al più piccolo in alto. Bisogna spostare la pila su un altro piolo muovendo un disco alla volta, senza mai appoggiare un disco su uno più piccolo.
 
 Con tre dischi servono sette mosse. Quante ne servono con dieci? Con sessantaquattro? E come si può essere certi che un metodo funzioni con qualunque numero di dischi, visto che le prove possibili sono sempre un numero finito?
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un disco in più
+::: previsione Crescita del numero di mosse
 Con tre dischi il metodo richiede sette mosse. Quante ne richiede con quattro?
 ( ) Otto: un disco in più, una mossa in più.
 ( ) Quattordici: il doppio.
@@ -112,7 +112,7 @@ La seconda parte è un tipo di risultato raro e prezioso: riguarda tutti i metod
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il massimo comun divisore
+::: esempio Algoritmo di Euclide ricorsivo
 L'algoritmo di Euclide calcola il massimo comun divisore con una regola sola: $\mathrm{MCD}(a,b)=\mathrm{MCD}(b,\;a\bmod b)$, dove $a\bmod b$ è il resto della divisione, e $\mathrm{MCD}(a,0)=a$. Dimostrare che è corretto e applicarlo a $252$ e $105$.
 
 **La regola conserva i divisori comuni.** Sia $a=qb+r$. Un numero che divide $b$ e $r$ divide anche $qb+r=a$. Un numero che divide $a$ e $b$ divide anche $a-qb=r$. Le coppie $(a,b)$ e $(b,r)$ hanno quindi gli stessi divisori comuni, e lo stesso massimo.
@@ -141,7 +141,7 @@ int main() {
 ```
 :::
 
-::: esempio Quanti confronti fa la ricerca binaria
+::: esempio Numero di confronti nella ricerca binaria
 Per cercare un nome in un elenco ordinato si guarda a metà: se il nome viene prima si continua nella prima metà, se viene dopo nella seconda. Quanti confronti servono al massimo con $n$ nomi?
 
 **La ricorrenza.** Un confronto lascia al più metà dell'elenco: $T(n)=T(n/2)+1$, con $T(1)=1$. Consideriamo per semplicità $n=2^k$.
@@ -153,7 +153,7 @@ Per cercare un nome in un elenco ordinato si guarda a metà: se il nome viene pr
 **I numeri.** Con un milione di nomi, poco meno di $2^{20}=1\,048\,576$, bastano una ventina di confronti. Raddoppiando l'elenco se ne aggiunge uno.
 :::
 
-::: esempio Quanto tempo ci resta
+::: esempio Stima di un tempo esponenziale
 I monaci della leggenda spostano un disco al secondo, senza errori e senza pause. Quanto impiegano con $64$ dischi?
 
 **Le mosse.** $2^{64}-1=18\,446\,744\,073\,709\,551\,615$, circa $1{,}84\cdot 10^{19}$.
@@ -165,21 +165,21 @@ I monaci della leggenda spostano un disco al secondo, senza errori e senza pause
 
 ## Gli errori tipici {#errori}
 
-::: errore Un passo senza base
+::: errore Passo induttivo privo di caso base
 Consideriamo l'affermazione falsa «$n=n+1$ per ogni $n$». Il passo induttivo riesce: se $n=n+1$, aggiungendo uno da entrambe le parti si ottiene $n+1=n+2$. Manca la base, perché $0=1$ è falso. Senza la base il passo dice soltanto che, *se* il primo caso fosse vero, lo sarebbero anche gli altri.
 :::
 
-::: errore Confondere numero di chiamate e profondità
+::: errore Numero di chiamate confuso con profondità
 Per la torre di Hanoi con $20$ dischi le mosse sono più di un milione, e la pila contiene al massimo $21$ chiamate. Un programma può essere lentissimo e usare pochissima memoria. Le due grandezze si calcolano separatamente: la prima somma i costi dei rami, la seconda guarda soltanto il ramo più lungo.
 :::
 
-::: errore «Due chiamate ricorsive, quindi costo esponenziale»
+::: errore Costo esponenziale dedotto da due chiamate
 Dipende da quanto il problema si riduce. Con due chiamate su $n-1$ il costo raddoppia a ogni livello e i livelli sono $n$: si arriva a $2^n$. Con due chiamate su $n/2$ i livelli sono soltanto $\log_2 n$, e il numero totale di chiamate resta dell'ordine di $n$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una ricorrenza da riconoscere [base]
+::: esercizio Ricorrenza dei numeri triangolari [base]
 Calcola $T(5)$ se $T(n)=T(n-1)+n$ e $T(0)=0$. Trova una formula per $T(n)$.
 >>> soluzione
 **I primi valori.** $T(1)=1$, $T(2)=3$, $T(3)=6$, $T(4)=10$, $T(5)=15$.
@@ -189,7 +189,7 @@ Calcola $T(5)$ se $T(n)=T(n-1)+n$ e $T(0)=0$. Trova una formula per $T(n)$.
 **La formula.** È la somma dei numeri da $1$ a $n$: $T(n)=\dfrac{n(n+1)}{2}$. Per $n=5$ si ha $\frac{5\cdot 6}{2}=15$.
 :::
 
-::: esercizio Una somma per induzione [base]
+::: esercizio Somma di potenze per induzione [base]
 Dimostra per induzione che $1+2+4+\dots+2^n=2^{n+1}-1$ per ogni $n\ge 0$.
 >>> soluzione
 **La base.** Per $n=0$ la somma è $1$ e la formula dà $2-1=1$.
@@ -199,7 +199,7 @@ Dimostra per induzione che $1+2+4+\dots+2^n=2^{n+1}-1$ per ogni $n\ge 0$.
 **Il passo.** Aggiungiamo $2^{n+1}$ a entrambi i membri: la somma fino a $2^{n+1}$ vale $2^{n+1}-1+2^{n+1}=2\cdot 2^{n+1}-1=2^{n+2}-1$. È la formula con $n+1$ al posto di $n$.
 :::
 
-::: esercizio Le chiamate di Fibonacci [medio]
+::: esercizio Numero di chiamate per Fibonacci [medio]
 Sia $C(n)$ il numero di chiamate aperte per calcolare il numero di Fibonacci di posto $n$, con $C(0)=C(1)=1$. Scrivi la ricorrenza, calcola $C(6)$ e verifica che $C(n)=2F(n+1)-1$.
 >>> soluzione
 **La ricorrenza.** Una chiamata per sé, più quelle dei due rami: $C(n)=1+C(n-1)+C(n-2)$.
@@ -211,7 +211,7 @@ Sia $C(n)$ il numero di chiamate aperte per calcolare il numero di Fibonacci di 
 **Il passo.** Se la formula vale per $n-1$ e $n-2$, allora $C(n)=1+2F(n)-1+2F(n-1)-1=2\big(F(n)+F(n-1)\big)-1=2F(n+1)-1$. È un'induzione forte, perché usa due casi precedenti. Per $n=6$: $2F(7)-1=2\cdot 13-1=25$.
 :::
 
-::: esercizio La potenza veloce è corretta [medio]
+::: esercizio Correttezza della potenza veloce [medio]
 Una funzione calcola $b^e$ così: se $e=0$ restituisce $1$; altrimenti calcola $m=b^{\lfloor e/2\rfloor}$ con una chiamata ricorsiva e restituisce $m\cdot m$ se $e$ è pari, $b\cdot m\cdot m$ se è dispari. Dimostra che è corretta e stima il numero di chiamate.
 >>> soluzione
 **La base.** $b^0=1$.
@@ -223,7 +223,7 @@ Una funzione calcola $b^e$ così: se $e=0$ restituisce $1$; altrimenti calcola $
 **Un esempio.** Per $e=1000$ sono $9+2=11$ chiamate, contro le mille moltiplicazioni del procedimento diretto.
 :::
 
-::: esercizio Euclide è veloce [avanzato]
+::: esercizio Complessità dell'algoritmo di Euclide [avanzato]
 Dimostra che, se $a\ge b>0$, il resto $r=a\bmod b$ soddisfa $r<a/2$. Deduci quante chiamate servono al massimo per numeri di circa $300$ cifre.
 >>> soluzione
 **Primo caso, $b\le a/2$.** Il resto è minore del divisore: $r<b\le a/2$.
@@ -237,21 +237,21 @@ Dimostra che, se $a\ge b>0$, il resto $r=a\bmod b$ soddisfa $r<a/2$. Deduci quan
 
 ## Hai capito? {#domande}
 
-::: domanda L'ipotesi induttiva
+::: domanda Significato dell'ipotesi induttiva
 Nel passo di una dimostrazione per induzione si suppone vera l'affermazione per $n$. Perché il ragionamento evita di girare in tondo?
 ( ) Perché l'affermazione è già stata verificata al calcolatore su molti valori. | Le verifiche al calcolatore restano fuori dalla dimostrazione, che copre infiniti casi.
 (x) Perché si suppone vero un caso e se ne dimostra uno diverso, quello successivo. | Il passo stabilisce un legame fra casi vicini. È la base, dimostrata a parte, a rendere vero il primo.
 ( ) Perché per $n$ grande la differenza fra $n$ e $n+1$ è trascurabile. | Il passo vale per ogni $n$ in modo esatto, senza approssimazioni.
 :::
 
-::: domanda Dal codice alla ricorrenza
+::: domanda Ricorrenza di una funzione
 Una funzione su un elenco di $n$ elementi esegue un ciclo su tutti gli elementi e poi chiama sé stessa due volte, su ciascuna delle due metà. Quale ricorrenza la descrive?
 ( ) $T(n)=2T(n-1)+c\,n$ | Le chiamate riguardano metà dell'elenco: l'argomento è $n/2$.
 ( ) $T(n)=T(n/2)+c\,n$ | Le chiamate sono due, e il loro costo si somma.
 (x) $T(n)=2T(n/2)+c\,n$ | Due problemi grandi la metà, più un lavoro proporzionale a $n$. La soluzione cresce come $n\log n$.
 :::
 
-::: domanda Un disco al giorno
+::: domanda Limite inferiore per la torre di Hanoi
 Un nuovo metodo risolve la torre di $n$ dischi in $2^n-2$ mosse, secondo il suo autore. Che cosa si può concludere?
 ( ) Che è leggermente migliore di quello ricorsivo. | La dimostrazione stabilisce che ogni metodo usa almeno $2^n-1$ mosse.
 (x) Che contiene un errore, anche senza leggerlo. | Il numero minimo di mosse è $2^n-1$ per qualunque metodo. Uno che ne usa di meno viola le regole oppure lascia la torre incompleta.

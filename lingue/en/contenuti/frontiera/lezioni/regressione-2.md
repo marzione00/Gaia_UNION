@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The year of the planets
+::: problema Kepler's third law
 Of eight planets you know the distance from the Sun and the length of the year. The chart is a curve that rises faster and faster. Least squares, so far, have fitted lines. Do we need a new method for every curve?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The same number of data, closer together
+::: previsione Precision of the slope and range of $x$
 Ten values of $y$ are measured with $x$ between $0$ and $10$, then another ten with $x$ between $2.5$ and $7.5$. The noise is the same. What happens to the standard error of the slope?
 ( ) It stays the same, because $n$ is the same.
 ( ) It halves, because the points are closer together.
@@ -99,7 +99,7 @@ On the diagonal $DD^{\mathsf T}$ has sums of squares: every variance grows or st
 
 ## Worked examples {#esempi}
 
-::: esempio The third law, from the data
+::: esempio Regression on a logarithmic scale
 For the eight planets we fit $\ln T=b_0+b_1\ln d$, with the distance in astronomical units and the period in years. The program below gives $b_1=1.4998$ with error $0.0001$. Which law is it?
 
 **The exponent.** $T\propto d^{1.5}$, that is $T^2\propto d^3$: Kepler's third law.
@@ -109,7 +109,7 @@ For the eight planets we fit $\ln T=b_0+b_1\ln d$, with the distance in astronom
 **The reading.** The linear model finds the exponent without anyone suggesting it. The reason for that exponent is another matter, and Newton gave it.
 :::
 
-::: esempio A wave with three columns
+::: esempio Harmonic regression
 Twelve mean monthly temperatures follow a wave with a period of twelve months. With the columns $1$, $\sin\tfrac{2\pi t}{12}$, $\cos\tfrac{2\pi t}{12}$ least squares give the coefficients $13$, $-5$, $-8$. What is the range, and in which month does the minimum fall?
 
 **The amplitude.** $\sqrt{5^2+8^2}\approx 9.4$ degrees: the temperature goes from about $3.6$ to $22.4$.
@@ -119,7 +119,7 @@ Twelve mean monthly temperatures follow a wave with a period of twelve months. W
 **The reading.** Amplitude and delay are unknown and appear inside the cosine, a curved problem. Written as a sum of sine and cosine they become two linear coefficients.
 :::
 
-::: esempio One more column
+::: esempio Additional variable and adjusted $R^2$
 With twenty observations and two explanations $R^2=0.50$. Adding a third column $R^2=0.505$. Is it worth it?
 
 **Before.** $1-0.5\cdot\tfrac{19}{17}\approx 0.44$.
@@ -155,21 +155,21 @@ The last line predicts the year of Ceres, a body outside the list: the observed 
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that “linear” means “line”
+::: errore Linearity in the coefficients
 $y=b_0+b_1x+b_2x^2$ is linear in the coefficients and is a parabola. $y=\tfrac{a\,x}{c+x}$ is outside the family: $c$ is in the denominator, and the minimum must be sought step by step.
 :::
 
-::: errore Choosing the model with the highest R²
+::: errore Choice of the model with maximum $R^2$
 The one with more columns always wins. The comparison is made on the adjusted $R^2$, on the $F$ of the added columns, or better on data left aside.
 :::
 
-::: errore Forgetting that the logarithm changes the deviations
+::: errore Relative errors on the logarithmic scale
 By fitting $\ln y$ we minimise the relative errors: $10\%$ more weighs the same on $5$ and on $5000$. If the measurement errors are absolute, the small data end up counting too much.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Linear or not [base]
+::: esercizio Recognition of linear models [base]
 Which models can be fitted with linear least squares, even after a transformation? (a) $y=a+\tfrac bx$; (b) $y=a\,e^{bx}$; (c) $y=a+b\ln x$; (d) $y=a+e^{bx}$.
 >>> soluzione
 **The first three.** (a) with the column $\tfrac1x$; (b) by switching to $\ln y$; (c) with the column $\ln x$.
@@ -177,7 +177,7 @@ Which models can be fitted with linear least squares, even after a transformatio
 **The fourth.** The sum prevents the logarithm from separating the two pieces: it stays outside.
 :::
 
-::: esercizio A growth [base]
+::: esercizio Exponential growth model [base]
 For a culture of bacteria $\ln y=2.0+0.10\,x$, with $x$ in hours. By how much does it grow every hour, as a percentage? How long does it take to double?
 >>> soluzione
 **Every hour.** The factor is $e^{0.10}\approx 1.105$: $10.5\%$.
@@ -185,7 +185,7 @@ For a culture of bacteria $\ln y=2.0+0.10\,x$, with $x$ in hours. By how much do
 **The doubling.** $\tfrac{\ln2}{0.10}\approx 6.9$ hours.
 :::
 
-::: esercizio From the triangle to the numbers [medio]
+::: esercizio Decomposition of the sums of squares [medio]
 For the five points $(1,2),(2,4),(3,5),(4,4),(5,5)$ the line is $2.2+0.6x$. Check the relation between the three sums of squares, calculate $R^2$, $F$ and compare $F$ with $t^2$.
 >>> soluzione
 **The sums.** Total: $4+0+1+0+1=6$. Explained: $0.6^2\cdot 10=3.6$. Residuals: $2.4$.
@@ -195,7 +195,7 @@ For the five points $(1,2),(2,4),(3,5),(4,4),(5,5)$ the line is $2.2+0.6x$. Chec
 **The comparison.** $t=\tfrac{0.6}{0.283}\approx 2.12$, and $2.12^2\approx 4.5$.
 :::
 
-::: esercizio Four trials for two effects [medio]
+::: esercizio Factorial design with four trials [medio]
 A cook wants to estimate the effect of salt and oven with four trials. Code the two levels $-1$ and $1$. Design A: $(-1,-1),(-1,1),(1,-1),(1,1)$. Design B: two trials with everything at $-1$, one with only the salt at $1$, one with only the oven at $1$. Find the variance of the effect of salt in the two designs, with $c_{jj}=\tfrac38$ in the second.
 >>> soluzione
 **Design A.** The three columns are perpendicular: $X^{\mathsf T}X=4I$ and the variance is $\tfrac{\sigma^2}4=0.25\,\sigma^2$.
@@ -205,7 +205,7 @@ A cook wants to estimate the effect of salt and oven with four trials. Code the 
 **The reading.** Changing one thing at a time seems tidier and wastes information. In design A every trial works for both effects.
 :::
 
-::: esercizio Data of different quality [avanzato]
+::: esercizio Weighted least squares [avanzato]
 Every $y_i$ is the mean of $m_i$ measurements, so it has variance $\tfrac{\sigma^2}{m_i}$. Show that by multiplying row $i$ of $X$ and of $y$ by $\sqrt{m_i}$ we return to the hypotheses of the theorem, and write the sum that is minimised.
 >>> soluzione
 **The deviations.** $\sqrt{m_i}\,\varepsilon_i$ has variance $m_i\cdot\tfrac{\sigma^2}{m_i}=\sigma^2$, the same for all.
@@ -217,21 +217,21 @@ Every $y_i$ is the mean of $m_i$ measurements, so it has variance $\tfrac{\sigma
 
 ## Did you get it? {#domande}
 
-::: domanda A column of random numbers
+::: domanda Variable unrelated to $y$
 You add to the model a column of numbers drawn at random. What do $R^2$ and the prediction error on new data do?
 ( ) Both stay the same, because the column is useless. | They would be the same only if its coefficient were exactly zero.
 (x) $R^2$ rises slightly, the error usually gets worse. | The column chases the noise of the data seen.
 ( ) $R^2$ falls, the error rises. | $R^2$ cannot fall when a column is added.
 :::
 
-::: domanda The hypotheses of the theorem
+::: domanda Hypotheses of the Gauss-Markov theorem
 What is needed for least squares to be the best among the linear centred estimators?
 ( ) That the deviations are normal. | It is needed for tests with few data, and the theorem does without it.
 (x) That the deviations have mean zero, equal variance and no link between them. | If one fails, the right weights are different.
 ( ) That the columns are perpendicular. | It is convenient, and it is enough that they are independent.
 :::
 
-::: domanda An exponent
+::: domanda Interpretation of an exponent
 For animals we find $\ln(\text{consumption})=b_0+0.75\,\ln(\text{mass})$. If the mass is multiplied by $16$, the consumption is multiplied by
 ( ) $16$ | It would happen with exponent $1$.
 ( ) $12$ | It is $0.75\cdot 16$: in a power the exponent does not multiply.

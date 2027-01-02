@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Chi ha mangiato che cosa ¦ Who ate what
+::: problema Riferimento di un pronome ¦ Reference of a pronoun
 «La gatta vide una mela e la mangiò.» Il secondo «la» è una parola di due lettere, e da sola vuol dire quasi nulla. Per capirla bisogna tornare indietro e trovare la mela. In una frase lunga la parola da ritrovare può stare tre righe prima. Come fa una rete a sapere **dove** guardare?
 @ “The cat saw an apple and ate it.” The word “it” has two letters, and on its own it means almost nothing. To understand it we must go back and find the apple. In a long sentence the word to be found may be three lines earlier. How does a network know **where** to look?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ In a library we choose one person. Here everyone is always listened to: the attention given to the irrelevant is small, never zero.
 
 # esperimento
-::: previsione Domande senza forza ¦ Queries without strength
+::: previsione Scala delle domande e quote di attenzione ¦ Query scale and attention weights
 Nel laboratorio la parola «la» cerca una cosa, e dà il $65\%$ del suo ascolto a «mela». Se si moltiplicano tutte le domande per zero, come si distribuisce l'ascolto fra le otto parole?
 @ In the laboratory the word “it” looks for a thing, and gives $65\%$ of its attention to “apple”. If we multiply all the queries by zero, how is the attention distributed among the eight words?
 ( ) Va tutto a «mela».
@@ -84,7 +84,7 @@ Senza maschera e senza segno del posto, se si scambiano due righe di $X$ si scam
 :::
 **Che cosa costa.** I confronti sono $n^2$: raddoppiare il testo quadruplica il lavoro. In cambio due parole qualsiasi distano **un** passo solo, e tutti i conti si possono fare insieme, senza aspettare la parola precedente.
 @ **What it costs.** The comparisons are $n^2$: doubling the text quadruples the work. In exchange any two words are only **one** step apart, and all the calculations can be done together, without waiting for the previous word.
-::: approfondimento Nata per tradurre ¦ Born to translate
+::: approfondimento Origine del meccanismo di attenzione ¦ Origin of the attention mechanism
 Nel $2014$ le reti traducevano leggendo tutta la frase e comprimendola in una sola fila di numeri, da cui poi ricavavano la traduzione. Con le frasi lunghe si perdevano. Dzmitry Bahdanau, Kyunghyun Cho e Yoshua Bengio lasciarono che, a ogni parola scritta, la rete tornasse a guardare tutta la frase di partenza, pesandone i posti. Funzionò, e la tabella dei pesi mostrava quasi da sola quale parola traduceva quale. Nel $2017$ otto ricercatori proposero di tenere **soltanto** l'attenzione, eliminando la lettura in fila: l'articolo si intitolava «Attention Is All You Need», e la rete si chiamava *transformer*.
 @ In $2014$ networks translated by reading the whole sentence and compressing it into a single row of numbers, from which they then recovered the translation. With long sentences they got lost. Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio let the network, at every word written, go back and look at the whole starting sentence, weighing its places. It worked, and the table of the weights showed almost by itself which word translated which. In $2017$ eight researchers proposed keeping **only** attention, eliminating the reading in a row: the paper was entitled “Attention Is All You Need”, and the network was called the *transformer*.
 :::
@@ -100,7 +100,7 @@ Nel $2014$ le reti traducevano leggendo tutta la frase e comprimendola in una so
 @ **The mask.** $e^{-\infty}=0$: the forbidden places vanish from the numerator and the denominator, and the shares of the allowed places still add up to $1$. The output at place $i$ depends only on the rows up to $i$: during training a text of $n$ tokens offers $n$ exercises in a single pass. $\square$
 
 # esempi
-::: esempio Il pronome del laboratorio ¦ The laboratory's pronoun
+::: esempio Attenzione di un pronome calcolata a mano ¦ Attention of a pronoun computed by hand
 La domanda di «la» è $(0;4)$. Le chiavi sono $(0;1)$ per «mela», $(0;0{,}2)$ per «gatta», $(0;0{,}3)$ per «la» stesso e zero per le altre cinque parole. Con $d=2$, quanto ascolto riceve «mela»?
 @ The query of “it” is $(0;4)$. The keys are $(0;1)$ for “apple”, $(0;0.2)$ for “cat”, $(0;0.3)$ for “it” itself and zero for the other five words. With $d=2$, how much attention does “apple” receive?
 **I confronti.** Divisi per $\sqrt2$: $\tfrac4{\sqrt2}=2{,}83$; $\tfrac{0{,}8}{\sqrt2}=0{,}57$; $\tfrac{1{,}2}{\sqrt2}=0{,}85$; zero per le altre.
@@ -110,7 +110,7 @@ La domanda di «la» è $(0;4)$. Le chiavi sono $(0;1)$ per «mela», $(0;0{,}2)
 **La lettura.** Anche con una corrispondenza netta un terzo dell'ascolto si disperde. Una rete addestrata impara a usare domande più forti dove serve.
 @ **The reading.** Even with a clear match a third of the attention is dispersed. A trained network learns to use stronger queries where needed.
 :::
-::: esempio Due posti, due numeri ¦ Two places, two numbers
+::: esempio Attenzione su due posizioni ¦ Attention over two positions
 Le chiavi sono $k_1=(1,0)$ e $k_2=(1,1)$, i valori $v_1=10$ e $v_2=20$. Senza dividere per $\sqrt d$, che cosa ottengono le domande $(1,0)$, $(0,1)$ e $(0,5)$?
 @ The keys are $k_1=(1,0)$ and $k_2=(1,1)$, the values $v_1=10$ and $v_2=20$. Without dividing by $\sqrt d$, what do the queries $(1,0)$, $(0,1)$ and $(0,5)$ get?
 **La prima.** Confronti $1$ e $1$: metà e metà, risultato $15$.
@@ -122,7 +122,7 @@ Le chiavi sono $k_1=(1,0)$ e $k_2=(1,1)$, i valori $v_1=10$ e $v_2=20$. Senza di
 **La lettura.** Il risultato sta sempre fra $10$ e $20$: l'attenzione fa medie, e per ottenere qualcosa di nuovo servono gli strati densi che la seguono.
 @ **The reading.** The result always lies between $10$ and $20$: attention takes means, and to get something new we need the dense layers that follow it.
 :::
-::: esempio Quanto costa un testo lungo ¦ What a long text costs
+::: esempio Costo quadratico nella lunghezza ¦ Quadratic cost in the length
 Un modello legge $1000$ pezzi in un decimo di secondo, quasi tutto speso nei confronti. Quanto impiega con $8000$? Quanta memoria serve per una tabella dei pesi, con quattro byte per numero?
 @ A model reads $1000$ tokens in a tenth of a second, almost all spent on the comparisons. How long does it take with $8000$? How much memory is needed for one table of weights, with four bytes per number?
 **Il tempo.** Otto volte i pezzi, sessantaquattro volte i confronti: $6{,}4$ secondi.
@@ -163,21 +163,21 @@ Tre forze della stessa domanda: indifferenza, preferenza, scelta quasi netta. La
 @ Three strengths of the same query: indifference, preference, almost a clear-cut choice. The form of the calculation is always the same.
 
 # errori
-::: errore Leggere i pesi come una spiegazione ¦ Reading the weights as an explanation
+::: errore Pesi di attenzione letti come spiegazione ¦ Attention weights read as an explanation
 Un peso alto dice da dove è arrivata l'informazione in **quella** testa. Quanto quell'informazione abbia deciso la risposta finale è un'altra domanda, perché dopo ci sono altre teste, altri strati e le scorciatoie.
 @ A high weight says where the information came from in **that** head. How much that information decided the final answer is another question, because afterwards there are other heads, other layers and the shortcuts.
 :::
-::: errore Dimenticare la maschera ¦ Forgetting the mask
+::: errore Maschera causale omessa ¦ Omitted causal mask
 Senza maschera l'addestramento sembra un miracolo: la perdita crolla in pochi minuti. La rete copia la parola seguente, che ha sotto gli occhi. Quando poi deve scrivere da sola, quella parola manca, e il risultato è disastroso.
 @ Without the mask training looks like a miracle: the loss collapses in a few minutes. The network copies the next word, which is before its eyes. When it then has to write on its own that word is missing, and the result is disastrous.
 :::
-::: errore Applicare la softmax nel verso sbagliato ¦ Applying softmax in the wrong direction
+::: errore Softmax applicata alle colonne ¦ Softmax applied to the columns
 Le quote devono sommare a uno lungo la riga di chi **chiede**. Se si normalizza lungo le colonne, un posto molto richiesto divide la sua voce fra tutti, e chi chiede può ritrovarsi con un totale qualunque.
 @ The shares must add up to one along the row of whoever **asks**. If we normalise along the columns, a place in great demand divides its voice among everyone, and whoever asks may end up with any total.
 :::
 
 # esercizi
-::: esercizio Quote da tre confronti ¦ Shares from three comparisons [base]
+::: esercizio Quote da tre punteggi ¦ Weights from three scores [base]
 I confronti di una domanda con tre chiavi, già divisi per $\sqrt d$, sono $\ln6$, $\ln3$ e $0$. Trova le quote e il risultato se i valori sono $5$, $10$, $20$.
 @ The comparisons of a query with three keys, already divided by $\sqrt d$, are $\ln6$, $\ln3$ and $0$. Find the shares and the result if the values are $5$, $10$, $20$.
 >>> soluzione
@@ -187,7 +187,7 @@ I confronti di una domanda con tre chiavi, già divisi per $\sqrt d$, sono $\ln6
 **Il risultato.** $3+3+2=8$.
 @ **The result.** $3+3+2=8$.
 :::
-::: esercizio Le misure delle tabelle ¦ The sizes of the tables [base]
+::: esercizio Dimensioni delle matrici di attenzione ¦ Dimensions of the attention matrices [base]
 Un testo ha $12$ pezzi con righe di $64$ numeri. Domande, chiavi e valori sono lunghi $16$. Che misure hanno $W_Q$, $Q$, $QK^{\mathsf T}$ e il risultato? Quanti pesi hanno le tre matrici?
 @ A text has $12$ tokens with rows of $64$ numbers. Queries, keys and values are $16$ long. What sizes do $W_Q$, $Q$, $QK^{\mathsf T}$ and the result have? How many weights do the three matrices have?
 >>> soluzione
@@ -197,7 +197,7 @@ Un testo ha $12$ pezzi con righe di $64$ numeri. Domande, chiavi e valori sono l
 **I pesi.** $3\cdot64\cdot16=3072$, senza traccia della lunghezza del testo: la stessa testa legge dodici pezzi o dodicimila.
 @ **The weights.** $3\cdot64\cdot16=3072$, with no trace of the length of the text: the same head reads twelve tokens or twelve thousand.
 :::
-::: esercizio Guardare un posto indietro ¦ Looking one place back [medio]
+::: esercizio Attenzione alla posizione precedente ¦ Attention to the previous position [medio]
 Vuoi una testa che dia quasi tutto l'ascolto al posto precedente, qualunque sia la parola. Che cosa devono contenere domande e chiavi? Perché bastano i segni del posto?
 @ You want a head that gives almost all its attention to the previous place, whatever the word. What must queries and keys contain? Why are the marks of the place enough?
 >>> soluzione
@@ -210,7 +210,7 @@ Vuoi una testa che dia quasi tutto l'ascolto al posto precedente, qualunque sia 
 **Si può imparare**: passare da $P_i$ a $P_{i-1}$ è una rotazione, cioè una matrice fissa, che $W_Q$ può contenere.
 @ **It can be learned**: going from $P_i$ to $P_{i-1}$ is a rotation, that is a fixed matrix, which $W_Q$ can contain.
 :::
-::: esercizio Un collo di bottiglia ¦ A bottleneck [medio]
+::: esercizio Memoria di una rete ricorrente e attenzione ¦ Memory of a recurrent network and attention [medio]
 Una rete che legge in fila riassume tutto in una memoria di $512$ numeri. Un testo ha $2000$ pezzi con righe di $512$ numeri. Quante volte deve comprimere? Con l'attenzione, che cosa resta disponibile, e a quale prezzo in confronti?
 @ A network that reads in a row summarises everything in a memory of $512$ numbers. A text has $2000$ tokens with rows of $512$ numbers. How many times must it compress? With attention, what stays available, and at what price in comparisons?
 >>> soluzione
@@ -223,7 +223,7 @@ Una rete che legge in fila riassume tutto in una memoria di $512$ numeri. Un tes
 **Il prezzo.** $2000^2=4$ milioni di confronti, circa la metà con la maschera: $\tfrac{2000\cdot2001}2\approx 2$ milioni.
 @ **The price.** $2000^2=4$ million comparisons, about half with the mask: $\tfrac{2000\cdot2001}2\approx 2$ million.
 :::
-::: esercizio Una media pesata che conosci già ¦ A weighted mean you already know [avanzato]
+::: esercizio Attenzione e regressione a kernel ¦ Attention and kernel regression [avanzato]
 Hai $n$ esempi $(x_j,y_j)$ e un punto nuovo $x$. Prendi come domanda $x$, come chiavi gli $x_j$, come valori gli $y_j$, e come confronto $-\tfrac{(x-x_j)^2}{2h^2}$ al posto del prodotto. Che cosa calcola l'attenzione? Che ruolo ha $h$? Che cosa cambia quando domande e chiavi si imparano?
 @ You have $n$ examples $(x_j,y_j)$ and a new point $x$. Take $x$ as query, the $x_j$ as keys, the $y_j$ as values, and $-\tfrac{(x-x_j)^2}{2h^2}$ as comparison in place of the product. What does attention compute? What role does $h$ play? What changes when queries and keys are learned?
 >>> soluzione
@@ -238,7 +238,7 @@ Hai $n$ esempi $(x_j,y_j)$ e un punto nuovo $x$. Prendi come domanda $x$, come c
 :::
 
 # domande
-::: domanda Il totale dell'ascolto ¦ The total of the attention
+::: domanda Somma delle quote di attenzione ¦ Sum of the attention weights
 Le chiavi di una frase sono tutte lontane dalla domanda di una parola: i confronti sono molto negativi e quasi uguali. Che cosa riceve?
 @ A word finds no key that matches its query: all the comparisons are very negative and almost equal. What does it receive?
 ( ) Zero: nessuno risponde. | Le quote sommano sempre a uno, anche fra risposte cattive.
@@ -248,7 +248,7 @@ Le chiavi di una frase sono tutte lontane dalla domanda di una parola: i confron
 (x) Circa la media di tutti i valori. | Contano le differenze fra i confronti, e qui sono quasi nulle.
 @ About the mean of all the values. | What counts is the differences between the comparisons, and here they are almost zero.
 :::
-::: domanda Il doppio delle parole ¦ Twice the words
+::: domanda Parametri e memoria con un testo doppio ¦ Parameters and memory with a doubled text
 Un testo passa da $500$ a $1000$ pezzi. Che cosa succede ai pesi da imparare e ai confronti da fare?
 @ A text goes from $500$ to $1000$ tokens. What happens to the weights to learn and to the comparisons to do?
 ( ) I pesi quadruplicano, i confronti restano uguali. | È il contrario.
@@ -258,7 +258,7 @@ Un testo passa da $500$ a $1000$ pezzi. Che cosa succede ai pesi da imparare e a
 ( ) Raddoppiano entrambi. | Le matrici ignorano la lunghezza del testo, e i confronti sono coppie.
 @ Both double. | The matrices ignore the length of the text, and the comparisons are pairs.
 :::
-::: domanda A che cosa serve la maschera ¦ What the mask is for
+::: domanda Funzione della maschera causale ¦ Function of the causal mask
 In un modello che scrive, ogni posto può guardare soltanto sé stesso e quelli prima. Perché?
 @ In a model that writes, every place can look only at itself and those before it. Why?
 ( ) Per risparmiare metà dei conti. | È un vantaggio secondario.

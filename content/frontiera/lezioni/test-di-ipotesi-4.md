@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Venti spezie
+::: problema Falsi positivi in venti prove
 Un gruppo prova se una spezia protegge dal raffreddore. Ne prova venti, una per esperimento, con soglia $0{,}05$. Diciannove risultati sono deludenti. Uno, il cardamomo, dà $p=0{,}03$. Il comunicato dice: «Il cardamomo previene il raffreddore, risultato significativo». Che cosa manca nel comunicato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Cento ipotesi, dieci vere
+::: previsione Scoperte vere fra cento ipotesi
 Si provano cento ipotesi. In dieci l'effetto esiste, e il test lo vede $85$ volte su $100$. Con la soglia $0{,}05$, quante delle ipotesi dichiarate saranno falsi allarmi, più o meno?
 ( ) Il $5\%$
 (x) Circa un terzo.
@@ -84,7 +84,7 @@ Con potenza $20\%$ la quota scende a $0{,}31$: due scoperte su tre sono false, e
 
 **Sbirciare.** Guardare i dati ogni dieci osservazioni e fermarsi al primo $p<0{,}05$ moltiplica i biglietti. Con cento osservazioni in tutto, i falsi allarmi passano dal $5\%$ al $20\%$; guardando dopo ogni osservazione superano il $35\%$.
 
-::: approfondimento Il salmone che pensava
+::: approfondimento Attivazione cerebrale di un salmone
 Nel $2009$ un gruppo di ricercatori americani mise in un apparecchio per la risonanza magnetica un salmone atlantico intero, comprato al mercato e morto. Gli mostrò fotografie di persone in varie situazioni, con la richiesta di indovinare che cosa provassero. L'analisi divide il cervello in migliaia di cubetti ed esegue un test per ognuno. Senza correzioni comparve una piccola zona «attiva» nel cervello del salmone. Con le correzioni per i test multipli sparì tutto. Lo scherzo era serio: in quegli anni molti studi sul cervello pubblicavano risultati privi di correzione. Gli autori vinsero un premio Ig Nobel, e la correzione è diventata la norma.
 :::
 
@@ -102,7 +102,7 @@ Sommando sulle $m_0$ ipotesi senza effetto si ottiene $\tfrac{m_0}m\,\alpha\le\a
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dieci valori p, tre regole
+::: esempio Bonferroni, Holm, Benjamini-Hochberg
 Dieci test danno $p$ uguali a $0{,}001$; $0{,}008$; $0{,}012$; $0{,}030$; $0{,}040$; $0{,}20$; $0{,}35$; $0{,}50$; $0{,}70$; $0{,}90$. Quali si dichiarano con $\alpha=0{,}05$?
 
 **Senza correzione.** I primi cinque.
@@ -114,7 +114,7 @@ Dieci test danno $p$ uguali a $0{,}001$; $0{,}008$; $0{,}012$; $0{,}030$; $0{,}0
 **Benjamini e Hochberg.** Le soglie sono $0{,}005;\ 0{,}010;\ 0{,}015;\ 0{,}020;\dots$ L'ultimo posto in regola è il terzo: se ne dichiarano tre.
 :::
 
-::: esempio Tredici confronti dichiarati
+::: esempio Risultati attesi per caso in uno studio
 Uno studio elenca cento confronti previsti e tredici con $p<0{,}05$. Un secondo studio elenca un solo confronto, con $p=0{,}04$, e nella nota si legge: «sono state esplorate anche altre misure». Quale è più informativo?
 
 **Il primo.** Se non ci fosse niente se ne attendevano cinque. Tredici sono molti di più: $P(X\ge 13)\approx 0{,}0015$ per una binomiale. Una parte è quasi certamente vera, e una regola aiuta a dire quale.
@@ -155,21 +155,21 @@ Un solo sguardo finale mantiene il $5\%$ promesso. Chi vuole guardare durante la
 
 ## Gli errori tipici {#errori}
 
-::: errore Dichiarare soltanto i test riusciti
+::: errore Pubblicazione dei soli test riusciti
 Il numero dei tentativi fa parte del risultato. Un rapporto dice quante misure, quanti gruppi e quante esclusioni sono state provate.
 :::
 
-::: errore Confermare un'ipotesi con i dati che l'hanno suggerita
+::: errore Conferma sui dati che hanno suggerito l'ipotesi
 Un andamento curioso trovato esplorando supererà quasi certamente il test sugli stessi dati: è stato scelto per quello. Si divide il campione, oppure se ne raccoglie un altro.
 :::
 
-::: errore Correggere per tutto ciò che esiste
+::: errore Estensione eccessiva della correzione
 La famiglia da correggere è l'insieme delle domande a cui si risponde insieme. Mettervi ogni test mai eseguito porta soglie impossibili e fa sparire anche gli effetti veri. La scelta va dichiarata e motivata.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattordici domande [base]
+::: esercizio Probabilità di un falso positivo su $14$ domande [base]
 Un questionario confronta due gruppi su $14$ domande indipendenti, con $\alpha=0{,}05$. Se i gruppi sono uguali in tutto, con quale probabilità si trova almeno una differenza «significativa»? Quale soglia userebbe Bonferroni?
 >>> soluzione
 **La probabilità.** $1-0{,}95^{14}\approx 0{,}51$: più probabile che no.
@@ -177,7 +177,7 @@ Un questionario confronta due gruppi su $14$ domande indipendenti, con $\alpha=0
 **La soglia.** $\tfrac{0{,}05}{14}\approx 0{,}0036$.
 :::
 
-::: esercizio Cinque valori [base]
+::: esercizio Applicazione di tre correzioni [base]
 Applica le tre regole, con $\alpha=0{,}05$, a $0{,}003;\ 0{,}012;\ 0{,}021;\ 0{,}040;\ 0{,}30$.
 >>> soluzione
 **Bonferroni.** Soglia $0{,}01$: una sola.
@@ -187,7 +187,7 @@ Applica le tre regole, con $\alpha=0{,}05$, a $0{,}003;\ 0{,}012;\ 0{,}021;\ 0{,
 **Benjamini e Hochberg.** Soglie $0{,}01;\ 0{,}02;\ 0{,}03;\ 0{,}04;\ 0{,}05$. La quarta è rispettata, con l'uguale: quattro.
 :::
 
-::: esercizio Un campo di frontiera [medio]
+::: esercizio Quota di risultati veri in un campo nuovo [medio]
 In un campo nuovo una ipotesi su venti è vera e la potenza è $50\%$. Con $\alpha=0{,}05$, quale quota delle scoperte è vera? E con $\alpha=0{,}005$, se la potenza scende al $20\%$?
 >>> soluzione
 **Con $0{,}05$.** Su mille: $25$ vere trovate, $47{,}5$ falsi allarmi. $\tfrac{25}{72{,}5}\approx 0{,}34$.
@@ -197,7 +197,7 @@ In un campo nuovo una ipotesi su venti è vera e la potenza è $50\%$. Con $\alp
 **La lettura.** Le scoperte sono più affidabili e molte di meno. Servono più dati per averne altrettante.
 :::
 
-::: esercizio Il giardino dei sentieri [medio]
+::: esercizio Gradi di libertà dell'analista [medio]
 Un analista può scegliere fra due misure, tre sottogruppi e due criteri per escludere i valori lontani. Quante analisi diverse ha a disposizione? Se fossero indipendenti e senza effetto, con quale probabilità almeno una avrebbe $p<0{,}05$? Il numero vero è più alto o più basso?
 >>> soluzione
 **Le analisi.** $2\cdot 3\cdot 2=12$.
@@ -207,7 +207,7 @@ Un analista può scegliere fra due misure, tre sottogruppi e due criteri per esc
 **Il confronto.** Più bassa, perché le analisi usano in gran parte gli stessi dati e tendono ad andare d'accordo. Resta comunque ben sopra il $5\%$, anche per un analista che ne esegue una sola dopo aver guardato i dati per sceglierla.
 :::
 
-::: esercizio La soglia esatta [avanzato]
+::: esercizio Correzione di Šidák [avanzato]
 Con $m$ test indipendenti trova la soglia $\alpha'$ che rende l'errore di famiglia esattamente $\alpha$. Confrontala con $\tfrac\alpha m$ per $m=20$ e spiega quale delle due è valida anche quando i test sono legati.
 >>> soluzione
 **La soglia.** $1-(1-\alpha')^m=\alpha$ dà $\alpha'=1-(1-\alpha)^{1/m}$.
@@ -219,21 +219,21 @@ Con $m$ test indipendenti trova la soglia $\alpha'$ che rende l'errore di famigl
 
 ## Hai capito? {#domande}
 
-::: domanda Il controllo dei controlli
+::: domanda Falsi allarmi in un anno di controlli
 Un tecnico prova ogni giorno per un anno se una macchina è fuori taratura, con $\alpha=0{,}01$. La macchina è perfetta. Che cosa ti aspetti?
 (x) Tre o quattro allarmi nell'anno. | $365\cdot 0{,}01\approx 3{,}7$, tutti falsi.
 ( ) Un allarme ogni cento anni. | È una volta ogni cento prove.
 ( ) Nessun allarme: la soglia è severa. | Severa per un giorno, e i giorni sono trecentosessantacinque.
 :::
 
-::: domanda Quale garanzia
+::: domanda Scelta fra due garanzie
 Uno studio esamina ventimila geni per sceglierne un centinaio da studiare in laboratorio, uno per uno. Quale regola è adatta?
 (x) Benjamini e Hochberg. | Qualche falso allarme è accettabile, purché la quota sia sotto controllo.
 ( ) Nessuna, perché si ricontrolla tutto. | Con $\alpha=0{,}05$ passerebbero mille geni per puro caso.
 ( ) Bonferroni, perché i test sono molti. | Eliminerebbe quasi tutti i geni interessanti per evitare anche un solo errore.
 :::
 
-::: domanda Fermarsi al momento giusto
+::: domanda Raccolta interrotta in base al risultato
 Un collega dice: «A $60$ osservazioni $p$ era $0{,}08$, ne ho aggiunte $20$ ed è diventato $0{,}04$». Qual è il problema?
 (x) Il campione è cresciuto perché il primo risultato non bastava. | Sono due biglietti: i falsi allarmi superano il $5\%$ dichiarato.
 ( ) Nessuno: più dati migliorano sempre il test. | Lo migliorano quando la decisione di raccoglierli è indipendente dal risultato.

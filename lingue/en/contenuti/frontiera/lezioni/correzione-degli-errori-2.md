@@ -225,7 +225,7 @@ $Z_2$ takes place. Which lights go on? What remedy?
 **The remedy.** A $Z$ on $2$, on $1$ or on $0$: the effect is the same.
 :::
 
-::: esercizio Quantum Hamming bound [medio]
+::: esercizio Computation of the quantum Hamming bound [medio]
 Check the inequality $2(1+3n)\le2^n$ for $n=3,4,5,7$. How many syndromes are left unused with seven qubits?
 >>> soluzione
 **The cases.** $n=3$: $20>8$. $n=4$: $26>16$. $n=5$: $32=32$. $n=7$: $44<128$.

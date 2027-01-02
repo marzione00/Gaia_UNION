@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Cento alberi instabili
+::: problema Aggregazione di alberi instabili
 Un albero cambia faccia appena cambiano pochi dati. Sembra un difetto senza rimedio. E se invece di un albero ne facessi crescere cento, ognuno su dati un po' diversi, e li facessi votare?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Meno scelta, risultato migliore?
+::: previsione Selezione casuale delle variabili
 Ogni albero cresce su cento punti ripescati a sorte. A ogni taglio può scegliere fra le due misure disponibili, oppure deve usarne una estratta a sorte. In quale caso il voto di cento alberi sbaglia di meno?
 ( ) Quando può scegliere: ogni albero è migliore.
 (x) Quando la misura è estratta a sorte: ogni albero è un po' peggiore, e sono più diversi.
@@ -80,7 +80,7 @@ Qui $\sigma^2$ è la varianza di un albero e $\rho$ la correlazione fra due albe
 | si legge | sì | a fatica |
 | scelte da fare | quanto potare | $m$, e abbastanza alberi |
 
-::: approfondimento Vox populi
+::: approfondimento Galton e il giudizio collettivo
 Nel $1907$ Francis Galton studiò i biglietti di una gara alla fiera del bestiame di Plymouth: $787$ persone avevano guardato un bue e stimato quanto avrebbe pesato una volta macellato. La stima di mezzo era $1207$ libbre, il peso $1198$. Galton, scettico verso il giudizio della gente comune, ne fu colpito e lo scrisse. Nel $1996$ Leo Breiman ne fece un metodo per i modelli instabili. L'idea di sorteggiare anche le misure venne da Tin Kam Ho nel $1995$, e nel $2001$ Breiman unì le due cose nelle foreste casuali di oggi.
 :::
 
@@ -100,7 +100,7 @@ Si ottiene sviluppando $(t_b-\bar t+\bar t-y)^2$, dove il doppio prodotto si ann
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una giuria indipendente
+::: esempio Maggioranza di giurati indipendenti
 Ogni giurato sbaglia con probabilità $0{,}3$, e per conto suo. Quanto sbaglia la maggioranza di $3$, di $11$, di $101$?
 
 **Tre.** $3\cdot0{,}3^2\cdot0{,}7+0{,}3^3=0{,}216$.
@@ -110,7 +110,7 @@ Ogni giurato sbaglia con probabilità $0{,}3$, e per conto suo. Quanto sbaglia l
 **La lettura.** Con giurati indipendenti l'errore precipita. È il teorema della giuria di Condorcet, del $1785$. Una foresta scende molto più piano, perché i suoi alberi si somigliano.
 :::
 
-::: esempio Più alberi o alberi più diversi
+::: esempio Numero di alberi e correlazione
 Un albero ha varianza $1$ e la correlazione è $0{,}5$. Quanto vale la varianza con $10$, $100$, infiniti alberi? E se si abbassa la correlazione a $0{,}3$ pagando una varianza di $1{,}1$, con $100$ alberi?
 
 **Con $\rho=0{,}5$.** $0{,}55$; $0{,}505$; $0{,}5$.
@@ -120,7 +120,7 @@ Un albero ha varianza $1$ e la correlazione è $0{,}5$. Quanto vale la varianza 
 **La lettura.** Oltre cento alberi non si guadagna quasi più nulla. La diversità, invece, sposta il pavimento.
 :::
 
-::: esempio Due stime dello stesso errore
+::: esempio Errore fuori dal campione
 Nel laboratorio, con cento alberi e una misura a sorte, l'errore fuori dal sacco è il $9\%$ e quello sui mille punti nuovi il $13{,}4\%$. Si contraddicono?
 
 **L'incertezza.** Il primo viene da cento casi: l'errore standard è $\sqrt{\tfrac{0{,}09\cdot0{,}91}{100}}\approx 2{,}9$ punti. Il secondo da mille: circa $1{,}1$.
@@ -157,21 +157,21 @@ Ogni giurato, con probabilità $c$, ripete una voce comune invece di giudicare. 
 
 ## Gli errori tipici {#errori}
 
-::: errore Temere troppi alberi
+::: errore Sovradattamento attribuito al numero di alberi
 Aggiungendo alberi l'errore si assesta, e la memoria del modello resta la stessa. Il limite è il tempo di calcolo. A poter essere troppo grandi sono i singoli alberi, e la media di solito lo perdona.
 :::
 
-::: errore Aspettarsi una folla da cento copie
+::: errore Aggregazione di modelli identici
 Cento modelli addestrati sugli stessi dati nello stesso modo danno la stessa risposta. Il guadagno viene dal disaccordo, quindi va provocato.
 :::
 
-::: errore Prevedere fuori dai dati
+::: errore Estrapolazione con una foresta
 Una foresta fa la media di foglie, e ogni foglia è una media di dati visti. Per quanto si chieda lontano, la risposta resta dentro l'intervallo dei valori osservati.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre giurati [base]
+::: esercizio Errore di tre giurati [base]
 Tre giurati indipendenti sbagliano ciascuno con probabilità $0{,}2$. Quanto sbaglia la maggioranza? E se sbagliano con probabilità $0{,}6$?
 >>> soluzione
 **Bravi.** $3\cdot0{,}04\cdot0{,}8+0{,}008=0{,}104$: la metà circa.
@@ -179,7 +179,7 @@ Tre giurati indipendenti sbagliano ciascuno con probabilità $0{,}2$. Quanto sba
 **Peggio di una moneta.** $3\cdot0{,}36\cdot0{,}4+0{,}216=0{,}648$: il voto amplifica anche l'incapacità.
 :::
 
-::: esercizio Chi giudica chi [base]
+::: esercizio Alberi che escludono un dato [base]
 Una foresta di $300$ alberi cresce su $1000$ casi. In media, quanti casi distinti vede un albero? Quanti alberi giudicano un caso nella prova fuori dal sacco?
 >>> soluzione
 **I casi.** $1000\,(1-0{,}999^{1000})\approx 632$.
@@ -187,7 +187,7 @@ Una foresta di $300$ alberi cresce su $1000$ casi. In media, quanti casi distint
 **Gli alberi.** $300\cdot0{,}368\approx 110$.
 :::
 
-::: esercizio Una misura prepotente [medio]
+::: esercizio Variabile dominante e correlazione [medio]
 Fra $16$ misure una è molto più utile delle altre. Nel bagging, da quale domanda cominciano quasi tutti gli alberi? Con $m=4$ misure a sorte, in quanti alberi la misura forte è disponibile alla radice? Perché può essere un bene?
 >>> soluzione
 **Nel bagging** quasi tutti cominciano dalla misura forte: alberi molto simili, $\rho$ alta.
@@ -197,7 +197,7 @@ Fra $16$ misure una è molto più utile delle altre. Nel bagging, da quale doman
 **Il bene.** Le misure deboli possono parlare, e gli errori si somigliano meno. Più in basso la misura forte avrà altre occasioni.
 :::
 
-::: esercizio Quanti alberi bastano [medio]
+::: esercizio Numero sufficiente di alberi [medio]
 Con $\rho=0{,}4$ e $\sigma^2=1$, quanti alberi servono perché la varianza superi il suo limite di meno del $5\%$? Con quale $\rho$ il limite si dimezza?
 >>> soluzione
 **Il limite** è $0{,}4$. Serve $\tfrac{0{,}6}B<0{,}05\cdot0{,}4=0{,}02$, cioè $B>30$.
@@ -205,7 +205,7 @@ Con $\rho=0{,}4$ e $\sigma^2=1$, quanti alberi servono perché la varianza super
 **Dimezzare.** Con $\rho=0{,}2$, se $\sigma^2$ resta uguale: nessun numero di alberi lo farebbe da solo.
 :::
 
-::: esercizio Il valore del disaccordo [avanzato]
+::: esercizio Scomposizione in errore e disaccordo [avanzato]
 Tre modelli prevedono $8$, $11$, $14$; il valore vero è $12$. Verifica che l'errore quadratico della media è l'errore medio meno il disaccordo. Mostra poi con un esempio che per il **voto** fra classi una garanzia simile manca.
 >>> soluzione
 **I singoli.** $16$, $1$, $4$: in media $7$. **La media** è $11$, con errore $1$.
@@ -217,21 +217,21 @@ Tre modelli prevedono $8$, $11$, $14$; il valore vero è $12$. Verifica che l'er
 
 ## Hai capito? {#domande}
 
-::: domanda Da cento a diecimila alberi
+::: domanda Effetto di molti alberi in più
 Con cento alberi l'errore è assestato al $12\%$. Che cosa succede con diecimila?
 ( ) Cala verso zero. | Accadrebbe con errori indipendenti, come nella giuria di Condorcet.
 (x) Quasi nulla. | Resta la parte comune degli errori, $\rho\sigma^2$, più la distorsione e il rumore.
 ( ) Sale, perché il modello è cento volte più complesso. | La media di alberi si assesta: aggiungerne cambia sempre meno.
 :::
 
-::: domanda La forza del voto
+::: domanda Quota di voti e probabilità
 Per un paziente $51$ alberi su $100$ dicono «malato». Come si legge?
 ( ) Malato, con la sicurezza di un voto a maggioranza. | La maggioranza c'è, ed è di un voto solo.
 ( ) La foresta è guasta. | Un voto diviso è un'informazione: il caso sta vicino al confine.
 (x) Il caso è incerto, e la quota dei voti lo segnala. | Come punteggio, $0{,}51$ vale molto più del solo verdetto.
 :::
 
-::: domanda Due colonne gemelle
+::: domanda Importanza di variabili ridondanti
 Mescolando la colonna «altezza in cm» l'errore resta uguale. Nei dati c'è anche «altezza in pollici». Che cosa concludi?
 ( ) L'altezza è irrilevante. | Le due colonne si coprono a vicenda.
 ( ) I centimetri sono peggiori dei pollici. | Per un albero le due colonne sono identiche.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A billion tests, and no certainty
+::: problema Limits of exhaustive testing
 A function receives two $64$-bit integers. The possible pairs are $2^{128}$, more than three hundred billion billion billion billion. Trying a billion per second since the beginning of the universe, a negligible part would have been seen. Tests can **show** a mistake. To know that there is none we need a reasoning valid for all the pairs together. Can that reasoning be done by a machine?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two lines, backwards
+::: previsione Backward computation of a condition
 The program is `x = x + 1` and then `y = 2 * x`. At the end we want $y>6$, with integers. What is the weakest condition on $x$ at the start that guarantees it?
 ( ) $x>3$
 (x) $x>2$
@@ -77,7 +77,7 @@ It is the [substitution](unit:lambda-calcolo-tipi-e-correttezza-2) of the lambda
 
 A modern verifier passes them to a program for [SAT](unit:p-np-e-np-completezza-4) that also knows arithmetic: it looks for a counterexample, and if it proves there is none, the obligation is met.
 
-::: approfondimento The proved compiler
+::: approfondimento CompCert
 Xavier Leroy and his colleagues wrote CompCert, a compiler for the C language accompanied by a machine-checked proof that the translated program behaves like the original. In $2011$ a group at the University of Utah built a generator of random C programs, Csmith, and with it tested the most widely used compilers for three years. It found over $325$ previously unknown bugs. In CompCert too it found some, and they were all in the parts **without a proof**: in the proved parts, none. It is perhaps the most convincing experimental evidence in favour of proofs.
 :::
 
@@ -91,7 +91,7 @@ Xavier Leroy and his colleagues wrote CompCert, a compiler for the C language ac
 
 ## Worked examples {#esempi}
 
-::: esempio Swapping without an extra place
+::: esempio Swap without an auxiliary variable
 **The program.** `a = a + b`, `b = a - b`, `a = a - b`. At the end we want $a=y$ and $b=x$.
 
 **Third line.** $a-b=y$ and $b=x$.
@@ -101,7 +101,7 @@ Xavier Leroy and his colleagues wrote CompCert, a compiler for the C language ac
 **First line.** With $a+b$ in place of $a$: $b=y$ and $a+b-b=x$, that is $a=x$. It is precisely the starting state: the swap is proved for **all** integers, in three substitutions.
 :::
 
-::: esempio The part that was missing
+::: esempio Strengthened invariant
 **The program.** `s = 0`, `i = 0`, and while `i < n`: `i = i + 1`, `s = s + i`. We want $2s=n(n+1)$, starting from $n\ge0$.
 
 **The first attempt.** With $I$: $2s=i(i+1)$ a round preserves it. On exit, however, we know only $i\ge n$, and we need $i=n$. A counterexample: $n=0$, $i=1$, $s=1$.
@@ -168,21 +168,21 @@ maximum: no counterexample
 
 ## Common mistakes {#errori}
 
-::: errore Substituting forwards
+::: errore Substitution in the wrong direction
 For `x = x + 1` and end $x>3$ the initial condition is $x+1>3$. Those who reason forwards often write $x>4$, which is too much, or leave $x>3$. Backwards the rule is a substitution, with no special cases.
 :::
 
-::: errore Proving the wrong thing
+::: errore Incomplete specification
 "The result is a sorted list" is satisfied by a program that always returns the empty list. A proof guarantees that the program respects the **contract**; that the contract says what was wanted must still be read with care.
 :::
 
-::: errore Taking a broken invariant for a wrong program
+::: errore Failed obligation read as a program error
 A failed obligation says that the chosen property is too weak, or too strong. The counterexample indicates what to add, and sometimes shows a state in which the program can never find itself.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio One line at a time [base]
+::: esercizio Weakest precondition of an assignment [base]
 Compute the weakest condition: (a) `x = x - 4`, end $x\ge0$; (b) `y = x * x`, end $y=9$, with integers; (c) `t = a`, `a = b`, `b = t`, end $a=3$ and $b=7$.
 >>> soluzione
 **(a)** $x-4\ge0$, that is $x\ge4$.
@@ -192,7 +192,7 @@ Compute the weakest condition: (a) `x = x - 4`, end $x\ge0$; (b) `y = x * x`, en
 **(c)** Third line: $a=3$, $t=7$. Second: $b=3$, $t=7$. First: $b=3$, $a=7$.
 :::
 
-::: esercizio A choice [base]
+::: esercizio Weakest precondition of a conditional [base]
 `if x < 0: y = -x` else `y = x`. Compute the weakest condition for $y\ge0$ and for $y=5$.
 >>> soluzione
 **For $y\ge0$.** $(x<0\land-x\ge0)\lor(x\ge0\land x\ge0)$: $x<0$ or $x\ge0$, always true. The program guarantees $y\ge0$ without conditions.
@@ -200,7 +200,7 @@ Compute the weakest condition: (a) `x = x - 4`, end $x\ge0$; (b) `y = x * x`, en
 **For $y=5$.** $(x<0\land-x=5)\lor(x\ge0\land x=5)$: $x=-5$ or $x=5$.
 :::
 
-::: esercizio The three obligations of division [medio]
+::: esercizio Proof obligations of integer division [medio]
 For `q = 0`, `r = x`, `while r >= y: r = r - y; q = q + 1` take $I$: $x=qy+r$ and $r\ge0$. Write and check the three obligations, with $x\ge0$ and $y>0$ at the start and end $x=qy+r$, $0\le r<y$.
 >>> soluzione
 **At the start.** $x=0\cdot y+x$ and $x\ge0$: true by hypothesis.
@@ -210,7 +210,7 @@ For `q = 0`, `r = x`, `while r >= y: r = r - y; q = q + 1` take $I$: $x=qy+r$ an
 **On exit.** $I$ and $r<y$ are together the required end. Where is $y>0$ needed? For termination: it is what makes $r$ decrease.
 :::
 
-::: esercizio Finding the missing part [medio]
+::: esercizio Invariant of the computation of a power [medio]
 `p = 1`, `k = 0`, `while k < n: p = 2 * p; k = k + 1`. We want $p=2^n$, with $n\ge0$. Which invariant is needed? What happens if one part of it is forgotten?
 >>> soluzione
 **The invariant.** $p=2^k$ and $k\le n$.
@@ -220,7 +220,7 @@ For `q = 0`, `r = x`, `while r >= y: r = r - y; q = q + 1` take $I$: $x=qy+r$ an
 **Without $k\le n$.** The exit fails, for example with $k=1$, $p=2$, $n=0$. **Without $p=2^k$** only $k=n$ remains, which is silent about $p$.
 :::
 
-::: esercizio Why loops need help [avanzato]
+::: esercizio Undecidability of the condition for loops [avanzato]
 Suppose that an algorithm computes, for every program $S$ with loops, whether $\{\text{true}\}\;S\;\{\text{false}\}$ is a respected contract. Prove that it would decide halting. What follows for invariants?
 >>> soluzione
 **What the contract says.** "If $S$ terminates, false holds at the end". False never holds, so the contract is respected exactly when $S$ **does not terminate**, from whatever state it starts.
@@ -232,21 +232,21 @@ Suppose that an algorithm computes, for every program $S$ with loops, whether $\
 
 ## Did you get it? {#domande}
 
-::: domanda Climbing back one line
+::: domanda Condition before a statement
 After `x = 3 * x` we want $x+y=10$. What must hold before?
 ( ) $x+3y=10$ | Only the assigned variable, which is $x$, is replaced.
 (x) $3x+y=10$ | In place of $x$ we put what is assigned to it.
 ( ) $x+y=30$ | The substitution concerns the $x$, and the rest of the statement stays.
 :::
 
-::: domanda What remains at the end
+::: domanda Final implication of the verification
 After climbing back through the whole program, what still has to be done?
 (x) Prove a few implications between formulas, with no more programs. | It is the task of a solver, or of a little algebra.
 ( ) Rewrite the program in the lambda calculus. | The calculation works on the formulas, and the program stays as it is.
 ( ) Run the program on many cases. | Tests help to find mistakes, and the proof does without them.
 :::
 
-::: domanda The limits of a proof
+::: domanda Limits of a formal verification
 A program has been proved correct. What can still go wrong?
 ( ) Nothing: a proof is final. | It is final with respect to the written contract.
 (x) The contract may describe something different from what was needed. | Reading the contract remains human work.

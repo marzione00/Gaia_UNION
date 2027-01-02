@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una striscia arrotolata
+::: problema Varietà non lineari
 Arrotola una striscia di carta con sopra una fila di punti. Chi guarda il rotolo di taglio vede una spirale. L'ordine lungo la striscia è un numero solo per punto, eppure nessuna ombra lo mostra: due punti su giri vicini cadono uno accanto all'altro, anche se sulla carta sono lontani.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti vicini per la formica
+::: previsione Scelta del numero di vicini
 Ogni punto viene unito ai suoi vicini più prossimi. Con due vicini la rete è in pezzi staccati. Con quattro l'ordine lungo la striscia si ritrova perfettamente. Che cosa succede con dieci?
 ( ) Migliora ancora.
 ( ) Resta perfetto.
@@ -84,7 +84,7 @@ $$\parte{p}{p_{j|i}\propto e^{-\frac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}}},\qqu
 | la grandezza di un'isola | no: ogni punto ha la sua scala |
 | il numero di isole | da verificare con altri valori dei parametri |
 
-::: approfondimento Due articoli nello stesso numero
+::: approfondimento Isomap e LLE
 Nel dicembre del $2000$ la rivista *Science* pubblicò nello stesso numero due modi di distendere una superficie: Isomap, di Joshua Tenenbaum, Vin de Silva e John Langford, e un metodo di Sam Roweis e Lawrence Saul che chiede a ogni punto di restare la stessa mescolanza dei suoi vicini. Nel $2008$ Laurens van der Maaten e Geoffrey Hinton presentarono t-SNE, le cui mappe a isole colorate sono oggi ovunque, soprattutto in biologia. Sono così convincenti che molti articoli hanno dovuto elencare le letture sbagliate. Con i parametri scelti male, isole nette spuntano anche da una nuvola sola.
 :::
 
@@ -102,7 +102,7 @@ Quindi $d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre paesi su una strada
+::: esempio Posizioni dalle distanze
 Le distanze fra tre paesi sono $2$, $3$ e $5$. Ricostruisci le posizioni con il metodo.
 
 **I quadrati.** Righe $(0,4,25)$, $(4,0,9)$, $(25,9,0)$: medie $\tfrac{29}3$, $\tfrac{13}3$, $\tfrac{34}3$, media generale $\tfrac{76}9$.
@@ -112,7 +112,7 @@ Le distanze fra tre paesi sono $2$, $3$ e $5$. Ricostruisci le posizioni con il 
 **I segni.** $-\tfrac73$, $-\tfrac13$, $\tfrac83$ danno le distanze giuste: è la strada con i paesi in $0$, $2$, $5$, centrata in $\tfrac73$.
 :::
 
-::: esempio In linea retta o lungo l'arco
+::: esempio Distanza euclidea e distanza geodetica
 Cento punti su una semicirconferenza di raggio $1$. Quanto distano gli estremi in linea retta e lungo la rete dei vicini? Che cosa restituisce Isomap?
 
 **Le distanze.** In linea retta $2$. Lungo la rete circa $\pi\approx 3{,}14$: la somma di $99$ corde cortissime.
@@ -122,7 +122,7 @@ Cento punti su una semicirconferenza di raggio $1$. Quanto distano gli estremi i
 **La lettura.** L'ombra più lunga avrebbe dato un segmento lungo $2$, con i punti fitti agli estremi.
 :::
 
-::: esempio Un'isola grande e una piccola
+::: esempio Grandezza delle isole in t-SNE
 Una mappa t-SNE mostra due isole della stessa grandezza. Nei dati la prima ha deviazione $1$, la seconda $10$. C'è un errore?
 
 **Il motivo.** La larghezza $\sigma_i$ si adatta a ogni punto perché abbia, per esempio, trenta vicini. Un gruppo fitto e uno rado finiscono con vicinanze uguali, quindi con isole uguali.
@@ -186,21 +186,21 @@ L'ultima colonna è la strada più lunga sulla rete. Quando compaiono le scorcia
 
 ## Gli errori tipici {#errori}
 
-::: errore Misurare le distanze fra le isole
+::: errore Distanze fra isole interpretate
 In una mappa t-SNE due isole vicine possono essere gruppi lontanissimi. Il metodo si occupa dei vicini, e sistema le isole dove c'è posto.
 :::
 
-::: errore Raggruppare sulla mappa
+::: errore Raggruppamento eseguito sulla mappa
 La mappa ha già deformato le densità. I gruppi si cercano nei dati, o nelle prime componenti, e la mappa serve a mostrarli.
 :::
 
-::: errore Mostrare una mappa sola
+::: errore Singola mappa presentata
 Il risultato dipende dal punto di partenza e dal numero di vicini. Se una forma sparisce cambiando questi numeri, era della mappa.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due punti [base]
+::: esercizio Scalamento multidimensionale di due punti [base]
 Due punti distano $d$. Costruisci la tabella $B$ e ritrova le posizioni.
 >>> soluzione
 **La tabella.** Ogni media di riga è $\tfrac{d^2}2$, come la media generale: $b_{11}=b_{22}=\tfrac{d^2}4$, $b_{12}=-\tfrac{d^2}4$.
@@ -208,7 +208,7 @@ Due punti distano $d$. Costruisci la tabella $B$ e ritrova le posizioni.
 **Le posizioni.** $-\tfrac d2$ e $\tfrac d2$.
 :::
 
-::: esercizio La strada sulla rete [base]
+::: esercizio Distanze geodetiche su un grafo [base]
 Cinque punti sono uniti così: $A$–$B$ lungo $1$, $B$–$C$ lungo $2$, $C$–$D$ lungo $1$, $D$–$E$ lungo $2$. Trova la distanza fra $A$ ed $E$. Quanto diventa se si aggiunge un filo $A$–$D$ lungo $1{,}5$? Che cosa succede alla mappa?
 >>> soluzione
 **Senza il filo.** $1+2+1+2=6$.
@@ -216,7 +216,7 @@ Cinque punti sono uniti così: $A$–$B$ lungo $1$, $B$–$C$ lungo $2$, $C$–$
 **Con il filo.** $1{,}5+2=3{,}5$. La catena si chiude in un anello con una coda: su una retta l'ordine si perde.
 :::
 
-::: esercizio Il numero di vicini efficace [medio]
+::: esercizio Perplessità [medio]
 In t-SNE si fissa la *perplessità*, $2^H$, dove $H$ è l'entropia in bit delle $p_{j|i}$. Quanto vale se il punto $i$ guarda $k$ vicini allo stesso modo? E se dà $\tfrac12$ a uno e $\tfrac18$ a quattro altri?
 >>> soluzione
 **Alla pari.** $H=\log_2k$, perplessità $k$: è un numero efficace di vicini.
@@ -224,7 +224,7 @@ In t-SNE si fissa la *perplessità*, $2^H$, dove $H$ è l'entropia in bit delle 
 **Disuguali.** $H=\tfrac12\cdot1+4\cdot\tfrac18\cdot3=2$: perplessità $4$, meno dei cinque guardati.
 :::
 
-::: esercizio Chi paga di più [medio]
+::: esercizio Asimmetria della divergenza di Kullback-Leibler [medio]
 Nella somma $\sum p\ln\tfrac pq$ confronta due errori: due vicini, $p=0{,}1$, messi lontani, $q=0{,}001$; due lontani, $p=0{,}001$, messi vicini, $q=0{,}1$. Che cosa ne segue per le mappe?
 >>> soluzione
 **Il primo.** $0{,}1\ln100\approx 0{,}46$. **Il secondo.** $0{,}001\ln0{,}01\approx-0{,}005$.
@@ -232,7 +232,7 @@ Nella somma $\sum p\ln\tfrac pq$ confronta due errori: due vicini, $p=0{,}1$, me
 **La conseguenza.** Separare i vicini costa cento volte di più. Il metodo cura la struttura locale, e su quella globale promette poco.
 :::
 
-::: esercizio Un anello non si stende [avanzato]
+::: esercizio Distanze non euclidee su un anello [avanzato]
 Quattro punti su un anello hanno distanze lungo l'anello $1$ fra vicini e $2$ fra opposti. Costruisci $B$ e trova i suoi autovalori. Che cosa significa quello negativo?
 >>> soluzione
 **La tabella.** I quadrati di ogni riga sono $0,1,4,1$, con media $\tfrac32$: $b=\tfrac12\big(\tfrac32-d^2\big)$, cioè $\tfrac34$ sulla diagonale, $\tfrac14$ fra vicini, $-\tfrac54$ fra opposti.
@@ -244,21 +244,21 @@ Quattro punti su un anello hanno distanze lungo l'anello $1$ fra vicini e $2$ fr
 
 ## Hai capito? {#domande}
 
-::: domanda Da dove cominciare
+::: domanda Primo metodo per dati nuovi
 Hai cento misure per ognuno di diecimila casi e vuoi farti un'idea. Qual è il primo disegno?
 (x) Le prime due o tre componenti principali. | Sono rette, si ripetono uguali, e le distanze si leggono. Le mappe curve vengono dopo.
 ( ) Una mappa t-SNE. | Mostra isole, e senza altro per controllarle non si sa quali siano vere.
 ( ) Cento istogrammi. | Utili per trovare errori nei dati, e muti sui legami fra le misure.
 :::
 
-::: domanda Un punto nuovo
+::: domanda Proiezione di un caso nuovo
 Hai una mappa t-SNE di mille casi. Arriva il caso mille e uno. Dove va?
 (x) Il metodo tace: ha trovato mille posizioni, senza una regola per le altre. | Si rifà la mappa, che può cambiare, oppure si usa un metodo che impara una funzione.
 ( ) Al centro della mappa. | Nessuna ragione lo mette lì.
 ( ) Nel posto dato dagli stessi pesi. | Pesi ne hanno le componenti principali. Qui ogni punto è stato spostato per conto suo.
 :::
 
-::: domanda Isole da una nuvola
+::: domanda Strutture apparenti in dati casuali
 Prendi mille punti di una sola campana in cinquanta dimensioni e fai una mappa t-SNE con due vicini efficaci. Che cosa vedi, probabilmente?
 ( ) Una nuvola tonda. | Succede con un numero di vicini ragionevole, qualche decina.
 ( ) Una linea. | Nulla spinge i punti lungo una linea.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The date the other way round
+::: problema Propagation of a change
 A company decides to write dates with the year first. One line is changed, in the module that writes them on the screen. The next day the invoices come out without a due date, the parcel labels are out of order and a monthly report adds days to years. The three broken pieces did not know they depended on that line, and nobody knew about them. Could one have **foreseen** where the change would reach?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A single arrow
+::: previsione Dependency that creates a cycle
 A shop has five modules. `screen` uses `orders` and `clients`; `orders` uses `prices` and `clients`; `clients` and `prices` use `store`; and `store`, for a detail, uses `orders`. We change `prices`. How many modules, itself included, can feel it?
 ( ) Two: `prices` and `orders`, which uses it.
 ( ) Three: also `screen`, which uses `orders`.
@@ -68,7 +68,7 @@ If $A$ uses $B$ and the arrow closes a loop, we can write an interface $I$ on $A
 
 **Merging often.** The longer two roads stay apart, the more conflicts are being prepared. In **continuous integration** everyone merges their work every day, a machine builds everything and repeats the [tests](unit:test-versioni-e-progettazione-1), and a version that breaks them is stopped at the door.
 
-::: approfondimento Eleven lines
+::: approfondimento left-pad incident
 In March $2016$ a programmer, in a dispute with the public archive of JavaScript libraries, withdrew everything he had published there. Among the rest was a library of eleven lines that added spaces to the left of a text. Other libraries used it, used in turn by others still, and within a few hours thousands of projects around the world, some very famous, could no longer be built. Almost nobody knew they depended on those eleven lines. The archive put them back in place and changed its rules on withdrawal. Well before that, in $1968$, Melvin Conway had observed another force that draws dependencies: an organisation produces systems that trace the way its people talk to one another. Four groups working on a compiler will make a compiler in four phases.
 :::
 
@@ -80,7 +80,7 @@ In March $2016$ a programmer, in a dispute with the public archive of JavaScript
 
 ## Worked examples {#esempi}
 
-::: esempio Breaking the shop's loop
+::: esempio Removal of a dependency cycle
 In the laboratory `store` uses `orders` because, when it writes an order, it calls a function of the latter to turn it into text.
 
 **Before.** Four modules in a loop. The pairs in which a change is felt are $21$ out of $25$: $84$ per cent. To test `prices` almost everything must be built.
@@ -142,21 +142,21 @@ The same order tells the integrating machine how to work: first `store`, then tw
 
 ## Common mistakes {#errori}
 
-::: errore The "utilities" module
+::: errore Module without cohesion
 It collects everything nobody knew where to put: dates, network, colours. Everyone uses it, and it in turn uses half the project. Every change goes through it. Its parts must be given back to those who have a reason to change them.
 :::
 
-::: errore Dividing into many pieces without looking at the arrows
+::: errore Division without dependency analysis
 A hundred files that use one another are worse than a single one: the same amount of things to know, plus the trip between one file and the next. A division is good if one can work on a part forgetting the inside of the others.
 :::
 
-::: errore Changing a promise and increasing the last number
+::: errore Incompatible change and version number
 Those who depend on you update by themselves from $2.4.1$ to $2.4.2$, at night, in trust. If in that version a function returns a different result, the fault appears somewhere else and nobody thinks of you. A changed promise wants the first number.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Which number changes [base]
+::: esercizio Choice of the version number [base]
 A library is at version $1.6.3$. Which will be the next if: (a) a rounding error is corrected; (b) a function is added; (c) a function is renamed; (d) the whole inside is rewritten and the promises stay?
 >>> soluzione
 **(a)** $1.6.4$. **(b)** $1.7.0$: the last numbers start again from zero.
@@ -164,7 +164,7 @@ A library is at version $1.6.3$. Which will be the next if: (a) a rounding error
 **(c)** $2.0.0$: whoever calls it by the old name breaks. **(d)** $1.6.4$, however much work it was: the promises are what counts.
 :::
 
-::: esercizio Layers and spread [base]
+::: esercizio Levels and propagation [base]
 A uses B and C; B uses D; C uses D; D uses nobody. (a) Find the layers. (b) How many pairs spread, out of $16$? (c) What changes if D starts using A?
 >>> soluzione
 **(a)** D at layer $0$, B and C at $1$, A at $2$.
@@ -174,7 +174,7 @@ A uses B and C; B uses D; C uses D; D uses nobody. (a) Find the layers. (b) How 
 **(c)** All four are in a loop: the layers vanish and the pairs become $16$ out of $16$.
 :::
 
-::: esercizio Reversing a dependency [medio]
+::: esercizio Application of dependency inversion [medio]
 The module `orders` calls `mail.send(...)` when an order is ready, and `mail` reads from `orders` the list of lines to write in the message. (a) Why is there a loop? (b) Break it in two ways. (c) Which of the two allows `orders` to be tested without sending messages?
 >>> soluzione
 **(a)** `orders` uses `mail` and `mail` uses `orders`: neither works on its own.
@@ -184,7 +184,7 @@ The module `orders` calls `mail.send(...)` when an order is ready, and `mail` re
 **(c)** The second: in the test we hand over a function that appends the text to a list, and look at the list. It is the [strategy](unit:oggetti-e-funzioni-4) received as a function.
 :::
 
-::: esercizio The green main branch [medio]
+::: esercizio Probability of a correct main branch [medio]
 Every merge, on its own, has a $2$ per cent probability of breaking something. (a) If $50$ pieces of work are merged without testing, with what probability does everything work at the end? (b) If the tests stop $90$ per cent of the faulty merges, what does it become? (c) Why, having found the fault after $50$ merges, does it pay to have made them small?
 >>> soluzione
 **(a)** $0.98^{50}\approx0.364$: almost two times out of three the project is broken.
@@ -194,7 +194,7 @@ Every merge, on its own, has a $2$ per cent probability of breaking something. (
 **(c)** By halving, six tests are enough to know which merge is guilty. If it is twenty lines long it is read in a minute; if it is two thousand, the work begins now.
 :::
 
-::: esercizio Choosing versions is hard [avanzato]
+::: esercizio Complexity of version selection [avanzato]
 Every version of a library requires certain versions of others, and of each library **only one** can be installed. Prove that deciding whether there is a choice that satisfies everyone is at least as hard as satisfying a formula made of [clauses with three literals](unit:p-np-e-np-completezza-3).
 >>> soluzione
 **The variables.** For every variable $x$ a library $L_x$ with two versions, $1$ for true and $2$ for false. Installing only one means giving $x$ a single value.
@@ -206,21 +206,21 @@ Every version of a library requires certain versions of others, and of each libr
 
 ## Did you get it? {#domande}
 
-::: domanda What can be changed with peace of mind
+::: domanda Internal change with an unchanged interface
 A module changes the way it stores its data, and its interface stays identical. Who must worry?
 (x) Only itself, if the others rely on the interface. | It is the reason why the interface exists.
 ( ) The modules it uses. | The arrows go the other way: they know nothing of it.
 ( ) Everyone who uses it. | They know the promise, and that has stayed.
 :::
 
-::: domanda Two modules in a loop
+::: domanda Drawbacks of a dependency cycle
 Why is a loop of dependencies a problem, if the program works?
 (x) Because none of the parts can be understood, tested or changed on its own. | They are a single piece, divided into several files.
 ( ) Because the program becomes slow. | The speed is almost the same.
 ( ) Because languages forbid it. | Some do, many allow it.
 :::
 
-::: domanda From two to three
+::: domanda Information in a major version change
 The library you use goes from $2.9.4$ to $3.0.0$. What does it tell you?
 ( ) That it has become faster. | If the promises stay, the third number would be enough.
 ( ) That there are many novelties. | Novelties, on their own, make the second number grow.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Hierarchy of infinities
+::: problema Comparison between infinities
 For large $x$, which is greater, $x^{100}$ or $2^x$? With $x=10$ the power wins by an enormous margin. With $x=100$ it still wins. Will it win forever?
 :::
 

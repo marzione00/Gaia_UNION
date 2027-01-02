@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Attori belli e senza talento ¦ Handsome actors without talent
+::: problema Correlazione prodotta da una selezione ¦ Correlation produced by a selection
 Fra gli attori famosi, quelli molto belli sembrano recitare peggio. Bellezza e talento si escludono? Nella popolazione, per quanto ne sappiamo, sono privi di legame. Eppure fra i famosi il legame c'è, ed è negativo. Da dove viene?
 @ Among famous actors, the very handsome ones seem to act worse. Do beauty and talent exclude each other? In the population, as far as we know, they have no tie. Yet among the famous the tie is there, and it is negative. Where does it come from?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ Water flows one way. Information goes both ways, whatever the direction of the arrows.
 
 # esperimento
-::: previsione Due rubinetti insieme ¦ Two taps together
+::: previsione Dipendenza fra cause con un effetto comune ¦ Dependence between causes with a common effect
 Nel giardino, sapere se l'irrigatore era acceso dice qualcosa sulla **strada**? Ci sono due cammini: uno passa per l'erba, dove due frecce si scontrano; l'altro sale alle nuvole e scende per la pioggia. Conosci il cielo, e vedi l'erba bagnata. Allora…
 @ In the garden, does knowing whether the sprinkler was on say something about the **road**? There are two paths: one goes through the grass, where two arrows collide; the other goes up to the clouds and down through the rain. You know the sky, and see the wet grass. Then…
 ( ) nessuna informazione passa: il cielo chiude tutto.
@@ -90,7 +90,7 @@ Il contrario vale quasi sempre: se un cammino è aperto, per quasi tutte le scel
 @ **Indistinguishable maps.** $A\to B\to C$, $A\leftarrow B\leftarrow C$ and $A\leftarrow B\to C$ promise the same thing, $A$ and $C$ independent given $B$. No observed data distinguish them. Two maps are equivalent if they have the same links and the same collisions between nodes not joined to each other. It is the collision that leaves a fingerprint.
 **Scegliere che cosa tenere fermo.** Per confrontare come in un esperimento si tiene ferma la fonte comune. Tenere fermo il punto di uno scontro fa il danno opposto: crea un legame che non c'era.
 @ **Choosing what to hold fixed.** To compare as in an experiment we hold the common source fixed. Holding fixed the point of a collision does the opposite harm: it creates a tie that was not there.
-::: approfondimento Il paradosso dell'ospedale ¦ The hospital paradox
+::: approfondimento Paradosso di Berkson ¦ Berkson's paradox
 Nel $1946$ il medico e statistico Joseph Berkson osservò che, fra i **ricoverati**, due malattie senza legame appaiono legate. Si entra in ospedale per l'una o per l'altra, quindi chi è dentro senza la prima ha più probabilità di avere la seconda. Ogni studio fatto soltanto su chi è passato da un filtro corre lo stesso rischio: gli assunti di un'azienda, gli articoli pubblicati, chi risponde a un sondaggio. Il criterio per leggere le indipendenze sulla mappa arrivò quarant'anni dopo, con Judea Pearl, Dan Geiger e Thomas Verma.
 @ In $1946$ the doctor and statistician Joseph Berkson observed that, among **hospital patients**, two unrelated diseases appear related. One enters hospital for one or for the other, so whoever is inside without the first is more likely to have the second. Every study made only on those who have passed through a filter runs the same risk: the people hired by a company, the articles published, those who answer a survey. The criterion for reading the independences on the map arrived forty years later, with Judea Pearl, Dan Geiger and Thomas Verma.
 :::
@@ -106,7 +106,7 @@ La legge generale si ottiene componendo questi tre casi lungo i cammini; la dimo
 @ The general law is obtained by composing these three cases along the paths; the complete proof is in Pearl's book quoted at the end.
 
 # esempi
-::: esempio Irrigatore e strada ¦ Sprinkler and road
+::: esempio Cammini fra irrigatore e strada ¦ Paths between sprinkler and road
 Nella rete $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, quali nodi separano $I$ da $S$?
 @ In the network $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, which nodes separate $I$ from $S$?
 **I cammini.** $I\,E\,P\,S$, con uno scontro in $E$; $I\,N\,P\,S$, con una fonte in $N$ e una catena in $P$.
@@ -116,7 +116,7 @@ Nella rete $N\to I$, $N\to P$, $I\to E\leftarrow P$, $P\to S$, quali nodi separa
 **Se si vede l'erba** il primo si apre, e serve $P$: lui sta su entrambi i cammini.
 @ **If the grass is seen** the first opens, and we need $P$: it lies on both paths.
 :::
-::: esempio Fama, bellezza, talento ¦ Fame, beauty, talent
+::: esempio Dipendenza condizionata alla fama ¦ Dependence conditional on fame
 Bellezza e talento sono indipendenti, ciascuno presente nel $10\%$ delle persone. Si diventa famosi se si ha almeno uno dei due. Quanti famosi belli hanno talento? E fra i famosi non belli?
 @ Beauty and talent are independent, each present in $10\%$ of people. One becomes famous by having at least one of the two. How many famous handsome people have talent? And among the famous who are not handsome?
 **I famosi.** $0{,}1+0{,}1-0{,}01=19\%$. Fra loro il talento è al $\tfrac{0{,}10}{0{,}19}\approx 53\%$.
@@ -126,7 +126,7 @@ Bellezza e talento sono indipendenti, ciascuno presente nel $10\%$ delle persone
 **La lettura.** La fama è il punto dello scontro. Chi guarda soltanto i famosi ha già aperto il rubinetto.
 @ **The reading.** Fame is the point of the collision. Whoever looks only at the famous has already opened the tap.
 :::
-::: esempio Prevedere con poche misure ¦ Predicting with few measurements
+::: esempio Coperta di Markov ¦ Markov blanket
 Vuoi prevedere se ha piovuto e puoi interrogare tutti gli altri nodi del giardino. Quali servono davvero?
 @ You want to predict whether it rained and may question all the other nodes of the garden. Which are really needed?
 **La coperta di $P$.** Genitore $N$, figli $E$ e $S$, altro genitore di $E$: $I$. Qui sono tutti.
@@ -176,21 +176,21 @@ Nessuna probabilità compare nel programma. Le indipendenze stanno tutte nel dis
 @ No probability appears in the program. The independences are all in the drawing, and hold for every choice of the numbers in the tables.
 
 # errori
-::: errore Credere che conoscere di più separi sempre ¦ Believing that knowing more always separates
+::: errore Separazione attribuita a ogni condizionamento ¦ Separation attributed to every conditioning
 Un nodo in più può chiudere un cammino e aprirne un altro. Aggiungere colonne a un modello «per sicurezza» può creare il legame che si voleva evitare.
 @ One more node may close one path and open another. Adding columns to a model “to be safe” may create the tie we wanted to avoid.
 :::
-::: errore Dimenticare i discendenti ¦ Forgetting the descendants
+::: errore Discendenti di un nodo di scontro ¦ Descendants of a collider
 Per aprire uno scontro basta un indizio indiretto: una telefonata della vicina che ha sentito l'allarme lega l'intruso al temporale, anche se l'allarme non l'hai sentito tu.
 @ To open a collision an indirect clue is enough: a phone call from the neighbour who heard the alarm ties the intruder to the storm, even if you did not hear the alarm yourself.
 :::
-::: errore Tenere fermo il punto di arrivo ¦ Holding fixed the point of arrival
+::: errore Condizionamento sull'esito ¦ Conditioning on the outcome
 Per studiare se una dieta fa bene al cuore, confrontare soltanto i sopravvissuti a dieci anni tiene fermo un effetto della dieta e di molte altre cause.
 @ To study whether a diet is good for the heart, comparing only the survivors after ten years holds fixed an effect of the diet and of many other causes.
 :::
 
 # esercizi
-::: esercizio Riconoscere i pezzi ¦ Recognising the pieces [base]
+::: esercizio Riconoscimento dei tre schemi elementari ¦ Recognition of the three elementary patterns [base]
 Per ogni terna di' che pezzo è, e se conoscere il nodo di mezzo apre o chiude: fumo, catrame nei polmoni, tumore; caldo, gelati venduti e annegamenti (il caldo nel mezzo); gemello identico A, gene, gemello B; benzina finita, auto ferma, batteria scarica.
 @ For every triple say which piece it is, and whether knowing the middle node opens or closes: smoking, tar in the lungs, tumour; heat, ice creams sold and drownings (heat in the middle); identical twin A, gene, twin B; no petrol, car stopped, flat battery.
 >>> soluzione
@@ -200,7 +200,7 @@ Per ogni terna di' che pezzo è, e se conoscere il nodo di mezzo apre o chiude: 
 **L'ultima.** Scontro, apre: se l'auto è ferma e c'è benzina, la batteria diventa sospetta.
 @ **The last.** Collision, opens: if the car is stopped and there is petrol, the battery becomes suspect.
 :::
-::: esercizio Leggere una mappa ¦ Reading a map [base]
+::: esercizio Indipendenze lette da una rete ¦ Independences read from a network [base]
 $A\to B\to D$, $A\to C\to D$, $D\to E$. $B$ e $C$ sono indipendenti senza sapere nulla? Dato $A$? Dati $A$ e $E$?
 @ $A\to B\to D$, $A\to C\to D$, $D\to E$. Are $B$ and $C$ independent knowing nothing? Given $A$? Given $A$ and $E$?
 >>> soluzione
@@ -213,7 +213,7 @@ $A\to B\to D$, $A\to C\to D$, $D\to E$. $B$ e $C$ sono indipendenti senza sapere
 **Dati $A$ ed $E$.** No: $E$ discende da $D$ e apre lo scontro.
 @ **Given $A$ and $E$.** No: $E$ descends from $D$ and opens the collision.
 :::
-::: esercizio Il filtro dell'università ¦ The university filter [medio]
+::: esercizio Correlazione negativa dopo una selezione ¦ Negative correlation after a selection [medio]
 Matematica e lettere sono indipendenti, ciascuna con punteggio $0$ o $1$ in parti uguali. Un'università ammette chi ha somma almeno $1$. Trova, fra gli ammessi, la probabilità di essere bravi in lettere per chi è bravo in matematica e per chi non lo è. Quanto vale la correlazione?
 @ Mathematics and literature are independent, each with score $0$ or $1$ in equal parts. A university admits those with a sum of at least $1$. Find, among those admitted, the probability of being good at literature for those good at mathematics and for those who are not. What is the correlation?
 >>> soluzione
@@ -226,7 +226,7 @@ Matematica e lettere sono indipendenti, ciascuna con punteggio $0$ o $1$ in part
 **La correlazione.** Media $\tfrac23$ per ciascuna, prodotto medio $\tfrac13$: covarianza $\tfrac13-\tfrac49=-\tfrac19$, varianze $\tfrac29$, correlazione $-\tfrac12$.
 @ **The correlation.** Mean $\tfrac23$ for each, mean product $\tfrac13$: covariance $\tfrac13-\tfrac49=-\tfrac19$, variances $\tfrac29$, correlation $-\tfrac12$.
 :::
-::: esercizio Mappe gemelle ¦ Twin maps [medio]
+::: esercizio Reti equivalenti ¦ Equivalent networks [medio]
 Quali di queste mappe su tre nodi promettono le stesse indipendenze: $A\to B\to C$; $A\leftarrow B\to C$; $A\to B\leftarrow C$; $A\leftarrow B\leftarrow C$? Che cosa bisognerebbe osservare per riconoscere quella diversa?
 @ Which of these maps on three nodes promise the same independences: $A\to B\to C$; $A\leftarrow B\to C$; $A\to B\leftarrow C$; $A\leftarrow B\leftarrow C$? What should we observe to recognise the different one?
 >>> soluzione
@@ -236,7 +236,7 @@ Quali di queste mappe su tre nodi promettono le stesse indipendenze: $A\to B\to 
 **La diversa.** Lo scontro: $A$ e $C$ indipendenti da sole, legate dato $B$. Bastano dati osservati, abbastanza numerosi.
 @ **The different one.** The collision: $A$ and $C$ independent on their own, tied given $B$. Observed data are enough, if there are enough of them.
 :::
-::: esercizio La coperta basta ¦ The blanket is enough [avanzato]
+::: esercizio Sufficienza della coperta di Markov ¦ Sufficiency of the Markov blanket [avanzato]
 Mostra, usando il prodotto delle tabelle, che la probabilità di un nodo $X$ dati **tutti** gli altri dipende soltanto da genitori, figli e altri genitori dei figli. Perché questo è prezioso per estrarre a sorte un nodo alla volta?
 @ Show, using the product of the tables, that the probability of a node $X$ given **all** the others depends only on parents, children and other parents of the children. Why is this precious for drawing one node at a time at random?
 >>> soluzione
@@ -251,7 +251,7 @@ Mostra, usando il prodotto delle tabelle, che la probabilità di un nodo $X$ dat
 :::
 
 # domande
-::: domanda Aggiungere una colonna ¦ Adding a column
+::: domanda Controllo per un effetto comune ¦ Control for a common effect
 Studi l'effetto dell'istruzione sul reddito. Hai anche il quartiere in cui la persona abita **oggi**, scelto in base al reddito e alla cultura. Lo tieni fermo nel confronto?
 @ You are studying the effect of education on income. You also have the neighbourhood where the person lives **today**, chosen according to income and culture. Do you hold it fixed in the comparison?
 ( ) È indifferente. | Confrontare persone dello stesso quartiere cambia, e di molto, la risposta.
@@ -261,7 +261,7 @@ Studi l'effetto dell'istruzione sul reddito. Hai anche il quartiere in cui la pe
 ( ) Sì: più cose si tengono ferme, meglio è. | Dipende da dove stanno sulla mappa.
 @ Yes: the more things are held fixed, the better. | It depends on where they are on the map.
 :::
-::: domanda Il cielo chiude ¦ The sky closes
+::: domanda Blocco di un cammino ¦ Blocking of a path
 Conosci il cielo. Scoprire che l'irrigatore era spento cambia la tua opinione sulla pioggia?
 @ You know the sky. Does discovering that the sprinkler was off change your opinion about the rain?
 ( ) Sì, la rende meno probabile. | Nessun cammino aperto porta quell'informazione.
@@ -271,7 +271,7 @@ Conosci il cielo. Scoprire che l'irrigatore era spento cambia la tua opinione su
 ( ) Sì, la rende più probabile. | Succede senza conoscere il cielo: irrigatore spento fa pensare alle nuvole.
 @ Yes, it makes it more probable. | It happens without knowing the sky: a sprinkler off suggests clouds.
 :::
-::: domanda Che cosa resta da dire ai numeri ¦ What is left for the numbers to say
+::: domanda Cammino aperto e dipendenza numerica ¦ Open path and numerical dependence
 Sulla mappa un cammino fra due nodi è aperto. Che cosa si può concludere?
 @ On the map a path between two nodes is open. What can we conclude?
 ( ) Che uno è causa dell'altro. | Il cammino può passare da una fonte comune.

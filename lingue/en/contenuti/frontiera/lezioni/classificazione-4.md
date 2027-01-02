@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A five or a nine?
+::: problema Recognition of a handwritten digit
 A handwritten digit arrives as a grid of eight by eight squares, each with seventeen shades of grey. The possible answers are ten. A single logistic tells two species apart. How do we move to ten, and what does “it is a $5$ at $62\%$” mean?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Raising the temperature
+::: previsione Effect of temperature on the probabilities
 Before turning them into shares, we divide the ten marks by $2$. How many of the two hundred answers change?
 ( ) Half of them.
 ( ) The most uncertain ones.
@@ -81,7 +81,7 @@ The border between two classes is the hyperplane $z_j=z_k$, and the region of ev
 | $1$ | $90.6\%$ | $0.194$ | $3.9\%$ | $189$ |
 | $2$ | $69.9\%$ | $0.434$ | $24.6\%$ | $189$ |
 
-::: approfondimento The name comes from heat
+::: approfondimento Boltzmann distribution and softmax
 In statistical physics a system at temperature $T$ occupies a state of energy $E$ with probability proportional to $e^{-E/k_BT}$: it is Boltzmann's law. With $z=-E$ and units in which $k_B=1$, the formula is identical to today's. At high temperature all the states become equally probable, at a temperature near zero only the one of lowest energy remains. The name *softmax* arrived around $1990$ with John Bridle, who was looking for a way of reading the outputs of a neural network as probabilities.
 :::
 
@@ -101,7 +101,7 @@ and with $\tfrac{\partial z_k}{\partial w_k}=x$ the formula follows. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio Three marks, three shares
+::: esempio Softmax of three scores
 The scores of three classes are $2$, $1$, $0$. What probabilities do they give? And with $T=2$, and with $T=0.5$?
 
 **Temperature one.** $e^2+e+1\approx 11.11$: $0.665$, $0.245$, $0.090$.
@@ -113,7 +113,7 @@ The scores of three classes are $2$, $1$, $0$. What probabilities do they give? 
 **The reading.** The order is always the same. What changes is how far the first leaves the others behind.
 :::
 
-::: esempio The same hands
+::: esempio Data from different writers
 The laboratory's five hundred digits come from a collection written by thirteen people, mixed between learning and testing. Does $94.5\%$ hold for anyone's handwriting?
 
 **The part of chance.** With two hundred cases the standard error is $\sqrt{\tfrac{0.945\cdot0.055}{200}}\approx 1.6\%$.
@@ -123,7 +123,7 @@ The laboratory's five hundred digits come from a collection written by thirteen 
 **The reading.** Those who collected the data knew it, and kept the people apart: thirty for learning and thirteen others for testing.
 :::
 
-::: esempio One band at a time
+::: esempio Calibration check
 A model gives $40$ cases a mean confidence of $95\%$ and gets $36$ right; it gives another $60$ one of $65\%$ and gets $42$ right. What is the calibration error?
 
 **The bands.** $\tfrac{36}{40}=90\%$, a gap of $5$ points. $\tfrac{42}{60}=70\%$, a gap of $5$ points.
@@ -179,21 +179,21 @@ At step zero all the shares are one third, and the surprise is $\ln3\approx 1.09
 
 ## Common mistakes {#errori}
 
-::: errore Calling any output a probability
+::: errore Normalised outputs read as probabilities
 Ten positive numbers that add up to one have the form of probabilities. Whether they really are is checked on the data, with calibration. A large network, trained for a long time, is often too sure of itself.
 :::
 
-::: errore Believing that confidence flags the unknown
+::: errore Out-of-distribution inputs and model confidence
 In front of a letter, the digit model may declare “$7$, at $98\%$”. The shares compare the ten classes with each other. None of them means “none of the ten”.
 :::
 
-::: errore Calculating the exponentials as they are
+::: errore Numerical overflow in the softmax
 With scores around $1000$, $e^{1000}$ exceeds every representable number. We first subtract the maximum: the probabilities stay the same, and the largest exponent becomes zero.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Exact shares [base]
+::: esercizio Probabilities from logarithmic scores [base]
 The scores are $0$, $\ln2$, $\ln5$. Find the three probabilities and the surprise if the true class is the second.
 >>> soluzione
 **The shares.** $1$, $2$, $5$ out of $8$: $0.125$, $0.25$, $0.625$.
@@ -201,7 +201,7 @@ The scores are $0$, $\ln2$, $\ln5$. Find the three probabilities and the surpris
 **The surprise.** $-\ln0.25\approx 1.39$.
 :::
 
-::: esercizio Reading the swaps [base]
+::: esercizio Recall and precision by class [base]
 True rows, declared columns: cat $(40,8,2)$, fox $(5,30,5)$, wolf $(0,4,6)$. Find the share of right answers, the recall of every class and the precision of “wolf”.
 >>> soluzione
 **In all.** $\tfrac{40+30+6}{100}=76\%$. **Recalls.** $\tfrac{40}{50}=80\%$, $\tfrac{30}{40}=75\%$, $\tfrac6{10}=60\%$.
@@ -209,7 +209,7 @@ True rows, declared columns: cat $(40,8,2)$, fox $(5,30,5)$, wolf $(0,4,6)$. Fin
 **The precision of “wolf”.** $\tfrac6{2+5+6}\approx 46\%$: more than half the wolves announced are something else.
 :::
 
-::: esercizio One stencil too many [medio]
+::: esercizio Non-uniqueness of the weights [medio]
 Show that adding the same vector to all the stencils $w_k$ leaves the probabilities the same. How many coefficients are really enough for $K$ classes and $p$ measurements? What does the brake do, in this case?
 >>> soluzione
 **The calculation.** Every score grows by the same amount $c=v^{\mathsf T}x$, and $\tfrac{e^{z_k+c}}{\sum e^{z_j+c}}=\tfrac{e^{z_k}}{\sum e^{z_j}}$.
@@ -219,7 +219,7 @@ Show that adding the same vector to all the stencils $w_k$ leaves the probabilit
 **The brake** chooses, among the infinitely many equivalent solutions, the one with the smallest coefficients: the sum of the stencils is zero.
 :::
 
-::: esercizio One against all [medio]
+::: esercizio One-versus-all classifiers [medio]
 Three separate logistics answer “is it a cat?” $0.6$, “is it a fox?” $0.5$, “is it a wolf?” $0.1$. What is wrong if we read them as a distribution? What answer do you give? When are three separate questions the right choice?
 >>> soluzione
 **The sum** is $1.2$. Every model was fitted on its own, and none knew about the others.
@@ -229,7 +229,7 @@ Three separate logistics answer “is it a cat?” $0.6$, “is it a fox?” $0.
 **Separate** ones are fine when the labels can hold together, such as “there is a tree” and “there is a house” in the same photo.
 :::
 
-::: esercizio The model that is always right [avanzato]
+::: esercizio Temperature for an always correct model [avanzato]
 On the choosing data a model always puts the true class first. Which temperature makes the surprise smallest? And if it gets one case in a thousand wrong? What does it teach about how to calibrate?
 >>> soluzione
 **Always right.** The derivative with respect to $\beta$ is the mean of $\sum_jp_jz_j-z_y$. If $z_y$ is always the maximum, every term is negative: it pays to take $\beta\to\infty$, that is $T\to0$. The declared confidence goes to $100\%$.
@@ -241,21 +241,21 @@ On the choosing data a model always puts the true class first. Which temperature
 
 ## Did you get it? {#domande}
 
-::: domanda Sixty per cent
+::: domanda Meaning of calibration
 A well-calibrated model declares $60\%$ for a hundred different cases. How many does it get wrong, roughly?
 ( ) It depends on the number of classes. | The promise concerns the declared answer, however the other shares are divided.
 (x) Forty. | It is what calibration promises: it is right six times out of ten.
 ( ) None: $60\%$ is enough to win over the other classes. | Winning over the other classes decides the answer, and the answer may be wrong.
 :::
 
-::: domanda What temperature moves
+::: domanda Effects of temperature on errors and confidence
 A model has too many errors and declares confidences that are too high. What can we correct with the temperature?
 ( ) The errors. | For those we need other measurements, other data or another model.
 (x) The confidences. | The order of the scores stays, and the answers with it.
 ( ) Both. | Dividing all the scores by the same number leaves ahead whoever was ahead.
 :::
 
-::: domanda One more class
+::: domanda Addition of a residual class
 You add to the digit model an eleventh class, “other”, with examples of letters. In front of a drawing of a cat are you safe?
 ( ) Yes, provided the confidence is high. | Far from the examples a linear model is often even more confident.
 ( ) Yes: everything foreign ends up in “other”. | “Other” has learned letters, and a cat may fall anywhere.

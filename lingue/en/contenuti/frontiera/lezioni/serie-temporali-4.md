@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Church weddings and mortality
+::: problema Yule's correlation between marriages and mortality
 Between $1866$ and $1911$, in England and Wales, the share of marriages celebrated in the Church of England and the mortality rate had a correlation of $0.95$. Forty-six years of data, an almost perfect link. To live longer is it better to marry elsewhere?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Pairs without a link
+::: previsione Correlation between independent random walks
 Thousands of pairs of independent random walks of a hundred steps are generated. In how many does the correlation turn out “significant” at $5\%$, with the usual formula?
 ( ) About $5\%$.
 ( ) About $20\%$.
@@ -78,7 +78,7 @@ $$\parte{v}{r(x_t,\,y_t)=0.85}\qquad\parte{d}{r(\Delta x_t,\,\Delta y_t)=-0.03}$
 
 Once these checks are passed, the usual question remains: a true correlation may come from a [common cause](unit:variabili-congiunte-4).
 
-::: approfondimento The regression that convinced everyone
+::: approfondimento Granger and Newbold
 Yule's warning was forgotten. For decades economists published regressions between growing series, with $R^2$ close to one. In $1974$ Clive Granger and Paul Newbold redid the experiment with the computer: they took independent random walks, regressed one on the other, and found a “significant” link in three cases out of four. They suggested an alarm bell: a very high $R^2$ accompanied by residuals with strong memory. Granger also understood the other side of the coin, that is how to recognise two wandering series tied by a rope, and for this he had the Nobel prize for economics in $2003$.
 :::
 
@@ -96,7 +96,7 @@ The correlation tends to one for any pair of growing series, because $V$ grows l
 
 ## Worked examples {#esempi}
 
-::: esempio They rise together, they move in opposite ways
+::: esempio Correlation of levels and of changes
 $x$ is $10,12,15,19$ and $z$ is $50,55,59,62$. Calculate the correlation of the values and that of the changes.
 
 **The values.** Deviations $-4,-2,1,5$ and $-6.5;\,-1.5;\ 2.5;\ 5.5$: $r=\tfrac{59}{\sqrt{46\cdot 81}}\approx 0.97$.
@@ -106,7 +106,7 @@ $x$ is $10,12,15,19$ and $z$ is $50,55,59,62$. Calculate the correlation of the 
 **The reading.** When $x$ accelerates $z$ slows down. The two correlations answer different questions, and both are right.
 :::
 
-::: esempio How high it must be
+::: esempio Significance threshold with memory
 Two daily series of a hundred values both have $\varphi=0.9$ and correlation $0.45$. Is it a clue?
 
 **Naive.** The threshold at $5\%$ would be $\tfrac{1.96}{10}\approx 0.20$: evident link.
@@ -151,21 +151,21 @@ The column of the values rises with the length, that of the changes stays around
 
 ## Common mistakes {#errori}
 
-::: errore Overlaying two charts with two axes
+::: errore Overlay of double-axis charts
 By choosing the scales we can make almost any pair of growing curves match. The eye sees a link built by whoever drew the axes.
 :::
 
-::: errore Looking for the delay that works
+::: errore Search for the most favourable lag
 Trying twenty delays between two series with memory we almost always find a peak. The delay is chosen beforehand, with a reason, or confirmed on another period.
 :::
 
-::: errore Always taking the changes
+::: errore Differencing applied always
 A slow link, for example between incomes and consumption, may disappear in the monthly changes, dominated by noise. We decide by looking at how the series are made and at which question is asked.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Which remedy [base]
+::: esercizio Choice of the remedy [base]
 For each pair indicate the suspicion and the first remedy: (a) ice creams sold and drownings, by month; (b) the share prices of two publishers, by day; (c) world population and number of websites, by year.
 >>> soluzione
 **(a)** The common season: adjust, or compare with the same month of the year before.
@@ -175,7 +175,7 @@ For each pair indicate the suspicion and the first remedy: (a) ice creams sold a
 **(c)** Two trends: correlate the growths, knowing that the yearly data are few.
 :::
 
-::: esercizio Two lines with noise [base]
+::: esercizio Correlation produced by two trends [base]
 $x_t=2t$ plus noise with standard deviation $10$, $y_t=0.5t$ plus noise with standard deviation $3$, independent, with $n=50$. Estimate the correlation with the formula of the proof, using $V\approx 208$.
 >>> soluzione
 **The factors.** $1+\tfrac{100}{4\cdot 208}\approx 1.12$ and $1+\tfrac9{0.25\cdot 208}\approx 1.17$.
@@ -183,7 +183,7 @@ $x_t=2t$ plus noise with standard deviation $10$, $y_t=0.5t$ plus noise with sta
 **The correlation.** $\tfrac1{\sqrt{1.12\cdot 1.17}}\approx 0.87$, without any link.
 :::
 
-::: esercizio Removing time [medio]
+::: esercizio Partial correlation with respect to time [medio]
 Two series have correlation $0.81$ with each other and $0.9$ each with time. The correlation net of time is $\dfrac{r_{xy}-r_{xt}r_{yt}}{\sqrt{(1-r_{xt}^2)(1-r_{yt}^2)}}$. Calculate it and interpret it. With which regression technique is the same result obtained?
 >>> soluzione
 **The value.** $\tfrac{0.81-0.81}{0.19}=0$.
@@ -193,7 +193,7 @@ Two series have correlation $0.81$ with each other and $0.9$ each with time. The
 **The technique.** Adding time as a column, or correlating the residuals of the two lines on time: it is the [property](unit:regressione-3) of coefficients among the others.
 :::
 
-::: esercizio A single memory [medio]
+::: esercizio Memory in only one of the two series [medio]
 One series has $\varphi=0.95$, the other is pure noise. What is $n_{\text{eff}}$ for their correlation, with $n=100$? And if the second has $\varphi'=0.5$? Why is it enough to “whiten” one of the two, that is replace it with its shocks?
 >>> soluzione
 **With noise.** Product zero: $n_{\text{eff}}=100$.
@@ -203,7 +203,7 @@ One series has $\varphi=0.95$, the other is pure noise. What is $n_{\text{eff}}$
 **Whitening.** The shocks have zero memory, and the product of the memories vanishes. The usual formula becomes valid again.
 :::
 
-::: esercizio The rope [avanzato]
+::: esercizio Cointegration [avanzato]
 $w_t$ is a random walk, $x_t=w_t+u_t$ and $y_t=2w_t+v_t$, with $u$ and $v$ independent noises. Show that $x$ and $y$ wander and that a stationary combination exists. Why does correlating the changes underestimate their link?
 >>> soluzione
 **They wander.** They contain $w_t$, whose variance grows with $t$.
@@ -215,21 +215,21 @@ $w_t$ is a random walk, $x_t=w_t+u_t$ and $y_t=2w_t+v_t$, with $u$ and $v$ indep
 
 ## Did you get it? {#domande}
 
-::: domanda A longer series
+::: domanda Spurious correlation and series length
 The correlation between two indices over ten years of monthly data is $0.8$. The colleague proposes to extend to thirty years to be sure. Is that enough?
 ( ) Yes: with more data chance is reduced. | It holds for independent data.
 (x) No: if they wander, longer series give more frequent false alarms. | The question must be changed, switching to the changes or to a check of their distance.
 ( ) Yes, provided the correlation stays above $0.5$. | It happens in four pairs out of ten without any link.
 :::
 
-::: domanda The alarm bell
+::: domanda Signs of a spurious regression
 A regression between two series has $R^2=0.97$ and residuals that stay above zero for years and then below for years. What do you suspect?
 ( ) A rounding error. | It would leave tiny and disordered residuals.
 (x) A regression between wandering series, with worthless standard errors. | It is the signal pointed out by Granger and Newbold.
 ( ) An excellent model with a small defect. | The defect concerns precisely the independence on which the errors rest.
 :::
 
-::: domanda Yule's weddings
+::: domanda Explanation of Yule's correlation
 How is the correlation $0.95$ between church weddings and mortality explained?
 ( ) Religious marriage shortens life. | Nothing in the steps, year by year, suggests it.
 (x) Both series fell slowly, for different reasons, in a country that was changing. | Forty-six years contain a single coincidence: two descents.

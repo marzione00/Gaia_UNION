@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Where the cup ends
+::: problema Edge detection
 In a photograph you recognise the outline of a cup at once. For the computer the photograph is a table of tones, one per square. Which calculations, done on the tones, say where the cup ends and the table begins?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A filled square
+::: previsione Response of a filter to a square
 At the centre of the sheet there is an all-white square on a black background. The filter has a column of negative weights on the left, zeros in the middle, a column of positive weights on the right. Where is the map different from zero?
 ( ) On the whole square.
 ( ) Along the four sides.
@@ -79,7 +79,7 @@ This property is called **equivariance** under translations: what a filter learn
 
 **Famous filters.** Nine weights equal to $\tfrac19$ average the neighbours and blur the image. The filter with $8$ in the centre and $-1$ around it responds to every change, in any direction. The one in the experiment is named after Irwin Sobel. In both edge finders the sum of the weights is zero: on a uniform tone they are silent.
 
-::: approfondimento Why it is called convolution
+::: approfondimento Convolution and cross-correlation
 In mathematics the convolution of two functions slides one of them **reversed**: $(f*g)(t)=\sum_sf(s)\,g(t-s)$. It is the sum that gives the distribution of two dice, or the sound of a voice in a room with an echo. Networks skip the reversal, which would be useless: the weights are learned, and a reversed filter is just another filter. Strictly speaking their calculation is called cross-correlation. The more beautiful name has stuck.
 :::
 
@@ -101,7 +101,7 @@ So it is equivalent to two passes: first the difference between right and left, 
 
 ## Worked examples {#esempi}
 
-::: esempio One place by hand
+::: esempio Computation at a single position
 The window covers the tones $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, row by row. How strongly does the filter for vertical edges respond?
 
 **The products.** The right column counts: $1\cdot1+2\cdot1+1\cdot1=4$. The left column gives zero and the middle one has null weights.
@@ -109,7 +109,7 @@ The window covers the tones $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, row by row. How str
 **The reading.** It is the largest possible response with tones between $0$ and $1$. The different square at the bottom centre is invisible to this filter.
 :::
 
-::: esempio Four sizes
+::: esempio Dimensions of the output map
 An image has side $28$. How wide is the map with $k=5$ without a frame? With $k=5$ and $p=2$? With $k=3$, $p=1$ and $s=2$? With $k=28$?
 
 **The calculations.** $28-5+1=24$; $28+4-5+1=28$; $\lfloor\tfrac{28+2-3}2\rfloor+1=13+1=14$; $28-28+1=1$.
@@ -117,7 +117,7 @@ An image has side $28$. How wide is the map with $k=5$ without a frame? With $k=
 **The reading.** The last case is an ordinary neuron: it looks at the whole image just once. A dense layer is a filter as large as the sheet.
 :::
 
-::: esempio Thirty-two colour filters
+::: esempio Weights of a layer with three channels
 The first layer of a network reads $64\times64$ images with three channels using $32$ filters $5\times5$ and frame $2$. How many weights does it have? How many multiplications does it do?
 
 **The weights.** Every filter has $5\cdot5\cdot3+1=76$; in all $32\cdot76=2432$.
@@ -175,21 +175,21 @@ The stem of the letter F lights up the first column of the map of vertical edges
 
 ## Common mistakes {#errori}
 
-::: errore Confusing the size of the map and the number of maps
+::: errore Side of the maps and number of maps
 The side of the map depends on filter, frame and stride. How many maps come out depends on how many filters we have put in. The number of weights depends on filters and channels, and the side of the image has nothing to do with it.
 :::
 
-::: errore Forgetting the incoming channels
+::: errore Neglected input channels
 A “$3\times3$” filter on the second layer, after a layer of $64$ maps, has $3\cdot3\cdot64$ weights. The depth of the filter is always that of what it receives.
 :::
 
-::: errore Trusting the margins
+::: errore Edge effects of padding
 The frame of zeros invents a black background around the image. Near the margins the filter sees an edge that the scene lacks, and the map lies along a strip as wide as the frame.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How large the map is [base]
+::: esercizio Map of a rectangular image [base]
 An image is $100\times60$. Find the size of the map with a $7\times7$ filter without a frame, and with the same filter, frame $3$ and stride $2$.
 >>> soluzione
 **Without a frame.** $94\times54$.
@@ -197,7 +197,7 @@ An image is $100\times60$. Find the size of the map with a $7\times7$ filter wit
 **With frame and stride.** $\lfloor\tfrac{100+6-7}2\rfloor+1=49+1=50$ and $\lfloor\tfrac{60+6-7}2\rfloor+1=29+1=30$: $50\times30$.
 :::
 
-::: esercizio A filter made to measure [base]
+::: esercizio Filter for isolated points [base]
 Write a $3\times3$ filter that gives its largest response on an isolated white dot and zero on every uniform tone. How strongly does it respond at the centre of a horizontal white line one square wide?
 >>> soluzione
 **The filter.** $8$ in the centre and $-1$ in the other eight holes: the sum is zero.
@@ -205,7 +205,7 @@ Write a $3\times3$ filter that gives its largest response on an isolated white d
 **On the line.** The centre and the two side neighbours are white: $8-1-1=6$. On the isolated dot it responds $8$.
 :::
 
-::: esercizio Two filters in a row [medio]
+::: esercizio Composition of two filters [medio]
 You apply the filter $(1,1)$, two wide, and then $(1,1)$ again to a row of tones. Which single filter does the same job? And three times? What happens if we repeat many times?
 >>> soluzione
 **Twice.** $(x_c+x_{c+1})+(x_{c+1}+x_{c+2})$: the filter is $(1,2,1)$.
@@ -215,7 +215,7 @@ You apply the filter $(1,1)$, two wide, and then $(1,1)$ again to a row of tones
 **Many times.** The binomial coefficients, divided by their sum, approach a bell: blurring many times is equivalent to blurring with a Gaussian.
 :::
 
-::: esercizio The filter as a matrix [medio]
+::: esercizio Convolution as a Toeplitz matrix [medio]
 On a row of five tones the filter $(a,b,c)$ without a frame gives three outputs. Write the $3\times5$ matrix that does the same calculation. How many different weights does it contain, and how many would a dense layer have?
 >>> soluzione
 **The matrix.** The rows are $(a,b,c,0,0)$, $(0,a,b,c,0)$, $(0,0,a,b,c)$.
@@ -225,7 +225,7 @@ On a row of five tones the filter $(a,b,c)$ without a frame gives three outputs.
 **The reading.** A filter is a dense layer with two more rules: many weights are fixed at zero, and the others are forced to be equal.
 :::
 
-::: esercizio Reading the direction [avanzato]
+::: esercizio Direction of the brightness gradient [avanzato]
 A tone grows slowly: $I(x,y)=\alpha x+\beta y$, with $x$ to the right and $y$ downwards. How strongly do the filters for vertical and horizontal edges respond? How do you recover the direction and the rate of growth from the two numbers?
 >>> soluzione
 **The first filter.** On every row the difference between right and left is $2\alpha$; with the weights $1,2,1$ we get $8\alpha$, and the part in $y$ cancels.
@@ -237,21 +237,21 @@ A tone grows slowly: $I(x,y)=\alpha x+\beta y$, with $x$ to the right and $y$ do
 
 ## Did you get it? {#domande}
 
-::: domanda An all-black map
+::: domanda Zero response on a uniform region
 A filter gives zero at every point of a wall painted in uniform grey. What can we conclude?
 (x) The sum of its weights is zero. | On a constant tone the response is the tone times the sum of the weights.
 ( ) All its weights are null. | It is enough that they cancel out, as in edge finders.
 ( ) The wall is too large for the filter. | The filter looks only at its window, whatever the wall.
 :::
 
-::: domanda A larger image
+::: domanda Parameters and image size
 The same layer of filters is used on images with twice the side. What changes?
 ( ) The number of weights, which becomes four times larger. | It would happen with a dense layer.
 ( ) Nothing. | The maps double their side, and the calculations become about four times as many.
 (x) The number of calculations and the size of the maps. | The weights stay the same: they slide over more places.
 :::
 
-::: domanda Negative weights
+::: domanda Function of the negative weights
 Why does an edge finder need negative weights?
 ( ) To make the image darker. | What counts is the difference between two areas, the mean tone of the map is a consequence.
 (x) To compare: adding on one side and subtracting on the other. | With all positive weights it would also respond to a bright uniform area.

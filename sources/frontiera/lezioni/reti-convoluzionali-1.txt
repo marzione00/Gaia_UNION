@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dove finisce la tazza ¦ Where the cup ends
+::: problema Rilevazione dei contorni ¦ Edge detection
 In una fotografia riconosci subito il contorno di una tazza. Per il calcolatore la fotografia è una tabella di toni, uno per quadretto. Quali conti, fatti sui toni, dicono dove finisce la tazza e comincia il tavolo?
 @ In a photograph you recognise the outline of a cup at once. For the computer the photograph is a table of tones, one per square. Which calculations, done on the tones, say where the cup ends and the table begins?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Here we choose the numbers. In a network they are learned from the data, together with everything else.
 
 # esperimento
-::: previsione Un quadrato pieno ¦ A filled square
+::: previsione Risposta di un filtro a un quadrato ¦ Response of a filter to a square
 Al centro del foglio c'è un quadrato tutto bianco su fondo nero. Il filtro ha una colonna di pesi negativi a sinistra, zeri al centro, una colonna di pesi positivi a destra. Dove la mappa è diversa da zero?
 @ At the centre of the sheet there is an all-white square on a black background. The filter has a column of negative weights on the left, zeros in the middle, a column of positive weights on the right. Where is the map different from zero?
 ( ) Su tutto il quadrato.
@@ -82,7 +82,7 @@ Questa proprietà si chiama **equivarianza** per traslazioni: ciò che un filtro
 @ This property is called **equivariance** under translations: what a filter learns to recognise in one corner, it recognises everywhere.
 **Filtri famosi.** Nove pesi uguali a $\tfrac19$ fanno la media dei vicini e sfumano l'immagine. Il filtro con $8$ al centro e $-1$ attorno risponde a ogni variazione, in qualunque direzione. Quello dell'esperimento prende il nome di Irwin Sobel. In tutti e due i cercatori di bordi la somma dei pesi è zero: su un tono uniforme tacciono.
 @ **Famous filters.** Nine weights equal to $\tfrac19$ average the neighbours and blur the image. The filter with $8$ in the centre and $-1$ around it responds to every change, in any direction. The one in the experiment is named after Irwin Sobel. In both edge finders the sum of the weights is zero: on a uniform tone they are silent.
-::: approfondimento Perché si chiama convoluzione ¦ Why it is called convolution
+::: approfondimento Convoluzione e correlazione incrociata ¦ Convolution and cross-correlation
 In matematica la convoluzione di due funzioni scorre una delle due **rovesciata**: $(f*g)(t)=\sum_sf(s)\,g(t-s)$. È la somma che dà la distribuzione di due dadi, o il suono di una voce in una stanza con l'eco. Le reti saltano il rovesciamento, che sarebbe inutile: i pesi si imparano, e un filtro rovesciato è un altro filtro. A rigore il loro conto si chiama correlazione incrociata. Il nome più bello è rimasto.
 @ In mathematics the convolution of two functions slides one of them **reversed**: $(f*g)(t)=\sum_sf(s)\,g(t-s)$. It is the sum that gives the distribution of two dice, or the sound of a voice in a room with an echo. Networks skip the reversal, which would be useless: the weights are learned, and a reversed filter is just another filter. Strictly speaking their calculation is called cross-correlation. The more beautiful name has stuck.
 :::
@@ -102,7 +102,7 @@ Quindi equivale a due passaggi: prima la differenza fra destra e sinistra, poi u
 @ **The mean damps the noise.** If every tone has an independent error of variance $\sigma^2$, the mean of nine has variance $9\cdot\tfrac{\sigma^2}{81}=\tfrac{\sigma^2}9$: the typical error is divided by three. In exchange the edges get blurred. $\square$
 
 # esempi
-::: esempio Una posizione a mano ¦ One place by hand
+::: esempio Calcolo in una singola posizione ¦ Computation at a single position
 La finestra copre i toni $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, riga per riga. Quanto risponde il filtro dei bordi verticali?
 @ The window covers the tones $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, row by row. How strongly does the filter for vertical edges respond?
 **I prodotti.** Conta la colonna destra: $1\cdot1+2\cdot1+1\cdot1=4$. La colonna sinistra dà zero e quella centrale ha pesi nulli.
@@ -110,7 +110,7 @@ La finestra copre i toni $(0,1,1)$, $(0,1,1)$, $(0,0,1)$, riga per riga. Quanto 
 **La lettura.** È la risposta massima possibile con toni fra $0$ e $1$. Il quadretto diverso al centro in basso è invisibile a questo filtro.
 @ **The reading.** It is the largest possible response with tones between $0$ and $1$. The different square at the bottom centre is invisible to this filter.
 :::
-::: esempio Quattro misure ¦ Four sizes
+::: esempio Dimensioni della mappa di uscita ¦ Dimensions of the output map
 Un'immagine ha lato $28$. Quanto è larga la mappa con $k=5$ senza cornice? Con $k=5$ e $p=2$? Con $k=3$, $p=1$ e $s=2$? Con $k=28$?
 @ An image has side $28$. How wide is the map with $k=5$ without a frame? With $k=5$ and $p=2$? With $k=3$, $p=1$ and $s=2$? With $k=28$?
 **I conti.** $28-5+1=24$; $28+4-5+1=28$; $\lfloor\tfrac{28+2-3}2\rfloor+1=13+1=14$; $28-28+1=1$.
@@ -118,7 +118,7 @@ Un'immagine ha lato $28$. Quanto è larga la mappa con $k=5$ senza cornice? Con 
 **La lettura.** L'ultimo caso è un neurone qualunque: guarda tutta l'immagine una volta sola. Uno strato denso è un filtro grande quanto il foglio.
 @ **The reading.** The last case is an ordinary neuron: it looks at the whole image just once. A dense layer is a filter as large as the sheet.
 :::
-::: esempio Trentadue filtri a colori ¦ Thirty-two colour filters
+::: esempio Pesi di uno strato con tre canali ¦ Weights of a layer with three channels
 Il primo strato di una rete legge immagini $64\times64$ a tre canali con $32$ filtri $5\times5$ e cornice $2$. Quanti pesi ha? Quante moltiplicazioni fa?
 @ The first layer of a network reads $64\times64$ images with three channels using $32$ filters $5\times5$ and frame $2$. How many weights does it have? How many multiplications does it do?
 **I pesi.** Ogni filtro ne ha $5\cdot5\cdot3+1=76$; in tutto $32\cdot76=2432$.
@@ -175,21 +175,21 @@ L'asta della lettera F accende la prima colonna della mappa dei bordi verticali.
 @ The stem of the letter F lights up the first column of the map of vertical edges. The upper arm lights up the first row of the other: positive where the white begins, negative two rows below, where it ends.
 
 # errori
-::: errore Confondere le misure della mappa e il numero delle mappe ¦ Confusing the size of the map and the number of maps
+::: errore Lato delle mappe e numero delle mappe ¦ Side of the maps and number of maps
 Il lato della mappa dipende da filtro, cornice e passo. Quante mappe escono dipende da quanti filtri si sono messi. Il numero dei pesi dipende da filtri e canali, e il lato dell'immagine non c'entra.
 @ The side of the map depends on filter, frame and stride. How many maps come out depends on how many filters we have put in. The number of weights depends on filters and channels, and the side of the image has nothing to do with it.
 :::
-::: errore Dimenticare i canali in entrata ¦ Forgetting the incoming channels
+::: errore Canali di ingresso trascurati ¦ Neglected input channels
 Un filtro «$3\times3$» sul secondo strato, dopo uno strato di $64$ mappe, ha $3\cdot3\cdot64$ pesi. La profondità del filtro è sempre quella di ciò che riceve.
 @ A “$3\times3$” filter on the second layer, after a layer of $64$ maps, has $3\cdot3\cdot64$ weights. The depth of the filter is always that of what it receives.
 :::
-::: errore Fidarsi dei margini ¦ Trusting the margins
+::: errore Effetti di bordo del riempimento ¦ Edge effects of padding
 La cornice di zeri inventa un fondo nero attorno all'immagine. Vicino ai margini il filtro vede un bordo che nella scena manca, e la mappa mente per una striscia larga quanto la cornice.
 @ The frame of zeros invents a black background around the image. Near the margins the filter sees an edge that the scene lacks, and the map lies along a strip as wide as the frame.
 :::
 
 # esercizi
-::: esercizio Quanto è grande la mappa ¦ How large the map is [base]
+::: esercizio Mappa di un'immagine rettangolare ¦ Map of a rectangular image [base]
 Un'immagine è $100\times60$. Trova le misure della mappa con un filtro $7\times7$ senza cornice, e con lo stesso filtro, cornice $3$ e passo $2$.
 @ An image is $100\times60$. Find the size of the map with a $7\times7$ filter without a frame, and with the same filter, frame $3$ and stride $2$.
 >>> soluzione
@@ -199,7 +199,7 @@ Un'immagine è $100\times60$. Trova le misure della mappa con un filtro $7\times
 **Con cornice e passo.** $\lfloor\tfrac{100+6-7}2\rfloor+1=49+1=50$ e $\lfloor\tfrac{60+6-7}2\rfloor+1=29+1=30$: $50\times30$.
 @ **With frame and stride.** $\lfloor\tfrac{100+6-7}2\rfloor+1=49+1=50$ and $\lfloor\tfrac{60+6-7}2\rfloor+1=29+1=30$: $50\times30$.
 :::
-::: esercizio Un filtro su misura ¦ A filter made to measure [base]
+::: esercizio Filtro per punti isolati ¦ Filter for isolated points [base]
 Scrivi un filtro $3\times3$ che dia la risposta massima su un punto bianco isolato e zero su ogni tono uniforme. Quanto risponde al centro di una riga bianca orizzontale larga un quadretto?
 @ Write a $3\times3$ filter that gives its largest response on an isolated white dot and zero on every uniform tone. How strongly does it respond at the centre of a horizontal white line one square wide?
 >>> soluzione
@@ -209,7 +209,7 @@ Scrivi un filtro $3\times3$ che dia la risposta massima su un punto bianco isola
 **Sulla riga.** Il centro e i due vicini laterali sono bianchi: $8-1-1=6$. Sul punto isolato risponde $8$.
 @ **On the line.** The centre and the two side neighbours are white: $8-1-1=6$. On the isolated dot it responds $8$.
 :::
-::: esercizio Due filtri in fila ¦ Two filters in a row [medio]
+::: esercizio Composizione di due filtri ¦ Composition of two filters [medio]
 Applichi il filtro $(1,1)$, largo due, e poi di nuovo $(1,1)$ a una riga di toni. Quale filtro unico fa lo stesso lavoro? E tre volte? Che cosa succede ripetendo molte volte?
 @ You apply the filter $(1,1)$, two wide, and then $(1,1)$ again to a row of tones. Which single filter does the same job? And three times? What happens if we repeat many times?
 >>> soluzione
@@ -222,7 +222,7 @@ Applichi il filtro $(1,1)$, largo due, e poi di nuovo $(1,1)$ a una riga di toni
 **Molte volte.** I coefficienti binomiali, divisi per la loro somma, si avvicinano a una campana: sfumare tante volte equivale a sfumare con una gaussiana.
 @ **Many times.** The binomial coefficients, divided by their sum, approach a bell: blurring many times is equivalent to blurring with a Gaussian.
 :::
-::: esercizio Il filtro come matrice ¦ The filter as a matrix [medio]
+::: esercizio Convoluzione come matrice di Toeplitz ¦ Convolution as a Toeplitz matrix [medio]
 Su una riga di cinque toni il filtro $(a,b,c)$ senza cornice dà tre uscite. Scrivi la matrice $3\times5$ che fa lo stesso conto. Quanti pesi diversi contiene, e quanti ne avrebbe uno strato denso?
 @ On a row of five tones the filter $(a,b,c)$ without a frame gives three outputs. Write the $3\times5$ matrix that does the same calculation. How many different weights does it contain, and how many would a dense layer have?
 >>> soluzione
@@ -235,7 +235,7 @@ Su una riga di cinque toni il filtro $(a,b,c)$ senza cornice dà tre uscite. Scr
 **La lettura.** Un filtro è uno strato denso con due regole in più: molti pesi sono fissati a zero, e gli altri sono obbligati a essere uguali.
 @ **The reading.** A filter is a dense layer with two more rules: many weights are fixed at zero, and the others are forced to be equal.
 :::
-::: esercizio Leggere la direzione ¦ Reading the direction [avanzato]
+::: esercizio Direzione del gradiente di luminosità ¦ Direction of the brightness gradient [avanzato]
 Un tono cresce lentamente: $I(x,y)=\alpha x+\beta y$, con $x$ verso destra e $y$ verso il basso. Quanto rispondono i filtri dei bordi verticali e orizzontali? Come ricavi dai due numeri la direzione e la rapidità della crescita?
 @ A tone grows slowly: $I(x,y)=\alpha x+\beta y$, with $x$ to the right and $y$ downwards. How strongly do the filters for vertical and horizontal edges respond? How do you recover the direction and the rate of growth from the two numbers?
 >>> soluzione
@@ -250,7 +250,7 @@ Un tono cresce lentamente: $I(x,y)=\alpha x+\beta y$, con $x$ verso destra e $y$
 :::
 
 # domande
-::: domanda Una mappa tutta nera ¦ An all-black map
+::: domanda Risposta nulla su una regione uniforme ¦ Zero response on a uniform region
 Un filtro dà zero in tutti i punti di una parete dipinta di grigio uniforme. Che cosa si può concludere?
 @ A filter gives zero at every point of a wall painted in uniform grey. What can we conclude?
 (x) La somma dei suoi pesi è zero. | Su un tono costante la risposta è il tono per la somma dei pesi.
@@ -260,7 +260,7 @@ Un filtro dà zero in tutti i punti di una parete dipinta di grigio uniforme. Ch
 ( ) La parete è troppo grande per il filtro. | Il filtro guarda solo la sua finestra, qualunque sia la parete.
 @ The wall is too large for the filter. | The filter looks only at its window, whatever the wall.
 :::
-::: domanda Un'immagine più grande ¦ A larger image
+::: domanda Parametri e dimensioni dell'immagine ¦ Parameters and image size
 Lo stesso strato di filtri viene usato su immagini di lato doppio. Che cosa cambia?
 @ The same layer of filters is used on images with twice the side. What changes?
 ( ) Il numero dei pesi, che diventa quattro volte più grande. | Accadrebbe con uno strato denso.
@@ -270,7 +270,7 @@ Lo stesso strato di filtri viene usato su immagini di lato doppio. Che cosa camb
 (x) Il numero dei conti e le misure delle mappe. | I pesi restano gli stessi: scorrono su più posti.
 @ The number of calculations and the size of the maps. | The weights stay the same: they slide over more places.
 :::
-::: domanda Pesi negativi ¦ Negative weights
+::: domanda Funzione dei pesi negativi ¦ Function of the negative weights
 Perché un cercatore di bordi ha bisogno di pesi negativi?
 @ Why does an edge finder need negative weights?
 ( ) Per rendere più scura l'immagine. | Conta la differenza fra due zone, il tono medio della mappa è una conseguenza.

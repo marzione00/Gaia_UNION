@@ -111,7 +111,7 @@ The square is good news: the final part of the migration concerns few systems. S
 
 The NIST dates are from $30$ December $2026$, and bring forward others fixed only two months earlier. Verifying old signatures and opening data already protected stays allowed. These calendars change: before using them it is best to check the original.
 
-::: approfondimento A replacement twenty years long
+::: approfondimento Historical duration of an algorithm replacement
 Changing an algorithm seems a matter of one update. Experience says otherwise. The hash function MD5 was declared weak in $1996$, broken in $2004$, and in $2012$ the spy program Flame exploited a remnant of it, forgotten in the certificates of a service, to pass itself off as a legitimate update. SHA-1, broken on paper in $2005$, was abandoned by browsers in $2017$. Algorithms live in ticket machines, in passports, in control units, in signed contracts. The delay comes from there.
 :::
 
@@ -195,7 +195,7 @@ The order of the rows is the same in every column. The date of the machine chang
 
 ## Common mistakes {#errori}
 
-::: errore Waiting for the machine
+::: errore Postponement of the migration
 "We will change when the machine is near." With $s$ and $m$ of several years, the useful moment has already passed when the newspapers talk about it. And whoever owns the first machine might keep silent.
 :::
 

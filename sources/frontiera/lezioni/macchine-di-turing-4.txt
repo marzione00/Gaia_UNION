@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto può fare una tabella piccolissima ¦ How much a tiny table can do
+::: problema Comportamento massimo di tabelle piccole ¦ Maximum behaviour of small tables
 Una tabella con due stati ha quattro righe. Partendo da un nastro vuoto, o la macchina si ferma presto, o gira per sempre: che cos'altro potrebbe fare? Nel $1962$ Tibor Radó propose una gara: fra tutte le macchine con $n$ stati che **si fermano**, qual è quella che lavora più a lungo? Con due stati la risposta è $6$ passi. Con tre, $21$. Con quattro, $107$. Con cinque ci sono voluti sessantadue anni per conoscerla. Che cosa rende così difficile una domanda su tabelle di dieci righe?
 @ A table with two states has four rows. Starting from a blank tape, either the machine halts soon, or it runs for ever: what else could it do? In $1962$ Tibor Radó proposed a contest: among all the machines with $n$ states that **halt**, which one works longest? With two states the answer is $6$ steps. With three, $21$. With four, $107$. With five it took sixty-two years to know it. What makes a question about tables of ten rows so difficult?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ Dams resemble one another. Of two tables that differ by one symbol, one can halt at once and the other work longer than the age of the universe.
 
 # esperimento
-::: previsione Con uno stato in più ¦ With one more state
+::: previsione Crescita dei valori del castoro operoso ¦ Growth of the busy beaver values
 I record sono $6$, $21$, $107$ passi per due, tre e quattro stati. Quanti ne farà il campione a **cinque** stati?
 @ The records are $6$, $21$, $107$ steps for two, three and four states. How many will the **five**-state champion take?
 ( ) Circa $500$.
@@ -93,7 +93,7 @@ La regola $110$ è **universale**: scegliendo bene la riga di partenza può imit
 :::
 Lo dimostrò Matthew Cook alla fine degli anni Novanta. Un sistema universale si chiama **completo secondo Turing**. Lo sono i linguaggi di programmazione, le formule di un foglio elettronico, il gioco della vita di Conway, certi mazzi di un famoso gioco di carte, e perfino l'istruzione `mov` di un [processore](unit:istruzioni-e-assembly-1), da sola.
 @ Matthew Cook proved it at the end of the nineteen-nineties. A universal system is called **Turing-complete**. So are programming languages, the formulas of a spreadsheet, Conway's game of life, certain decks of a famous card game, and even the `mov` instruction of a [processor](unit:istruzioni-e-assembly-1), on its own.
-::: approfondimento Una dimostrazione scritta in chat ¦ A proof written in a chat
+::: approfondimento Dimostrazione collaborativa di BB(5) ¦ Collaborative proof of BB(5)
 Il problema dei cinque stati fu chiuso da una comunità nata su Internet nel $2022$, il Busy Beaver Challenge. Ne facevano parte studenti, programmatori, persone note soltanto con un soprannome, sparse in più continenti. Divisero le macchine in famiglie, scrissero programmi capaci di dimostrare che una macchina non si ferma, li controllarono a vicenda. Una sola resistette per mesi: la chiamarono Skelet $1$, e prima di ripetersi compie un numero di passi con decine di cifre. Nella primavera del $2024$ un membro che si firmava mxdys tradusse tutto in un linguaggio in cui ogni passaggio è verificato dal computer. È un esempio di ricerca fatta in un modo nuovo.
 @ The problem of the five states was closed by a community born on the Internet in $2022$, the Busy Beaver Challenge. It included students, programmers, people known only by a nickname, scattered over several continents. They divided the machines into families, wrote programs able to prove that a machine never halts, and checked one another's work. A single machine resisted for months: they called it Skelet $1$, and before repeating itself it makes a number of steps with dozens of digits. In the spring of $2024$ a member who signed as mxdys translated everything into a language in which every passage is verified by the computer. It is an example of research done in a new way.
 :::
@@ -114,7 +114,7 @@ La ragione sta sempre nel terzo esito. Per conoscere $BB(n)$ bisognerebbe sapere
 @ The reason always lies in the third outcome. To know $BB(n)$ we should know, for every machine still at work, whether sooner or later it will halt. It is the [halting problem](unit:indecidibilita-e-riduzioni-1).
 
 # esempi
-::: esempio Un passo della regola 110 ¦ One step of rule 110
+::: esempio Passo della regola $110$ ¦ Step of rule $110$
 Riga di partenza $\dots0\,0\,1\,0\,1\,1\,0\dots$, con zeri ai lati. Calcolare la riga seguente per le sette caselle mostrate.
 @ Starting row $\dots0\,0\,1\,0\,1\,1\,0\dots$, with zeros at the sides. Calculate the next row for the seven cells shown.
 **Le terne.** $000,001,010,101,011,110,100$.
@@ -162,21 +162,21 @@ Dieci righe di tabella, e un nastro finale lungo più di dodicimila caselle. Con
 @ Ten rows of table, and a final tape more than twelve thousand squares long. With six states no computer would ever reach the end.
 
 # errori
-::: errore Pensare che regole semplici diano comportamenti semplici ¦ Thinking that simple rules give simple behaviour
+::: errore Semplicità delle regole e dei comportamenti ¦ Simplicity of rules and of behaviours
 La regola $110$ sta in otto risposte e sa calcolare tutto. Guardando le regole è difficile dire come andrà a finire, e spesso bisogna eseguirle.
 @ Rule $110$ fits in eight answers and can compute everything. By looking at the rules it is hard to tell how it will end, and often they must be run.
 :::
-::: errore Confondere universale con comodo ¦ Confusing universal with convenient
+::: errore Universalità confusa con praticità ¦ Universality confused with convenience
 Un sistema completo secondo Turing può, in teoria, fare qualunque calcolo. Programmare con la regola $110$ sarebbe un tormento, e lentissimo. La completezza parla di possibilità.
 @ A Turing-complete system can, in theory, carry out any computation. Programming with rule $110$ would be torment, and extremely slow. Completeness speaks of possibility.
 :::
-::: errore Dire che BB(6) non esiste ¦ Saying that BB(6) does not exist
+::: errore Esistenza confusa con calcolabilità ¦ Existence confused with computability
 Esiste ed è un numero preciso: il massimo di un insieme finito. Manca un **metodo** che dia $BB(n)$ per ogni $n$. Per un $n$ fissato la risposta è un numero, e potrebbe esserci una dimostrazione oppure no.
 @ It exists and is a precise number: the maximum of a finite set. What is missing is a **method** that gives $BB(n)$ for every $n$. For a fixed $n$ the answer is a number, and there may or may not be a proof.
 :::
 
 # esercizi
-::: esercizio Il campione a due stati ¦ The two-state champion [base]
+::: esercizio Castoro operoso a due stati ¦ Two-state busy beaver [base]
 Esegui a mano: $A\sqcup:1\rightarrow B$, $A1:1\leftarrow B$, $B\sqcup:1\leftarrow A$, $B1:1\rightarrow H$, dal nastro vuoto. Quanti trattini lascia?
 @ Run by hand: $A\sqcup:1\rightarrow B$, $A1:1\leftarrow B$, $B\sqcup:1\leftarrow A$, $B1:1\rightarrow H$, from the blank tape. How many strokes does it leave?
 >>> soluzione
@@ -186,7 +186,7 @@ Esegui a mano: $A\sqcup:1\rightarrow B$, $A1:1\leftarrow B$, $B\sqcup:1\leftarro
 **Il risultato.** Quattro trattini, da $-2$ a $1$, in sei passi.
 @ **The result.** Four strokes, from $-2$ to $1$, in six steps.
 :::
-::: esercizio Dal numero alla regola ¦ From the number to the rule [base]
+::: esercizio Tabella della regola $90$ ¦ Table of rule $90$ [base]
 Scrivi le otto risposte della regola $90$, e verifica che il nuovo valore è $1$ quando le due vicine sono diverse. La casella stessa conta?
 @ Write the eight answers of rule $90$, and check that the new value is $1$ when the two neighbours differ. Does the cell itself count?
 >>> soluzione
@@ -199,7 +199,7 @@ Scrivi le otto risposte della regola $90$, e verifica che il nuovo valore è $1$
 **La lettura.** Sono $1$ le terne con primo e terzo simbolo diversi, qualunque sia quello di mezzo: la somma delle vicine modulo $2$.
 @ **The reading.** The answers $1$ are the triplets with first and third symbol different, whatever the middle one is: the sum of the neighbours modulo $2$.
 :::
-::: esercizio Le automobili in coda ¦ The cars in a queue [medio]
+::: esercizio Modello di traffico con la regola $184$ ¦ Traffic model with rule $184$ [medio]
 Nella regola $184$ un $1$ avanza a destra se davanti ha uno $0$, altrimenti resta fermo. Ricava le otto risposte e controlla che danno $184$. Il numero di $1$ cambia nel tempo?
 @ In rule $184$ a $1$ moves right if there is a $0$ in front, otherwise it stays put. Derive the eight answers and check that they give $184$. Does the number of $1$ change over time?
 >>> soluzione
@@ -212,7 +212,7 @@ Nella regola $184$ un $1$ avanza a destra se davanti ha uno $0$, altrimenti rest
 **Il numero.** Nell'ordine da $111$ a $000$: $10111000=128+32+16+8=184$. Le auto si spostano e basta: il loro numero resta lo stesso, purché nessuna esca dai bordi.
 @ **The number.** In the order from $111$ to $000$: $10111000=128+32+16+8=184$. The cars only move: their number stays the same, provided none leaves the edges.
 :::
-::: esercizio Un castoro risolve l'arresto ¦ A beaver solves halting [medio]
+::: esercizio Castoro operoso e problema dell'arresto ¦ Busy beaver and the halting problem [medio]
 Supponi di conoscere il valore di $BB(n)$. Descrivi un procedimento che decide se una macchina con $n$ stati, partendo dal nastro vuoto, si ferma. Che cosa si potrebbe scoprire conoscendo $BB(27)$, sapendo che una macchina con $27$ stati cerca un controesempio alla congettura di Goldbach?
 @ Suppose you know the value of $BB(n)$. Describe a procedure that decides whether a machine with $n$ states, starting from the blank tape, halts. What could be discovered by knowing $BB(27)$, given that a machine with $27$ states looks for a counterexample to the Goldbach conjecture?
 >>> soluzione
@@ -222,7 +222,7 @@ Supponi di conoscere il valore di $BB(n)$. Descrivi un procedimento che decide s
 **Goldbach.** La macchina si ferma se e solo se esiste un numero pari maggiore di $2$ che non è somma di due primi. Un conto finito, lungo $BB(27)$ passi, deciderebbe una congettura del $1742$. Il numero è però così grande che il conto resta un'idea.
 @ **Goldbach.** The machine halts if and only if there is an even number greater than $2$ that is not the sum of two primes. A finite calculation, $BB(27)$ steps long, would decide a conjecture of $1742$. The number is so large, though, that the calculation stays an idea.
 :::
-::: esercizio Contare con il triangolo ¦ Counting with the triangle [avanzato]
+::: esercizio Regola $90$ e triangolo di Sierpiński ¦ Rule $90$ and the Sierpiński triangle [avanzato]
 Partendo da una sola casella accesa con la regola $90$, dimostra che dopo $t=2^k$ passi ne restano accese esattamente due, a distanza $2^k$ dal centro. Suggerimento: rappresenta la riga con un polinomio in $x$ e $x^{-1}$, con coefficienti modulo $2$.
 @ Starting from a single lit cell with rule $90$, prove that after $t=2^k$ steps exactly two are lit, at distance $2^k$ from the centre. Hint: represent the row with a polynomial in $x$ and $x^{-1}$, with coefficients modulo $2$.
 >>> soluzione
@@ -237,7 +237,7 @@ Partendo da una sola casella accesa con la regola $90$, dimostra che dopo $t=2^k
 :::
 
 # domande
-::: domanda Perché il massimo esiste ¦ Why the maximum exists
+::: domanda Buona definizione del castoro operoso ¦ Well-definedness of the busy beaver
 Come facciamo a sapere che $BB(100)$ è un numero ben definito?
 @ How do we know that $BB(100)$ is a well-defined number?
 ( ) Perché tutte le macchine prima o poi si fermano. | Molte lavorano per sempre, e restano fuori dalla gara.
@@ -247,7 +247,7 @@ Come facciamo a sapere che $BB(100)$ è un numero ben definito?
 (x) Perché le macchine con cento stati sono in numero finito, e alcune si fermano. | Un insieme finito e non vuoto di numeri ha un massimo.
 @ Because the machines with a hundred states are finite in number, and some halt. | A finite, non-empty set of numbers has a maximum.
 :::
-::: domanda Che cosa vuol dire universale ¦ What universal means
+::: domanda Significato di universalità ¦ Meaning of universality
 La regola $110$ è universale. Che cosa significa?
 @ Rule $110$ is universal. What does it mean?
 ( ) Che produce tutti i disegni possibili da una sola casella. | Da una casella nasce un disegno solo.
@@ -257,7 +257,7 @@ La regola $110$ è universale. Che cosa significa?
 ( ) Che compare in molti fenomeni naturali. | L'aggettivo riguarda il calcolo.
 @ That it appears in many natural phenomena. | The adjective concerns computation.
 :::
-::: domanda Il castoro e i programmi ¦ The beaver and programs
+::: domanda Crescita non calcolabile ¦ Uncomputable growth
 Perché $BB$ supera, da un certo punto in poi, ogni funzione calcolabile?
 @ Why does $BB$ exceed, from a certain point on, every computable function?
 (x) Perché una macchina che calcola la funzione, con pochi stati in più, entra in gara e fa almeno quei passi. | È il montaggio usato nella dimostrazione.

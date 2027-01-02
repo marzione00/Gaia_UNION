@@ -113,7 +113,7 @@ Anche $PD$ si legge per colonne: moltiplicare a destra per una matrice diagonale
 
 **Dalla fattorizzazione agli autovettori.** Sia $A=PDP^{-1}$. Allora $AP=PD$. La $i$-esima colonna di questa uguaglianza dice $A\vect{p}_i=d_i\vect{p}_i$, dove $\vect{p}_i$ è la $i$-esima colonna di $P$. Le colonne di una matrice invertibile sono indipendenti e quindi diverse da zero: sono $n$ autovettori indipendenti. $\square$
 
-::: approfondimento Criterio di diagonalizzabilità
+::: approfondimento Diagonalizzabilità e autovettori indipendenti
 Autospazi di autovalori diversi hanno in comune soltanto il vettore nullo, e l'unione delle loro basi è un insieme indipendente. Gli autovettori indipendenti sono quindi tanti quanti la somma delle molteplicità geometriche. Sui numeri complessi la somma delle molteplicità algebriche è $n$. La matrice è diagonalizzabile esattamente quando, per ogni autovalore, le due molteplicità coincidono.
 :::
 

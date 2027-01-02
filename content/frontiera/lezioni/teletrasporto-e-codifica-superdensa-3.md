@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Valore di una coppia rovinata
+::: problema Valore di una coppia imperfetta
 Le due metà di una coppia hanno viaggiato in venti chilometri di fibra, e sono rimaste qualche millisecondo in una memoria. Una verifica dice che il legame è ancora quello giusto otto volte su dieci. Ada la usa per un [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2). Il risultato è migliore di quello che otterrebbe misurando lo stato e raccontando al telefono la cifra letta?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nella sezione della sfera la freccia grigia è lo stato spedito, quella gialla lo stato arrivato. L'ovale verde raccoglie gli arrivi di tutti gli stati possibili. A destra la linea tratteggiata è ciò che si ottiene senza nessuna coppia.
 
-::: previsione Un giro di confronto
+::: previsione Giro di distillazione
 Due coppie hanno fedeltà $0{,}80$, con il difetto ripartito in parti uguali fra i tre legami sbagliati. Ada e Bruno fanno il confronto, le risposte coincidono, e una coppia si salva. Quanto vale ora la sua fedeltà?
 ( ) $0{,}94$, come per le cifre degli elenchi.
 ( ) $0{,}64$: due difetti si sommano.
@@ -111,7 +111,7 @@ Ogni giro consuma in media $\tfrac2p$ coppie per ognuna che restituisce. Partend
 
 Il costo è alto perché il rimescolamento, a ogni giro, trasforma errori di un tipo in errori di tutti i tipi. Le ricette successive lo evitano: alternano il controllo delle cifre a quello dei segni, e superano $0{,}98$ in quattro giri, con quaranta coppie al posto di duemila.
 
-::: approfondimento Legami che nessuno può estrarre
+::: approfondimento Intreccio legato
 La distillazione è del $1996$, di Bennett, Brassard, Popescu, Schumacher, Smolin e Wootters. Due anni dopo la famiglia Horodecki, padre e due figli, trovò stati di sistemi più grandi di due qubit che sono intrecciati eppure sterili: nessuna quantità di copie, porte locali e telefonate ne ricava una sola coppia buona. Fu chiamato entanglement **vincolato**. Il legame c'è, è costato qualcosa produrlo, e resta chiuso dentro. Per due qubit il caso è escluso: se sono intrecciati, si possono distillare.
 :::
 
@@ -145,7 +145,7 @@ Un gruppo annuncia stati teletrasportati verso un satellite con fedeltà media $
 **La lettura.** Sopra $\tfrac12$, quindi legate. Questa stima attribuisce tutto il difetto alle coppie: una parte viene dalla misura di Ada e dalla sorgente, e le coppie erano migliori.
 :::
 
-::: esempio Un giro a mano
+::: esempio Calcolo di un giro di distillazione
 Da $F=0{,}75$, calcola $p$ e $F'$. Quante coppie restano su mille?
 
 **I pesi.** $g=\tfrac{0{,}25}3=0{,}0833$.
@@ -197,11 +197,11 @@ Ogni riga ha circa un terzo delle coppie della precedente. La fedeltà sale pian
 Una coppia di Werner con $F=\tfrac12$ sembra buona a metà, e vale zero: due persone con un telefono la fabbricano da sole, preparando ciascuna il proprio qubit secondo cifre concordate. Il legame comincia oltre quel valore.
 :::
 
-::: errore Distillare dal nulla
+::: errore Distillazione da coppie non intrecciate
 Porte locali e telefonate trasformano legami esistenti, e sono incapaci di crearne. Partendo da $F\le\tfrac12$ nessuna ricetta porta una coppia di Werner oltre $\tfrac12$.
 :::
 
-::: errore Un solo stato usato come verifica
+::: errore Verifica su uno stato solo
 Una linea che sbaglia soltanto i segni trasmette $\ket0$ e $\ket1$ senza difetti. Chi la controlla con quei due stati la dichiara perfetta. Servono stati in direzioni diverse della sfera, almeno uno per asse.
 :::
 

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The song in the lead
+::: problema Lead between two options of a poll
 A poll of a thousand listeners gives song A $46\%$ and song B $43\%$, with a “margin of error of $3$ points”. Three newspaper headlines: “A is in the lead”, “Technical tie”, “The margin equals the gap: A won by a hair”. Which is justified?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Bars that touch
+::: previsione Overlap of two intervals
 Two independent means have $95\%$ intervals $[8.0;\ 12.0]$ and $[11.0;\ 15.0]$. They overlap. What can be said of the difference between the two quantities?
 ( ) That it could be zero, because they have values in common.
 (x) That at $95\%$ it is different from zero.
@@ -70,7 +70,7 @@ If $k$ independent studies estimate the same quantity with estimates $y_i$ and s
 
 When $Q$ is much larger than $k-1$ the studies measure slightly different things: other patients, other doses. Then we add to each $e_i^2$ a variance $\tau^2$ between the studies. The weights become more similar and the interval widens. In the second group of the laboratory $Q=28.7$ with four degrees of freedom, and the interval passes from $[-3.4;\,-1.4]$ to $[-5.5;\ 0.0]$.
 
-::: approfondimento Fifteen measurements of the same distance
+::: approfondimento Youden and underestimated uncertainties
 In an article that appeared in $1972$, after his death, the statistician William Youden lined up fifteen measurements of the mean distance between the Earth and the Sun, published between $1895$ and $1961$. Each declared its own limits of error, and each fell outside the limits of the one before it. The authors were excellent astronomers. Their margins described the repeatability of their own instrument and ignored the systematic errors, which changed from one method to another. The remedy proposed by Youden still holds: have the same thing measured by different laboratories and look at how much they contradict one another.
 :::
 
@@ -86,7 +86,7 @@ with equality when $a_ie_i$ is proportional to $\tfrac1{e_i}$, that is $a_i\prop
 
 ## Worked examples {#esempi}
 
-::: esempio The gap between the songs
+::: esempio Interval for a lead
 A thousand answers, A at $46\%$ and B at $43\%$. Find the interval at $95\%$ for the gap and choose the headline.
 
 **The standard error.** $\sqrt{\tfrac{0.89-0.0009}{1000}}\approx 0.0298$.
@@ -96,7 +96,7 @@ A thousand answers, A at $46\%$ and B at $43\%$. Find the interval at $95\%$ for
 **The headline.** None of the three. “A slight favourite” is honest: the data are somewhat more probable if A is ahead, and very compatible with the opposite. “Tie” would say that the two songs have the same chances, and the data say otherwise.
 :::
 
-::: esempio Important, proven, both
+::: esempio Practical relevance and significance
 Four treatments against headache are compared with a placebo. The minutes of pain saved are: $[1;\ 3]$, $[-5;\ 45]$, $[20;\ 40]$, $[-2;\ 2]$. Below ten minutes a patient notices nothing. What do we conclude?
 
 **The first.** The effect exists and is too small to matter.
@@ -141,21 +141,21 @@ The fourth study, the most precise, alone weighs $40\%$. The disagreement is bel
 
 ## Common mistakes {#errori}
 
-::: errore Taking the margin as the total error
+::: errore Margin mistaken for the total error
 The calculated margin covers only chance in the choice of the people. Refusals, leading questions and incomplete lists often weigh more, and a growing $n$ leaves them where they are.
 :::
 
-::: errore Using the overall margin for a subgroup
+::: errore Overall margin applied to a subgroup
 “Among young people A rises to $60\%$, margin $3$ points.” If the young are $90$ of the thousand interviewed, the margin is about $10$ points.
 :::
 
-::: errore Counting the studies for and against
+::: errore Counting the significant studies
 “Three studies find the effect and seven do not.” With small studies, each very uncertain, it is what we expect from a real effect. We join the estimates, with their weights.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four hundred answers [base]
+::: esercizio Margin of four hundred responses [base]
 A poll collects $400$ answers. Calculate the margin at $95\%$ for a share of $50\%$ and for one of $10\%$. Which relative margin is worse?
 >>> soluzione
 **At $50\%$.** $1.96\cdot\sqrt{\tfrac{0.25}{400}}=0.049$: $4.9$ points.
@@ -165,7 +165,7 @@ A poll collects $400$ answers. Calculate the margin at $95\%$ for a share of $50
 **The relative one.** $\tfrac{4.9}{50}\approx 10\%$ and $\tfrac{2.9}{10}=29\%$: the small share is known less well, although the margin is shorter.
 :::
 
-::: esercizio Two measurements of the same thing [base]
+::: esercizio Weighted mean of two laboratories [base]
 Two laboratories find $10.2$ with standard error $0.2$ and $10.8$ with standard error $0.4$. Find the weighted mean, its error and $Q$.
 >>> soluzione
 **The weights.** $25$ and $6.25$.
@@ -175,7 +175,7 @@ Two laboratories find $10.2$ with standard error $0.2$ and $10.8$ with standard 
 **The disagreement.** $25\cdot 0.12^2+6.25\cdot 0.48^2=0.36+1.44=1.8$, to be compared with $1$: normal.
 :::
 
-::: esercizio A real gap? [medio]
+::: esercizio Significance of a lead [medio]
 In a poll with $2000$ answers two options have $38\%$ and $35\%$, and the rest is undecided. Find the interval for the gap. How many answers would be needed for an observed gap of $3$ points to exclude zero?
 >>> soluzione
 **The standard error.** $\sqrt{\tfrac{0.73-0.0009}{2000}}\approx 0.0191$.
@@ -185,7 +185,7 @@ In a poll with $2000$ answers two options have $38\%$ and $35\%$, and the rest i
 **The number.** $1.96\sqrt{\tfrac{0.729}n}<0.03$ gives $n>\left(\tfrac{1.96}{0.03}\right)^2\cdot 0.729\approx 3112$.
 :::
 
-::: esercizio The weight of a huge study [medio]
+::: esercizio Weight of a dominant study [medio]
 Ten small studies with standard error $3$ find on average $-5$. A large study with error $0.5$ finds $-1$. Calculate the weighted mean. What suspicion arises about the small ones?
 >>> soluzione
 **The weights.** The ten together: $\tfrac{10}9\approx 1.11$. The large one: $4$.
@@ -195,7 +195,7 @@ Ten small studies with standard error $3$ find on average $-5$. A large study wi
 **The suspicion.** The mean of the small ones has error $\tfrac3{\sqrt{10}}\approx 0.95$ and is $4$ away from the large one: too much for chance alone. Perhaps the small studies with disappointing results stayed in a drawer, and only the lucky ones are seen.
 :::
 
-::: esercizio Tailored bars [avanzato]
+::: esercizio Level of the intervals for visual comparison [avanzato]
 Two independent means have the same standard error $e$. At what level must the bars be drawn so that two bars just touching correspond to a difference at the limit of $95\%$? And to what level do two $95\%$ intervals that touch correspond?
 >>> soluzione
 **The condition.** Bars of length $c\,e$ touch when the distance is $2ce$. The limit of $95\%$ for the difference is $1.96\sqrt2\,e$.
@@ -207,21 +207,21 @@ Two independent means have the same standard error $e$. At what level must the b
 
 ## Did you get it? {#domande}
 
-::: domanda What is left out
+::: domanda Errors excluded from the margin
 A telephone poll has margin $\pm 1$ point, with ten thousand answers out of a hundred thousand calls. What is the main doubt?
 ( ) The margin should have been $3$ points. | Three points is the margin of a thousand answers.
 (x) Those who answered may differ from the $90\%$ who refused. | It is a bias, and the calculated margin ignores it.
 ( ) Ten thousand answers are few for a large country. | The margin depends on the answers, and the size of the country hardly matters.
 :::
 
-::: domanda Two separate bars
+::: domanda Conclusions from separate intervals
 The $95\%$ intervals of two independent means are entirely separate. What follows?
 ( ) The difference is important in practice. | It may be tiny, if both means are very precise.
 (x) The $95\%$ interval of the difference also excludes zero. | The margin of the difference is smaller than the sum of the two margins.
 ( ) Nothing, until the difference is calculated. | The calculation is needed when the intervals overlap.
 :::
 
-::: domanda Studies that quarrel
+::: domanda Heterogeneity between studies
 Eight studies give $Q=41$ with seven degrees of freedom. What is best to do?
 ( ) Remove the farthest studies until $Q$ goes down. | It is choosing the data according to the result.
 ( ) Publish the weighted mean with its small error. | That error assumes a single common quantity, and the data refute it.

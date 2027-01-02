@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Otto caselle per la candela e per il sole ¦ Eight boxes for the candle and for the sun
+::: problema Intervallo ampio in otto bit ¦ Wide range in eight bits
 Un sensore di luce deve spedire ogni misura in un byte solo. Le misure vanno da $0{,}01$, quasi buio, a $200$, pieno sole. Con passi da $1$ i valori piccoli diventano tutti zero. Con passi da $0{,}01$ un byte arriva a $2{,}55$, e il sole è fuori scala. Si può scrivere tutto in otto caselle con un errore ragionevole **per ogni** misura?
 @ A light sensor must send every measurement in a single byte. The measurements go from $0.01$, almost dark, to $200$, full sun. With steps of $1$ the small values all become zero. With steps of $0.01$ a byte reaches $2.55$, and the sun is off the scale. Can everything be written in eight boxes with a reasonable error **for every** measurement?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A keyboard ends on the left with an ordinary key. The row of bits must reach down to zero, and to do so the last band follows a different rule.
 
 # esperimento
-::: previsione Due fasce a confronto ¦ Two bands compared
+::: previsione Densità dei numeri in due fasce ¦ Density of numbers in two bands
 In un formato a otto bit, con tre caselle per dire il punto della fascia, quanti numeri ci sono fra $1$ e $2$ e quanti fra $64$ e $128$, estremo destro escluso?
 @ In an eight-bit format, with three boxes to say the point of the band, how many numbers are there between $1$ and $2$ and how many between $64$ and $128$, right end excluded?
 ( ) $8$ e $512$, perché la seconda fascia è più larga.
@@ -100,7 +100,7 @@ I formati di uso comune seguono lo standard IEEE 754, del 1985.
 :::
 L'arrotondamento sposta al massimo di mezzo passo. Quali conseguenze abbia nei calcoli lunghi, e come evitarle, lo racconta [Aritmetica in virgola mobile e fasori](unit:numeri-reali-e-complessi-4). Qui interessa la scrittura: due numeri vicini hanno file vicine, e fra i positivi quello più grande ha la fila più grande anche letta come intero.
 @ Rounding moves by at most half a step. What consequences it has in long calculations, and how to avoid them, is told by [Floating-point arithmetic and phasors](unit:numeri-reali-e-complessi-4). Here what matters is the writing: two neighbouring numbers have neighbouring rows, and among the positives the larger has the larger row even when read as an integer.
-::: approfondimento Sedici bit per imparare ¦ Sixteen bits for learning
+::: approfondimento Formati ridotti per le reti neurali ¦ Reduced formats for neural networks
 Le reti neurali fanno miliardi di moltiplicazioni e tollerano errori piccoli. Con la mezza precisione la memoria si dimezza rispetto a trentadue bit, e i valori sopra $65\,504$ diventano infiniti: durante l'apprendimento capita. Un formato alternativo, chiamato bfloat16, taglia semplicemente a metà la singola precisione: tiene il segno, tutti gli otto bit di esponente e sette di frazione. Ha lo stesso intervallo della singola precisione, fino a $10^{38}$, e meno di tre cifre decimali. La scelta è fra ampiezza e finezza, e chi progetta un formato sposta il confine fra i due gruppi di caselle. Oggi si usano anche formati a otto bit, molto simili a quello di questa lezione.
 @ Neural networks do billions of multiplications and tolerate small errors. With half precision the memory is halved with respect to thirty-two bits, and the values above $65\,504$ become infinite: during training it happens. An alternative format, called bfloat16, simply cuts single precision in half: it keeps the sign, all eight exponent bits and seven of fraction. It has the same range as single precision, up to $10^{38}$, and fewer than three decimal digits. The choice is between width and fineness, and whoever designs a format moves the border between the two groups of boxes. Today eight-bit formats are used as well, very similar to the one of this lesson.
 :::
@@ -112,7 +112,7 @@ Le reti neurali fanno miliardi di moltiplicazioni e tollerano errori piccoli. Co
 @ **The order is preserved.** Among positives with the same $e$, the value grows with $f$. If $e<e'$, the first number is less than $2^{e+1-c}$, and the second is at least $2^{e'-c}\ge2^{e+1-c}$. Reading exponent and fraction one after the other as an integer, $e\,2^m+f$, the same order is obtained, because $f<2^m$. For the subnormals the passage is seamless: the largest is $(1-2^{-m})2^{1-c}$, one step below the first normal number. $\square$
 
 # esempi
-::: esempio Un decimo in otto bit ¦ One tenth in eight bits
+::: esempio Scrittura di un decimo in otto bit ¦ Writing one tenth in eight bits
 Scrivi $0{,}1$ nel formato a otto bit, con $k=4$, $m=3$, $c=7$.
 @ Write $0.1$ in the eight-bit format, with $k=4$, $m=3$, $c=7$.
 **La fascia.** Raddoppiando: $0{,}2$, $0{,}4$, $0{,}8$, $1{,}6$. Quattro passi, quindi $E=-4$ ed $e=-4+7=3$, cioè $0011$.
@@ -122,7 +122,7 @@ Scrivi $0{,}1$ nel formato a otto bit, con $k=4$, $m=3$, $c=7$.
 **La fila.** $0\;0011\;101$, che vale $1{,}625\cdot2^{-4}=0{,}1015625$. L'errore è dell'$1{,}6\%$, e con otto caselle sole è un buon risultato.
 @ **The row.** $0\;0011\;101$, which is worth $1.625\cdot2^{-4}=0.1015625$. The error is $1.6\%$, and with only eight boxes it is a good result.
 :::
-::: esempio Decifrare trentadue bit ¦ Deciphering thirty-two bits
+::: esempio Decodifica di un numero a $32$ bit ¦ Decoding of a $32$-bit number
 Una scheda manda la misura `0xC2C80000` in singola precisione. Quale numero è?
 @ A board sends the measurement `0xC2C80000` in single precision. Which number is it?
 **I gruppi.** $1100\;0010\;1100\;1000\dots$: segno $1$, esponente $10000101$, frazione $1001000\dots$
@@ -169,21 +169,21 @@ Nessuno dei due formati contiene un decimo: la seconda e la terza riga scrivono 
 @ Neither format contains one tenth: the second and third lines write out in full the numbers that take its place. In the last lines the promise is kept: from one hundredth to two hundred the error stays below $5\%$, with a single byte.
 
 # errori
-::: errore Chiedere l'uguaglianza esatta ¦ Asking for exact equality
+::: errore Uguaglianza esatta fra risultati ¦ Exact equality between results
 Due calcoli che sulla carta danno lo stesso numero possono finire su due file vicine. In doppia precisione $0{,}1+0{,}2$ e $0{,}3$ sono diversi. Si confronta la distanza con una tolleranza adatta alla grandezza dei numeri.
 @ Two calculations that on paper give the same number may end up on two neighbouring rows. In double precision $0.1+0.2$ and $0.3$ are different. We compare the distance with a tolerance suited to the size of the numbers.
 :::
-::: errore Fidarsi degli interi in singola precisione ¦ Trusting integers in single precision
+::: errore Interi in singola precisione ¦ Integers in single precision
 Con $23$ caselle di frazione si scrivono tutti gli interi fino a $2^{24}=16\,777\,216$. Il successivo, $16\,777\,217$, cade in una fascia dove il passo è $2$, e viene spostato. Un contatore tenuto in singola precisione si ferma lì: aggiungere $1$ lo lascia com'è.
 @ With $23$ fraction boxes all the integers up to $2^{24}=16\,777\,216$ can be written. The next one, $16\,777\,217$, falls in a band where the step is $2$, and is moved. A counter kept in single precision stops there: adding $1$ leaves it as it is.
 :::
-::: errore Allargare l'esponente per avere più precisione ¦ Widening the exponent to have more precision
+::: errore Esponente ampliato per la precisione ¦ Exponent enlarged for precision
 Le caselle dell'esponente aggiungono fasce, cioè numeri più grandi e più piccoli. Le cifre buone vengono soltanto dalla frazione. A parità di bit, più intervallo significa meno finezza.
 @ The boxes of the exponent add bands, that is larger and smaller numbers. The good digits come only from the fraction. With the same number of bits, more range means less fineness.
 :::
 
 # esercizi
-::: esercizio Leggere due file ¦ Reading two rows [base]
+::: esercizio Lettura di due numeri a otto bit ¦ Reading two eight-bit numbers [base]
 Nel formato a otto bit quanto valgono $0\;1000\;010$ e $1\;0111\;000$?
 @ In the eight-bit format what are $0\;1000\;010$ and $1\;0111\;000$ worth?
 >>> soluzione
@@ -193,7 +193,7 @@ Nel formato a otto bit quanto valgono $0\;1000\;010$ e $1\;0111\;000$?
 **La seconda.** Segno meno, $e=7$, $E=0$, frazione nulla: $-1$.
 @ **The second.** Minus sign, $e=7$, $E=0$, zero fraction: $-1$.
 :::
-::: esercizio Scrivere una frazione ¦ Writing a fraction [base]
+::: esercizio Scrittura di una frazione esatta ¦ Writing an exact fraction [base]
 Scrivi $-0{,}375$ nel formato a otto bit. L'errore è nullo?
 @ Write $-0.375$ in the eight-bit format. Is the error zero?
 >>> soluzione
@@ -203,7 +203,7 @@ Scrivi $-0{,}375$ nel formato a otto bit. L'errore è nullo?
 **La fila.** $0{,}5\cdot8=4$, cioè $100$: $1\;0101\;100$. L'errore è nullo, perché $0{,}375=\tfrac38$ e otto è una potenza di due.
 @ **The row.** $0.5\cdot8=4$, that is $100$: $1\;0101\;100$. The error is zero, because $0.375=\tfrac38$ and eight is a power of two.
 :::
-::: esercizio I vicini ¦ The neighbours [medio]
+::: esercizio Numeri adiacenti ¦ Adjacent numbers [medio]
 Nel formato a otto bit, quali numeri precedono e seguono $13$? E dove finiscono $14{,}4$ e $16{,}9$?
 @ In the eight-bit format, which numbers precede and follow $13$? And where do $14.4$ and $16.9$ end up?
 >>> soluzione
@@ -213,7 +213,7 @@ Nel formato a otto bit, quali numeri precedono e seguono $13$? E dove finiscono 
 **La fascia da $16$ a $32$.** Il passo è $2$: $16{,}9$ dista $0{,}9$ da $16$ e $1{,}1$ da $18$, quindi va a $16$.
 @ **The band from $16$ to $32$.** The step is $2$: $16.9$ is $0.9$ away from $16$ and $1.1$ from $18$, hence it goes to $16$.
 :::
-::: esercizio Quanti numeri in un byte ¦ How many numbers in a byte [medio]
+::: esercizio Valori estremi di un formato ¦ Extreme values of a format [medio]
 Nel formato a otto bit trova il più grande numero finito, il più piccolo positivo, e quanti numeri diversi si scrivono in tutto, lasciando da parte infiniti e NaN.
 @ In the eight-bit format find the largest finite number, the smallest positive one, and how many different numbers can be written in all, leaving infinities and NaN aside.
 >>> soluzione
@@ -226,7 +226,7 @@ Nel formato a otto bit trova il più grande numero finito, il più piccolo posit
 **Quanti.** Gli esponenti finiti sono $15$, le frazioni $8$, i segni $2$: $240$ file. Lo zero ne occupa due, $+0$ e $-0$, quindi i numeri diversi sono $239$.
 @ **How many.** The finite exponents are $15$, the fractions $8$, the signs $2$: $240$ rows. Zero takes two of them, $+0$ and $-0$, hence the different numbers are $239$.
 :::
-::: esercizio Il primo intero che manca ¦ The first missing integer [avanzato]
+::: esercizio Primo intero non rappresentabile ¦ First non-representable integer [avanzato]
 Dimostra che con $m$ caselle di frazione, e un esponente abbastanza ampio, tutti gli interi da $0$ a $2^{m+1}$ si scrivono esattamente, e che $2^{m+1}+1$ è il primo escluso. Quale numero è in doppia precisione?
 @ Prove that with $m$ fraction boxes, and a wide enough exponent, all the integers from $0$ to $2^{m+1}$ can be written exactly, and that $2^{m+1}+1$ is the first left out. Which number is it in double precision?
 >>> soluzione
@@ -241,7 +241,7 @@ Dimostra che con $m$ caselle di frazione, e un esponente abbastanza ampio, tutti
 :::
 
 # domande
-::: domanda Una casella in più ¦ One more box
+::: domanda Ripartizione dei bit fra esponente e frazione ¦ Allocation of bits between exponent and fraction
 A un formato si può aggiungere una casella. Se si vuole dimezzare l'errore in proporzione, dove va messa?
 @ One box can be added to a format. If we want to halve the error in proportion, where should it go?
 ( ) Va bene ovunque. | I due gruppi di caselle fanno due lavori diversi.
@@ -251,7 +251,7 @@ A un formato si può aggiungere una casella. Se si vuole dimezzare l'errore in p
 (x) Nella frazione. | Raddoppia i punti di ogni fascia, e il passo si dimezza.
 @ In the fraction. | It doubles the points of every band, and the step is halved.
 :::
-::: domanda Numeri senza errore ¦ Numbers without error
+::: domanda Numeri rappresentabili esattamente ¦ Exactly representable numbers
 Quale di questi numeri si scrive esattamente in virgola mobile, con abbastanza caselle?
 @ Which of these numbers can be written exactly in floating point, with enough boxes?
 (x) $\tfrac{13}{64}$ | $64=2^6$: bastano sei cifre dopo la virgola.
@@ -261,7 +261,7 @@ Quale di questi numeri si scrive esattamente in virgola mobile, con abbastanza c
 ( ) $0{,}3$ | È $\tfrac3{10}$, e dieci contiene il fattore $5$.
 @ $0.3$ | It is $\tfrac3{10}$, and ten contains the factor $5$.
 :::
-::: domanda Il passo fra i vicini ¦ The step between neighbours
+::: domanda Distanza fra numeri consecutivi ¦ Distance between consecutive numbers
 In singola precisione, vicino a $10$ milioni due numeri consecutivi distano $1$. Quanto distano vicino a $40$ milioni?
 @ In single precision, near $10$ million two consecutive numbers are $1$ apart. How far apart are they near $40$ million?
 (x) $4$ | Due fasce più su il passo è raddoppiato due volte.

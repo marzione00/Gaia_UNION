@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The teeth of guinea pigs
+::: problema Two-factor experiment
 Sixty guinea pigs receive vitamin C, as orange juice or as pure vitamin, at three doses. At the end the length of the cells that make the teeth grow is measured. Is the juice better than the pure vitamin? At the low doses by over five units, at the high dose by nothing. The question “is it better?” has two different answers. How does an analysis notice?
 :::
 
@@ -31,7 +31,7 @@ The image has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Reading two broken lines
+::: previsione Interaction plot
 The mean growth is drawn against the dose, one broken line for the juice and one for the pure vitamin. What does the drawing look like if the two factors are independent in their effects?
 ( ) The two broken lines cross.
 (x) The two broken lines are parallel.
@@ -78,7 +78,7 @@ $$\parte{a}{\bar y_{1j}}-\parte{v}{\bar y_{2j}}=\parte{d}{5.3},\ \parte{d}{5.9},
 
 **The order of reading.** We look at the interaction first. If it is there, the main effects are means of different things, and we tell the effects at every level: the juice pays up to one milligram, beyond that it makes no difference.
 
-::: approfondimento One question at a time?
+::: approfondimento Factorial designs
 The old rule of the laboratory said to change only one thing at a time. In $1926$ Fisher overturned it: nature, he wrote, answers a well-built questionnaire better than an isolated question, and often refuses to answer one until another is asked. Trying all the combinations of the factors together has two advantages. Every observation serves to estimate all the effects, so fewer are wasted. And only in this way are the interactions seen, which those who change one thing at a time usually meet later, in production or on the ward.
 :::
 
@@ -94,7 +94,7 @@ The three terms, seen as vectors, are perpendicular: the first depends only on $
 
 ## Worked examples {#esempi}
 
-::: esempio Which plants are different
+::: esempio Pairwise comparisons with Holm's correction
 For the three groups of plants $QM_d=0.389$ with $27$ degrees and ten plants per group. Compare the pairs with Holm's correction.
 
 **The error.** $\sqrt{\tfrac{2\cdot 0.389}{10}}\approx 0.279$ for every pair.
@@ -106,7 +106,7 @@ For the three groups of plants $QM_d=0.389$ with $27$ degrees and ten plants per
 **The reading.** The two treatments differ from each other. That either differs from the control remains to be proven: a situation only apparently strange, because the control lies in the middle.
 :::
 
-::: esempio Three flours, four ovens
+::: esempio Analysis of a block design
 Height of the bread in centimetres, constructed data. Oven $1$: $9.1;\ 10.2;\ 11.0$. Oven $2$: $7.3;\ 8.1;\ 9.3$. Oven $3$: $11.8;\ 12.6;\ 13.9$. Oven $4$: $8.2;\ 9.6;\ 10.1$. Does the flour matter?
 
 **Ignoring the ovens.** Flours $7.8$ with $2$ degrees, rest $33.9$ with $9$: $F\approx 1.0$. No clue.
@@ -139,21 +139,21 @@ with the ovens F = 102.5
 
 ## Common mistakes {#errori}
 
-::: errore Speaking of a mean effect when there is interaction
+::: errore Mean effect in the presence of interaction
 “The juice gives on average $3.7$ units more.” It is the mean of $5.3$, $5.9$ and $-0.1$, and no guinea pig has seen it. We describe the effect at every dose.
 :::
 
-::: errore Deducing an interaction from two separate tests
+::: errore Interaction inferred from separate tests
 “In females the effect is significant, in males it is not, so it depends on the sex.” The two effects may be almost equal, with $p$ on either side of the threshold. The interaction must be measured directly, with its own error.
 :::
 
-::: errore Forgetting the blocks in the analysis
+::: errore Blocks omitted from the analysis
 If the trials were organised by day, the day goes into the table. Leaving it out inflates the rest and throws away the effort made to organise them.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Parallel or not [base]
+::: esercizio Recognition of an interaction [base]
 Two tables of means, with fertiliser in rows and irrigation in columns. A: $10,14$ and $12,16$. B: $10,14$ and $12,20$. Calculate in both the interaction as the difference between the two row differences.
 >>> soluzione
 **A.** $(16-12)-(14-10)=0$: the effects add up, $4$ for the water and $2$ for the fertiliser.
@@ -161,7 +161,7 @@ Two tables of means, with fertiliser in rows and irrigation in columns. A: $10,1
 **B.** $(20-12)-(14-10)=4$: with the fertiliser the water yields twice as much.
 :::
 
-::: esercizio How many pairs [base]
+::: esercizio Number of comparisons and thresholds [base]
 With four groups how many pairs are compared? What thresholds does Holm use for the smallest and for the second $p$-value, with $\alpha=0.05$? If only the comparison of three treatments with the control matters, what changes?
 >>> soluzione
 **The pairs.** Six. The thresholds: $\tfrac{0.05}6\approx 0.0083$ and $\tfrac{0.05}5=0.010$.
@@ -169,7 +169,7 @@ With four groups how many pairs are compared? What thresholds does Holm use for 
 **The control.** The comparisons are three, decided beforehand: we start from $0.0167$. Asking less makes the answers easier.
 :::
 
-::: esercizio A two-factor table [medio]
+::: esercizio Two-way analysis-of-variance table [medio]
 Boxes with three data each: $8,10,12$; $11,13,15$ in the first row, $9,11,13$; $20,22,24$ in the second. Calculate the means, the sums for rows, columns, interaction and rest, and the three ratios $F$.
 >>> soluzione
 **The means.** Boxes $10,13,11,22$; rows $11.5$ and $16.5$; columns $10.5$ and $17.5$; overall $14$.
@@ -181,7 +181,7 @@ Boxes with three data each: $8,10,12$; $11,13,15$ in the first row, $9,11,13$; $
 **The ratios.** $18.75$; $36.75$; $12$. All beyond the threshold $5.32$. The effect of the rows comes almost entirely from the second column: $1$ in the first, $9$ in the second.
 :::
 
-::: esercizio What the ovens are worth [medio]
+::: esercizio Efficiency of blocking [medio]
 In the example of the bread the mean square of the rest is $0.038$ with the blocks and $3.77$ without. How many bakes per flour would be needed, without blocks, for the same precision as four ovens?
 >>> soluzione
 **The precision.** The error of a mean is $\sqrt{\tfrac{QM}n}$: we need $\tfrac{3.77}n=\tfrac{0.038}4$.
@@ -189,7 +189,7 @@ In the example of the bread the mean square of the rest is $0.038$ with the bloc
 **The number.** $n\approx 397$. The data are constructed to be extreme, and the principle is this: organising well replaces hundreds of trials.
 :::
 
-::: esercizio A tailored comparison [avanzato]
+::: esercizio Linear contrasts [avanzato]
 A **contrast** is $L=\sum c_i\bar y_i$ with $\sum c_i=0$. Find its variance with $n$ data per group. For the plants calculate the contrast between the control, $5.03$, and the mean of the two treatments, $4.66$ and $5.53$, with its $t$. What do you conclude?
 >>> soluzione
 **The variance.** $\tfrac{\sigma^2}n\sum c_i^2$, because the means are independent.
@@ -201,21 +201,21 @@ A **contrast** is $L=\sum c_i\bar y_i$ with $\sum c_i=0$. Find its variance with
 
 ## Did you get it? {#domande}
 
-::: domanda Crossing lines
+::: domanda Interaction with opposite effects
 A drug lowers the blood pressure of the young and raises that of the elderly, by the same amount. What does the table show?
 ( ) Nothing: the effects cancel. | They cancel in the mean, and the interaction keeps them.
 ( ) A strong effect of the drug. | On average over the two groups the effect is zero.
 (x) No main effect of the drug and a strong interaction. | Whoever looked only at the mean would call it useless.
 :::
 
-::: domanda What a block is for
+::: domanda Advantage of blocks
 What advantage comes from trying every treatment on every working day?
 ( ) It doubles the data. | The number stays the same; their arrangement changes.
 ( ) It allows us to do without the draw. | The order within the day must be drawn by lot anyway.
 (x) The differences between days leave the rest, and the comparison between treatments becomes more precise. | The day affects all of them equally.
 :::
 
-::: domanda The case of the doses
+::: domanda Recommendation conditional on the dose
 In the experiment on the teeth, what can be recommended?
 ( ) Always the juice: its mean effect is significant. | At the high dose the difference is nil.
 ( ) Either substance: the effects compensate. | At the low doses the difference is over five units.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La risposta che nessuno sa motivare
+::: problema Motivazione di un rifiuto automatico
 Una banca ti nega un prestito. Chiedi il motivo. L'impiegata guarda lo schermo: c'è scritto «rischio 0,71». Il programma che ha prodotto quel numero ha trecento alberi, o tre milioni di pesi, e nessuno dei suoi autori saprebbe dire perché proprio a te. Che cosa puoi pretendere di sapere?
 :::
 
@@ -37,7 +37,7 @@ Una foresta di sessanta alberi riconosce il vitigno di un vino da tre misure chi
 Ogni barra dice di quanto cala la quota di risposte giuste rimescolando quella misura fra i vini. Quale conta di più? Poi aggiungi altre misure e osserva le barre delle prime.
 :::
 
-::: previsione Arrivano due gemelle
+::: previsione Variabili ridondanti e importanza
 Con tre misure, rimescolare i flavonoidi fa perdere $22$ punti. Si addestra una foresta nuova aggiungendo i fenoli totali e l'assorbimento, che dicono quasi la stessa cosa. Quanto fa perdere adesso rimescolare i flavonoidi?
 ( ) Ancora circa $22$: la chimica del vino è la stessa.
 (x) Meno di $5$.
@@ -87,7 +87,7 @@ Un'importanza, una curva media, una frase riassumono milioni di operazioni in po
 
 **Oppure un modello che si legge.** Una somma di pochi termini, un albero basso, una tabella di punti spiegano sé stessi. Su dati in tabella spesso perdono pochissima precisione. Per decisioni che cambiano la vita di qualcuno sono la prima cosa da provare.
 
-::: approfondimento L'asma che protegge
+::: approfondimento Asma e rischio apparente di polmonite
 Negli anni novanta alcuni ricercatori addestrarono modelli per stimare il rischio di morte nella polmonite. Uno, fatto di regole leggibili, ne aveva imparata una assurda: chi ha l'asma rischia **meno**. Era vera nei dati. In quell'ospedale i malati di asma con polmonite andavano subito in terapia intensiva, e così morivano di meno. Usata per decidere chi mandare a casa, la regola avrebbe ucciso. Le reti neurali, più precise, avevano quasi certamente imparato la stessa cosa, e nessuno poteva vederlo: furono scartate.
 :::
 
@@ -105,7 +105,7 @@ L'importanza è $I_j=2\beta_j^2\sigma_j^2$. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Che cosa dovrei cambiare
+::: esempio Spiegazione controfattuale di un prestito
 Una banca usa $z=0{,}5r-1{,}2d+0{,}3a-1$, con reddito mensile $r$ in migliaia, rata dei debiti $d$ in migliaia, anni di lavoro $a$, e concede il prestito se $z\ge0$. Chi ha $r=2$, $d=0{,}9$, $a=2$ riceve un no. Quali cambiamenti singoli lo rovesciano?
 
 **Il punteggio.** $1-1{,}08+0{,}6-1=-0{,}48$.
@@ -115,7 +115,7 @@ Una banca usa $z=0{,}5r-1{,}2d+0{,}3a-1$, con reddito mensile $r$ in migliaia, r
 **La lettura.** «Con quattrocento euro di rate in meno avremmo detto sì» è una spiegazione che si può usare. «Il rischio è 0,71» no.
 :::
 
-::: esempio Un'importanza con il suo dubbio
+::: esempio Incertezza di un'importanza
 Rimescolando il colore venti volte, il calo medio è $19{,}8$ punti con deviazione $3{,}3$; per la prolina $18{,}7$ con deviazione $3{,}4$. Si può dire che il colore conta di più?
 
 **L'errore delle medie.** $\tfrac{3{,}3}{\sqrt{20}}\approx 0{,}74$ e $\tfrac{3{,}4}{\sqrt{20}}\approx 0{,}76$; sulla differenza $\sqrt{0{,}74^2+0{,}76^2}\approx 1{,}06$.
@@ -125,7 +125,7 @@ Rimescolando il colore venti volte, il calo medio è $19{,}8$ punti con deviazio
 **La lettura.** E questo dubbio tiene conto solo del rimescolamento. I vini di prova sono $60$, e un'altra foresta darebbe altre barre ancora.
 :::
 
-::: esempio Neve al posto del lupo
+::: esempio Correlazione spuria con lo sfondo
 Un classificatore distingue lupi e cani con il $95\%$ di risposte giuste. Coprendo l'animale e lasciando lo sfondo, le giuste restano il $90\%$. Coprendo lo sfondo scendono al $55\%$. Che cosa ha imparato?
 
 **I cali.** Animale $5$ punti, sfondo $40$, con $50\%$ come tiro a caso.
@@ -163,21 +163,21 @@ Due modelli con quasi lo stesso errore. Le prime due colonne sono gemelle: le ba
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere un'importanza come una causa
+::: errore Importanza interpretata come causa
 Il modello usa il numero di ombrelli venduti per prevedere la pioggia, e l'importanza è altissima. Vietare gli ombrelli lascia il tempo com'è. Un'importanza parla del modello: le cause si cercano con un esperimento, o ragionando sul grafo.
 :::
 
-::: errore Togliere le misure con barra bassa, tutte insieme
+::: errore Eliminazione simultanea di variabili ridondanti
 Tre gemelle hanno tutte una barra bassa. Eliminarle in blocco cancella l'informazione che conta di più. Se ne toglie una alla volta, e ogni volta si rifanno i conti.
 :::
 
-::: errore Accontentarsi di una spiegazione che convince
+::: errore Spiegazione plausibile non verificata
 Una frase scorrevole prodotta da un modello che scrive può essere inventata: spiega ciò che suona bene, e il calcolo vero può essere stato un altro. Una spiegazione si verifica cambiando ciò che dice di contare, e guardando se la risposta cambia.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare i cali [base]
+::: esercizio Importanza per permutazione di due misure [base]
 Un modello indovina $180$ casi su $200$. Rimescolando la misura A ne indovina $150$, la B $178$, la C $110$. Quali sono le importanze in punti? Il modello distingue due classi alla pari: che cosa si può dire di C?
 >>> soluzione
 **In punti.** Da $90\%$ a $75\%$, $89\%$, $55\%$: importanze $15$, $1$, $35$.
@@ -185,7 +185,7 @@ Un modello indovina $180$ casi su $200$. Rimescolando la misura A ne indovina $1
 **C.** Senza, il modello quasi tira a sorte: le altre misure servono soprattutto insieme a C.
 :::
 
-::: esercizio Il cambiamento più piccolo [base]
+::: esercizio Controfattuale minimo [base]
 Con il punteggio dell'esempio, una persona ha $r=1{,}6$, $d=0{,}2$, $a=1$. Riceve un sì? Quale cambiamento singolo del reddito basta? E perché «avere cinque anni in più di lavoro» può essere una spiegazione inutile?
 >>> soluzione
 **Il punteggio.** $0{,}8-0{,}24+0{,}3-1=-0{,}14$: no.
@@ -195,7 +195,7 @@ Con il punteggio dell'esempio, una persona ha $r=1{,}6$, $d=0{,}2$, $a=1$. Ricev
 **Gli anni** passano da soli, e nessuno può affrettarli: una buona spiegazione indica ciò che la persona può davvero cambiare.
 :::
 
-::: esercizio Tre gemelle e più [medio]
+::: esercizio Importanza di copie della stessa variabile [medio]
 Una misura con varianza $1$ è copiata $k$ volte, e il modello dà a ogni copia il coefficiente $\tfrac1k$ per rispondere $y=x$. Usando $I_j=2\beta_j^2\sigma_j^2$, quanto valgono l'importanza di una copia, la loro somma, e quella del gruppo? Per $k=5$?
 >>> soluzione
 **In generale.** Una copia $\tfrac2{k^2}$, la somma $\tfrac2k$, il gruppo $2$.
@@ -203,7 +203,7 @@ Una misura con varianza $1$ è copiata $k$ volte, e il modello dà a ogni copia 
 **Con $k=5$.** $0{,}08$, $0{,}4$ e $2$: le barre singole valgono un venticinquesimo di quella vera.
 :::
 
-::: esercizio Casi impossibili [medio]
+::: esercizio Permutazione e casi impossibili [medio]
 Un modello usa altezza e peso. Rimescolando il peso, a una persona alta $1{,}90$ metri tocca il peso di un bambino, $25$ chili. Perché questo è un problema per l'importanza? Quali rimedi vedi?
 >>> soluzione
 **Il problema.** Il modello non ha mai visto casi simili, e lì risponde a caso. Il calo misura anche la sua ignoranza su persone impossibili.
@@ -211,7 +211,7 @@ Un modello usa altezza e peso. Rimescolando il peso, a una persona alta $1{,}90$
 **I rimedi.** Scambiare i pesi soltanto fra persone di altezza simile. Rimescolare altezza e peso insieme. Oppure riaddestrare senza una delle due, e confrontare: costa di più e risponde a un'altra domanda, se quella misura è **necessaria**.
 :::
 
-::: esercizio Una curva piatta [avanzato]
+::: esercizio Dipendenza parziale con interazione [avanzato]
 Sia $f(x_1,x_2)=3x_1x_2+x_1$, con $x_2=\pm1$ alla pari, indipendente da $x_1$ che ha media $0$ e varianza $1$. Trova la curva media di $x_1$ e quella di $x_2$. Poi calcola, con l'errore quadratico e $y=f$, l'importanza di entrambe. Che cosa vedono le importanze che le curve nascondono?
 >>> soluzione
 **Le curve.** Per $x_1$: $v$. Per $x_2$: $3v\,\mathbb E[x_1]+\mathbb E[x_1]=0$, piatta.
@@ -223,21 +223,21 @@ Sia $f(x_1,x_2)=3x_1x_2+x_1$, con $x_2=\pm1$ alla pari, indipendente da $x_1$ ch
 
 ## Hai capito? {#domande}
 
-::: domanda Su quali casi
+::: domanda Importanza sui dati di prova
 Perché l'importanza si misura su casi mai usati per addestrare?
 ( ) Perché rimescolare rovina i dati di addestramento. | Si rimescola una copia, e l'originale resta com'era.
 (x) Perché sui casi già visti anche una misura inutile può sembrare preziosa. | Un modello può averla usata per ricordare i singoli casi.
 ( ) Perché quelli usati sono troppi. | Sono spesso di più, e il motivo è un altro.
 :::
 
-::: domanda Una barra che non c'è
+::: domanda Significato di un'importanza nulla
 Una misura ha importanza zero. Quale conclusione è sicura?
 ( ) È indipendente dal risultato. | Può esserne persino la causa, coperta da una gemella.
 ( ) È inutile per prevedere il risultato. | Un'altra misura potrebbe dire la stessa cosa al suo posto.
 (x) Questo modello, date le altre misure, ne fa a meno. | La frase riguarda il modello e le sue compagne di tabella.
 :::
 
-::: domanda A chi si parla
+::: domanda Spiegazione adatta al destinatario
 Una persona a cui è stato negato un prestito chiede perché. Quale risposta le è più utile?
 (x) «Con una rata più bassa di quattrocento euro la risposta sarebbe stata sì». | Riguarda lei, e indica che cosa si può fare.
 ( ) L'elenco dei pesi del modello. | Completo e fedele, e quasi nessuno saprebbe usarlo.

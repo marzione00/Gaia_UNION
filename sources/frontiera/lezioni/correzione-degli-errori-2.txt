@@ -230,7 +230,7 @@ Avviene $Z_2$. Quali luci si accendono? Quale rimedio?
 **Il rimedio.** Una $Z$ su $2$, su $1$ o su $0$: l'effetto è lo stesso.
 @ **The remedy.** A $Z$ on $2$, on $1$ or on $0$: the effect is the same.
 :::
-::: esercizio Limite quantistico di Hamming ¦ Quantum Hamming bound [medio]
+::: esercizio Limite quantistico di Hamming ¦ Computation of the quantum Hamming bound [medio]
 Verifica la disuguaglianza $2(1+3n)\le2^n$ per $n=3,4,5,7$. Quante sindromi restano inutilizzate con sette qubit?
 @ Check the inequality $2(1+3n)\le2^n$ for $n=3,4,5,7$. How many syndromes are left unused with seven qubits?
 >>> soluzione

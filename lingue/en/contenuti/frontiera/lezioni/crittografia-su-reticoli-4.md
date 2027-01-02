@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A four-megabyte public key
+::: problema Public key of four megabytes
 [Regev's cipher](unit:crittografia-su-reticoli-3), with secure sizes, has a public key of more than four million bytes and spends hundreds of bytes for every bit. A phone opening a page makes dozens of key exchanges, and each should fit into one or two network packets, about $1400$ bytes each. A reduction by a thousand times is needed, without losing the protection of [equations with errors](unit:crittografia-su-reticoli-2). Where can one save?
 :::
 
@@ -105,7 +105,7 @@ The common key is always $32$ bytes.
 
 **The speed.** The number $3329=13\cdot256+1$ is prime, and modulo $3329$ there are $256$-th roots of unity. A [Fourier transform](unit:trasformata-di-fourier-quantistica-1) made with those, instead of complex numbers, turns the product of two polynomials into almost independent products: a few thousand operations instead of $65\,536$. A whole exchange takes a few tens of microseconds, less than one with elliptic curves.
 
-::: approfondimento The price of the structure
+::: approfondimento Algebraic structure and security
 A lattice with an inner rule offers whoever attacks an extra handhold. For twenty years nobody has been able to use it against parameters like these, and the best attacks treat ML-KEM as any lattice. On $30$ November $2026$ Anthropic published a quantum algorithm that on certain families of structured lattices becomes efficient as the **degree** $n$ of the polynomials grows. In ML-KEM the degree is fixed at $256$, and to raise security one increases $k$: the open route concerns the direction that the standard does not take. A group of twenty-one cryptographers, asked to evaluate it, concluded that against ML-KEM-512 more than $2^{1000}$ quantum operations would be needed, far worse than the known attacks. Their recommendation: continue the migration, choose the highest sustainable size, build systems in which the algorithm can be **replaced**. Whoever reads this later should check whether the evaluation has changed.
 :::
 
@@ -143,7 +143,7 @@ With $q=97$, $n=4$, $k=1$: $a=35+80x+12x^2+61x^3$, $s=1-x^2+x^3$, $e=x-x^3$. Ada
 **The reading.** $v-su=49+x+49x^2+49x^3$: near $48$, $0$, $48$, $48$. The message is $1011$.
 :::
 
-::: esempio Weight of an exchange
+::: esempio Bytes transmitted in an exchange
 How many bytes travel in all with ML-KEM-768? Compare with an exchange on an elliptic curve, which requires $32$ per side.
 
 **The computation.** $1184+1088=2272$, against $64$: thirty-five times as much.

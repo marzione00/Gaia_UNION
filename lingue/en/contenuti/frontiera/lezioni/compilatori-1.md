@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Twenty translators, or nine
+::: problema Common intermediate representation
 A company uses five programming languages and four kinds of machine. It wants to be able to run every program on every machine: $5\cdot4=20$ translators seem to be needed, each costing years. A new machine arrives, and five more are needed. An engineer proposes to write nine in all, and a single one for every novelty. How is it done?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A misspelled name
+::: previsione Undeclared name
 The line `cost = itms * 3` should have said `items`. A compiler reads it in phases: it divides the characters into tokens, builds the tree, checks the names, translates. Which phase stops?
 ( ) The division into tokens, because the word is wrong.
 ( ) The construction of the tree.
@@ -75,7 +75,7 @@ $$\parte{m}{M}\cdot\parte{n}{N}\qquad\longrightarrow\qquad\parte{m}{M}+\parte{n}
 
 At the bottom remains the most common case: a program that passes all the phases and computes **something else**. For that we need [tests](unit:test-versioni-e-progettazione-1), or a proof.
 
-::: approfondimento Sceptics to convince
+::: approfondimento FORTRAN compiler
 In the early nineteen-fifties almost all programmers wrote machine instructions, and few believed that a program could write good ones. Grace Hopper built in $1952$ a system, A-0, that put together ready-made pieces starting from a symbolic list, and for years she had to repeat that it worked. In $1957$ John Backus's group at IBM delivered the first FORTRAN compiler, which had cost about eighteen person-years of work: the code it produced stood comparison with that of the experts, and the debate ended. The middle language had its greatest success with LLVM, born as a university project around $2000$ by Chris Lattner and Vikram Adve: compilers for C, Swift, Rust and many other languages today share the same back halves.
 :::
 
@@ -91,7 +91,7 @@ If $M=1$ or $N=1$ it equals $-1$: with a single language the middle language is 
 
 ## Worked examples {#esempi}
 
-::: esempio Which x?
+::: esempio Scope of variables
 A program declares `x = 1`, then a function `f` in which `x = 2` is declared, and inside `f` a function `g` that declares `y = 5` and prints `x + y`. After the definition of `f`, the program prints `x`.
 
 **Inside `g`** the stack has three tables: on top $\{y\}$, below $\{x,g\}$ of `f`, at the bottom $\{x,f\}$ of the program. `y` is found at once. `x` is missing on top and is found in the second: it is $2$, and `g` prints $7$.
@@ -151,21 +151,21 @@ The first mistake is a typing slip. The second is subtler: `discount` exists, an
 
 ## Common mistakes {#errori}
 
-::: errore Correcting the indicated line without looking at the one before
+::: errore Reported position of an error
 The compiler says where it **noticed** the fault. A bracket forgotten on line $10$ is discovered when line $11$ begins with something impossible. If the indicated line looks perfect, the culprit usually sits above.
 :::
 
-::: errore Reading the errors from the bottom
+::: errore Order of reading the errors
 After the first error the compiler tries to recover and gropes its way on. Twenty messages are often a single one, the first, followed by its consequences. Correct that one and try again.
 :::
 
-::: errore Calling a language "compiled" or "interpreted"
+::: errore Compiled language and interpreted language
 It is a property of the programs that run it. Python translates the text into instructions for a stack machine and then interprets them; there are interpreters for C and compilers for Python.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Who stops? [base]
+::: esercizio Phase that detects an error [base]
 For each line of Python say which phase notices, supposing that `a` is $3$: (a) `x = a + * 2`; (b) `x = a ? 2`; (c) `x = a / (a - 3)`; (d) `x = (a + 2) / 2`, written in place of `a + 2 / 2`.
 >>> soluzione
 **(a)** The syntactic one: the tokens are all good, their row is not. **(b)** The lexical one: `?` is not a sign of Python.
@@ -173,7 +173,7 @@ For each line of Python say which phase notices, supposing that `a` is $3$: (a) 
 **(c)** Execution: a division by zero, which depends on the value. **(d)** None. The program is correct and computes another formula.
 :::
 
-::: esercizio Counting the halves [base]
+::: esercizio Number of components with an intermediate language [base]
 A community maintains compilers for $7$ languages and $6$ machines. (a) How many pieces with and without a middle language? (b) How much does it cost to add a language in the two cases? (c) An improvement that shortens the code is written in the middle language: how many pairs benefit from it?
 >>> soluzione
 **(a)** $42$ without, $13$ with. **(b)** Six translators, or one front half.
@@ -181,7 +181,7 @@ A community maintains compilers for $7$ languages and $6$ machines. (a) How many
 **(c)** All $42$, writing it once. It is the greatest advantage, more than the number of pieces.
 :::
 
-::: esercizio Following the stack [medio]
+::: esercizio Block-structured symbol table [medio]
 A block declares `a` and `b`; inside, a second block declares `b` and `c`; inside the second, a third declares `a`. In every block `a + b` is read. For each say to which declaration the two names lead. In which block is reading `c` an error?
 >>> soluzione
 **First.** `a` and `b` of the first. **Second.** `a` of the first, `b` of the second.
@@ -191,7 +191,7 @@ A block declares `a` and `b`; inside, a second block declares `b` and `c`; insid
 **`c`** is unknown in the first block, which does not have the second among its ancestors. In the third it is found by climbing.
 :::
 
-::: esercizio Three addresses [medio]
+::: esercizio Three-address code [medio]
 Translate into three-address code `y = (a + b) * (a - b) / 2`. How many intermediate names are needed? Then recognise the expression from which this comes: `t1 = c * c`, `t2 = a - t1`, `t3 = t2 / b`, `z = t3 + a`.
 >>> soluzione
 **The translation.** `t1 = a + b`, `t2 = a - b`, `t3 = t1 * t2`, `y = t3 / 2`. There are four operations and three intermediate names: the last writes directly into `y`.
@@ -199,7 +199,7 @@ Translate into three-address code `y = (a + b) * (a - b) / 2`. How many intermed
 **Backwards.** Substitute from the end: `z = (a - c * c) / b + a`.
 :::
 
-::: esercizio Numbers of two kinds [avanzato]
+::: esercizio Implicit type conversions [avanzato]
 In a language `i` and `j` are integers, and an operation between an integer and a number with a decimal point first converts the integer. (a) How many conversions are needed in `i + 2.5 * j`? (b) And in `i * 2.5 + j * 2.5`? And in `(i + j) * 2.5`? (c) Can a compiler replace the first form with the second?
 >>> soluzione
 **(a)** The product converts `j`, the sum converts `i`: two. The tree is travelled from the bottom, and every node has the richer type among its children.
@@ -211,21 +211,21 @@ In a language `i` and `j` are integers, and an operation between an integer and 
 
 ## Did you get it? {#domande}
 
-::: domanda Who knows the names
+::: domanda Limits of syntax analysis
 Why does syntactic analysis accept `cost = itms * 3`?
 (x) Because what counts for it are the kinds of token: name, sign, number. | Which name it is, the next phase looks at.
 ( ) Because the name is only slightly wrong. | The severity is irrelevant.
 ( ) Because it corrects similar words by itself. | Some compilers suggest a nearby name, later and without correcting.
 :::
 
-::: domanda A new machine
+::: domanda Addition of a target machine
 With a middle language and $5$ languages, a new machine arrives. What must be written?
 (x) One back half. | The five languages already reach the middle language.
 ( ) A new middle language. | Its merit is staying the same.
 ( ) Five compilers. | They would be needed without the middle language.
 :::
 
-::: domanda Does compiled mean correct?
+::: domanda Compilation and correctness
 A program passes all the phases. What do we know?
 ( ) That it gives the desired result. | The compiler does not know what was wanted.
 ( ) That it will never stop because of an error. | The faults that depend on the values remain.

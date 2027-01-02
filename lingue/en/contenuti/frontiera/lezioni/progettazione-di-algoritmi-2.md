@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The spell checker and similar words
+::: problema Edit distance between words
 You type "icce" and the phone suggests "ice". To do so it measures **how much** the two words resemble each other: the minimum number of letters to add, remove or change to go from one to the other. Between two words of ten letters the ways of transforming the first into the second are more than eight million, and between two pages a number with thousands of digits. The phone answers for every word of the dictionary in an instant. How does it find the best without trying them?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two objects or three
+::: previsione Knapsack with whole items
 A knapsack carries $8$ kg. Objects: tent $4$ kg, value $10$; stove $3$ kg, $7$; rope $5$ kg, $11$; book $2$ kg, $3$. Which choice is worth most?
 ( ) Tent and stove.
 (x) Rope and stove.
@@ -80,7 +80,7 @@ with the second term only if $p_i\le c$, and $V(0,c)=0$.
 
 The boxes are $(n+1)(C+1)$. **Beware of the parameter $C$**: it is a number, and writing it takes only $\log_{10}C$ digits. Adding a digit to the capacity multiplies the work by ten. With small weights the method is excellent; with weights of twenty digits it is unusable.
 
-::: approfondimento A name chosen for a minister
+::: approfondimento Origin of the name dynamic programming
 In the Fifties Richard Bellman studied decisions in several steps for a military research centre. The head of Defence, he told, felt a pathological fear and hatred of the word "research", and all the more of the word "mathematics". He needed a name nobody could object to. "Programming" meant planning, and sounded practical. "Dynamic" had a precise physical sense, and he had discovered that it is impossible to use it in a pejorative way. Thus was born a term that has confused students ever since: it has little to do with writing programs. Vladimir Levenshtein defined the distance between words in $1965$, thinking of transmission errors, and the same table has compared sequences of proteins and DNA since $1970$.
 :::
 
@@ -94,7 +94,7 @@ Removing the last column, a pairing of two shorter words remains, and it must be
 
 ## Worked examples {#esempi}
 
-::: esempio From gatto to gelato, by hand
+::: esempio Distance table for two words
 Fill the table for the Italian words $x=$ "gatto" (cat) and $y=$ "gelato" (ice cream) and find the changes.
 
 **The table.** Rows g, a, t, t, o; columns g, e, l, a, t, o.
@@ -113,7 +113,7 @@ Fill the table for the Italian words $x=$ "gatto" (cat) and $y=$ "gelato" (ice c
 **The answer.** At the bottom right there is $3$. Climbing back: "e" and "l" are added, one "t" is removed.
 :::
 
-::: esempio The knapsack, row by row
+::: esempio Knapsack table
 Objects: tent $(4,10)$, stove $(3,7)$, rope $(5,11)$, with capacity $8$. Fill the rows and climb back.
 
 | capacity | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ |
@@ -181,21 +181,21 @@ The right words come first, and the knapsack also lists what to carry. In both c
 
 ## Common mistakes {#errori}
 
-::: errore Subproblems that forget something
+::: errore Incomplete state of a subproblem
 "The best value with the first $i$ objects", without saying how much space is left, prevents the recurrence from being written. If a box does not know what is needed to decide, a parameter is added.
 :::
 
-::: errore Keeping a table where a row is enough
+::: errore Full table in place of two rows
 If only the final value is needed, two rows are enough: the current one and the previous. With words of a million letters it is the difference between a few megabytes and a thousand billion boxes. To rebuild the choices the whole table is needed, or a cleverer method.
 :::
 
-::: errore Using it when the subproblems are all different
+::: errore Table without repeated subproblems
 In merge sort no piece is repeated: keeping the results takes up memory and saves nothing. The gain comes from the **repetitions**.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three neighbours [base]
+::: esercizio Updating a cell [base]
 A box has $4$ above, $3$ on the left, $3$ diagonally. What is it worth if the letters are equal? And if they are different? Which changes does it tell, in the two cases?
 >>> soluzione
 **Equal.** $\min(5,4,3)=3$: we pass diagonally, for free.
@@ -203,7 +203,7 @@ A box has $4$ above, $3$ on the left, $3$ diagonally. What is it worth if the le
 **Different.** $\min(5,4,4)=4$: on a tie, changing the letter or adding one. There can be more than one optimal transformation.
 :::
 
-::: esercizio Never two neighbours [base]
+::: esercizio Maximum sum without adjacent elements [base]
 In a row of vases with values $5,1,2,9,4$ we choose some, never two neighbours, for the maximum value. Write the recurrence for $M(i)$, the best with the first $i$, and calculate.
 >>> soluzione
 **The recurrence.** The last is left or taken: $M(i)=\max\{M(i-1),\,M(i-2)+x_i\}$, with $M(0)=0$, $M(1)=x_1$.
@@ -211,7 +211,7 @@ In a row of vases with values $5,1,2,9,4$ we choose some, never two neighbours, 
 **The values.** $5$; $\max(5,1)=5$; $\max(5,7)=7$; $\max(7,14)=14$; $\max(14,11)=14$. We take $5$ and $9$.
 :::
 
-::: esercizio The longest climb [medio]
+::: esercizio Longest increasing subsequence [medio]
 In the row $3,1,4,1,5,9,2,6$ some numbers are deleted so that those left increase strictly. How many can remain at most? Define $L(i)$, the longest climb that **ends** at $x_i$, write the recurrence and calculate. How much does it cost?
 >>> soluzione
 **The recurrence.** $L(i)=1+\max\{L(j):j<i,\ x_j<x_i\}$, with maximum $0$ if no $j$ will do.
@@ -221,7 +221,7 @@ In the row $3,1,4,1,5,9,2,6$ some numbers are deleted so that those left increas
 **The cost.** $n$ boxes, each looks at the previous ones: $\Theta(n^2)$. The word "ends" in the definition is what makes the recurrence possible.
 :::
 
-::: esercizio A single row [medio]
+::: esercizio Knapsack with a single row [medio]
 The knapsack can be solved with a single row $V[0..C]$, updated for every object. Why must the capacity be gone through **from top to bottom**? Try with a single object of $3$ kg, value $7$, capacity $6$, in the two directions. What does the "wrong" direction solve?
 >>> soluzione
 **From the top.** $V[6]=\max(0,V[3]+7)=7$, with $V[3]$ still $0$. Then $V[5]=V[4]=V[3]=7$. The object is used once.
@@ -231,7 +231,7 @@ The knapsack can be solved with a single row $V[0..C]$, updated for every object
 **What it solves.** The knapsack with **unlimited copies** of every object, the same problem as the coins. The direction decides whether the box read belongs to the old row or to the new one.
 :::
 
-::: esercizio The concert and the rehearsals [avanzato]
+::: esercizio Weighted activity selection [avanzato]
 Now every engagement has a profit, and we want the maximum total. In order of end: $1$–$4$ is worth $5$; $3$–$5$, $1$; $0$–$6$, $8$; $4$–$7$, $4$; $3$–$8$, $6$; $5$–$9$, $3$; $6$–$10$, $2$; $8$–$11$, $4$. Find the recurrence and the solution. How much does it cost for $n$ engagements?
 >>> soluzione
 **The recurrence.** Let $q(k)$ be the last engagement that ends by the start of the $k$-th. $G(k)=\max\{G(k-1),\,v_k+G(q(k))\}$.
@@ -245,21 +245,21 @@ Now every engagement has a profit, and we want the maximum total. In order of en
 
 ## Did you get it? {#domande}
 
-::: domanda When it pays
+::: domanda Condition for dynamic programming
 What makes a table of subproblems useful?
 ( ) The problem has a single solution. | It can have many, and an optimal one is found.
 (x) The same subproblems appear many times. | They are calculated once, and then read.
 ( ) The subproblems are all different. | Then remembering them is useless.
 :::
 
-::: domanda One more digit
+::: domanda Pseudo-polynomial cost
 In the knapsack the capacity goes from $1000$ to $10\,000$. What happens to the work of the table?
 ( ) It increases by one digit, so by a little. | One more digit in the datum is worth ten times the columns.
 ( ) It stays the same: the objects are the same. | The columns are as many as the kilos.
 (x) It is multiplied by ten. | The boxes are $(n+1)(C+1)$.
 :::
 
-::: domanda Optimal pieces
+::: domanda Principle of optimality
 What does the principle of optimality say?
 (x) That every piece of an optimal solution is optimal for its subproblem. | Otherwise it would be replaced, improving the whole.
 ( ) That the best choice of the moment is always right. | It is the hope of greedy methods, and at times it is vain.

@@ -31,7 +31,7 @@ The analogy has two limits.
 
 At the top the line between Ada and Bruno, with its stations. Below, the mean wait for a pair as the distance varies: the vertical scale goes in jumps of thousands of times. The grey curve is a single stretch.
 
-::: previsione A thousand kilometres in eight stretches
+::: previsione Thousand kilometres in eight stretches
 With a single stretch $5\cdot10^{17}$ seconds are needed for a pair. The same fibre is divided into eight equal stretches, with perfect memories. How long does one wait, on average?
 ( ) One eighth: two billion years.
 ( ) About a year.
@@ -114,7 +114,7 @@ Here are a thousand kilometres, with fidelity $0.98$ per stretch and perfect mem
 | $16$ | $5.6\%$ | $18$ milliseconds | $0.737$ |
 | $32$ | $24\%$ | $2.4$ milliseconds | $0.566$ |
 
-::: approfondimento State of the constructions
+::: approfondimento State of the implementations
 Entanglement swapping was observed in $1998$. A complete line, with memories long-lived enough and measurements precise enough to beat direct fibre over long distances, was still missing at the end of $2026$. Its pieces exist: in $2021$ in Delft three nodes made with defects of diamond were connected in a small network, and in $2024$ three groups, in China, in the United States and in the Netherlands, entangled distant memories through fibres already laid under cities. Another route avoids fibre. In $2017$ the Micius satellite distributed pairs between two stations $1200$ kilometres apart: in vacuum light spreads out without being absorbed, and the losses grow with the square of the distance instead of exponentially.
 :::
 
@@ -257,7 +257,7 @@ Why is a line divided into stretches with memories so much faster than a whole f
 ( ) The stations strengthen the weakened photons. | A photon is there or is missing: weakened means less probable.
 :::
 
-::: domanda Task of the central measurement
+::: domanda Function of the central measurement
 A station measures its two qubits one at a time in the $0,1$ basis, instead of making a Bell measurement. What is left to Ada and Bruno?
 ( ) A Bell pair, to be corrected. | A question about the two qubits together was needed.
 ( ) A pair of fidelity $0.75$. | The known digits form no quantum bond.

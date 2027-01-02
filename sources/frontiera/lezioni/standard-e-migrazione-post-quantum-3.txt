@@ -121,7 +121,7 @@ Un albero alto $h$ serve $2^h$ firme, ha una chiave pubblica di una sola impront
 = | SLH-DSA-128f | ⟦funzione d'impronta¦hash function⟧ | $32$ | $17\,088$ |
 Le lettere `s` e `f` indicano la variante corta e quella veloce. Per l'uso quotidiano si sceglie ML-DSA. SLH-DSA è la riserva, e la scelta naturale per ciò che deve durare.
 @ The letters `s` and `f` denote the short variant and the fast one. For everyday use one chooses ML-DSA. SLH-DSA is the reserve, and the natural choice for what must last.
-::: approfondimento Un tovagliolo di Berkeley ¦ A napkin in Berkeley
+::: approfondimento Origine della firma di Lamport ¦ Origin of the Lamport signature
 Lamport ha raccontato che verso il $1975$, in un caffè di Berkeley, Whitfield Diffie gli espose un problema aperto: trovare una firma digitale. Lamport rispose subito, scrivendo la soluzione su un tovagliolo. Diffie la giudicò poco pratica, perché ogni chiave serviva una volta sola e occupava molto. Era vero, e per trent'anni vinse RSA, più compatto. Oggi l'idea del tovagliolo è lo standard che si sceglie quando si vuole dormire tranquilli: il suo solo presupposto è che le impronte non si invertano, e senza quello crollerebbero comunque tutte le altre firme.
 @ Lamport has recounted that around $1975$, in a coffee house in Berkeley, Whitfield Diffie described to him an open problem: finding a digital signature. Lamport answered at once, writing the solution on a napkin. Diffie judged it impractical, because every key served only once and took a lot of room. It was true, and for thirty years RSA won, being more compact. Today the napkin idea is the standard chosen by those who want to sleep soundly: its only assumption is that fingerprints cannot be inverted, and without that all the other signatures would collapse anyway.
 :::
@@ -219,7 +219,7 @@ Dopo due firme il falsario conosce, per ogni catena, il punto più arretrato dei
 Un sistema con contatore viene salvato, firma altre dieci volte, si guasta e viene ripristinato dal salvataggio. Il contatore è tornato indietro, e le prossime dieci firme riuseranno chiavi già spese. Per questo lo standard vieta di esportare quelle chiavi dagli apparecchi che le custodiscono.
 @ A system with a counter is backed up, signs ten more times, breaks down and is restored from the backup. The counter has gone back, and the next ten signatures will reuse keys already spent. This is why the standard forbids exporting those keys from the devices that hold them.
 :::
-::: errore Cifratura con una firma ¦ Encryption with a signature
+::: errore Firma usata per cifrare ¦ Signature used to encrypt
 Una funzione d'impronta basta per firmare, e si conosce un argomento per cui da sola non basta a scambiare chiavi con chi non si è mai incontrato. Per quel compito serve una struttura in più, come i [reticoli](unit:crittografia-su-reticoli-4).
 @ A hash function is enough for signing, and there is a known argument by which alone it is insufficient for exchanging keys with someone never met. For that task an extra structure is needed, such as [lattices](unit:crittografia-su-reticoli-4).
 :::
@@ -245,7 +245,7 @@ Quante firme offre un albero alto $10$? Di quanti byte allunga ogni firma, con i
 **Il secondo.** Oltre un miliardo di firme, $960$ byte. Il cammino cresce come il logaritmo; la costruzione cresce con il numero delle foglie.
 @ **The second.** More than a billion signatures, $960$ bytes. The path grows like the logarithm; the construction grows with the number of leaves.
 :::
-::: esercizio Riuso fatale ¦ Fatal reuse [medio]
+::: esercizio Riuso di una chiave monouso ¦ Reuse of a one-time key [medio]
 In base $8$ Bruno firma con le stesse catene $6\,1\,4$ e $2\,5\,4$, controllo compreso. Quali punti conosce il falsario? Mostra che può firmare $2\,1\,4$.
 @ In base $8$ Bruno signs with the same chains $6\,1\,4$ and $2\,5\,4$, check included. Which points does the forger know? Show that he can sign $2\,1\,4$.
 >>> soluzione
@@ -283,7 +283,7 @@ Per evitare il contatore si sceglie la foglia a sorte fra $2^h$. Con $h=20$, qua
 :::
 
 # domande
-::: domanda Compito delle cifre di controllo ¦ Task of the check digits
+::: domanda Funzione delle cifre di controllo ¦ Function of the check digits
 Che cosa impediscono le cifre di controllo?
 @ What do the check digits prevent?
 (x) Di aumentare le cifre del messaggio calcolando impronte in avanti. | Aumentare una cifra ne abbassa una di controllo.

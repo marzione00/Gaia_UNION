@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema More memory, more waiting
+::: problema Bélády's anomaly
 A technician adds memory to a machine that has little, sure of speeding it up. The pages to be loaded from disk go from nine to **ten**. He measures again: ten. The program is the same, the requests are the same, and the room has increased by a third. How is it possible?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three places
+::: previsione Replacement with three frames
 Memory has three empty frames. The requests $1,2,3,4,1,2,5,1,2,3,4,5$ arrive, and the page that **entered longest ago** always leaves. The page faults are nine. With four frames, how many will they be?
 ( ) $5$, one for every different page.
 ( ) $8$
@@ -77,7 +77,7 @@ If memory answers in $t$, a page from disk costs $D$ and a fraction $p$ of the a
 
 Every program in every phase uses a group of pages, its **working set**. If it all fits, faults are very rare. If the sum of the working sets exceeds memory, each steals frames from the others, all wait for the disk, and the machine seems dead while working without pause. The remedy is to stop some of them: with fewer programs we finish sooner.
 
-::: approfondimento A surprise nobody was looking for
+::: approfondimento László Bélády and the optimal rule
 László Bélády worked at IBM in the Sixties, when making a program fit in memory was a job for specialists. In 1966 he published a comparison of the rules for leaving, and proved how good the one that knows the future is. Three years later, with Robert Nelson and Gerald Shedler, he described the sequence you have just followed. Up to then everybody took it for granted that more memory could do no harm, and nobody had thought of proving it. Later the property that gives shelter was found: a rule is safe if what it keeps in $k$ frames is always contained in what it would keep in $k+1$. LRU has it, "the oldest" does not.
 :::
 
@@ -91,7 +91,7 @@ If $S$ sends away $f$, $S'$ sends away $e$, and the memories are equal again. If
 
 ## Worked examples {#esempi}
 
-::: esempio Following three rules
+::: esempio Comparison of three rules
 Three frames, requests $1,2,3,1,4,2,5,1,2,3$. Count the faults with the oldest, with LRU and with the optimal rule.
 
 **The oldest.** $1,2,3$ enter. $1$ is there. $4$ drives out $1$; $2$ is there; $5$ drives out $2$; $1$ drives out $3$; $2$ drives out $4$; $3$ drives out $5$. Faults: $8$.
@@ -101,7 +101,7 @@ Three frames, requests $1,2,3,1,4,2,5,1,2,3$. Count the faults with the oldest, 
 **Optimal.** $4$ drives out $3$, which is needed last; $2$ is there; $5$ drives out $4$; $1$ and $2$ are there; $3$ enters. Faults: $6$.
 :::
 
-::: esempio When the machine sinks
+::: esempio Thrashing
 A calculation touches in a circle $1001$ pages and the frames are $1000$, with LRU. How many faults are there per round? And if the frames were $1001$? What follows for the time, with a hundred accesses per page?
 
 **One frame short.** The page that will be needed in a moment always leaves: $1001$ faults per round.
@@ -164,21 +164,21 @@ On this sequence the clock gets worse too: here every page always has the mark, 
 
 ## Common mistakes {#errori}
 
-::: errore Confusing "entered longest ago" with "used longest ago"
+::: errore Loading age and usage age
 A page loaded at the start and used at every instant is the oldest and the most precious. FIFO sends it away, LRU keeps it. The difference between the two rules is all here.
 :::
 
-::: errore Reading "memory full" as a problem
+::: errore Full memory interpreted as a fault
 A healthy system keeps memory almost always full: what is left over hosts copies of files read recently, ready to give up their place. The symptom to watch is the number of pages going to and from the disk.
 :::
 
-::: errore Opening more programs while the machine sinks
+::: errore Increase of the load during thrashing
 When the working sets exceed memory the processor appears almost idle, and there is a temptation to give it more to do. Every extra program takes frames away from the others and increases the faults.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two rules by hand [base]
+::: esercizio FIFO and LRU with two frames [base]
 With two frames and requests $1,2,1,3,1,2$, count the faults with the oldest and with LRU.
 >>> soluzione
 **The oldest.** $1$, $2$ enter; $1$ is there; $3$ drives out $1$; $1$ drives out $2$; $2$ drives out $3$. Five.
@@ -186,7 +186,7 @@ With two frames and requests $1,2,1,3,1,2$, count the faults with the oldest and
 **LRU.** $3$ drives out $2$, because $1$ is more recent; $1$ is there; $2$ drives out $3$. Four.
 :::
 
-::: esercizio The price of a fault [base]
+::: esercizio Mean cost of page faults [base]
 Memory answers in $80$ ns, the disk in $0.2$ ms. How long does an access last on average with one fault every $100\,000$? And one every $1000$?
 >>> soluzione
 **Rare.** $80+200\,000/100\,000=82$ ns.
@@ -194,7 +194,7 @@ Memory answers in $80$ ns, the disk in $0.2$ ms. How long does an access last on
 **Frequent.** $80+200=280$ ns: three and a half times slower, with $99.9\%$ of accesses successful.
 :::
 
-::: esercizio The hand [medio]
+::: esercizio Clock algorithm [medio]
 Three frames, clock rule, requests $1,2,3,2,4,2,5$. A page enters with its mark on. Follow frames, marks and hand. How many faults are there?
 >>> soluzione
 **Up to $4$.** $1,2,3$ enter, all marked; $2$ is there. $4$ arrives: the hand erases the marks of $1$, $2$, $3$, comes back to $1$ and drives it out. Now $4$ is marked, the hand is on $2$.
@@ -204,7 +204,7 @@ Three frames, clock rule, requests $1,2,3,2,4,2,5$. A page enters with its mark 
 **The count.** $1,2,3,4,5$ miss: five, the minimum possible. "The oldest" would have driven out $2$.
 :::
 
-::: esercizio How many programs to keep [medio]
+::: esercizio Sustainable degree of multiprogramming [medio]
 A machine has $16$ GiB. The system uses $2$ of them, and every program has a working set of $1.5$ GiB. How many can run together without sinking? If twelve equal ones arrive, of one hour of work each, does it pay to start them all?
 >>> soluzione
 **The limit.** $14/1.5=9.3$: nine.
@@ -212,7 +212,7 @@ A machine has $16$ GiB. The system uses $2$ of them, and every program has a wor
 **Twelve.** $18$ GiB would be needed: the faults would multiply, and one access in a thousand is enough to double the times or worse. It pays to start nine and let the others begin as they finish.
 :::
 
-::: esercizio How wrong LRU can be [avanzato]
+::: esercizio Competitiveness of LRU [avanzato]
 With $k$ frames, divide the requests into stretches: a stretch ends just before the $(k+1)$-th different page since its beginning appears. Prove that in every stretch LRU has at most $k$ faults, and that any rule, even the optimal one, has at least one for every passage from one stretch to the next. What is the conclusion?
 >>> soluzione
 **LRU.** A stretch contains at most $k$ different pages. A page requested in the stretch stays among the $k$ most recent until the end of the stretch, hence it misses at most once: at most $k$ faults.
@@ -224,21 +224,21 @@ With $k$ frames, divide the requests into stretches: a stretch ends just before 
 
 ## Did you get it? {#domande}
 
-::: domanda The unattainable rule
+::: domanda Function of the optimal rule
 What is the optimal rule for, which nobody can carry out?
 ( ) To run very important programs. | For them too the future is unknown.
 (x) To know how much margin is left for the real rules. | If LRU is close to it, looking for better is wasted effort.
 ( ) Nothing, it is a curiosity. | A certain minimum is a precious yardstick.
 :::
 
-::: domanda One more frame
+::: domanda Rules subject to the anomaly
 With which rule can adding one frame increase the faults?
 ( ) Optimal | It is the minimum for every number of frames, and with more frames it can always behave as with fewer.
 ( ) LRU | What it keeps in $k$ frames is contained in what it keeps in $k+1$.
 (x) The oldest | It is Bélády's anomaly.
 :::
 
-::: domanda Disk at work, processor idle
+::: domanda Diagnosis of a slow machine
 The processor is $5\%$ used, the disk works without pause and everything is very slow. What should be done?
 (x) Close some programs, or add memory. | The working sets exceed the available frames.
 ( ) Buy a faster processor. | It would wait for the disk even longer, in proportion.

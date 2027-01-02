@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il cammino inverso ¦ The way back
+::: problema Diffusione e inversione del tempo ¦ Diffusion and time reversal
 Versa una goccia d'inchiostro in un bicchiere d'acqua. In un minuto la goccia diventa un filo, poi una nuvola, poi un grigio uniforme. Rovinare la forma è facile e succede da solo. E se qualcuno filmasse migliaia di gocce mentre si sciolgono, potrebbe imparare a proiettare il film al contrario?
 @ Pour a drop of ink into a glass of water. In a minute the drop becomes a thread, then a cloud, then a uniform grey. Ruining the shape is easy and happens by itself. And if somebody filmed thousands of drops while they dissolve, could they learn to run the film backwards?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The sculptor knows statues. The network knows what it has seen, and too diligent a sculptor would remake only those.
 
 # esperimento
-::: previsione Lo scultore perfetto ¦ The perfect sculptor
+::: previsione Denoiser ottimo e memorizzazione ¦ Optimal denoiser and memorisation
 Diamo allo scultore gli ottanta esempi veri e lasciamogli calcolare la stima **esatta** del punto pulito, senza errori. Partendo da $140$ rumori diversi, che cosa produce?
 @ We give the sculptor the eighty true examples and let them calculate the **exact** estimate of the clean point, without errors. Starting from $140$ different noises, what do they produce?
 ( ) Punti nuovi, sparsi lungo la forma.
@@ -84,7 +84,7 @@ Sono gli stessi pesi dell'attenzione: il punto rumoroso è la domanda, gli esemp
 @ They are the same weights as attention: the noisy point is the query, the examples are keys and values. With much noise the weights are almost equal and the estimate is the mean of everything. With little noise a single one wins.
 **Da dove viene la novità.** Lo scultore perfetto ricopia. Una rete vera sbaglia un poco: ha meno pesi di quanti ne servirebbero per ricordare tutto, e le sue stime **raccordano** esempi vicini. Quell'imprecisione regolare, simile all'alone del laboratorio, è ciò che chiamiamo generalizzare.
 @ **Where novelty comes from.** The perfect sculptor copies. A real network is slightly wrong: it has fewer weights than would be needed to remember everything, and its estimates **smooth together** nearby examples. That regular imprecision, similar to the laboratory's halo, is what we call generalising.
-::: approfondimento Dalla termodinamica alle immagini ¦ From thermodynamics to images
+::: approfondimento Origine termodinamica del metodo ¦ Thermodynamic origin of the method
 L'idea è di Jascha Sohl-Dickstein e colleghi, nel $2015$, ispirata alla fisica dei sistemi lontani dall'equilibrio: rovinare lentamente e invertire. Nel $2019$ Yang Song e Stefano Ermon impararono una quantità parente, la direzione in cui la probabilità cresce. Nel $2020$ Jonathan Ho, Ajay Jain e Pieter Abbeel mostrarono che prevedere il rumore con un semplice errore quadratico dà immagini di grande qualità. Due anni dopo il metodo era dentro i programmi che trasformano una frase in un'immagine.
 @ The idea is by Jascha Sohl-Dickstein and colleagues, in $2015$, inspired by the physics of systems far from equilibrium: ruin slowly and reverse. In $2019$ Yang Song and Stefano Ermon learned a related quantity, the direction in which probability grows. In $2020$ Jonathan Ho, Ajay Jain and Pieter Abbeel showed that predicting the noise with a simple squared error gives images of great quality. Two years later the method was inside the programs that turn a sentence into an image.
 :::
@@ -103,7 +103,7 @@ I due rumori sono indipendenti, e la loro somma è una campana di varianza $b-ab
 @ **The perfect sculptor copies.** For $t\to0$ we have $1-\alpha_t\to0$: in the weights the example nearest to $x_t$ dominates by a factor that grows without limit, and $\hat x_0$ tends to that example. The last step takes the point right there, except from the few equidistant points. $\square$
 
 # esempi
-::: esempio Sporcare e ripulire ¦ Dirtying and cleaning
+::: esempio Aggiunta del rumore e ricostruzione ¦ Addition of noise and reconstruction
 Un quadretto vale $x_0=2$. Con $\alpha_t=0{,}64$ e rumore $\epsilon=-0{,}5$, quanto vale $x_t$? Se la rete stima $\hat\epsilon=-0{,}4$, quale valore pulito ricostruisce?
 @ A square is worth $x_0=2$. With $\alpha_t=0.64$ and noise $\epsilon=-0.5$, what is $x_t$? If the network estimates $\hat\epsilon=-0.4$, which clean value does it reconstruct?
 **Lo sporco.** $0{,}8\cdot2+0{,}6\cdot(-0{,}5)=1{,}3$.
@@ -113,7 +113,7 @@ Un quadretto vale $x_0=2$. Con $\alpha_t=0{,}64$ e rumore $\epsilon=-0{,}5$, qua
 **La lettura.** Un errore di $0{,}1$ sul rumore diventa $0{,}075$ sul valore. Con $\alpha_t=0{,}01$ lo stesso errore sarebbe diventato quasi $1$: all'inizio le stime sono incerte, e si fanno passi piccoli.
 @ **The reading.** An error of $0.1$ on the noise becomes $0.075$ on the value. With $\alpha_t=0.01$ the same error would have become almost $1$: at the start the estimates are uncertain, and we take small steps.
 :::
-::: esempio Due soli esempi ¦ Only two examples
+::: esempio Stima ottima con due esempi ¦ Optimal estimate with two examples
 Gli unici esempi possibili sono $-1$ e $1$. Si vede $x_t=0{,}5$. Qual è la stima migliore con $\alpha_t=0{,}5$? E con $\alpha_t=0{,}95$?
 @ The only possible examples are $-1$ and $1$. We see $x_t=0.5$. What is the best estimate with $\alpha_t=0.5$? And with $\alpha_t=0.95$?
 **I pesi.** Il loro rapporto è $e^{2x_t\sqrt{\alpha_t}/(1-\alpha_t)}$, quindi $\hat x_0=\tanh\tfrac{x_t\sqrt{\alpha_t}}{1-\alpha_t}$.
@@ -123,7 +123,7 @@ Gli unici esempi possibili sono $-1$ e $1$. Si vede $x_t=0{,}5$. Qual è la stim
 **La lettura.** A metà rumore la stima è un valore che **nessun** esempio ha, una media fra le due possibilità. Quando il rumore cala, la scelta è fatta.
 @ **The reading.** At half noise the estimate is a value that **no** example has, a mean between the two possibilities. When the noise falls, the choice is made.
 :::
-::: esempio Quanto costa un'immagine ¦ What an image costs
+::: esempio Tempo di generazione di un'immagine ¦ Generation time of an image
 Una rete impiega $0{,}05$ secondi per una stima. Quanto ci vuole per un'immagine con $1000$ passi? E con $25$? Una rete addestrata con la gara, che impiega lo stesso tempo, quante ne produce intanto?
 @ A network takes $0.05$ seconds for one estimate. How long does an image take with $1000$ steps? And with $25$? How many does a network trained with the contest, which takes the same time, produce meanwhile?
 **I tempi.** $50$ secondi e $1{,}25$ secondi.
@@ -165,21 +165,21 @@ Gli stessi otto rumori, due scultori. Con alone nullo ogni numero è uno dei cin
 @ The same eight noises, two sculptors. With no halo every number is one of the five examples. With the halo new values are born around them.
 
 # errori
-::: errore Credere che la rete tolga il rumore in un colpo ¦ Believing that the network removes the noise in one stroke
+::: errore Eliminazione del rumore in un solo passo ¦ Noise removal in a single step
 La prima stima, da rumore puro, è una macchia: la media di tutte le immagini. L'immagine nasce perché la stima si corregge a ogni passo, su un punto sempre meno sporco.
 @ The first estimate, from pure noise, is a blur: the mean of all the images. The image is born because the estimate is corrected at every step, on a point that is less and less dirty.
 :::
-::: errore Pensare che un errore più piccolo sia sempre meglio ¦ Thinking that a smaller error is always better
+::: errore Errore minimo e copia degli esempi ¦ Minimum error and copying of the examples
 Sugli esempi di addestramento l'errore minimo possibile è quello di chi ricopia. Una rete che ci arriva ha smesso di inventare. Si controlla l'errore su esempi tenuti da parte, e la distanza delle immagini prodotte da quelle viste.
 @ On the training examples the smallest possible error is that of whoever copies. A network that reaches it has stopped inventing. We check the error on examples kept aside, and the distance of the images produced from those seen.
 :::
-::: errore Dimenticare di dire a che punto si è ¦ Forgetting to say where we are
+::: errore Livello di rumore non comunicato ¦ Noise level not provided
 La rete deve sapere quanto rumore aspettarsi: lo stesso punto grigio va trattato in modo diverso al passo $3$ e al passo $900$. Il tempo $t$ entra come ingresso, di solito con un segno a onde come quello dei posti in un testo.
 @ The network must know how much noise to expect: the same grey dot must be treated differently at step $3$ and at step $900$. The time $t$ enters as an input, usually with a wave mark like that of the places in a text.
 :::
 
 # esercizi
-::: esercizio Quanto resta del segno ¦ How much of the trace is left [base]
+::: esercizio Ampiezza del segnale e del rumore ¦ Amplitude of the signal and of the noise [base]
 Con $\alpha_t=0{,}36$, per quanto si moltiplicano l'immagine e il rumore? Quale $\alpha_t$ dà pesi uguali?
 @ With $\alpha_t=0.36$, by how much are the image and the noise multiplied? Which $\alpha_t$ gives equal weights?
 >>> soluzione
@@ -189,7 +189,7 @@ Con $\alpha_t=0{,}36$, per quanto si moltiplicano l'immagine e il rumore? Quale 
 **Uguali** per $\alpha_t=0{,}5$, con $0{,}707$ ciascuno.
 @ **Equal** for $\alpha_t=0.5$, with $0.707$ each.
 :::
-::: esercizio Comporre due passi ¦ Composing two steps [base]
+::: esercizio Composizione di due passi di rumore ¦ Composition of two noise steps [base]
 Un passo conserva $a=0{,}9$, il seguente $b=0{,}8$. A quale passo unico equivalgono? Quanti passi con $a=0{,}98$ servono per scendere sotto $0{,}01$?
 @ One step keeps $a=0.9$, the next $b=0.8$. To which single step are they equivalent? How many steps with $a=0.98$ are needed to go below $0.01$?
 >>> soluzione
@@ -199,7 +199,7 @@ Un passo conserva $a=0{,}9$, il seguente $b=0{,}8$. A quale passo unico equivalg
 **Quanti.** $\tfrac{\ln0{,}01}{\ln0{,}98}\approx 227{,}9$: servono $228$ passi.
 @ **How many.** $\tfrac{\ln0.01}{\ln0.98}\approx 227.9$: $228$ steps are needed.
 :::
-::: esercizio Tre esempi, molto rumore ¦ Three examples, much noise [medio]
+::: esercizio Stima ottima con tre esempi ¦ Optimal estimate with three examples [medio]
 Gli esempi sono $0$, $3$ e $6$, e si vede $x_t=1$ con $\alpha_t=0{,}04$. Calcola i pesi e la stima. Perché somiglia alla media, anche se $x_t=1$ sembra indicare un esempio preciso?
 @ The examples are $0$, $3$ and $6$, and we see $x_t=1$ with $\alpha_t=0.04$. Calculate the weights and the estimate. Why does it resemble the mean, even if $x_t=1$ seems to point to a precise example?
 >>> soluzione
@@ -212,7 +212,7 @@ Gli esempi sono $0$, $3$ e $6$, e si vede $x_t=1$ con $\alpha_t=0{,}04$. Calcola
 **Il motivo.** Il segno è schiacciato di cinque volte e il rumore copre le differenze: i tre esempi restano quasi alla pari, e la loro media è $3$.
 @ **The reason.** The trace is squashed five times and the noise covers the differences: the three examples stay almost even, and their mean is $3$.
 :::
-::: esercizio Completare un'immagine ¦ Completing an image [medio]
+::: esercizio Completamento di un'immagine ¦ Image completion [medio]
 Hai un generatore dal rumore e una foto con un angolo strappato. Come useresti i passi per riempire l'angolo in modo coerente con il resto, senza riaddestrare nulla? Perché il risultato cambia ogni volta?
 @ You have a generator from noise and a photo with a torn corner. How would you use the steps to fill the corner consistently with the rest, without retraining anything? Why does the result change every time?
 >>> soluzione
@@ -225,7 +225,7 @@ Hai un generatore dal rumore e una foto con un angolo strappato. Come useresti i
 **La varietà** viene dal rumore di partenza: più di un angolo è compatibile con la stessa foto, e ognuno è un'invenzione plausibile. Il vero contenuto dell'angolo resta sconosciuto.
 @ **The variety** comes from the starting noise: more than one corner is compatible with the same photo, and each is a plausible invention. The true content of the corner stays unknown.
 :::
-::: esercizio Rumore e direzione di salita ¦ Noise and direction of climb [avanzato]
+::: esercizio Formula di Tweedie ¦ Tweedie's formula [avanzato]
 Sia $p_t$ la distribuzione di $x_t$. Mostra che $\nabla\ln p_t(x)=-\tfrac{\mathbb E[\epsilon\mid x_t=x]}{\sqrt{1-\alpha_t}}$. Che cosa significa per una rete che prevede il rumore?
 @ Let $p_t$ be the distribution of $x_t$. Show that $\nabla\ln p_t(x)=-\tfrac{\mathbb E[\epsilon\mid x_t=x]}{\sqrt{1-\alpha_t}}$. What does it mean for a network that predicts the noise?
 >>> soluzione
@@ -240,7 +240,7 @@ Sia $p_t$ la distribuzione di $x_t$. Mostra che $\nabla\ln p_t(x)=-\tfrac{\mathb
 :::
 
 # domande
-::: domanda Perché tanti passi ¦ Why so many steps
+::: domanda Necessità di molti passi ¦ Need for many steps
 Perché non si passa dal rumore puro all'immagine con una sola stima?
 @ Why do we not go from pure noise to the image with a single estimate?
 ( ) Perché la rete è troppo lenta. | Un passo solo sarebbe il modo più veloce.
@@ -250,7 +250,7 @@ Perché non si passa dal rumore puro all'immagine con una sola stima?
 (x) Perché la prima stima è la media di tutte le possibilità. | Con tanto rumore ogni immagine è compatibile; la scelta si fa un poco alla volta.
 @ Because the first estimate is the mean of all the possibilities. | With so much noise every image is compatible; the choice is made little by little.
 :::
-::: domanda L'errore minimo ¦ The smallest error
+::: domanda Errore di addestramento minimo teorico ¦ Theoretical minimum training error
 Una rete enorme raggiunge sugli esempi di addestramento lo stesso errore dello scultore perfetto. Che cosa ti aspetti dalle sue immagini?
 @ An enormous network reaches on the training examples the same error as the perfect sculptor. What do you expect from its images?
 ( ) Rumore. | L'errore è minimo: il rumore sa toglierlo benissimo.
@@ -260,7 +260,7 @@ Una rete enorme raggiunge sugli esempi di addestramento lo stesso errore dello s
 (x) Copie degli esempi visti. | Quell'errore si raggiunge soltanto sapendo quali sono gli esempi, uno per uno.
 @ Copies of the examples seen. | That error is reached only by knowing which the examples are, one by one.
 :::
-::: domanda Stesso rumore, stesso disegno ¦ Same noise, same drawing
+::: domanda Generazione deterministica ¦ Deterministic generation
 Usi la versione senza caso aggiunto e parti due volte dallo stesso rumore. Che cosa ottieni?
 @ You use the version without added chance and start twice from the same noise. What do you get?
 ( ) La stessa immagine, con dettagli diversi. | Ogni passo è un calcolo determinato: coincidono anche i dettagli.

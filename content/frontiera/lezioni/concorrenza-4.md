@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sessantaquattro processori, nove volte più veloce
+::: problema Accelerazione inferiore al numero di processori
 Un laboratorio ha un programma che impiega dieci ore. Compra una macchina con $64$ processori, riscrive il codice perché lavorino tutti, e si aspetta il risultato in meno di dieci minuti. Arriva dopo un'ora e otto minuti. I processori funzionano, il programma è corretto. Dove sono finiti gli altri cinquantacinque?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un ventesimo in fila
+::: previsione Limite di una quota sequenziale
 Il cinque per cento di un programma va eseguito per forza in fila; il resto si divide perfettamente. Quante volte più veloce può diventare, al massimo, con un numero illimitato di processori?
 ( ) Quanto si vuole: basta aggiungerne.
 ( ) $95$ volte.
@@ -72,7 +72,7 @@ Con $s=0{,}1$ e $p=64$ si ha $S=1/(0{,}1+0{,}9/64)\approx8{,}8$: dieci ore diven
 
 **L'altra domanda.** Chi compra una macchina più grande di solito la usa per problemi più grandi. Se in un tempo fisso la quota in fila è $s$, e la parte che si divide viene allargata per tenere occupate $p$ mani, il lavoro fatto è $s+(1-s)\,p$ volte tanto. Con gli stessi numeri fa $57{,}7$. Le due leggi sono d'accordo, e rispondono a domande diverse.
 
-::: approfondimento Il giorno in cui gli orologi si fermarono
+::: approfondimento Fine della crescita delle frequenze
 Per trent'anni i programmi sono diventati più veloci da soli: ogni nuovo processore aveva un orologio più rapido. Verso il $2005$ la frequenza si è fermata intorno a pochi miliardi di battiti al secondo, perché portare via il calore prodotto era diventato impossibile. I transistor continuavano a raddoppiare, e i costruttori li hanno usati per mettere più processori nello stesso pezzo. Da allora un programma scritto in fila corre quasi come allora. Gene Amdahl aveva pubblicato la sua osservazione nel $1967$, per sostenere che conveniva un processore solo e veloce. Nel $1988$ John Gustafson, davanti a una macchina con $1024$ processori che accelerava alcuni calcoli di oltre mille volte, propose l'altra lettura.
 :::
 
@@ -86,7 +86,7 @@ Per trent'anni i programmi sono diventati più veloci da soli: ogni nuovo proces
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sommare mille numeri ad albero
+::: esempio Somma parallela ad albero
 Sommare $1024$ numeri in fila è una catena di $1023$ somme. L'addizione è [associativa](unit:oggetti-e-funzioni-3), quindi si può cambiare l'ordine: prima $512$ coppie, poi $256$ coppie di risultati, e così via.
 
 **Il lavoro** è lo stesso: $512+256+\dots+1=1023$ somme.
@@ -145,21 +145,21 @@ Con tre mani si tocca il cammino critico, e la quarta resta a guardare. L'ultima
 
 ## Gli errori tipici {#errori}
 
-::: errore Aggiungere mani senza guardare la catena
+::: errore Processori aggiunti senza misura
 Prima si misura che cosa è in fila: la lettura di un file, una [serratura](unit:concorrenza-2) contesa, la riunione dei risultati. Dimezzare $s$ da $0{,}1$ a $0{,}05$ raddoppia il limite; raddoppiare i processori spesso lo sfiora appena.
 :::
 
-::: errore Dividere in pezzi troppo piccoli
+::: errore Suddivisione troppo fine
 Affidare un lavoro a un altro filo costa qualche migliaio di operazioni. Se il pezzo ne contiene dieci, si passa il tempo a consegnare. I pezzi devono essere grandi rispetto al costo di darli via, e abbastanza numerosi da tenere tutti occupati.
 :::
 
-::: errore Misurare l'accelerazione contro la versione sbagliata
+::: errore Accelerazione rispetto a un riferimento scorretto
 Il confronto giusto è con il miglior programma in fila. Un algoritmo parallelo eseguito con $p=1$ ha tutti i costi della divisione e nessun vantaggio: superare lui è facile.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Applicare la legge [base]
+::: esercizio Applicazione della legge di Amdahl [base]
 Un programma ha una quota in fila del $20$ per cento. (a) Quanto accelera con $4$ processori? (b) Con $16$? (c) Qual è il limite? (d) Se dura un'ora, qual è il tempo più breve che si può sperare?
 >>> soluzione
 **(a)** $1/(0{,}2+0{,}8/4)=1/0{,}4=2{,}5$. **(b)** $1/(0{,}2+0{,}05)=4$.
@@ -167,7 +167,7 @@ Un programma ha una quota in fila del $20$ per cento. (a) Quanto accelera con $4
 **(c)** $1/0{,}2=5$. **(d)** Un quinto di un'ora: $12$ minuti, senza mai raggiungerli.
 :::
 
-::: esercizio Lavoro e catena [base]
+::: esercizio Lavoro totale e cammino critico [base]
 Quattro lavori: A dura $3$; B dura $2$ e viene dopo A; C dura $5$; D dura $1$ e viene dopo B e C. Trova $T_1$ e $T_\infty$. Con due mani quanto ci vuole?
 >>> soluzione
 **I due numeri.** $T_1=3+2+5+1=11$. Le catene sono A, B, D con $6$ e C, D con $6$: $T_\infty=6$.
@@ -175,7 +175,7 @@ Quattro lavori: A dura $3$; B dura $2$ e viene dopo A; C dura $5$; D dura $1$ e 
 **Due mani.** Una fa A e B, l'altra C: finiscono insieme a $5$. Poi D: $6$. È il cammino critico, e una terza mano sarebbe inutile.
 :::
 
-::: esercizio Dedurre la quota da una misura [medio]
+::: esercizio Quota sequenziale da una misura [medio]
 Con $8$ processori un programma va $4$ volte più veloce. Supponendo valida la legge di Amdahl, trova $s$. Quanto accelererà con $32$?
 >>> soluzione
 **L'equazione.** $s+\dfrac{1-s}{8}=\dfrac14$, cioè $8s+1-s=2$, da cui $s=\dfrac17\approx0{,}143$.
@@ -183,7 +183,7 @@ Con $8$ processori un programma va $4$ volte più veloce. Supponendo valida la l
 **La previsione.** $S(32)=\dfrac{1}{\frac17+\frac{6}{7\cdot32}}=\dfrac{7}{1+\frac{6}{32}}=\dfrac{224}{38}\approx5{,}9$. Quadruplicare i processori porta da $4$ a meno di $6$; il limite è $7$.
 :::
 
-::: esercizio Due leggi, due domande [medio]
+::: esercizio Leggi di Amdahl e di Gustafson [medio]
 Un modello del tempo gira in un'ora: $6$ minuti in fila, $54$ di calcolo che si divide. Con $60$ processori: (a) in quanto finirebbe lo stesso modello? (b) Tenendo fissa l'ora, quante volte più calcolo si potrebbe fare? (c) Perché la prima risposta delude chi vuole la previsione prima, e la seconda rallegra chi la vuole più precisa?
 >>> soluzione
 **(a)** $6+54/60=6{,}9$ minuti: accelerazione $60/6{,}9\approx8{,}7$.
@@ -193,7 +193,7 @@ Un modello del tempo gira in un'ora: $6$ minuti in fila, $54$ di calcolo che si 
 **(c)** Il tempo minimo è fissato dai sei minuti in fila. La precisione cresce con il calcolo, e quello si può moltiplicare, purché i sei minuti restino sei anche con un problema più grande.
 :::
 
-::: esercizio Quanto può costare un ordine sfortunato [avanzato]
+::: esercizio Caso sfavorevole di un ordinamento goloso [avanzato]
 Con $p$ mani si devono fare $p(p-1)$ lavori da $1$ e uno da $p$, senza precedenze. (a) Qual è la durata migliore? (b) Che cosa succede se il lavoro lungo viene preso per ultimo? (c) Confronta con il fattore $2$ della dimostrazione, e di' quale regola semplice evita il guaio.
 >>> soluzione
 **(a)** Una mano fa il lavoro lungo, le altre $p-1$ fanno $p$ lavori corti ciascuna: in tutto $p(p-1)$. Durata $p$, ed è il minimo, perché il lungo da solo dura $p$.
@@ -205,21 +205,21 @@ Con $p$ mani si devono fare $p(p-1)$ lavori da $1$ e uno da $p$, senza precedenz
 
 ## Hai capito? {#domande}
 
-::: domanda Il limite di Amdahl
+::: domanda Accelerazione massima
 Una quota $s=0{,}25$ del lavoro è in fila. Qual è l'accelerazione massima?
 ( ) $25$. | Bisogna dividere per $s$, che è una frazione.
 ( ) $75$. | È la percentuale che si divide.
 (x) $4$. | Resta comunque un quarto del tempo di partenza.
 :::
 
-::: domanda Mani in più
+::: domanda Priorità al cammino critico
 Un progetto ha lavoro $60$ e cammino critico $15$. Se si riesce a finire in $15$, quante mani servono almeno?
 (x) Almeno $4$. | In $15$ unità di tempo $p$ mani fanno al più $15p$ di lavoro, e ne servono $60$.
 ( ) Ne basta una. | Ci metterebbe $60$.
 ( ) Almeno $15$. | È la durata: il numero di mani viene da un rapporto.
 :::
 
-::: domanda Più lento con due
+::: domanda Falsa condivisione
 Un programma con due fili è più lento che con uno. Quale spiegazione è plausibile?
 ( ) È impossibile: due mani fanno sempre almeno quanto una. | Contano anche il tempo per consegnare e per mettersi d'accordo.
 (x) I pezzi sono piccoli, e consegnarli costa più che farli. | Oppure i due si contendono di continuo gli stessi dati.

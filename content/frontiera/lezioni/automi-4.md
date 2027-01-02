@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dieci lettere in tre miliardi
+::: problema Ricerca di una sequenza in un genoma
 Il genoma umano è una parola di circa tre miliardi di lettere, scelte fra $A$, $C$, $G$, $T$. Si vuole trovare ogni punto in cui compare una certa sequenza di dieci lettere. È possibile farlo leggendo ogni lettera **una volta sola**, senza mai tornare indietro?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 L'automa del laboratorio cerca $aba$. I suoi stati $q_0$, $q_1$, $q_2$, $q_3$ indicano quante lettere della sequenza coincidono con le ultime lette. A ogni passaggio per $q_3$ una ricorrenza è stata trovata.
 
-::: previsione Ricorrenze sovrapposte
+::: previsione Occorrenze sovrapposte
 Il testo è $ababa$. Quante volte l'automa si troverà in $q_3$ durante la lettura?
 ( ) Mai.
 ( ) Una volta.
@@ -111,7 +111,7 @@ La dimostrazione chiarisce perché tornare indietro sia superfluo. Tutto ciò ch
 
 ## Esempi svolti {#esempi}
 
-::: esempio La tabella per abab
+::: esempio Automa di ricerca per $abab$
 Costruire l'automa di ricerca per $abab$ sull'alfabeto $\{a,b\}$.
 
 **Le lettere giuste.** $0\to 1$ con $a$; $1\to 2$ con $b$; $2\to 3$ con $a$; $3\to 4$ con $b$.
@@ -127,7 +127,7 @@ Costruire l'automa di ricerca per $abab$ sull'alfabeto $\{a,b\}$.
 **La lettura.** Su $abababab$ gli stati sono $0,1,2,3,4,3,4,3,4$: tre ricorrenze.
 :::
 
-::: esempio Il programma di ricerca
+::: esempio Costruzione dell'automa in Python
 La definizione di $\sigma$ si traduce alla lettera.
 
 ```python Costruire l'automa e cercare
@@ -159,7 +159,7 @@ print(cerca("GATTACA", "CAGATTAGATTACAGATTACAT"))
 **Un dettaglio.** Nel secondo testo la prima $GATTA$ è seguita da $G$: la ricerca fallisce al sesto carattere, e l'automa riparte dallo stato $1$, perché quella $G$ può essere l'inizio della sequenza.
 :::
 
-::: esempio Dal testo ai pezzi
+::: esempio Analizzatore lessicale in C++
 Un analizzatore lessicale in C++, con l'automa scritto come funzione e la regola del pezzo più lungo.
 
 ```cpp Un analizzatore lessicale
@@ -209,21 +209,21 @@ numero 27
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiedere a un'espressione di contare le parentesi
+::: errore Parentesi bilanciate con espressioni regolari
 Controllare che le parentesi si chiudano nell'ordine giusto, a qualunque profondità, esce dalla portata degli automi finiti: è il linguaggio $a^nb^n$ in un'altra veste. Lo stesso vale per le pagine web, in cui gli elementi stanno uno dentro l'altro. Per le strutture annidate serve una pila, come quella delle chiamate ricorsive.
 :::
 
-::: errore Dimenticare che il punto vale tutto
+::: errore Significato del punto in un'espressione
 Nelle espressioni dei programmi il punto indica un carattere qualunque. L'espressione `3.14` accetta anche `3514`. Per indicare il punto vero si scrive `3\.14`.
 :::
 
-::: errore Scrivere espressioni che esplodono
+::: errore Espressioni con tempo esponenziale
 Molti linguaggi, fra cui Python, Java e JavaScript, provano le strade una alla volta anziché tutte insieme. Con `(a+)+b` e un testo di trenta $a$ senza $b$, i modi di dividere le $a$ in gruppi sono $2^{29}$, oltre mezzo miliardo, e il programma li prova prima di arrendersi. Un testo preparato apposta può bloccare un servizio. L'espressione `a+b` descrive le stesse parole, e l'automa corrispondente legge ogni lettera una volta sola.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Numeri ben scritti [base]
+::: esercizio Riconoscimento di numeri decimali [base]
 Con l'automa dei numeri decimali del secondo laboratorio stabilisci quali parole sono accettate: `-9.9`, `9.`, `.9`, `--9`. Indica dove si ferma la lettura.
 >>> soluzione
 **`-9.9`.** Inizio, segno, intero, punto, decimali: accettata.
@@ -235,7 +235,7 @@ Con l'automa dei numeri decimali del secondo laboratorio stabilisci quali parole
 **`--9`.** Dallo stato del segno manca una freccia per un secondo segno: rifiutata al secondo simbolo.
 :::
 
-::: esercizio Cercare aab [base]
+::: esercizio Automa di ricerca per $aab$ [base]
 Scrivi la tabella dell'automa di ricerca per $aab$ e la sequenza degli stati sul testo $aaab$.
 >>> soluzione
 **Da $0$.** Con $a$ si va in $1$, con $b$ in $0$.
@@ -249,7 +249,7 @@ Scrivi la tabella dell'automa di ricerca per $aab$ e la sequenza degli stati sul
 **La lettura.** $0,1,2,2,3$: la sequenza è trovata alla fine. Chi ripartisse da zero alla terza $a$ la perderebbe.
 :::
 
-::: esercizio Un semaforo a chiamata [medio]
+::: esercizio Automa di un semaforo a chiamata [medio]
 Un semaforo resta verde per le auto finché un pedone preme il pulsante. Allora diventa giallo, dopo un intervallo rosso, dopo un altro intervallo di nuovo verde. Gli eventi sono $t$, fine di un intervallo, e $p$, pulsante. Scrivi la tabella. Che cosa succede a chi preme durante il rosso? Come si rimedia?
 >>> soluzione
 **La tabella.** Verde: con $t$ resta verde, con $p$ diventa giallo. Giallo: con $t$ diventa rosso, con $p$ resta giallo. Rosso: con $t$ diventa verde, con $p$ resta rosso.
@@ -261,7 +261,7 @@ Un semaforo resta verde per le auto finché un pedone preme il pulsante. Allora 
 **Il rimedio.** Si aggiungono due stati che ricordano la prenotazione. «Rosso prenotato» si raggiunge dal rosso con $p$; con $t$ passa in «verde prenotato», che al successivo $t$ diventa giallo. In tutto cinque stati. Ricordare di più costa stati.
 :::
 
-::: esercizio Gli orari possibili [medio]
+::: esercizio Espressione regolare per gli orari [medio]
 Scrivi un'espressione regolare per gli orari da `00:00` a `23:59`. Verifica il risultato contando le parole che descrive.
 >>> soluzione
 **Le ore.** Da $00$ a $19$: la prima cifra è $0$ o $1$, la seconda qualunque. Da $20$ a $23$: la prima è $2$, la seconda fra $0$ e $3$.
@@ -273,7 +273,7 @@ Scrivi un'espressione regolare per gli orari da `00:00` a `23:59`. Verifica il r
 **Un errore frequente.** `[0-2][0-9]` per le ore accetta anche $24$ e $29$: le parole sarebbero $1800$.
 :::
 
-::: esercizio Quante ricorrenze per caso [avanzato]
+::: esercizio Occorrenze attese in un testo casuale [avanzato]
 In un testo di $3\cdot 10^9$ lettere scelte a caso fra quattro, ugualmente probabili e indipendenti, quante volte ci si aspetta di trovare una sequenza di dieci lettere? Quanto deve essere lunga una sequenza perché il numero atteso sia minore di uno?
 >>> soluzione
 **Una posizione.** La probabilità che dieci lettere coincidano tutte è $(1/4)^{10}=1/1\,048\,576$.
@@ -287,21 +287,21 @@ In un testo di $3\cdot 10^9$ lettere scelte a caso fra quattro, ugualmente proba
 
 ## Hai capito? {#domande}
 
-::: domanda Tre lettere uguali
+::: domanda Occorrenze sovrapposte di $aaa$
 L'automa che cerca $aaa$ legge $aaaaa$. Quante volte segnala una ricorrenza?
 ( ) Una volta. | Dopo la prima ricorrenza le ultime tre lettere sono ancora $aaa$ a ogni passo.
 (x) Tre volte. | Dopo la terza, la quarta e la quinta lettera. Dallo stato finale, con $a$, si resta nello stato finale.
 ( ) Cinque volte. | Le prime due lettere sono insufficienti a completare la sequenza.
 :::
 
-::: domanda Che cosa affidare a un automa
+::: domanda Controlli adatti a un automa finito
 Quale controllo può svolgere un automa finito?
 ( ) Verificare che le parentesi di una formula siano bilanciate, a qualunque profondità. | La profondità è illimitata, e va ricordata per intero.
 (x) Verificare che una targa sia formata da due lettere, tre cifre e due lettere. | La forma è fissa e breve: bastano otto stati e un pozzo.
 ( ) Verificare che la stessa parola sia scritta due volte di seguito. | Bisogna ricordare tutta la prima parola, che può essere lunga quanto si vuole.
 :::
 
-::: domanda Il pezzo più lungo
+::: domanda Uso della corrispondenza più lunga
 L'analizzatore dell'esempio legge `12.5.3`. Come lo divide?
 ( ) `12`, `.`, `5`, `.`, `3` | La regola sceglie il pezzo più lungo: dopo `12` la lettura può proseguire con il punto e una cifra.
 (x) `12.5`, `.`, `3` | Un numero contiene al massimo un punto. Al secondo la lettura si ferma, e il pezzo riconosciuto è `12.5`.

@@ -105,7 +105,7 @@ La chiave comune è sempre di $32$ byte.
 
 **La velocità.** Il numero $3329=13\cdot256+1$ è primo, e modulo $3329$ esistono radici $256$-esime dell'unità. Una [trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1) fatta con quelle, al posto dei numeri complessi, trasforma il prodotto di due polinomi in prodotti quasi indipendenti: poche migliaia di operazioni invece di $65\,536$. Un intero scambio dura qualche decina di microsecondi, meno di quello con le curve ellittiche.
 
-::: approfondimento Il prezzo della struttura
+::: approfondimento Struttura algebrica e sicurezza
 Un reticolo con una regola interna offre a chi attacca un appiglio in più. Per vent'anni nessuno ha saputo usarlo contro parametri come questi, e gli attacchi migliori trattano ML-KEM come un reticolo qualunque. Il $30$ novembre $2026$ Anthropic ha pubblicato un algoritmo quantistico che su alcune famiglie di reticoli strutturati diventa efficiente quando cresce il **grado** $n$ dei polinomi. In ML-KEM il grado è fermo a $256$, e per salire di sicurezza si aumenta $k$: la via aperta riguarda la direzione che lo standard non percorre. Un gruppo di ventuno crittografi, chiamato a valutarlo, ha concluso che contro ML-KEM-512 servirebbero più di $2^{1000}$ operazioni quantistiche, molto peggio degli attacchi noti. La loro raccomandazione: proseguire la migrazione, scegliere la taglia più alta sostenibile, costruire sistemi in cui l'algoritmo si possa **sostituire**. Chi legge più tardi controlli se la valutazione è cambiata.
 :::
 
@@ -143,7 +143,7 @@ Con $q=97$, $n=4$, $k=1$: $a=35+80x+12x^2+61x^3$, $s=1-x^2+x^3$, $e=x-x^3$. Ada 
 **La lettura.** $v-su=49+x+49x^2+49x^3$: vicino a $48$, a $0$, a $48$, a $48$. Il messaggio è $1011$.
 :::
 
-::: esempio Peso di uno scambio
+::: esempio Byte trasmessi in uno scambio
 Quanti byte viaggiano in tutto con ML-KEM-768? Confronta con uno scambio su curva ellittica, che ne richiede $32$ per parte.
 
 **Il conto.** $1184+1088=2272$, contro $64$: trentacinque volte tanto.

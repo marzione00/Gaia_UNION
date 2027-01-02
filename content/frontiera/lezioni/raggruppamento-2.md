@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'uovo e la gallina
+::: problema Dipendenza reciproca di centri e assegnazioni
 Se conoscessi i centri, assegnare i punti sarebbe facile: ognuno al più vicino. Se conoscessi i gruppi, trovare i centri sarebbe facile: basta fare le medie. Mancano entrambi, e le divisioni possibili sono troppe per provarle. Da che parte si comincia?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Duecento partenze
+::: previsione Dipendenza dal punto di partenza
 Tre gruppi ben separati, settantotto punti. Si parte da tre punti estratti a sorte, per duecento volte. Quante volte si arriva alla divisione giusta?
 ( ) Sempre: i gruppi sono evidenti.
 (x) Centottanta volte.
@@ -81,7 +81,7 @@ L'algoritmo si chiama **EM**, da *expectation* e *maximisation*. A ogni giro la 
 | gruppi | della stessa larghezza | larghi e stretti, grandi e piccoli |
 | misura di riuscita | inerzia | verosimiglianza |
 
-::: approfondimento I granchi di Napoli
+::: approfondimento Weldon, Pearson e i granchi di Napoli
 Nel $1892$ lo zoologo Walter Weldon misurò mille granchi del golfo di Napoli. Una delle proporzioni aveva un istogramma storto, e Weldon si chiese se fossero due razze mescolate. Karl Pearson rispose nel $1894$ separando due campane: gli servì risolvere a mano un'equazione di nono grado. L'algoritmo delle medie fu scritto da Stuart Lloyd ai laboratori Bell nel $1957$, per ridurre a pochi livelli un segnale telefonico, e pubblicato soltanto venticinque anni dopo. Quello delle campane ebbe nome e dimostrazione nel $1977$, da Arthur Dempster, Nan Laird e Donald Rubin.
 :::
 
@@ -97,7 +97,7 @@ con uguaglianza quando $\tfrac{\pi_kN_k}{q_k}$ è lo stesso per tutti i $k$, cio
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un giro alla volta
+::: esempio Esecuzione dell'algoritmo di Lloyd
 Dati $1,2,3,10,11$, centri di partenza $1$ e $2$. Segui l'algoritmo e l'inerzia.
 
 **Primo giro.** Gruppi $\{1\}$ e $\{2,3,10,11\}$, inerzia $0+0+1+64+81=146$. Centri $1$ e $6{,}5$: inerzia $65$.
@@ -107,7 +107,7 @@ Dati $1,2,3,10,11$, centri di partenza $1$ e $2$. Segui l'algoritmo e l'inerzia.
 **La lettura.** $146$, $65$, $37{,}5$, $2{,}5$: scende a ogni mossa, e al terzo giro nessuno si muove.
 :::
 
-::: esempio Fermi nel posto sbagliato
+::: esempio Minimo locale
 Dati $0,1,10,11,20,21$ e tre centri in $0$, $1$, $15{,}5$. L'algoritmo si muove?
 
 **I gruppi.** $\{0\}$, $\{1\}$, $\{10,11,20,21\}$, con media $15{,}5$. Tutto è già a posto: inerzia $2(5{,}5^2+4{,}5^2)=101$.
@@ -117,7 +117,7 @@ Dati $0,1,10,11,20,21$ e tre centri in $0$, $1$, $15{,}5$. L'algoritmo si muove?
 **La lettura.** Per arrivarci un centro dovrebbe attraversare il vuoto, e ogni passo piccolo peggiorerebbe le cose.
 :::
 
-::: esempio Cento petali senza nome
+::: esempio Miscela di due normali sui petali
 Dalle larghezze di cento petali mescolati il miscuglio trova due campane: quota $50{,}2\%$, media $1{,}327$, larga $0{,}196$; quota $49{,}8\%$, media $2{,}028$, larga $0{,}271$. Che cosa dicono le etichette, tenute nascoste?
 
 **La verità.** Cinquanta *versicolor* con media $1{,}326$ e deviazione $0{,}196$; cinquanta *virginica* con $2{,}026$ e $0{,}272$.
@@ -162,21 +162,21 @@ La verosimiglianza sale a ogni giro, in fretta all'inizio e poi pianissimo. È i
 
 ## Gli errori tipici {#errori}
 
-::: errore Partire una volta sola
+::: errore Singola inizializzazione
 Un risultato fermo sembra definitivo. Senza altre partenze manca ogni indizio che ne esista uno migliore. Molti programmi ne fanno dieci da soli: va verificato.
 :::
 
-::: errore Lasciare che una campana si stringa su un punto
+::: errore Degenerazione di una componente
 Se una campana finisce su un solo dato, stringendosi rende la verosimiglianza grande quanto si vuole. Si impone una larghezza minima, o si scarta quella partenza.
 :::
 
-::: errore Leggere l'appartenenza come certezza sul gruppo
+::: errore Appartenenza letta come certezza
 $q=0{,}99$ vuol dire: se i gruppi sono questi due, il dato viene quasi certamente dal primo. Che i gruppi siano proprio due resta un'ipotesi del modello.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due giri a mano [base]
+::: esercizio Due iterazioni su cinque dati [base]
 Dati $2,4,6,20,24$, centri di partenza $2$ e $4$. Segui l'algoritmo fino alla fine.
 >>> soluzione
 **Primo giro.** $\{2\}$ e $\{4,6,20,24\}$: centri $2$ e $13{,}5$.
@@ -184,7 +184,7 @@ Dati $2,4,6,20,24$, centri di partenza $2$ e $4$. Segui l'algoritmo fino alla fi
 **Secondo giro.** Il $4$ e il $6$ sono più vicini al primo: centri $4$ e $22$. **Terzo giro.** Nessun cambio; inerzia $8+8=16$.
 :::
 
-::: esercizio A chi appartiene [base]
+::: esercizio Probabilità di appartenenza [base]
 Due campane di larghezza $1$ e uguale peso, con medie $0$ e $4$. Trova l'appartenenza alla prima di $x=1$, $x=2$, $x=3$.
 >>> soluzione
 **In uno.** Il rapporto fra le altezze è $e^{-\frac12}/e^{-\frac92}=e^4\approx 54{,}6$: appartenenza $\tfrac{54{,}6}{55{,}6}\approx 0{,}982$.
@@ -192,7 +192,7 @@ Due campane di larghezza $1$ e uguale peso, con medie $0$ e $4$. Trova l'apparte
 **Gli altri.** In $2$, a metà, $0{,}5$. In $3$, per simmetria, $0{,}018$.
 :::
 
-::: esercizio La mossa dello spostamento [medio]
+::: esercizio Passo di aggiornamento delle medie [medio]
 Dati $0$, $2$, $4$ con appartenenze alla prima campana $1$, $\tfrac12$, $0$. Trova pesi, medie e varianze nuove delle due campane.
 >>> soluzione
 **La prima.** Somma delle quote $1{,}5$: peso $\tfrac12$, media $\tfrac{0+1}{1{,}5}\approx 0{,}667$, varianza $\tfrac{0{,}444+0{,}889}{1{,}5}\approx 0{,}889$.
@@ -200,7 +200,7 @@ Dati $0$, $2$, $4$ con appartenenze alla prima campana $1$, $\tfrac12$, $0$. Tro
 **La seconda**, per simmetria: peso $\tfrac12$, media $3{,}333$, varianza $0{,}889$.
 :::
 
-::: esercizio Seminare lontano [medio]
+::: esercizio Inizializzazione $k$-means++ [medio]
 Punti $0$, $1$, $10$, $11$. Il primo centro è $0$. Con la semina proporzionale al quadrato della distanza, qual è la probabilità che il secondo sia $10$ o $11$? E scegliendo a caso fra gli altri tre?
 >>> soluzione
 **I quadrati.** $1$, $100$, $121$: probabilità $\tfrac{221}{222}\approx 99{,}5\%$.
@@ -208,7 +208,7 @@ Punti $0$, $1$, $10$, $11$. Il primo centro è $0$. Con la semina proporzionale 
 **A caso.** $\tfrac23$. Con molti gruppi la differenza cresce, perché servono molte scelte fortunate di fila.
 :::
 
-::: esercizio Dalle campane alle medie [avanzato]
+::: esercizio Algoritmo delle $k$ medie come limite della miscela [avanzato]
 Due campane hanno pesi $\pi_1,\pi_2$ e la stessa larghezza $s$. Scrivi l'appartenenza di $x$ alla prima come funzione logistica, e mostra che per $s\to0$ diventa $1$ se $x$ è più vicino a $\mu_1$. Che ruolo hanno i pesi, al limite?
 >>> soluzione
 **La logistica.** $q=\sigma(z)$ con $z=\ln\tfrac{\pi_1}{\pi_2}+\tfrac{(x-\mu_2)^2-(x-\mu_1)^2}{2s^2}$.
@@ -220,21 +220,21 @@ Due campane hanno pesi $\pi_1,\pi_2$ e la stessa larghezza $s$. Scrivi l'apparte
 
 ## Hai capito? {#domande}
 
-::: domanda Un'inerzia che sale
+::: domanda Aumento dell'inerzia e correttezza
 Il tuo programma stampa l'inerzia dopo ogni mossa: $120$, $95$, $97$, $90$. Che cosa ne pensi?
 ( ) Va bene: alla fine è scesa. | Ogni singola mossa ha una garanzia, e una l'ha violata.
 ( ) Il metodo sta uscendo da un minimo locale. | Dai minimi locali le due mosse non escono mai.
 (x) C'è un errore nel programma. | Nessuna delle due mosse può alzare l'inerzia. È un controllo gratuito.
 :::
 
-::: domanda Due partenze, due risultati
+::: domanda Soluzioni diverse con inerzia simile
 Due partenze danno inerzie $100$ e $103$ con gruppi molto diversi. Che cosa concludi?
 ( ) Che il metodo ha un difetto di programmazione. | Fermarsi in minimi diversi fa parte della sua natura.
 ( ) Che quella con $100$ è la verità. | È la migliore per l'inerzia, per un soffio.
 (x) Che i dati non fissano bene i gruppi. | Due risposte quasi equivalenti e diverse sono un avvertimento sulla struttura.
 :::
 
-::: domanda Gruppi di larghezza diversa
+::: domanda Gruppi di ampiezza diversa
 Un gruppo grande e largo sta accanto a uno piccolo e stretto. Quale metodo li distingue meglio?
 ( ) Nessuno: serve sapere i nomi. | I petali mostrano il contrario.
 (x) Il miscuglio di campane. | Ogni campana ha la sua larghezza e il suo peso.

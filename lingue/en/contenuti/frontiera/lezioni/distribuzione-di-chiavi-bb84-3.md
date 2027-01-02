@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A key imperfect for two reasons
+::: problema Key imperfect for two reasons
 Ada and Bruno have a thousand digits each. Forty are different, and they do not know which. An intruder may know up to $242$ bits about the whole, and here too they do not know which. With such a key a message would arrive damaged, and partly read. Throw everything away? Or is there a way to extract a few hundred digits equal for both and unknown to anyone else, by speaking only on a public line?
 :::
 
@@ -98,7 +98,7 @@ $$r=1-\parte{c}{h(Q)}-\parte{e}{h(Q)}$$
 With announcements in one direction only BB84 produces a secret key as long as $h(Q)<\tfrac12$, that is for $Q<11.0\%$.
 :::
 
-::: approfondimento The two entropies are two errors
+::: approfondimento Meaning of the two entropies
 Why does $h(Q)$ appear twice? In $2000$ Peter Shor and John Preskill gave a deep reason for it. Imagine that Ada, instead of sending prepared photons, sends halves of Bell pairs and measures later. Nobody, looking on, would notice the difference. With the pairs in hand she and Bruno could [distil them](unit:teletrasporto-e-codifica-superdensa-3), correcting first the swaps of digits and then the signs: each correction costs $h(Q)$. Perfect pairs give equal digits and, being perfect, are untied from anyone else. Correcting the signs of pairs that never existed becomes, on paper, compressing the key. Privacy amplification is the shadow of a quantum correction.
 :::
 
@@ -257,7 +257,7 @@ Eve knows the first six digits of a key of eight, $x_1\dots x_6$. Ada and Bruno 
 **The reading.** All the sums of rows matter, and the random table takes care of this.
 :::
 
-::: esercizio Parity needed for a coin [avanzato]
+::: esercizio Minimum parities for an unpredictable bit [avanzato]
 Eve guesses every digit with probability $0.9$. How many digits must be added for her advantage on the parity, $P_m-\tfrac12$, to fall below $10^{-6}$? Compare with the theoretical yield, knowing that Eve holds $1-h(0.1)$ bits per digit.
 >>> soluzione
 **The digits.** $\tfrac12\cdot0.8^m<10^{-6}$ gives $m>\tfrac{\ln(5\cdot10^5)}{-\ln0.8}=58.8$: fifty-nine digits for one.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Guadagnare girando in tondo ¦ Earning by going round in a circle
+::: problema Arbitraggio fra valute ¦ Currency arbitrage
 Un euro si cambia in $1{,}10$ dollari, un dollaro in $150$ yen, uno yen in $0{,}0061$ euro. Moltiplicando, $1{,}10\cdot150\cdot0{,}0061=1{,}0065$: chi fa il giro torna con più denaro di prima. Con tre monete si vede a occhio. Le monete sono più di cento, i cambi migliaia, e i giri possibili più delle stelle della galassia. Come si trova, in un istante, un giro che guadagna?
 @ One euro is exchanged for $1.10$ dollars, one dollar for $150$ yen, one yen for $0.0061$ euros. Multiplying, $1.10\cdot150\cdot0.0061=1.0065$: whoever goes round comes back with more money than before. With three currencies it is seen at a glance. The currencies are over a hundred, the exchange rates thousands, and the possible rounds more than the stars of the galaxy. How does one find, in an instant, a round that gains?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The signs stop sooner or later. If there is a round of negative weight they improve for ever, and this is precisely how it is discovered.
 
 # esperimento
-::: previsione Quanti giri di correzioni ¦ How many rounds of corrections
+::: previsione Numero di passate di Bellman e Ford ¦ Number of Bellman-Ford passes
 Un grafo ha $6$ nodi e nessun ciclo di peso negativo. Guardando **tutti** gli archi a ogni giro, dopo quanti giri le distanze sono sicuramente giuste, nel caso peggiore?
 @ A graph has $6$ nodes and no cycle of negative weight. Looking at **all** the edges at every round, after how many rounds are the distances certainly right, in the worst case?
 ( ) $1$.
@@ -79,7 +79,7 @@ $$\parte{f}{\max_{\text{⟦flussi¦flows⟧}}|f|}\;=\;\parte{t}{\min_{\text{⟦t
 Al terzo passo il flusso vale $9$ e nessun cammino in avanti ha posto. Quale arco viene percorso al contrario? Alla fine, quali archi formano la strozzatura?
 @ At the third step the flow is worth $9$ and no forward path has room. Which edge is travelled backwards? At the end, which edges form the bottleneck?
 :::
-::: approfondimento La ferrovia e il segreto ¦ The railway and the secret
+::: approfondimento Harris e Ross sulla rete ferroviaria sovietica ¦ Harris and Ross on the Soviet railway network
 Nel $1955$ due ricercatori americani, Harris e il generale Ross, scrissero un rapporto segreto sulla rete ferroviaria sovietica verso l'Europa orientale: quarantaquattro nodi, centocinque tratti, ciascuno con le tonnellate che poteva portare. Volevano sapere quanto poteva passare al massimo, e soprattutto quali tratti colpire per fermare tutto al minor costo. Trovarono una strozzatura di $163\,000$ tonnellate al giorno. Lester Ford e Delbert Fulkerson lavoravano nello stesso istituto, e da quel problema ricavarono il teorema: la quantità massima e la strozzatura minima sono lo stesso numero. Il rapporto fu reso pubblico nel $1999$. Oggi il teorema si usa per i trasporti, per assegnare turni, per separare una figura dallo sfondo in una fotografia, e per decidere quale squadra è già fuori da un campionato.
 @ In $1955$ two American researchers, Harris and the general Ross, wrote a secret report on the Soviet railway network towards Eastern Europe: forty-four nodes, a hundred and five stretches, each with the tons it could carry. They wanted to know how much could pass at most, and above all which stretches to hit to stop everything at the lowest cost. They found a bottleneck of $163\,000$ tons a day. Lester Ford and Delbert Fulkerson worked in the same institute, and from that problem they drew the theorem: the maximum quantity and the minimum bottleneck are the same number. The report was made public in $1999$. Today the theorem is used for transport, to assign shifts, to separate a figure from the background in a photograph, and to decide which team is already out of a championship.
 :::
@@ -93,7 +93,7 @@ Nel $1955$ due ricercatori americani, Harris e il generale Ross, scrissero un ra
 @ **Flow and cut.** All that goes from $s$ to $t$ crosses every cut, so $|f|\le$ the capacity of **any** cut. When the algorithm stops, let $L$ be the set of the nodes reachable from $s$ with free room. Every edge from $L$ to the rest is full, otherwise its arrival would be in $L$; every edge towards $L$ is empty, otherwise it would be travelled backwards. The flow equals the capacity of that cut. A flow that reaches a cut is maximum, and the cut is minimum. $\square$
 
 # esempi
-::: esempio Quanto dura una costruzione ¦ How long a construction takes
+::: esempio Cammino critico di un progetto ¦ Critical path of a project
 Lavori in giorni: fondamenta $A$ $4$; muri $B$ $6$, dopo $A$; impianti $C$ $3$, dopo $B$; tetto $D$ $5$, dopo $B$; finiture $E$ $2$, dopo $C$ e $D$. In quanto si finisce, lavorando in parallelo? Quali lavori non possono ritardare?
 @ Jobs in days: foundations $A$ $4$; walls $B$ $6$, after $A$; plumbing $C$ $3$, after $B$; roof $D$ $5$, after $B$; finishing $E$ $2$, after $C$ and $D$. How soon do we finish, working in parallel? Which jobs cannot be late?
 **Un ordine topologico.** $A,B,C,D,E$.
@@ -103,7 +103,7 @@ Lavori in giorni: fondamenta $A$ $4$; muri $B$ $6$, dopo $A$; impianti $C$ $3$, 
 **I lavori critici.** $A,B,D,E$ formano la strada più lunga: un giorno perso lì è un giorno perso in tutto. $C$ può ritardare di $2$.
 @ **The critical jobs.** $A,B,D,E$ form the longest road: a day lost there is a day lost overall. $C$ may be late by $2$.
 :::
-::: esempio Assegnare i turni ¦ Assigning the shifts
+::: esempio Assegnazione di turni come flusso ¦ Shift assignment as a flow
 Anna può fare lunedì o martedì, Bruno lunedì, Carla lunedì. Ogni giorno serve una persona sola. Quanti turni si coprono?
 @ Anna can do Monday or Tuesday, Bruno Monday, Carla Monday. Every day needs only one person. How many shifts are covered?
 **La rete.** Da $s$ un arco da $1$ verso ogni persona; archi da $1$ dalle persone ai giorni possibili; da ogni giorno un arco da $1$ verso $t$.
@@ -183,21 +183,21 @@ Abbassando il cambio dello yen di un decimillesimo il giro sparisce. Nei mercati
 @ Lowering the yen rate by one ten-thousandth the round disappears. In real markets it happens by itself: whoever buys along the cycle moves the prices until the gain vanishes.
 
 # errori
-::: errore Sommare una costante per togliere i pesi negativi ¦ Adding a constant to remove negative weights
+::: errore Costante aggiunta ai pesi ¦ Constant added to the weights
 Aggiungere $10$ a ogni arco penalizza le strade con molti archi: una strada con tre archi paga $30$, una con uno $10$. Il cammino minimo cambia, e Dijkstra risponde a un'altra domanda.
 @ Adding $10$ to every edge penalises roads with many edges: a road with three edges pays $30$, one with a single edge $10$. The shortest path changes, and Dijkstra answers another question.
 :::
-::: errore Riempire i tubi e fermarsi ¦ Filling the pipes and stopping
+::: errore Flusso privo di archi di ritorno ¦ Flow without return edges
 Se si cercano soltanto cammini in avanti ci si può bloccare sotto il massimo: nella rete del laboratorio a $9$. La possibilità di **tornare indietro** è ciò che rende giusto il metodo.
 @ If only forward paths are looked for one can get stuck below the maximum: in the network of the laboratory at $9$. The possibility of **going back** is what makes the method right.
 :::
-::: errore Cercare la strada più lunga cambiando i segni ¦ Looking for the longest road by changing the signs
+::: errore Cammino più lungo con segni cambiati ¦ Longest path with changed signs
 Funziona nei grafi senza cicli. Con i cicli, cambiando segno, quelli positivi diventano negativi e il minimo smette di esistere. Trovare il cammino più lungo senza ripetere nodi è uno dei problemi difficili.
 @ It works in graphs without cycles. With cycles, changing sign, the positive ones become negative and the minimum stops existing. Finding the longest path without repeating nodes is one of the hard problems.
 :::
 
 # esercizi
-::: esercizio Gli esami in ordine ¦ Exams in order [base]
+::: esercizio Ordinamento topologico degli esami ¦ Topological ordering of exams [base]
 Analisi prima di Fisica; Algebra prima di Fisica e di Statistica; Fisica prima di Meccanica; Statistica prima di Dati. Scrivi un ordine valido. Che cosa succede aggiungendo «Meccanica prima di Algebra»?
 @ Analysis before Physics; Algebra before Physics and Statistics; Physics before Mechanics; Statistics before Data. Write a valid order. What happens if we add "Mechanics before Algebra"?
 >>> soluzione
@@ -207,7 +207,7 @@ Analisi prima di Fisica; Algebra prima di Fisica e di Statistica; Fisica prima d
 **Con il vincolo in più.** Algebra, Fisica, Meccanica, Algebra: un ciclo. Dopo Analisi nessun esame è senza precedenze in sospeso, e l'algoritmo si ferma dicendo che un ordine manca.
 @ **With the extra constraint.** Algebra, Physics, Mechanics, Algebra: a cycle. After Analysis no exam is without pending precedences, and the algorithm stops saying that an order is missing.
 :::
-::: esercizio Correggere i cartelli ¦ Correcting the signs [base]
+::: esercizio Esecuzione dell'algoritmo di Bellman-Ford ¦ Execution of the Bellman-Ford algorithm [base]
 Archi, guardati in quest'ordine: $B\to C$ peso $-2$, $A\to B$ peso $4$, $A\to C$ peso $3$. Scrivi le distanze da $A$ dopo ogni giro. Quanti giri servono? E guardando prima $A\to B$?
 @ Arcs, looked at in this order: $B\to C$ weight $-2$, $A\to B$ weight $4$, $A\to C$ weight $3$. Write the distances from $A$ after every round. How many rounds are needed? And looking at $A\to B$ first?
 >>> soluzione
@@ -220,7 +220,7 @@ Archi, guardati in quest'ordine: $B\to C$ peso $-2$, $A\to B$ peso $4$, $A\to C$
 **Con l'altro ordine.** $A\to B$, $B\to C$, $A\to C$ è un ordine topologico: $B=4$, $C=2$, e $3$ non migliora. Un giro basta.
 @ **With the other order.** $A\to B$, $B\to C$, $A\to C$ is a topological order: $B=4$, $C=2$, and $3$ does not improve. One round is enough.
 :::
-::: esercizio Un acquedotto ¦ An aqueduct [medio]
+::: esercizio Flusso massimo di un acquedotto ¦ Maximum flow of an aqueduct [medio]
 Capienze: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$. Trova un flusso massimo e un taglio che lo prova. Quale tubo conviene allargare?
 @ Capacities: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$. Find a maximum flow and a cut that proves it. Which pipe is it worth widening?
 >>> soluzione
@@ -233,7 +233,7 @@ Capienze: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$. 
 **Che cosa allargare.** Uno di quelli del taglio. Da $S$ escono al più $12$, quindi si può arrivare a $12$: allargando $B\to T$ a $8$ passano altri $2$, da $A$ a $B$. Allargare $S\to A$ da solo è inutile.
 @ **What to widen.** One of those of the cut. At most $12$ leave $S$, so we can get to $12$: widening $B\to T$ to $8$ another $2$ pass, from $A$ to $B$. Widening $S\to A$ alone is useless.
 :::
-::: esercizio Strade che non si toccano ¦ Roads that do not touch [medio]
+::: esercizio Cammini disgiunti in una rete ¦ Disjoint paths in a network [medio]
 In una rete di computer si vogliono quante più strade possibile da $s$ a $t$, senza che due usino lo stesso collegamento. Come si trovano con un flusso? Che cosa dice allora il teorema del taglio?
 @ In a computer network we want as many roads as possible from $s$ to $t$, with no two using the same link. How are they found with a flow? What does the cut theorem then say?
 >>> soluzione
@@ -246,7 +246,7 @@ In una rete di computer si vogliono quante più strade possibile da $s$ a $t$, s
 **Il teorema.** Il massimo numero di strade separate è uguale al minimo numero di collegamenti da rompere per isolare $t$ da $s$. È un risultato di Karl Menger, del $1927$: misura quanto è robusta una rete.
 @ **The theorem.** The maximum number of separate roads equals the minimum number of links to break to isolate $t$ from $s$. It is a result by Karl Menger, from $1927$: it measures how robust a network is.
 :::
-::: esercizio Orari impossibili ¦ Impossible timetables [avanzato]
+::: esercizio Sistemi di vincoli alle differenze ¦ Systems of difference constraints [avanzato]
 Si cercano numeri $x_1,\dots,x_n$ che soddisfino condizioni del tipo $x_j-x_i\le c$. Disegna un arco $i\to j$ di peso $c$ per ognuna, più un nodo $s$ con archi di peso $0$ verso tutti. Dimostra che una soluzione esiste se e solo se il grafo è senza cicli negativi, e che le distanze da $s$ ne danno una. Prova con $x_2-x_1\le3$, $x_3-x_2\le-2$, $x_1-x_3\le-2$.
 @ We look for numbers $x_1,\dots,x_n$ that satisfy conditions of the type $x_j-x_i\le c$. Draw an edge $i\to j$ of weight $c$ for each, plus a node $s$ with edges of weight $0$ to all. Prove that a solution exists if and only if the graph has no negative cycles, and that the distances from $s$ give one. Try with $x_2-x_1\le3$, $x_3-x_2\le-2$, $x_1-x_3\le-2$.
 >>> soluzione
@@ -261,7 +261,7 @@ Si cercano numeri $x_1,\dots,x_n$ che soddisfino condizioni del tipo $x_j-x_i\le
 :::
 
 # domande
-::: domanda Perché più giri ¦ Why several rounds
+::: domanda Motivazione delle passate ripetute ¦ Rationale of the repeated passes
 Perché Bellman e Ford riguardano tutti gli archi più volte?
 @ Why do Bellman and Ford look at all the edges several times?
 (x) Perché un cartello migliorato può migliorare quelli dopo di lui. | Ogni giro allunga di un arco i cammini sistemati.
@@ -271,7 +271,7 @@ Perché Bellman e Ford riguardano tutti gli archi più volte?
 ( ) Per scoprire gli archi dimenticati. | Al primo giro li ha già visti tutti.
 @ To discover forgotten edges. | At the first round it has already seen them all.
 :::
-::: domanda Un flusso e un taglio uguali ¦ An equal flow and cut
+::: domanda Certificato di ottimalità di un flusso ¦ Optimality certificate of a flow
 In una rete trovi un flusso di valore $12$ e un taglio di capienza $12$. Che cosa ne segue?
 @ In a network you find a flow of value $12$ and a cut of capacity $12$. What follows?
 ( ) Che tutti gli archi sono pieni. | Lo sono quelli del taglio, dalla parte di $s$ all'altra.
@@ -281,7 +281,7 @@ In una rete trovi un flusso di valore $12$ e un taglio di capienza $12$. Che cos
 (x) Che il flusso è massimo e il taglio è minimo. | Ciascuno è la prova dell'altro.
 @ That the flow is maximum and the cut is minimum. | Each is the proof of the other.
 :::
-::: domanda Un solo giro basta ¦ One round is enough
+::: domanda Distanze con una sola passata ¦ Distances with a single pass
 In quale caso una sola passata sugli archi dà le distanze giuste?
 @ In which case does a single pass over the edges give the right distances?
 ( ) I nodi sono meno di dieci. | Anche con tre nodi possono servire due giri.

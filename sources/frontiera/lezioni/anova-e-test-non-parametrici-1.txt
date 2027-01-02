@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre vasi, tre medie ¦ Three pots, three means
+::: problema Confronto fra tre trattamenti ¦ Comparison of three treatments
 Trenta piante sono divise a caso in tre gruppi: nessun trattamento, trattamento $1$, trattamento $2$. Alla fine il peso secco medio è $5{,}03$, $4{,}66$ e $5{,}53$ grammi. Le tre medie sono diverse, come sarebbero comunque tre medie di dieci piante qualsiasi. Quanto devono essere diverse per dire che il trattamento conta?
 @ Thirty plants are divided at random into three groups: no treatment, treatment $1$, treatment $2$. At the end the mean dry weight is $5.03$, $4.66$ and $5.53$ grams. The three means are different, as would be any three means of ten plants. How different must they be to say that the treatment matters?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ By listening we understand who says what. The overall comparison signals a difference and is silent about which groups produce it.
 
 # esperimento
-::: previsione Che cosa muove il rapporto ¦ What moves the ratio
+::: previsione Grandezze che determinano $F$ ¦ Quantities that determine $F$
 Sia $F$ il rapporto fra la dispersione fra i gruppi e quella dentro. Nei dati delle piante vale $4{,}8$. Si raddoppiano gli scarti di ogni pianta dalla media del proprio gruppo, lasciando ferme le medie. $F$ diventa
 @ Let $F$ be the ratio between the spread between the groups and that within. In the plant data it is $4.8$. The deviations of every plant from the mean of its own group are doubled, leaving the means still. $F$ becomes
 ( ) $9{,}7$
@@ -76,7 +76,7 @@ Per le trenta piante: fra i gruppi $3{,}77$ con $2$ gradi, dentro $10{,}49$ con 
 @ For the thirty plants: between the groups $3.77$ with $2$ degrees, within $10.49$ with $27$. $F=\tfrac{1.883}{0.389}\approx 4.85$, and with equal means such a value comes out $16$ times in a thousand.
 **Che cosa si suppone.** Dati indipendenti; uguale varianza nei gruppi; scarti a campana, che contano poco se i gruppi sono abbastanza grandi. La prima ipotesi è la più importante, e la garantisce il modo di raccogliere i dati.
 @ **What is supposed.** Independent data; equal variance in the groups; bell-shaped deviations, which matter little if the groups are large enough. The first hypothesis is the most important, and is guaranteed by the way the data are collected.
-::: approfondimento Settant'anni di grano ¦ Seventy years of wheat
+::: approfondimento Origine dell'analisi della varianza ¦ Origin of the analysis of variance
 Il metodo nacque in campagna. Nel $1919$ la stazione agricola di Rothamsted, vicino a Londra, assunse Ronald Fisher per cavare qualcosa da oltre settant'anni di registri: ogni estate, dal $1843$, si pesava il grano di parcelle concimate in modi diversi. I raccolti variavano per il concime, per la pioggia, per il terreno, per le erbacce, tutto insieme. Fisher capì che la varianza, a differenza della deviazione, si lascia sommare e quindi anche dividere: tanto al concime, tanto alla pioggia, tanto al resto. Poi andò oltre, e si chiese come disporre le parcelle perché la divisione fosse netta. L'arte di progettare gli esperimenti è cominciata lì.
 @ The method was born in the countryside. In $1919$ the agricultural station of Rothamsted, near London, hired Ronald Fisher to get something out of more than seventy years of registers: every summer, since $1843$, the wheat of plots fertilised in different ways had been weighed. The harvests varied because of the fertiliser, the rain, the soil, the weeds, all together. Fisher understood that the variance, unlike the standard deviation, can be added and therefore also divided: so much to the fertiliser, so much to the rain, so much to the rest. Then he went further, and asked how to arrange the plots so that the division would be clean. The art of designing experiments began there.
 :::
@@ -91,7 +91,7 @@ Il secondo termine è $k\sigma^2$, contributo dei $\bar\varepsilon_i$, meno $\si
 @ The second term is $k\sigma^2$, the contribution of the $\bar\varepsilon_i$, minus $\sigma^2$, the contribution of the overall mean. Dividing by $k-1$ we find $\sigma^2$ plus a term that is zero only when the true means coincide. $\square$
 
 # esempi
-::: esempio Nove dati a mano ¦ Nine data by hand
+::: esempio Analisi della varianza su nove dati ¦ Analysis of variance on nine data
 Tre gruppi: $4,5,6$; $7,8,9$; $7,9,11$. Eseguire l'analisi, sapendo che la soglia al $5\%$ per $2$ e $6$ gradi è $5{,}14$.
 @ Three groups: $4,5,6$; $7,8,9$; $7,9,11$. Carry out the analysis, knowing that the threshold at $5\%$ for $2$ and $6$ degrees is $5.14$.
 **Le medie.** $5$, $8$, $9$; quella di tutti $\tfrac{66}9\approx 7{,}33$.
@@ -103,7 +103,7 @@ Tre gruppi: $4,5,6$; $7,8,9$; $7,9,11$. Eseguire l'analisi, sapendo che la sogli
 **Il rapporto.** $F=6{,}5$, oltre la soglia. I gruppi differiscono, e il test si ferma qui.
 @ **The ratio.** $F=6.5$, beyond the threshold. The groups differ, and the test stops here.
 :::
-::: esempio Con due gruppi soli ¦ With only two groups
+::: esempio Equivalenza con il test $t$ ¦ Equivalence with the $t$ test
 Mostrare sui gruppi $4,5,6$ e $7,8,9$ che l'analisi della varianza ripete il test di Student con varianza comune.
 @ Show on the groups $4,5,6$ and $7,8,9$ that the analysis of variance repeats Student's test with common variance.
 **Student.** Varianza comune $1$, errore standard $\sqrt{\tfrac23}\approx 0{,}816$, $t=\tfrac{-3}{0{,}816}\approx -3{,}67$.
@@ -145,21 +145,21 @@ Il rimescolamento usa soltanto il sorteggio delle piante e dà quasi lo stesso $
 @ Shuffling uses only the drawing of lots for the plants and gives almost the same $p$ as the theoretical law, $0.016$.
 
 # errori
-::: errore Credere che si confrontino varianze di gruppi ¦ Believing that group variances are compared
+::: errore Confronto fra varianze presunto dal nome ¦ Comparison of variances presumed from the name
 Il nome inganna. Si usano due stime della varianza per decidere sulle **medie**. Per confrontare la dispersione dei gruppi servono altri test.
 @ The name deceives. Two estimates of the variance are used to decide about the **means**. To compare the spread of the groups other tests are needed.
 :::
-::: errore Dedurre che tutti i gruppi sono diversi ¦ Deducing that all the groups are different
+::: errore Differenza estesa a tutti i gruppi ¦ Difference extended to all groups
 Un $F$ grande dice che le medie vere non sono tutte uguali. Può bastare un gruppo fuori posto. Quali siano diversi si cerca dopo, con le dovute correzioni.
 @ A large $F$ says that the true means are not all equal. One group out of place may be enough. Which are different is sought afterwards, with the due corrections.
 :::
-::: errore Contare le foglie come piante ¦ Counting leaves as plants
+::: errore Pseudoreplicazione ¦ Pseudoreplication
 Misurando dieci foglie su ognuna di tre piante per trattamento si hanno tre osservazioni, e trenta numeri. Le foglie della stessa pianta si somigliano: usarle come indipendenti gonfia i gradi di libertà e i falsi allarmi.
 @ Measuring ten leaves on each of three plants per treatment we have three observations, and thirty numbers. The leaves of the same plant resemble each other: using them as independent inflates the degrees of freedom and the false alarms.
 :::
 
 # esercizi
-::: esercizio Completare i conti ¦ Completing the calculation [base]
+::: esercizio Completamento di una tavola della varianza ¦ Completion of an analysis-of-variance table [base]
 Quattro gruppi di cinque dati: dispersione fra i gruppi $60$, totale $140$. Trova i gradi di libertà, i due quadrati medi e $F$. La soglia al $5\%$ è $3{,}24$.
 @ Four groups of five data: spread between the groups $60$, total $140$. Find the degrees of freedom, the two mean squares and $F$. The threshold at $5\%$ is $3.24$.
 >>> soluzione
@@ -172,7 +172,7 @@ Quattro gruppi di cinque dati: dispersione fra i gruppi $60$, totale $140$. Trov
 **Il rapporto.** $\tfrac{60}3=20$ e $\tfrac{80}{16}=5$: $F=4$, oltre la soglia.
 @ **The ratio.** $\tfrac{60}3=20$ and $\tfrac{80}{16}=5$: $F=4$, beyond the threshold.
 :::
-::: esercizio Prevedere F ¦ Predicting F [base]
+::: esercizio Previsione qualitativa di $F$ ¦ Qualitative prediction of $F$ [base]
 Senza calcoli completi, di' se $F$ è zero, piccolo o grande: (a) $1,2,3$; $1,2,3$; $1,2,3$. (b) $1,2,3$; $11,12,13$; $21,22,23$. (c) $0,10,20$; $1,11,21$; $2,12,22$.
 @ Without complete calculations, say whether $F$ is zero, small or large: (a) $1,2,3$; $1,2,3$; $1,2,3$. (b) $1,2,3$; $11,12,13$; $21,22,23$. (c) $0,10,20$; $1,11,21$; $2,12,22$.
 >>> soluzione
@@ -185,7 +185,7 @@ Senza calcoli completi, di' se $F$ è zero, piccolo o grande: (a) $1,2,3$; $1,2,
 **(c)** Quasi zero: medie $10,11,12$ e varianza interna $100$. $F=\tfrac3{100}=0{,}03$.
 @ **(c)** Almost zero: means $10,11,12$ and internal variance $100$. $F=\tfrac3{100}=0.03$.
 :::
-::: esercizio Tanti test di Student ¦ Many Student tests [medio]
+::: esercizio Confronti a coppie e falsi positivi ¦ Pairwise comparisons and false positives [medio]
 Con cinque gruppi quanti confronti a coppie esistono? Se fossero indipendenti e senza differenze vere, con soglia $0{,}05$, quale sarebbe la probabilità di almeno un falso allarme? Perché l'analisi della varianza evita il problema?
 @ With five groups how many pairwise comparisons exist? If they were independent and without real differences, with threshold $0.05$, what would be the probability of at least one false alarm? Why does the analysis of variance avoid the problem?
 >>> soluzione
@@ -198,7 +198,7 @@ Con cinque gruppi quanti confronti a coppie esistono? Se fossero indipendenti e 
 **Il motivo.** Fa una domanda sola e spende il $5\%$ una volta sola.
 @ **The reason.** It asks a single question and spends the $5\%$ only once.
 :::
-::: esercizio Quanta parte è spiegata ¦ How much is explained [medio]
+::: esercizio Quota di varianza spiegata ¦ Share of explained variance [medio]
 La quota $\eta^2=\tfrac{\text{fra}}{\text{totale}}$ dice quanta dispersione va attribuita ai gruppi. Calcolala per le piante, con $3{,}77$ e $10{,}49$. Mostra che $F=\tfrac{\eta^2}{1-\eta^2}\cdot\tfrac{N-k}{k-1}$, e di' quanto varrebbe $F$ con la stessa quota e trecento piante.
 @ The share $\eta^2=\tfrac{\text{between}}{\text{total}}$ says how much spread is to be attributed to the groups. Calculate it for the plants, with $3.77$ and $10.49$. Show that $F=\tfrac{\eta^2}{1-\eta^2}\cdot\tfrac{N-k}{k-1}$, and say what $F$ would be with the same share and three hundred plants.
 >>> soluzione
@@ -211,7 +211,7 @@ La quota $\eta^2=\tfrac{\text{fra}}{\text{totale}}$ dice quanta dispersione va a
 **Trecento piante.** $0{,}359\cdot\tfrac{297}2\approx 53$. La quota misura l'effetto, $F$ misura quanto è sicuro.
 @ **Three hundred plants.** $0.359\cdot\tfrac{297}2\approx 53$. The share measures the effect, $F$ measures how certain it is.
 :::
-::: esercizio Il modello con le indicatrici ¦ The model with indicators [avanzato]
+::: esercizio Analisi della varianza come regressione ¦ Analysis of variance as regression [avanzato]
 Scrivi l'analisi con tre gruppi come regressione con due colonne indicatrici. Quali sono i coefficienti e le previsioni? Perché l'$F$ delle due colonne è lo stesso della scomposizione?
 @ Write the analysis with three groups as a regression with two indicator columns. What are the coefficients and the predictions? Why is the $F$ of the two columns the same as that of the decomposition?
 >>> soluzione
@@ -226,7 +226,7 @@ Scrivi l'analisi con tre gruppi come regressione con due colonne indicatrici. Qu
 :::
 
 # domande
-::: domanda Un rapporto più piccolo di uno ¦ A ratio smaller than one
+::: domanda Rapporto $F$ inferiore a uno ¦ $F$ ratio below one
 Un'analisi dà $F=0{,}4$. Come si legge?
 @ An analysis gives $F=0.4$. How is it read?
 ( ) C'è un errore: $F$ è almeno uno. | Vale circa uno in media, e spesso scende sotto.
@@ -236,7 +236,7 @@ Un'analisi dà $F=0{,}4$. Come si legge?
 ( ) Le medie sono dimostrate uguali. | Manca la prova: forse l'esperimento è troppo piccolo.
 @ The means are proven equal. | The proof is missing: perhaps the experiment is too small.
 :::
-::: domanda Da dove viene il fattore dieci ¦ Where the factor ten comes from
+::: domanda Fattore di numerosità nella dispersione fra gruppi ¦ Sample-size factor in the between-group spread
 Perché la dispersione fra le medie si moltiplica per il numero di dati del gruppo?
 @ Why is the spread between the means multiplied by the number of data of the group?
 (x) Perché la media di $n$ dati ha varianza $\tfrac{\sigma^2}n$, e così si torna a $\sigma^2$. | Le due stime diventano confrontabili.
@@ -246,7 +246,7 @@ Perché la dispersione fra le medie si moltiplica per il numero di dati del grup
 ( ) Perché la somma va estesa a tutti i dati, per convenzione. | La somma lo mostra; il motivo per cui il rapporto funziona è un altro.
 @ Because the sum must extend to all the data, by convention. | The sum shows it; the reason why the ratio works is another.
 :::
-::: domanda Quale ipotesi conta di più ¦ Which hypothesis matters most
+::: domanda Ipotesi critica dell'analisi ¦ Critical assumption of the analysis
 Quale violazione rovina di più l'analisi?
 @ Which violation damages the analysis the most?
 (x) Osservazioni ripetute sulla stessa persona trattate come persone diverse. | I dati sono molti meno di quelli contati.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Zero defects out of twenty
+::: problema Upper limit with zero defects
 You have tested twenty parts from a new supplier and they all work. The observed share of defects is $0$. The recipe “estimate plus or minus $1.96$ standard errors” answers $0\pm 0$: absolute certainty of zero defects, after twenty trials. Nobody would believe it. What can really be said?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione What the simple recipe is worth
+::: previsione Coverage of the Wald interval
 We use $\hat p\pm 1.96\sqrt{\tfrac{\hat p(1-\hat p)}n}$ with $n=20$, and the true share is $0.1$. How many times out of a hundred does the interval contain it?
 ( ) $95$, as declared.
 (x) About $88$.
@@ -87,7 +87,7 @@ $$\parte{m}{\hat\theta^*}-\parte{c}{\hat\theta}\quad\text{mimics}\quad\parte{c}{
 [m] $\hat\theta^*$ : the statistic of each resampled sample; their variety measures the uncertainty
 :::
 
-::: approfondimento Pulling oneself up
+::: approfondimento Origin of the bootstrap
 Bradley Efron proposed the method in $1979$ and called it “bootstrap”, from the loop on the back of a boot: in English pulling yourself up by your own bootstraps means managing an impossible feat relying only on yourself, like Baron Münchhausen who gets out of the swamp by pulling his own hair. The name confesses the suspicion everyone feels the first time: where does the new information come from? There is none. The method shows how much uncertainty was already in the data, and in place of a formula it uses thousands of calculations. This is why it was born when computers became fast enough.
 :::
 
@@ -101,7 +101,7 @@ Bradley Efron proposed the method in $1979$ and called it “bootstrap”, from 
 
 ## Worked examples {#esempi}
 
-::: esempio Two routes
+::: esempio Difference of two means
 Eight mornings on the first route give mean $24.5$ minutes and $s=2.45$; ten on the second mean $29.5$ and $s=3.37$. How much is saved with the first?
 
 **The standard error.** $\sqrt{\tfrac{2.45^2}8+\tfrac{3.37^2}{10}}=\sqrt{0.75+1.14}\approx 1.37$.
@@ -111,7 +111,7 @@ Eight mornings on the first route give mean $24.5$ minutes and $s=2.45$; ten on 
 **The interval.** $5\pm 2.9$: from $2.1$ to $7.9$ minutes. There is a saving, and its size remains uncertain.
 :::
 
-::: esempio Pairs, or two groups
+::: esempio Paired data and independent groups
 In the sleep data each patient had tried both substances. What happens if the twenty measurements are treated as two groups of different patients? The means are $0.75$ and $2.33$ hours, the standard deviations $1.79$ and $2.00$.
 
 **As groups.** The standard error is $\sqrt{\tfrac{1.79^2+2.00^2}{10}}\approx 0.85$, and the interval goes from $-0.2$ to $3.4$: zero is inside.
@@ -146,21 +146,21 @@ The columns are the estimate, the standard error and the two ends. The median, $
 
 ## Common mistakes {#errori}
 
-::: errore Shares outside zero and one
+::: errore Impossible endpoints for a proportion
 An interval for a share that reaches $1.03$ or goes below zero signals that the simple recipe is outside its field. Cutting it at $1$ hides the symptom; it is better to use Wilson.
 :::
 
-::: errore Resampling to get more data
+::: errore Replicates confused with new data
 Ten thousand resampled samples describe the uncertainty of ten data, and the information stays that of ten. Increasing $B$ makes the histogram smooth and leaves the error as it is.
 :::
 
-::: errore Resampling one datum at a time when they are linked
+::: errore Resampling of dependent data
 With paired data we resample the whole pair; with data in a time sequence we resample blocks. Breaking the links deletes precisely the variety to be measured.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A class poll [base]
+::: esercizio Wilson interval for a proportion [base]
 Out of $150$ students $45$ walk to school. Find the interval at $95\%$ with the simple recipe. Is it legitimate to use it here?
 >>> soluzione
 **The error.** $\hat p=0.30$ and $\sqrt{\tfrac{0.3\cdot 0.7}{150}}\approx 0.037$.
@@ -170,7 +170,7 @@ Out of $150$ students $45$ walk to school. Find the interval at $95\%$ with the 
 **The check.** $45$ successes and $105$ failures: both well over ten or so, and the recipe is fine.
 :::
 
-::: esercizio Two classes [base]
+::: esercizio Interval for the difference of two classes [base]
 A class of $40$ has mean $72$ and $s=8$, one of $50$ mean $68$ and $s=9$. Find the interval at $95\%$ for the difference, with multiplier $1.99$.
 >>> soluzione
 **The error.** $\sqrt{\tfrac{64}{40}+\tfrac{81}{50}}=\sqrt{3.22}\approx 1.79$.
@@ -178,7 +178,7 @@ A class of $40$ has mean $72$ and $s=8$, one of $50$ mean $68$ and $s=9$. Find t
 **The interval.** $4\pm 3.57$: from $0.4$ to $7.6$ points.
 :::
 
-::: esercizio Wilson without successes [medio]
+::: esercizio Wilson interval with zero successes [medio]
 Show that with zero successes Wilson's upper end is $\tfrac{z^2}{n+z^2}$. Calculate it for $n=20$ and compare it with the rule of three, $\tfrac3n$.
 >>> soluzione
 **The formula.** With $\hat p=0$ the numerator is $\tfrac{z^2}{2n}+z\cdot\tfrac z{2n}=\tfrac{z^2}n$; dividing by $1+\tfrac{z^2}n$ we obtain $\tfrac{z^2}{n+z^2}$. The lower end is zero.
@@ -188,7 +188,7 @@ Show that with zero successes Wilson's upper end is $\tfrac{z^2}{n+z^2}$. Calcul
 **The comparison.** $\tfrac3{20}=0.15$. The rule of three gives a one-sided limit, and therefore a slightly lower one. For large $n$ the two become $\tfrac{3.84}n$ and $\tfrac3n$.
 :::
 
-::: esercizio Who is left out [medio]
+::: esercizio Values left out of a bootstrap sample [medio]
 In a resampled sample of $n$ values, with what probability is a given datum missing? Calculate it for $n=10$ and for large $n$. How many different data appear on average?
 >>> soluzione
 **The probability.** Each draw avoids it with probability $1-\tfrac1n$: in all $\left(1-\tfrac1n\right)^n$.
@@ -198,7 +198,7 @@ In a resampled sample of $n$ values, with what probability is a given datum miss
 **The different ones.** On average $63\%$ of the data, six or seven out of ten. The absent ones are useful: in machine learning they serve to test a model on data it has not seen.
 :::
 
-::: esercizio Resampling the mean [avanzato]
+::: esercizio Bootstrap variance of the mean [avanzato]
 Show that the variance of the resampled mean is $\tfrac1{n^2}\sum_i(x_i-\bar x)^2$ and compare it with $\tfrac{s^2}n$. For the ten expenses, with $s=16.75$, what standard error should we expect from the program with an enormous $B$?
 >>> soluzione
 **One value.** Drawn at random from the data it has mean $\bar x$ and variance $\tfrac1n\sum_i(x_i-\bar x)^2$.
@@ -212,21 +212,21 @@ Show that the variance of the resampled mean is $\tfrac1{n^2}\sum_i(x_i-\bar x)^
 
 ## Did you get it? {#domande}
 
-::: domanda The flaw in the recipe
+::: domanda Limit of the Wald interval
 Why does the simple recipe give an interval of zero width with zero successes?
 ( ) Because the true share is really zero. | Zero out of twenty happens easily even with a share of $5\%$.
 ( ) Because $n$ is too small to calculate $\hat p$. | $\hat p$ can always be calculated; it is its error that is badly estimated.
 (x) Because it calculates the standard error at $\hat p=0$, where $p(1-p)$ vanishes. | Wilson calculates it at every $p$ it examines.
 :::
 
-::: domanda Tyres
+::: domanda Advantage of the paired comparison
 Two brands of tyres are each fitted on one wheel of ten cars. How is the wear compared?
 ( ) With Welch's formula on two groups of ten. | It leaves in the error the difference between drivers, which is huge.
 ( ) With the interval of a share. | Wear is a measurement, and a share counts successes.
 (x) With Student's interval on the ten differences. | Each car compares the two brands under the same conditions.
 :::
 
-::: domanda Increasing the replications
+::: domanda Number of replicates and uncertainty
 With eight data and $B=1000$ the resampled standard error is $3.1$. With $B=1\,000\,000$ what happens?
 ( ) It becomes the true value. | It remains an approximation based on eight data.
 (x) It settles near $3.1$. | The replications remove the noise of the simulation and leave that of the sample.

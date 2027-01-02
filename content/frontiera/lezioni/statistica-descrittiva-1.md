@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre sportelli, la stessa media
+::: problema Medie uguali e distribuzioni diverse
 Un ufficio ha tre sportelli. In ognuno l'attesa media è di dieci minuti, e il cartello all'ingresso lo dichiara con orgoglio. Allo sportello A si aspetta quasi sempre dieci minuti. Allo sportello B metà delle persone esce entro cinque, e qualcuno resta quasi un'ora. Allo sportello C l'attesa è brevissima oppure lunga, mai intermedia. Quale scegli, e che cosa manca al cartello?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il più ricco del bar
+::: previsione Sensibilità della media ai valori estremi
 In un bar ci sono nove persone con un reddito annuo fra ventimila e quarantamila euro. Entra qualcuno che ne guadagna dieci milioni. Che cosa succede alla media e alla mediana dei redditi?
 ( ) Salgono entrambe di molto.
 (x) La media supera il milione, la mediana si sposta appena.
@@ -76,7 +76,7 @@ $$\parte{m}{\bar x}=\frac{\parte{x}{2+2+3+4+5+5+6+8+15+50}}{10}=\parte{m}{10}\qq
 
 La media ha un vantaggio che la mediana le invidia: conosciute le medie e le numerosità di due gruppi, si ottiene subito quella del gruppo unito, $\bar x=\dfrac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}$. Con le mediane bisogna tornare ai dati.
 
-::: approfondimento Un astronomo e l'uomo medio
+::: approfondimento Adolphe Quetelet e l'uomo medio
 Nel $1835$ l'astronomo belga Adolphe Quetelet applicò alle persone gli strumenti nati per le misure del cielo. Raccolse altezze, pesi, matrimoni, crimini, e propose l'«uomo medio», in cui vedeva il modello di cui ogni individuo sarebbe una copia imperfetta. L'idea ebbe un successo enorme e lasciò un equivoco. Per le misure di una stella la media avvicina un valore che esiste davvero. Per le altezze di un popolo la media descrive il popolo, e la varietà attorno a essa è il fenomeno da capire.
 :::
 
@@ -98,7 +98,7 @@ Il primo passo dice che il valore assoluto di una media non supera la media dei 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre sportelli in sei numeri
+::: esempio Indici di posizione e dispersione a confronto
 Le attese allo sportello A sono $8,9,9,10,10,10,10,11,11,12$; allo sportello C sono $1,2,3,4,5,15,16,17,18,19$. Calcolare media, mediana e deviazione standard.
 
 **Le medie.** Le somme valgono $100$ in entrambi i casi: $\bar x=10$.
@@ -110,7 +110,7 @@ Le attese allo sportello A sono $8,9,9,10,10,10,10,11,11,12$; allo sportello C s
 **La lettura.** Media e mediana sono identiche nei due sportelli. Li distingue soltanto la dispersione, e la doppia gobba di C si vede unicamente disegnando i dati.
 :::
 
-::: esempio Una media che pesa
+::: esempio Media ponderata
 Un corso ha due classi. La prima, $30$ studenti, ha media $24$; la seconda, $10$ studenti, ha media $28$. Qual è la media del corso?
 
 **La tentazione.** $\tfrac{24+28}2=26$ tratta i due gruppi come se fossero uguali.
@@ -143,21 +143,21 @@ Le colonne sono media, mediana, deviazione standard e numero di attese entro cin
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire «in media» e pensare «di solito»
+::: errore Media confusa con valore tipico
 Allo sportello B otto persone su dieci aspettano meno della media. Con dati molto asimmetrici la maggioranza sta da una parte sola, e la media descrive il totale diviso in parti uguali.
 :::
 
-::: errore Fare la media delle medie
+::: errore Media delle medie di gruppo
 Se i gruppi hanno numerosità diverse bisogna pesare. Lo stesso vale per le percentuali: il $50\%$ di due e il $10\%$ di mille non danno il $30\%$ di qualcosa.
 :::
 
-::: errore Dare il centro senza la dispersione
+::: errore Posizione priva di dispersione
 Un fiume profondo in media un metro può annegare chi lo attraversa. Accanto a ogni centro va scritto quanto i dati se ne allontanano, e con quale misura.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Cinque temperature [base]
+::: esercizio Indici di cinque temperature [base]
 Le temperature di cinque giorni sono $18,21,19,25,17$ gradi. Calcola media, mediana e deviazione standard.
 >>> soluzione
 **La media.** La somma è $100$, quindi $\bar x=20$.
@@ -167,7 +167,7 @@ Le temperature di cinque giorni sono $18,21,19,25,17$ gradi. Calcola media, medi
 **La deviazione.** I quadrati degli scarti sono $4,1,1,25,9$, in tutto $40$. $s=\sqrt{40/4}\approx 3{,}16$ gradi.
 :::
 
-::: esercizio Il dato mancante [base]
+::: esercizio Ricostruzione di un dato dalla media [base]
 Sei misure hanno media $12$. Cinque di esse sono $10,11,12,12,14$. Quanto vale la sesta? La mediana cambia aggiungendola alle altre cinque?
 >>> soluzione
 **La sesta.** Il totale deve essere $72$, e le cinque note sommano a $59$: manca $13$.
@@ -175,7 +175,7 @@ Sei misure hanno media $12$. Cinque di esse sono $10,11,12,12,14$. Quanto vale l
 **La mediana.** Con cinque dati è $12$. Con $10,11,12,12,13,14$ i due centrali sono $12$ e $12$: resta $12$.
 :::
 
-::: esercizio Cambiare unità [medio]
+::: esercizio Trasformazione lineare degli indici [medio]
 Una serie di temperature ha media $20\,^\circ\mathrm C$ e deviazione $5\,^\circ\mathrm C$. In gradi Fahrenheit $y=1{,}8\,x+32$. Quanto valgono media, deviazione e varianza della serie convertita?
 >>> soluzione
 **La media.** Segue la stessa formula: $1{,}8\cdot 20+32=68\,^\circ\mathrm F$.
@@ -185,7 +185,7 @@ Una serie di temperature ha media $20\,^\circ\mathrm C$ e deviazione $5\,^\circ\
 **La varianza.** $9^2=81$, cioè $1{,}8^2=3{,}24$ volte i $25$ gradi quadrati di partenza.
 :::
 
-::: esercizio Aggiornare al volo [medio]
+::: esercizio Aggiornamento progressivo della media [medio]
 Un contatore conosce soltanto quante misure ha visto, $n$, e la loro media $\bar x_n$. Arriva $x_{n+1}$. Scrivi la nuova media senza rileggere i dati, e applicala: dopo nove misure di media $10$ arriva $20$.
 >>> soluzione
 **La formula.** $\bar x_{n+1}=\dfrac{n\bar x_n+x_{n+1}}{n+1}=\bar x_n+\dfrac{x_{n+1}-\bar x_n}{n+1}$.
@@ -195,7 +195,7 @@ Un contatore conosce soltanto quante misure ha visto, $n$, e la loro media $\bar
 **La lettura.** La media si sposta verso il nuovo dato di una frazione $\tfrac1{n+1}$ della distanza: più dati ha visto, meno si lascia sorprendere. Con la mediana una regola simile manca, perché serve ricordare la fila.
 :::
 
-::: esercizio Quanti possono stare lontani [avanzato]
+::: esercizio Disuguaglianza di Chebyshev per i dati [avanzato]
 Sia $\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. Dimostra che la quota dei dati con $|x_i-\bar x|\ge k\sigma$ è al massimo $\tfrac1{k^2}$. Quanti dati dello sportello B stanno oltre due deviazioni?
 >>> soluzione
 **La disuguaglianza.** Siano $q$ i dati lontani. Nella somma dei quadrati essi contribuiscono almeno $q\,k^2\sigma^2$, quindi $n\sigma^2\ge q\,k^2\sigma^2$ e $\tfrac qn\le\tfrac1{k^2}$.
@@ -207,21 +207,21 @@ Sia $\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. Dimostra che la quota dei dati con 
 
 ## Hai capito? {#domande}
 
-::: domanda Il prezzo delle case
+::: domanda Media e mediana in dati asimmetrici
 In una città la media dei prezzi delle case è molto più alta della mediana. Che cosa suggerisce?
 ( ) Più della metà delle case costa più della media. | Accade l'opposto: più della metà costa meno della mediana, che è già sotto la media.
 (x) Poche case costosissime alzano la media. | La mediana le conta come una casa qualunque, la media sente quanto costano.
 ( ) C'è un errore di calcolo: le due cifre dovrebbero coincidere. | Coincidono quando i dati sono simmetrici attorno al centro.
 :::
 
-::: domanda Un aumento uguale per tutti
+::: domanda Effetto di una traslazione
 Un'azienda aggiunge cento euro a ogni stipendio. Che cosa cambia?
 (x) Media e mediana salgono di cento, la deviazione standard resta uguale. | Tutti i dati si spostano insieme, e le distanze fra loro restano quelle.
 ( ) Aumenta soltanto la media. | Si sposta della stessa quantità anche la mediana.
 ( ) La media e la deviazione standard aumentano di cento. | Gli scarti dalla media restano uguali, perché anche la media si sposta.
 :::
 
-::: domanda Che cosa scrivere sul cartello
+::: domanda Scelta dell'indice da comunicare
 Vuoi informare chi entra in un ufficio in cui le attese sono spesso brevi e a volte lunghissime. Quale frase è più utile?
 ( ) «Attesa massima: cinquanta minuti.» | Il massimo dipende da una persona sola, e crescerà continuando a osservare.
 (x) «Metà delle persone esce entro cinque minuti, nove su dieci entro quindici.» | Dice il caso tipico e quanto può andare male.

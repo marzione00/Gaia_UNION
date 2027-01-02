@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The classes of the Titanic
+::: problema Independence of class and survival
 In the sinking of the Titanic $203$ first-class passengers out of $325$ were saved, $118$ in second out of $285$, $178$ in third out of $706$, and $212$ members of the crew out of $885$. In all $711$ out of $2201$, $32\%$. Can differences like these come out by chance, if class did not count?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The same shares, more people
+::: previsione Chi-squared statistic and sample size
 One treatment works in $30$ patients out of $50$, another in $18$ out of $50$. In a larger study $300$ out of $500$ and $180$ out of $500$. The shares are identical. What does the distance $\chi^2$ do?
 ( ) It stays the same: the shares count.
 (x) It becomes ten times larger.
@@ -76,7 +76,7 @@ The same sum compares the counts with a law declared in advance: it is the **goo
 
 Values beyond which the chi-square is significant at $5\%$: $3.84$ with one degree, $5.99$ with two, $7.81$ with three, $11.07$ with five.
 
-::: approfondimento Peas too perfect
+::: approfondimento Mendel's data
 In one of his crosses Gregor Mendel counted $315$ round and yellow peas, $108$ round and green, $101$ wrinkled and yellow, $32$ wrinkled and green. His theory predicted $9:3:3:1$, and the distance is $0.47$ with three degrees: a splendid agreement. In $1936$ Ronald Fisher added up the distances of all Mendel's experiments and found about $42$ with $84$ degrees of freedom. Genuine data usually give a distance close to the number of degrees; an agreement this good happens less than once in ten thousand times. Perhaps an assistant knew what was expected, perhaps the experiments stopped when the sums came out right. The discussion has lasted ever since. Mendel's theory is right, and his numbers are slightly too good.
 :::
 
@@ -92,7 +92,7 @@ the square of a standardised binomial. By the central limit theorem $Z$ is almos
 
 ## Worked examples {#esempi}
 
-::: esempio Darwin's maize
+::: esempio Darwin's maize data
 Darwin grew fifteen pairs of maize seedlings in the same pot: one born of crossing, one of self-fertilisation. The differences in height, in inches, have mean $2.62$ and standard deviation $4.72$; thirteen out of fifteen are positive. Does crossing give taller plants?
 
 **The test.** They are pairs: Student on the differences. $t=\tfrac{2.62}{4.72/\sqrt{15}}\approx 2.15$ with $14$ degrees, $p\approx 0.050$.
@@ -102,7 +102,7 @@ Darwin grew fifteen pairs of maize seedlings in the same pot: one born of crossi
 **The reading.** The two tests give different weights to the two pairs in which the self-fertilised plant is much taller. The first feels them fully, the second counts two minus signs. Which to use is decided beforehand, thinking about how plausible far values are.
 :::
 
-::: esempio Pairs or groups?
+::: esempio Paired data and independent data
 Four situations: (a) blood pressure of twenty people before and after a treatment; (b) salaries of thirty technicians and forty clerks; (c) marks of two examiners on the same papers; (d) duration of batteries of two brands. Which test for each?
 
 **Pairs.** (a) and (c): every number of the first group has a natural partner in the second.
@@ -141,21 +141,21 @@ For each class we read the saved seen, those expected and the contribution of th
 
 ## Common mistakes {#errori}
 
-::: errore Putting percentages in the table
+::: errore Percentages in place of counts
 The chi-square works on counts. With percentages in their place we pretend to have always a hundred observations, and the result loses meaning.
 :::
 
-::: errore Counting the same person twice
+::: errore Unit counted several times
 Every unit must be in one box only. If twenty people taste both drinks, forty answers in the table violate independence: we work on the pairs.
 :::
 
-::: errore Reading a cause in a table
+::: errore Cause inferred from a table
 Third class also had more men, cabins farther from the decks and different rules. The test excludes chance; the explanations are compared with other data.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A die [base]
+::: esercizio Goodness-of-fit test for a die [base]
 In $60$ throws a die gives $12,8,10,14,6,10$. Calculate $\chi^2$ and compare it with $11.07$. Is the die suspicious?
 >>> soluzione
 **The expected.** Ten per face.
@@ -163,7 +163,7 @@ In $60$ throws a die gives $12,8,10,14,6,10$. Calculate $\chi^2$ and compare it 
 **The distance.** $\tfrac{4+4+0+16+16+0}{10}=4$, with five degrees: entirely ordinary.
 :::
 
-::: esercizio Choosing [base]
+::: esercizio Choice of the appropriate test [base]
 Which test for: (a) whether the day of the week affects the number of accidents, with seven counts; (b) whether the mean height of a sample is $175$; (c) smokers and non-smokers by age group; (d) the same exercise done with the right hand and with the left?
 >>> soluzione
 **The counts.** (a) Goodness of fit to equal shares, six degrees. (c) Chi-square of a table.
@@ -171,7 +171,7 @@ Which test for: (a) whether the day of the week affects the number of accidents,
 **The measurements.** (b) One-sample Student. (d) Student on the differences, because every person used both hands.
 :::
 
-::: esercizio Two treatments [medio]
+::: esercizio Chi-squared test on two treatments [medio]
 For the table $30,20$ and $18,32$ calculate the expected counts, $\chi^2$ and the $z$ statistic of the difference between the shares with common share $0.48$. Check that $z^2=\chi^2$.
 >>> soluzione
 **The expected.** $24$ and $26$ in both rows; every deviation is $6$.
@@ -181,7 +181,7 @@ For the table $30,20$ and $18,32$ calculate the expected counts, $\chi^2$ and th
 **The difference.** $z=\tfrac{0.60-0.36}{\sqrt{0.48\cdot 0.52\cdot\frac2{50}}}=\tfrac{0.24}{0.0999}\approx 2.40$, and $2.40^2\approx 5.77$.
 :::
 
-::: esercizio A measure that does not grow with the data [medio]
+::: esercizio Cramér's $V$ [medio]
 For $2\times2$ tables we use $V=\sqrt{\tfrac{\chi^2}n}$. Calculate it for the two treatments, with a hundred and with a thousand patients. What does it measure? Why is it always better to give the shares beside $p$?
 >>> soluzione
 **The values.** $\sqrt{\tfrac{5.77}{100}}\approx 0.24$ and $\sqrt{\tfrac{57.7}{1000}}\approx 0.24$: equal.
@@ -191,7 +191,7 @@ For $2\times2$ tables we use $V=\sqrt{\tfrac{\chi^2}n}$. Calculate it for the tw
 **The shares.** $60\%$ against $36\%$ tells the doctor what is needed. $p$ only says how hard it is to blame chance.
 :::
 
-::: esercizio Small counts [avanzato]
+::: esercizio Fisher's exact test [avanzato]
 In a tiny study $5$ treated out of $6$ and $1$ control out of $6$ recover. Calculate $\chi^2$ and then the exact two-sided $p$, as for twelve cups of tea. Why do the two results differ?
 >>> soluzione
 **The chi-square.** The expected are all $3$, the deviations $2$: $4\cdot\tfrac43\approx 5.33$, which would give $p\approx 0.021$.
@@ -203,21 +203,21 @@ In a tiny study $5$ treated out of $6$ and $1$ control out of $6$ recover. Calcu
 
 ## Did you get it? {#domande}
 
-::: domanda A chi-square close to zero
+::: domanda Nearly zero chi-squared statistic
 A table with four degrees of freedom gives $\chi^2=0.02$. What does it suggest?
 (x) An agreement almost too good, to be checked. | Chance usually produces distances close to four.
 ( ) That rows and columns are certainly independent. | Independence is compatible; certainty is missing.
 ( ) That there is a sign error. | The statistic is a sum of squares.
 :::
 
-::: domanda Which expected count
+::: domanda Computation of an expected frequency
 In a table one row has total $80$, one column $30$, and the grand total is $240$. How many are expected in the common box?
 ( ) $55$ | It is the mean of the two totals, meaningless here.
 (x) $10$ | $\tfrac{80\cdot 30}{240}$: the row is a third of the total, and a third of $30$ is $10$.
 ( ) $30$ | It would be if the whole column were in that row.
 :::
 
-::: domanda Before and after
+::: domanda Before-and-after measurements
 Forty people are weighed before and after a month of walking. A colleague uses the test for two separate groups. What happens?
 (x) He probably loses the effect, covered by the variety of weights between people. | Within each person that variety cancels out.
 ( ) He gets the same result, because the means are the same. | The difference is equal, the standard error is different.

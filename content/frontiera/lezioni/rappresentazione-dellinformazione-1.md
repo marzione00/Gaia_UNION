@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro byte senza etichetta
+::: problema Interpretazione di una sequenza di bit
 Da un vecchio disco si recuperano trentadue cifre, `01000111 01000001 01001001 01000001`. Nessuno ricorda che cosa fossero. Un programma dice che sono il numero $1\,195\,460\,929$. Un altro che sono un colore grigio. Un terzo legge la parola «GAIA». Chi ha ragione?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti interruttori per mille cose
+::: previsione Numero di bit per mille casi
 Con $8$ interruttori si formano $256$ combinazioni diverse. Quanti ne servono per dare una combinazione diversa a ciascuno di $1000$ oggetti?
 ( ) $32$, il quadruplo.
 ( ) $1000$, uno per oggetto.
@@ -79,7 +79,7 @@ Per passare dalla base dieci alla base due si divide per due più volte e si ten
 | gigabyte, GB | $10^9$ | $1\,\text{GiB}=2^{30}\approx1{,}07\cdot10^9$ |
 | terabyte, TB | $10^{12}$ | $1\,\text{TiB}=2^{40}\approx1{,}10\cdot10^{12}$ |
 
-::: approfondimento Contare cambiando una casella alla volta
+::: approfondimento Codice di Gray
 Passando da $7$ a $8$ cambiano quattro bit, $0111$ e $1000$. Se un sensore legge le caselle un istante troppo presto può trovarne alcune già cambiate e altre no, e credere di essere a $15$ o a $0$. Frank Gray, ai laboratori Bell, brevettò un altro ordine in cui due file vicine differiscono in **una sola** casella: $000$, $001$, $011$, $010$, $110$, $111$, $101$, $100$. Si ottiene da $n$ con un'operazione sola, l'«o» esclusivo fra $n$ e $n$ spostato di un posto a destra. I dischi che misurano l'angolo di un albero motore portano questo codice inciso a settori, e una lettura presa sul confine sbaglia al più di un passo.
 :::
 
@@ -95,7 +95,7 @@ Passando da $7$ a $8$ cambiano quattro bit, $0111$ e $1000$. Se un sensore legge
 
 ## Esempi svolti {#esempi}
 
-::: esempio L'anno 2026 in tre scritture
+::: esempio Conversione in base due e sedici
 Scrivi $2026$ in base due e in base sedici.
 
 **I pesi che ci stanno.** $2026=1024+1002$, poi $1002=512+490$, $490=256+234$, $234=128+106$, $106=64+42$, $42=32+8+2$.
@@ -105,7 +105,7 @@ Scrivi $2026$ in base due e in base sedici.
 **In base sedici.** Si raccoglie a quattro partendo da destra: $0111\;1110\;1010$, cioè `0x7EA`. La prova: $7\cdot256+14\cdot16+10=1792+224+10=2026$.
 :::
 
-::: esempio Il disco che si restringe
+::: esempio Prefissi decimali e prefissi binari
 Un disco è venduto per $1$ TB. Collegato al computer, mostra $931$ GB. Dove sono finiti gli altri?
 
 **Due unità con lo stesso nome.** Il produttore conta $10^{12}$ byte. Alcuni sistemi operativi dividono per $2^{30}$ e scrivono «GB», dove andrebbe scritto GiB.
@@ -143,21 +143,21 @@ Le ultime righe riservano una sorpresa. Un contatore a sedici bit fa scattare a 
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiedere ai bit che cosa sono
+::: errore Significato attribuito ai soli bit
 La fila $01000001$ è $65$, è la lettera «A», è un grigio scuro. Guardandola da sola la domanda «che cosa significa?» è priva di risposta. Il tipo di una variabile, l'estensione di un file, i primi byte di un'immagine servono a trasmettere la convenzione insieme ai dati.
 :::
 
-::: errore Confondere il numero con la sua scrittura
+::: errore Numero confuso con la sua scrittura
 $10$ in base due vale due, in base dieci vale dieci, in base sedici vale sedici. Il numero è uno solo e le scritture sono molte: $182$, $10110110_2$ e $\text{B6}_{16}$ sono la stessa quantità di sassi. Un numero in base due è pari o dispari, primo o composto, esattamente come prima.
 :::
 
-::: errore Scambiare bit e byte
+::: errore Scambio fra bit e byte
 Le linee di trasmissione si misurano in bit al secondo, i file in byte. Una connessione da $100$ Mbit/s porta al massimo $12{,}5$ MB al secondo, otto volte meno di quanto suggerisce il numero. La lettera piccola «b» indica i bit, la grande «B» i byte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Avanti e indietro [base]
+::: esercizio Conversioni fra tre basi [base]
 Scrivi $01011001$ in base dieci e in base sedici. Poi scrivi $200$ in base due e in base sedici.
 >>> soluzione
 **La prima fila.** $64+16+8+1=89$. In gruppi, $0101$ e $1001$: `0x59`.
@@ -165,7 +165,7 @@ Scrivi $01011001$ in base dieci e in base sedici. Poi scrivi $200$ in base due e
 **Il secondo numero.** $200=128+64+8$, quindi $11001000$, `0xC8`.
 :::
 
-::: esercizio Quanti bit bastano [base]
+::: esercizio Numero minimo di bit [base]
 Quanti bit servono per distinguere le $21$ lettere dell'alfabeto italiano? E i $366$ giorni di un anno bisestile? E gli $8$ miliardi di abitanti della Terra?
 >>> soluzione
 **Le lettere.** $2^4=16<21\le32=2^5$: cinque bit.
@@ -175,7 +175,7 @@ Quanti bit servono per distinguere le $21$ lettere dell'alfabeto italiano? E i $
 **Gli abitanti.** $2^{32}\approx4{,}29$ miliardi è poco, $2^{33}\approx8{,}59$ miliardi basta: trentatré bit.
 :::
 
-::: esercizio Permessi in tre cifre [medio]
+::: esercizio Permessi dei file in notazione ottale [medio]
 Nei sistemi Unix ogni file porta nove bit: leggere, scrivere, eseguire, per il proprietario, per il gruppo e per tutti gli altri. I tre gruppi di tre bit si scrivono con una cifra ciascuno, da $0$ a $7$. Che cosa concede il permesso $754$? Quale numero lascia leggere tutti e scrivere soltanto il proprietario?
 >>> soluzione
 **Le cifre.** $7=111$, $5=101$, $4=100$.
@@ -185,7 +185,7 @@ Nei sistemi Unix ogni file porta nove bit: leggere, scrivere, eseguire, per il p
 **Il secondo.** Proprietario $110=6$, gruppo $100=4$, altri $100=4$: $644$.
 :::
 
-::: esercizio Cinque pesi per trentuno chili [medio]
+::: esercizio Pesate con pesi in base due [medio]
 Una bilancia a due piatti ha cinque pesi, tutti da mettere sullo stesso piatto. Quali conviene scegliere per pesare ogni numero intero di chili da $1$ fino al massimo possibile? Perché quattro pesi non basterebbero per arrivare a $31$?
 >>> soluzione
 **La scelta.** $1,2,4,8,16$: ogni peso si mette o si lascia, come un bit acceso o spento. Si arriva a $31$, e ogni valore ha la sua fila.
@@ -193,7 +193,7 @@ Una bilancia a due piatti ha cinque pesi, tutti da mettere sullo stesso piatto. 
 **Con quattro.** I modi di scegliere sono $2^4=16$, compreso quello vuoto: al più $15$ valori diversi da zero, qualunque siano i pesi.
 :::
 
-::: esercizio Il costo di un contatore [avanzato]
+::: esercizio Costo ammortizzato di un contatore [avanzato]
 Un contatore di $n$ bit parte da zero e avanza fino a $2^n-1$. Dimostra che i cambi di casella sono in tutto $2^{n+1}-n-2$, e deduci che la media per passo è minore di $2$.
 >>> soluzione
 **Una casella alla volta.** La casella $i$ cambia quando si raggiunge un multiplo di $2^i$. Fra $1$ e $2^n-1$ i multipli di $2^i$ sono $2^{n-i}-1$.
@@ -205,21 +205,21 @@ Un contatore di $n$ bit parte da zero e avanza fino a $2^n-1$. Dimostra che i ca
 
 ## Hai capito? {#domande}
 
-::: domanda Una casella in più
+::: domanda Effetto di un bit aggiuntivo
 A una fila di bit si aggiunge un bit. Che cosa succede alla quantità di valori che può assumere?
 (x) Raddoppia. | Ogni fila di prima si presenta in due versioni, con il bit nuovo spento o acceso.
 ( ) Aumenta di uno. | È il numero di caselle ad aumentare di uno.
 ( ) Aumenta di due. | Sarebbe vero soltanto partendo da un bit, dove $2$ diventa $4$.
 :::
 
-::: domanda Leggere l'esadecimale
+::: domanda Allineamento letto dall'ultima cifra
 Un indirizzo di memoria finisce con la cifra esadecimale $0$. Che cosa si sa del numero?
 ( ) È pari, e nient'altro. | Essere pari richiede soltanto che l'ultimo dei quattro bit sia zero.
 ( ) È multiplo di $10$. | Il dieci è la base dell'altra scrittura.
 (x) È multiplo di $16$. | Gli ultimi quattro bit sono spenti, e tutti gli altri pesi sono multipli di $16$.
 :::
 
-::: domanda Due programmi, due risposte
+::: domanda Convenzioni di lettura diverse
 Due programmi leggono gli stessi byte e mostrano risultati diversi, entrambi senza segnalare errori. Che cosa si può concludere?
 ( ) Uno dei due ha rovinato il disco. | Leggere lascia i byte come sono.
 ( ) I byte contengono due informazioni sovrapposte. | Contengono una fila sola, a cui si danno due significati.

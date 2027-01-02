@@ -114,7 +114,7 @@ Per reticoli generici nessun algoritmo noto, ordinario o quantistico, trova vett
 :::
 Il verbo è «conoscere»: come per la [scomposizione dei numeri](unit:algoritmo-di-shor-1), la difficoltà è un fatto osservato in quarant'anni di tentativi, e manca una dimostrazione.
 @ The verb is "to know": as with the [factoring of numbers](unit:algoritmo-di-shor-1), the hardness is a fact observed over forty years of attempts, and a proof is missing.
-::: approfondimento Il caso medio e il caso peggiore ¦ The average case and the worst case
+::: approfondimento Caso medio e caso peggiore ¦ Average case and worst case
 Un cifrario sceglie le sue chiavi a sorte, e la sorte potrebbe dare esemplari facili: certi numeri grandi si scompongono in un attimo. Nel $1996$ Miklós Ajtai dimostrò per i reticoli un teorema senza uguali in crittografia. Chi sapesse risolvere una certa famiglia di esemplari **presi a caso** saprebbe risolvere i reticoli **peggiori**, tutti. Scegliere a sorte è quindi sicuro quanto scegliere il caso più difficile, purché i peggiori siano davvero difficili.
 @ A cipher chooses its keys by lot, and the lot might yield easy specimens: certain large numbers are factored in a moment. In $1996$ Miklós Ajtai proved for lattices a theorem without equal in cryptography. Whoever could solve a certain family of specimens **taken at random** could solve the **worst** lattices, all of them. Choosing by lot is therefore as safe as choosing the hardest case, provided the worst ones are really hard.
 :::
@@ -149,7 +149,7 @@ Il bersaglio è $(6{,}4,\,3{,}2)$. Trova il punto del reticolo con la base $(4,1
 **La lettura.** Gli arrotondamenti sono simili. Un terzo di un vettore lungo pesa molto più di mezzo vettore corto.
 @ **The reading.** The roundings are similar. A third of a long vector weighs much more than half a short one.
 :::
-::: esempio Serratura fatta con due basi ¦ Lock made with two bases
+::: esempio Cifratura con due basi ¦ Encryption with two bases
 Bruno possiede una base corta e pubblica una base lunga dello stesso reticolo. Ada sceglie un punto del reticolo, che è il messaggio, gli aggiunge uno spostamento piccolo e spedisce il risultato. Chi può leggerlo?
 @ Bruno owns a short basis and publishes a long basis of the same lattice. Ada chooses a lattice point, which is the message, adds a small shift to it and sends the result. Who can read it?
 **Bruno.** Arrotonda con la base corta, toglie lo spostamento e ritrova il punto.
@@ -203,7 +203,7 @@ Già a dieci dimensioni la base lunga non ritrova mai il punto. A quaranta quell
 Sul foglio il punto più vicino si vede, e il problema sembra infantile. In $n$ dimensioni ogni punto ha un numero di vicini plausibili che cresce esponenzialmente con $n$: con coefficienti fra $-2$ e $2$ sono $5^n$, e per $n=500$ il numero ha $350$ cifre.
 @ On paper the nearest point can be seen, and the problem seems childish. In $n$ dimensions every point has a number of plausible neighbours that grows exponentially with $n$: with coefficients between $-2$ and $2$ they are $5^n$, and for $n=500$ the number has $350$ digits.
 :::
-::: errore Base storta come reticolo diverso ¦ Skewed basis as a different lattice
+::: errore Base storta creduta un altro reticolo ¦ Skewed basis taken for another lattice
 Due basi che sembrano estranee possono generare gli stessi punti. Per verificarlo si scrivono i vettori dell'una nell'altra: i coefficienti devono essere interi, e i volumi uguali.
 @ Two bases that look unrelated can generate the same points. To check it, write the vectors of one in the other: the coefficients must be integers, and the volumes equal.
 :::

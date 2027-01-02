@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto manca alla prossima eruzione
+::: problema Previsione di un'eruzione
 Il geyser Old Faithful ha appena finito di eruttare. L'eruzione è durata due minuti, e un visitatore chiede quando sarà la prossima. Quaranta coppie di dati mostrano che dopo un'eruzione lunga si aspetta di più. I [minimi quadrati](unit:ortogonalita-e-minimi-quadrati-4) danno la retta migliore: attesa $=33{,}2+11{,}0\times$ durata. Con altre quaranta eruzioni la retta sarebbe stata un po' diversa. Quanto?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due fasce
+::: previsione Fascia per la media e fascia di previsione
 Attorno alla retta del geyser si disegnano due fasce al $95\%$: una per l'attesa media dopo eruzioni di tre minuti, una per l'attesa di una singola volta. Quanto sono larghe?
 ( ) Sono la stessa fascia.
 (x) La prima circa $\pm 2$ minuti, la seconda circa $\pm 11$.
@@ -74,7 +74,7 @@ $$\parte{r}{b_0+b_1x}\ \pm\ t\,s\sqrt{\parte{d}{1}+\parte{m}{\frac1n+\frac{(x-\b
 
 **Fuori dai dati.** Le fasce si allargano con $(x-\bar x)^2$ e continuano a supporre che la retta prosegua dritta. Un'eruzione di otto minuti, mai vista, avrebbe un'attesa prevista di $121\pm 13$ minuti: una precisione che riguarda la formula, e nessuno sa se riguarda il geyser.
 
-::: approfondimento Un geyser che cambia abitudini
+::: approfondimento Variazioni di Old Faithful nel tempo
 I ranger di Yellowstone annunciano davvero l'ora della prossima eruzione guardando quanto è durata l'ultima. La loro regola è cambiata nel tempo. Alla fine degli anni trenta l'intervallo medio era di circa $66$ minuti; oggi supera i novanta. I terremoti della zona hanno modificato i condotti sotterranei e il geyser si è adattato. La retta calcolata su dati degli anni ottanta è ancora la migliore per quel periodo di osservazione, e sbaglia di molto per un visitatore di oggi. L'intervallo di previsione vale finché vale il modello, e il modello ha una data di scadenza che nessuna formula stampa.
 :::
 
@@ -88,7 +88,7 @@ I ranger di Yellowstone annunciano davvero l'ora della prossima eruzione guardan
 
 ## Esempi svolti {#esempi}
 
-::: esempio Cinque punti a mano
+::: esempio Retta dei minimi quadrati per cinque punti
 I punti sono $(1,2),(2,4),(3,5),(4,4),(5,5)$. Trovare la retta e l'intervallo al $95\%$ per la pendenza, con $t_3=3{,}18$.
 
 **La retta.** $\bar x=3$, $\bar y=4$, $S_{xx}=10$, somma dei prodotti $6$: $b_1=0{,}6$, $b_0=2{,}2$.
@@ -98,7 +98,7 @@ I punti sono $(1,2),(2,4),(3,5),(4,4),(5,5)$. Trovare la retta e l'intervallo al
 **L'intervallo.** $\operatorname{es}=\tfrac{0{,}89}{\sqrt{10}}\approx 0{,}28$: $0{,}6\pm 0{,}9$, da $-0{,}3$ a $1{,}5$. Con cinque punti una pendenza che all'occhio pare evidente è compatibile con zero.
 :::
 
-::: esempio Che cosa dire al visitatore
+::: esempio Previsioni con incertezza
 Dopo un'eruzione di due minuti, e dopo una di quattro e mezzo, quando conviene essere pronti?
 
 **Due minuti.** $33{,}2+22{,}1=55{,}3$, con fascia larga $\pm 11{,}3$: fra $44$ e $67$ minuti.
@@ -140,21 +140,21 @@ Il numero $2{,}306$ è il moltiplicatore di Student con otto gradi di libertà, 
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare la fascia stretta per una previsione
+::: errore Fascia della media usata per previsioni
 Un grafico con la retta e una sottile striscia attorno fa pensare che i nuovi dati cadranno lì. Quella striscia riguarda la media. Per un singolo caso serve la fascia larga.
 :::
 
-::: errore Prolungare la retta
+::: errore Estrapolazione della retta
 Una pianta che cresce due centimetri al giorno per un mese arriverebbe a sette metri in un anno. Fuori dall'intervallo delle $x$ osservate il modello è un'ipotesi priva di dati.
 :::
 
-::: errore Confondere pendenza ripida e legame certo
+::: errore Pendenza confusa con forza del legame
 La pendenza dipende dalle unità: in secondi sarebbe sessanta volte più piccola. Quanto il legame sia sicuro lo dice il rapporto fra la pendenza e il suo errore.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere un risultato [base]
+::: esercizio Interpretazione di una retta stimata [base]
 Per $27$ appartamenti, prezzo in migliaia di euro $=40+2{,}8\times$ superficie in metri quadri, con errore standard della pendenza $0{,}35$ e $t_{25}=2{,}06$. Trova l'intervallo per la pendenza e spiegala in parole.
 >>> soluzione
 **L'intervallo.** $2{,}8\pm 0{,}72$: da $2{,}1$ a $3{,}5$.
@@ -162,7 +162,7 @@ Per $27$ appartamenti, prezzo in migliaia di euro $=40+2{,}8\times$ superficie i
 **In parole.** Fra due appartamenti che differiscono di un metro quadro, il prezzo medio differisce di una cifra fra $2100$ e $3500$ euro.
 :::
 
-::: esercizio Dove misurare [base]
+::: esercizio Progetto delle misure per una pendenza [base]
 Puoi fare quattro misure per stimare una pendenza, con $x$ fra $0$ e $10$. Confronta $S_{xx}$ per le scelte $4,5,5,6$; $0,3,7,10$; $0,0,10,10$. Quale dà l'errore più piccolo, e che cosa nasconde?
 >>> soluzione
 **I valori.** $2$; $58$; $100$.
@@ -172,7 +172,7 @@ Puoi fare quattro misure per stimare una pendenza, con $x$ fra $0$ e $10$. Confr
 **Il rovescio.** Con due soli valori di $x$ una curva passa inosservata. La seconda è un compromesso ragionevole.
 :::
 
-::: esercizio Le due fasce, a mano [medio]
+::: esercizio Calcolo delle due fasce [medio]
 Per i cinque punti dell'esempio calcola al $95\%$ la fascia della media e quella di un dato nuovo in $x=3$ e in $x=5$.
 >>> soluzione
 **In $x=3$.** Sotto la radice $\tfrac15+0$: media $4\pm 3{,}18\cdot 0{,}894\cdot 0{,}447\approx 4\pm 1{,}27$. Con l'uno: $\sqrt{1{,}2}$, $4\pm 3{,}12$.
@@ -180,7 +180,7 @@ Per i cinque punti dell'esempio calcola al $95\%$ la fascia della media e quella
 **In $x=5$.** $\tfrac15+\tfrac4{10}=0{,}6$: media $5{,}2\pm 2{,}20$, dato nuovo $5{,}2\pm 3{,}60$.
 :::
 
-::: esercizio Pendenza e correlazione [medio]
+::: esercizio Relazione fra statistica $t$ e correlazione [medio]
 Mostra che $t=\tfrac{b_1}{\operatorname{es}(b_1)}=\tfrac{r\sqrt{n-2}}{\sqrt{1-r^2}}$, con $r$ la correlazione. Verificalo per i cinque punti, con $r^2=0{,}6$.
 >>> soluzione
 **I due pezzi.** $b_1=r\sqrt{\tfrac{S_{yy}}{S_{xx}}}$ e $\sum e_i^2=(1-r^2)S_{yy}$, quindi $s=\sqrt{\tfrac{(1-r^2)S_{yy}}{n-2}}$.
@@ -190,7 +190,7 @@ Mostra che $t=\tfrac{b_1}{\operatorname{es}(b_1)}=\tfrac{r\sqrt{n-2}}{\sqrt{1-r^
 **I numeri.** $\sqrt{\tfrac{0{,}6\cdot 3}{0{,}4}}\approx 2{,}12$, uguale a $\tfrac{0{,}6}{0{,}283}$.
 :::
 
-::: esercizio Leggere al contrario [avanzato]
+::: esercizio Regressione inversa [avanzato]
 Con i dati del geyser si vuole stimare quanto era durata l'eruzione sapendo che l'attesa è stata di $80$ minuti. Un compagno risolve $80=33{,}2+11{,}0\,x$; un altro calcola la retta di $x$ su $y$. Con $r^2=0{,}849$, quale pendenza ha la seconda, scritta come $y$ in funzione di $x$? Quale serve qui?
 >>> soluzione
 **Le due pendenze.** Quella di $x$ su $y$ è $b'=\tfrac{r\,s_x}{s_y}$, quindi $b_1\,b'=r^2$. Disegnata nello stesso piano ha pendenza $\tfrac1{b'}=\tfrac{b_1}{r^2}\approx 13{,}0$.
@@ -202,21 +202,21 @@ Con i dati del geyser si vuole stimare quanto era durata l'eruzione sapendo che 
 
 ## Hai capito? {#domande}
 
-::: domanda Più dati
+::: domanda Ampiezza delle fasce e numerosità
 Raccogliendo quattrocento eruzioni, che cosa accade alle due fasce attorno alla retta?
 ( ) Si stringono entrambe di circa tre volte. | La larga contiene l'uno sotto radice, che resta.
 (x) La stretta diventa circa tre volte più sottile, la larga quasi non cambia. | La varietà delle singole attese appartiene al geyser.
 ( ) Nessuna cambia: la pendenza è già certa. | Certo è il segno; il valore si precisa ancora.
 :::
 
-::: domanda Una pendenza dubbia
+::: domanda Intervallo di una pendenza che contiene zero
 La pendenza è $0{,}9$ con intervallo $[-0{,}1;\ 1{,}9]$. Che cosa si scrive?
 (x) «I dati suggeriscono una crescita e sono compatibili anche con nessuna; servono altre osservazioni.» | Dice insieme la stima e quanto è incerta.
 ( ) «$y$ cresce di $0{,}9$ per unità di $x$.» | Tace un dubbio grande quanto la stima.
 ( ) «Fra $x$ e $y$ manca ogni legame.» | L'intervallo ammette anche legami forti.
 :::
 
-::: domanda La vita della fascia
+::: domanda Punto di massima precisione della retta
 Perché la fascia della media è più stretta sopra $\bar x$?
 (x) Lì un errore sulla pendenza non sposta la retta. | La retta passa sempre per $(\bar x,\bar y)$ e ruota attorno a quel punto.
 ( ) Lì i residui sono più piccoli. | Il modello suppone la stessa dispersione ovunque.

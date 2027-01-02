@@ -237,7 +237,7 @@ Per ogni $\varepsilon$ infiniti termini distano da $L$ meno di $\varepsilon$. Al
 ( ) La successione è costante. | Gli altri termini sono liberi.
 :::
 
-::: domanda Convergenza delle successioni monotone
+::: domanda Successione crescente e limitata
 Una successione cresce e resta sotto $10$. Che cosa si può affermare?
 ( ) Tende a $10$. | $10$ è un tetto, e potrebbe essercene uno più basso.
 ( ) Niente, senza la formula. | Crescente e limitata basta per l'esistenza.

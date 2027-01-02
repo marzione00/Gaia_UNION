@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Centoventi giorni di temperatura ¦ A hundred and twenty days of temperature
+::: problema Incertezza di una media con dati dipendenti ¦ Uncertainty of a mean with dependent data
 Per quattro mesi si registra ogni giorno di quanto la temperatura si scosta dalla media del periodo. Con centoventi dati l'errore standard della media dovrebbe essere piccolo, $\tfrac s{\sqrt{120}}$. Ma dopo un giorno caldo ne viene quasi sempre un altro caldo. Quei centoventi numeri contengono davvero centoventi informazioni?
 @ For four months the deviation of the temperature from the mean of the period is recorded every day. With a hundred and twenty data the standard error of the mean should be small, $\tfrac s{\sqrt{120}}$. But after a warm day there almost always comes another warm one. Do those hundred and twenty numbers really contain a hundred and twenty pieces of information?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ In a hall the sound can only fall. A series can have negative memory: after a high value comes a low one, as in a warehouse that overcorrects its stock.
 
 # esperimento
-::: previsione Quanto valgono centoventi dati ¦ What a hundred and twenty data are worth
+::: previsione Numero effettivo di osservazioni ¦ Effective number of observations
 Ogni giorno conserva l'$80\%$ dello scostamento del giorno prima, più una scossa nuova. Per stimare la media, i centoventi giorni valgono quanto
 @ Every day keeps $80\%$ of the deviation of the day before, plus a new shock. To estimate the mean, the hundred and twenty days are worth as much as
 ( ) $120$ dati indipendenti
@@ -86,7 +86,7 @@ $\varphi$ si stima con la [retta](unit:regressione-1) di ogni valore sul precede
 @ | falls very slowly, almost in a straight line | wanders, or has a trend | switch to differences |
 | picchi ogni $12$ | stagione rimasta | toglierla |
 @ | peaks every $12$ | season left over | remove it |
-::: approfondimento Un pendolo e dei ragazzi con le cerbottane ¦ A pendulum and boys with pea-shooters
+::: approfondimento Yule e le macchie solari ¦ Yule and sunspots
 Le macchie solari aumentano e diminuiscono ogni undici anni circa, senza mai ripetersi esattamente. Fino al $1927$ si cercavano onde perfette nascoste nel rumore. George Udny Yule propose un'altra immagine. Pensate a un pendolo in una stanza, disse, e a dei ragazzi che gli tirano piselli da ogni parte: continua a oscillare con il proprio ritmo, e ogni colpo ne cambia per sempre l'ampiezza e il momento. Il disturbo fa parte del moto, invece di essere sovrapposto. Per descriverlo scrisse ogni valore in funzione dei due precedenti più una scossa. Erano nate le autoregressioni.
 @ Sunspots increase and decrease every eleven years or so, without ever repeating exactly. Until $1927$ people looked for perfect waves hidden in the noise. George Udny Yule proposed another image. Think of a pendulum in a room, he said, and of boys pelting it with peas from every side: it goes on swinging with its own rhythm, and every hit changes for ever its amplitude and its timing. The disturbance is part of the motion, instead of being superimposed. To describe it he wrote every value as a function of the two previous ones plus a shock. Autoregressions were born.
 :::
@@ -103,7 +103,7 @@ Per $n$ grande e $\rho_h=\varphi^h$ la parentesi tende a $1+\tfrac{2\varphi}{1-\
 @ **The walk moves away.** With $\varphi=1$ and $x_0=0$, $x_t=\varepsilon_1+\dots+\varepsilon_t$: variance $t\sigma^2$, typical deviation $\sigma\sqrt t$. A different variance at every instant: the series is not stationary. $\square$
 
 # esempi
-::: esempio Un'autocorrelazione a mano ¦ An autocorrelation by hand
+::: esempio Calcolo di un correlogramma ¦ Computation of a correlogram
 Per la serie $1,3,5,3,1,3,5,3$ calcolare $r_1$, $r_2$ e $r_4$.
 @ For the series $1,3,5,3,1,3,5,3$ calculate $r_1$, $r_2$ and $r_4$.
 **Gli scarti.** La media è $3$: $-2,0,2,0,-2,0,2,0$. Somma dei quadrati $16$.
@@ -115,7 +115,7 @@ Per la serie $1,3,5,3,1,3,5,3$ calcolare $r_1$, $r_2$ e $r_4$.
 **Ritardo quattro.** $4+0+4+0=8$: $r_4=0{,}5$. Con un ciclo perfetto ci si aspetterebbe $1$; mancano quattro prodotti su otto, perché la somma perde i termini oltre il bordo.
 @ **Lag four.** $4+0+4+0=8$: $r_4=0.5$. With a perfect cycle we would expect $1$; four products out of eight are missing, because the sum loses the terms beyond the edge.
 :::
-::: esempio La media con la sua vera incertezza ¦ The mean with its true uncertainty
+::: esempio Errore standard corretto per la memoria ¦ Standard error corrected for memory
 I centoventi scostamenti hanno media $0{,}4$ gradi, deviazione $1{,}7$ e $\varphi=0{,}8$. Il periodo è stato più caldo del solito?
 @ The hundred and twenty deviations have mean $0.4$ degrees, standard deviation $1.7$ and $\varphi=0.8$. Was the period warmer than usual?
 **Ingenuo.** Errore $\tfrac{1{,}7}{\sqrt{120}}\approx 0{,}155$: $0{,}4$ dista $2{,}6$ errori, e il risultato sembra netto.
@@ -125,7 +125,7 @@ I centoventi scostamenti hanno media $0{,}4$ gradi, deviazione $1{,}7$ e $\varph
 **La lettura.** Un paio di settimane calde bastano a spostare la media di così poco.
 @ **The reading.** A couple of warm weeks are enough to move the mean by so little.
 :::
-::: esempio Quanto è incerta una memoria ¦ How uncertain a memory is
+::: esempio Incertezza del coefficiente autoregressivo ¦ Uncertainty of the autoregressive coefficient
 In cento scostamenti $\sum x_tx_{t-1}=36$ e $\sum x_{t-1}^2=48$. Stimare $\varphi$ con il suo errore, circa $\sqrt{\tfrac{1-\varphi^2}n}$, e il tempo in cui un'eco si dimezza.
 @ In a hundred deviations $\sum x_tx_{t-1}=36$ and $\sum x_{t-1}^2=48$. Estimate $\varphi$ with its error, about $\sqrt{\tfrac{1-\varphi^2}n}$, and the time in which an echo halves.
 **La stima.** $\hat\varphi=\tfrac{36}{48}=0{,}75$, con errore $\sqrt{\tfrac{0{,}4375}{100}}\approx 0{,}066$: fra $0{,}62$ e $0{,}88$.
@@ -164,21 +164,21 @@ La correzione riporta la riuscita vicino a quella promessa. Resta un po' sotto, 
 @ The correction brings the success rate back close to the promised one. It stays slightly below, because with thirteen equivalent data the estimated memory is uncertain too.
 
 # errori
-::: errore Contare le righe del foglio ¦ Counting the rows of the sheet
+::: errore Numerosità apparente di misure fitte ¦ Apparent sample size of dense measurements
 Misurando la temperatura ogni secondo si hanno $86\,400$ dati al giorno e pochissime informazioni in più che misurandola ogni ora. Conta quanto tempo è passato, rispetto alla durata della memoria.
 @ Measuring the temperature every second we have $86\,400$ data a day and very little more information than measuring it every hour. What counts is how much time has passed, compared with the length of the memory.
 :::
-::: errore Fidarsi dei residui di una regressione nel tempo ¦ Trusting the residuals of a regression in time
+::: errore Regressione con residui autocorrelati ¦ Regression with autocorrelated residuals
 Se i residui hanno memoria positiva, gli errori standard della regressione sono troppo piccoli. Il controllo è rapido: si calcola $r_1$ dei residui.
 @ If the residuals have positive memory, the standard errors of the regression are too small. The check is quick: we calculate $r_1$ of the residuals.
 :::
-::: errore Interpretare ogni barra fuori dalla fascia ¦ Interpreting every bar outside the band
+::: errore Ritardi significativi per caso ¦ Lags significant by chance
 Con venti ritardi e puro rumore, una barra supera la fascia in media. È il problema dei [molti test](unit:test-di-ipotesi-4): si guarda la forma d'insieme.
 @ With twenty lags and pure noise, one bar exceeds the band on average. It is the problem of [many tests](unit:test-di-ipotesi-4): we look at the overall shape.
 :::
 
 # esercizi
-::: esercizio Dati equivalenti ¦ Equivalent data [base]
+::: esercizio Osservazioni indipendenti equivalenti ¦ Equivalent independent observations [base]
 Una serie di $400$ valori ha $\varphi=0{,}6$. Quanti dati indipendenti vale per stimare la media? E con $\varphi=-0{,}6$? Come si spiega il secondo risultato?
 @ A series of $400$ values has $\varphi=0.6$. How many independent data is it worth for estimating the mean? And with $\varphi=-0.6$? How is the second result explained?
 >>> soluzione
@@ -191,7 +191,7 @@ Una serie di $400$ valori ha $\varphi=0{,}6$. Quanti dati indipendenti vale per 
 **Il motivo.** Ogni valore alto è seguito da uno basso che lo compensa, e la media si stabilizza più in fretta.
 @ **The reason.** Every high value is followed by a low one that compensates for it, and the mean settles faster.
 :::
-::: esercizio Domani e dopodomani ¦ Tomorrow and the day after [base]
+::: esercizio Previsioni a uno e due passi ¦ One- and two-step forecasts [base]
 Lo scostamento della temperatura ha $\varphi=0{,}7$. Oggi è $+6$ gradi. Quale scostamento ci si aspetta domani, fra tre giorni e fra dieci?
 @ The deviation of the temperature has $\varphi=0.7$. Today it is $+6$ degrees. What deviation do we expect tomorrow, in three days and in ten?
 >>> soluzione
@@ -201,7 +201,7 @@ Lo scostamento della temperatura ha $\varphi=0{,}7$. Oggi è $+6$ gradi. Quale s
 **La lettura.** Fra dieci giorni la temperatura di oggi ha smesso di essere un'informazione.
 @ **The reading.** In ten days today's temperature has stopped being information.
 :::
-::: esercizio Il tempo di dimezzamento ¦ The half-life [medio]
+::: esercizio Tempo di dimezzamento di una scossa ¦ Half-life of a shock [medio]
 Dopo quanti passi l'eco di una scossa si dimezza? Trova la formula e calcolala per $\varphi=0{,}5;\ 0{,}8;\ 0{,}95;\ 0{,}99$.
 @ After how many steps does the echo of a shock halve? Find the formula and calculate it for $\varphi=0.5;\ 0.8;\ 0.95;\ 0.99$.
 >>> soluzione
@@ -214,7 +214,7 @@ Dopo quanti passi l'eco di una scossa si dimezza? Trova la formula e calcolala p
 **La lettura.** Fra $0{,}95$ e $0{,}99$ i numeri sembrano vicini, e la memoria è cinque volte più lunga.
 @ **The reading.** Between $0.95$ and $0.99$ the numbers seem close, and the memory is five times longer.
 :::
-::: esercizio Riconoscere una passeggiata ¦ Recognising a walk [medio]
+::: esercizio Diagnosi di una passeggiata casuale ¦ Diagnosis of a random walk [medio]
 Di una serie $x_t$ il correlogramma scende lentissimo. Quello delle differenze $x_t-x_{t-1}$ è tutto entro la fascia. Che modello suggeriscono? Quale previsione dà per domani? E se le differenze avessero media $0{,}2$?
 @ Of a series $x_t$ the correlogram falls very slowly. That of the differences $x_t-x_{t-1}$ is all within the band. What model do they suggest? What prediction does it give for tomorrow? And if the differences had mean $0.2$?
 >>> soluzione
@@ -227,7 +227,7 @@ Di una serie $x_t$ il correlogramma scende lentissimo. Quello delle differenze $
 **Con media $0{,}2$.** Una passeggiata con deriva: oggi più $0{,}2$, e più $0{,}2h$ fra $h$ giorni.
 @ **With mean $0.2$.** A walk with drift: today plus $0.2$, and plus $0.2h$ in $h$ days.
 :::
-::: esercizio Una memoria di un passo solo ¦ A memory of a single step [avanzato]
+::: esercizio Modello a media mobile di ordine uno ¦ Moving-average model of order one [avanzato]
 Sia $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calcola varianza e autocorrelazioni. Qual è il massimo di $r_1$? Come si distingue nel correlogramma da un'autoregressione?
 @ Let $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calculate the variance and the autocorrelations. What is the maximum of $r_1$? How is it distinguished in the correlogram from an autoregression?
 >>> soluzione
@@ -245,7 +245,7 @@ Sia $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calcola varianza e autocorrel
 :::
 
 # domande
-::: domanda Dati sempre più fitti ¦ Ever denser data
+::: domanda Frequenza di campionamento e informazione ¦ Sampling frequency and information
 Si passa da una misura al giorno a una all'ora, per lo stesso mese. Che cosa succede all'incertezza sulla media del mese?
 @ We go from one measurement a day to one an hour, for the same month. What happens to the uncertainty about the mean of the month?
 ( ) Aumenta. | Informazione in più, anche poca, può soltanto aiutare.
@@ -255,7 +255,7 @@ Si passa da una misura al giorno a una all'ora, per lo stesso mese. Che cosa suc
 (x) Diminuisce poco: le misure vicine ripetono quasi la stessa informazione. | La memoria fra un'ora e l'altra è fortissima.
 @ It decreases little: neighbouring measurements repeat almost the same information. | The memory between one hour and the next is very strong.
 :::
-::: domanda Che cosa è stazionario ¦ What is stationary
+::: domanda Riconoscimento della stazionarietà ¦ Recognition of stationarity
 Quale di queste serie è stazionaria?
 @ Which of these series is stationary?
 (x) L'errore giornaliero di un orologio che viene rimesso a punto ogni sera. | Oscilla sempre allo stesso modo attorno allo stesso valore.
@@ -265,7 +265,7 @@ Quale di queste serie è stazionaria?
 ( ) La popolazione di un Paese. | Ha una tendenza.
 @ The population of a country. | It has a trend.
 :::
-::: domanda Una somiglianza a dodici passi ¦ A resemblance at twelve steps
+::: domanda Autocorrelazione stagionale ¦ Seasonal autocorrelation
 Il correlogramma di una serie mensile ha un picco di $0{,}7$ a ritardo $12$ e valori vicini a zero a ritardo $6$. Che cosa indica?
 @ The correlogram of a monthly series has a peak of $0.7$ at lag $12$ and values close to zero at lag $6$. What does it indicate?
 ( ) Una memoria che dura dodici mesi. | Durerebbe anche a sei, e il valore a sei è quasi nullo.

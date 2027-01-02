@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due elenchi con gli stessi numeri
+::: problema Vettore contiguo e lista concatenata
 Dieci milioni di numeri si possono conservare in fila, uno accanto all'altro, oppure in una catena: ogni numero sta dove capita e porta con sé l'indirizzo del successivo. Sommarli richiede in entrambi i casi dieci milioni di passi. Su una macchina di prova il primo elenco costa $0{,}6$ nanosecondi per numero, il secondo $162$. Un conteggio delle operazioni li dichiarerebbe uguali. Che cosa bisogna contare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Trovare un numero fra un miliardo
+::: previsione Ricerca in un archivio su disco
 Un miliardo di numeri ordinati sta su un disco, in blocchi da $512$ numeri. Dimezzando ogni volta l'intervallo servono circa trenta confronti. Con un indice in cui ogni blocco contiene $512$ cartelli, quanti blocchi si leggono?
 ( ) $30$, uno per confronto.
 (x) $4$
@@ -78,7 +78,7 @@ $$\parte{d}{\tfrac NM\;\text{corse}}\;\to\;\parte{m}{\min}\big(\parte{t}{2,1,3}\
 
 In un passaggio si fondono circa $M/B$ corse insieme. Con memorie da gigabyte e blocchi da pochi megabyte sono migliaia, e un passaggio basta quasi sempre: i dati si leggono due volte e si scrivono due volte, qualunque sia la loro grandezza.
 
-::: approfondimento Anche la bolletta conta i viaggi
+::: approfondimento Energia dei trasferimenti di memoria
 Spostare un dato costa più energia che usarlo. Secondo una stima molto citata di Mark Horowitz, del 2014, sommare due interi di $32$ bit consuma circa $0{,}1$ picojoule, leggerli dalla cache più vicina qualche decina di volte tanto, leggerli dalla memoria principale migliaia di volte tanto. La gran parte dell'elettricità di un calcolo scientifico, o dell'addestramento di una rete neurale, serve a trasportare numeri. Da qui nascono i circuiti che mettono la memoria sopra il processore, incollata a strati, e quelli che fanno i conti dentro la memoria. Un algoritmo con meno viaggi è più veloce e consuma di meno, e per una volta i due obiettivi vanno d'accordo.
 :::
 
@@ -90,7 +90,7 @@ Spostare un dato costa più energia che usarlo. Secondo una stima molto citata d
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un indice per un miliardo di schede
+::: esempio Indice ad albero per un miliardo di schede
 Le schede sono ordinate per numero su un disco che consegna un blocco qualunque in $0{,}1$ ms. Quanto dura una ricerca dimezzando, e quanto con un indice da $512$ cartelli per blocco?
 
 **Dimezzando.** $\log_2(10^9/512)\approx21$ viaggi: $2{,}1$ ms.
@@ -100,7 +100,7 @@ Le schede sono ordinate per numero su un disco che consegna un blocco qualunque 
 **Al secondo.** Un programma solo passa da $480$ a $5000$ ricerche al secondo, con lo stesso disco.
 :::
 
-::: esempio Ordinare un terabyte con sedici gigabyte
+::: esempio Ordinamento esterno di un terabyte
 Un file da $10^{12}$ byte va ordinato con $16$ GiB di memoria e blocchi da $4$ MiB. Il disco legge e scrive $2$ GB al secondo. Quanto tempo serve?
 
 **Le corse.** $10^{12}/(16\cdot2^{30})\approx58{,}2$: ne servono $59$.
@@ -154,21 +154,21 @@ I viaggi sono esattamente $4N/B$: due letture e due scritture di ogni blocco. Ne
 
 ## Gli errori tipici {#errori}
 
-::: errore Scegliere la struttura contando soltanto le operazioni
+::: errore Scelta basata sul solo numero di operazioni
 Inserire in mezzo a una catena richiede due scritture, in un vettore lo spostamento di metà degli elementi. Per qualche migliaio di elementi il vettore vince lo stesso: sposta byte vicini a miliardi al secondo, mentre la catena paga un viaggio per ogni passo fatto a cercare il punto.
 :::
 
-::: errore Leggere poco per volta
+::: errore Letture piccole e numerose
 Chiedere a un disco un milione di letture da cento byte costa quasi quanto chiederne un milione da quattromila. Se i dati sono vicini si legge un pezzo grande e lo si consuma con calma; le librerie lo fanno da sole, purché si passi da loro.
 :::
 
-::: errore Provare con pochi dati
+::: errore Collaudo con dati troppo piccoli
 Con diecimila elementi tutto sta in cache, e la catena sparsa sembra buona quanto il vettore. Il crollo arriva quando i dati superano la cache, spesso soltanto in servizio. Una prova onesta usa dati della grandezza vera.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tempi a confronto [base]
+::: esercizio Tempi di scansione e di ricerca [base]
 Un vettore si scorre a $0{,}6$ ns per elemento, una catena sparsa a $160$ ns. Quanto durano su $50$ milioni di elementi? Con quanti elementi la catena impiega un secondo?
 >>> soluzione
 **I tempi.** $0{,}03$ secondi e $8$ secondi.
@@ -176,7 +176,7 @@ Un vettore si scorre a $0{,}6$ ns per elemento, una catena sparsa a $160$ ns. Qu
 **Un secondo.** $1/(160\cdot10^{-9})\approx6{,}25$ milioni.
 :::
 
-::: esercizio Quanti piani ha l'indice [base]
+::: esercizio Altezza di un indice [base]
 In un indice ogni blocco ha $99$ cartelli. Quanti viaggi servono, al più, per trovare un elemento fra $10^4$? E fra $10^8$? E fra $10^9$?
 >>> soluzione
 **La regola.** Con $99$ cartelli si sceglie fra $100$ rami: $v$ viaggi distinguono $100^v=10^{2v}$ elementi.
@@ -184,7 +184,7 @@ In un indice ogni blocco ha $99$ cartelli. Quanti viaggi servono, al più, per t
 **I numeri.** $2$, poi $4$, poi $5$.
 :::
 
-::: esercizio Saltare o scorrere [medio]
+::: esercizio Accesso casuale e scansione completa [medio]
 Un disco consegna un blocco qualunque in $0{,}1$ ms e legge in fila $2$ GB al secondo. Di un file da $10$ GB serve una piccola parte, sparsa in blocchi da $4$ kB. Fino a quale frazione dei blocchi conviene saltare, invece di leggere tutto?
 >>> soluzione
 **Tutto.** $10/2=5$ secondi.
@@ -194,7 +194,7 @@ Un disco consegna un blocco qualunque in $0{,}1$ ms e legge in fila $2$ GB al se
 **La soglia.** Il $2\%$. Oltre, leggere tutto e buttare il superfluo è più rapido. Le basi di dati fanno questo conto prima di decidere se usare un indice.
 :::
 
-::: esercizio Quanti passaggi [medio]
+::: esercizio Passaggi di un ordinamento esterno [medio]
 Si ordinano $N=10^{10}$ elementi con una memoria da $M=10^6$ e blocchi da $B=10^4$. Quante corse si formano? Quante se ne fondono insieme? Quanti passaggi di fusione servono, e quanti viaggi in tutto?
 >>> soluzione
 **Le corse.** $10^{10}/10^6=10^4$.
@@ -206,7 +206,7 @@ Si ordinano $N=10^{10}$ elementi con una memoria da $M=10^6$ e blocchi da $B=10^
 **I viaggi.** Ogni giro legge e scrive tutto, $2\cdot10^6$ blocchi; con la formazione delle corse sono quattro giri: $8\cdot10^6$. Con una memoria appena più grande i passaggi scenderebbero a due.
 :::
 
-::: esercizio Una catena che va in fila [avanzato]
+::: esercizio Riordino di una lista concatenata [avanzato]
 Una catena di $N$ elementi è sparsa a caso. La si vuole riscrivere in modo che elementi consecutivi stiano vicini, con molti meno di $N$ viaggi. Supponi che ogni elemento conosca già la propria posizione $p$ nella catena. Come si fa, e quanto costa? Perché trovare $p$ è la parte difficile?
 >>> soluzione
 **Con le posizioni note.** Si ordinano gli elementi secondo $p$, a corse e fusioni: circa $\tfrac{4N}B$ viaggi quando basta un passaggio. Poi si scorre in fila.
@@ -218,21 +218,21 @@ Una catena di $N$ elementi è sparsa a caso. La si vuole riscrivere in modo che 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si conta
+::: domanda Costo nel modello a due livelli
 Nel modello a due piani, due algoritmi fanno rispettivamente $10^9$ confronti con $10^3$ blocchi letti e $10^6$ confronti con $10^6$ blocchi letti. Quale costa meno?
 ( ) Sono pari. | Differiscono di mille volte nella quantità che il modello misura.
 ( ) Il secondo, con mille volte meno confronti. | I confronti in memoria interna sono gratuiti nel modello.
 (x) Il primo. | Contano i blocchi. Su un disco sono $0{,}1$ secondi contro $100$, e il miliardo di confronti aggiunge qualche secondo.
 :::
 
-::: domanda Perché un indice con tanti rami
+::: domanda Grado elevato dei nodi di un indice
 Perché ogni nodo di un indice su disco ha centinaia di rami, quando due basterebbero?
 ( ) Per occupare meno posto. | Lo spazio è simile; cambia l'altezza.
 (x) Perché un blocco si paga intero, e conviene riempirlo di cartelli. | Ogni viaggio esclude così una frazione molto più grande dei dati.
 ( ) Per fare meno confronti. | I confronti restano circa $\log_2N$.
 :::
 
-::: domanda Fondere con poca memoria
+::: domanda Memoria minima per una fusione
 Per fondere $50$ corse ordinate, quanta memoria serve al minimo?
 (x) Un blocco per corsa, più uno per l'uscita. | Basta conoscere la testa di ciascuna.
 ( ) Abbastanza per la corsa più lunga. | La lunghezza delle corse è irrilevante: si caricano a pezzi.

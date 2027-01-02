@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il ristorante di sempre
+::: problema Esplorazione di alternative ignote
 In una città nuova hai mangiato bene al primo ristorante. Domani torni lì, o ne provi un altro? Se torni sempre, forse ti perdi il migliore della città, che sta dietro l'angolo. Se provi sempre, quando mangerai finalmente bene? Hai cento sere davanti a te.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sempre la migliore finora
+::: previsione Strategia avida su tre leve
 Tre leve pagano con probabilità $0{,}3$, $0{,}5$ e $0{,}6$. Una persona prova ognuna una volta, e poi tira sempre quella con la media più alta fino a quel momento. In quante partite su cento, dopo $500$ tiri, sta ancora tirando una leva peggiore?
 ( ) Quasi nessuna: con $500$ tiri le medie sono precise.
 ( ) Circa dieci.
@@ -90,7 +90,7 @@ Con una quota fissa di mosse a caso il rimpianto cresce in proporzione al tempo.
 
 Sulle prime centinaia di tiri le costanti contano più della forma: qui la strategia del margine perde più di quella a caso. Il suo vantaggio arriva con il tempo.
 
-::: approfondimento Una prova clinica che cambia strada
+::: approfondimento Campionamento di Thompson e sperimentazione clinica
 L'ultima strategia è la più antica: la propose William Thompson nel $1933$ pensando ai malati. In una prova con due cure si assegna di solito metà dei pazienti a ciascuna fino alla fine. Se a metà strada una cura sembra migliore, continuare a dare l'altra a metà dei malati ha un costo umano. Estraendo secondo le credenze, sempre più pazienti ricevono la cura che si sta rivelando migliore. Il metodo rimase quasi ignorato per settant'anni. Oggi si usa nelle prove cliniche adattive, e molto di più nella scelta dei titoli e delle immagini che i siti mostrano.
 :::
 
@@ -106,7 +106,7 @@ L'ultima strategia è la più antica: la propose William Thompson nel $1933$ pen
 
 ## Esempi svolti {#esempi}
 
-::: esempio Aggiornare una media
+::: esempio Aggiornamento incrementale della media
 Una leva ha dato in media $0{,}40$ in $9$ tiri. Il decimo dà $1$. Quanto vale la media nuova? E se si usasse un passo fisso di $0{,}1$, dopo un milione di tiri?
 
 **La media.** $0{,}40+\tfrac1{10}(1-0{,}40)=0{,}46$.
@@ -116,7 +116,7 @@ Una leva ha dato in media $0{,}40$ in $9$ tiri. Il decimo dà $1$. Quanto vale l
 **La lettura.** Se il mondo è fermo conviene la media, se si muove conviene dimenticare.
 :::
 
-::: esempio Chi può sorprendere
+::: esempio Limite superiore di confidenza
 Dopo $100$ tiri la leva A ha media $0{,}60$ in $80$ tiri, la leva B $0{,}45$ in $20$. Quale si tira con il margine $\sqrt{\tfrac{2\ln t}{n}}$?
 
 **I margini.** $2\ln100=9{,}21$. Per A $\sqrt{\tfrac{9{,}21}{80}}\approx 0{,}34$, per B $\sqrt{\tfrac{9{,}21}{20}}\approx 0{,}68$.
@@ -126,7 +126,7 @@ Dopo $100$ tiri la leva A ha media $0{,}60$ in $80$ tiri, la leva B $0{,}45$ in 
 **La lettura.** B ha la media più bassa e viene scelta perché se ne sa poco. Se delude ancora, il margine si stringe e non verrà più scelta tanto spesso.
 :::
 
-::: esempio Il prezzo del caso
+::: esempio Costo dell'esplorazione casuale
 Con le leve $0{,}3$, $0{,}5$, $0{,}6$ e $\varepsilon=0{,}1$, quanto si perde a ogni tiro anche dopo aver capito tutto? E in $10\,000$ tiri?
 
 **La perdita media di una mossa a caso.** $\tfrac{0{,}3+0{,}1+0}3\approx 0{,}133$.
@@ -177,21 +177,21 @@ Per ogni strategia: rimpianto medio, mediano, e quello superato una volta su ven
 
 ## Gli errori tipici {#errori}
 
-::: errore Giudicare una scelta dal risultato di una volta
+::: errore Valutazione di una scelta dal singolo esito
 Tirare la leva migliore può dare zero, e tirare la peggiore un premio. Con premi incerti una buona decisione può andare male: si giudica la strategia su molte partite.
 :::
 
-::: errore Credere ai numeri di ciò che si prova poco
+::: errore Stime fondate su poche prove
 Una media di $0{,}2$ su cinque tiri dice pochissimo. Confrontarla con una media di $0{,}5$ su cinquecento, come se valessero uguale, è il modo in cui si resta bloccati.
 :::
 
-::: errore Sperimentare su persone senza dirlo
+::: errore Sperimentazione senza consenso
 Scegliere quale titolo mostrare è innocuo. Scegliere quale prezzo, quale notizia o quale cura dare a una persona per vedere che cosa succede è un esperimento su di lei: servono regole, consenso, e un limite a ciò che si può provare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Conti di leve [base]
+::: esercizio Medie e scelta avida [base]
 In dieci tiri hai avuto: leva A, premi $1,0,1$; leva B, premi $0,0,1,1,0$; leva C, premi $1,1$. Quali sono le medie? Quale sceglie la strategia della migliore finora? Se i valori veri sono $0{,}4$, $0{,}7$, $0{,}5$, quanto rimpianto hai accumulato?
 >>> soluzione
 **Le medie.** $\tfrac23$, $\tfrac25$, $1$. Si sceglie C.
@@ -199,7 +199,7 @@ In dieci tiri hai avuto: leva A, premi $1,0,1$; leva B, premi $0,0,1,1,0$; leva 
 **Il rimpianto.** $3\cdot0{,}3+5\cdot0+2\cdot0{,}2=1{,}3$: i premi ottenuti non c'entrano, contano le leve scelte.
 :::
 
-::: esercizio Una mossa a caso [base]
+::: esercizio Probabilità di scegliere ogni leva [base]
 Con quattro leve e $\varepsilon=0{,}2$, con quale probabilità si tira la leva che sembra migliore? E ognuna delle altre?
 >>> soluzione
 **La migliore.** $0{,}8+\tfrac{0{,}2}4=0{,}85$. **Le altre.** $0{,}05$ ciascuna.
@@ -207,7 +207,7 @@ Con quattro leve e $\varepsilon=0{,}2$, con quale probabilità si tira la leva c
 **Controllo.** $0{,}85+3\cdot0{,}05=1$.
 :::
 
-::: esercizio Quando conviene provare [medio]
+::: esercizio Valore di una prova esplorativa [medio]
 Conosci una leva sicura che paga $0{,}6$. Una seconda, mai provata, vale $0{,}9$ con probabilità $0{,}3$ e $0{,}2$ con probabilità $0{,}7$; un solo tiro basta a sapere quale. Con $N$ tiri a disposizione, da quale $N$ conviene provarla?
 >>> soluzione
 **Senza provare.** $0{,}6N$.
@@ -217,7 +217,7 @@ Conosci una leva sicura che paga $0{,}6$. Una seconda, mai provata, vale $0{,}9$
 **Il confronto.** $0{,}41+0{,}69(N-1)>0{,}6N$ dà $0{,}09N>0{,}28$, cioè $N\ge4$. Con poco tempo davanti si sfrutta, con molto si esplora.
 :::
 
-::: esercizio Credenze che si stringono [medio]
+::: esercizio Aggiornamento di una distribuzione beta [medio]
 Le credenze su una leva sono una distribuzione $\text{Beta}(1+s,1+f)$, con $s$ successi e $f$ insuccessi. Trova media e deviazione per $s=3,f=1$ e per $s=30,f=10$. Quale delle due leve estrarrà più spesso un valore sopra $0{,}8$?
 >>> soluzione
 **Le medie.** $\tfrac46\approx 0{,}667$ e $\tfrac{31}{42}\approx 0{,}738$.
@@ -227,7 +227,7 @@ Le credenze su una leva sono una distribuzione $\text{Beta}(1+s,1+f)$, con $s$ s
 **Sopra $0{,}8$.** Per la prima $0{,}8$ sta a $0{,}75$ deviazioni, per la seconda a $0{,}93$: la prima lo supera un po' più spesso, pur avendo una media più bassa. È l'incertezza che la fa provare.
 :::
 
-::: esercizio Prima esplorare, poi decidere [avanzato]
+::: esercizio Strategia di esplorazione e poi sfruttamento [avanzato]
 Due leve hanno valori che differiscono di $\Delta$. Provi ognuna $m$ volte, poi tiri sempre quella con la media più alta fino a $T$. Usando che si sceglie la sbagliata con probabilità al massimo $e^{-m\Delta^2}$, scrivi un limite per il rimpianto e trova l'$m$ che lo rende minimo. Che cosa serve sapere in anticipo?
 >>> soluzione
 **Il limite.** $R\le m\Delta+T\Delta\,e^{-m\Delta^2}$: il prezzo di provare più quello di sbagliare.
@@ -239,21 +239,21 @@ Due leve hanno valori che differiscono di $\Delta$. Provi ognuna $m$ volte, poi 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa manca, rispetto alle etichette
+::: domanda Informazione parziale del premio
 In che cosa una conseguenza dà meno informazione di un'etichetta?
 (x) Riguarda solo la mossa fatta. | Un'etichetta dice qual era la risposta giusta; un premio dice quanto è valsa quella data.
 ( ) Arriva in ritardo. | Con le leve arriva subito, e il problema resta.
 ( ) È sempre rumorosa. | Può essere esatta; anche le etichette possono essere sbagliate.
 :::
 
-::: domanda Più tempo davanti
+::: domanda Orizzonte temporale ed esplorazione
 Come cambia la quantità di esplorazione conveniente se il numero dei tiri raddoppia?
 ( ) Raddoppia. | Dopo un po' si sa abbastanza, e continuare allo stesso ritmo è uno spreco.
 (x) Cresce, molto meno del doppio. | Le strategie buone esplorano in proporzione al logaritmo del tempo.
 ( ) Resta uguale. | Una scoperta si può sfruttare più a lungo, e vale di più.
 :::
 
-::: domanda La leva abbandonata
+::: domanda Abbandono prematuro di un'alternativa
 Una leva è stata tirata due volte senza premi, e da allora mai più. La sua media è zero. Che cosa ne sai?
 (x) Poco: valori medi sono ancora del tutto possibili. | Le credenze dopo due insuccessi hanno media $\tfrac14$ e sono molto larghe.
 ( ) Nulla. | Un valore altissimo è diventato meno credibile.

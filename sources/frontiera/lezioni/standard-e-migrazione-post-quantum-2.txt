@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Confronto fra serrature diverse ¦ Comparison between different locks
+::: problema Confronto fra cifrari diversi ¦ Comparison between different ciphers
 ML-KEM esiste in tre taglie, $512$, $768$ e $1024$. AES in tre, $128$, $192$ e $256$. RSA ne ha una da $2048$, che vale quanto AES con $112$. I numeri misurano cose diverse: incognite, bit di chiave, cifre di un prodotto. Un amministratore deve sceglierne uno per ciascun sistema, e deve giustificarlo. Con quale metro si confrontano?
 @ ML-KEM exists in three sizes, $512$, $768$ and $1024$. AES in three, $128$, $192$ and $256$. RSA has one of $2048$, which is worth as much as AES with $112$. The numbers measure different things: unknowns, bits of key, digits of a product. An administrator must choose one for each system, and must justify it. With which yardstick are they compared?
 :::
@@ -108,7 +108,7 @@ I numeri quantistici sono quelli di un'analisi del $2020$; il bando originale de
 4. Tutti gli anelli della catena devono avere categoria simile: vale quella del più debole.
 @ 4. All the links of the chain must have a similar category: what counts is the weakest one's.
 :::
-::: approfondimento Una porta quantistica costa cara ¦ A quantum gate is expensive
+::: approfondimento Costo di una porta quantistica ¦ Cost of a quantum gate
 Contare allo stesso modo porte ordinarie e quantistiche è un regalo a chi attacca. Un processore ordinario esegue miliardi di porte al secondo per ciascuna delle sue unità, con una spesa di energia minuscola per ciascuna. Una porta Toffoli protetta da un [codice correttore](unit:correzione-degli-errori-4) occupa migliaia di qubit per qualche microsecondo, dentro un impianto che li raffredda e li sorveglia. Il divario è di molti ordini di grandezza, e si traduce in decine di bit che le tabelle lasciano fuori. Il silenzio è voluto: se un giorno le porte quantistiche diventassero economiche, i livelli resterebbero validi.
 @ Counting ordinary and quantum gates in the same way is a gift to the attacker. An ordinary processor performs billions of gates per second for each of its units, at a tiny expense of energy for each. A Toffoli gate protected by a [correcting code](unit:correzione-degli-errori-4) occupies thousands of qubits for a few microseconds, inside a plant that cools and watches over them. The gap is many orders of magnitude, and translates into tens of bits that the tables leave out. The silence is deliberate: if one day quantum gates became cheap, the levels would remain valid.
 :::
@@ -139,7 +139,7 @@ Se una porta durasse un nanosecondo, come cambierebbe il conto?
 **Le macchine.** $2^{157-2\cdot58{,}13}=2^{40{,}7}$: quasi duemila miliardi. La velocità entra al quadrato, e il numero resta fuori portata.
 @ **The machines.** $2^{157-2\cdot58.13}=2^{40.7}$: almost two thousand billion. The speed enters squared, and the number stays out of reach.
 :::
-::: esempio Anello più debole ¦ The weakest link
+::: esempio Sicurezza dell'anello più debole ¦ Security of the weakest link
 Un servizio usa ML-KEM-1024 per scambiare la chiave, AES-128 per cifrare e firma con ECDSA a $256$ bit. Qual è il suo livello?
 @ A service uses ML-KEM-1024 to exchange the key, AES-128 to encrypt and signs with $256$-bit ECDSA. What is its level?
 **Contro macchine ordinarie.** $128$ bit, per AES e per la firma: la categoria $5$ dello scambio è sprecata.

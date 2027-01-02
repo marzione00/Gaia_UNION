@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The median of the salaries
+::: problema Median of a very large set
 A statistics office has the incomes of thirty million people and wants the **median**: the value that leaves half of them below and half above. Sorting everything costs more than seven hundred million comparisons, and of the complete order a single element is of interest. Can the middle one be found without lining up the others?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The first in line
+::: previsione Worst case of the first element as pivot
 The **first** element is always chosen as pivot. On which row of a thousand numbers is the method slowest?
 ( ) On a row shuffled at random.
 (x) On a row already in order.
@@ -77,7 +77,7 @@ If the keys are integers from $0$ to $b-1$, we count how many times each appears
 Which method changes most from one arrangement to another? Which is insensitive to everything? Why does counting sort have zero comparisons?
 :::
 
-::: approfondimento A sixpenny bet
+::: approfondimento Tony Hoare and quicksort
 In $1959$ Tony Hoare, twenty-five years old, was in Moscow to study machine translation from Russian. The dictionary was on a magnetic tape, in alphabetical order: before looking up the words of a sentence it paid to put them in order, to read the tape only once. He thought of insertion, found it slow, and invented the division around a pivot. Back in England he was asked to program another method, already known. He said he knew a faster one, and his boss bet sixpence that he was wrong. Hoare won. A clear way of writing it was missing, however, until a course on the new language Algol made him discover that a procedure can call itself: he published the algorithm in a few lines in $1961$. He is the same Hoare of the triples on correct programs.
 :::
 
@@ -95,7 +95,7 @@ where we wrote $n-\delta=(n+1)-(\delta+1)$. Rearranging, $C_n=2(n+1)H_n-4n$. $\s
 
 ## Worked examples {#esempi}
 
-::: esempio The median of nine numbers
+::: esempio Selection of the median of nine numbers
 Find the fifth in size among $7,2,9,4,1,8,3,6,5$ always taking the first as pivot.
 
 **Pivot $7$.** Smaller: $2,4,1,3,6,5$, six. $7$ is seventh: we look for the fifth among the smaller. Eight comparisons.
@@ -105,7 +105,7 @@ Find the fifth in size among $7,2,9,4,1,8,3,6,5$ always taking the first as pivo
 **Pivot $4$.** Smaller: $3$; it is second. The first among $6,5$ remains. Three comparisons, then one: $5$. $17$ in all, and $1,3$ stayed where they were, without order.
 :::
 
-::: esempio Sorting postal codes
+::: esempio Sorting of postal codes
 A million letters with five-digit codes. How many steps by digits? How many comparisons with a method by comparisons?
 
 **One digit at a time.** $b=10$, $d=5$: five passes of a million, about $5\cdot10^6$ steps.
@@ -173,21 +173,21 @@ With the first as pivot a sorted row costs a hundred times a random row. With a 
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting equal values
+::: errore Partition with equal values
 If all the elements are equal and the partition sends them all to one side, the cost is quadratic. We divide into **three**: smaller, equal, larger. The equal ones are already in place.
 :::
 
-::: errore Sorting by digits from the most important
+::: errore Reversed order of the digits
 Starting from the first digit and continuing with passes over the whole row, the second pass undoes the work of the first. We start from the least important, with a stable method.
 :::
 
-::: errore Counting huge keys
+::: errore Counting over too wide a range
 Counting has a term $b$. To sort ten numbers between $0$ and a billion a billion counters would be needed. It pays when $b$ is at most of the order of $n$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A partition [base]
+::: esercizio Trace of a partition [base]
 Divide $6,2,8,5,9,1$ around $6$. How many comparisons? In what place does $6$ end up? Which pairs will never be compared again?
 >>> soluzione
 **The groups.** Smaller $2,5,1$; larger $8,9$. Five comparisons. $6$ is in fourth place.
@@ -195,7 +195,7 @@ Divide $6,2,8,5,9,1$ around $6$. How many comparisons? In what place does $6$ en
 **The pairs.** Every smaller with every larger: $3\cdot2=6$ pairs, plus all those with $6$, already compared.
 :::
 
-::: esercizio Counting to sort [base]
+::: esercizio Counting sort step by step [base]
 Sort $2,0,2,1,0,2,1$ by counting. Write the counts, the place where every group begins, and the result.
 >>> soluzione
 **The counts.** Two zeros, two ones, three twos.
@@ -203,7 +203,7 @@ Sort $2,0,2,1,0,2,1$ by counting. Write the counts, the place where every group 
 **The starts.** $0$, $2$, $4$: every start is the sum of the previous counts. Result $0,0,1,1,2,2,2$, with $7+3$ steps.
 :::
 
-::: esercizio Three passes [medio]
+::: esercizio Radix sort in three passes [medio]
 Sort by digits $329,457,657,839,436,720,355$, starting from the units. Write the row after every pass. At what point is stability decisive?
 >>> soluzione
 **Units.** $720,355,436,457,657,329,839$.
@@ -213,7 +213,7 @@ Sort by digits $329,457,657,839,436,720,355$, starting from the units. Write the
 **Hundreds.** $329,355,436,457,657,720,839$. $329$ and $355$ have the same hundreds digit: they stay in the order of the tens because the last pass is stable.
 :::
 
-::: esercizio Two unlucky pivots [medio]
+::: esercizio Unbalanced partitions in constant ratio [medio]
 If every partition always divides in the ratio $\tfrac1{10}$ and $\tfrac9{10}$, how many levels does the tree of divisions have, about, for $n=10^6$? How many comparisons in all, at most? What does it say about the need to choose the pivot well?
 >>> soluzione
 **The levels.** The longest branch has $n(\tfrac9{10})^p=1$: $p=\tfrac{\ln10^6}{\ln(10/9)}\approx131$.
@@ -223,7 +223,7 @@ If every partition always divides in the ratio $\tfrac1{10}$ and $\tfrac9{10}$, 
 **What it says.** Even very unbalanced divisions give a number of levels proportional to the logarithm. To ruin everything very bad pivots are needed **almost always**, and chance makes it unlikely.
 :::
 
-::: esercizio The median in linear time [avanzato]
+::: esercizio Expected time of randomised selection [avanzato]
 Call **good** a pivot that leaves in every stretch at most $\tfrac34$ of the elements. With what probability is a random pivot good? Prove that the search for the $k$-th makes on average at most $8n$ comparisons.
 >>> soluzione
 **The probability.** Good are those in the central half in size: about $\tfrac12$, and never less, counting the ends properly.
@@ -235,21 +235,21 @@ Call **good** a pivot that leaves in every stretch at most $\tfrac34$ of the ele
 
 ## Did you get it? {#domande}
 
-::: domanda What is known after a partition
+::: domanda Guarantee provided by a partition
 After the first partition, what is certain?
 (x) The pivot is in its final place. | On the left there are exactly the smaller elements.
 ( ) The two stretches are sorted. | Inside them the order is arbitrary.
 ( ) The two stretches have the same length. | It depends on the pivot chosen.
 :::
 
-::: domanda What chance is for
+::: domanda Advantage of the random pivot choice
 Choosing the pivot at random, what is obtained?
 (x) The average cost is the same for every initial row. | Bad luck depends on the draws, and the data cannot provoke it.
 ( ) The comparisons go below $\log_2n!$. | That limit holds for the average too.
 ( ) The worst case becomes impossible. | It remains possible, with negligible probability.
 :::
 
-::: domanda When to count
+::: domanda Data suited to counting sort
 Which list is it best to sort by counting?
 (x) The ages of ten million people. | Little more than a hundred possible values.
 ( ) A hundred phone numbers. | The possible values are billions.

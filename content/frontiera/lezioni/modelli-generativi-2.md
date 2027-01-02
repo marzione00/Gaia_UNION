@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due cuochi imitatori
+::: problema Imitazione di una distribuzione bimodale
 Un ristorante serve solo piatti molto dolci e piatti molto salati. Il primo imitatore assaggia tutto e cucina un piatto medio, né dolce né salato. Il secondo rifà alla perfezione un solo piatto dolce, sempre quello. Chi ha imitato meglio il ristorante?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La campana migliore
+::: previsione Verso della divergenza e normale ottimale
 La forma da imitare ha due gobbe uguali, in $-2$ e in $2$, strette. Il modello può essere soltanto **una** campana, di centro e larghezza a scelta. Qual è la migliore?
 ( ) Quella al centro, larga: copre tutte e due.
 ( ) Quella stretta sopra una delle due gobbe.
@@ -82,7 +82,7 @@ Il loro difetto tipico è il **crollo**: il generatore trova pochi esempi che in
 Un generatore si giudica con due domande separate. Quanti dei suoi esempi sembrano veri? Quanti degli esempi veri potrebbe produrre? Un numero solo che le mescola nasconde quale delle due sta fallendo.
 :::
 
-::: approfondimento Un'idea al pub
+::: approfondimento Origine delle reti antagoniste
 Ian Goodfellow raccontò di aver avuto l'idea della gara una sera del $2014$, discutendo con colleghi in un locale di Montréal: tornò a casa, la programmò, e funzionò al primo tentativo. In pochi anni si passò da cifre sgranate a volti indistinguibili da fotografie. Intorno al $2021$ i metodi che partono dal rumore la superarono per varietà e stabilità. La gara resta utile dove serve un solo passo veloce, per esempio per ingrandire un'immagine mentre la si guarda.
 :::
 
@@ -98,7 +98,7 @@ Ian Goodfellow raccontò di aver avuto l'idea della gara una sera del $2014$, di
 
 ## Esempi svolti {#esempi}
 
-::: esempio La campana che copre
+::: esempio Normale di massima verosimiglianza per due mode
 Due gobbe uguali in $\pm2$, larghe $0{,}6$. Quale campana rende massima la verosimiglianza? Con quale probabilità produce un valore fra $-0{,}8$ e $0{,}8$, dove la forma vera quasi manca?
 
 **I parametri.** Media $0$, larghezza $\sqrt{4+0{,}36}\approx 2{,}088$.
@@ -108,7 +108,7 @@ Due gobbe uguali in $\pm2$, larghe $0{,}6$. Quale campana rende massima la veros
 **La lettura.** Quasi un esempio su tre cade dove i veri sono rarissimi. È il prezzo di coprire con uno strumento troppo semplice: con due campane il problema sparirebbe.
 :::
 
-::: esempio Il giudice perfetto
+::: esempio Discriminatore ottimo
 In una certa zona cadono il $6\%$ degli esempi veri e il $2\%$ di quelli generati. Che cosa risponde lì il giudice migliore? In quale verso spinge il generatore?
 
 **La risposta.** $\tfrac{6}{6+2}=0{,}75$: più probabile vero.
@@ -116,7 +116,7 @@ In una certa zona cadono il $6\%$ degli esempi veri e il $2\%$ di quelli generat
 **La spinta.** Il generatore cerca zone in cui il giudice è fiducioso: produrrà di più lì, finché la quota sale al $6\%$ e la risposta scende a $0{,}5$.
 :::
 
-::: esempio Due pagelle
+::: esempio Fedeltà e copertura
 Il generatore $A$ produce volti credibili nel $95\%$ dei casi, e fra i suoi volti si ritrova il $20\%$ dei tipi presenti nella raccolta. Il generatore $B$ ha $70\%$ e $85\%$. Quale scegli per illustrare un articolo? Quale per allenare un sistema di riconoscimento?
 
 **L'articolo.** Serve un'immagine credibile alla volta: $A$.
@@ -153,21 +153,21 @@ Colonne: centro, larghezza, prezzo di chi deve coprire, prezzo di chi può scegl
 
 ## Gli errori tipici {#errori}
 
-::: errore Guardare soltanto gli esempi più belli
+::: errore Valutazione su esempi scelti
 Una vetrina di dieci immagini perfette dice che il generatore **può** produrle. Tace su quante ne ha scartate chi le ha scelte, e su quanto si somiglino le altre mille.
 :::
 
-::: errore Pensare che la divergenza sia una distanza
+::: errore Asimmetria della divergenza
 $D(p\Vert q)$ e $D(q\Vert p)$ sono numeri diversi, qui $0{,}56$ e $1{,}27$ per la stessa coppia di curve. Prima di minimizzare si decide quale dei due errori costa di più.
 :::
 
-::: errore Addestrare un giudice troppo bravo
+::: errore Discriminatore troppo forte
 Se il giudice riconosce tutti i falsi con certezza, la sua risposta è quasi zero ovunque, e il suo gradiente anche: il generatore non sa da che parte migliorare. Si tengono i due alla pari.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Media e larghezza [base]
+::: esercizio Media e varianza di una distribuzione bimodale [base]
 Una forma ha due gobbe strette: il $75\%$ in $0$ e il $25\%$ in $8$. Quale campana la copre meglio? Il suo centro cade in una zona popolata?
 >>> soluzione
 **La media.** $0{,}25\cdot8=2$. **La varianza.** $0{,}75\cdot4+0{,}25\cdot36=12$, larghezza $3{,}46$.
@@ -175,7 +175,7 @@ Una forma ha due gobbe strette: il $75\%$ in $0$ e il $25\%$ in $8$. Quale campa
 **Il centro** sta in $2$, dove non cade nessun esempio.
 :::
 
-::: esercizio Risposte del giudice [base]
+::: esercizio Discriminatore ottimo in tre zone [base]
 In tre zone le quote di esempi veri sono $0{,}5$, $0{,}3$, $0{,}2$, quelle dei generati $0{,}5$, $0{,}5$, $0$. Che cosa risponde il giudice migliore in ognuna? Quale difetto del generatore rivela la terza?
 >>> soluzione
 **Le risposte.** $0{,}5$; $\tfrac{0{,}3}{0{,}8}=0{,}375$; $1$.
@@ -183,7 +183,7 @@ In tre zone le quote di esempi veri sono $0{,}5$, $0{,}3$, $0{,}2$, quelle dei g
 **Il difetto.** La terza specie manca del tutto: un quinto del mondo.
 :::
 
-::: esercizio Il prezzo dello zero [medio]
+::: esercizio Probabilità nulla e divergenza infinita [medio]
 Tre esiti hanno probabilità vere $(0{,}5;0{,}4;0{,}1)$. Il modello $q_1$ dice $(0{,}6;0{,}4;0)$, il modello $q_2$ dice $(0{,}4;0{,}3;0{,}3)$. Calcola le divergenze nei due versi. Quale modello preferisce chi copre? E chi sceglie?
 >>> soluzione
 **Chi copre.** $D(p\Vert q_1)$ è infinita, perché $q_1$ dichiara impossibile un esito che accade. $D(p\Vert q_2)=0{,}5\ln1{,}25+0{,}4\ln1{,}333+0{,}1\ln0{,}333\approx 0{,}117$. Vince $q_2$.
@@ -191,7 +191,7 @@ Tre esiti hanno probabilità vere $(0{,}5;0{,}4;0{,}1)$. Il modello $q_1$ dice $
 **Chi sceglie.** $D(q_1\Vert p)=0{,}6\ln1{,}2+0\approx 0{,}109$. $D(q_2\Vert p)=0{,}4\ln0{,}8+0{,}3\ln0{,}75+0{,}3\ln3\approx 0{,}154$. Vince $q_1$.
 :::
 
-::: esercizio Un generatore che ricorda [medio]
+::: esercizio Memorizzazione degli esempi [medio]
 Un generatore ripete a caso una delle immagini di addestramento. Come va con la fedeltà? E con la varietà? Come va con immagini nuove tenute da parte? Quale misura aggiungeresti per smascherarlo?
 >>> soluzione
 **Fedeltà** perfetta: sono immagini vere. **Varietà** ottima rispetto alla raccolta.
@@ -201,7 +201,7 @@ Un generatore ripete a caso una delle immagini di addestramento. Come va con la 
 **La misura.** Per ogni immagine generata, la distanza dalla più vicina dell'addestramento, confrontata con la stessa distanza calcolata per immagini vere nuove. Se è molto più piccola, sta ricopiando.
 :::
 
-::: esercizio Oscillare per sempre [avanzato]
+::: esercizio Oscillazione di un gioco a somma zero [avanzato]
 Due giocatori scelgono $x$ e $y$. Il primo vuole minimizzare $xy$, il secondo massimizzarlo. Partono da $(1,0)$ e fanno insieme un passo di gradiente lungo $\eta$. Mostra che la distanza dall'equilibrio $(0,0)$ cresce a ogni passo. Che cosa insegna sull'addestramento della gara?
 >>> soluzione
 **Il passo.** $x'=x-\eta y$, $y'=y+\eta x$.
@@ -213,21 +213,21 @@ Due giocatori scelgono $x$ e $y$. Il primo vuole minimizzare $xy$, il secondo ma
 
 ## Hai capito? {#domande}
 
-::: domanda Sempre lo stesso volto
+::: domanda Collasso delle mode
 Un generatore addestrato con la gara produce volti perfetti, e sono quasi tutti la stessa persona. Che cosa è successo?
 (x) È crollato su ciò che inganna meglio il giudice. | Nella gara la varietà non viene premiata in modo diretto.
 ( ) Ha visto poche immagini. | Può capitare anche con milioni di volti.
 ( ) Il giudice è troppo debole per riconoscere i volti. | I volti sono perfetti: per ognuno, da solo, il giudice ha ragione a esitare.
 :::
 
-::: domanda Massima verosimiglianza
+::: domanda Comportamento della massima verosimiglianza
 Un modello addestrato con la verosimiglianza deve descrivere dati con molti gruppi, ed è troppo semplice per farlo. Come sbaglia?
 ( ) Ne sceglie uno e lo imita bene. | È il comportamento dell'altra divergenza.
 ( ) Rifiuta i dati. | Dà sempre la soluzione migliore fra quelle che sa descrivere.
 (x) Si allarga su tutti i gruppi, e dà probabilità anche al vuoto in mezzo. | Lasciare scoperto un gruppo gli costerebbe carissimo.
 :::
 
-::: domanda Il giudice alla fine
+::: domanda Discriminatore all'equilibrio
 Se la gara raggiunge il suo equilibrio, che cosa risponde il giudice?
 ( ) Dice sempre «vero». | Metà degli esempi sono falsi: sbaglierebbe metà delle volte con certezza, e pagherebbe caro.
 ( ) Riconosce tutti i falsi. | Allora il generatore avrebbe ancora qualcosa da migliorare.

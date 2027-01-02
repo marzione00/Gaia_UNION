@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory qubit $1$ belongs to Ada, qubit $0$ to Bruno. The first two gates create the pair. Then come Ada's, which depend on the message, and finally Bruno's two, always the same. The bars tell what would be read by stopping at that point.
 
-::: previsione A thief on the line
+::: previsione Interception of the travelling qubit
 Ada has encoded the message $10$ and sends her qubit. A thief captures it halfway and measures it, without holding Bruno's half. What does he read?
 ( ) The first digit of the message, that is $1$.
 (x) $0$ or $1$ with the same probability, whatever the message was.
@@ -100,7 +100,7 @@ $$I=2-\sum_ip_i\log_2\tfrac1{p_i}\ \text{bit}.$$
 
 The subtracted term is the [entropy](unit:entropia-e-informazione-2) of the weights: what is unknown about the pair is missing from the message. With the defect shared equally among the three wrong states, $I$ falls below one bit when $F$ falls below $0.811$. From that point down it is better to send any qubit and forget the pair.
 
-::: approfondimento An article that arrived late
+::: approfondimento Wiesner and conjugate coding
 Wiesner had thought of the first quantum communications as early as about $1970$, in a manuscript titled "Conjugate coding" that a journal rejected. It came out only in $1983$. It contained banknotes impossible to forge, because they carry qubits that nobody can copy, and a way of sending two messages of which the recipient can read only one. From those pages Bennett and Gilles Brassard drew in $1984$ the [key distribution](unit:distribuzione-di-chiavi-bb84-1). The first superdense coding in a laboratory, with photons, dates from $1996$, in Innsbruck.
 :::
 
@@ -218,7 +218,7 @@ The pair is $\ket{\Phi^+}$. Which gates does Ada apply to send $01$, and in whic
 **After the CNOT.** $\tfrac1{\sqrt2}(\ket{11}+\ket{01})$: qubit $0$ is already $1$, the second digit. Qubit $1$ is in $\ket+$, and reading it at once would give a coin.
 :::
 
-::: esercizio A different starting pair [base]
+::: esercizio Different starting pair [base]
 The source distributes $\ket{\Psi^-}$ by mistake. Ada and Bruno follow the protocol unaware, and Ada sends $10$. What does Bruno read? How can it be fixed without remaking the pair?
 >>> soluzione
 **The reading.** $\ket{\Psi^-}$ is the right pair with an $X$ and a $Z$ already applied. The digits add modulo $2$: $10\oplus11=01$.

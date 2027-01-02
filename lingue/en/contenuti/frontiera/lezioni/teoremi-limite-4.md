@@ -92,7 +92,7 @@ In 1936 the American magazine *Literary Digest* mailed ten million ballots and r
 
 ## Worked examples {#esempi}
 
-::: esempio Variance reduction
+::: esempio Comparison of Monte Carlo estimates
 $\pi$ can also be written as $\int_0^1 4\sqrt{1-x^2}\,dx$. Compare the estimate by averaging $4\sqrt{1-U^2}$ with the counting of points.
 
 **The variance of the mean.** $E(16(1-U^2))-\pi^2=16\cdot\tfrac23-\pi^2\approx 0.797$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un allievo mediocre, cento volte
+::: problema Combinazione di modelli deboli
 Un albero con una domanda sola sa fare pochissimo: divide i dati in due e risponde con due numeri. Una foresta di alberi così resta debole, perché la media di risposte rozze è rozza. Si può costruire un modello eccellente usando soltanto pezzi mediocri?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Continuare all'infinito
+::: previsione Sovradattamento nel boosting
 Si sommano alberelli con una domanda, ognuno corretto di tre decimi. L'errore sui punti visti scende sempre. Che cosa fa quello sui trecento punti nuovi?
 ( ) Scende sempre anche lui, come in una foresta.
 ( ) Resta fermo dopo il primo alberello.
@@ -86,7 +86,7 @@ Per una perdita $L(y,F)$ si adatta ogni albero a $-\tfrac{\partial L}{\partial F
 | troppi alberi | nessun danno | si impara il rumore |
 | si calcola | in parallelo | un passo dopo l'altro |
 
-::: approfondimento Una domanda di teoria, e i volti nelle fotocamere
+::: approfondimento Dalla teoria di Kearns e Valiant ad AdaBoost
 Alla fine degli anni ottanta Michael Kearns e Leslie Valiant chiesero se un metodo appena migliore di una moneta si potesse trasformare in uno quanto si vuole preciso. Robert Schapire rispose di sì nel $1990$, con una costruzione che nessuno avrebbe usato in pratica. Con Yoav Freund, qualche anno dopo, ne trasse AdaBoost, che si scrive in dieci righe. Nel $2001$ Paul Viola e Michael Jones lo usarono per trovare i volti in un'immagine in tempo reale: è il riquadro che per anni è comparso sugli schermi delle fotocamere. Lo stesso anno Jerome Friedman lo rilesse come una discesa del gradiente.
 :::
 
@@ -104,7 +104,7 @@ minore di $\lVert r\rVert^2$ per $0<\nu<2$, finché $h\ne0$. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due passi a mano
+::: esempio Due passi di boosting
 Dati: $x=1,2,3,4$ e $y=1,2,6,7$. Si usa un alberello con una domanda. Che cosa resta dopo un passo con $\nu=1$? E con $\nu=0{,}5$?
 
 **L'inizio.** $F_0=4$, residui $-3,-2,2,3$. Il taglio migliore è a $2{,}5$, con risposte $-2{,}5$ e $2{,}5$.
@@ -116,7 +116,7 @@ Dati: $x=1,2,3,4$ e $y=1,2,6,7$. Si usa un alberello con una domanda. Che cosa r
 **La lettura.** La formula della dimostrazione torna, con $\lVert h\rVert^2=25$.
 :::
 
-::: esempio Pesi che si spostano
+::: esempio Aggiornamento dei pesi in AdaBoost
 Dieci dati di peso $0{,}1$. Un classificatore ne sbaglia tre. Quanto vale il suo voto, e quali sono i pesi nuovi?
 
 **Il voto.** $\varepsilon=0{,}3$, $\alpha=\tfrac12\ln\tfrac{0{,}7}{0{,}3}\approx 0{,}424$.
@@ -126,7 +126,7 @@ Dieci dati di peso $0{,}1$. Un classificatore ne sbaglia tre. Quanto vale il suo
 **La lettura.** Tre dati su dieci ora valgono metà del totale.
 :::
 
-::: esempio Foresta o spinta?
+::: esempio Scelta fra foresta e boosting
 Hai $500$ casi, molte misure inutili, poco tempo per provare impostazioni. Un collega ne ha $200\,000$ e una settimana di calcolo. Che cosa conviene a ciascuno?
 
 **A te** una foresta: va bene quasi senza regolazioni e dà la prova gratuita dei casi fuori dal sacco.
@@ -178,21 +178,21 @@ La prima colonna di errori scende sempre, come dice la dimostrazione. La seconda
 
 ## Gli errori tipici {#errori}
 
-::: errore Aggiungere alberi per sicurezza
+::: errore Alberi aggiunti senza controllo
 In una foresta è innocuo. Nella spinta ogni albero in più lavora sui residui rimasti, che alla fine sono soltanto rumore. Ci si ferma quando l'errore sui dati di scelta smette di calare.
 :::
 
-::: errore Alzare la quota per fare prima
+::: errore Tasso di apprendimento elevato
 Con $\nu=1$ bastano pochi passi, e il risultato è di solito peggiore: ogni alberello decide da solo una parte troppo grande del modello.
 :::
 
-::: errore Ignorare le etichette sbagliate
+::: errore Etichette errate
 Un dato con la classe scritta male resta sbagliato a ogni passo, e il suo peso cresce. Dopo molti passi il modello si dedica soprattutto a lui. Conviene guardare i dati più pesanti: spesso sono errori di trascrizione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un passo a mano [base]
+::: esercizio Passo di boosting con tasso $0{,}5$ [base]
 Con $x=1,2,3,4$ e $y=2,4,9,13$, fai un passo con $\nu=0{,}5$ e un alberello. Quali sono le nuove previsioni?
 >>> soluzione
 **I residui.** $F_0=7$: $-5,-3,2,6$.
@@ -202,7 +202,7 @@ Con $x=1,2,3,4$ e $y=2,4,9,13$, fai un passo con $\nu=0{,}5$ e un alberello. Qua
 **Le previsioni.** $7\mp0{,}5\cdot4$: $5,5,9,9$.
 :::
 
-::: esercizio Quanti colpi [base]
+::: esercizio Passi per ridurre un residuo [base]
 Un dato è solo nella sua foglia a ogni passo e ha residuo $8$. Dopo quanti passi il residuo scende sotto $1$, con $\nu=0{,}1$? E con $\nu=0{,}3$?
 >>> soluzione
 **La regola.** A ogni passo il residuo si moltiplica per $1-\nu$.
@@ -210,7 +210,7 @@ Un dato è solo nella sua foglia a ogni passo e ha residuo $8$. Dopo quanti pass
 **I passi.** $8\cdot0{,}9^k<1$ per $k\ge20$; $8\cdot0{,}7^k<1$ per $k\ge6$.
 :::
 
-::: esercizio La quota più veloce [medio]
+::: esercizio Tasso ottimale per un singolo passo [medio]
 Dalla formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ trova la quota che fa scendere di più l'errore in un passo. Che cosa accade con $\nu=2$, e con $\nu=2{,}5$? Perché allora si usa $0{,}1$?
 >>> soluzione
 **Il massimo** di $\nu(2-\nu)$ è a $\nu=1$: si toglie tutto $\lVert h\rVert^2$.
@@ -220,7 +220,7 @@ Dalla formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ trova la quota che f
 **Il motivo.** La formula parla dei dati visti. Passi piccoli fanno partecipare molti alberi diversi, e la loro somma è più liscia sui dati nuovi.
 :::
 
-::: esercizio Altre perdite [medio]
+::: esercizio Gradiente di altre funzioni di perdita [medio]
 Trova ciò che ogni albero deve imparare con $L=|y-F|$, e con la sorpresa della logistica per $(y=1,p=0{,}9)$ e $(y=0,p=0{,}9)$. Quale perdita resiste meglio a un dato assurdo?
 >>> soluzione
 **Il valore assoluto.** $-\tfrac{\partial L}{\partial F}=\operatorname{sgn}(y-F)$: soltanto $+1$ o $-1$.
@@ -230,7 +230,7 @@ Trova ciò che ogni albero deve imparare con $L=|y-F|$, e con la sorpresa della 
 **L'assurdo.** Con i quadrati un dato lontanissimo dà un residuo enorme. Con il valore assoluto pesa quanto gli altri.
 :::
 
-::: esercizio Quanto in fretta impara AdaBoost [avanzato]
+::: esercizio Convergenza di AdaBoost [avanzato]
 Ogni classificatore debole ha errore pesato $\varepsilon_t$. Si dimostra che l'errore finale sui dati visti è al massimo $\prod_t2\sqrt{\varepsilon_t(1-\varepsilon_t)}$. Con $\varepsilon_t=0{,}3$ sempre e cento dati, dopo quanti passi l'errore è certamente zero? Spiega da dove viene il prodotto.
 >>> soluzione
 **I passi.** $2\sqrt{0{,}21}\approx 0{,}9165$. L'errore è un multiplo di $\tfrac1{100}$: basta scendere sotto $0{,}01$, cioè $T>\tfrac{\ln100}{0{,}0872}\approx 52{,}8$. Cinquantatré passi.
@@ -242,21 +242,21 @@ Ogni classificatore debole ha errore pesato $\varepsilon_t$. Si dimostra che l'e
 
 ## Hai capito? {#domande}
 
-::: domanda Dividere il lavoro
+::: domanda Parallelismo di foreste e boosting
 Hai cento processori. Quale metodo si presta di più a usarli tutti, un albero ciascuno?
 ( ) È uguale, il numero di alberi è lo stesso. | Conta l'ordine in cui servono, che nella spinta è obbligato.
 (x) La foresta. | I suoi alberi non hanno bisogno l'uno dell'altro.
 ( ) La spinta. | L'albero $t$ ha bisogno dei residui lasciati dall'albero $t-1$.
 :::
 
-::: domanda Alberelli con una domanda
+::: domanda Limiti degli alberi con una suddivisione
 Una spinta usa soltanto alberi con una domanda. Che cosa non può mai imparare?
 ( ) Una curva liscia. | Con molti gradini piccoli ci si avvicina quanto si vuole.
 ( ) Una relazione decrescente. | Ogni gradino può salire o scendere.
 (x) Una scacchiera, dove conta la combinazione di due misure. | La somma di funzioni di una misura alla volta la vede piatta.
 :::
 
-::: domanda Residui che sembrano rumore
+::: domanda Residui privi di struttura
 Dopo ottanta alberi i residui sui dati visti sembrano puro rumore, e l'errore sui dati di scelta è fermo da trenta passi. Che cosa fai?
 ( ) Continui fino a residui nulli. | Resterebbe da imparare il rumore, che nei dati nuovi sarà diverso.
 ( ) Passi ad alberi più grandi, per finire prima. | Imparerebbero il rumore più in fretta.

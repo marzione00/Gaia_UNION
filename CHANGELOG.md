@@ -1,3 +1,10 @@
+# 3.25.0: i titoli dei riquadri
+
+- Problemi, previsioni, esempi, errori, esercizi, domande e approfondimenti delle 408 lezioni della frontiera portano il nome dell'argomento, come già le lezioni, le definizioni e i laboratori. «Troppo bello» è diventato «Risultato incompatibile con la difficoltà», «Il conto del taxi» è «Ripartizione di un costo comune», «Girare in tondo» è «Sfruttamento di un premio mal definito».
+- Il titolo dice ora che cosa si impara in quel punto: una tecnica con il nome dei libri universitari (regolarizzazione di Tikhonov, lemma di Neyman-Pearson, formula di Binet), una grandezza da calcolare, oppure l'errore descritto per quello che è. Le immagini e le domande restano nel testo, dove servono a spiegare.
+- Sono circa 6300 titoli riscritti in italiano e in inglese. «Idea in parole» e la sintesi finale restano con parole comuni.
+- Dentro una lezione due riquadri hanno sempre titoli diversi. Una prova automatica controlla forma, lunghezza e ripetizioni nelle due lingue, a ogni modifica.
+
 # 3.24.0: comunicazione e sicurezza, Quantumbra completa
 
 - Quantumbra è completa. Il suo ultimo settore, «Comunicazione e sicurezza», ha quattro stazioni: teletrasporto e codifica superdensa, distribuzione di chiavi, crittografia su reticoli, standard e migrazione post-quantum. Sono sedici lezioni in italiano e in inglese, con 80 esercizi svolti a passi e 48 domande che spiegano ogni risposta.

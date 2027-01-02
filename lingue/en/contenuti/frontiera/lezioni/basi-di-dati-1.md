@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The observatory notebook
+::: problema Archive of astronomical observations
 A group of enthusiasts notes every night which stars it has seen, who saw them and how bright they were. After a year there are ten thousand rows. The questions come by word of mouth: which stars of Orion have we observed more than once? Which have we never looked at? Who made most of the measurements? For each a program with its loops could be written. Tomorrow the questions will be different. Can we **ask** without programming?
 :::
 
@@ -29,7 +29,7 @@ The analogy with the restaurant has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Rows that multiply
+::: previsione Number of rows of a join
 The table of stars has $5$ rows, that of observations $7$, each with the number of the observed star. We join them writing next to every observation the data of its star. How many rows does the result have?
 ( ) $5$
 (x) $7$
@@ -79,7 +79,7 @@ $$\parte{s}{\pi}\Big(\parte{g}{\sigma_{n>1}\big(\gamma_{\text{name}}}(\parte{f}{
 With $T$ true, $F$ false and $?$ unknown: $T\land{?}={?}$, $\;F\land{?}=F$, $\;T\lor{?}=T$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. The result is certain only when it would be the same with any value in place of the blank.
 :::
 
-::: approfondimento A language nobody wanted
+::: approfondimento Birth of SQL
 Codd worked at IBM, which already sold a database of a different type: the data formed a tree, and programs walked inside it one step at a time. Tables were seen as a threat to that product. Two researchers, Donald Chamberlin and Raymond Boyce, looked for a way of writing Codd's questions without mathematical symbols, readable by people who do not program, and in 1974 published SEQUEL, later shortened to SQL. Relational Software, a small company that had read the articles, sold the first product in 1979, before IBM; today it is called Oracle. Codd received the Turing award in 1981. Since then the language has been declared outdated many times, and whoever replaced it has usually ended up adding something to it.
 :::
 
@@ -93,7 +93,7 @@ It looks like a quibble, and it is the reason why SQL can be fast. The machine r
 
 ## Worked examples {#esempi}
 
-::: esempio Building the tables and asking
+::: esempio Creation and querying of two tables
 Create the two tables, then find the stars observed more than once and those never observed.
 
 **The references.** `star` is a foreign key: the machine rejects an observation of a star missing from the list.
@@ -128,7 +128,7 @@ Error: FOREIGN KEY constraint failed
 
 The first line of every answer contains the names of the columns. The last statement mentions a star number $9$ that nobody has recorded, and is rejected.
 
-::: esempio Three counts of the same thing
+::: esempio Counts with missing values
 Betelgeuse has three observations, and in one the brightness is missing. What do `COUNT(*)`, `COUNT(brightness)` and `AVG(brightness)` give?
 
 **The counts.** $3$ rows, $2$ values present.
@@ -159,21 +159,21 @@ Carla | 2
 
 ## Common mistakes {#errori}
 
-::: errore Putting a condition on the group in `WHERE`
+::: errore Group condition in `WHERE`
 `WHERE COUNT(*) > 1` is rejected: `WHERE` looks at one row at a time, before the groups exist. Conditions on rows go in `WHERE`, those on groups in `HAVING`.
 :::
 
-::: errore Adding up after a join that multiplies
+::: errore Sums after a multiple join
 If a star has three observations and two photographs, joining the three tables it appears in $3\cdot2=6$ rows, and every sum is inflated. Summarise **before** joining, or count distinct values.
 :::
 
-::: errore Writing `= NULL`
+::: errore Comparison with `NULL`
 The comparison with the unknown is unknown, even between two blanks: `brightness = NULL` always returns zero rows, without any error. We write `IS NULL`.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the question to the language [base]
+::: esercizio Translation of requests into SQL [base]
 Write in SQL: the names of the stars of Orion, from the farthest. Then: on how many different nights did Ada observe?
 >>> soluzione
 **The first.** `SELECT name FROM stars WHERE constellation = 'Orion' ORDER BY light_years DESC`. Rigel, Betelgeuse.
@@ -181,7 +181,7 @@ Write in SQL: the names of the stars of Orion, from the farthest. Then: on how m
 **The second.** `SELECT COUNT(DISTINCT night) FROM observations WHERE who = 'Ada'`. Without `DISTINCT` it would give $3$, the observations; the nights are $2$.
 :::
 
-::: esercizio Following the rows [base]
+::: esercizio Logical order of the clauses [base]
 In the data of the example, how many rows remain after each clause of `SELECT who, COUNT(*) FROM observations WHERE brightness < 0.5 GROUP BY who`?
 >>> soluzione
 **`FROM`.** $7$.
@@ -191,7 +191,7 @@ In the data of the example, how many rows remain after each clause of `SELECT wh
 **`GROUP BY` and `SELECT`.** Three groups: Ada $2$, Bruno $1$, Carla $1$.
 :::
 
-::: esercizio Counting the zeros too [medio]
+::: esercizio Counting with an outer join [medio]
 We want, for every star, how many times it has been observed, zero included. Why does `COUNT(*)` with `LEFT JOIN` give a wrong result for Altair? Write the right version.
 >>> soluzione
 **The flaw.** Altair appears in one row, with blanks on the side of the observations: `COUNT(*)` counts that row and gives $1$.
@@ -199,7 +199,7 @@ We want, for every star, how many times it has been observed, zero included. Why
 **The right version.** `SELECT name, COUNT(star) AS times FROM stars LEFT JOIN observations ON star = id GROUP BY name`. It counts the values present: Altair $0$, Sirius $1$, Vega $1$, Rigel $2$, Betelgeuse $3$.
 :::
 
-::: esercizio The brightest of every night [medio]
+::: esercizio Minimum by group [medio]
 Brightness is a magnitude: the **smaller** it is, the brighter the star. For every night find the brightest star among those measured. Why is `SELECT night, star, MIN(brightness) … GROUP BY night` ambiguous? How is it got round?
 >>> soluzione
 **The ambiguity.** In a group there are several stars, and `star` alone does not say which. Many systems reject the question.
@@ -209,7 +209,7 @@ Brightness is a magnitude: the **smaller** it is, the brighter the star. For eve
 **The result.** Night $1$: Sirius. Night $2$: Vega. Night $3$: Rigel. If two stars were equal, both would appear.
 :::
 
-::: esercizio Who has seen them all [avanzato]
+::: esercizio Relational division [avanzato]
 Find who has observed **all** the stars of Orion. SQL has no "for every". Use a double negation, then a count, and explain why the two roads give the same result. What do they answer if the constellation has no stars?
 >>> soluzione
 **Double negation.** "Has seen them all" is equivalent to "there is no star of Orion that they have not seen": two nested `NOT EXISTS`. It is the law $\forall x\,P\equiv\lnot\exists x\,\lnot P$.
@@ -223,21 +223,21 @@ Find who has observed **all** the stars of Orion. SQL has no "for every". Use a 
 
 ## Did you get it? {#domande}
 
-::: domanda The order of the clauses
+::: domanda Visibility of computed columns
 Why in many systems is a column calculated in `SELECT` unusable in `WHERE`?
 ( ) To avoid confusion between equal names. | The reason is the order in which the clauses act.
 (x) Because `WHERE` works before, when that column has yet to be born. | The writing order misleads.
 ( ) Because `WHERE` accepts only numbers. | It accepts any condition on the rows it receives.
 :::
 
-::: domanda Joining and losing
+::: domanda Rows excluded by an inner join
 Joining customers and orders with `JOIN`, the number of customers in the result is smaller than at the start. What has happened?
 ( ) Some customers have been deleted. | A question reads and leaves everything as it was.
 ( ) Customers with many orders have been merged into one. | Those appear several times, once per order.
 (x) Those without orders have disappeared. | To keep them `LEFT JOIN` is needed.
 :::
 
-::: domanda A blank in a list
+::: domanda Missing values in a filter
 Ten people, two without a recorded age. `WHERE age <> 30` returns six rows. How many are thirty?
 ( ) Four. | The two without an age are missing from both sides.
 (x) Two, among those with a known age. | $10-2-6=2$; for the unknown the comparison gives "unknown", and the row is discarded.

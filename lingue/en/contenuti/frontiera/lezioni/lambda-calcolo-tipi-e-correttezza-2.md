@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two students, two results
+::: problema Variable capture
 The term is $(\lambda x.\lambda y.\,x)\;y$: a function that remembers the first argument and ignores the second. The first student replaces $x$ with $y$ and writes $\lambda y.\,y$. The second first renames the inner variable, and obtains $\lambda z.\,y$. Applied to $a$, the first term gives $a$ and the second gives $y$. There was only one rule. Who made the mistake?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where we start
+::: previsione Reduction order and termination
 $\Omega=(\lambda x.\,x\;x)\,(\lambda x.\,x\;x)$ reduces to itself, forever. What happens to $(\lambda x\,y.\,x)\;a\;\Omega$?
 ( ) It runs forever, whatever we do.
 ( ) It gives $a$, whatever we do.
@@ -86,7 +86,7 @@ Let $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. For every 
 
 It is recursion, without giving the function a name. $F$ is a "step" that receives itself already finished, for example $F=\lambda g\,n.\;\text{if }n=0\text{ then }1\text{ else }n\cdot g(n-1)$, and $Y\,F$ is the factorial.
 
-::: approfondimento Lazy and eager
+::: approfondimento Lazy and strict evaluation
 Most languages compute the arguments **before** calling the function: every argument is computed only once, even if it is used ten times. The language Haskell does the opposite, with a clever trick. It postpones every computation until it is needed, and if it has already been done reuses it. So it can contain infinite lists: `take 5 [1..]` takes five numbers from an endless list. The same happens on a small scale almost everywhere. In `if x != 0 and 10 / x > 1` the division is left waiting, and with $x=0$ nobody ever computes it.
 :::
 
@@ -104,7 +104,7 @@ On the other hand $F\,(Y\,F)\longrightarrow F\,(W\,W)$, reducing inside. The two
 
 ## Worked examples {#esempi}
 
-::: esempio Counting the steps in two orders
+::: esempio Reduction steps in two orders
 **The term.** $(\lambda x.\,x\;x)\,(I\;b)$, with $I=\lambda x.\,x$.
 
 **From outside.** $(I\;b)\,(I\;b)\to b\,(I\;b)\to b\;b$: three steps. The argument was copied before being computed, and the work is double.
@@ -114,7 +114,7 @@ On the other hand $F\,(Y\,F)\longrightarrow F\,(W\,W)$, reducing inside. The two
 **The moral.** From outside we always arrive, if it is possible to arrive. From the arguments we often go faster, with the risk of not arriving.
 :::
 
-::: esempio The same fault in a real program
+::: esempio Macros and capture in C
 **The macro.** In C a rewriting rule can be defined to swap two variables: `#define SWAP(a, b) { int t = a; a = b; b = t; }`. The compiler copies the text in place of the call, substituting $a$ and $b$.
 
 **The fault.** With the variables `x` and `y` it works. With `t` and `y` it becomes `{ int t = t; t = y; y = t; }`: the caller's `t` has been captured by that of the macro, and the swap fails in silence.
@@ -196,21 +196,21 @@ In the first row only one order gets to the end. In the third the one that start
 
 ## Common mistakes {#errori}
 
-::: errore Substituting without looking at the names
+::: errore Substitution without renaming
 If a $\lambda y$ stands above the place where a term with a free $y$ is put, that $y$ changes owner. Renaming the bound variable first is always allowed, and is enough.
 :::
 
-::: errore Replacing bound variables too
+::: errore Substitution of bound variables
 In $(\lambda x.\,x\;(\lambda x.\,x))\;a$ the inner $x$ belongs to the second lambda. The result is $a\;(\lambda x.\,x)$, with the inner function untouched.
 :::
 
-::: errore Believing that reducing shortens
+::: errore Reduction believed always shortening
 If the name appears many times, the term **grows**. $(\lambda x.\,x\;x\;x)\,(\lambda x.\,x\;x\;x)$ gets longer at every step, forever.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Free and bound [base]
+::: esercizio Free and bound variables [base]
 In $\lambda x.\;x\;y\;(\lambda y.\;y\;x\;z)$ which variables are free? Write the term without names, leaving the name to the free ones.
 >>> soluzione
 **Free.** The first $y$, which is outside the $\lambda y$, and $z$.
@@ -218,7 +218,7 @@ In $\lambda x.\;x\;y\;(\lambda y.\;y\;x\;z)$ which variables are free? Write the
 **Without names.** $\lambda.\;1\;y\;(\lambda.\;1\;2\;z)$: inside the second lambda $x$ is two levels up.
 :::
 
-::: esercizio Avoiding the clash [base]
+::: esercizio Renaming of bound variables [base]
 Reduce correctly $(\lambda x\,y.\;x\;y)\;y$ and then $(\lambda x\,y.\;x\;y)\;y\;a$.
 >>> soluzione
 **The new name.** $\lambda x\,y.\;x\;y=\lambda x\,w.\;x\;w$. Then the first gives $\lambda w.\;y\;w$.
@@ -226,7 +226,7 @@ Reduce correctly $(\lambda x\,y.\;x\;y)\;y$ and then $(\lambda x\,y.\;x\;y)\;y\;
 **With $a$.** $(\lambda w.\;y\;w)\;a\longrightarrow y\;a$. Without renaming, $a\;a$ would have come out.
 :::
 
-::: esercizio A fixed point with a result [medio]
+::: esercizio Normal form of a fixed point [medio]
 Can $Y\,F$ have a normal form? Compute $Y\,(\lambda g.\,a)$ reducing from outside. What happens starting from the arguments?
 >>> soluzione
 **From outside.** With $F=\lambda g.\,a$: $Y\,F\to W\,W\to F\,(W\,W)\to a$. In three steps.
@@ -234,7 +234,7 @@ Can $Y\,F$ have a normal form? Compute $Y\,(\lambda g.\,a)$ reducing from outsid
 **From the arguments.** Before applying $F$ we would want to compute $W\,W$, which produces another $F\,(W\,W)$, and so on forever. This is why languages that compute arguments first need a version of $Y$ that postpones.
 :::
 
-::: esercizio The factorial of two [medio]
+::: esercizio Factorial by the $Y$ combinator [medio]
 With $F=\lambda g\,n.\;\text{if }n=0\text{ then }1\text{ else }n\cdot g(n-1)$ compute $Y\,F\;2$, using $Y\,F=F\,(Y\,F)$ and doing the sums with ordinary numbers.
 >>> soluzione
 **First round.** $Y\,F\;2=F\,(Y\,F)\;2=2\cdot(Y\,F\;1)$.
@@ -244,7 +244,7 @@ With $F=\lambda g\,n.\;\text{if }n=0\text{ then }1\text{ else }n\cdot g(n-1)$ co
 **The result.** $2\cdot1\cdot1=2$. Every call has taken a fresh copy of $F$.
 :::
 
-::: esercizio Equal to themselves after reduction [avanzato]
+::: esercizio Fixed-point theorem [avanzato]
 Prove that for every $F$ there is a term $X$ such that $F\,X$ and $X$ reduce to a common term. Apply it to SUCC: which number would be equal to its own successor? How is this explained?
 >>> soluzione
 **The existence.** $X=Y\,F$, by the law.
@@ -256,21 +256,21 @@ Prove that for every $F$ there is a term $X$ such that $F\,X$ and $X$ reduce to 
 
 ## Did you get it? {#domande}
 
-::: domanda Two different roads
+::: domanda Confluence
 Reducing the same term in two different orders, one student arrives at $a$ and another at $b$, two different variables, both in normal form. What do we conclude?
 (x) That at least one of the two has got a substitution wrong. | The theorem of Church and Rosser rules out two different results.
 ( ) That the term runs forever. | Both have stopped.
 ( ) That the term has two results. | The normal form, if it exists, is unique.
 :::
 
-::: domanda The safe order
+::: domanda Normalising strategy
 You want to be certain of finding the normal form, if it exists. What do you reduce at each step?
 ( ) Any one, since the result is the same. | It is the same when we get there, and some orders fail.
 ( ) The arguments, before passing them. | An argument that spins forever would block everything.
 (x) The outermost function, the leftmost one. | It is the order guaranteed by the theorem.
 :::
 
-::: domanda What Y is for
+::: domanda Function of the $Y$ combinator
 What does the term $Y$ make it possible to do?
 (x) To define recursive functions in a language in which no function has a name. | $Y\,F$ supplies $F$ with a copy of itself.
 ( ) To avoid clashes between names. | For that we rename bound variables.

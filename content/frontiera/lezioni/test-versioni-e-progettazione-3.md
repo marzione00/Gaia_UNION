@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema relazione_finale_v3_ULTIMA_davvero
+::: problema Modifiche parallele a un documento
 Due persone scrivono la stessa relazione. Il lunedì partono dallo stesso file. Il giovedì una ha corretto il secondo paragrafo, l'altra il quinto, e ciascuna ha la **sua** versione finale. Confrontandole riga per riga si vedono due differenze, e per ognuna la stessa domanda: chi delle due ha cambiato, e chi è rimasto indietro? Con i soli due file finali è impossibile rispondere. Che cosa manca?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre file, una riga
+::: previsione Unione a tre vie
 Nella versione comune la riga dice `forno 220`. In quella di Ada dice `forno 220`, in quella di Alan `forno 240`. Un programma deve unire le due. Che cosa scrive?
 ( ) `forno 220`, che compare due volte su tre.
 (x) `forno 240`, perché Alan l'ha cambiata e Ada l'ha lasciata com'era.
@@ -72,7 +72,7 @@ Per sapere quali tratti si corrispondono si cerca la più lunga fila di righe co
 
 **Un nome fatto di contenuto.** Il nome di una versione è un'[impronta](unit:strutture-dati-2) di tutto ciò che contiene: file, autore, frase, **e i nomi dei genitori**. Quello dei genitori dipende dai nonni, e così via. Un nome di quaranta caratteri riassume tutta la storia fino a quel punto.
 
-::: approfondimento Due settimane di aprile
+::: approfondimento Nascita di Git
 Nell'aprile del $2005$ gli sviluppatori del nucleo di Linux persero il permesso di usare gratis il programma con cui tenevano la storia. Linus Torvalds ne scrisse uno in pochi giorni, e in un paio di mesi quel programma, Git, governava una nuova versione di Linux. L'idea dei nomi fatti di impronte veniva da più lontano: Ralph Merkle l'aveva descritta nel $1979$ per firmare molti messaggi con una firma sola. Nel $2017$ un gruppo di Amsterdam e di Google costruì due documenti diversi con la stessa impronta SHA-$1$, quella usata da Git, spendendo un calcolo enorme. Per errore, una coincidenza resta incredibilmente improbabile; per malizia era diventata possibile, e il passaggio a un'impronta più lunga è in corso.
 :::
 
@@ -86,7 +86,7 @@ Nell'aprile del $2005$ gli sviluppatori del nucleo di Linux persero il permesso 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trovare l'antenato
+::: esempio Ricerca dell'antenato comune
 La storia è: $B$ nasce da $A$; $C$ da $B$; $D$ da $C$; $E$ da $B$; $F$ da $E$. Si vogliono unire $D$ e $F$.
 
 **Gli antenati.** Di $D$: $D,C,B,A$. Di $F$: $F,E,B,A$. In comune: $B$ e $A$.
@@ -148,21 +148,21 @@ Ritoccare la prima versione lascia il suo vecchio nome a un contenuto che non co
 
 ## Gli errori tipici {#errori}
 
-::: errore Versioni enormi, con la frase «modifiche varie»
+::: errore Versioni troppo ampie
 Una versione è un'unità che si legge, si [prova](unit:test-versioni-e-progettazione-2) e si annulla da sola. Se contiene tre lavori diversi, annullarne uno porta via gli altri. La frase dice il **perché**: che cosa è cambiato si vede già.
 :::
 
-::: errore Cancellare una parola d'ordine nella versione successiva
+::: errore Segreto rimasto nella storia
 Il passato resta, ed è il suo mestiere: la parola d'ordine si legge in tutte le versioni di prima, e in ogni copia. Va considerata pubblica e cambiata subito.
 :::
 
-::: errore Risolvere un conflitto scegliendo sempre la propria versione
+::: errore Conflitto risolto senza esame
 Un conflitto dice che due persone hanno pensato alla stessa riga. Spesso la risposta giusta è una terza riga, che tiene conto di tutte e due le ragioni, e si trova parlandosi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Applicare la regola [base]
+::: esercizio Regola dell'unione su cinque righe [base]
 Per cinque righe sono dati antenato, prima e seconda versione. Di' il risultato: (a) $x,x,y$; (b) $x,y,x$; (c) $x,y,y$; (d) $x,y,z$; (e) $x$, tolta, $x$.
 >>> soluzione
 **(a)** $y$. **(b)** $y$. **(c)** $y$: hanno fatto lo stesso cambiamento.
@@ -170,7 +170,7 @@ Per cinque righe sono dati antenato, prima e seconda versione. Di' il risultato:
 **(d)** Conflitto. **(e)** Tolta: anche togliere è un cambiamento, e la seconda versione ha lasciato la riga com'era.
 :::
 
-::: esercizio Antenati in un grafo [base]
+::: esercizio Antenati comuni in un grafo [base]
 $B$ e $C$ nascono da $A$; $D$ da $B$ e $C$ insieme; $E$ da $C$; $F$ da $D$. Trova l'antenato comune più recente di (a) $B$ ed $E$; (b) $F$ ed $E$; (c) $D$ e $B$. Che cosa vuol dire l'ultimo caso?
 >>> soluzione
 **(a)** $A$. **(b)** Antenati di $F$: $F,D,B,C,A$; di $E$: $E,C,A$. In comune $C$ e $A$, il più recente è $C$.
@@ -178,7 +178,7 @@ $B$ e $C$ nascono da $A$; $D$ da $B$ e $C$ insieme; $E$ da $C$; $F$ da $D$. Trov
 **(c)** $B$ stesso: $D$ contiene già tutto ciò che c'è in $B$. Unire vuol dire spostare il nome del ramo da $B$ a $D$, senza creare niente.
 :::
 
-::: esercizio Allineare due testi [medio]
+::: esercizio Unione di tre testi [medio]
 L'antenato è `a b c d e`; la prima versione `a c d x e`, la seconda `a b c y e`. (a) Quali righe restano in tutti e tre? (b) Che cosa ha cambiato ciascuno? (c) Qual è l'unione?
 >>> soluzione
 **(a)** `a`, `c`, `e`. Fra questi appigli ci sono i tratti da confrontare.
@@ -188,7 +188,7 @@ L'antenato è `a b c d e`; la prima versione `a c d x e`, la seconda `a b c y e`
 **(c)** Fra `a` e `c`: antenato `b`, prima niente, seconda `b`: si toglie. Fra `c` ed `e`: antenato `d`, prima `d x`, seconda `y`: tutti e due hanno cambiato in modo diverso, conflitto. Il risultato è `a c`, conflitto, `e`.
 :::
 
-::: esercizio Quanto spazio occupa il passato [medio]
+::: esercizio Spazio occupato dalle versioni [medio]
 Un progetto ha $1000$ file da $10$ kilobyte, e ogni versione ne cambia uno. Si fanno $1000$ versioni. Quanto spazio serve (a) copiando tutto ogni volta; (b) conservando ogni contenuto una volta sola e, per ogni versione, un elenco di $1000$ impronte da $20$ byte? (c) Come si riduce anche l'elenco, se i file stanno in $32$ cartelle?
 >>> soluzione
 **(a)** $1000\cdot1000\cdot10$ kB $=10$ gigabyte.
@@ -198,7 +198,7 @@ Un progetto ha $1000$ file da $10$ kilobyte, e ogni versione ne cambia uno. Si f
 **(c)** Ogni cartella è un elenco con la sua impronta. Una versione rifà soltanto la cartella toccata, circa $31$ impronte, e l'elenco delle $32$ cartelle: una sessantina invece di mille. È l'albero immutabile, con rami larghi.
 :::
 
-::: esercizio Due impronte uguali per caso [avanzato]
+::: esercizio Probabilità di collisione delle impronte [avanzato]
 Un'impronta ha $160$ bit. (a) Con $n$ contenuti diversi, dimostra che la probabilità che due coincidano per caso è al più $n^2/2^{161}$. (b) Quanto vale per un milione di contenuti? E per $10^{18}$? (c) Molti programmi mostrano soltanto i primi $7$ caratteri esadecimali. Con quanti contenuti una coincidenza fra nomi abbreviati diventa probabile?
 >>> soluzione
 **(a)** Due contenuti dati coincidono con probabilità $2^{-160}$. Le coppie sono $\binom n2\le n^2/2$, e la probabilità che ne capiti almeno una è al più la somma: $\dfrac{n^2}2\cdot2^{-160}=\dfrac{n^2}{2^{161}}$. $\square$
@@ -210,21 +210,21 @@ Un'impronta ha $160$ bit. (a) Con $n$ contenuti diversi, dimostra che la probabi
 
 ## Hai capito? {#domande}
 
-::: domanda Perché serve l'antenato
+::: domanda Funzione dell'antenato comune
 Due versioni differiscono in una riga. Perché guardare anche l'antenato comune?
 ( ) Perché l'antenato ha sempre ragione. | Al contrario: chi gli somiglia ha lasciato la riga com'era.
 (x) Per sapere chi delle due ha cambiato la riga. | È l'informazione che i due file finali hanno perso.
 ( ) Per fare la media delle tre versioni. | L'unione sceglie, senza mescolare.
 :::
 
-::: domanda Un'unione senza conflitti
+::: domanda Significato di un'unione senza conflitti
 Il programma unisce due versioni senza fare domande. Che cosa è garantito?
 ( ) Che il programma unito funziona. | Due cambiamenti lontani possono contraddirsi nel significato.
 (x) Che nessun tratto è stato cambiato in due modi diversi. | È una garanzia sui posti: il senso va provato.
 ( ) Che le due persone hanno lavorato su file diversi. | Bastano tratti diversi dello stesso file.
 :::
 
-::: domanda Ritoccare il passato
+::: domanda Effetto di una modifica al passato
 Qualcuno cambia una virgola nella prima di cento versioni. Quanti nomi cambiano?
 ( ) Uno. | Sarebbe così se il nome dipendesse soltanto dal proprio contenuto.
 (x) Cento. | Ogni nome contiene quello del genitore, quindi tutto ciò che viene prima.

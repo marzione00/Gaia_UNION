@@ -107,7 +107,7 @@ Per reticoli generici nessun algoritmo noto, ordinario o quantistico, trova vett
 
 Il verbo è «conoscere»: come per la [scomposizione dei numeri](unit:algoritmo-di-shor-1), la difficoltà è un fatto osservato in quarant'anni di tentativi, e manca una dimostrazione.
 
-::: approfondimento Il caso medio e il caso peggiore
+::: approfondimento Caso medio e caso peggiore
 Un cifrario sceglie le sue chiavi a sorte, e la sorte potrebbe dare esemplari facili: certi numeri grandi si scompongono in un attimo. Nel $1996$ Miklós Ajtai dimostrò per i reticoli un teorema senza uguali in crittografia. Chi sapesse risolvere una certa famiglia di esemplari **presi a caso** saprebbe risolvere i reticoli **peggiori**, tutti. Scegliere a sorte è quindi sicuro quanto scegliere il caso più difficile, purché i peggiori siano davvero difficili.
 :::
 
@@ -143,7 +143,7 @@ Il bersaglio è $(6{,}4,\,3{,}2)$. Trova il punto del reticolo con la base $(4,1
 **La lettura.** Gli arrotondamenti sono simili. Un terzo di un vettore lungo pesa molto più di mezzo vettore corto.
 :::
 
-::: esempio Serratura fatta con due basi
+::: esempio Cifratura con due basi
 Bruno possiede una base corta e pubblica una base lunga dello stesso reticolo. Ada sceglie un punto del reticolo, che è il messaggio, gli aggiunge uno spostamento piccolo e spedisce il risultato. Chi può leggerlo?
 
 **Bruno.** Arrotonda con la base corta, toglie lo spostamento e ritrova il punto.
@@ -198,7 +198,7 @@ Già a dieci dimensioni la base lunga non ritrova mai il punto. A quaranta quell
 Sul foglio il punto più vicino si vede, e il problema sembra infantile. In $n$ dimensioni ogni punto ha un numero di vicini plausibili che cresce esponenzialmente con $n$: con coefficienti fra $-2$ e $2$ sono $5^n$, e per $n=500$ il numero ha $350$ cifre.
 :::
 
-::: errore Base storta come reticolo diverso
+::: errore Base storta creduta un altro reticolo
 Due basi che sembrano estranee possono generare gli stessi punti. Per verificarlo si scrivono i vettori dell'una nell'altra: i coefficienti devono essere interi, e i volumi uguali.
 :::
 

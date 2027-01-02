@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How many seats on the plane
+::: problema Forecast of airline passengers
 It is the end of $1953$. An airline knows the number of international passengers in every month of the last five years and must decide how many flights to schedule in January. A consultant proposes a very elaborate method, which reproduces the sixty past months almost perfectly. Is that enough to trust it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The passengers contest
+::: previsione Comparison of forecasting methods
 The passengers grow year after year and have a peak every summer. One month at a time is predicted. Which of these methods is most wrong?
 ( ) Repeating the last month.
 ( ) Repeating the same month of the year before.
@@ -76,7 +76,7 @@ $$\parte{m}{\pm1.96\,\sigma\sqrt{\tfrac{1-\varphi^{2h}}{1-\varphi^2}}}\qquad\par
 
 A forecast without a band is half an answer. The calculated band also supposes that the model is right and that the world stays as it is: the true one is wider.
 
-::: approfondimento A thousand series and a surprise
+::: approfondimento Makridakis competitions
 In $1982$ Spyros Makridakis published the results of a contest: twenty-four forecasting methods tested on $1001$ real series, from economics, industry and population, without showing the final values. The most refined methods did not beat the simple ones, and exponential smoothing behaved very well. Joining the forecasts of several methods often gave better results than any of them. Some statisticians were offended. The contest has been repeated several times with tens of thousands of series; complex methods began to win only when they could learn from very many series together. The basic rule has remained: first beat the lazy method, then we can talk.
 :::
 
@@ -90,7 +90,7 @@ In $1982$ Spyros Makridakis published the results of a contest: twenty-four fore
 
 ## Worked examples {#esempi}
 
-::: esempio Smoothing four values
+::: esempio Exponential smoothing of four values
 The values are $10,12,11,13$. With $\alpha=0.5$ and initial level $10$, find the one-step forecasts, their errors and the final forecast.
 
 **The levels.** After $12$: $10+0.5\cdot 2=11$. After $11$: $11$. After $13$: $12$.
@@ -100,7 +100,7 @@ The values are $10,12,11,13$. With $\alpha=0.5$ and initial level $10$, find the
 **The comparison.** The naive method is wrong by $2,1,2$: $1.67$. The next value predicted is $12$, against $13$.
 :::
 
-::: esempio How far we can see
+::: esempio Forecast horizon
 A series has $\varphi=0.8$, mean zero, $\sigma=1$, and today it is $4$. Give the forecast and the band at $95\%$ after one, two and ten steps.
 
 **One step.** $3.2\pm 1.96$.
@@ -139,21 +139,21 @@ The first column is the mean error, the second the forecast for January $1954$. 
 
 ## Common mistakes {#errori}
 
-::: errore Judging a method by the data it was fitted to
+::: errore Method evaluated on the fitting data
 A polynomial of high enough degree passes through all sixty months and predicts an absurd number for January. The error that matters is the one on data the method did not know.
 :::
 
-::: errore Giving a single number
+::: errore Forecast without an interval
 “In January $224$ thousand passengers.” To decide how many planes to prepare we need to know whether the true value can be $200$. We always give the two ends.
 :::
 
-::: errore Predicting far with a short memory
+::: errore Forecast beyond the memory of the series
 Beyond a few times the length of the memory, every honest method answers with the mean and the usual variety. A detailed long-term forecast describes the model, and little of the future.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Smoothing by hand [base]
+::: esercizio Level and forecast [base]
 Values $20,24,22,30$, initial level $20$. Find the final forecast with $\alpha=0.25$ and with $\alpha=1$. Which method is the second?
 >>> soluzione
 **With $0.25$.** $20+1=21$; $21+0.25=21.25$; $21.25+2.19\approx 23.44$.
@@ -161,7 +161,7 @@ Values $20,24,22,30$, initial level $20$. Find the final forecast with $\alpha=0
 **With $1$.** $30$: the naive method.
 :::
 
-::: esercizio An honest comparison [base]
+::: esercizio Mean absolute error of two methods [base]
 For the series $5,7,6,9,8$ calculate the mean absolute error, from the second value on, of the naive method and of the one that uses the mean of the previous values.
 >>> soluzione
 **Naive.** $2,1,3,1$: mean $1.75$.
@@ -171,7 +171,7 @@ For the series $5,7,6,9,8$ calculate the mean absolute error, from the second va
 **The reading.** The mean wins by a little. With four trials the difference is worth as much as the toss of a coin.
 :::
 
-::: esercizio The age of the data [medio]
+::: esercizio Mean age of the data in smoothing [medio]
 In smoothing the datum of $k$ steps ago weighs $\alpha(1-\alpha)^k$. Show that the weights add up to one and that the mean age of the data is $\tfrac{1-\alpha}\alpha$. Which $\alpha$ has the same mean age as a moving average of the last $N$ values?
 >>> soluzione
 **The sum.** $\alpha\sum(1-\alpha)^k=\alpha\cdot\tfrac1\alpha=1$.
@@ -181,7 +181,7 @@ In smoothing the datum of $k$ steps ago weighs $\alpha(1-\alpha)^k$. Show that t
 **The comparison.** The moving average has age $\tfrac{N-1}2$. Setting them equal, $\alpha=\tfrac2{N+1}$: with $N=9$, $\alpha=0.2$.
 :::
 
-::: esercizio A walk a year long [medio]
+::: esercizio Interval for a random walk [medio]
 The price of a commodity behaves like a random walk with daily shocks of standard deviation $1\%$. How wide is the band at $95\%$ after $4$, $25$ and $250$ days? What forecast is given?
 >>> soluzione
 **The bands.** $\pm1.96\%\sqrt h$: $\pm3.9\%$, $\pm9.8\%$, $\pm31\%$.
@@ -189,7 +189,7 @@ The price of a commodity behaves like a random walk with daily shocks of standar
 **The forecast.** Today's price, always. Only the width of the band is useful.
 :::
 
-::: esercizio Joining two forecasts [avanzato]
+::: esercizio Combination of forecasts [avanzato]
 Two methods have errors with mean zero, equal variance $v$ and correlation $r$. Find the variance of the error of the mean of the two forecasts. When is joining worthwhile? What happens with $r=0.5$?
 >>> soluzione
 **The variance.** $\tfrac14(v+v+2rv)=\tfrac{1+r}2\,v$.
@@ -201,21 +201,21 @@ Two methods have errors with mean zero, equal variance $v$ and correlation $r$. 
 
 ## Did you get it? {#domande}
 
-::: domanda A brilliant consultant
+::: domanda Fitting error and forecast error
 A method reproduces the past data with mean error $2$. In the rolling origin test it has error $19$, and the naive method $15.5$. What do we conclude?
 (x) It has learned the noise of the past, and for predicting the naive method is better. | The low error on the data seen is the sign that it imitated them.
 ( ) It is excellent, and the test was unlucky. | Over dozens of forecasts luck averages out.
 ( ) The two methods are equivalent. | The error is over $20\%$ higher.
 :::
 
-::: domanda Choosing the readiness
+::: domanda Smoothing parameter close to one
 On a series the smoothing with the smallest error has $\alpha=0.98$. What does it say about the series?
 ( ) That it has a strong season. | Simple smoothing ignores it, whatever $\alpha$ is.
 ( ) That it is noise around a fixed level. | In that case a very small $\alpha$ would win.
 (x) That it wanders: almost all the useful information is in the last value. | The method reduces to the naive one.
 :::
 
-::: domanda The band that stops
+::: domanda Limiting width of the band
 For a stationary series the forecast band stops widening. Why?
 (x) Because old shocks are forgotten while new ones arrive. | The band reaches the usual variety of the series.
 ( ) Because after a while the forecast becomes precise. | It is the opposite: the forecast has stopped knowing anything special.

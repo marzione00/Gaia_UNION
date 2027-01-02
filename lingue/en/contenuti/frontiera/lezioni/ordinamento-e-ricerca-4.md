@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two words, a fifth of a second
+::: problema Inverted index of a search engine
 You type "volcanoes Iceland" and in a fifth of a second the pages containing both words appear, among tens of billions. Reading a page takes at least a few microseconds: rereading them all at every question would take hours. What was prepared **beforehand**, and why does answering become so quick?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A thousand and ten million
+::: previsione Intersection of lists of different length
 A rare word appears in a thousand pages, a common one in ten million. The two lists are sorted. Which method finds the common pages with fewest comparisons?
 ( ) The two fingers.
 (x) Looking for each of the thousand in the long list, by halving.
@@ -81,7 +81,7 @@ A word present in one page out of two weighs $1$ bit, one present in one out of 
 
 **The best ten.** With a heap of ten places the results are gone through only once, without sorting them. If the pages are divided among a thousand machines, each finds **its own** ten, and the true ten are among those ten thousand.
 
-::: approfondimento The Jesuit and the maker of computers
+::: approfondimento Roberto Busa's concordances
 In the thirteenth century a group of Dominican friars in Paris, led by Hugh of Saint-Cher, compiled by hand a list of the words of the Bible with the passages in which they appear: it was an inverted index, and served to prepare sermons for centuries. In $1949$ an Italian Jesuit, Roberto Busa, wanted to do the same with the works of Thomas Aquinas, about eleven million words. He went to New York and convinced Thomas Watson, the head of IBM, to lend him punched-card machines. The work lasted thirty years: the words passed from cards to tapes, and in $1980$ the printing of fifty-six volumes was completed. Many date from there the study of texts with computers. Today the same index is built in less than a minute on a phone, and can be queried online.
 :::
 
@@ -93,7 +93,7 @@ In the thirteenth century a group of Dominican friars in Paris, led by Hugh of S
 
 ## Worked examples {#esempi}
 
-::: esempio Three words, one order
+::: esempio Intersection order and term weight
 We look for pages with "the", "volcanoes", "Iceland", present in $9\cdot10^9$, $2\cdot10^7$ and $4\cdot10^7$ pages out of $10^{10}$. In what order does it pay to intersect? What weights do they have?
 
 **The weights.** "the": $\log_2\tfrac{10}9\approx0.15$ bits. "volcanoes": $\log_2500\approx9$. "Iceland": $\log_2250\approx8$.
@@ -103,7 +103,7 @@ We look for pages with "the", "volcanoes", "Iceland", present in $9\cdot10^9$, $
 **The shortcut.** "the" shifts the score by a tenth of a bit or so: it is often ignored altogether. The order of the best ten almost never changes.
 :::
 
-::: esempio A list that shrinks
+::: esempio Compression of a page list
 A list of a million pages out of a billion uses $32$ bits per number: four megabytes. How is it squeezed?
 
 **The differences.** The list is sorted: we keep the distance from the previous page, on average $1000$.
@@ -183,21 +183,21 @@ With a hundred rare pages jumps cost a few thousand comparisons; with equally lo
 
 ## Common mistakes {#errori}
 
-::: errore Looking for the words in the pages at every question
+::: errore Page scan at every query
 It is fine for a hundred files on one's own disk. When the questions are many and the texts change little, one pays once for building the index and always saves.
 :::
 
-::: errore Sorting millions of results to show ten
+::: errore Full sorting of the results
 For the first ten a heap of ten elements is enough: almost all the candidates are discarded with **one** comparison.
 :::
 
-::: errore Believing that "found" means "true"
+::: errore Presence in an index and reliability
 An index says where the words appear. Whether the page is reliable is another question, and the score barely touches it, looking for example at who cites it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An index by hand [base]
+::: esercizio Manual construction of an index [base]
 Pages: $1$ "black cat", $2$ "dog and cat", $3$ "big black dog", $4$ "big cat". Write the lists of "cat", "dog", "black", "big" and answer "big dog".
 >>> soluzione
 **The lists.** "cat" $1,2,4$; "dog" $2,3$; "black" $1,3$; "big" $3,4$.
@@ -205,7 +205,7 @@ Pages: $1$ "black cat", $2$ "dog and cat", $3$ "big black dog", $4$ "big cat". W
 **The answer.** $\{2,3\}\cap\{3,4\}=\{3\}$.
 :::
 
-::: esercizio Moving the fingers [base]
+::: esercizio Intersection with two cursors [base]
 Intersect $1,4,6,9,15$ and $2,4,5,9,10,11$ with the two fingers. Write the pairs compared. How many steps?
 >>> soluzione
 **The pairs.** $(1,2)$, $(4,2)$, $(4,4)$ found, $(6,5)$, $(6,9)$, $(9,9)$ found, $(15,10)$, $(15,11)$.
@@ -213,7 +213,7 @@ Intersect $1,4,6,9,15$ and $2,4,5,9,10,11$ with the two fingers. Write the pairs
 **The steps.** Eight, under the maximum $5+6-1=10$: every match moves two fingers together.
 :::
 
-::: esercizio The ten of a thousand machines [medio]
+::: esercizio Merging the results of a thousand machines [medio]
 The pages are divided among a thousand machines, and each sends its own best ten. Prove that the best ten overall are among those received. Would nine per machine be enough?
 >>> soluzione
 **The proof.** If a page among the best ten were missing, its machine would have sent ten better than it. Then overall there would be at least ten better: a contradiction.
@@ -223,7 +223,7 @@ The pages are divided among a thousand machines, and each sends its own best ten
 **In practice.** With pages scattered at random it is almost impossible. One can ask less of each, accepting an extremely rare error, and save network.
 :::
 
-::: esercizio A phrase in quotation marks [medio]
+::: esercizio Search for an exact phrase [medio]
 We look for the exact phrase "calm sea". Why are the lists of pages insufficient? What is added? Find the phrase with these positions, on page $7$: "calm" in $3,18,40$; "sea" in $12,19,33$.
 >>> soluzione
 **What is missing.** The page "calm the wind, rough the sea" contains both words, far from each other.
@@ -233,7 +233,7 @@ We look for the exact phrase "calm sea". Why are the lists of pages insufficient
 **The search.** We intersect the first list, shifted by one, with the second: $4,19,41$ and $12,19,33$ have $19$ in common. The phrase starts at word $18$. It is the same algorithm, one level further down.
 :::
 
-::: esercizio When walking pays [avanzato]
+::: esercizio Choice between scan and binary search [avanzato]
 Two lists of lengths $m\le n$. The two fingers cost about $m+n$, the search by halves $m\log_2n$. For $n=10^6$ find the value of $m$ at which they are equal. Then show that no method by comparisons can do fewer than $\log_2\binom{m+n}m$ in the worst case, and compare that number with the cost by jumps for $m=1000$.
 >>> soluzione
 **The balance.** $m+10^6=19.93\,m$, $m\approx52\,800$: about a twentieth of $n$.
@@ -245,21 +245,21 @@ Two lists of lengths $m\le n$. The two fingers cost about $m+n$, the search by h
 
 ## Did you get it? {#domande}
 
-::: domanda Why keep the lists in order
+::: domanda Advantage of sorted lists
 What is gained by keeping the pages of every word in order?
 ( ) The most important pages on top. | The order is by page number; importance is another calculation.
 (x) Intersections in one pass, jumps, and differences that take few bits. | Three advantages from the same property.
 ( ) Only a cleaner look. | Order allows discarding without looking.
 :::
 
-::: domanda The word that weighs most
+::: domanda Weight of a rare term
 In a question with "of", "cat", "platypus", which word weighs most in the score?
 ( ) "of", because it appears most often. | It appears almost everywhere, so it distinguishes very little.
 (x) "platypus", because it is the rarest. | $\log_2\tfrac N{n_w}$ grows when $n_w$ decreases.
 ( ) "cat", because it is in the middle. | The position in the question makes no difference.
 :::
 
-::: domanda One of the two marks advances
+::: domanda Advancement of the cursors
 The two fingers are on $30$ in the first list and on $45$ in the second. What can be concluded?
 ( ) $45$ is missing from the first list. | It could appear further on.
 (x) $30$ is missing from the second list. | All that remains in the second is at least $45$.

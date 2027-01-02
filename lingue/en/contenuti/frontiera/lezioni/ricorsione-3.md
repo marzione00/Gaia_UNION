@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Paying one euro
+::: problema Number of ways to make an amount
 We have an unlimited number of coins of $1$, $2$, $5$, $10$, $20$ and $50$ cents. In how many different ways can one euro be made up?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 Binary search applies the method in the most economical way: one decision, a single problem, half as large.
 
-::: previsione Eleven numbers in order
+::: previsione Binary search on eleven elements
 The list contains $11$ sorted numbers, from $3$ to $59$, and we look for $40$, which is missing. How many numbers of the list are looked at before we can say so?
 ( ) All eleven, because we have to be certain.
 ( ) Six, that is, half of them.
@@ -133,7 +133,7 @@ Correctness too is proved by induction, this time strong, on the length of the l
 
 ## Worked examples {#esempi}
 
-::: esempio The ways of paying one euro
+::: esempio Counting coin combinations
 Apply the four questions to the initial problem.
 
 **The problem.** `ways(amount, coins)` returns the number of ways of making up `amount` using only the coins in the list `coins`, each as many times as we like. The order in which they are laid down is irrelevant.
@@ -164,7 +164,7 @@ print(ways(100, [50, 20, 10, 5, 2, 1]))
 **Checking a small case.** For $10$ cents with coins of $5$, $2$ and $1$: with two $5$-cent coins there is one way; with one of them $5$ is left, which is made up with zero, one or two $2$-cent coins, three ways; without $5$-cent coins we use from zero to five $2$-cent coins, six ways. In all $1+3+6=10$.
 :::
 
-::: esempio Merge sort
+::: esempio Merge sort in C++
 Write the sorting in C++, following the four questions.
 
 **The problem.** `sorted(v)` returns a list with the same elements as `v`, from the smallest to the largest.
@@ -211,21 +211,21 @@ The sign `<=` in the comparison has a useful consequence: when values are equal 
 
 ## Common mistakes {#errori}
 
-::: errore Counting the same case twice
+::: errore Repeated counting of the same combinations
 A first idea for the coins is: I choose any coin, then make up the rest. The code is short and the result is wrong, because it counts $2+1$ and $1+2$ as different ways. The possibilities considered by the decision must be disjoint. Proceeding one kind of coin at a time, without ever returning to a kind already abandoned, removes the repetitions.
 :::
 
-::: errore Copying the data at every call
+::: errore Copying of the data at every call
 In Python `v[1:]` builds a new list and costs as much as its length. A function that goes through a list of $n$ elements passing `v[1:]` each time makes about $n^2/2$ copies. For large data it is better to pass the indices of the ends, as the binary search of the lab does.
 :::
 
-::: errore Storing results when nothing repeats
+::: errore Memoisation without repeated subproblems
 Memoisation helps only if the same arguments come back several times. In merge sort the subproblems are all different, and keeping a record of them takes up space without saving time. Before adding a memory it pays to draw the tree for a small case and look for equal nodes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following a binary search [base]
+::: esercizio Trace of a binary search [base]
 In the list $1,3,5,8,13,21,34,55$, with positions from $0$ to $7$, we look for $21$. Which positions are looked at, if the middle is the integer part of the average of the ends?
 >>> soluzione
 **First step.** The ends are $0$ and $7$, the middle is $3$. The number in position $3$ is $8$, less than $21$: we carry on to the right.
@@ -235,7 +235,7 @@ In the list $1,3,5,8,13,21,34,55$, with positions from $0$ to $7$, we look for $
 **The count.** Two comparisons were enough. The maximum, with eight elements, is $\log_2 8+1=4$.
 :::
 
-::: esercizio Merging two lists [base]
+::: esercizio Comparisons in a merge [base]
 Merge the sorted lists $2,5,9$ and $1,6,7,8$. How many comparisons are needed?
 >>> soluzione
 **The sequence.** $2$ against $1$: $1$ goes through. $2$ against $6$: $2$ goes through. $5$ against $6$: $5$ goes through. $9$ against $6$, $7$ and $8$: $6$, $7$, $8$ go through.
@@ -245,7 +245,7 @@ Merge the sorted lists $2,5,9$ and $1,6,7,8$. How many comparisons are needed?
 **The count.** The comparisons are $6$. In general they are at most the sum of the lengths minus one, here exactly $3+4-1=6$, because each comparison places one element and the last one places itself.
 :::
 
-::: esercizio Paths in a grid [medio]
+::: esercizio Monotone paths in a grid [medio]
 From one corner of a grid we reach the opposite corner by moving one step to the right or down, with $r$ steps down and $c$ to the right. Write a recursive definition of the number of paths $p(r,c)$, compute $p(3,3)$ and compare the number of calls with and without memory.
 >>> soluzione
 **The decision.** The last step comes from above or from the left: $p(r,c)=p(r-1,c)+p(r,c-1)$.
@@ -257,7 +257,7 @@ From one corner of a grid we reach the opposite corner by moving one step to the
 **The calls.** Without memory the tree has one leaf for each path, hence $20$ leaves. A tree in which every internal node has two branches and there are $20$ leaves has $19$ internal nodes: $39$ calls in all. With memory the different calculations are at most as many as the crossings, $4\cdot 4=16$.
 :::
 
-::: esercizio The maximum by halves [medio]
+::: esercizio Maximum by halving [medio]
 To find the maximum of a list we can divide it in two, find the maximum of each half and compare them. How many comparisons are needed with $n$ elements? Is the method better than a loop?
 >>> soluzione
 **The recurrence.** One comparison to combine, plus those of the two halves: $T(n)=2T(n/2)+1$, with $T(1)=0$.
@@ -269,7 +269,7 @@ To find the maximum of a list we can divide it in two, find the maximum of each 
 **The reason.** To know the maximum every element other than the maximum must lose at least one comparison, so $n-1$ comparisons are unavoidable. Dividing in half pays when the division allows us to discard something or to combine more cheaply.
 :::
 
-::: esercizio Multiplying with three products [avanzato]
+::: esercizio Karatsuba's algorithm [avanzato]
 Two numbers with $n$ digits are written $x=a\cdot 10^{n/2}+b$ and $y=c\cdot 10^{n/2}+d$. The product requires $ac$, $ad+bc$ and $bd$, that is, four smaller products. Karatsuba observed that $ad+bc=(a+b)(c+d)-ac-bd$. Verify the identity, apply it to $12\cdot 34$ and compare the costs.
 >>> soluzione
 **The identity.** $(a+b)(c+d)=ac+ad+bc+bd$. Subtracting $ac$ and $bd$ leaves $ad+bc$.
@@ -283,21 +283,21 @@ Two numbers with $n$ digits are written $x=a\cdot 10^{n/2}+b$ and $y=c\cdot 10^{
 
 ## Did you get it? {#domande}
 
-::: domanda When memory is useful
+::: domanda Conditions for memoisation
 In which situation does storing the results of the calls save a great deal of time?
 ( ) In merge sort, because there are many calls. | There are many calls, all on different lists: no result would be reused.
 (x) In counting the paths in a grid, because many paths go through the same crossing. | The number of paths from a crossing is needed several times, and computing it only once cuts the calls from thousands to a few dozen.
 ( ) In binary search, because the list is sorted. | The search opens a single chain of calls, each on a different interval.
 :::
 
-::: domanda The right decision
+::: domanda Choice of the recursive decision
 To count the ways of making up an amount someone proposes: “I choose the first coin among all kinds, then count the ways for the rest”. What does it produce?
 ( ) The correct result, with more calls. | The result changes: the cases considered overlap.
 (x) The number of ordered sequences of coins, larger than the one we want. | $2+1$ and $1+2$ are counted separately. The function answers a different question, the one in which order matters.
 ( ) An endless recursion. | The amount decreases at every step, so the calls terminate.
 :::
 
-::: domanda The cost of the levels
+::: domanda Cost by levels of a recursion
 A function divides the data into two halves, solves them both and then combines the results with a constant amount of work, independent of $n$. How does the cost grow?
 ( ) Like $n\log n$, as in merge sort. | In merging the work of combining is proportional to $n$. Here it is constant.
 ( ) Like $\log n$, because the data are halved. | They are halved, and there are two halves to solve: the problems double at every level.

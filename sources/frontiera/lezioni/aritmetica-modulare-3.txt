@@ -187,7 +187,7 @@ Un risultato diverso da $1$ dimostra che il numero è composto. Un risultato ugu
 :::
 
 # esercizi
-::: esercizio Esponenziazione per quadrati ¦ Exponentiation by squaring [base]
+::: esercizio Esponenziazione per quadrati ¦ Application of exponentiation by squaring [base]
 Calcola $5^{11}$ modulo $13$ con i quadrati, e $2^{100}$ modulo $11$ con il teorema di Fermat.
 @ Calculate $5^{11}$ modulo $13$ with squares, and $2^{100}$ modulo $11$ with Fermat's theorem.
 >>> soluzione

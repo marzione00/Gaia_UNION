@@ -31,7 +31,7 @@ The analogy has two limits.
 
 Every column is a photon. From the top: the digit and the basis chosen by Ada, the polarisation sent, Bruno's basis and reading. The green columns are those in which the bases coincide.
 
-::: previsione Different digits before the phone call
+::: previsione Differing digits before the comparison of bases
 A thousand photons, perfect line, nobody listening. Before comparing the bases, in how many positions does Bruno's reading differ from Ada's digit?
 ( ) None: the line is perfect.
 (x) About $250$.
@@ -99,7 +99,7 @@ So whoever intercepts a photon must guess. If they wait for the phone call to le
 
 **The signature on the phone call.** The public line can be heard by everybody, provided nobody **alters** it. An intruder who cut both the fibre and the telephone could play Bruno's part with Ada and Ada's with Bruno. An authenticity check is needed, and for that a small key shared in advance. Part of every new key is used to authenticate the next phone call: the protocol **lengthens** a secret, and to begin it wants a short one.
 
-::: approfondimento Thirty-two centimetres
+::: approfondimento First experimental realisation, 1989
 The idea was presented at a conference in Bangalore and for years almost nobody took it seriously. In the autumn of $1989$ Bennett, Brassard and some students built the first device: the photons crossed thirty-two centimetres of air. Brassard later recounted that the power supplies hummed differently according to the polarisation being prepared: the transmission was inviolable, as long as the spy was deaf. The joke contains a serious lesson. Proofs concern states, and devices have other voices.
 :::
 
@@ -113,7 +113,7 @@ The idea was presented at a conference in Bangalore and for years almost nobody 
 
 ## Worked examples {#esempi}
 
-::: esempio Eight photons
+::: esempio Exchange of eight photons
 Ada chooses the digits $0\,1\,1\,0\,1\,0\,0\,1$ and the bases $+\times\times++\times+\times$. Bruno measures with $+\,+\times\times+\times\times\,\times$. What is the sifted key?
 
 **The positions.** The bases coincide in the first, third, fifth, sixth and eighth.
@@ -177,7 +177,7 @@ Four letters are thirty-two bits. With the sixteen digits spent on the check abo
 The photons carry digits drawn by lot, and nobody knows in advance which will become the key. The message travels afterwards, encrypted, on any line. If an intruder disturbs the exchange a random sequence is thrown away, and no secret has been lost.
 :::
 
-::: errore Bases announced too early
+::: errore Premature announcement of the bases
 If Ada announces the bases before Bruno has measured, whoever is on the line measures in the right one, reads every digit and sends on an identical photon. No error gives them away. The order of the steps is the security.
 :::
 
@@ -211,7 +211,7 @@ Ada encrypts two messages with the same key: $c_1=m_1\oplus k$ and $c_2=m_2\oplu
 **The known word.** Adding $m_1$ one reads $m_2$ in full, and from $c_1$ one obtains $k$. In the nineteen-forties some Soviet keys were printed twice, and part of those messages was read in this way.
 :::
 
-::: esercizio Digits per second [medio]
+::: esercizio Key generation rate [medio]
 A source emits $10^8$ photons per second, $1\%$ of them arrive and are detected, and a quarter of the kept positions goes into the check. How many digits of key are obtained per second? Are they enough for a phone call at $10$ kilobits per second? And for a film at $5$ megabits per second?
 >>> soluzione
 **The digits.** $10^8\cdot0.01\cdot\tfrac12\cdot\tfrac34=3.75\cdot10^5$ per second.
@@ -231,7 +231,7 @@ Ada and Bruno choose the basis $+$ with probability $0.9$. Which share of the po
 
 ## Did you get it? {#domande}
 
-::: domanda Content of the phone call
+::: domanda Content of the public communication
 Ada and Bruno announce all the bases in public. Why does a listener not know the key?
 (x) The basis tells which question to ask the photon, and the photon has already been measured by Bruno. | The answer has stayed between Ada and Bruno.
 ( ) The announced bases are false. | They are true, otherwise the key would come out different.
@@ -245,7 +245,7 @@ Ada sends the digit $0$ in the basis $\times$. Bruno measures in the basis $+$ a
 ( ) That the basis was right. | The reading $0$ comes out with both bases.
 :::
 
-::: domanda Phone call without an authenticity check
+::: domanda Unauthenticated public channel
 An intruder controls both the fibre and the public line, and can alter both. What can he do?
 ( ) Copy the photons and send them on intact. | Copying is forbidden in any case.
 ( ) Nothing: quantum mechanics protects the phone call too. | It protects the photons. The phone call is ordinary communication.

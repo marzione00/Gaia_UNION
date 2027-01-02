@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre desideri a testa ¦ Three wishes each
+::: problema Soddisfacibilità con tre letterali ¦ Satisfiability with three literals
 Si organizza una festa. Ogni invitato esprime tre desideri, del tipo «ci sia la musica», «niente fuochi», «si mangi all'aperto», ed è contento se **almeno uno** è rispettato. Con quattro invitati si trova un accordo a occhio. Con duecento invitati e sessanta decisioni da prendere, si può accontentare tutti? E che cosa c'entra questa festa con un gruppo di persone senza litigi, cioè con un disegno di punti e linee?
 @ A party is being organised. Every guest expresses three wishes, such as "let there be music", "no fireworks", "let us eat outdoors", and is happy if **at least one** is respected. With four guests an agreement is found by eye. With two hundred guests and sixty decisions to take, can everybody be made happy? And what does this party have to do with a group of people without quarrels, that is with a drawing of points and lines?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ The organiser knows the guests and can bargain. The reduction translates **every** formula, even the most twisted, without understanding its meaning.
 
 # esperimento
-::: previsione Accontentare quattro clausole ¦ Pleasing four clauses
+::: previsione Formula insoddisfacibile di quattro clausole ¦ Unsatisfiable formula of four clauses
 Le quattro richieste sono $x\lor y$, $x\lor\neg y$, $\neg x\lor y$, $\neg x\lor\neg y$. Nel disegno ci sono quattro gruppi da due nodi. Quanti nodi si riescono a scegliere senza due collegati?
 @ The four requests are $x\lor y$, $x\lor\neg y$, $\neg x\lor y$, $\neg x\lor\neg y$. In the drawing there are four groups of two nodes. How many nodes can be chosen with no two connected?
 ( ) Due.
@@ -76,7 +76,7 @@ $$\varphi=\parte{i}{\varphi_{\text{⟦inizio¦start⟧}}}\land\parte{f}{\varphi_
 :::
 È l'idea del teorema: la storia di un calcolo è una **tabella**, e le regole di una [macchina di Turing](unit:macchine-di-turing-1) sono locali. Per sapere se la tabella è onesta basta guardarla a pezzetti, e ogni pezzetto è una piccola formula.
 @ It is the idea of the theorem: the history of a computation is a **table**, and the rules of a [Turing machine](unit:macchine-di-turing-1) are local. To know whether the table is honest it is enough to look at it in small pieces, and every piece is a small formula.
-::: approfondimento Due scoperte lontane ¦ Two distant discoveries
+::: approfondimento Scoperta indipendente di Cook e Levin ¦ Independent discovery by Cook and Levin
 Stephen Cook presentò il teorema a un convegno nel maggio $1971$, a Shaker Heights, in Ohio. Leonid Levin ci arrivò a Mosca in quegli stessi anni e pubblicò due pagine nel $1973$, con sei problemi al posto di uno; in Occidente se ne seppe con molto ritardo. L'anno dopo l'articolo di Cook, Karp mostrò quanto fosse contagioso. Oggi il teorema si usa ogni giorno **nel verso opposto** a quello per cui era nato: invece di dire «questo problema è difficile come SAT», si traduce il proprio problema in SAT e lo si affida a un programma specializzato. È l'argomento della [prossima lezione](unit:p-np-e-np-completezza-4).
 @ Stephen Cook presented the theorem at a conference in May $1971$, in Shaker Heights, Ohio. Leonid Levin arrived at it in Moscow in those same years and published two pages in $1973$, with six problems in place of one; in the West the news arrived very late. The year after Cook's paper, Karp showed how contagious it was. Today the theorem is used every day **in the opposite direction** to the one it was born for: instead of saying "this problem is as hard as SAT", people translate their own problem into SAT and hand it to a specialised program. It is the subject of the [next lesson](unit:p-np-e-np-completezza-4).
 :::
@@ -105,7 +105,7 @@ Se un $a_i$ è vero, si rendono vere le $u$ prima di lui e false quelle dopo. Se
 @ If some $a_i$ is true, we make the $u$ before it true and those after it false. If all the $a_i$ are false, the first clause imposes $u_1$, the second $u_2$, and so on up to the last, which stays false. $\square$
 
 # esempi
-::: esempio Tradurre a mano ¦ Translating by hand
+::: esempio Riduzione di una formula assegnata ¦ Reduction of a given formula
 $\varphi=(x\lor y\lor z)\land(\neg x\lor\neg y\lor z)$.
 @ $\varphi=(x\lor y\lor z)\land(\neg x\lor\neg y\lor z)$.
 **I nodi.** Sei: $x_1,y_1,z_1$ e $\bar x_2,\bar y_2,z_2$.
@@ -163,21 +163,21 @@ I due metodi vanno d'accordo ogni volta. Con poche clausole le formule si soddis
 @ The two methods agree every time. With few clauses the formulas are always satisfiable, and as clauses are added this happens less and less often. With many variables the passage becomes abrupt, and we shall measure it in the next lesson.
 
 # errori
-::: errore Collegare anche i letterali uguali ¦ Connecting equal literals too
+::: errore Archi fra letterali uguali ¦ Edges between equal literals
 Due nodi con la stessa etichetta $z$ in gruppi diversi vanno lasciati **senza** arco: possono testimoniare insieme. Gli archi fra gruppi uniscono soltanto un letterale al suo contrario.
 @ Two nodes with the same label $z$ in different groups must be left **without** an edge: they can testify together. The edges between groups join only a literal to its opposite.
 :::
-::: errore Trattare 2-SAT come 3-SAT ¦ Treating 2-SAT like 3-SAT
+::: errore Differenza fra 2-SAT e 3-SAT ¦ Difference between 2-SAT and 3-SAT
 Con due letterali per clausola il problema sta in P. $a\lor b$ vuol dire «se $a$ è falso allora $b$», cioè due frecce, e la formula si soddisfa quando nessuna variabile raggiunge il suo contrario e torna indietro: una visita del grafo. Il terzo letterale cambia tutto.
 @ With two literals per clause the problem is in P. $a\lor b$ means "if $a$ is false then $b$", that is two arrows, and the formula is satisfiable when no variable reaches its opposite and comes back: a visit of the graph. The third literal changes everything.
 :::
-::: errore Spezzare una clausola senza variabili nuove ¦ Splitting a clause without new variables
+::: errore Suddivisione di una clausola senza variabili ausiliarie ¦ Clause splitting without auxiliary variables
 $(a\lor b\lor c\lor d)$ è diversa da $(a\lor b)\land(c\lor d)$: con $a$ vera e il resto falso la prima è vera e la seconda è falsa. Serve la variabile $u$ che porta la promessa da un pezzo all'altro.
 @ $(a\lor b\lor c\lor d)$ differs from $(a\lor b)\land(c\lor d)$: with $a$ true and the rest false the first is true and the second is false. We need the variable $u$ that carries the promise from one piece to the other.
 :::
 
 # esercizi
-::: esercizio Contare nodi e archi ¦ Counting nodes and edges [base]
+::: esercizio Dimensione del grafo di una formula ¦ Size of the graph of a formula [base]
 Per $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ quanti nodi e quanti archi ha il grafo? Trova tre nodi indipendenti.
 @ For $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ how many nodes and how many edges does the graph have? Find three independent nodes.
 >>> soluzione
@@ -190,7 +190,7 @@ Per $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ quant
 **Tre nodi.** $x$ nella prima, $y$ nella seconda, $x$ nella terza: con $x$ e $y$ vere le clausole sono soddisfatte.
 @ **Three nodes.** $x$ in the first, $y$ in the second, $x$ in the third: with $x$ and $y$ true the clauses are satisfied.
 :::
-::: esercizio Spezzare una clausola ¦ Splitting a clause [base]
+::: esercizio Clausole con cinque letterali ¦ Clauses with five literals [base]
 Riscrivi $(a\lor b\lor c\lor d\lor e)$ come clausole da tre letterali. Verifica il caso in cui soltanto $d$ è vera.
 @ Rewrite $(a\lor b\lor c\lor d\lor e)$ as clauses with three literals. Check the case in which only $d$ is true.
 >>> soluzione
@@ -200,7 +200,7 @@ Riscrivi $(a\lor b\lor c\lor d\lor e)$ come clausole da tre letterali. Verifica 
 **Soltanto $d$ vera.** $u$ vera soddisfa la prima, $v$ vera la seconda, $d$ la terza.
 @ **Only $d$ true.** $u$ true satisfies the first, $v$ true the second, $d$ the third.
 :::
-::: esercizio Una colorazione come formula ¦ A colouring as a formula [medio]
+::: esercizio Colorazione espressa come formula ¦ Colouring expressed as a formula [medio]
 Riduci «questo grafo si colora con tre colori?» a SAT. Quante variabili e quante clausole servono per $n$ nodi e $m$ archi?
 @ Reduce "can this graph be coloured with three colours?" to SAT. How many variables and how many clauses are needed for $n$ nodes and $m$ edges?
 >>> soluzione
@@ -213,7 +213,7 @@ Riduci «questo grafo si colora con tre colori?» a SAT. Quante variabili e quan
 **Vicini diversi.** Per ogni arco $vw$ e colore $k$: $(\neg c_{v,k}\lor\neg c_{w,k})$. Sono $3m$, in tutto $n+3m$ clausole.
 @ **Different neighbours.** For every edge $vw$ and colour $k$: $(\neg c_{v,k}\lor\neg c_{w,k})$. They are $3m$, in all $n+3m$ clauses.
 :::
-::: esercizio Disequazioni a numeri interi ¦ Inequalities with integers [medio]
+::: esercizio Programmazione intera ¦ Integer programming [medio]
 **Programmazione intera**: esistono numeri interi che soddisfano un sistema di disequazioni lineari? Riduci 3-SAT a questo problema.
 @ **Integer programming**: are there integers that satisfy a system of linear inequalities? Reduce 3-SAT to this problem.
 >>> soluzione
@@ -226,7 +226,7 @@ Riduci «questo grafo si colora con tre colori?» a SAT. Quante variabili e quan
 **La doppia freccia.** La somma è almeno $1$ quando almeno un addendo vale $1$, cioè quando un letterale è vero. Con numeri reali al posto degli interi il sistema si risolve in fretta: è l'obbligo di essere interi a renderlo difficile.
 @ **The double arrow.** The sum is at least $1$ when at least one term equals $1$, that is when a literal is true. With real numbers in place of integers the system is solved quickly: it is the obligation to be integers that makes it hard.
 :::
-::: esercizio Tre colori che fanno un «oppure» ¦ Three colours that make an "or" [avanzato]
+::: esercizio Dispositivo per la disgiunzione ¦ Gadget for the disjunction [avanzato]
 Un grafo ha un triangolo di base con i colori V (vero), F (falso), N. Il pezzo «oppure» per $a$, $b$ ha tre nodi nuovi $p,q,r$ collegati fra loro, con gli archi $ap$ e $bq$. I nodi $a$, $b$ sono V o F. Dimostra che $r$ può essere colorato V quando almeno uno fra $a$ e $b$ è V, ed è costretto a F quando sono tutti e due F.
 @ A graph has a base triangle with the colours T (true), F (false), N. The "or" piece for $a$, $b$ has three new nodes $p,q,r$ connected to one another, with the edges $ap$ and $bq$. The nodes $a$, $b$ are T or F. Prove that $r$ can be coloured T when at least one of $a$ and $b$ is T, and is forced to F when both are F.
 >>> soluzione
@@ -241,7 +241,7 @@ Un grafo ha un triangolo di base con i colori V (vero), F (falso), N. Il pezzo �
 :::
 
 # domande
-::: domanda Perché i triangoli ¦ Why triangles
+::: domanda Funzione dei triangoli nella riduzione ¦ Function of the triangles in the reduction
 A che cosa serve l'arco fra due letterali della stessa clausola?
 @ What is the edge between two literals of the same clause for?
 ( ) A impedire che siano veri entrambi. | Possono esserlo; il grafo ne sceglie uno come testimone.
@@ -251,7 +251,7 @@ A che cosa serve l'arco fra due letterali della stessa clausola?
 (x) A fare in modo che ogni clausola dia al più un nodo. | Così $m$ nodi obbligano a coprire tutte le clausole.
 @ To make every clause give at most one node. | So $m$ nodes force all the clauses to be covered.
 :::
-::: domanda Il certificato nella tabella ¦ The certificate in the table
+::: domanda Certificato nella tabella di Cook e Levin ¦ Certificate in the Cook-Levin table
 Nella dimostrazione di Cook e Levin, dove si nasconde la ricerca del certificato?
 @ In the proof of Cook and Levin, where does the search for the certificate hide?
 ( ) Nel numero di passi $p(n)$. | È una misura fissata prima.
@@ -261,7 +261,7 @@ Nella dimostrazione di Cook e Levin, dove si nasconde la ricerca del certificato
 (x) Nelle caselle della prima riga lasciate libere. | Soddisfare la formula vuol dire riempirle bene.
 @ In the cells of the first row left free. | Satisfying the formula means filling them in well.
 :::
-::: domanda Una riduzione in più ¦ One more reduction
+::: domanda Riduzione verso SAT ¦ Reduction to SAT
 Un collega riduce il suo problema di orari a SAT in tempo polinomiale. Che cosa ha dimostrato?
 @ A colleague reduces her timetable problem to SAT in polynomial time. What has she proved?
 (x) Che gli orari si possono affidare a un programma per SAT. | È l'uso pratico più comune.

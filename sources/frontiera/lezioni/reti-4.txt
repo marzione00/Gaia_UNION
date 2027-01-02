@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La rete che rallentò ottocento volte ¦ The network that slowed down eight hundredfold
+::: problema Collasso da congestione del 1986 ¦ Congestion collapse of 1986
 Nell'ottobre del 1986 il collegamento fra il Lawrence Berkeley Laboratory e l'università di Berkeley, distanti meno di quattrocento metri, passò da $32\,000$ bit al secondo a $40$. Le linee funzionavano, i computer erano accesi, e tutti stavano spedendo. Proprio questo era il guasto: ognuno, vedendo ritardare le conferme, rispediva più in fretta. Come si convincono milioni di macchine, che ignorano l'esistenza l'una dell'altra, a dividersi le linee in parti ragionevoli?
 @ In October 1986 the connection between the Lawrence Berkeley Laboratory and the University of Berkeley, less than four hundred metres apart, went from $32\,000$ bits per second to $40$. The lines worked, the computers were on, and everybody was sending. This was precisely the fault: each, seeing the acknowledgements delayed, resent faster. How can millions of machines, ignorant of one another's existence, be persuaded to share the lines in reasonable parts?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Polite people regulate themselves. A rude program can resend at full force, and the network mostly lets it: the balance rests on the fact that almost everybody uses the same code.
 
 # esperimento
-::: previsione Partenze disuguali ¦ Unequal starts
+::: previsione Convergenza di due finestre ¦ Convergence of two windows
 Due trasferimenti si dividono un canale che regge $30$ pacchetti in volo. Il primo parte con una finestra di $2$, il secondo di $20$. Tutti e due aggiungono uno a giro, e dimezzano insieme quando la somma supera $30$. Come saranno le finestre dopo molti giri?
 @ Two transfers share a channel that holds $30$ packets in flight. The first starts with a window of $2$, the second of $20$. Both add one per round, and halve together when the sum exceeds $30$. What will the windows be like after many rounds?
 ( ) Il secondo resta sempre dieci volte più grande.
@@ -92,7 +92,7 @@ Dalla formula si leggono due fatti. Per andare dieci volte più veloci servono p
 @ | **HTTP** | give me the page: `GET /`; answer `200`, and the content |
 Quattro andate e ritorno prima di vedere il primo byte. Con un server a $20$ ms sono $80$ ms, con uno oltreoceano quasi mezzo secondo. Per questo i siti molto visitati tengono copie delle pagine in centinaia di città, e i protocolli recenti fondono il secondo e il terzo passo in uno solo.
 @ Four round trips before seeing the first byte. With a server at $20$ ms they are $80$ ms, with one across the ocean almost half a second. This is why much visited sites keep copies of their pages in hundreds of cities, and recent protocols merge the second and third step into one.
-::: approfondimento Una regola che nessuno ha imposto ¦ A rule nobody imposed
+::: approfondimento Van Jacobson e il controllo della congestione ¦ Van Jacobson and congestion control
 Van Jacobson lavorava a Berkeley quando la rete crollò, e con Michael Karels cercò la causa per due anni. L'articolo del 1988 parte da un principio preso dalla fisica: in regime un pacchetto nuovo deve entrare soltanto quando uno vecchio esce, come in un fluido in equilibrio. Il crollo avveniva perché il principio era violato in tre punti: all'avvio, nella stima della scadenza, e quando la capienza cambiava. Le tre correzioni erano poche righe di codice ciascuna, distribuite gratuitamente. Chi le installava vedeva migliorare la propria connessione, e così il resto del mondo le adottò senza che nessuno avesse il potere di imporle. L'anno dopo Dah-Ming Chiu e Raj Jain pubblicarono la prova, con il disegno qui sopra, che «aumentare aggiungendo e ridurre dividendo» porta alle parti uguali.
 @ Van Jacobson worked in Berkeley when the network collapsed, and with Michael Karels he looked for the cause for two years. The article of 1988 starts from a principle taken from physics: in a steady state a new packet must enter only when an old one leaves, as in a fluid in equilibrium. The collapse happened because the principle was violated in three places: at the start, in the estimate of the timeout, and when the capacity changed. The three corrections were a few lines of code each, distributed free of charge. Whoever installed them saw their own connection improve, and so the rest of the world adopted them without anybody having the power to impose them. The following year Dah-Ming Chiu and Raj Jain published the proof, with the drawing above, that "increasing by adding and decreasing by dividing" leads to equal shares.
 :::
@@ -106,7 +106,7 @@ Van Jacobson lavorava a Berkeley quando la rete crollò, e con Michael Karels ce
 @ **The formula for the rate.** In the steady state the window goes up from $\tfrac W2$ to $W$, one packet per round, hence in $\tfrac W2$ rounds. The mean window is $\tfrac34W$, and the packets sent between two losses are about $\tfrac W2\cdot\tfrac34W=\tfrac38W^2$. One of these is lost: $p=\tfrac8{3W^2}$, that is $W=\sqrt{\tfrac8{3p}}$. The rate is $\tfrac34\tfrac WR=\tfrac1R\sqrt{\tfrac9{16}\cdot\tfrac8{3p}}=\tfrac1R\sqrt{\tfrac3{2p}}$. $\square$
 
 # esempi
-::: esempio Una pagina da due megabyte ¦ A two-megabyte page
+::: esempio Tempo di scaricamento di una pagina ¦ Download time of a page
 La linea porta $100$ Mbit/s, l'andata e ritorno dura $50$ ms, la finestra parte da $10$ pacchetti da $1460$ byte. Quanto si aspetta per una pagina da $2$ MB, contando i tre giri iniziali prima della richiesta?
 @ The line carries $100$ Mbit/s, the round trip lasts $50$ ms, the window starts from $10$ packets of $1460$ bytes. How long do we wait for a $2$ MB page, counting the three initial rounds before the request?
 **I dati in volo.** $10^8\cdot0{,}05/8=625$ kB, cioè $428$ pacchetti.
@@ -116,7 +116,7 @@ La linea porta $100$ Mbit/s, l'andata e ritorno dura $50$ ms, la finestra parte 
 **Il tempo.** Circa $3+6+2=11$ giri, poco più di mezzo secondo. A piena velocità i $2$ MB passerebbero in $0{,}16$ secondi: due terzi del tempo se ne vanno a scaldare i motori.
 @ **The time.** About $3+6+2=11$ rounds, a little more than half a second. At full rate the $2$ MB would pass in $0.16$ seconds: two thirds of the time go into warming up the engines.
 :::
-::: esempio Quanto pesa una perdita su mille ¦ How much one loss in a thousand weighs
+::: esempio Effetto delle perdite sulla velocità ¦ Effect of losses on throughput
 Pacchetti da $1460$ byte, $R=100$ ms, $p=0{,}001$. Che velocità dà la formula? E con $p=10^{-5}$?
 @ Packets of $1460$ bytes, $R=100$ ms, $p=0.001$. What rate does the formula give? And with $p=10^{-5}$?
 **La prima.** $\sqrt{1500}\approx38{,}7$ pacchetti per giro, $387$ al secondo: $4{,}5$ Mbit/s, qualunque sia la linea.
@@ -164,21 +164,21 @@ Soltanto la prima regola porta alla metà ciascuno. Nella seconda parte la fines
 @ Only the first rule leads to half each. In the second part the mean window observed is a little above that of the formula, which had been derived with regular losses: the link with $\tfrac1{\sqrt p}$ holds over two orders of magnitude.
 
 # errori
-::: errore Pensare che ogni perdita sia un guasto ¦ Thinking that every loss is a fault
+::: errore Perdita interpretata come guasto ¦ Loss interpreted as a fault
 In questa regola le perdite sono il **segnale**: si cresce finché qualcosa cade, per scoprire quanto regge la strada. Una rete senza nessuna perdita, di solito, è una rete poco usata.
 @ In this rule losses are the **signal**: one grows until something falls, to discover how much the road can hold. A network without any loss is usually a little used network.
 :::
-::: errore Aprire molti collegamenti per averne di più ¦ Opening many connections to get more
+::: errore Collegamenti paralleli ed equità ¦ Parallel connections and fairness
 Se ogni trasferimento riceve una parte uguale, chi ne apre dieci prende dieci parti. Funziona, a spese degli altri. Le parti sono uguali per collegamento, e chi parla di equità dovrebbe dire fra chi: collegamenti, persone, case.
 @ If every transfer gets an equal share, whoever opens ten takes ten shares. It works, at the expense of others. The shares are equal per connection, and whoever speaks of fairness should say among whom: connections, people, homes.
 :::
-::: errore Comprare più velocità per pagine lente ad aprirsi ¦ Buying more speed for pages slow to open
+::: errore Velocità acquistata contro il ritardo ¦ Bandwidth bought against latency
 Una pagina piccola passa il tempo in andate e ritorno. Raddoppiare i megabit la lascia quasi uguale; dimezzare la distanza dal server dimezza l'attesa.
 @ A small page spends its time in round trips. Doubling the megabits leaves it almost the same; halving the distance from the server halves the wait.
 :::
 
 # esercizi
-::: esercizio Il dente di sega ¦ The sawtooth [base]
+::: esercizio Periodo del dente di sega ¦ Period of the sawtooth [base]
 Un solo trasferimento, canale da $40$ pacchetti. La finestra si dimezza quando supera $40$. Fra quali valori oscilla in regime? Quanti giri passano fra due perdite? Quale quota del canale usa in media?
 @ A single transfer, a channel of $40$ packets. The window halves when it exceeds $40$. Between which values does it swing in the steady state? How many rounds pass between two losses? What share of the channel does it use on average?
 >>> soluzione
@@ -191,7 +191,7 @@ Un solo trasferimento, canale da $40$ pacchetti. La finestra si dimezza quando s
 **La quota.** La media è circa $30$ su $40$: tre quarti.
 @ **The share.** The mean is about $30$ out of $40$: three quarters.
 :::
-::: esercizio Contare i viaggi ¦ Counting the journeys [base]
+::: esercizio Andate e ritorno nel caricamento di una pagina ¦ Round trips in loading a page [base]
 Una pagina piccola richiede quattro andate e ritorno. Quanto si aspetta con un server a $15$ ms di andata e ritorno e con uno a $180$? E se la risposta del DNS è già in memoria, e i passi TCP e TLS sono fusi?
 @ A small page requires four round trips. How long do we wait with a server at $15$ ms of round trip and with one at $180$? And if the DNS answer is already in memory, and the TCP and TLS steps are merged?
 >>> soluzione
@@ -201,7 +201,7 @@ Una pagina piccola richiede quattro andate e ritorno. Quanto si aspetta con un s
 **Due giri.** $30$ ms e $360$ ms: resta il doppio passo saluto e richiesta.
 @ **Two rounds.** $30$ ms and $360$ ms: the double step of greeting and request remains.
 :::
-::: esercizio Tre trasferimenti ¦ Three transfers [medio]
+::: esercizio Evoluzione di tre finestre ¦ Evolution of three windows [medio]
 Tre trasferimenti partono con finestre $3$, $9$, $27$, crescono di uno a giro e dimezzano insieme. Quanto valgono le differenze dopo quattro perdite? Se il canale regge $60$ pacchetti, a quali valori tendono le finestre quando il canale è pieno?
 @ Three transfers start with windows $3$, $9$, $27$, grow by one per round and halve together. What are the differences after four losses? If the channel holds $60$ packets, to which values do the windows tend when the channel is full?
 >>> soluzione
@@ -211,7 +211,7 @@ Tre trasferimenti partono con finestre $3$, $9$, $27$, crescono di uno a giro e 
 **I valori.** Uguali e con somma $60$: $20$ ciascuno.
 @ **The values.** Equal and with sum $60$: $20$ each.
 :::
-::: esercizio Lontano e vicino ¦ Far and near [medio]
+::: esercizio Ripartizione fra ritardi diversi ¦ Sharing between different latencies [medio]
 Due trasferimenti incontrano le stesse perdite, $p=0{,}0005$, con pacchetti da $1460$ byte. Il primo ha $R=20$ ms, il secondo $R=200$ ms. Che velocità danno le formule? Come si può pareggiare senza toccare la rete?
 @ Two transfers meet the same losses, $p=0.0005$, with packets of $1460$ bytes. The first has $R=20$ ms, the second $R=200$ ms. What rates do the formulas give? How can they be made equal without touching the network?
 >>> soluzione
@@ -224,7 +224,7 @@ Due trasferimenti incontrano le stesse perdite, $p=0{,}0005$, con pacchetti da $
 **Il rimedio.** Una crescita misurata in secondi, al posto dei giri: è l'idea di Cubic. Oppure una copia dei dati più vicina.
 @ **The remedy.** A growth measured in seconds, in place of rounds: it is the idea of Cubic. Or a copy of the data closer by.
 :::
-::: esercizio Pendenze diverse ¦ Different slopes [avanzato]
+::: esercizio Ripartizione fra incrementi diversi ¦ Sharing between different increments [avanzato]
 Il primo trasferimento aggiunge $1$ a ogni giro, il secondo $a$; dimezzano insieme quando la somma supera $C$. Dimostra che le finestre, contate subito dopo ogni dimezzamento, convergono, e trova in che proporzione si dividono il canale. Che cosa ne segue per due TCP con tempi di andata e ritorno $R$ e $2R$?
 @ The first transfer adds $1$ at every round, the second $a$; they halve together when the sum exceeds $C$. Prove that the windows, counted right after every halving, converge, and find in what proportion they share the channel. What follows for two TCPs with round-trip times $R$ and $2R$?
 >>> soluzione
@@ -239,7 +239,7 @@ Il primo trasferimento aggiunge $1$ a ogni giro, il secondo $a$; dimezzano insie
 :::
 
 # domande
-::: domanda Che cosa dice una perdita ¦ What a loss says
+::: domanda Informazione ricavata da una perdita ¦ Information gained from a loss
 Un trasferimento ben avviato perde un pacchetto. Che cosa ne deduce la regola classica?
 @ A transfer well under way loses a packet. What does the classic rule deduce?
 (x) Che da qualche parte un nodo è pieno, e conviene rallentare. | Dimezza la finestra e riprende a salire.
@@ -249,7 +249,7 @@ Un trasferimento ben avviato perde un pacchetto. Che cosa ne deduce la regola cl
 ( ) Che bisogna rispedire più in fretta per recuperare. | È ciò che fece crollare la rete nel 1986.
 @ That it must resend faster to catch up. | It is what made the network collapse in 1986.
 :::
-::: domanda Perché le parti si pareggiano ¦ Why the shares even out
+::: domanda Fase responsabile dell'equità ¦ Phase responsible for fairness
 Quale delle due fasi avvicina le finestre di due trasferimenti?
 @ Which of the two phases brings the windows of two transfers closer?
 ( ) Nessuna: decide la rete. | La rete si limita a buttare pacchetti.
@@ -259,7 +259,7 @@ Quale delle due fasi avvicina le finestre di due trasferimenti?
 ( ) La crescita. | Aggiunge uno a entrambi, e la differenza resta.
 @ The growth. | It adds one to both, and the difference stays.
 :::
-::: domanda Una pagina lenta ¦ A slow page
+::: domanda Interventi su una pagina lenta ¦ Measures for a slow page
 Un sito leggero, con un server lontano, impiega mezzo secondo ad aprirsi. Che cosa aiuta di più?
 @ A light site, with a distant server, takes half a second to open. What helps most?
 (x) Una copia della pagina in una città vicina. | Accorcia ogni andata e ritorno.

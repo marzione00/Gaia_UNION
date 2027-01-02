@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una città senza cartina
+::: problema Apprendimento senza modello dell'ambiente
 Nella lezione precedente il robot conosceva la mappa, la probabilità di scivolare, i premi. Adesso ignora tutto. Preme un tasto e vede che cosa succede. Può arrivare alle stesse frecce, camminando e basta? E mentre impara, quanto gli costano gli errori?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Un agente deve andare da un angolo all'altro. Fra i due c'è un precipizio: chi ci cade perde $100$ punti e ricomincia dalla partenza. Ogni passo costa $1$, e una mossa su dieci è a caso.
 
-::: previsione Due maestri, due strade
+::: previsione Q-learning e SARSA vicino a un pericolo
 Due agenti usano regole quasi uguali. Il primo corregge le stime pensando alla mossa **migliore** del posto raggiunto, il secondo a quella che **farà davvero**, caso compreso. Chi raccoglie di più mentre impara?
 ( ) Il primo, che mira al meglio.
 (x) Il secondo, che tiene conto dei propri passi falsi.
@@ -79,7 +79,7 @@ La stessa mappa, gli stessi premi, due idee di che cosa vuol dire «bene».
 - **ripescare**: si conservano le esperienze e se ne pescano a caso, perché quelle consecutive si somigliano troppo;
 - **un bersaglio fermo**: il termine $\max Q(s',a')$ si calcola con una copia della rete aggiornata di rado, altrimenti si insegue una meta che scappa a ogni passo.
 
-::: approfondimento Quarantanove giochi
+::: approfondimento Reti profonde e giochi Atari
 Nel $2015$ una rete con questi accorgimenti imparò $49$ giochi per una vecchia console, ricevendo soltanto i punti dello schermo e il punteggio. In più della metà superò tre quarti del risultato di un giocatore professionista. In uno, dove per il primo premio bisogna scendere scale, saltare e prendere una chiave, restò a zero: le mosse a caso non arrivano mai fino al primo premio, e senza premi non c'è sorpresa da cui imparare.
 :::
 
@@ -93,7 +93,7 @@ Nel $2015$ una rete con questi accorgimenti imparò $49$ giochi per una vecchia 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una correzione
+::: esempio Aggiornamenti di Q-learning e SARSA
 $Q(s,a)=-4$. L'agente fa $a$, paga $1$, arriva in $s'$ dove le stime sono $-3$, $-2$, $-5$, $-6$. Con $\alpha=0{,}5$ e $\gamma=1$, quanto vale la stima nuova secondo le due regole, se la mossa seguente è la terza?
 
 **Q-learning.** Trovato $-1-2=-3$, sorpresa $+1$, stima $-3{,}5$.
@@ -103,7 +103,7 @@ $Q(s,a)=-4$. L'agente fa $a$, paga $1$, arriva in $s'$ dove le stime sono $-3$, 
 **La lettura.** Lo stesso passo è una buona notizia per una regola e una cattiva per l'altra, che conta anche la mossa sbagliata appena scelta.
 :::
 
-::: esempio Quanto costa l'orlo
+::: esempio Rischio atteso lungo il percorso breve
 Sull'orlo ci sono $10$ caselle da cui un passo falso porta giù. Con una mossa a caso su dieci, fra quattro possibili, quanto è probabile cadere almeno una volta in una traversata?
 
 **A ogni casella.** $\tfrac{0{,}1}4=0{,}025$.
@@ -113,7 +113,7 @@ Sull'orlo ci sono $10$ caselle da cui un passo falso porta giù. Con una mossa a
 **La lettura.** Risolvendo le equazioni, la strada corta rende $-51{,}8$ a partita e quella larga $-22{,}3$. Senza mosse a caso i due numeri diventano $-13$ e $-17$, e l'ordine si rovescia.
 :::
 
-::: esempio La notizia che risale
+::: esempio Propagazione di un premio
 Quattro stati in fila portano a un premio di $1$. Tutte le stime partono da zero, $\alpha=0{,}5$, $\gamma=1$. Dopo quante partite la prima stima smette di essere zero? Quanto vale allora?
 
 **Partita 1.** Cambia solo l'ultima: $0{,}5$.
@@ -172,21 +172,21 @@ Per ogni regola, tre prove: passi della strada imparata e raccolto medio delle u
 
 ## Gli errori tipici {#errori}
 
-::: errore Esplorare allo stesso modo per sempre
+::: errore Esplorazione mai ridotta
 Le mosse a caso servono all'inizio. Chi le tiene fisse continua a cadere anche quando ha capito tutto. Di solito la dose cala con il tempo, e nell'uso vero si azzera.
 :::
 
-::: errore Imparare in un posto pericoloso
+::: errore Apprendimento diretto in ambiente pericoloso
 Nel programma si può precipitare mille volte. Un braccio robotico, una terapia, un'auto non possono. Si impara in un simulatore, con un limite alle mosse concesse, e si passa al mondo vero con cautela, perché il simulatore è sempre un po' diverso.
 :::
 
-::: errore Scambiare la mossa per la causa
+::: errore Attribuzione errata di un premio ritardato
 L'agente accredita alla mossa ciò che viene dopo. Se il premio dipende da qualcosa di nascosto, che nello stato manca, impara superstizioni: un gesto inutile che per caso ha preceduto due vittorie.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Aggiornare una tabella [base]
+::: esercizio Aggiornamento di un elemento della tabella [base]
 Con $\alpha=0{,}1$ e $\gamma=0{,}9$, $Q(s,a)=2$. L'agente riceve $r=1$ e arriva in $s'$ dove le stime sono $3$ e $5$. Quanto vale la nuova $Q(s,a)$ con il Q-learning? E con SARSA, se la mossa seguente è la prima? E se $s'$ è finale?
 >>> soluzione
 **Q-learning.** $2+0{,}1(1+4{,}5-2)=2{,}35$.
@@ -194,7 +194,7 @@ Con $\alpha=0{,}1$ e $\gamma=0{,}9$, $Q(s,a)=2$. L'agente riceve $r=1$ e arriva 
 **SARSA.** $2+0{,}1(1+2{,}7-2)=2{,}17$. **Stato finale.** $2+0{,}1(1-2)=1{,}9$.
 :::
 
-::: esercizio Il ritardo in autostrada [base]
+::: esercizio Differenze temporali in un tragitto [base]
 La stima per il tragitto da casa al lavoro è $30$ minuti. Oggi in autostrada, dopo $10$ minuti, la stima del tempo restante è $35$. Con $\alpha=0{,}4$ e $\gamma=1$, quanto diventa la prima stima? Se ogni giorno succedesse lo stesso, a che cosa tenderebbe?
 >>> soluzione
 **La correzione.** $30+0{,}4(10+35-30)=36$.
@@ -202,7 +202,7 @@ La stima per il tragitto da casa al lavoro è $30$ minuti. Oggi in autostrada, d
 **A lungo andare** $45$: ogni giorno la distanza si riduce del $40\%$.
 :::
 
-::: esercizio Quando conviene il largo [medio]
+::: esercizio Soglia di esplorazione fra due percorsi [medio]
 Semplifichiamo: la strada corta costa $13$, più $100$ per ogni caduta attesa; quella larga $17$ senza cadute. Con $10$ caselle a rischio e probabilità $\tfrac\varepsilon4$ di cadere in ognuna, per quali $\varepsilon$ conviene la corta? Perché il conto vero è ancora più severo?
 >>> soluzione
 **Le cadute attese.** Circa $10\cdot\tfrac\varepsilon4=2{,}5\,\varepsilon$, che costano $250\,\varepsilon$.
@@ -212,7 +212,7 @@ Semplifichiamo: la strada corta costa $13$, più $100$ per ogni caduta attesa; q
 **Più severo**, perché dopo ogni caduta si riparte dall'inizio e si rischia di nuovo.
 :::
 
-::: esercizio Una tabella impossibile [medio]
+::: esercizio Numero di stati di un videogioco [medio]
 Una vecchia console mostra $84\times84$ punti con $4$ grigi e si guardano $4$ schermi insieme, con $18$ mosse possibili. Quante righe avrebbe la tabella, come potenza di dieci? Perché una rete può cavarsela con un milione di pesi?
 >>> soluzione
 **Le righe.** $4^{84\cdot84\cdot4}=4^{28\,224}$, e $28\,224\cdot\log_{10}4\approx 16\,993$: un numero con quasi diciassettemila cifre.
@@ -220,7 +220,7 @@ Una vecchia console mostra $84\times84$ punti con $4$ grigi e si guardano $4$ sc
 **La rete** riconosce palle, bordi, nemici, senza ricordare gli schermi uno per uno. Schermi mai visti ricevono così stime vicine a quelle di schermi che somigliano loro.
 :::
 
-::: esercizio Troppo ottimismo [avanzato]
+::: esercizio Distorsione del massimo [avanzato]
 In uno stato ci sono due mosse, entrambe di valore vero $0$. Le stime sono indipendenti e valgono $+1$ o $-1$ con probabilità $\tfrac12$. Quanto vale in media il massimo? Con due coppie di stime indipendenti, una per scegliere e una per valutare, che cosa cambia? E con $K$ mosse a che cosa tende il massimo?
 >>> soluzione
 **Il massimo** è $-1$ solo se entrambe lo sono: $\tfrac34\cdot1-\tfrac14\cdot1=0{,}5$.
@@ -232,21 +232,21 @@ In uno stato ci sono due mosse, entrambe di valore vero $0$. Le stime sono indip
 
 ## Hai capito? {#domande}
 
-::: domanda Perché una stima per coppia
+::: domanda Vantaggio dei valori di azione
 Che cosa permette di fare $Q(s,a)$ che $V(s)$ da solo non permette?
 ( ) Contare anche i premi lontani. | Li contano entrambi.
 (x) Scegliere la mossa senza sapere dove porta. | Con $V$ bisogna conoscere le probabilità di arrivo di ogni mossa.
 ( ) Occupare meno memoria. | Occupa di più: un numero per ogni coppia.
 :::
 
-::: domanda Imparare da un registro
+::: domanda Apprendimento da dati registrati
 Hai le partite registrate di un giocatore mediocre, e vuoi ricavarne la strategia migliore. Quale regola è adatta?
 ( ) Nessuna: bisogna giocare di persona. | Giocare aiuta a provare mosse mancanti, e le partite altrui insegnano già molto.
 ( ) SARSA. | Stimerebbe quanto vale giocare come quel giocatore.
 (x) Il Q-learning, purché nel registro ci siano anche le mosse buone. | Valuta la mossa migliore di ogni posto, chiunque abbia giocato.
 :::
 
-::: domanda La curva che peggiora
+::: domanda Differenza fra strategia appresa e comportamento
 Un agente con Q-learning ha imparato la strada più corta, e il raccolto durante l'apprendimento resta basso. Che cosa succede se si azzerano le mosse a caso?
 ( ) Resta basso: la strada è sbagliata. | La strada è la migliore per chi non sbaglia.
 ( ) Deve ricominciare a imparare. | La tabella resta quella, e cambia solo il modo di usarla.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La parola che manca nel dizionario
+::: problema Parole assenti dal vocabolario
 Una rete lavora con i numeri. Per farle leggere un testo si può dare un numero a ogni parola: «casa» è la $1$, «gatto» la $2$. Poi arriva «gattini», che nel dizionario manca. E anche se ci fosse, perché il $2$ dovrebbe somigliare più al $3$ che al $4817$?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sessanta fusioni
+::: previsione Fusioni successive di coppie
 Le fusioni si imparano sul testo di ventiquattro lezioni di questo sito, circa quindicimila parole. Si parte dalle lettere: in un testo nuovo servono più di cinque pezzi per parola, contando il segno che la chiude. Dopo le prime $60$ fusioni, quanti ne servono?
 ( ) Quasi cinque: sessanta coppie sono poche rispetto a migliaia di parole.
 (x) Poco più di tre.
@@ -81,7 +81,7 @@ Le prime colonne oscillano in fretta e distinguono posti vicini, le ultime varia
 Il significato di una parola si ricava in buona parte dalle parole che le stanno attorno. È l'**ipotesi distribuzionale**, su cui poggiano tutte le tabelle imparate dai testi.
 :::
 
-::: approfondimento Da una compressione a un vocabolario
+::: approfondimento Origine della codifica a coppie di byte
 Le fusioni successive nacquero nel $1994$ per tutt'altro: Philip Gage le propose per **comprimere** i file, sostituendo la coppia di byte più frequente con un byte libero. Nel $2015$ Rico Sennrich, Barry Haddow e Alexandra Birch le usarono per tradurre le parole rare. L'idea del significato dalle compagnie è dei linguisti: «conoscerai una parola dalla compagnia che tiene», scrisse John Firth nel $1957$. Nel $2013$ Tomas Mikolov e colleghi impararono tabelle da miliardi di parole, e videro che alcune differenze fra righe si ripetono: da «Parigi» a «Francia» si va quasi nella stessa direzione che da «Roma» a «Italia».
 :::
 
@@ -99,7 +99,7 @@ Spostarsi di $h$ posti è una rotazione, sempre la stessa qualunque sia $i$: con
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre fusioni a mano
+::: esempio Esecuzione di tre fusioni
 Il testo contiene «oro» cinque volte, «ora» tre, «orso» due. Il segno _ chiude ogni parola. Trova le prime tre fusioni.
 
 **La prima.** La coppia o+r compare $5+3+2=10$ volte: è la più frequente, e nasce «or».
@@ -111,7 +111,7 @@ Il testo contiene «oro» cinque volte, «ora» tre, «orso» due. Il segno _ ch
 **La lettura.** In tutto si passa da $42$ pezzi a $42-10-7-5=20$.
 :::
 
-::: esempio Vicini e lontani
+::: esempio Similarità coseno fra vettori
 Tre pezzi hanno righe $u=(2,1,0)$, $v=(4,2,0{,}5)$, $w=(-1,2,3)$. Quali sono più simili?
 
 **Gli angoli.** $\cos(u,v)=\tfrac{10}{\sqrt5\,\sqrt{20{,}25}}\approx 0{,}994$. $\cos(u,w)=\tfrac{0}{\sqrt5\,\sqrt{14}}=0$.
@@ -119,7 +119,7 @@ Tre pezzi hanno righe $u=(2,1,0)$, $v=(4,2,0{,}5)$, $w=(-1,2,3)$. Quali sono pi�
 **La lettura.** $u$ e $v$ hanno quasi la stessa direzione e lunghezze diverse. La lunghezza dipende spesso da quanto un pezzo è frequente, la direzione dal suo uso.
 :::
 
-::: esempio Quanto pesa la tabella
+::: esempio Parametri della tabella dei vettori
 Un modello ha $50\,257$ pezzi e righe di $768$ numeri. Quanti pesi stanno nella tabella? Quanti in quella dei posti, se il testo può arrivare a $1024$ pezzi?
 
 **La tabella dei pezzi.** $50\,257\cdot768=38\,597\,376$.
@@ -174,21 +174,21 @@ A ogni giro il programma scrive la coppia, quante volte compare e quanti pezzi r
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che la rete veda le lettere
+::: errore Lettere non visibili al modello
 Se «gatto» è un pezzo solo, la rete riceve la riga numero $8213$, e nessuno le ha detto che contiene due t. Per questo un modello che scrive bene può sbagliare a contare le lettere di una parola.
 :::
 
-::: errore Dimenticare il posto
+::: errore Codifica della posizione omessa
 La somma delle righe di un insieme di pezzi è la stessa in qualunque ordine. Un modello che confronta soltanto i pezzi, senza segno del posto, tratta una frase come un sacchetto di parole.
 :::
 
-::: errore Prendere per buone le compagnie
+::: errore Pregiudizi contenuti nei vettori
 Le righe riflettono i testi, compresi i loro pregiudizi: se nei testi «infermiera» è quasi sempre femminile e «chirurgo» maschile, le righe lo registrano, e chi le usa per scegliere fra due candidati lo ripete.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare le coppie [base]
+::: esercizio Conteggio delle coppie [base]
 Il testo contiene «rana» quattro volte e «tana» sei. Quante volte compare ogni coppia di lettere, contando il segno di fine? Quali fusioni sono possibili al primo giro?
 >>> soluzione
 **Le coppie.** r+a: $4$; t+a: $6$; a+n: $10$; n+a: $10$; a+_: $10$.
@@ -196,7 +196,7 @@ Il testo contiene «rana» quattro volte e «tana» sei. Quante volte compare og
 **La scelta.** Tre coppie sono alla pari con $10$: serve una regola fissa, per esempio l'ordine alfabetico, sempre la stessa per imparare e per tagliare.
 :::
 
-::: esercizio Righe e pesi [base]
+::: esercizio Dimensioni della tabella dei vettori [base]
 Un vocabolario di $8000$ pezzi ha righe di $256$ numeri. Quanti pesi ha la tabella? Un testo di $500$ pezzi in quale tabella si trasforma?
 >>> soluzione
 **I pesi.** $8000\cdot256=2\,048\,000$.
@@ -204,7 +204,7 @@ Un vocabolario di $8000$ pezzi ha righe di $256$ numeri. Quanti pesi ha la tabel
 **Il testo** diventa una tabella $500\times256$. Se un pezzo compare dieci volte, dieci righe partono uguali e il segno del posto le distingue.
 :::
 
-::: esercizio Vocabolario piccolo o grande [medio]
+::: esercizio Dimensione del vocabolario e lunghezza del testo [medio]
 Un modello può leggere $2000$ pezzi alla volta. Con un vocabolario piccolo servono $2{,}5$ pezzi per parola, con uno grande $1{,}25$. Quante parole vede nei due casi? Che cosa si paga con quello grande?
 >>> soluzione
 **Le parole.** $\tfrac{2000}{2{,}5}=800$ e $\tfrac{2000}{1{,}25}=1600$.
@@ -212,7 +212,7 @@ Un modello può leggere $2000$ pezzi alla volta. Con un vocabolario piccolo serv
 **Il prezzo.** Una tabella più grande all'ingresso e all'uscita, e molti pezzi rari, con righe corrette poche volte. Oltre un certo punto le parole rare peggiorano.
 :::
 
-::: esercizio Una proporzione fra parole [medio]
+::: esercizio Analogia fra vettori di parole [medio]
 In una tabella con due colonne Roma è $(3,1)$, Italia $(4,4)$, Parigi $(6,2)$. Dove ti aspetti Francia, se il passaggio da capitale a paese è lo stesso? Quale di queste righe sceglieresti con l'angolo: $(7,5)$, $(8,1)$, $(2,6)$? Che cosa può andare storto?
 >>> soluzione
 **La previsione.** $(6,2)+(4,4)-(3,1)=(7,5)$.
@@ -222,7 +222,7 @@ In una tabella con due colonne Roma è $(3,1)$, Italia $(4,4)$, Parigi $(6,2)$. 
 **I rischi.** Nelle tabelle vere la differenza è solo approssimata, e la riga più vicina è spesso quella di partenza: di solito la si esclude dal confronto, e il risultato sembra più bello di quanto sia.
 :::
 
-::: esercizio Il prodotto dei segni [avanzato]
+::: esercizio Prodotto scalare delle codifiche di posizione [avanzato]
 Con $d=4$ e due frequenze $\omega_1=1$, $\omega_2=0{,}1$, calcola $P_i\cdot P_{i+h}$ per $h=0,1,3$. Dipende da $i$? Con la sola $\omega_1$, quali distanze si confonderebbero?
 >>> soluzione
 **La formula.** $\cos h+\cos0{,}1h$, senza $i$.
@@ -234,21 +234,21 @@ Con $d=4$ e due frequenze $\omega_1=1$, $\omega_2=0{,}1$, calcola $P_i\cdot P_{i
 
 ## Hai capito? {#domande}
 
-::: domanda Una parola mai vista
+::: domanda Rappresentazione di un cognome nuovo
 Un modello incontra un cognome che non era nei suoi testi. Che cosa succede?
 ( ) Lo salta. | Nessun carattere conosciuto si perde: la parola si scrive con pezzi più corti.
 ( ) Crea una riga nuova nella tabella. | La tabella è fissa dopo l'addestramento.
 (x) Lo taglia in pezzi più piccoli, fino alle singole lettere se occorre. | Le lettere stanno nel vocabolario, quindi qualunque parola è scrivibile.
 :::
 
-::: domanda Perché sommare il posto
+::: domanda Funzione della codifica di posizione
 Che cosa perderebbe un modello a cui si toglie il segno del posto?
 ( ) Il significato delle parole. | Quello sta nella riga del pezzo.
 (x) L'ordine delle parole. | Le stesse righe in un altro ordine sarebbero lo stesso insieme.
 ( ) La lunghezza del testo. | Si può ancora contare quante righe arrivano.
 :::
 
-::: domanda Righe vicine
+::: domanda Vettori quasi uguali
 Dopo l'addestramento le righe di «lunedì» e «martedì» sono quasi uguali. Come mai?
 ( ) Perché si scrivono in modo simile. | La rete vede due numeri di riga; la grafia resta fuori.
 ( ) Perché qualcuno le ha messe vicine a mano. | Le righe partono a caso e si correggono da sole con i testi.

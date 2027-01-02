@@ -100,7 +100,7 @@ Una volta addestrato, un circuito con $L$ ricariche è una serie con $2L+1$ coef
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una sola ricarica
+::: esempio Modello con una ricarica
 Calcola $\langle Z\rangle$ per $R_y(b)\,R_x(x)\,R_y(a)\ket0$.
 
 **La freccia.** Parte da $(0,0,1)$. Dopo $R_y(a)$ è $(\sin a,0,\cos a)$. Il giro attorno a $x$ la porta in $(\sin a,-\cos a\sin x,\cos a\cos x)$.

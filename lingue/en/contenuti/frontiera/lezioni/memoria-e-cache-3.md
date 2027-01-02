@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three lines to exchange
+::: problema Loop order in a matrix product
 The product of two matrices is written with three loops, one inside the other. With $1024\times1024$ matrices the textbook version takes $7.15$ seconds on a test machine. Exchanging the last two `for` lines, and nothing else, it takes $0.50$. The multiplications are the same, over a billion. How is the good order found without trying all six?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The innermost loop
+::: previsione Memory strides of the inner loop
 In the product $c_{ij}=\sum_k a_{ik}b_{kj}$ the innermost loop runs over $k$. The matrices are written row after row. Which of the three is read in the worst way?
 ( ) $c$, because it is written.
 ( ) $a$, because $k$ is its second index.
@@ -85,7 +85,7 @@ With respect to the order $i,k,j$ a factor close to $q$ is gained. Numerical lib
 
 **Arranging the data.** The other half of the work is choosing what to put near what. A list of particles can be written one particle after another, with position, velocity, mass and name, or with all the positions in a row, then all the velocities. If a calculation uses only the positions, the second arrangement fills the blocks with useful data.
 
-::: approfondimento Doing well without knowing the cache
+::: approfondimento Cache-oblivious algorithms
 Choosing $q$ requires knowing how large the cache is, and the levels are three. An idea of the late Nineties gets round the problem. The matrix is divided into four parts, and for each we repeat, until the pieces are tiny. At a certain point of the descent the pieces fit in L3, further down in L2, further still in L1: every level gets its own tile, and the program ignores which one it is. The number of misses is of the same order as that obtained with the best $q$, on **every** cache. These algorithms are called cache-oblivious, and recursion, usually studied for its elegance, here wins for practical reasons.
 :::
 
@@ -97,7 +97,7 @@ Choosing $q$ requires knowing how large the cache is, and the levels are three. 
 
 ## Worked examples {#esempi}
 
-::: esempio Transposing a matrix
+::: esempio Blocked transposition
 We copy $a_{ij}$ into $b_{ji}$ for a $32\times32$ matrix. A block holds $8$ elements and the cache $16$ blocks. How many misses are there?
 
 **Directly.** $a$ is read in order: $1024/8=128$ misses. $b$ is written by jumps: going down one of its columns touches $32$ blocks, too many, and all $1024$ writes miss. In all $1152$. Exchanging the loops moves the trouble from $b$ to $a$.
@@ -105,7 +105,7 @@ We copy $a_{ij}$ into $b_{ji}$ for a $32\times32$ matrix. A block holds $8$ elem
 **By $8\times8$ tiles.** $8$ blocks of $a$ and $8$ of $b$ are needed together: sixteen, they fit. Every block is loaded once: $128+128=256$ misses, four and a half times fewer.
 :::
 
-::: esempio Particles in rows or columns
+::: esempio Structures of arrays and arrays of structures
 A particle takes $64$ bytes: three coordinates, three velocities, mass and a code, of $8$ bytes each. We add up the first coordinate of a million particles.
 
 **One after another.** Every particle fills a block, and $8$ bytes out of $64$ of it are used: a million misses.
@@ -156,21 +156,21 @@ The formulas are confirmed: $n^3=32\,768$, and the three orders are close to $1$
 
 ## Common mistakes {#errori}
 
-::: errore Improving what is already in the cache
+::: errore Optimisation of data already in cache
 With $30\times30$ matrices everything fits in L1 and the order of the loops hardly matters. Tiles only add complications. First compare the size of the data with that of the cache.
 :::
 
-::: errore Exchanging loops that wait for each other
+::: errore Exchange of dependent loops
 In `a[i][j] = a[i-1][j+1] + 1` round $(i,j)$ uses a value written by round $(i-1,j+1)$. With $i$ outermost that round comes first. With $j$ outermost it would come later, and the result would change. The exchange is forbidden.
 :::
 
-::: errore Choosing the largest tile that fits
+::: errore Block as large as the cache
 Filling the cache to the brim leaves out everything else: variables, other programs' data, blocks sent to the same set. In practice a tile smaller than the limit is chosen and measured.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Straightening a loop [base]
+::: esercizio Reordering of a loop over a table [base]
 A table `t[1000][500]` of $8$-byte numbers is added up with `for (j…) for (i…) s += t[i][j]`. What must be changed? From how many to how many misses do we go, with blocks of $64$ bytes and a cache of $512$ blocks?
 >>> soluzione
 **The change.** Exchange the loops, with $i$ outermost. It is a sum, hence it is lawful.
@@ -180,7 +180,7 @@ A table `t[1000][500]` of $8$-byte numbers is added up with `for (j…) for (i�
 **After.** Eight numbers per block: $62\,500$.
 :::
 
-::: esercizio Empty places [base]
+::: esercizio Alignment and unused space [base]
 In C an $8$-byte field must begin at an address multiple of $8$, and the whole structure has a length multiple of $8$. How much does a structure take with the fields, in order, `char`, `long`, `char`? And putting `long` first? How many fit in a $64$-byte block in the two cases?
 >>> soluzione
 **The first order.** $1$ byte and $7$ empty, then $8$, then $1$ and $7$ empty: $24$ bytes.
@@ -190,7 +190,7 @@ In C an $8$-byte field must begin at an address multiple of $8$, and the whole s
 **In a block.** $2$ whole ones in the first case, $4$ in the second.
 :::
 
-::: esercizio Two passes or one [medio]
+::: esercizio Fusion of two loops [medio]
 A program goes through an array of $10^7$ numbers of $8$ bytes to find its maximum, then goes through it again to find its minimum. The cache holds one megabyte. How many misses does a single pass save? And if the second calculation needed the maximum already found?
 >>> soluzione
 **The count.** The array is $80$ MB: at the second pass the beginning has already left. Every pass costs $80\cdot10^6/64=1.25\cdot10^6$ misses, and joining them saves half.
@@ -198,7 +198,7 @@ A program goes through an array of $10^7$ numbers of $8$ bytes to find its maxim
 **With the dependency.** The maximum is known only at the end of the first pass: for example, subtracting it from every element requires a second one.
 :::
 
-::: esercizio Neighbours on a grid [medio]
+::: esercizio Update of a grid [medio]
 A simulation updates every point of an $n\times n$ grid with the average of its four neighbours, reading from an old grid and writing into a new one, by rows. How many rows of the old one must fit in the cache so that every block is loaded once only? How many misses are there then per point?
 >>> soluzione
 **The rows.** Point $(i,j)$ uses rows $i-1$, $i$, $i+1$. A row is needed for three consecutive values of $i$: three must stay, plus the one being written.
@@ -208,7 +208,7 @@ A simulation updates every point of an $n\times n$ grid with the average of its 
 **If the rows are too long.** Work in vertical strips, just narrow enough for three pieces of row to fit.
 :::
 
-::: esercizio The best tile [avanzato]
+::: esercizio Optimal block size [avanzato]
 With a cache of $Z$ elements, choose $q$ to minimise the estimate $\tfrac{3n^3}{qB}$. How many misses result? If the cache becomes four times larger, by how much do they fall? Compare with what happens to the order $i,k,j$.
 >>> soluzione
 **The choice.** The estimate falls as $q$ grows, and the constraint is $3q^2\le Z$: the best is $q=\sqrt{Z/3}$.
@@ -220,21 +220,21 @@ With a cache of $Z$ elements, choose $q$ to minimise the estimate $\tfrac{3n^3}{
 
 ## Did you get it? {#domande}
 
-::: domanda What the exchange changes
+::: domanda Invariants of loop exchange
 Exchanging two loops of a matrix product, which of these quantities changes?
 ( ) The value of $c_{ij}$ with integers. | A sum of integers does not care about the order.
 (x) The number of blocks loaded from memory. | It depends on how the addresses move.
 ( ) The number of multiplications. | It stays $n^3$ in every order.
 :::
 
-::: domanda A tile too large
+::: domanda Block larger than the cache
 Doubling the side of the tile, three tiles no longer fit in the cache. What is to be expected?
 ( ) Nothing changes. | The advantage comes precisely from the reuse within the cache.
 ( ) The misses are halved, as the formula says. | The formula holds only if the three tiles fit.
 (x) The misses increase a lot. | The blocks leave before being reused.
 :::
 
-::: domanda How to arrange a list of customers
+::: domanda Layout of a customer archive
 A program opens one customer at a time, chosen by the user, and shows all their data. Which arrangement pays?
 ( ) One list for every field. | It helps when a calculation uses one field only of all the customers.
 ( ) It makes no difference. | The number of blocks to be loaded at every request changes.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Zero difetti su venti
+::: problema Limite superiore con zero difetti
 Hai provato venti pezzi di un nuovo fornitore e funzionano tutti. La quota di difetti osservata è $0$. La ricetta «stima più o meno $1{,}96$ errori standard» risponde $0\pm 0$: certezza assoluta di zero difetti, dopo venti prove. Nessuno ci crederebbe. Che cosa si può dire davvero?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanto vale la ricetta semplice
+::: previsione Copertura dell'intervallo di Wald
 Si usa $\hat p\pm 1{,}96\sqrt{\tfrac{\hat p(1-\hat p)}n}$ con $n=20$, e la quota vera è $0{,}1$. Quante volte su cento l'intervallo la contiene?
 ( ) $95$, come dichiarato.
 (x) Circa $88$.
@@ -87,7 +87,7 @@ $$\parte{m}{\hat\theta^*}-\parte{c}{\hat\theta}\quad\text{imita}\quad\parte{c}{\
 [m] $\hat\theta^*$ : la statistica di ogni campione ripescato; la loro varietà misura l'incertezza
 :::
 
-::: approfondimento Tirarsi su da soli
+::: approfondimento Origine del bootstrap
 Bradley Efron propose il metodo nel $1979$ e lo chiamò «bootstrap», dal linguetto degli stivali: in inglese tirarsi su con i propri stivali significa riuscire in un'impresa impossibile contando soltanto su di sé, come il barone di Münchhausen che esce dalla palude tirandosi per i capelli. Il nome confessa il sospetto che tutti provano la prima volta: da dove viene l'informazione nuova? Non ce n'è. Il metodo mostra quanta incertezza era già nei dati, e al posto di una formula usa migliaia di calcoli. Per questo è nato quando i calcolatori sono diventati abbastanza veloci.
 :::
 
@@ -101,7 +101,7 @@ Bradley Efron propose il metodo nel $1979$ e lo chiamò «bootstrap», dal lingu
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due percorsi
+::: esempio Differenza fra due medie
 Otto mattine sul primo percorso danno media $24{,}5$ minuti e $s=2{,}45$; dieci sul secondo media $29{,}5$ e $s=3{,}37$. Quanto si risparmia col primo?
 
 **L'errore standard.** $\sqrt{\tfrac{2{,}45^2}8+\tfrac{3{,}37^2}{10}}=\sqrt{0{,}75+1{,}14}\approx 1{,}37$.
@@ -111,7 +111,7 @@ Otto mattine sul primo percorso danno media $24{,}5$ minuti e $s=2{,}45$; dieci 
 **L'intervallo.** $5\pm 2{,}9$: da $2{,}1$ a $7{,}9$ minuti. Il risparmio c'è, e la sua misura resta incerta.
 :::
 
-::: esempio Coppie, oppure due gruppi
+::: esempio Dati accoppiati e gruppi indipendenti
 Nei dati del sonno ogni paziente aveva provato entrambe le sostanze. Che cosa accade trattando le venti misure come due gruppi di pazienti diversi? Le medie sono $0{,}75$ e $2{,}33$ ore, le deviazioni $1{,}79$ e $2{,}00$.
 
 **Come gruppi.** L'errore standard è $\sqrt{\tfrac{1{,}79^2+2{,}00^2}{10}}\approx 0{,}85$, e l'intervallo va da $-0{,}2$ a $3{,}4$: lo zero è dentro.
@@ -146,21 +146,21 @@ Le colonne sono la stima, l'errore standard e i due estremi. La mediana, $10$, h
 
 ## Gli errori tipici {#errori}
 
-::: errore Quote fuori da zero e uno
+::: errore Estremi impossibili per una proporzione
 Un intervallo per una quota che arriva a $1{,}03$ o scende sotto zero segnala che la ricetta semplice è fuori dal suo campo. Tagliarlo a $1$ nasconde il sintomo; conviene usare Wilson.
 :::
 
-::: errore Ripescare per avere più dati
+::: errore Repliche confuse con dati nuovi
 Diecimila campioni ripescati descrivono l'incertezza di dieci dati, e l'informazione resta quella di dieci. Aumentare $B$ rende liscio l'istogramma e lascia l'errore com'è.
 :::
 
-::: errore Ripescare un dato alla volta quando sono legati
+::: errore Ricampionamento di dati dipendenti
 Con dati accoppiati si ripesca la coppia intera; con dati in fila nel tempo si ripescano blocchi. Rompere i legami cancella proprio la varietà da misurare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un sondaggio di classe [base]
+::: esercizio Intervallo di Wilson per una proporzione [base]
 Su $150$ studenti $45$ vanno a scuola a piedi. Trova l'intervallo al $95\%$ con la ricetta semplice. È lecito usarla qui?
 >>> soluzione
 **L'errore.** $\hat p=0{,}30$ e $\sqrt{\tfrac{0{,}3\cdot 0{,}7}{150}}\approx 0{,}037$.
@@ -170,7 +170,7 @@ Su $150$ studenti $45$ vanno a scuola a piedi. Trova l'intervallo al $95\%$ con 
 **Il controllo.** $45$ successi e $105$ insuccessi: entrambi ben oltre una decina, e la ricetta va bene.
 :::
 
-::: esercizio Due classi [base]
+::: esercizio Intervallo per la differenza fra due classi [base]
 Una classe di $40$ ha media $72$ e $s=8$, una di $50$ media $68$ e $s=9$. Trova l'intervallo al $95\%$ per la differenza, con moltiplicatore $1{,}99$.
 >>> soluzione
 **L'errore.** $\sqrt{\tfrac{64}{40}+\tfrac{81}{50}}=\sqrt{3{,}22}\approx 1{,}79$.
@@ -178,7 +178,7 @@ Una classe di $40$ ha media $72$ e $s=8$, una di $50$ media $68$ e $s=9$. Trova 
 **L'intervallo.** $4\pm 3{,}57$: da $0{,}4$ a $7{,}6$ punti.
 :::
 
-::: esercizio Wilson senza successi [medio]
+::: esercizio Intervallo di Wilson con zero successi [medio]
 Mostra che con zero successi l'estremo superiore di Wilson è $\tfrac{z^2}{n+z^2}$. Calcolalo per $n=20$ e confrontalo con la regola del tre, $\tfrac3n$.
 >>> soluzione
 **La formula.** Con $\hat p=0$ il numeratore è $\tfrac{z^2}{2n}+z\cdot\tfrac z{2n}=\tfrac{z^2}n$; dividendo per $1+\tfrac{z^2}n$ si ottiene $\tfrac{z^2}{n+z^2}$. L'estremo inferiore è zero.
@@ -188,7 +188,7 @@ Mostra che con zero successi l'estremo superiore di Wilson è $\tfrac{z^2}{n+z^2
 **Il confronto.** $\tfrac3{20}=0{,}15$. La regola del tre dà un limite da un lato solo, e quindi un po' più basso. Per $n$ grande i due diventano $\tfrac{3{,}84}n$ e $\tfrac3n$.
 :::
 
-::: esercizio Chi resta fuori [medio]
+::: esercizio Valori esclusi da un campione bootstrap [medio]
 In un campione ripescato di $n$ valori, con quale probabilità un certo dato manca? Calcolala per $n=10$ e per $n$ grande. Quanti dati diversi compaiono in media?
 >>> soluzione
 **La probabilità.** Ogni estrazione lo evita con probabilità $1-\tfrac1n$: in tutto $\left(1-\tfrac1n\right)^n$.
@@ -198,7 +198,7 @@ In un campione ripescato di $n$ valori, con quale probabilità un certo dato man
 **I diversi.** In media il $63\%$ dei dati, sei o sette su dieci. Gli assenti sono utili: nell'apprendimento automatico servono a mettere alla prova un modello su dati che non ha visto.
 :::
 
-::: esercizio Ripescare la media [avanzato]
+::: esercizio Varianza bootstrap della media [avanzato]
 Mostra che la varianza della media ripescata è $\tfrac1{n^2}\sum_i(x_i-\bar x)^2$ e confrontala con $\tfrac{s^2}n$. Per le dieci spese, con $s=16{,}75$, quale errore standard ci si aspetta dal programma con $B$ enorme?
 >>> soluzione
 **Un valore.** Estratto a caso fra i dati ha media $\bar x$ e varianza $\tfrac1n\sum_i(x_i-\bar x)^2$.
@@ -212,21 +212,21 @@ Mostra che la varianza della media ripescata è $\tfrac1{n^2}\sum_i(x_i-\bar x)^
 
 ## Hai capito? {#domande}
 
-::: domanda Il difetto della ricetta
+::: domanda Limite dell'intervallo di Wald
 Perché con zero successi la ricetta semplice dà un intervallo di larghezza zero?
 ( ) Perché la quota vera è davvero zero. | Zero su venti accade facilmente anche con una quota del $5\%$.
 ( ) Perché $n$ è troppo piccolo per calcolare $\hat p$. | $\hat p$ si calcola sempre; è il suo errore a essere mal stimato.
 (x) Perché calcola l'errore standard in $\hat p=0$, dove $p(1-p)$ si annulla. | Wilson lo calcola in ogni $p$ che esamina.
 :::
 
-::: domanda Pneumatici
+::: domanda Vantaggio del confronto accoppiato
 Due marche di pneumatici vengono montate ognuna su una ruota di dieci automobili. Come si confronta l'usura?
 ( ) Con la formula di Welch su due gruppi di dieci. | Lascia nell'errore la differenza fra automobilisti, che è enorme.
 ( ) Con l'intervallo di una quota. | L'usura è una misura, e una quota conta successi.
 (x) Con l'intervallo di Student sulle dieci differenze. | Ogni automobile confronta le due marche nelle stesse condizioni.
 :::
 
-::: domanda Aumentare le repliche
+::: domanda Numero di repliche e incertezza
 Con otto dati e $B=1000$ l'errore standard ripescato è $3{,}1$. Con $B=1\,000\,000$ che cosa accade?
 ( ) Diventa il valore vero. | Resta un'approssimazione basata su otto dati.
 (x) Si stabilizza vicino a $3{,}1$. | Le repliche tolgono il rumore della simulazione e lasciano quello del campione.

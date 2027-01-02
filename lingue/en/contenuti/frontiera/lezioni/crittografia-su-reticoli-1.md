@@ -107,7 +107,7 @@ For generic lattices no known algorithm, ordinary or quantum, finds very short v
 
 The verb is "to know": as with the [factoring of numbers](unit:algoritmo-di-shor-1), the hardness is a fact observed over forty years of attempts, and a proof is missing.
 
-::: approfondimento The average case and the worst case
+::: approfondimento Average case and worst case
 A cipher chooses its keys by lot, and the lot might yield easy specimens: certain large numbers are factored in a moment. In $1996$ Miklós Ajtai proved for lattices a theorem without equal in cryptography. Whoever could solve a certain family of specimens **taken at random** could solve the **worst** lattices, all of them. Choosing by lot is therefore as safe as choosing the hardest case, provided the worst ones are really hard.
 :::
 
@@ -143,7 +143,7 @@ The target is $(6.4,\,3.2)$. Find the lattice point with the basis $(4,1),(1,3)$
 **The reading.** The roundings are similar. A third of a long vector weighs much more than half a short one.
 :::
 
-::: esempio Lock made with two bases
+::: esempio Encryption with two bases
 Bruno owns a short basis and publishes a long basis of the same lattice. Ada chooses a lattice point, which is the message, adds a small shift to it and sends the result. Who can read it?
 
 **Bruno.** He rounds with the short basis, removes the shift and recovers the point.
@@ -198,7 +198,7 @@ Already in ten dimensions the long basis never recovers the point. In forty the 
 On paper the nearest point can be seen, and the problem seems childish. In $n$ dimensions every point has a number of plausible neighbours that grows exponentially with $n$: with coefficients between $-2$ and $2$ they are $5^n$, and for $n=500$ the number has $350$ digits.
 :::
 
-::: errore Skewed basis as a different lattice
+::: errore Skewed basis taken for another lattice
 Two bases that look unrelated can generate the same points. To check it, write the vectors of one in the other: the coefficients must be integers, and the volumes equal.
 :::
 

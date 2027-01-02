@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Adding without knowing what numbers are
+::: problema Addition with logic gates
 A logic gate knows two values and ignores what a number is. And yet a processor adds two integers of sixty-four digits in a fraction of a billionth of a second. How is addition taught to a heap of switches?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The slowest carry
+::: previsione Carry propagation delay
 A sixty-four-digit adder is made of sixty-four equal pieces, each of which waits for the carry from the one on its right. To add $111\dots1$ and $000\dots01$, how many gates does the signal cross one after the other before the last digit is right?
 ( ) Three, as in a single piece, because they work together.
 ( ) Six, the logarithm of sixty-four.
@@ -79,7 +79,7 @@ Connecting $n$ full adders in a row we obtain the **ripple-carry adder**. The sa
 
 A circuit is judged by two numbers: its **size**, how many gates it has, and its **depth**, how many the signal meets on the longest path. The first is paid for in area and energy, the second in time.
 
-::: approfondimento Almost all functions are hard
+::: approfondimento Shannon's counting argument
 Tables with $n$ inputs have $2^n$ rows, and in every row the output can be $0$ or $1$: the possible functions are $2^{2^n}$. With six inputs they are already $2^{64}$, about eighteen billion billion. Circuits with few gates are far fewer, because to describe one it is enough to say for every gate its type and where its two inputs come from. Comparing the two numbers, Shannon proved in 1949 that **almost all** functions of $n$ inputs require about $2^n/n$ gates. The count says that hard functions abound, and leaves us without an example: of no interesting function can we prove that it requires an enormous number of gates. Closing this distance is one of the great open problems of theoretical computer science.
 :::
 
@@ -91,7 +91,7 @@ Tables with $n$ inputs have $2^n$ rows, and in every row the output can be $0$ o
 
 ## Worked examples {#esempi}
 
-::: esempio The segment of a display
+::: esempio Synthesis of a display segment
 In a digital clock the bottom horizontal segment is on for the digits $0,2,3,5,6,8$ and, depending on the design, for $9$. The digits arrive in four bits $a\,b\,c\,d$. Find a short formula.
 
 **The free rows.** The combinations from $10$ to $15$ never arrive: the output there can be whatever suits us. We light the $9$ too.
@@ -101,7 +101,7 @@ In a digital clock the bottom horizontal segment is on for the digits $0,2,3,5,6
 **The formula.** $y=a\lor(\bar b\land\bar d)\lor(\bar b\land c)\lor(c\land\bar d)\lor(b\land\bar c\land d)$. The check on the digits that are off: $1=0001$, $4=0100$ and $7=0111$ give $0$.
 :::
 
-::: esempio Thirteen gates instead of one hundred and twenty-nine
+::: esempio Carry lookahead
 How deep is a $64$-digit adder built as a chain, and how deep one built as a tournament?
 
 **As a chain.** The first carry arrives after three gates, every further column adds two: $3+2\cdot63=129$.
@@ -166,21 +166,21 @@ The chain remains the cheapest and its depth grows along with the digits. The to
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the incoming carry
+::: errore Omitted input carry
 Two digits alone are added with a half adder. In the middle of a number the things to be added are **three**, and the carry is one of them. A circuit tested only on additions without carries looks right and goes wrong at the first that has one.
 :::
 
-::: errore Counting the gates to measure the time
+::: errore Number of gates confused with delay
 A circuit with a thousand gates side by side answers as fast as one with a single gate. The time depends on the depth. Adding gates can make a circuit **faster**, as the tournament shows.
 :::
 
-::: errore Merging rows that differ in two inputs
+::: errore Simplification of non-adjacent rows
 $011$ and $101$ have in common the last input on. Merging them into "$c$" would also light $001$, where the output was meant to stay off. Merging is allowed when only one input changes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following the carries [base]
+::: esercizio Propagation of the carries [base]
 Add $0111$ and $0011$ column by column, writing the carries. Check in base ten.
 >>> soluzione
 **From the right.** $1+1=10$: $0$ and carry $1$. $\;1+1+1=11$: $1$ and carry $1$. $\;1+0+1=10$: $0$ and carry $1$. $\;0+0+1=1$.
@@ -188,7 +188,7 @@ Add $0111$ and $0011$ column by column, writing the carries. Check in base ten.
 **The result.** $1010=10$, and indeed $7+3=10$.
 :::
 
-::: esercizio One table, one circuit [base]
+::: esercizio Minimal form of a function [base]
 An output on three inputs $a\,b\,c$ is on for $010$, $011$ and $110$. Write the recognisers, then merge them.
 >>> soluzione
 **The recognisers.** $\bar a\land b\land\bar c$, $\;\bar a\land b\land c$, $\;a\land b\land\bar c$.
@@ -196,7 +196,7 @@ An output on three inputs $a\,b\,c$ is on for $010$, $011$ and $110$. Write the 
 **The mergings.** $010$ and $011$ give $\bar a\land b$; $010$ and $110$ give $b\land\bar c$. In all $y=b\land(\bar a\lor\bar c)=b\land\overline{a\land c}$: two gates, a NAND and an "and".
 :::
 
-::: esercizio The larger of the two [medio]
+::: esercizio Two-number comparator [medio]
 Two numbers of two digits, $a_1a_0$ and $b_1b_0$. Find a formula that is on when the first is greater than the second.
 >>> soluzione
 **The reasoning.** The first digit where they differ decides. $a>b$ if $a_1=1$ and $b_1=0$, or if $a_1=b_1$ and $a_0=1$, $b_0=0$.
@@ -204,7 +204,7 @@ Two numbers of two digits, $a_1a_0$ and $b_1b_0$. Find a formula that is on when
 **The formula.** $y=(a_1\land\bar b_1)\lor\big(\overline{a_1\oplus b_1}\land a_0\land\bar b_0\big)$. It lights $6$ rows out of $16$: the pairs with $a>b$ are $1+2+3=6$.
 :::
 
-::: esercizio Multiplying by three [medio]
+::: esercizio Multiplication by constants [medio]
 How is $3x$ calculated with a single adder? And $10x$ with two shifts and one adder? How many bits does the result need if $x$ has eight?
 >>> soluzione
 **By three.** $3x=2x+x$, and $2x$ is $x$ with the wires moved by one place: no gate.
@@ -214,7 +214,7 @@ How is $3x$ calculated with a single adder? And $10x$ with two shifts and one ad
 **The bits.** $3\cdot255=765<1024$: ten. $\;10\cdot255=2550<4096$: twelve.
 :::
 
-::: esercizio A free check on overflow [avanzato]
+::: esercizio Overflow detection [avanzato]
 In a ripple-carry adder for signed numbers, let $r_{n-1}$ be the carry that **enters** the last column and $r_n$ the one that **leaves** it. Prove that there is overflow exactly when $r_{n-1}\oplus r_n=1$.
 >>> soluzione
 **The last column.** The sign digits are $a$, $b$, and the sign digit of the result is $s=a\oplus b\oplus r_{n-1}$. Overflow means $a=b$ and $s\neq a$.
@@ -226,21 +226,21 @@ In a ripple-carry adder for signed numbers, let $r_{n-1}$ be the carry that **en
 
 ## Did you get it? {#domande}
 
-::: domanda How many rows
+::: domanda Size of a truth table
 A circuit has five inputs and one output. How many rows does its table have?
 ( ) $10$ | It would be two per input, counting every input on its own.
 ( ) $25$ | It is the square, which counts the pairs.
 (x) $32$ | Every input doubles the combinations: $2^5$.
 :::
 
-::: domanda The critical path
+::: domanda Critical path of a circuit
 A circuit has two parts side by side: one with ten gates in a row, one with three. How is it made faster?
 (x) By shortening the row of ten. | The time of the circuit is that of the longest path.
 ( ) By removing gates from the part with three. | That part has already finished and waits for the other.
 ( ) By reducing the total number of gates. | It saves area, and the time depends on the longest row.
 :::
 
-::: domanda The same machine to subtract
+::: domanda Subtraction with an adder
 To calculate $a-b$ with an adder the bits of $b$ are flipped and the first carry is set to $1$. Why?
 ( ) Because this way the carries go from left to right. | The direction of the carries stays the same.
 (x) Because $\bar b+1=-b$ in two's complement. | The initial carry adds the missing one.

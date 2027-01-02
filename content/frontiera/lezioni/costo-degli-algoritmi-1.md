@@ -7,7 +7,7 @@ applica: formalismo esempi esercizi
 ---
 ## Il problema {#problema}
 
-::: problema Funzionava, con cento
+::: problema Crescita quadratica di un tempo di calcolo
 Un programma cerca le fotografie doppie confrontandole a due a due. Con cento foto finisce in un istante, e viene consegnato. Un cliente ne ha centomila: dopo un giorno il programma sta ancora lavorando. Nessuna riga è sbagliata. Che cosa bisognava chiedersi prima, e perché un calcolatore dieci volte più veloce aiuterebbe pochissimo?
 :::
 
@@ -28,7 +28,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una macchina mille volte più veloce
+::: previsione Velocità della macchina e costo esponenziale
 Un programma prova tutti i $2^n$ sottoinsiemi di $n$ oggetti, e in un'ora arriva a $n=40$. Con una macchina **mille volte** più veloce, a quale $n$ arriva in un'ora?
 ( ) $40\,000$.
 ( ) $400$.
@@ -90,13 +90,13 @@ Se $\tfrac{f(n)}{g(n)}\to0$, allora per ogni fattore $c$ esiste un $n_0$ oltre i
 
 È la definizione di limite. Il fattore $c$ comprende la macchina, il linguaggio, la bravura di chi programma: sposta $n_0$, e lascia uguale il vincitore.
 
-::: approfondimento Contare prima di avere la macchina
+::: approfondimento Origini dell'analisi degli algoritmi
 Charles Babbage non vide mai finita la sua macchina analitica, e già nel $1864$ scriveva che, appena ne fosse esistita una, la domanda sarebbe diventata per quale via arrivare al risultato nel tempo più breve. Nel $1948$ Alan Turing, studiando come risolvere grandi sistemi di equazioni, propose di misurare il lavoro contando moltiplicazioni e scritture, senza nominare alcuna macchina. Nel $1965$ Jack Edmonds, presentando un metodo per accoppiare i nodi di un grafo, si accorse che gli serviva una parola per dire «buono»: chiamò così gli algoritmi il cui lavoro cresce come una potenza di $n$, opposti a quelli che crescono esponenzialmente. Molti colleghi trovarono strana la distinzione: per $n$ piccolo un esponenziale può vincere. Oggi è una delle linee di confine più importanti dell'informatica.
 :::
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre cicli da contare
+::: esempio Conteggio dei passi di tre cicli
 Quante volte si esegue il corpo? (a) `for i in range(n)`, dentro `for j in range(i)`. (b) `while n > 1: n = n // 2`. (c) `for i in range(1, n+1)`, dentro `for j in range(i, n+1, i)`.
 
 **(a)** $0+1+\dots+(n-1)=\tfrac{n(n-1)}2$. Raddoppiando $n$, quattro volte tanto.
@@ -106,7 +106,7 @@ Quante volte si esegue il corpo? (a) `for i in range(n)`, dentro `for j in range
 **(c)** Per ogni $i$ i multipli fino a $n$ sono circa $\tfrac ni$: $n(1+\tfrac12+\dots+\tfrac1n)\approx n\ln n$. Due cicli annidati e un costo quasi lineare: l'aspetto del codice può ingannare.
 :::
 
-::: esempio Le fotografie doppie
+::: esempio Tempo di tutti i confronti a coppie
 Confrontare due foto richiede un decimo di millisecondo. Quanto dura il metodo a coppie con $100$ foto e con $100\,000$? Calcolare un'impronta della foto e cercarla in una tabella richiede $5$ millisecondi a foto: da quante foto conviene?
 
 **A coppie.** $\tfrac{100\cdot99}2=4950$ confronti: mezzo secondo. Con centomila sono $5\cdot10^9$: $5\cdot10^5$ secondi, quasi sei giorni.
@@ -151,21 +151,21 @@ Le coppie quadruplicano, le terne vanno verso otto, i multipli restano poco sopr
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare i cicli invece dei giri
+::: errore Costo dedotto dal numero di cicli
 Due cicli annidati fanno pensare a $n^2$. Se quello interno fa in tutto $n$ giri, perché il suo segno avanza sempre senza tornare indietro, il costo è lineare: succede con le due dita su elenchi ordinati.
 :::
 
-::: errore Nascondere un ciclo in una riga
+::: errore Ciclo nascosto in un'istruzione
 `x in elenco`, `v.pop(0)`, `testo + "a"` sembrano un passo e ne fanno fino a $n$. Dentro un ciclo, il lavoro diventa quadratico senza che si veda.
 :::
 
-::: errore Scegliere guardando dati piccoli
+::: errore Scelta basata su dati piccoli
 Con $n=20$ quasi tutto è istantaneo. Una prova utile raddoppia $n$ più volte e guarda il **rapporto** fra i tempi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Prevedere un tempo [base]
+::: esercizio Previsione di un tempo per dati più grandi [base]
 Un algoritmo quadratico impiega $2$ secondi con $n=1000$. Quanto impiega con $n=10\,000$? E uno cubico? E uno lineare?
 >>> soluzione
 **Quadratico.** Dieci volte i dati, cento volte il lavoro: $200$ secondi.
@@ -173,7 +173,7 @@ Un algoritmo quadratico impiega $2$ secondi con $n=1000$. Quanto impiega con $n=
 **Gli altri.** Cubico: $2000$ secondi, mezz'ora abbondante. Lineare: $20$ secondi.
 :::
 
-::: esercizio Riconoscere l'impronta [base]
+::: esercizio Ordine di crescita dalle misure [base]
 Tre programmi hanno questi tempi per $n=1000,2000,4000$: $A$: $3$, $12$, $48$; $B$: $5$, $10{,}9$, $23{,}6$; $C$: $7$, $7{,}7$, $8{,}4$. Che crescita hanno?
 >>> soluzione
 **A.** Rapporto $4$: quadratica.
@@ -183,7 +183,7 @@ Tre programmi hanno questi tempi per $n=1000,2000,4000$: $A$: $3$, $12$, $48$; $
 **C.** Aumenta sempre di $0{,}7$: logaritmica.
 :::
 
-::: esercizio Quando vince il più lento a partire [medio]
+::: esercizio Soglia fra due metodi [medio]
 Un metodo costa $n^2$ passi, un altro $100\,n\log_2n$. Da quale $n$ conviene il secondo? Se il primo gira su una macchina cento volte più veloce, da quale?
 >>> soluzione
 **Il pareggio.** $n=100\log_2n$. Provando: $n=1000$ dà $997$, $n=996$ dà $996$. Da circa mille in poi conviene il secondo.
@@ -193,7 +193,7 @@ Un metodo costa $n^2$ passi, un altro $100\,n\log_2n$. Da quale $n$ conviene il 
 **Lettura.** Il punto di pareggio si sposta, e c'è sempre. Oltre un milione vince l'algoritmo, qualunque sia la macchina fra le due.
 :::
 
-::: esercizio Il ciclo dei multipli [medio]
+::: esercizio Costo di un ciclo sui multipli [medio]
 Nel ciclo (c) dell'esempio, quanti giri si fanno con $n=10$? Che cosa conta in realtà ogni giro? Usa la risposta per dire quanti divisori ha in media un numero fino a $1000$.
 >>> soluzione
 **Dieci.** $10+5+3+2+2+1+1+1+1+1=27$.
@@ -203,7 +203,7 @@ Nel ciclo (c) dell'esempio, quanti giri si fanno con $n=10$? Che cosa conta in r
 **La media.** Per $n=1000$ la somma dei $\lfloor\tfrac{1000}i\rfloor$ è $7069$: circa $7{,}1$ divisori a testa, vicino a $\ln1000\approx6{,}9$.
 :::
 
-::: esercizio Una vittoria molto lontana [avanzato]
+::: esercizio Confronto fra logaritmi e potenze [avanzato]
 Dimostra che ogni potenza del logaritmo cresce meno di ogni potenza di $n$: $\tfrac{(\log_2n)^a}{n^b}\to0$ per $a,b>0$. Poi trova da quale $n$ in poi $(\log_2n)^{10}<n$. Che cosa insegna?
 >>> soluzione
 **Il cambio di variabile.** Con $n=2^L$ il rapporto è $\tfrac{L^a}{2^{bL}}$: una potenza di $L$ contro un esponenziale in $L$.
@@ -217,21 +217,21 @@ Dimostra che ogni potenza del logaritmo cresce meno di ogni potenza di $n$: $\tf
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa cambia una macchina veloce
+::: domanda Effetto di una macchina cento volte più veloce
 Si passa a un calcolatore cento volte più veloce. Per un algoritmo quadratico, nello stesso tempo si trattano dati
 ( ) cento volte più grandi. | Varrebbe per un algoritmo lineare.
 ( ) due volte più grandi. | Raddoppiare i dati costa soltanto quattro volte.
 (x) dieci volte più grandi. | $(10n)^2=100\,n^2$.
 :::
 
-::: domanda Due cicli annidati
+::: domanda Costo di due cicli annidati
 Un programma ha due cicli uno dentro l'altro. Quanto costa?
 (x) Dipende da quanti giri fa in tutto quello interno. | Può essere $n$, $n\log n$, $n^2$ o altro.
 ( ) $2n$. | Due cicli in fila si sommano; annidati, i giri si moltiplicano.
 ( ) Sempre $n^2$. | Vale se quello interno fa sempre $n$ giri.
 :::
 
-::: domanda Una retta di pendenza tre
+::: domanda Pendenza su assi logaritmici
 Su assi logaritmici le misure di un programma stanno su una retta di pendenza $3$. Che cosa vuol dire?
 (x) Il tempo cresce come $n^3$. | $\log T=3\log n+\text{costante}$.
 ( ) Il tempo aumenta di tre secondi a ogni elemento. | Sarebbe una retta su assi normali.

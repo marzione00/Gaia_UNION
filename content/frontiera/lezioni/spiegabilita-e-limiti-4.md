@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tutti e due hanno ragione
+::: problema Definizioni incompatibili di equità
 Un programma aiuta i giudici a stimare chi commetterà un altro reato. Un giornale lo accusa: fra chi **non** lo ha commesso, un gruppo era stato segnalato quasi il doppio dell'altro. L'azienda risponde: fra i segnalati, la quota di chi lo ha commesso è uguale nei due gruppi. Controlli i numeri, e sono esatti tutti e due. Il programma è giusto o ingiusto?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Due gruppi di persone. Nel gruppo A il fatto da prevedere riguarda il $25\%$, nel gruppo B il $43\%$. Il punteggio è perfetto: fra tutte le persone a cui dà $0{,}4$, in **entrambi** i gruppi, il fatto accade davvero $40$ volte su $100$. Si sceglie chi supera $0{,}4$.
 
-::: previsione Stesso punteggio, stessa soglia
+::: previsione Frequenze diverse e falsi positivi
 Fra le persone in cui il fatto **non** accadrà, quante vengono scelte per errore nei due gruppi?
 ( ) La stessa quota: il punteggio è perfetto e la soglia è unica.
 ( ) Nessuna.
@@ -84,7 +84,7 @@ Quale delle tre conta di più è una domanda per chi subisce la decisione, per c
 - **Chi può contestarlo, e chi ne risponde?**
 - **E dopo?** Il mondo cambia: le prestazioni vanno misurate ogni mese, su casi nuovi.
 
-::: approfondimento Il caso del $2016$
+::: approfondimento Dibattito sul programma COMPAS
 Il programma dell'inizio è esistito. Nel $2016$ una redazione raccolse i punteggi di migliaia di imputati in una contea della Florida, e trovò che fra chi non era stato arrestato di nuovo i neri erano stati segnalati quasi il doppio delle volte dei bianchi. L'azienda mostrò che a parità di punteggio la quota dei nuovi arresti era simile. Nei mesi seguenti più gruppi di studiosi dimostrarono, ciascuno per conto proprio, che le due proprietà sono incompatibili quando le frequenze di partenza sono diverse. E le frequenze, a loro volta, contavano gli arresti, che dipendono anche da dove la polizia va a guardare. Nell'Unione europea una legge del $2024$ divide gli usi di questi sistemi per rischio: alcuni sono vietati, altri permessi con obblighi precisi.
 :::
 
@@ -98,7 +98,7 @@ Il programma dell'inizio è esistito. Nel $2016$ una redazione raccolse i punteg
 
 ## Esempi svolti {#esempi}
 
-::: esempio I due conti del processo
+::: esempio Falsi positivi a parità di precisione
 Un sistema ha precisione $0{,}6$ e trova il $60\%$ dei fatti in entrambi i gruppi. Il fatto riguarda il $25\%$ in A e il $43\%$ in B. Quanti falsi allarmi ci sono?
 
 **In A.** $\tfrac{0{,}25}{0{,}75}\cdot\tfrac{0{,}4}{0{,}6}\cdot0{,}6\approx 0{,}133$.
@@ -108,7 +108,7 @@ Un sistema ha precisione $0{,}6$ e trova il $60\%$ dei fatti in entrambi i grupp
 **La lettura.** Due volte e un quarto di più, senza che nessuno abbia truccato nulla. L'azienda cita il $60\%$, il giornale il $13\%$ contro il $30\%$.
 :::
 
-::: esempio Sapersi astenere
+::: esempio Previsione con astensione
 Un modello è sicuro su $800$ casi di $1000$, e lì ne indovina il $99\%$. Sugli altri $200$ ne indovina il $70\%$. Una persona, con calma, ne indovinerebbe il $95\%$. Quanto si guadagna passandole i casi incerti?
 
 **Il modello da solo.** $0{,}8\cdot0{,}99+0{,}2\cdot0{,}70=93{,}2\%$.
@@ -118,7 +118,7 @@ Un modello è sicuro su $800$ casi di $1000$, e lì ne indovina il $99\%$. Sugli
 **La lettura.** Meglio di entrambi, purché la persona guardi davvero. Con la risposta del modello già sullo schermo e dieci secondi a caso, molti la confermano e basta.
 :::
 
-::: esempio Rumore in mezzo ai documenti
+::: esempio Immagini estranee e documenti
 In un ufficio il $5\%$ delle immagini che arrivano al lettore di cifre è rumore: macchie, bordi di foglio. La rete supera $0{,}9$ di sicurezza sull'$86\%$ delle cifre vere e sul $53\%$ del rumore. Fra le risposte accettate, quante sono rumore? Basta alzare la soglia?
 
 **Il conto.** $\tfrac{0{,}05\cdot0{,}53}{0{,}05\cdot0{,}53+0{,}95\cdot0{,}86}\approx 3{,}1\%$.
@@ -158,21 +158,21 @@ Due quartieri identici, con un reato visibile ogni dieci visite. Per ogni regola
 
 ## Gli errori tipici {#errori}
 
-::: errore Togliere la colonna e sentirsi a posto
+::: errore Esclusione della variabile sensibile
 Cancellare sesso o origine dai dati lascia le altre misure che li rivelano: quartiere, scuola, nome, orari. E senza quella colonna nessuno può più controllare se i gruppi sono trattati in modo diverso.
 :::
 
-::: errore «Alla fine decide una persona»
+::: errore Supervisione umana solo formale
 Vale se quella persona ha tempo, informazioni diverse da quelle del modello e il potere di dire no. Se deve giustificarsi soltanto quando lo contraddice, la decisione è già del modello.
 :::
 
-::: errore Confrontare con la perfezione
+::: errore Confronto con un ideale irrealizzabile
 Un modello con difetti può essere peggiore o migliore di ciò che sostituisce: giudici stanchi, regole antiquate, il caso. La domanda utile è rispetto a che cosa, per chi, e con quale rimedio quando sbaglia.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il numero mantiene la parola? [base]
+::: esercizio Verifica della calibrazione in una fascia [base]
 Un modello dà rischio fra $0{,}6$ e $0{,}8$ a $250$ persone, e il fatto accade a $130$. Fra $0{,}1$ e $0{,}3$ stanno $400$ persone, e accade a $84$. È calibrato nelle due fasce? Che cosa rischia chi si fida del primo numero?
 >>> soluzione
 **La fascia alta.** $\tfrac{130}{250}=52\%$, contro il $70\%$ promesso: troppo allarmista.
@@ -182,7 +182,7 @@ Un modello dà rischio fra $0{,}6$ e $0{,}8$ a $250$ persone, e il fatto accade 
 **Il rischio** è intervenire su persone per le quali metà degli allarmi è ingiustificata.
 :::
 
-::: esercizio Il prezzo dei falsi allarmi [base]
+::: esercizio Falsi positivi in due scuole [base]
 In due scuole un sistema segnala chi rischia di abbandonare. Precisione $0{,}5$ e quota di trovati $0{,}8$ in entrambe. Nella prima abbandona il $10\%$, nella seconda il $30\%$. Quanti studenti che non avrebbero abbandonato vengono segnalati, in percentuale? Se la segnalazione porta un aiuto, è un danno?
 >>> soluzione
 **La prima.** $\tfrac{0{,}1}{0{,}9}\cdot1\cdot0{,}8\approx 8{,}9\%$. **La seconda.** $\tfrac{0{,}3}{0{,}7}\cdot0{,}8\approx 34{,}3\%$.
@@ -190,7 +190,7 @@ In due scuole un sistema segnala chi rischia di abbandonare. Precisione $0{,}5$ 
 **Dipende da che cosa segue.** Un colloquio in più è un falso allarme che costa poco. Un'etichetta che riduce le aspettative degli insegnanti costa molto. Il confronto fra errori va fatto sulle conseguenze.
 :::
 
-::: esercizio Un anno dopo [medio]
+::: esercizio Degrado annuale di un modello [medio]
 Un modello indovina il $92\%$ dei casi. Ogni mese il $2\%$ dei casi cambia natura, e su quelli indovina il $50\%$. Dopo quanti mesi scende sotto l'$85\%$, se nessuno interviene? Quanti casi nuovi etichettati al mese servono per accorgersi di un calo di $5$ punti?
 >>> soluzione
 **Il calo.** Dopo $m$ mesi i casi cambiati sono $1-0{,}98^m$ e l'accuratezza $0{,}92-0{,}42(1-0{,}98^m)$. Scende sotto $0{,}85$ quando $1-0{,}98^m>\tfrac{0{,}07}{0{,}42}=\tfrac16$, cioè $m>\tfrac{\ln(5/6)}{\ln0{,}98}\approx 9{,}02$: al decimo mese.
@@ -198,7 +198,7 @@ Un modello indovina il $92\%$ dei casi. Ogni mese il $2\%$ dei casi cambia natur
 **I casi.** L'errore di una quota è circa $\sqrt{\tfrac{0{,}92\cdot0{,}08}n}$. Perché $5$ punti valgano due errori serve $n\approx\tfrac{0{,}0736}{0{,}025^2}\approx 118$.
 :::
 
-::: esercizio Il quartiere che si conferma da solo [medio]
+::: esercizio Retroazione fra previsione e dati [medio]
 Due quartieri hanno lo stesso tasso di reati visibili per visita. Nel registro ce ne sono $60$ e $40$, e il giorno dopo le visite si dividono in proporzione al registro. Quanti reati ci si aspetta di aggiungere a ognuno con $1000$ visite e un reato ogni dieci? Come diventa la proporzione? Che cosa bisogna registrare per uscirne?
 >>> soluzione
 **Aggiunti.** $600$ visite e $60$ reati, $400$ visite e $40$ reati. Il registro diventa $120$ e $80$.
@@ -208,7 +208,7 @@ Due quartieri hanno lo stesso tasso di reati visibili per visita. Nel registro c
 **Per uscirne** si registrano le visite, e si confronta il numero di reati **per visita**: $0{,}1$ e $0{,}1$.
 :::
 
-::: esercizio Che cosa si può pareggiare [avanzato]
+::: esercizio Criteri compatibili e incompatibili [avanzato]
 Con frequenze $p_A\ne p_B$, supponi di scegliere una regola con stesse quote di trovati $T$ e di falsi allarmi $F$ nei due gruppi. Scrivi la precisione in funzione di $p$ e mostra che cresce con $p$. Calcolala per $T=0{,}7$, $F=0{,}2$, $p_A=0{,}25$, $p_B=0{,}43$. Che cosa significa per una persona scelta nel gruppo A?
 >>> soluzione
 **La precisione.** $V=\tfrac{pT}{pT+(1-p)F}=\tfrac1{1+\frac{1-p}p\cdot\frac FT}$. Al crescere di $p$ il termine $\tfrac{1-p}p$ cala, quindi $V$ cresce.
@@ -220,21 +220,21 @@ Con frequenze $p_A\ne p_B$, supponi di scegliere una regola con stesse quote di 
 
 ## Hai capito? {#domande}
 
-::: domanda La somma che non torna mai
+::: domanda Impossibilità di tre garanzie simultanee
 Due gruppi hanno frequenze diverse del fatto. Un fornitore promette stessa precisione, stessi falsi allarmi e stessa quota di trovati. Che cosa pensi?
 ( ) Che servono più dati. | Più dati migliorano il modello, e l'identità resta.
 (x) Che la promessa è impossibile, a meno di un sistema che non sbaglia mai. | Con frequenze diverse almeno una delle tre deve cambiare.
 ( ) Che ha un modello molto avanzato. | La formula vale per qualunque modello.
 :::
 
-::: domanda Una radiografia di un gatto
+::: domanda Ingresso estraneo al dominio
 Un modello addestrato su toraci umani riceve per sbaglio la lastra di un gatto, e risponde «polmonite, $97\%$». Che cosa indica quel $97\%$?
 ( ) Che il gatto quasi certamente è malato. | Il modello non ha mai visto un gatto.
 ( ) Che il modello è mal calibrato sui pazienti. | Potrebbe essere calibratissimo su di loro.
 (x) Che, dovendo scegliere fra le sue voci, quella vince di molto. | Il numero confronta le voci fra loro, e tace sul fatto che il caso sia estraneo.
 :::
 
-::: domanda Il dato che si produce da solo
+::: domanda Dati selezionati dalle decisioni passate
 Una banca addestra il modello solo sui clienti a cui ha già concesso un prestito. Quale problema nasce?
 (x) Di chi fu rifiutato non sa nulla, e continuerà a non sapere se il rifiuto era giusto. | La scelta di ieri decide quali dati esisteranno domani.
 ( ) Nessuno: sono i dati più affidabili. | Sono affidabili su chi è stato accettato.

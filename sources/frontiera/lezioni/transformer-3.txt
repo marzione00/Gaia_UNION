@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Indovina il prossimo ¦ Guess the next one
+::: problema Previsione per ripetizione di un motivo ¦ Prediction by repetition of a pattern
 $7\;2\;5\;9\;1\;7\;2$ … Che numero viene? Quasi tutti rispondono $5$. Eppure nessuno ti ha dato una regola: hai notato che $7\,2$ era già passato, e hai ripreso ciò che veniva dopo. Una sola testa di attenzione può fare lo stesso ragionamento?
 @ $7\;2\;5\;9\;1\;7\;2$ … Which number comes next? Almost everyone answers $5$. Yet nobody gave you a rule: you noticed that $7\,2$ had already gone by, and you picked up what came after it. Can a single attention head do the same reasoning?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The clerks have written duties. In a trained network finding out what a head does is research work, and often one head does more than one thing.
 
 # esperimento
-::: previsione Un motivo mai visto ¦ A pattern never seen
+::: previsione Generalizzazione a motivi nuovi ¦ Generalisation to new patterns
 La rete del laboratorio ha due strati di sola attenzione e $9600$ pesi. È stata addestrata su sequenze casuali di dieci simboli, in cui un pezzo si ripete. Le si mostra un motivo nuovo di sette simboli, tutti diversi, che poi ricomincia. Alla seconda passata, quante volte indovina il simbolo seguente?
 @ The laboratory's network has two layers of attention only and $9600$ weights. It was trained on random sequences of ten symbols, in which a piece repeats. We show it a new pattern of seven symbols, all different, which then starts again. On the second pass, how often does it guess the next symbol?
 ( ) Una volta su dieci: il motivo è casuale.
@@ -96,7 +96,7 @@ In uno strato solo di attenzione, l'ascolto che il posto $i$ dà al posto $j$ di
 @ **How two layers do it.** The first writes in the file of every place: “before me there was symbol $s$”. The second, from the place that contains $s$, asks: “who wrote that before them there was $s$?”. The right place answers, and delivers its own symbol.
 **Due usi dello stesso blocco.** Con la maschera la rete prevede il pezzo seguente e può scrivere. Senza maschera ogni posto vede tutta la frase: va bene per capire, classificare, cercare. Per tradurre si uniscono le due: una legge, l'altra scrive e consulta la prima con un'attenzione in cui domande e chiavi vengono da testi diversi.
 @ **Two uses of the same block.** With the mask the network predicts the next token and can write. Without the mask every place sees the whole sentence: that is good for understanding, classifying, searching. For translation the two are joined: one reads, the other writes and consults the first with an attention in which queries and keys come from different texts.
-::: approfondimento Imparare leggendo la richiesta ¦ Learning by reading the request
+::: approfondimento Apprendimento dal contesto ¦ In-context learning
 Il meccanismo a due strati è stato riconosciuto nel $2022$ da Catherine Olsson e colleghi in molte reti addestrate su testi veri. Compare all'improvviso, in un breve tratto dell'addestramento, e nello stesso momento la rete diventa capace di sfruttare gli esempi scritti nella richiesta: le si danno tre parole con la traduzione, e traduce la quarta, senza che un solo peso cambi. La teoria dice che due strati bastano per riprendere un motivo. Quanto di ciò che fanno le reti grandi si spieghi così è una domanda ancora aperta.
 @ The two-layer mechanism was recognised in $2022$ by Catherine Olsson and colleagues in many networks trained on real texts. It appears suddenly, in a short stretch of training, and at the same moment the network becomes able to exploit the examples written in the request: we give it three words with their translation, and it translates the fourth, without a single weight changing. Theory says that two layers are enough to pick up a pattern. How much of what large networks do is explained this way is still an open question.
 :::
@@ -110,7 +110,7 @@ Il meccanismo a due strati è stato riconosciuto nel $2022$ da Catherine Olsson 
 @ **Heads share the work.** Every head has three matrices $d\times\tfrac dh$, with $\tfrac dh$ thresholds each: in all $h\cdot3\cdot\big(\tfrac{d^2}h+\tfrac dh\big)=3d^2+3d$. With $W_O$, which has $d^2+d$ weights, we reach $4d(d+1)$, without $h$. $\square$
 
 # esempi
-::: esempio Tutti i pesi di un modello ¦ All the weights of a model
+::: esempio Parametri di GPT-2 ¦ Parameters of GPT-2
 Il GPT-2 più piccolo ha $12$ blocchi con $d=768$, un vocabolario di $50\,257$ pezzi e testi fino a $1024$. Quanti pesi ha? L'uscita riusa la tabella dei pezzi.
 @ The smallest GPT-2 has $12$ blocks with $d=768$, a vocabulary of $50\,257$ tokens and texts up to $1024$. How many weights does it have? The output reuses the table of tokens.
 **I blocchi.** $12\cdot7\,087\,872=85\,054\,464$.
@@ -122,7 +122,7 @@ Il GPT-2 più piccolo ha $12$ blocchi con $d=768$, un vocabolario di $50\,257$ p
 **La lettura.** È il numero dichiarato dagli autori, $124$ milioni. Un modello si pesa con carta e penna.
 @ **The reading.** It is the number declared by the authors, $124$ million. A model can be weighed with pen and paper.
 :::
-::: esempio Il motivo, passo per passo ¦ The pattern, step by step
+::: esempio Meccanismo di induzione in due strati ¦ Two-layer induction mechanism
 Segui i due strati sulla sequenza A B C A. Che cosa contiene il fascicolo di ogni posto dopo il primo strato? Che cosa trova l'ultimo posto nel secondo?
 @ Follow the two layers on the sequence A B C A. What does the file of every place contain after the first layer? What does the last place find in the second?
 **Dopo il primo**: A con niente prima; B dopo A; C dopo B; A dopo C.
@@ -132,7 +132,7 @@ Segui i due strati sulla sequenza A B C A. Che cosa contiene il fascicolo di ogn
 **La lettura.** Se A fosse comparso due volte con seguiti diversi, le risposte sarebbero due, e l'uscita una via di mezzo: è ciò che si chiede a un modello che scrive.
 @ **The reading.** If A had appeared twice with different continuations, there would be two answers, and the output would be a middle way: it is what we ask of a model that writes.
 :::
-::: esempio Otto teste, otto domande ¦ Eight heads, eight questions
+::: esempio Dimensione delle teste ¦ Dimension of the heads
 Una rete ha $d=512$ e $8$ teste. Quanto è lunga ogni chiave? Con un testo di $100$ pezzi, quanti confronti fa uno strato?
 @ A network has $d=512$ and $8$ heads. How long is every key? With a text of $100$ tokens, how many comparisons does one layer do?
 **La lunghezza.** $\tfrac{512}8=64$.
@@ -179,21 +179,21 @@ Il segno ^ apre ogni testo, così anche il primo simbolo ha qualcuno prima di s�
 @ The sign ^ opens every text, so that the first symbol too has something before it. The first layer writes the notes, the second consults them. In the last text A was followed once by B and once by C, and the answer splits in half.
 
 # errori
-::: errore Pensare che più teste vogliano dire più pesi ¦ Thinking that more heads mean more weights
+::: errore Numero di teste e numero di pesi ¦ Number of heads and number of weights
 A parità di $d$ il numero dei pesi è lo stesso con una testa o con sedici. Cambia quanto è lunga ogni chiave, e teste troppo corte distinguono male.
 @ For the same $d$ the number of weights is the same with one head or with sixteen. What changes is how long each key is, and heads that are too short distinguish badly.
 :::
-::: errore Dimenticare gli strati densi ¦ Forgetting the dense layers
+::: errore Strati densi trascurati ¦ Neglected dense layers
 L'attenzione ha dato il nome alla famiglia, e fa soltanto medie di valori. Le trasformazioni dentro ogni posto, e la maggior parte dei pesi, stanno negli strati densi.
 @ Attention gave the family its name, and it only takes means of values. The transformations inside each place, and most of the weights, sit in the dense layers.
 :::
-::: errore Dare a una testa un mestiere troppo umano ¦ Giving a head too human a trade
+::: errore Funzione di una testa dedotta dalle immagini ¦ Function of a head inferred from pictures
 «Questa è la testa dei pronomi» è un'ipotesi. La si prova spegnendo la testa, e cercando i casi in cui fa altro. Molte teste si possono spegnere una alla volta senza danni visibili.
 @ “This is the pronoun head” is a hypothesis. We test it by switching the head off, and looking for the cases in which it does something else. Many heads can be switched off one at a time without visible damage.
 :::
 
 # esercizi
-::: esercizio Pesare un blocco ¦ Weighing a block [base]
+::: esercizio Parametri di un blocco ¦ Parameters of a block [base]
 Un blocco ha $d=512$ e uno strato di mezzo largo $2048$. Quanti pesi ha ogni parte, soglie comprese? E in tutto?
 @ A block has $d=512$ and a middle layer $2048$ wide. How many weights does each part have, thresholds included? And in all?
 >>> soluzione
@@ -206,7 +206,7 @@ Un blocco ha $d=512$ e uno strato di mezzo largo $2048$. Quanti pesi ha ogni par
 **In tutto** $3\,152\,384$.
 @ **In all** $3\,152\,384$.
 :::
-::: esercizio Che cosa consegna il secondo strato ¦ What the second layer delivers [base]
+::: esercizio Previsione con il meccanismo di induzione ¦ Prediction with the induction mechanism [base]
 Con la costruzione a due strati, che cosa prevede la rete dopo K M K P K? E dopo K M P?
 @ With the two-layer construction, what does the network predict after K M K P K? And after K M P?
 >>> soluzione
@@ -216,7 +216,7 @@ Con la costruzione a due strati, che cosa prevede la rete dopo K M K P K? E dopo
 **Dopo K M P.** P compare per la prima volta: nessuna chiave corrisponde, e le quote si distribuiscono su tutti. Una rete addestrata ha imparato una scommessa di riserva.
 @ **After K M P.** P appears for the first time: no key matches, and the shares spread over all of them. A trained network has learned a fallback bet.
 :::
-::: esercizio Il peso del vocabolario ¦ The weight of the vocabulary [medio]
+::: esercizio Quota di pesi del vocabolario ¦ Share of weights of the vocabulary [medio]
 Un modello ha $V=32\,000$, $d=4096$ e $32$ blocchi con uno strato di mezzo largo $4d$. Stima i pesi dei blocchi con $12d^2$ ciascuno e quelli della tabella dei pezzi. Che quota ha la tabella? Per quale numero di blocchi peserebbe la metà del totale?
 @ A model has $V=32\,000$, $d=4096$ and $32$ blocks with a middle layer $4d$ wide. Estimate the weights of the blocks with $12d^2$ each and those of the table of tokens. What share does the table have? For what number of blocks would it weigh half the total?
 >>> soluzione
@@ -229,7 +229,7 @@ Un modello ha $V=32\,000$, $d=4096$ e $32$ blocchi con uno strato di mezzo largo
 **La metà.** Servirebbe $L\cdot12d^2=Vd$, cioè $L=\tfrac{V}{12d}\approx 0{,}65$: con questa larghezza nemmeno un blocco. Nel piccolo GPT-2 il rapporto è $\tfrac{50\,257}{12\cdot768}\approx 5{,}5$ blocchi.
 @ **Half.** We would need $L\cdot12d^2=Vd$, that is $L=\tfrac{V}{12d}\approx 0.65$: at this width not even one block. In the small GPT-2 the ratio is $\tfrac{50\,257}{12\cdot768}\approx 5.5$ blocks.
 :::
-::: esercizio Conservare le chiavi ¦ Keeping the keys [medio]
+::: esercizio Memoria delle chiavi e dei valori ¦ Key-value cache [medio]
 Un modello con maschera scrive un pezzo alla volta dopo una richiesta di $n$ pezzi. Perché le chiavi e i valori dei pezzi già scritti si possono conservare? Quanti confronti fa una testa per scrivere $m$ pezzi con e senza questa memoria? Calcola con $n=1000$ e $m=500$.
 @ A model with a mask writes one token at a time after a request of $n$ tokens. Why can the keys and values of the tokens already written be kept? How many comparisons does a head do to write $m$ tokens with and without this memory? Calculate with $n=1000$ and $m=500$.
 >>> soluzione
@@ -242,7 +242,7 @@ Un modello con maschera scrive un pezzo alla volta dopo una richiesta di $n$ pez
 **Senza** si rifà ogni volta mezza tabella: $\sum\tfrac{(n+i)^2}2\approx \tfrac{1500^3-1000^3}6\approx 3{,}96\cdot10^8$. Seicento volte di più.
 @ **Without** we redo half a table every time: $\sum\tfrac{(n+i)^2}2\approx \tfrac{1500^3-1000^3}6\approx 3.96\cdot10^8$. Six hundred times more.
 :::
-::: esercizio Sola attenzione ¦ Attention only [avanzato]
+::: esercizio Collasso di rango con sola attenzione ¦ Rank collapse with attention alone [avanzato]
 Togli da una rete tutti gli strati densi e le normalizzazioni, e tieni fisse le quote di ascolto. Mostra che l'uscita è una funzione lineare dell'ingresso, e scrivi quella di due strati come somma di strade. Quale termine corrisponde al meccanismo del motivo?
 @ Remove from a network all the dense layers and the normalisations, and keep the shares of attention fixed. Show that the output is a linear function of the input, and write that of two layers as a sum of paths. Which term corresponds to the pattern mechanism?
 >>> soluzione
@@ -257,7 +257,7 @@ Togli da una rete tutti gli strati densi e le normalizzazioni, e tieni fisse le 
 :::
 
 # domande
-::: domanda Chi parla con chi ¦ Who talks to whom
+::: domanda Scambio di informazione fra posizioni ¦ Exchange of information between positions
 In un blocco, quale parte porta informazioni da una parola all'altra?
 @ In a block, which part carries information from one word to another?
 ( ) Lo strato denso. | Lavora su una riga alla volta, con gli stessi pesi per tutte.
@@ -267,7 +267,7 @@ In un blocco, quale parte porta informazioni da una parola all'altra?
 (x) L'attenzione. | È l'unica che combina righe di posti diversi.
 @ Attention. | It is the only one that combines rows of different places.
 :::
-::: domanda Riprendere un motivo ¦ Picking up a pattern
+::: domanda Necessità di due strati ¦ Need for two layers
 Perché per continuare un motivo appena visto servono due strati?
 @ Why are two layers needed to continue a pattern just seen?
 (x) Perché il secondo cerca un appunto scritto dal primo. | L'appunto dice quale simbolo stava prima di ogni posto.
@@ -277,7 +277,7 @@ Perché per continuare un motivo appena visto servono due strati?
 ( ) Perché il motivo compare due volte. | Il numero delle comparse è indifferente al numero degli strati.
 @ Because the pattern appears twice. | The number of appearances has nothing to do with the number of layers.
 :::
-::: domanda Togliere le scorciatoie ¦ Removing the shortcuts
+::: domanda Effetto delle connessioni residuali ¦ Effect of the residual connections
 Che cosa succederebbe a un transformer di dodici blocchi senza scorciatoie?
 @ What would happen to a transformer of twelve blocks without shortcuts?
 ( ) Nulla: l'attenzione guarda già ovunque. | Guarda ovunque dentro il suo strato, e il gradiente deve attraversarli tutti.

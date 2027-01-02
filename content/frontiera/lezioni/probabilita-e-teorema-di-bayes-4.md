@@ -82,7 +82,7 @@ Se nascondere un messaggio buono costa $c$ volte più che lasciare passare un in
 | ambulatorio | malattia | sintomi, esami | dipende dalla malattia e dalla cura |
 | tribunale | colpevolezza | prove, testimoni | condannare un innocente |
 
-::: approfondimento Caso di Sally Clark
+::: approfondimento Errore statistico in un processo inglese
 In Inghilterra, alla fine degli anni Novanta, una madre perse due figli nella culla e fu accusata di averli uccisi. Un esperto disse alla giuria che la probabilità di due morti naturali era una su $73$ milioni: aveva elevato al quadrato la stima di una su $8543$ valida per un caso. Gli errori erano due. Le due morti potevano avere una causa familiare comune, quindi il quadrato era illecito. Inoltre quel numero era la probabilità del fatto se l'imputata era innocente, e fu ascoltato come la probabilità che fosse innocente. Anche un doppio omicidio è rarissimo, e il confronto andava fatto fra le due rarità. La Royal Statistical Society protestò pubblicamente nel 2001; la condanna fu annullata nel 2003.
 :::
 

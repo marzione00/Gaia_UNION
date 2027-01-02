@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Thirteen analyses for every bottle
+::: problema Chemical analyses of three wines
 Of a hundred and seventy-eight wines from Piedmont, made with grapes of three varieties, a laboratory measured alcohol, acids, phenols, colour, proline: thirteen numbers per bottle. You want to draw them on a sheet. How many new dimensions are needed, and what happens if the measurements have very different units?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Without changing the scale
+::: previsione Dominance of a non-standardised variable
 You calculate the components on the numbers as they are. How much variance does the first keep, and what does it represent?
 ( ) About $36\%$: the richness in phenols.
 ( ) About $8\%$, one thirteenth.
@@ -90,7 +90,7 @@ On the common scale the correlation between measurement $j$ and component $k$ is
 
 On the first axis flavonoids ($0.42$), total phenols ($0.40$) and absorbance ($0.38$) weigh: it can be read as richness in phenols. On the second colour ($0.53$), alcohol ($0.48$) and proline ($0.37$): a sturdy wine. Barolo is high on both, Barbera low on the first and high on the second, Grignolino low on the second.
 
-::: approfondimento Eight intelligences or two
+::: approfondimento Spearman and the factors of intelligence
 In $1904$ Charles Spearman noticed that children good at one school test tend to be good at the others, and proposed a common factor. Since then the question “how many factors?” has divided psychology: two, seven, eight. The delicate point is that the calculations do not decide it alone. The same table of correlations can be told with axes turned in different ways, all equally precise. In $1965$ John Horn proposed comparing the eigenvalues with those of data without ties: for forty years comparison studies have named it among the most reliable rules, and programs often offer as default the rule of one, which keeps too many.
 :::
 
@@ -104,7 +104,7 @@ In $1904$ Charles Spearman noticed that children good at one school test tend to
 
 ## Worked examples {#esempi}
 
-::: esempio How much the first axis tells
+::: esempio Correlations from the first component
 The first eigenvalue is $4.71$, the weights of flavonoids and of ashes are $0.423$ and $-0.002$. How much of the variance of each measurement does the first axis tell?
 
 **The flavonoids.** Correlation $\sqrt{4.71}\cdot0.423\approx 0.92$, squared $84\%$.
@@ -114,7 +114,7 @@ The first eigenvalue is $4.71$, the weights of flavonoids and of ashes are $0.42
 **The reading.** A component summarises some measurements well and ignores others. Looking only at the total share hides it.
 :::
 
-::: esempio The groups on the components
+::: esempio Clustering on the components
 With $3$-means the wines are divided into three groups. The agreement with the varieties is $0.37$ on the raw numbers, $0.90$ on the common scale with all the measurements, $0.90$ with two components only. What do we get from it?
 
 **The scale** matters a great deal: without it, the method groups by proline.
@@ -124,7 +124,7 @@ With $3$-means the wines are divided into three groups. The agreement with the v
 **The reading.** The discarded part, $45\%$ of the variance, was talking about something else.
 :::
 
-::: esempio Three rules, three numbers
+::: esempio Comparison of three stopping rules
 A questionnaire with ten questions and $100$ people has eigenvalues $3.1$, $1.6$, $1.15$, $1.02$, $0.8$ and then smaller. How many factors?
 
 **The rule of one** says four.
@@ -187,21 +187,21 @@ Six measurements, two hidden causes. The comparison with the shuffled columns fi
 
 ## Common mistakes {#errori}
 
-::: errore Changing the scale out of habit
+::: errore Unjustified standardisation
 In an image a square that is almost always white has a tiny variance. Bringing it to variance one, its noise counts as much as the centre of the picture.
 :::
 
-::: errore Taking eighty per cent as a law
+::: errore Fixed variance threshold
 With very noisy measurements $80\%$ contains mostly noise. With almost twin measurements one component reaches $95\%$ and the second may contain the news.
 :::
 
-::: errore Interpreting component eleven
+::: errore Components with close eigenvalues
 The last components have close eigenvalues, so unstable axes: with other wines their weights would change completely.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Stopping in three ways [base]
+::: esercizio Three rules for eight variables [base]
 On the common scale eight measurements give eigenvalues $3.2$, $1.8$, $1.1$, $0.7$, $0.5$, $0.3$, $0.25$, $0.15$. How many components do the rule of one and that of $80\%$ keep?
 >>> soluzione
 **The rule of one.** Three.
@@ -209,7 +209,7 @@ On the common scale eight measurements give eigenvalues $3.2$, $1.8$, $1.1$, $0.
 **The eighty.** The sum is $8$. The gathered shares: $40\%$, $62.5\%$, $76.3\%$, $85\%$. Four.
 :::
 
-::: esercizio Two measurements on a par [base]
+::: esercizio Components of two standardised variables [base]
 Two measurements with correlation $r$ are brought to the common scale. Find the eigenvalues and the axes. How much variance does the first keep for $r=0.5$ and $r=0.9$?
 >>> soluzione
 **The eigenvalues.** Of $\begin{pmatrix}1&r\\r&1\end{pmatrix}$ they are $1+r$ and $1-r$, with axes $\tfrac{(1,1)}{\sqrt2}$ and $\tfrac{(1,-1)}{\sqrt2}$.
@@ -217,7 +217,7 @@ Two measurements with correlation $r$ are brought to the common scale. Find the 
 **The shares.** $\tfrac{1+r}2$: $75\%$ and $95\%$. The axis is always at $45°$, whatever the measurements.
 :::
 
-::: esercizio The limit of chance [medio]
+::: esercizio Marchenko-Pastur bound [medio]
 Calculate the upper limit of Marčenko and Pastur for $p=20$ with $n=50$, $n=200$, $n=2000$. How many rows are needed for it to be below $1.2$? What does it say about the rule of one?
 >>> soluzione
 **The values.** $(1+0.632)^2\approx 2.66$; $(1+0.316)^2\approx 1.73$; $(1.1)^2=1.21$.
@@ -227,7 +227,7 @@ Calculate the upper limit of Marčenko and Pastur for $p=20$ with $n=50$, $n=200
 **The rule of one** is reasonable only with very many rows for every measurement.
 :::
 
-::: esercizio Components and regression [medio]
+::: esercizio Principal component regression [medio]
 In place of $p$ correlated columns we use the first $q$ components as columns of a regression. What do we gain in estimating the coefficients? What do we risk? How do we choose $q$?
 >>> soluzione
 **The gain.** The columns are uncorrelated, so every coefficient is estimated on its own. We avoid the directions with almost no variance, where the standard error explodes.
@@ -237,7 +237,7 @@ In place of $p$ correlated columns we use the first $q$ components as columns of
 **The choice.** With cross-validation on the prediction error, recalculating mean, scale and axes in every fold.
 :::
 
-::: esercizio The missing vote [avanzato]
+::: esercizio Communality of a variable [avanzato]
 On the common scale the sum $\sum_{k\le q}\lambda_ku_{jk}^2$ is the share of the variance of measurement $j$ told by the first $q$ components. Show that the mean of these shares over the measurements is the total share of variance kept. For the wines, with two components, the total share is $55\%$: can there be a measurement told at $90\%$ and one at $5\%$? Check it for flavonoids (weights $0.423$ and $-0.003$) and magnesium ($0.142$ and $0.300$).
 >>> soluzione
 **The mean.** $\tfrac1p\sum_j\sum_{k\le q}\lambda_ku_{jk}^2=\tfrac1p\sum_{k\le q}\lambda_k$, because every axis has length one. It is the total share, since $p=\sum_k\lambda_k$.
@@ -249,21 +249,21 @@ On the common scale the sum $\sum_{k\le q}\lambda_ku_{jk}^2$ is the share of the
 
 ## Did you get it? {#domande}
 
-::: domanda With or without a common scale
+::: domanda Sensors with the same unit
 Four equal sensors measure temperature in four rooms, in degrees. You want the components. Do you bring everything to the same scale?
 (x) Probably not: that one room varies more than the others is information. | If we care only about which vary together, the other choice is possible too, provided we say so.
 ( ) It makes no difference: the axes are the same. | They change, unless the variances are already equal.
 ( ) Yes, always. | With the same units the choice is open, and the differences in variance may be the news.
 :::
 
-::: domanda Eigenvalues all close to one
+::: domanda Eigenvalues compatible with noise
 On twelve measurements on a common scale the eigenvalues go from $1.25$ to $0.8$, with a thousand rows. What do you get from it?
 ( ) That the first six components are enough. | They would keep little more than half the variance, without any structure.
 ( ) That there is a calculation error. | It is what we expect from measurements without ties: the limit of chance is $1.23$.
 (x) That the measurements are almost uncorrelated, and there is little to summarise. | An almost round cloud has shadows all alike.
 :::
 
-::: domanda Three clouds in the drawing
+::: domanda Visible clusters and known classes
 In the drawing of the first two components of the wines three clouds appear, and nobody gave the varieties to the method. What can be stated?
 ( ) That the other eleven components are noise. | They may tell the vintage, the area, the cellar.
 (x) That the directions in which the wines vary most are also those in which the varieties differ. | It is a property of these data, and it could have been otherwise.

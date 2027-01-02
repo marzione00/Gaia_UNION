@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four billion addresses, a small table
+::: problema Address aggregation
 A router receives a packet meant for `10.1.37.5` and has a few nanoseconds to decide on which of its lines to send it. The possible addresses are more than four billion. A table with one row for each would be enormous, and would have to be updated every time somebody switches on a phone. How does it manage with a few rows? And what happens when two of them contradict each other?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which row wins
+::: previsione Longest prefix match
 A table has four rows. `0.0.0.0/0` leads to the Internet, `10.0.0.0/8` to the head office, `10.1.0.0/16` to the laboratories, `10.1.32.0/20` to the classrooms. The number after the slash says how many initial bits are fixed. Where does `10.1.200.9` go?
 ( ) To the Internet, which is the first row.
 ( ) To the head office.
@@ -81,7 +81,7 @@ Let $c(x,v)$ be the cost of the line between $x$ and its neighbour $v$, and $D_v
 
 **Addresses have run out.** $2^{32}\approx4.3$ billion are fewer than the connected devices. Homes and offices use private addresses, the same all over the world, such as `192.168.1.7`. The home router replaces them on the way out with its own public address, and remembers in a table to whom the answers must be returned. The real solution is **IPv6**, with $128$ bits.
 
-::: approfondimento Two hours without YouTube
+::: approfondimento YouTube outage of 2008
 Different organisations announce themselves to one another: "whoever is looking for these addresses, come through me". On 24 February 2008 a Pakistani operator was ordered to black out YouTube in the country. It announced to its own routers that it owned `208.65.153.0/24`, a piece of YouTube's addresses, so as to make them end up nowhere. The announcement escaped to its provider, and from there to the rest of the world. YouTube was announcing `208.65.152.0/22`, ten free bits. The new row fixed two more, and the longest-prefix rule did the rest: within minutes a large part of the Internet sent to Pakistan whoever was looking for the videos. The technicians answered with even more precise announcements, `/25`, which won in their turn. Today many announcements are signed, and whoever receives them can check whether the speaker is entitled to make them.
 :::
 
@@ -93,7 +93,7 @@ Different organisations announce themselves to one another: "whoever is looking 
 
 ## Worked examples {#esempi}
 
-::: esempio Dividing a network
+::: esempio Subnetting
 A school receives `192.168.4.0/22`. It wants four equal zones: offices, classrooms, laboratories, guests. Which prefixes does it use? How many addresses does each have?
 
 **How many more bits.** Four zones are told apart with two bits: $22+2=24$.
@@ -103,7 +103,7 @@ A school receives `192.168.4.0/22`. It wants four equal zones: offices, classroo
 **How many.** $2^8=256$ each. The first indicates the network and the last serves to speak to everybody at once: $254$ are left for the devices. Outside the school goes on appearing with the single row `/22`.
 :::
 
-::: esempio Three routers talking
+::: esempio Distance-vector algorithm
 $A$ and $B$ are joined by a line of cost $1$, $B$ and $C$ by one of cost $2$, $A$ and $C$ by one of cost $7$. Follow the exchanges and find the table of $A$.
 
 **At the beginning.** $A$ knows its neighbours: $D_A(B)=1$, $D_A(C)=7$.
@@ -154,21 +154,21 @@ In the second line we see the story again: first YouTube, then Pakistan with a `
 
 ## Common mistakes {#errori}
 
-::: errore Giving precedence to the first row
+::: errore Precedence given to the first row
 In many lists of rules the first that applies wins. In routing tables the most precise wins, wherever it is. Moving the rows changes nothing.
 :::
 
-::: errore Reading the borders in base ten
+::: errore Network boundaries read in base ten
 `10.1.32.0/20` ends at `10.1.47.255`, and round numbers mislead. It pays to write in base two the number in which the border falls: $32=0010\,0000$, four bits fixed and four free, from $32$ to $47$.
 :::
 
-::: errore Thinking that the way out and the way back are the same
+::: errore Symmetry attributed to routes
 Every router chooses on its own, on the basis of the destination. The answer leaves for another destination, and can cross different countries.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the addresses [base]
+::: esercizio Size of an address block [base]
 How many addresses does `172.16.0.0/12` contain? Which is the last? And to which `/26` network does `192.168.1.77` belong?
 >>> soluzione
 **The first.** $2^{20}=1\,048\,576$. The free bits are the last four of the second number and all the following: we reach `172.31.255.255`.
@@ -176,7 +176,7 @@ How many addresses does `172.16.0.0/12` contain? Which is the last? And to which
 **The second.** A `/26` has $64$ addresses. $77=64+13$: the network is `192.168.1.64/26`.
 :::
 
-::: esercizio Following a table [base]
+::: esercizio Choice of the routing entry [base]
 Rows: `0.0.0.0/0` → exit $1$; `130.192.0.0/16` → $2$; `130.192.16.0/20` → $3$; `130.192.17.0/24` → $4$. Where do `130.192.17.200`, `130.192.30.1`, `130.192.32.1`, `131.0.0.1` go?
 >>> soluzione
 **The `/20` zone.** It goes from `130.192.16.0` to `130.192.31.255`.
@@ -184,7 +184,7 @@ Rows: `0.0.0.0/0` → exit $1$; `130.192.0.0/16` → $2$; `130.192.16.0/20` → 
 **The exits.** $4$; $3$; $2$, because $32$ is outside the zone; $1$.
 :::
 
-::: esercizio Summarising four networks [medio]
+::: esercizio Summary of four networks [medio]
 A router reaches from the same exit `10.4.8.0/24`, `10.4.9.0/24`, `10.4.10.0/24`, `10.4.11.0/24`. With which single row does it announce them? And if the networks were $9$, $10$, $11$ and $12$?
 >>> soluzione
 **In base two.** $8,9,10,11=000010xx$: the last two bits take all the values. The row is `10.4.8.0/22`.
@@ -192,7 +192,7 @@ A router reaches from the same exit `10.4.8.0/24`, `10.4.9.0/24`, `10.4.10.0/24`
 **The other case.** $9=00001001$, $10$ and $11=0000101x$, $12=00001100$. A prefix containing them all is `10.4.8.0/21`, from $8$ to $15$, and it would also promise other people's networks. Precisely, three rows are needed: `10.4.9.0/24`, `10.4.10.0/23`, `10.4.12.0/24`.
 :::
 
-::: esercizio One home for many [medio]
+::: esercizio Network address translation [medio]
 The home router has a single public address. Two computers, `192.168.1.5` and `192.168.1.6`, open the same page, both from port $50\,000$. How does the router tell the answers apart? How many connections can it hold towards the same server? Why is it difficult to reach a home computer from outside?
 >>> soluzione
 **The table.** It assigns to every connection a different port of its own address, and notes the correspondence. The answer arrives at that port, and the router translates it back.
@@ -202,7 +202,7 @@ The home router has a single public address. Two computers, `192.168.1.5` and `1
 **From outside.** A packet that arrives without being an answer has no corresponding row, and the router discards it.
 :::
 
-::: esercizio Bad news travels slowly [avanzato]
+::: esercizio Count to infinity [avanzato]
 $A$, $B$, $C$ are in a line, with lines of cost $1$. $D_B(A)=1$ and $D_C(A)=2$. The line between $A$ and $B$ breaks. Follow the exchanges: what does $B$ calculate? Why do the distances grow by one at a time? Propose a remedy.
 >>> soluzione
 **The first step.** $B$ loses $A$ and listens to $C$, which declares $2$: it calculates $D_B(A)=1+2=3$. It does not know that $C$'s route went through $B$ itself.
@@ -214,21 +214,21 @@ $A$, $B$, $C$ are in a line, with lines of cost $1$. $D_B(A)=1$ and $D_C(A)=2$. 
 
 ## Did you get it? {#domande}
 
-::: domanda What a router knows
+::: domanda Content of a routing table
 What does the row of the table contain that a router uses to send a packet?
 (x) A prefix and the line on which to leave. | The rest will be decided by the next router.
 ( ) The list of the routers up to the destination. | Nobody writes that route: each decides one step.
 ( ) The exact address of every reachable computer. | They would be billions; the zones are enough.
 :::
 
-::: domanda Two suitable rows
+::: domanda Choice between two prefixes
 An address is contained in a `/8` and in a `/24`. Which row is used?
 (x) The `/24`. | It fixes more bits, hence describes a smaller zone.
 ( ) The one added last. | The order is irrelevant.
 ( ) The `/8`, which covers more addresses. | It is the general rule, valid when an exception is missing.
 :::
 
-::: domanda What the counter is for
+::: domanda Function of the time to live
 Every router takes one from a counter in the envelope, and at zero throws the packet away. What is to be avoided?
 ( ) That packets take routes that are too expensive. | Costs are managed in the tables.
 (x) That a packet goes round a loop for ever. | During a fault two tables can send it back and forth.

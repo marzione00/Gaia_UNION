@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The game of twenty questions
+::: problema Binary questions and number of cases
 Somebody thinks of an object. You can ask twenty questions answered yes or no. If you choose well, twenty are enough to tell apart more than a million objects. Can we play the same game with a flower, a patient, a loan application?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A single question
+::: previsione Tree with a single split
 To separate the hundred petals, the calculation chooses a single question: “is the width more than $1.75$ cm?”. How many flowers end up on the wrong side?
 ( ) About forty.
 ( ) About twenty.
@@ -81,7 +81,7 @@ where $|T|$ is the number of leaves. As $\alpha$ grows we obtain a row of smalle
 
 One error remains even without a limit: two flowers with the same measurements belong to different species, and no question separates them.
 
-::: approfondimento Three questions for a heart attack
+::: approfondimento Origin of CART trees
 In $1984$ Leo Breiman, Jerome Friedman, Richard Olshen and Charles Stone published the book that gave the method its shape, *Classification and Regression Trees*. It opens with a hospital in San Diego, where nineteen measurements were collected in the first twenty-four hours for every patient with a heart attack. The tree uses three: the lowest blood pressure recorded, the age, a sign in the rhythm of the heart. With those it separates the high-risk patients. The idea was older: already in $1963$ James Morgan and John Sonquist were dividing families this way in social surveys.
 :::
 
@@ -99,7 +99,7 @@ Raising $\alpha$ from zero, the first branch to fall is the one with the smalles
 
 ## Worked examples {#esempi}
 
-::: esempio Reading the tree of the petals
+::: esempio Reading a decision tree
 First question: width $\le1.75$? If yes: length $\le4.95$? If yes, *versicolor* ($47$ out of $48$); if no, *virginica* ($4$ out of $6$). If the first answer is no: *virginica* ($45$ out of $46$). What does it say about $(5.0,\,1.7)$ and $(4.5,\,1.5)$?
 
 **The first.** Narrow, long: *virginica*, with a small, mixed leaf. The confidence is $\tfrac46\approx 67\%$.
@@ -109,7 +109,7 @@ First question: width $\le1.75$? If yes: length $\le4.95$? If yes, *versicolor* 
 **The reading.** The shares of a leaf are its probabilities. With six examples they are worth little, and it is well to say so.
 :::
 
-::: esempio Pruning the large tree
+::: esempio Pruning of a tree
 The tree without limits has seven leaves and one error. Removing the branches one at a time we go to $6$ leaves with $1$ error, $3$ with $4$, $2$ with $6$, $1$ with $50$. At what prices do the passages happen?
 
 **The calculation.** $\tfrac{1-1}{1}=0$; $\tfrac{4-1}{6-3}=1$; $\tfrac{6-4}{1}=2$; $\tfrac{50-6}{1}=44$.
@@ -117,7 +117,7 @@ The tree without limits has seven leaves and one error. Removing the branches on
 **The reading.** Between $2$ and $44$ the tree with one question always wins. Such a wide interval signals that the first question matters and the others little.
 :::
 
-::: esempio A diagonal border
+::: esempio Oblique boundary approximated by steps
 In the unit square the class is “high” if $x+y>1$. How much area does a tree with one question get wrong? And with $k$ equal vertical strips, each with its own threshold on $y$?
 
 **One question.** $x\le\tfrac12$: two triangles of area $\tfrac18$ remain, in all $\tfrac14$.
@@ -162,21 +162,21 @@ Every leaf translates into a rule “if, and if, then”. It is the reason why a
 
 ## Common mistakes {#errori}
 
-::: errore Reading the first question as the cause
+::: errore First split read as a cause
 The question at the top is the one that best divides these data. It may be the reflection of another quantity nobody has measured, and changing its value may leave everything as before.
 :::
 
-::: errore Believing that an absent measurement is useless
+::: errore Excluded variable believed irrelevant
 If two measurements say almost the same thing, the tree uses one and the other disappears. Removing the first, the second takes its place and the result changes little.
 :::
 
-::: errore Trusting the zero on the data seen
+::: errore Zero error on the training data
 A tree without limits almost always reaches zero errors on the data it grew on, even if the classes were assigned at random. That number describes its memory.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following the branches [base]
+::: esercizio Classification with a tree [base]
 A tree asks: temperature $>38$? If no, “home”. If yes: cough? If yes “visit”, if no “tests”. How many regions are there? What is said to someone with $38.5$ and no cough, and to someone with $37$ and a cough?
 >>> soluzione
 **The regions** are three, as many as the leaves.
@@ -184,7 +184,7 @@ A tree asks: temperature $>38$? If no, “home”. If yes: cough? If yes “visi
 **The answers.** “Tests” to the first. “Home” to the second: about the cough, below $38$ degrees, the tree does not ask.
 :::
 
-::: esercizio How many questions are needed [base]
+::: esercizio Minimum number of questions [base]
 How many yes-or-no questions are needed, at least, to tell apart $100$ objects? And the words of a dictionary with $60\,000$ entries? With how many leaves does a tree with eight questions in a row stop?
 >>> soluzione
 **A hundred.** $2^6=64<100\le128=2^7$: seven.
@@ -192,7 +192,7 @@ How many yes-or-no questions are needed, at least, to tell apart $100$ objects? 
 **The dictionary.** $2^{15}=32\,768$ and $2^{16}=65\,536$: sixteen. **Eight questions.** At most $256$ leaves.
 :::
 
-::: esercizio The price of a branch [medio]
+::: esercizio Cost complexity of a branch [medio]
 A node with $30$ errors, if it becomes a leaf, has under it a branch with $4$ leaves and $18$ errors. Another has $12$ as a leaf, and a branch with $2$ leaves and $9$ errors. Which is pruned first? At what price do both fall?
 >>> soluzione
 **The prices.** $\tfrac{30-18}{3}=4$ and $\tfrac{12-9}{1}=3$.
@@ -200,7 +200,7 @@ A node with $30$ errors, if it becomes a leaf, has under it a branch with $4$ le
 **The order.** First the second, at $\alpha=3$. From $\alpha=4$ on both fall.
 :::
 
-::: esercizio Predicting a number [medio]
+::: esercizio Regression tree [medio]
 Five houses have areas $50$, $60$, $80$, $120$, $150$ square metres and prices $100$, $110$, $150$, $240$, $260$ thousand euros. With a single question, which threshold makes the sum of squared deviations inside the two leaves smallest: $70$ or $100$? What does the tree answer for a house of $300$ square metres?
 >>> soluzione
 **Seventy.** Means $105$ and $216.7$: deviations $50$ and $6866.7$, in all about $6917$.
@@ -210,7 +210,7 @@ Five houses have areas $50$, $60$, $80$, $120$, $150$ square metres and prices $
 **Three hundred metres.** The tree answers $250$, as for a house of $121$: outside the data its prediction is flat.
 :::
 
-::: esercizio Learning by heart [avanzato]
+::: esercizio Number of leaves for random classes [avanzato]
 You have $n$ points, all with different values of the first measurement, and classes assigned at random. Show that there is a tree without errors with at most $n$ leaves, and that the number of questions in a row can be reduced to $\lceil\log_2n\rceil$. How many different divisions can the first question choose, with $p$ measurements?
 >>> soluzione
 **Without errors.** We sort the points and put a threshold between every pair of neighbours: $n-1$ questions, $n$ leaves with one point each.
@@ -222,21 +222,21 @@ You have $n$ points, all with different values of the first measurement, and cla
 
 ## Did you get it? {#domande}
 
-::: domanda Changing the units
+::: domanda Invariance to units
 Before growing a tree, a colleague divides every measurement by its standard deviation. What changes?
 ( ) The tree improves, because the measurements become comparable. | It happens with neighbours. Here every question concerns a single measurement.
 ( ) The first question, which moves to the largest measurement. | The choice depends on the counts of the classes, and those stay.
 (x) The numbers written in the questions; the divisions of the data stay the same. | Only the order of the values counts.
 :::
 
-::: domanda Ten flowers fewer
+::: domanda Instability of a tree
 You remove ten data out of a hundred, rebuild the tree and the first question is different. What has probably happened?
 ( ) There is an error in the program. | With different data a different result is legitimate.
 (x) Two questions were worth almost the same, and few data decided between them. | It is the typical instability of trees: here width and length gain $0.390$ and $0.374$.
 ( ) The ten data removed were wrong. | Any ten data are enough, if the race is close.
 :::
 
-::: domanda A leaf with a single example
+::: domanda Leaf with a single datum
 A leaf contains a single datum, of class A. For a new case that falls into it the tree declares “A, at $100\%$”. How do you read it?
 (x) As a hypothesis resting on a single case. | This is why we prune, or ask for a minimum number of data per leaf.
 ( ) As a certainty, because there are no others in the leaf. | A single example cannot show how often the class changes around there.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Gerarchia degli infiniti ¦ Hierarchy of infinities
+::: problema Confronto fra infiniti ¦ Comparison between infinities
 Per $x$ grande, chi è più grande fra $x^{100}$ e $2^x$? Con $x=10$ la potenza vince di larghissima misura. Con $x=100$ vince ancora. Vincerà per sempre?
 @ For large $x$, which is greater, $x^{100}$ or $2^x$? With $x=10$ the power wins by an enormous margin. With $x=100$ it still wins. Will it win forever?
 :::

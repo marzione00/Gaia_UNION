@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il voto perfetto
+::: problema Memorizzazione e generalizzazione
 Due studenti si preparano sugli stessi cinquanta esercizi risolti. Al controllo, sugli stessi cinquanta, il primo li fa tutti giusti e il secondo ne sbaglia sei. Chi dei due sceglieresti per risolvere l'esercizio cinquantuno?
 :::
 
@@ -29,7 +29,7 @@ L'analogia con la scuola ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una curva sempre più libera
+::: previsione Errore e flessibilità del modello
 Dodici punti seguono un'onda, con un poco di rumore. Su di loro si adatta un polinomio di grado $0$, poi $1$, $2$, fino a $11$. Che cosa succede agli errori sui dodici punti visti e su duecento punti nuovi?
 ( ) Scendono entrambi, sempre più lentamente.
 (x) Il primo scende fino a zero, il secondo scende e poi risale.
@@ -85,7 +85,7 @@ Se si confrontano $M$ regole decise in anticipo, con perdite fra $0$ e $1$, su $
 
 Il numero di regole entra con un logaritmo: provarne cento al posto di una, con mille esempi e $\delta=0{,}05$, allarga il margine da $0{,}039$ a $0{,}062$. Il numero di esempi entra con una radice al denominatore: per dimezzare il margine ne servono quattro volte tanti.
 
-::: approfondimento Che cosa vuol dire imparare
+::: approfondimento Vapnik, Červonenkis e la teoria dell'apprendimento
 Alla fine degli anni sessanta Vladimir Vapnik e Aleksej Červonenkis cercarono quando il rischio visto si avvicina a quello vero anche se le regole fra cui scegliere sono infinite. La risposta è una misura di flessibilità: il più grande numero di punti che la famiglia di regole riesce a dividere in tutti i modi possibili. Le rette del piano dividono in ogni modo tre punti, mai quattro. Se quel numero è finito, con abbastanza dati i due rischi si avvicinano, qualunque sia la popolazione. Le reti neurali di oggi hanno una flessibilità enorme e funzionano ugualmente: capire perché è ancora una domanda aperta.
 :::
 
@@ -99,7 +99,7 @@ Alla fine degli anni sessanta Vladimir Vapnik e Aleksej Červonenkis cercarono q
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro punti, due regole
+::: esempio Confronto fra due regole su quattro punti
 Gli esempi sono $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$. Una regola è la retta dei minimi quadrati, l'altra è la cubica che passa per tutti e quattro. Quanto sbagliano sui dati visti, e che cosa prevedono per $x=4$?
 
 **La retta.** $f(x)=0{,}9+0{,}9\,x$, con errore quadratico medio $0{,}175$. Prevede $4{,}5$.
@@ -109,7 +109,7 @@ Gli esempi sono $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$. Una regola è la retta dei m
 **La lettura.** L'errore zero dice soltanto che quattro coefficienti bastano a inseguire quattro numeri. Se il quinto punto fosse $(4,5)$, la retta sbaglierebbe di $0{,}5$ e la cubica di $6$.
 :::
 
-::: esempio Quanto è precisa una busta
+::: esempio Incertezza di un errore stimato
 Una regola sbaglia $12$ casi su $100$ messi da parte. Quanto vale il suo rischio vero? E se i casi fossero $1000$, con $120$ errori?
 
 **Con cento casi.** L'errore standard è $\sqrt{\tfrac{0{,}12\cdot0{,}88}{100}}\approx 0{,}032$: il rischio sta circa fra il $6\%$ e il $18\%$.
@@ -119,7 +119,7 @@ Una regola sbaglia $12$ casi su $100$ messi da parte. Quanto vale il suo rischio
 **La lettura.** Due regole con $12$ e $14$ errori su cento sono indistinguibili. Vantaggi così piccoli chiedono buste molto più grandi.
 :::
 
-::: esempio La macchina che ricorda tutto
+::: esempio Regola di pura memoria
 Una regola tiene l'elenco degli esempi. Se il caso è nell'elenco dà la risposta scritta, altrimenti risponde sempre «no». I casi con risposta «sì» sono il $30\%$. Che rischio ha?
 
 **Sui dati visti.** Zero.
@@ -171,21 +171,21 @@ La regola dei vicini risponde con la media dei $k$ esempi più vicini. Con $k=1$
 
 ## Gli errori tipici {#errori}
 
-::: errore Misurare sulla pila sbagliata
+::: errore Errore misurato sui dati di addestramento
 «Il modello è preciso al $99\%$» è una frase vuota finché manca la pila su cui è stato misurato. Sui dati visti anche un elenco telefonico arriva al $100\%$.
 :::
 
-::: errore Aprire la busta più volte
+::: errore Uso ripetuto dei dati di prova
 Dopo un esame deludente si cambia qualcosa e si riprova sulla stessa busta. Al terzo tentativo quella busta è diventata una pila di scelta, e il suo punteggio è generoso come tutti gli altri.
 :::
 
-::: errore Dimenticare da dove vengono i dati
+::: errore Popolazione di provenienza ignorata
 La garanzia vale per casi estratti dalla stessa popolazione. Una regola imparata su fotografie di giorno può essere ottima sulla busta, anch'essa di giorno, e inutile di notte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Che cosa succede qui [base]
+::: esercizio Diagnosi di sovradattamento e sottoadattamento [base]
 Tre regole hanno questi errori (visti, nuovi): A $(2\%,25\%)$, B $(22\%,24\%)$, C $(9\%,11\%)$. Dire sempre la categoria più frequente dà il $25\%$. Che cosa diresti di ognuna?
 >>> soluzione
 **A** ha imparato a memoria: ottima sui dati visti, sui nuovi vale quanto dire sempre la stessa cosa.
@@ -195,7 +195,7 @@ Tre regole hanno questi errori (visti, nuovi): A $(2\%,25\%)$, B $(22\%,24\%)$, 
 **C** è l'unica che ha imparato qualcosa che vale anche altrove.
 :::
 
-::: esercizio Quanto grande la busta [base]
+::: esercizio Numerosità dei dati di prova [base]
 Ti aspetti un rischio vicino al $10\%$ e vuoi un errore standard di $0{,}01$. Quanti casi metti nella busta? E per $0{,}005$?
 >>> soluzione
 **Il conto.** $m=\tfrac{0{,}1\cdot0{,}9}{0{,}01^2}=900$.
@@ -203,7 +203,7 @@ Ti aspetti un rischio vicino al $10\%$ e vuoi un errore standard di $0{,}01$. Qu
 **La metà.** $3600$: quattro volte tanti.
 :::
 
-::: esercizio Il vicino di se stesso [medio]
+::: esercizio Errore di addestramento del vicino più prossimo [medio]
 Una regola risponde con la categoria dell'esempio più vicino. In ogni punto le categorie sono due, con probabilità $0{,}8$ e $0{,}2$, senza che la posizione conti. Quanto vale l'errore sui dati visti, quello sui nuovi, e quello della regola che dice sempre la categoria frequente?
 >>> soluzione
 **Sui visti.** Zero: ogni esempio trova se stesso.
@@ -213,7 +213,7 @@ Una regola risponde con la categoria dell'esempio più vicino. In ogni punto le 
 **Il confronto.** La regola fissa sbaglia $0{,}20$. Seguire il vicino significa imitare anche i casi strani.
 :::
 
-::: esercizio Cinquanta regole in gara [medio]
+::: esercizio Distorsione da selezione fra cinquanta regole [medio]
 Con duecento esempi di scelta confronti $50$ regole, decise prima di guardarli. La migliore ha un errore visto di $0{,}18$. Con $\delta=0{,}05$, fino a quanto può arrivare il suo rischio vero? E quale margine avresti con una regola sola?
 >>> soluzione
 **Cinquanta.** $\sqrt{\tfrac{\ln(1000)}{400}}\approx 0{,}131$, quindi al più $0{,}31$.
@@ -223,7 +223,7 @@ Con duecento esempi di scelta confronti $50$ regole, decise prima di guardarli. 
 **La lettura.** La formula è prudente, perché vale per qualunque popolazione. Il suo messaggio resta: il margine cresce con il numero di prove, piano, e cala con i dati, piano anch'esso.
 :::
 
-::: esercizio La generosità, calcolata [avanzato]
+::: esercizio Ottimismo dell'errore di addestramento [avanzato]
 La regola è una costante, la media $\bar y$ di $n$ esempi con varianza $\sigma^2$. Trova la media del rischio visto $\tfrac1n\sum(y_i-\bar y)^2$ e quella del rischio vero $E(y-\bar y)^2$ su un caso nuovo. Quanto vale la differenza?
 >>> soluzione
 **Il visto.** $E\big[\sum(y_i-\bar y)^2\big]=(n-1)\sigma^2$, quindi in media $\sigma^2\big(1-\tfrac1n\big)$.
@@ -235,21 +235,21 @@ La regola è una costante, la media $\bar y$ di $n$ esempi con varianza $\sigma^
 
 ## Hai capito? {#domande}
 
-::: domanda A che serve la seconda pila
+::: domanda Funzione dei dati di validazione
 Perché, oltre a quella dell'esame, si tiene una pila per scegliere?
 (x) Perché chi è stato scelto con dei dati riceve da quei dati un punteggio generoso. | La scelta consuma l'onestà della pila; l'esame deve restare intatto.
 ( ) Perché due misure sono più precise di una. | La precisione dipende da quanti casi ci sono, e una pila unica più grande farebbe meglio.
 ( ) Perché la macchina deve imparare due volte. | Sulla seconda pila la macchina risponde soltanto.
 :::
 
-::: domanda Un errore pari a zero
+::: domanda Significato di un errore nullo
 Una regola ha errore zero sui mille esempi con cui ha imparato. Che cosa se ne ricava sul suo rischio vero?
 (x) Quasi nulla, finché non la si prova su casi nuovi. | Dipende da quanta libertà aveva e da quanto rumore c'era.
 ( ) È alto: la regola ha certamente imparato il rumore. | Se il rumore manca, una regola giusta ha errore zero.
 ( ) È zero, o vicinissimo. | Un elenco che ricorda tutto ha errore zero e può sbagliare ovunque altrove.
 :::
 
-::: domanda Più dati o più libertà
+::: domanda Scelta fra più dati e più flessibilità
 Una regola sbaglia il $30\%$ sui dati visti e il $31\%$ sui nuovi. Hai la possibilità di raccogliere dieci volte più dati. Conviene?
 ( ) No, bisogna togliere coefficienti. | Togliere libertà a una regola già troppo rigida la peggiora.
 (x) Prima conviene una regola più libera, o colonne più informative. | Il limite è la rigidità, e i dati in più non la curano.

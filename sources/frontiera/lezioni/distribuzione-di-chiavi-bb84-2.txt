@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 # esperimento
 Eva ferma i fotoni, li misura con un filtro a un certo angolo, e spedisce a Bruno ciò che ha letto. Con il filtro a $0°$ interroga la base $+$, a $45°$ la base $\times$. Le curve azzurra e gialla dicono quanti errori lascia nelle due basi, quella verde quante volte indovina la cifra di Ada.
 @ Eve stops the photons, measures them with a filter at a certain angle, and sends Bruno what she has read. With the filter at $0°$ she questions the basis $+$, at $45°$ the basis $\times$. The blue and yellow curves tell how many errors she leaves in the two bases, the green one how often she guesses Ada's digit.
-::: previsione Angolo più discreto ¦ The most discreet angle
+::: previsione Angolo di intercettazione meno rilevabile ¦ Least detectable interception angle
 Eva misura tutti i fotoni. A quale angolo del filtro lascia meno errori, in media fra le due basi?
 @ Eve measures all the photons. At which angle of the filter does she leave fewest errors, on average between the two bases?
 ( ) A $0°$ o a $45°$: almeno una base resta intatta.
@@ -105,7 +105,7 @@ Questo tetto vale per **qualunque** attacco che la fisica ammetta: anche se Eva 
 4. Tutti gli errori si attribuiscono a Eva. Se il limite supera l'$11\%$, la chiave si butta.
 @ 4. All the errors are attributed to Eve. If the limit exceeds $11\%$, the key is thrown away.
 :::
-::: approfondimento La fibra migliore ¦ The better fibre
+::: approfondimento Errori della linea attribuiti all'intercettatore ¦ Line errors attributed to the interceptor
 Perché attribuire a Eva anche gli errori della fibra? Perché Eva potrebbe averla sostituita. Immaginiamo una linea che sbaglia da sola il $3\%$ delle cifre, e lo ha sempre fatto. Di notte qualcuno la cambia con una perfetta, e usa quel $3\%$ per ascoltare. Ada e Bruno vedono gli stessi errori di ieri. La sola difesa è una regola che ignori la storia della linea: conta ciò che si osserva, e si suppone il peggio compatibile con l'osservazione.
 @ Why attribute to Eve even the errors of the fibre? Because Eve might have replaced it. Imagine a line that gets $3\%$ of the digits wrong by itself, and always has. At night someone swaps it for a perfect one, and uses that $3\%$ to listen. Ada and Bruno see the same errors as yesterday. The only defence is a rule that ignores the history of the line: what is observed is what counts, and one supposes the worst compatible with the observation.
 :::
@@ -195,7 +195,7 @@ Chi usa sempre la stessa base lascia intatta quella e distrugge l'altra. Per que
 @ Whoever always uses the same basis leaves that one intact and destroys the other. This is why the check is made separately in the two.
 
 # errori
-::: errore Ricerca del colpevole ¦ Search for the culprit
+::: errore Origine degli errori attribuita con certezza ¦ Origin of the errors attributed with certainty
 «Gli errori sono pochi e vengono dalla fibra, quindi la chiave è sicura.» Nessuna osservazione può provare l'innocenza della fibra. Anche un $2\%$ di errori chiede di accorciare la chiave.
 @ "The errors are few and come from the fibre, so the key is secure." No observation can prove the innocence of the fibre. Even $2\%$ of errors requires shortening the key.
 :::
@@ -203,7 +203,7 @@ Chi usa sempre la stessa base lascia intatta quella e distrugge l'altra. Per que
 Un campione pulito esclude l'Eva che misura tutto. Una che ferma un fotone su venti lascia $Q=1{,}25\%$, e passa venti confronti quasi otto volte su dieci. La quantità di confronti decide quali intrusi si possono escludere.
 @ A clean sample excludes the Eve who measures everything. One who stops one photon in twenty leaves $Q=1.25\%$, and passes twenty comparisons almost eight times in ten. The number of comparisons decides which intruders can be excluded.
 :::
-::: errore Impedire l'ascolto ¦ Preventing the listening
+::: errore Rilevazione confusa con impedimento ¦ Detection confused with prevention
 Il protocollo lascia che chiunque ascolti, e permette di accorgersene. Un intruso testardo può bloccare la linea per sempre, tagliando la fibra: la riservatezza regge, la comunicazione si ferma.
 @ The protocol lets anyone listen, and makes it possible to notice. A stubborn intruder can block the line for ever, by cutting the fibre: confidentiality holds, communication stops.
 :::
@@ -239,7 +239,7 @@ Eva trattiene tutti i fotoni in una memoria perfetta e spedisce a Bruno fotoni p
 **Gli errori.** Le letture di Bruno sono monete: $Q=50\%$. In realtà Bruno non ha nessuna chiave in comune con Ada, e dieci confronti bastano ad accorgersene.
 @ **The errors.** Bruno's readings are coins: $Q=50\%$. In fact Bruno has no key in common with Ada, and ten comparisons are enough to notice.
 :::
-::: esercizio Filtro a metà strada ¦ Filter halfway [medio]
+::: esercizio Filtro ad angolo intermedio ¦ Filter at an intermediate angle [medio]
 Con il filtro a $22{,}5°$ Eva indovina l'$85{,}4\%$ delle cifre, contro il $75\%$ di chi sceglie una base. Eppure ricava meno informazione, $0{,}40$ bit contro $0{,}50$. Verifica i due numeri e spiega la differenza.
 @ With the filter at $22.5°$ Eve guesses $85.4\%$ of the digits, against $75\%$ for whoever chooses a basis. Yet she obtains less information, $0.40$ bits against $0.50$. Check the two numbers and explain the difference.
 >>> soluzione
@@ -277,7 +277,7 @@ Una linea installata da anni mostra da sempre il $3\%$ di errori. Come va tratta
 ( ) Come prova che nessuno ascolta. | Nessun tasso di errore lo prova, tranne zero.
 @ As proof that nobody is listening. | No error rate proves it, except zero.
 :::
-::: domanda Dimezzare i fotoni fermati ¦ Halving the stopped photons
+::: domanda Intercettazione di metà dei fotoni ¦ Interception of half the photons
 Eva passa dal fermare tutti i fotoni a fermarne la metà. Che cosa cambia?
 @ Eve goes from stopping all the photons to stopping half. What changes?
 (x) Si dimezzano sia gli errori sia i bit che ricava. | Le due grandezze sono legate.

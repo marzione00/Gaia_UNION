@@ -184,7 +184,7 @@ A result different from $1$ proves that the number is composite. A result equal 
 
 ## Exercises {#esercizi}
 
-::: esercizio Exponentiation by squaring [base]
+::: esercizio Application of exponentiation by squaring [base]
 Calculate $5^{11}$ modulo $13$ with squares, and $2^{100}$ modulo $11$ with Fermat's theorem.
 >>> soluzione
 **The squares.** $5^2=25\equiv12$, $5^4\equiv144\equiv1$, $5^8\equiv1$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A move that seems useless
+::: problema Credit assignment over time
 A chess game lasts forty moves, and the reward comes at the end: one if you win, zero if you lose. At the twelfth move you push a pawn. How much did it contribute to the result? Nobody will tell you. And yet a good player, looking at the board, feels whether the position is good. Where does that judgement come from?
 :::
 
@@ -35,7 +35,7 @@ A robot crosses twelve squares. The exit gives $+1$, the trap $-1$, every step c
 Advance one round at a time. Where do the values start from? When does that of the start change for the first time? With the values settled, read the road the arrows recommend.
 :::
 
-::: previsione If every step is exhausting
+::: previsione Step cost and optimal policy
 Now every step costs $2$, and the exit still gives $+1$. What does the calculation recommend in the square next to the trap?
 ( ) To stop there.
 ( ) To run towards the exit.
@@ -82,7 +82,7 @@ The best possible value $V^*$ is the only solution of the equation with $\gamma<
 
 **The weight of the future.** With $\gamma=0.9$ a reward ten steps away is worth $39\%$ of an immediate one, with $\gamma=0.99$ it is $90\%$. The number $\tfrac1{1-\gamma}$ is the horizon: ten steps in the first case, a hundred in the second.
 
-::: approfondimento A relative of the shortest path
+::: approfondimento Bellman and dynamic programming
 Richard Bellman formulated the equation in the nineteen fifties, studying decisions in several stages. It is the same idea as remembered subproblems: the value of a state is computed once and reused in all the roads that pass through it. Without slips and with $\gamma=1$ the equation becomes that of the shortest path in a graph. Chance adds a mean, and choice a maximum.
 :::
 
@@ -102,7 +102,7 @@ With $\gamma<1$ any two tables come closer at every round. It follows that the s
 
 ## Worked examples {#esempi}
 
-::: esempio One square, three outcomes
+::: esempio Value of a state with random transitions
 The square next to the trap: above is worth $0.92$, to the right there is the trap, to the left a wall that makes us stay put. The step costs $0.04$ and $\gamma=1$. How much is it worth, if the best move is “up”?
 
 **The equation.** $V=-0.04+0.8\cdot0.92+0.1\cdot(-1)+0.1\,V$.
@@ -112,7 +112,7 @@ The square next to the trap: above is worth $0.92$, to the right there is the tr
 **The reading.** Two squares from the exit, and it is worth less than the square at the top left, which is three away: the risk of slipping weighs more than a step.
 :::
 
-::: esempio A little now or a lot later
+::: esempio Discount factor and choice between two rewards
 To the left, one step away, there is a reward of $4$. To the right, eight steps away, one of $10$. The reward collected at step $k$ weighs $\gamma^{k-1}$. Where do we go with $\gamma=0.9$? And with $\gamma=0.8$?
 
 **With $0.9$.** $10\cdot0.9^7\approx 4.78>4$: to the right.
@@ -122,7 +122,7 @@ To the left, one step away, there is a reward of $4$. To the right, eight steps 
 **The reading.** $\gamma$ is a choice of the designer: it describes how patient the agent is, and changes what is “optimal”.
 :::
 
-::: esempio How many rounds are needed
+::: esempio Convergence rate of value iteration
 With $\gamma=0.9$ the initial values are wrong by at most $1$. After how many rounds is the error certainly below $0.01$? And with $\gamma=0.99$?
 
 **The calculation.** $0.9^k<0.01$ gives $k>\tfrac{\ln0.01}{\ln0.9}\approx 43.7$, so $44$.
@@ -172,21 +172,21 @@ One line for every cost: rounds, value of the start, arrows of the map. Four dif
 
 ## Common mistakes {#errori}
 
-::: errore Confusing reward and value
+::: errore Reward confused with value
 The reward is what we receive now, the value what we expect from here on. A move with no reward may lead to a state of great value: sacrificing a piece in chess, studying.
 :::
 
-::: errore Forgetting something in the state
+::: errore Incomplete state
 An agent that sees only the position of a ball, and ignores its velocity, is using an incomplete state. The Markov assumption is false, and the same “state” calls for different moves. The remedy is to add the velocity, or the last few images.
 :::
 
-::: errore Taking the maximum before the mean
+::: errore Maximum placed before the mean
 The move is chosen before knowing whether we shall slip. Whoever computes $\sum P\max$ instead of $\max\sum P$ assumes knowledge of chance in advance, and gets values that are too high.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A straight road [base]
+::: esercizio Values along a straight path [base]
 Five squares in a row, without slips. Entering the fifth gives $10$ and ends; every other step gives $0$. With $\gamma=0.9$ how much are the first four worth? How many rounds are needed, starting from zero?
 >>> soluzione
 **The values.** From the fourth $10$; from the third $9$; from the second $8.1$; from the first $7.29$.
@@ -194,7 +194,7 @@ Five squares in a row, without slips. Entering the fifth gives $10$ and ends; ev
 **The rounds.** Four: every round carries the news back by one square.
 :::
 
-::: esercizio One round by hand [base]
+::: esercizio Value iteration step [base]
 A state has two moves. The first gives reward $2$ and leads to $A$ for certain. The second gives $0$ and leads to $A$ with probability $0.25$, to $B$ with $0.75$. If $V(A)=4$, $V(B)=8$ and $\gamma=0.5$, how much is the state worth and which move pays? And with $\gamma=0.9$?
 >>> soluzione
 **With $0.5$.** First: $2+0.5\cdot4=4$. Second: $0.5\,(1+6)=3.5$. It is worth $4$, the first is chosen.
@@ -202,7 +202,7 @@ A state has two moves. The first gives reward $2$ and leads to $A$ for certain. 
 **With $0.9$.** $2+3.6=5.6$ against $0.9\cdot7=6.3$: the second.
 :::
 
-::: esercizio A safety net [medio]
+::: esercizio Discount as survival probability [medio]
 A job yields $1$ a month, and every month there is a probability $p=0.02$ of losing it for ever. With $\gamma=0.99$, how much is the state “I have the job” worth? How much would it be worth without risk? To what discount is the risk equivalent?
 >>> soluzione
 **The equation.** $V=1+\gamma(1-p)V$, so $V=\tfrac1{1-0.99\cdot0.98}=\tfrac1{0.0298}\approx 33.6$.
@@ -212,7 +212,7 @@ A job yields $1$ a month, and every month there is a probability $p=0.02$ of los
 **The equivalent discount** is $0.99\cdot0.98=0.9702$: the discount can be read as the probability of still being in the game.
 :::
 
-::: esercizio Adding a reward to everything [medio]
+::: esercizio Constant added to the rewards [medio]
 Every reward is increased by a constant $c$. In a world that never ends, with $\gamma<1$, how do the values change? Does the optimal policy change? And in the maze, where it can end?
 >>> soluzione
 **Without end.** Every value grows by $c(1+\gamma+\gamma^2+\cdots)=\tfrac c{1-\gamma}$. The amount is equal for all states and moves, so the policy stays the same.
@@ -220,7 +220,7 @@ Every reward is increased by a constant $c$. In a world that never ends, with $\
 **In the maze** the roads have different lengths, and a longer one receives $c$ more times. With $c$ large and positive it pays to go round in circles, with $c$ very negative it pays to get out quickly, even through the trap.
 :::
 
-::: esercizio Guiding without changing the goal [avanzato]
+::: esercizio Auxiliary reward from a potential function [avanzato]
 To help the agent you add to every step from $s$ to $s'$ the reward $\gamma\Phi(s')-\Phi(s)$, where $\Phi$ is a function of your choice, zero in the final states. Show that the optimal policy stays the same. What happens instead if you give a fixed reward every time a certain square is passed?
 >>> soluzione
 **The sum telescopes.** Along a road $s_0,s_1,\dots,s_n$ the added rewards are worth $\sum_k\gamma^k\big(\gamma\Phi(s_{k+1})-\Phi(s_k)\big)$: the terms cancel in pairs and what remains is $\gamma^n\Phi(s_n)-\Phi(s_0)=-\Phi(s_0)$.
@@ -232,21 +232,21 @@ To help the agent you add to every step from $s$ to $s'$ the reward $\gamma\Phi(
 
 ## Did you get it? {#domande}
 
-::: domanda What a value contains
+::: domanda Independence of the value from the past
 Two robots arrive in the same square, one after $3$ steps and one after $30$. The value of the square…
 ( ) depends on which policy they used to get there. | It depends on the policy they will use afterwards.
 ( ) is lower for the second, which has spent more. | Past spending is equal for every future choice, and does not appear in the value.
 (x) is the same for both. | What can be collected from there on is what counts.
 :::
 
-::: domanda The first round
+::: domanda Propagation of the values at the first step
 Starting from zero values, without slips, after one round which squares “know” about the exit?
 ( ) All of them. | The news travels one step per round.
 ( ) Only the start. | The start is usually the last to know.
 (x) Those from which the exit is reached with one move. | The others look at neighbours still worth zero.
 :::
 
-::: domanda An absurd behaviour
+::: domanda Undesired policy and reward design
 A well trained agent jumps into the trap as soon as it can. Where is it best to start looking for the error?
 (x) From the rewards: perhaps, adding up the costs, that really is the best choice. | The agent does what the numbers ask.
 ( ) From the number of rounds of calculation. | With few rounds the values are incomplete, and such a clear-cut behaviour suggests something else.

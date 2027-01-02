@@ -215,7 +215,7 @@ Prove that in $\mathbb{R}^2$ there can be three vectors with pairwise angles gre
 
 ## Did you get it? {#domande}
 
-::: domanda Cauchy-Schwarz inequality
+::: domanda Use of the Cauchy-Schwarz inequality
 A program calculates $\tfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\lVert\vect{v}\rVert}=1.3$. What do we deduce?
 ( ) That the two vectors are very similar. | The maximum is $1$, reached by vectors with the same direction and sense.
 (x) That there is an error in the calculation. | Cauchy-Schwarz forbids values greater than $1$ in every dimension.

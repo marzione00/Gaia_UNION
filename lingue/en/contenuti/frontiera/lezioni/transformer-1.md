@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The word missing from the dictionary
+::: problema Words missing from the vocabulary
 A network works with numbers. To make it read a text we can give every word a number: “house” is $1$, “cat” is $2$. Then “kittenish” arrives, which is missing from the dictionary. And even if it were there, why should $2$ resemble $3$ more than $4817$?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Sixty merges
+::: previsione Successive pair merges
 The merges are learned on the text of twenty-four lessons of this site, about fifteen thousand words. We start from the letters: in a new text more than five tokens per word are needed, counting the sign that closes it. After the first $60$ merges, how many are needed?
 ( ) Almost five: sixty pairs are few compared with thousands of words.
 (x) A little more than three.
@@ -81,7 +81,7 @@ The first columns oscillate quickly and tell neighbouring places apart, the last
 The meaning of a word can largely be recovered from the words around it. It is the **distributional hypothesis**, on which all tables learned from texts rest.
 :::
 
-::: approfondimento From a compression to a vocabulary
+::: approfondimento Origin of byte-pair encoding
 Successive merges were born in $1994$ for something else entirely: Philip Gage proposed them to **compress** files, replacing the most frequent pair of bytes with a free byte. In $2015$ Rico Sennrich, Barry Haddow and Alexandra Birch used them to translate rare words. The idea of meaning from company belongs to linguists: John Firth stated it in $1957$ in a famous line. In $2013$ Tomas Mikolov and colleagues learned tables from billions of words, and saw that some differences between rows repeat: from “Paris” to “France” we go in almost the same direction as from “Rome” to “Italy”.
 :::
 
@@ -99,7 +99,7 @@ Moving by $h$ places is a rotation, always the same whatever $i$ is: with a sing
 
 ## Worked examples {#esempi}
 
-::: esempio Three merges by hand
+::: esempio Execution of three merges
 The text contains “oro” five times, “ora” three, “orso” two. The sign _ closes every word. Find the first three merges.
 
 **The first.** The pair o+r occurs $5+3+2=10$ times: it is the most frequent, and “or” is born.
@@ -111,7 +111,7 @@ The text contains “oro” five times, “ora” three, “orso” two. The sig
 **The reading.** In all we go from $42$ tokens to $42-10-7-5=20$.
 :::
 
-::: esempio Near and far
+::: esempio Cosine similarity between vectors
 Three tokens have rows $u=(2,1,0)$, $v=(4,2,0.5)$, $w=(-1,2,3)$. Which are more alike?
 
 **The angles.** $\cos(u,v)=\tfrac{10}{\sqrt5\,\sqrt{20.25}}\approx 0.994$. $\cos(u,w)=\tfrac{0}{\sqrt5\,\sqrt{14}}=0$.
@@ -119,7 +119,7 @@ Three tokens have rows $u=(2,1,0)$, $v=(4,2,0.5)$, $w=(-1,2,3)$. Which are more 
 **The reading.** $u$ and $v$ have almost the same direction and different lengths. The length often depends on how frequent a token is, the direction on its use.
 :::
 
-::: esempio How much the table weighs
+::: esempio Parameters of the embedding table
 A model has $50\,257$ tokens and rows of $768$ numbers. How many weights sit in the table? How many in that of the places, if the text can reach $1024$ tokens?
 
 **The table of tokens.** $50\,257\cdot768=38\,597\,376$.
@@ -174,21 +174,21 @@ At every round the program writes the pair, how often it occurs and how many tok
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that the network sees the letters
+::: errore Letters not visible to the model
 If “letter” is a single token, the network receives row number $8213$, and nobody has told it that it contains two t's. That is why a model that writes well may miscount the letters of a word.
 :::
 
-::: errore Forgetting the place
+::: errore Omitted positional encoding
 The sum of the rows of a set of tokens is the same in any order. A model that compares only the tokens, without a mark for the place, treats a sentence as a bag of words.
 :::
 
-::: errore Taking the company at face value
+::: errore Biases contained in the vectors
 The rows reflect the texts, prejudices included: if in the texts “nurse” is almost always a woman and “surgeon” a man, the rows record it, and whoever uses them to choose between two candidates repeats it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the pairs [base]
+::: esercizio Counting of pairs [base]
 The text contains “rana” four times and “tana” six. How many times does each pair of letters occur, counting the end sign? Which merges are possible in the first round?
 >>> soluzione
 **The pairs.** r+a: $4$; t+a: $6$; a+n: $10$; n+a: $10$; a+_: $10$.
@@ -196,7 +196,7 @@ The text contains “rana” four times and “tana” six. How many times does 
 **The choice.** Three pairs are tied with $10$: we need a fixed rule, for example alphabetical order, always the same for learning and for cutting.
 :::
 
-::: esercizio Rows and weights [base]
+::: esercizio Dimensions of the embedding table [base]
 A vocabulary of $8000$ tokens has rows of $256$ numbers. How many weights does the table have? Into what table does a text of $500$ tokens turn?
 >>> soluzione
 **The weights.** $8000\cdot256=2\,048\,000$.
@@ -204,7 +204,7 @@ A vocabulary of $8000$ tokens has rows of $256$ numbers. How many weights does t
 **The text** becomes a $500\times256$ table. If a token appears ten times, ten rows start out equal and the mark of the place tells them apart.
 :::
 
-::: esercizio Small or large vocabulary [medio]
+::: esercizio Vocabulary size and text length [medio]
 A model can read $2000$ tokens at a time. With a small vocabulary it takes $2.5$ tokens per word, with a large one $1.25$. How many words does it see in the two cases? What do we pay with the large one?
 >>> soluzione
 **The words.** $\tfrac{2000}{2.5}=800$ and $\tfrac{2000}{1.25}=1600$.
@@ -212,7 +212,7 @@ A model can read $2000$ tokens at a time. With a small vocabulary it takes $2.5$
 **The price.** A larger table at the input and at the output, and many rare tokens, with rows corrected few times. Beyond a certain point rare words get worse.
 :::
 
-::: esercizio A proportion between words [medio]
+::: esercizio Analogy between word vectors [medio]
 In a table with two columns Rome is $(3,1)$, Italy $(4,4)$, Paris $(6,2)$. Where do you expect France, if the step from capital to country is the same? Which of these rows would you choose by the angle: $(7,5)$, $(8,1)$, $(2,6)$? What can go wrong?
 >>> soluzione
 **The prediction.** $(6,2)+(4,4)-(3,1)=(7,5)$.
@@ -222,7 +222,7 @@ In a table with two columns Rome is $(3,1)$, Italy $(4,4)$, Paris $(6,2)$. Where
 **The risks.** In real tables the difference is only approximate, and the nearest row is often the starting one: usually it is excluded from the comparison, and the result looks better than it is.
 :::
 
-::: esercizio The product of the marks [avanzato]
+::: esercizio Dot product of positional encodings [avanzato]
 With $d=4$ and two frequencies $\omega_1=1$, $\omega_2=0.1$, calculate $P_i\cdot P_{i+h}$ for $h=0,1,3$. Does it depend on $i$? With $\omega_1$ alone, which distances would be confused?
 >>> soluzione
 **The formula.** $\cos h+\cos0.1h$, without $i$.
@@ -234,21 +234,21 @@ With $d=4$ and two frequencies $\omega_1=1$, $\omega_2=0.1$, calculate $P_i\cdot
 
 ## Did you get it? {#domande}
 
-::: domanda A word never seen
+::: domanda Representation of a new surname
 A model meets a surname that was not in its texts. What happens?
 ( ) It skips it. | No known character is lost: the word is written with shorter tokens.
 ( ) It creates a new row in the table. | The table is fixed after training.
 (x) It cuts it into smaller tokens, down to single letters if necessary. | The letters are in the vocabulary, so any word can be written.
 :::
 
-::: domanda Why add the place
+::: domanda Function of the positional encoding
 What would a model lose if we removed the mark of the place?
 ( ) The meaning of the words. | That is in the row of the token.
 (x) The order of the words. | The same rows in another order would be the same set.
 ( ) The length of the text. | We can still count how many rows arrive.
 :::
 
-::: domanda Close rows
+::: domanda Nearly equal vectors
 After training the rows of “Monday” and “Tuesday” are almost equal. Why?
 ( ) Because they are spelled in a similar way. | The network sees two row numbers; the spelling stays outside.
 ( ) Because somebody placed them close by hand. | The rows start at random and are corrected on their own by the texts.

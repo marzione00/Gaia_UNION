@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il consumo crolla, forse
+::: problema Consumo di gas e stagionalità
 Nel terzo trimestre del $1967$ il Regno Unito consumò $112$ milioni di therm di gas, contro i $176$ del secondo: il $36\%$ in meno. Un titolo direbbe «crollo dei consumi». Eppure in quegli anni il consumo cresceva. Che cosa va tolto dal numero per sapere come andavano davvero le cose?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti trimestri mediare
+::: previsione Ampiezza di una media mobile
 Per far emergere la tendenza si sostituisce ogni valore con la media dei suoi vicini. I dati sono trimestrali. Quanti trimestri conviene mediare?
 ( ) Due, per restare vicini ai dati.
 ( ) Tre, perché un numero dispari ha un centro.
@@ -80,7 +80,7 @@ Il valore **destagionalizzato** è $y_t-S_t$. È quello che gli istituti di stat
 | un gradino improvviso | è cambiato qualcosa: metodo, legge, definizione |
 | resto che ondeggia a lungo sopra e poi sotto zero | c'è [memoria](unit:serie-temporali-2) fra osservazioni vicine |
 
-::: approfondimento Il respiro del pianeta
+::: approfondimento Curva di Keeling
 Nel marzo del $1958$ Charles David Keeling cominciò a misurare l'anidride carbonica nell'aria sul vulcano Mauna Loa, alle Hawaii. Il primo anno trovò un'onda: il valore scende da maggio a settembre, quando le foreste dell'emisfero nord crescono, e risale d'inverno. Il secondo anno l'onda era uguale e un po' più in alto. Da allora la stagione è rimasta di circa $6$ parti per milione, mentre la tendenza è passata da $315$ a oltre $420$. Una serie breve avrebbe mostrato soltanto il respiro delle foreste. Ne servì una lunga, tenuta in vita per decenni contro i tagli di bilancio, per vedere l'altra storia.
 :::
 
@@ -94,7 +94,7 @@ Nel marzo del $1958$ Charles David Keeling cominciò a misurare l'anidride carbo
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due anni a mano
+::: esempio Scomposizione di una serie trimestrale
 Scomporre la serie trimestrale $10,14,8,12,14,18,12,16$.
 
 **La tendenza.** Al terzo trimestre: $\tfrac14(5+14+8+12+7)=11{,}5$. Poi $12{,}5;\ 13{,}5;\ 14{,}5$: cresce di uno a trimestre.
@@ -104,7 +104,7 @@ Scomporre la serie trimestrale $10,14,8,12,14,18,12,16$.
 **Il resto.** Zero ovunque: la serie era una retta più un ciclo.
 :::
 
-::: esempio Il titolo da correggere
+::: esempio Dati destagionalizzati
 Riscrivere la notizia del terzo trimestre $1967$ con i dati destagionalizzati, e confrontarla con lo stesso trimestre dell'anno prima, $102{,}5$.
 
 **Destagionalizzati.** $176{,}1-10{,}9=165{,}2$ e $112{,}1+43{,}4=155{,}5$: $-6\%$.
@@ -143,21 +143,21 @@ Il resto più grande cade nei primi trimestri, quando la stagione era meno ampia
 
 ## Gli errori tipici {#errori}
 
-::: errore Confrontare mesi vicini senza togliere la stagione
+::: errore Mesi consecutivi confrontati senza correzione
 Vendite di gelati in calo a ottobre, disoccupazione in aumento a gennaio: succede ogni anno. Si confronta con lo stesso mese dell'anno prima, o si usano dati destagionalizzati.
 :::
 
-::: errore Leggere la tendenza fino all'ultimo giorno
+::: errore Tendenza agli estremi della serie
 La media mobile centrata si ferma prima dei bordi. I metodi che la prolungano fino a oggi devono indovinare i dati mancanti, e la rivedono quando arrivano. La svolta annunciata sull'ultimo punto è spesso un effetto di questo.
 :::
 
-::: errore Vedere cicli nel rumore lisciato
+::: errore Cicli prodotti dal lisciamento
 La media mobile di puro rumore produce onde lente e regolari. Prima di dare loro un nome si controlla se compaiono anche con un altro metodo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Destagionalizzare due mesi [base]
+::: esercizio Correzione stagionale di due mesi [base]
 Un negozio vende $240$ a dicembre e $150$ a gennaio. La stagione vale $+80$ a dicembre e $-20$ a gennaio. Le vendite, al netto del calendario, sono salite o scese?
 >>> soluzione
 **I valori.** $240-80=160$ e $150+20=170$.
@@ -165,7 +165,7 @@ Un negozio vende $240$ a dicembre e $150$ a gennaio. La stagione vale $+80$ a di
 **La risposta.** Salite, di circa il $6\%$, mentre i numeri grezzi segnano un calo del $37\%$.
 :::
 
-::: esercizio Una settimana di visite [base]
+::: esercizio Media mobile di periodo sette [base]
 Le visite giornaliere a un sito hanno un ciclo settimanale. Quanti giorni deve contenere la media mobile? Serve il trucco dei pesi metà? Quanti valori della tendenza mancano con $30$ giorni di dati?
 >>> soluzione
 **La finestra.** Sette giorni, numero dispari: niente pesi metà.
@@ -173,7 +173,7 @@ Le visite giornaliere a un sito hanno un ciclo settimanale. Quanti giorni deve c
 **I bordi.** Mancano tre valori all'inizio e tre alla fine: ne restano $24$.
 :::
 
-::: esercizio La differenza su un anno [medio]
+::: esercizio Differenza stagionale [medio]
 Sia $y_t=a+bt+S_t+R_t$ con $S$ di periodo $s$. Calcola $y_t-y_{t-s}$. Che cosa è sparito, che cosa resta, e che cosa succede alla varianza del rumore?
 >>> soluzione
 **Il calcolo.** $bs+(S_t-S_{t-s})+(R_t-R_{t-s})=bs+R_t-R_{t-s}$.
@@ -183,7 +183,7 @@ Sia $y_t=a+bt+S_t+R_t$ con $S$ di periodo $s$. Calcola $y_t-y_{t-s}$. Che cosa �
 **Il rumore.** Con resti indipendenti la varianza raddoppia: è il prezzo del metodo, e spiega perché le variazioni annue saltellano.
 :::
 
-::: esercizio Additiva o moltiplicativa [medio]
+::: esercizio Modello additivo e modello moltiplicativo [medio]
 Nel $1949$ i passeggeri dei voli internazionali vanno da $104$ a $148$ migliaia al mese, nel $1960$ da $390$ a $622$. Quale scomposizione conviene? Verifica con differenza e rapporto fra massimo e minimo.
 >>> soluzione
 **Le differenze.** $44$ e $232$: cinque volte tanto.
@@ -193,7 +193,7 @@ Nel $1949$ i passeggeri dei voli internazionali vanno da $104$ a $148$ migliaia 
 **La scelta.** Moltiplicativa, cioè additiva sui logaritmi. Il rapporto cresce anch'esso un poco: d'estate si viaggiava sempre di più.
 :::
 
-::: esercizio Onde nate dal nulla [avanzato]
+::: esercizio Autocorrelazione indotta da una media mobile [avanzato]
 Gli $e_t$ sono rumore indipendente con varianza $\sigma^2$, e $m_t=\tfrac{e_{t-1}+e_t+e_{t+1}}3$. Calcola la covarianza fra $m_t$ e $m_{t+1}$, $m_{t+2}$, $m_{t+3}$ e le correlazioni. Che cosa vede chi guarda il grafico di $m$?
 >>> soluzione
 **I termini comuni.** $m_t$ ed $m_{t+1}$ ne condividono due, $m_{t+2}$ uno, $m_{t+3}$ nessuno. Covarianze $\tfrac{2\sigma^2}9$, $\tfrac{\sigma^2}9$, $0$; varianza $\tfrac{3\sigma^2}9$.
@@ -205,21 +205,21 @@ Gli $e_t$ sono rumore indipendente con varianza $\sigma^2$, e $m_t=\tfrac{e_{t-1
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa è una notizia
+::: domanda Massimo stagionale e novità
 Un aeroporto annuncia il record di passeggeri ad agosto. La tendenza cresce da anni e agosto è sempre il mese più alto. In quale parte della scomposizione si cerca la notizia?
 ( ) Nella stagione. | Agosto è il massimo ogni anno.
 ( ) Nella tendenza. | Se cresce da anni, il record di ogni agosto era atteso.
 (x) Nel resto. | È la parte che calendario e crescita abituale lasciano senza spiegazione.
 :::
 
-::: domanda La finestra sbagliata
+::: domanda Finestra diversa dal periodo
 Con dati mensili e ciclo annuale si usa una media mobile di dieci mesi. Che cosa si vede nella tendenza?
 ( ) La stessa di dodici mesi, un po' più ruvida. | Mancherebbero sempre due mesi, ogni volta diversi.
 (x) Un'onda annuale residua. | La stagione si cancella soltanto se la finestra contiene cicli interi.
 ( ) Una retta. | Lo sarebbe se la serie non avesse curve.
 :::
 
-::: domanda Mescolare le carte
+::: domanda Importanza dell'ordine temporale
 Che cosa resta uguale se i trentadue trimestri vengono rimescolati a caso?
 ( ) La stagione. | Ogni posto del ciclo riceverebbe trimestri qualsiasi.
 ( ) La tendenza. | Diventerebbe una linea quasi piatta con ondulazioni casuali.

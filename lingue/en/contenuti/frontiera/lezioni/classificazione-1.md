@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Which iris is it
+::: problema Classification of an iris from its petals
 You have the petals of a hundred irises: fifty *versicolor* and fifty *virginica*, each with length and width. You find a new flower, with a petal $5.0$ cm long and $1.7$ wide. To which species do you assign it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One neighbour or forty-five
+::: previsione Choice of the number of neighbours
 On the hundred petals, judging every flower with the other ninety-nine, which choice of $k$ makes the most mistakes?
 ( ) $k=1$, because it listens to one neighbour only.
 ( ) $k=5$, which is in between.
@@ -80,7 +80,7 @@ When the examples become infinitely many, the risk of the rule with a single nei
 
 **Loneliness in many dimensions.** To find $1\%$ of the examples, scattered in a cube, we need a small cube whose side is $1\%$ of the side in one dimension, $10\%$ in two, $63\%$ in ten, $95\%$ in a hundred. A neighbourhood that occupies almost the whole space has stopped being a neighbourhood.
 
-::: approfondimento The most used flower in the world
+::: approfondimento Anderson's and Fisher's data
 The measurements of the irises were collected by the botanist Edgar Anderson, partly on the Gaspé Peninsula, in Canada. In $1936$ Ronald Fisher used them to show how to combine several measurements into one that separates the groups. Since then almost every course and every program has used them as a first example. Anderson was studying a botanist's question: *versicolor* might have been born from the cross of *virginica* with another species, and its petals of intermediate size were a clue.
 :::
 
@@ -94,7 +94,7 @@ Taking the mean over $x$: $R_1=2E[r]-2E[r^2]$. Since $E[r^2]\ge E[r]^2$, we have
 
 ## Worked examples {#esempi}
 
-::: esempio Five neighbours vote
+::: esempio Vote of five neighbours
 The new flower has petal $(5.0,\,1.7)$. The nearest example is a *versicolor* with the same measurements. Then come four examples at equal distance: a *versicolor* $(5.1,\,1.6)$ and three *virginica*, two with $(4.9,\,1.8)$ and one with $(5.1,\,1.8)$. What changes listening to one neighbour or five?
 
 **One neighbour.** The distance from the first is zero: *versicolor*.
@@ -104,7 +104,7 @@ The new flower has petal $(5.0,\,1.7)$. The nearest example is a *versicolor* wi
 **The reading.** That first flower is a *versicolor* with the petals of a *virginica*. A single neighbour trusts an exception.
 :::
 
-::: esempio The units decide
+::: esempio Dependence on the units of measurement
 Three houses: A has $100$ m² and $2$ bathrooms, B has $103$ and $2$, C has $101$ and $5$. Which is the most similar to A?
 
 **As they are.** $AB=3$ and $AC=\sqrt{1+9}\approx 3.2$: almost level.
@@ -114,7 +114,7 @@ Three houses: A has $100$ m² and $2$ bathrooms, B has $103$ and $2$, C has $101
 **The reading.** Three square metres are a trifle, three more bathrooms are another house. Only the second measure knows it.
 :::
 
-::: esempio The floor, calculated
+::: esempio Bayes error of two normal classes
 Two groups of equal size have a normal measurement with deviation $1$ and means $0$ and $1.8$. What is the best rule, and how much does it err?
 
 **The border.** The two densities are equal halfway: $x=0.9$.
@@ -159,21 +159,21 @@ Even with the truth in hand we err almost one time in five. A single neighbour p
 
 ## Common mistakes {#errori}
 
-::: errore Mixing different units
+::: errore Variables with inhomogeneous units
 A column in grams and one in kilograms weigh differently in the distance, and the column with the larger numbers decides alone. Before measuring we divide every column by its deviation, calculated only on the data we learn from.
 :::
 
-::: errore Reading the error on the data seen
+::: errore Error on seen data with one neighbour
 With $k=1$ it is always zero, because every example finds itself. We judge excluding the point, or with data set aside.
 :::
 
-::: errore Believing that every error can be removed
+::: errore Irreducible error ignored
 If two cases with the same measurements belong to different classes, one of the two answers will be wrong. We can measure something else, or accept the floor.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the votes [base]
+::: esercizio Classification as $k$ varies [base]
 The distances from the new case and the classes are: $0.2$ A; $0.5$ B; $0.6$ B; $0.9$ A; $1.1$ A. What does the rule answer with $k=1$, $3$, $5$? What are the shares of A?
 >>> soluzione
 **One.** A, with share $1$.
@@ -181,7 +181,7 @@ The distances from the new case and the classes are: $0.2$ A; $0.5$ B; $0.6$ B; 
 **Three.** B, with a share of A equal to $\tfrac13$. **Five.** A, with share $\tfrac35$.
 :::
 
-::: esercizio From share to risk [base]
+::: esercizio Risk of the Bayes rule [base]
 In one zone of the plane $P(\text{virginica}\mid x)=0.85$. What does the best rule answer, and with what probability is it wrong? And a rule with a single neighbour and infinitely many examples?
 >>> soluzione
 **The best.** It answers *virginica* and is wrong with probability $0.15$.
@@ -189,7 +189,7 @@ In one zone of the plane $P(\text{virginica}\mid x)=0.85$. What does the best ru
 **One neighbour.** $2\cdot0.85\cdot0.15=0.255$, less than twice $0.15$.
 :::
 
-::: esercizio The side of the neighbourhood [medio]
+::: esercizio Curse of dimensionality [medio]
 The examples fill uniformly a cube of side $1$ in $d$ dimensions. What is the side of the small cube that contains a tenth of them, for $d=1,2,5,20$?
 >>> soluzione
 **The formula.** $\ell^d=0.1$, so $\ell=0.1^{1/d}$.
@@ -197,7 +197,7 @@ The examples fill uniformly a cube of side $1$ in $d$ dimensions. What is the si
 **The values.** $0.10$, $0.32$, $0.63$, $0.89$.
 :::
 
-::: esercizio When the costs differ [medio]
+::: esercizio Optimal rule with unequal costs [medio]
 Taking a poisonous mushroom for a good one costs $100$, throwing away a good one costs $1$. At one point $P(\text{poisonous})=p$. For which $p$ does it pay to throw it away?
 >>> soluzione
 **The two expected costs.** Keeping it costs $100p$, throwing it away $1-p$.
@@ -205,7 +205,7 @@ Taking a poisonous mushroom for a good one costs $100$, throwing away a good one
 **The comparison.** We throw it away if $1-p<100p$, that is $p>\tfrac1{101}\approx 0.0099$. The most likely class may be the wrong answer to give.
 :::
 
-::: esercizio Many neighbours, many examples [avanzato]
+::: esercizio Consistency of the nearest neighbours [avanzato]
 Explain why, to approach the floor with infinitely many examples, we need both $k\to\infty$ and $\tfrac kn\to0$. What goes wrong if one is missing?
 >>> soluzione
 **The variance.** The share $\hat p_c$ is a mean of $k$ votes, with variance about $\tfrac{p_c(1-p_c)}k$: it vanishes only if $k\to\infty$.
@@ -217,21 +217,21 @@ Explain why, to approach the floor with infinitely many examples, we need both $
 
 ## Did you get it? {#domande}
 
-::: domanda Islands in the border
+::: domanda Irregular boundary with one neighbour
 With $k=1$ the plane shows small islands of one colour inside the zone of the other. What are they?
 ( ) Zones in which that class is really more likely. | A single example is not enough to say so.
 (x) Single unusual examples, each with its small territory. | Raising $k$, their vote is covered by the others.
 ( ) Calculation errors in the distances. | The distances are exact: it is the rule that follows the exceptions too.
 :::
 
-::: domanda A useless column
+::: domanda Effect of an irrelevant variable
 You add a column of random numbers to the two measurements of the petals, on the same scale. What happens to the neighbours?
 ( ) They improve, because there are more measurements. | What counts is the measurements that speak of the species.
 ( ) Nothing, because the column contains no information. | The method has no way of noticing.
 (x) They change: two almost equal flowers may turn out to be far apart, and the errors grow. | The distance adds up all the columns, useful or not.
 :::
 
-::: domanda Below the floor
+::: domanda Error below the Bayes limit
 In a problem $R^*=0.12$. A rule obtains $9\%$ of errors on a hundred cases never seen. How do you explain it?
 ( ) There is certainly an information leak. | With a hundred cases chance is enough, because the standard error is about $3\%$.
 (x) It is compatible with chance. | $0.09$ is one standard error away from $0.12$.

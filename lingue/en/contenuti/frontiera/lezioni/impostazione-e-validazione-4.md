@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Too good
+::: problema Result incompatible with the difficulty
 A group measures a thousand substances in the blood of fifty people, half of them ill. It keeps the twenty that best distinguish the two groups, then judges the rule with five parts in rotation: it gets $93\%$ right. In another hospital the same rule is right one time in two. Where is the mistake?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A thousand columns of noise
+::: previsione Variable selection on all the data
 In the laboratory the thousand columns are random numbers and the labels are drawn by lot: no rule can do better than a coin. We keep the twenty columns that best separate the two groups, then hold five parts in rotation. What share of right answers results?
 ( ) About $50\%$, because the parts in rotation unmask chance.
 ( ) About $60\%$.
@@ -81,7 +81,7 @@ If only the share of positive cases changes, from $\pi$ to $\pi'$, and the law o
 
 In the other two cases we need new data from the new place. It is worth setting some aside from the start, collected elsewhere or later.
 
-::: approfondimento The machine that read the hospital
+::: approfondimento Spurious correlation with the hospital of origin
 In $2018$ John Zech and others trained a neural network to recognise pneumonia in more than a hundred and fifty thousand chest X-rays, collected in three American institutions. Within the hospitals of origin it did well, elsewhere worse. Looking for the reason, they discovered that the network could say almost without error in which hospital the image had been taken, from details foreign to the lungs, such as the metal tokens placed by the technicians. Where pneumonia was more frequent, recognising the hospital helped to guess. No division of the data of a single group of hospitals would have revealed the trick.
 :::
 
@@ -93,7 +93,7 @@ In $2018$ John Zech and others trained a neural network to recognise pneumonia i
 
 ## Worked examples {#esempi}
 
-::: esempio Duplicate photos
+::: esempio Duplicates between training and test
 In a collection $20\%$ of the exam photos also appear among those learned from, and there the machine always answers well. The measured error is $12\%$. What is it on the truly new photos?
 
 **The calculation.** Let $e$ be the error on the new ones. Then $0.8\,e+0.2\cdot0=0.12$.
@@ -103,7 +103,7 @@ In a collection $20\%$ of the exam photos also appear among those learned from, 
 **The reading.** A quarter more than declared. When comparing two machines, duplicates reward the one that memorises better.
 :::
 
-::: esempio From the laboratory to the street
+::: esempio Change of class frequency
 A rule was learned with half positive and half negative cases. In life the positives are $1$ in $100$. For one case the rule declares $p=0.90$. What is the right probability?
 
 **The declared odds.** $\tfrac{0.90}{0.10}=9$.
@@ -115,7 +115,7 @@ A rule was learned with half positive and half negative cases. In life the posit
 **The reading.** The rule still orders the cases well, from the least to the most suspicious. The numbers it declares must be translated.
 :::
 
-::: esempio A suspicious column
+::: esempio Variable recorded after the event
 To predict who will cancel a subscription, a rule gets $99\%$ right and uses almost only the column “number of calls to the cancellations office”. What is wrong?
 
 **Time.** The calls happen when the decision has already been taken.
@@ -164,21 +164,21 @@ The two lines use the same classifier and the same random numbers. Only the mome
 
 ## Common mistakes {#errori}
 
-::: errore Rescaling before dividing
+::: errore Standardisation before the split
 Mean and deviation calculated on all the data also contain the exam ones. The effect is usually small, and the habit is bad: with the choice of columns the same gesture ruins everything.
 :::
 
-::: errore Celebrating a strange result
+::: errore Exceptional result accepted without checking
 A difficult problem solved at $99\%$ by an afternoon's work almost always contains a leak. Before publishing it we look for the column that knows too much.
 :::
 
-::: errore Trusting a rule forever
+::: errore Model never re-examined
 Prices, diseases and ways of writing change. A rule in use must be measured again at regular intervals, on recent cases with a known answer.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Before or after [base]
+::: esercizio Availability of the variables at prediction time [base]
 To predict, on arrival at the emergency room, who will be admitted, which columns can you use? (a) age; (b) time of arrival; (c) bed assigned; (d) temperature measured on entry; (e) total duration of the visit.
 >>> soluzione
 **You can use** (a), (b) and (d): they exist at the moment of the prediction.
@@ -186,7 +186,7 @@ To predict, on arrival at the emergency room, who will be admitted, which column
 **The ones that betray** are (c), assigned to those admitted, and (e), known only at the end.
 :::
 
-::: esercizio Twenty substances by chance [base]
+::: esercizio Variables significant by chance [base]
 On a thousand columns of pure noise you make a thousand tests at level $5\%$. How many turn out significant on average? If there were a real discovery, ten useful columns all identified, what share of the significant ones would be false?
 >>> soluzione
 **Only noise.** $0.05\cdot1000=50$.
@@ -194,7 +194,7 @@ On a thousand columns of pure noise you make a thousand tests at level $5\%$. Ho
 **With ten useful ones.** The false ones are $0.05\cdot990\approx 49.5$ out of $59.5$: about $83\%$.
 :::
 
-::: esercizio Translating a probability [medio]
+::: esercizio Correction of a probability for different frequencies [medio]
 A rule learned with $30\%$ of positives declares $p=0.60$. In the new place the positives are $10\%$. What is the corrected probability?
 >>> soluzione
 **The factor.** $\tfrac{0.1/0.9}{0.3/0.7}=\tfrac{0.1111}{0.4286}\approx 0.259$.
@@ -204,7 +204,7 @@ A rule learned with $30\%$ of positives declares $p=0.60$. In the new place the 
 **The probability.** $\tfrac{0.389}{1.389}=0.28$.
 :::
 
-::: esercizio Ten photos per animal [medio]
+::: esercizio Splitting by subject [medio]
 You have a thousand photos of a hundred dogs, ten per dog, and want to recognise the breed. Dividing at random into five parts, what is the probability that an exam dog has at least one photo among those learned from? How do you divide?
 >>> soluzione
 **At random.** The other nine photos all stay in the exam part with probability about $0.2^9$, half a millionth. Practically every dog is already known.
@@ -212,7 +212,7 @@ You have a thousand photos of a hundred dogs, ten per dog, and want to recognise
 **By dog.** Twenty dogs per part, with all their photos together, and the breeds spread in a similar way.
 :::
 
-::: esercizio How much each case weighs [avanzato]
+::: esercizio Importance weights [avanzato]
 The $x$ of use have density $q(x)$ in place of $p(x)$, and the link $P(y\mid x)$ is the same. Show that the risk in the world of use is the mean, over the old data, of the losses multiplied by $w(x)=\tfrac{q(x)}{p(x)}$. When does this correction work badly?
 >>> soluzione
 **The calculation.** $\int q(x)\,E[L\mid x]\,dx=\int p(x)\,\tfrac{q(x)}{p(x)}E[L\mid x]\,dx=E_p[w(x)L]$.
@@ -224,21 +224,21 @@ The $x$ of use have density $q(x)$ in place of $p(x)$, and the link $P(y\mid x)$
 
 ## Did you get it? {#domande}
 
-::: domanda The right moment
+::: domanda Position of the selection in the procedure
 You want to keep the ten columns most linked to the answer and then judge with parts in rotation. When do you choose the columns?
 ( ) Only once, at the start, on all the data. | The parts that judge would already have helped to choose.
 ( ) At the end, on the part left out. | It would be the biggest leak of all.
 (x) At every round, without the part left out. | The ten columns may change from one round to the next, and that is normal.
 :::
 
-::: domanda A rule that ages
+::: domanda Degradation of a model over time
 A rule against unwanted mail works well for a year, then gets worse. The data were divided impeccably. What is the most likely explanation?
 (x) The link between words and intentions has changed, also because those who write adapt to the rule. | We need to learn again, from recent messages.
 ( ) Overfitting, which shows up over time. | Overfitting is visible at once on new cases.
 ( ) The luck of the initial division. | It would weigh from the first day.
 :::
 
-::: domanda Shifted probabilities
+::: domanda Type of distribution shift
 The frequency of the positives falls from one half to one tenth, and the rest is the same. What remains valid of the old rule?
 (x) The order of the cases, from the least to the most likely. | The correction multiplies all the odds by the same number, and the order stays.
 ( ) Nothing: everything must be redone. | The ratio between the laws of the two groups is the same, and the correction is exact.

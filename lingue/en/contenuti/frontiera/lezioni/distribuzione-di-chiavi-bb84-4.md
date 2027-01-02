@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Pulses with one photon too many
+::: problema Pulses with more than one photon
 The [BB84 protocol](unit:distribuzione-di-chiavi-bb84-1) requires one photon at a time. Commercial sources use a laser attenuated down to half a photon per pulse, on average. On average, precisely: many pulses are empty, some carry one photon, a few carry two, **equal**. Eve can keep one and let the other pass. She waits for the phone call, measures hers in the right basis, without leaving a single error. Has the security proved in the previous lessons vanished?
 :::
 
@@ -108,7 +108,7 @@ Stefano Pirandola and colleagues proved it in $2017$. At five hundred kilometres
 
 **Beyond the limit.** Something halfway is needed. [Repeaters](unit:teletrasporto-e-codifica-superdensa-4) will do it, one day. Since $2018$ there has been a simpler scheme, with **twin fields**: Ada and Bruno both send light to a central station, which makes it interfere and announces the outcome without knowing the digits. Every photon travels half of the way, and the yield falls like $\sqrt\eta$. In this way $800$ kilometres of fibre were exceeded in $2022$ and $1000$ in $2023$, with detectors almost at absolute zero and laboratory yields.
 
-::: approfondimento Devices to be taken at their word
+::: approfondimento Device-independent security
 A proof concerns a model. In $2010$ Vadim Makarov's group dazzled with bright light the detectors of two systems on the market, and made them click on command: the whole key passed into their hands, without errors. The flaw was closed, and a question remained: how can one trust a box? There is an extreme answer, in which security is read from the violation of the [CHSH inequality](unit:sistemi-composti-ed-entanglement-4) and the devices may have been built by Eve. At the beginning of $2026$ a Chinese group realised it with single atoms linked by fibres, up to a hundred kilometres in ideal counting conditions. For everyday use, the French, German, Dutch and Swedish security agencies recommended in $2024$ giving precedence to [post-quantum cryptography](unit:crittografia-su-reticoli-1), which runs on existing networks: quantum distribution requires dedicated lines, trusted intermediate stations, and a way of authenticating the phone call.
 :::
 
@@ -213,7 +213,7 @@ Eighty kilometres of fibre, detectors at $20\%$, $\mu=0.5$, a billion pulses per
 **The detections.** $10^9\cdot0.5\cdot0.0251\cdot0.2=2.5\cdot10^6$ per second, and half are left after the comparison of the bases: $1.26\cdot10^6$.
 :::
 
-::: esercizio Maximum distance because of the dark [medio]
+::: esercizio Maximum distance and dark counts [medio]
 A detector clicks in the dark once in a million pulses, and that click is right half of the time. With $\mu=0.5$ and detectors at $20\%$, at which distance does the dark alone take the errors to $11\%$?
 >>> soluzione
 **The condition.** With signal $s$ and dark $d=10^{-6}$ the error is $\tfrac{d/2}{d+s}$. It is $0.11$ when $s=3.55\,d$.
@@ -245,14 +245,14 @@ At $500$ kilometres, with a billion pulses per second and perfect detectors, how
 
 ## Did you get it? {#domande}
 
-::: domanda Silence of the attack
+::: domanda Invisibility of the attack
 Why does the attack on double pulses leave no errors?
 ( ) Eve measures in the right basis before sending on. | At the moment of sending the basis is secret.
 (x) The photon that reaches Bruno has never been touched. | Eve has kept the other copy.
 ( ) There are errors, too small to be seen. | They are exactly zero.
 :::
 
-::: domanda Strength of the decoys
+::: domanda Effectiveness of the decoys
 What prevents Eve from treating the decoys differently from the signals?
 ( ) The decoys are always empty. | They would be useless for counting single photons.
 (x) A pulse with two photons is identical in the two groups, and the announcement comes later. | Only the frequencies change.

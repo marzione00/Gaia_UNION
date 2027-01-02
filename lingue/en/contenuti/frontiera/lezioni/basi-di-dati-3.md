@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Ten seconds or ten milliseconds
+::: problema Search in a hundred million rows
 A table has a hundred million orders. The question "the orders of customer $4\,711$" takes ten seconds. Somebody writes one line, `CREATE INDEX`, waits a few minutes, and the same question answers in ten milliseconds. The table is identical, the question is identical. What has been built? And why then not do it for every column?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione When the tree grows
+::: previsione Node splitting
 A tree has at most three keys per node, and is empty. We insert $10$, $20$, $30$, $40$. What happens at the fourth insertion?
 ( ) A second root is born.
 (x) The node divides into two, and above it a new one with a sign is born.
@@ -80,7 +80,7 @@ If every internal node has at least $b$ children, a tree with $h$ levels and $N$
 
 The machine estimates how many rows remain after every step, with statistics gathered on the columns, calculates the cost of the possible plans and chooses the smallest. `EXPLAIN` in front of the question shows the chosen plan.
 
-::: approfondimento Whose B
+::: approfondimento Origin of the B-tree
 In 1970 Rudolf Bayer and Edward McCreight were working at the Boeing research laboratories, and had to keep sorted files too large for memory. Their article, published in 1972, calls the structure "B-tree" and does not explain the letter. Balanced, broad, Boeing, Bayer: the hypotheses are many. McCreight, many years later, answered that the more one thinks about it, the better one understands B-trees. The idea of making them grow from the root, instead of the leaves, is so effective that since then almost every database and almost every disk in the world contains one. A recent variant does the opposite: it gathers the writes in memory, pours them sorted into files that are never touched again, and merges them now and then. It writes much faster and reads a little slower, and is used where rivers of data arrive.
 :::
 
@@ -94,7 +94,7 @@ In 1970 Rudolf Bayer and Edward McCreight were working at the Boeing research la
 
 ## Worked examples {#esempi}
 
-::: esempio Building a tree by hand
+::: esempio Construction of a B+ tree
 With at most three keys per node we insert $10,20,30,40,50,60,70$. Draw the final tree. What changes with respect to an insertion in scattered order?
 
 **The divisions.** At $40$: leaves $[10,20]$ and $[30,40]$, root $[30]$. At $60$: the leaf $[30,40,50,60]$ divides, and the root becomes $[30,50]$. $70$ finds room.
@@ -104,7 +104,7 @@ With at most three keys per node we insert $10,20,30,40,50,60,70$. Draw the fina
 **In order.** The divided leaves stay half full, because no key goes back. This is why, when loading many data already sorted, it pays to build the index at the end, filling the leaves from left to right.
 :::
 
-::: esempio Three plans for the same question
+::: esempio Comparison of three execution plans
 "Names of the customers from Lecce with an order above a thousand euros." The customers are $10^6$, of which $1000$ from Lecce; the orders $10^8$, a hundred per customer. There is an index on the orders by customer and one on the customers by city. How many rows are touched?
 
 **Dictionary on everything.** $10^6+10^8$, about a hundred million.
@@ -176,21 +176,21 @@ With three keys per node many reads are needed, with two hundred only three: the
 
 ## Common mistakes {#errori}
 
-::: errore An index on every column
+::: errore Indexes on every column
 Every index takes room and must be updated at every write: ten indexes, eleven writes per row. They are created for the questions that are really asked, looking at the plans.
 :::
 
-::: errore Hiding the column inside a calculation
+::: errore Column enclosed in a function
 `WHERE year(date) = 2026` forces the year of every row to be calculated, and the index on the date stays unused. Written as `date >= '2026-01-01' AND date < '2027-01-01'` the same condition is an interval, and the index finds it.
 :::
 
-::: errore Using a double index from the wrong side
+::: errore Column order in a composite index
 An index on (surname, name) is a telephone directory: it finds at once all the Smiths, and the Smiths named Ada. To find all the Adas it must be leafed through whole.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Searching and scanning [base]
+::: esercizio Search and range in a B+ tree [base]
 In the tree of the figure, which nodes are read to look for $15$? And to find all the keys from $15$ to $33$?
 >>> soluzione
 **Fifteen.** The root, where $12\le15<20$, then the leaf $[12,15,18]$: two nodes.
@@ -198,7 +198,7 @@ In the tree of the figure, which nodes are read to look for $15$? And to find al
 **The interval.** We go down to the leaf of $15$ and go on in a row: $[20,25,28]$, $[30,33,40]$. Four nodes in all, and the descent is made once.
 :::
 
-::: esercizio How many levels [base]
+::: esercizio Height of a B+ tree [base]
 Every node takes a block of $8$ kB, and every key with its address $20$ bytes. How many keys fit in a full node? How many rows does a tree of three full levels reach? And of four?
 >>> soluzione
 **Per node.** $8000/20=400$.
@@ -206,7 +206,7 @@ Every node takes a block of $8$ kB, and every key with its address $20$ bytes. H
 **Three levels.** $400^3=64$ million. **Four:** $25.6$ billion. One more level multiplies by four hundred.
 :::
 
-::: esercizio Choosing the join [medio]
+::: esercizio Choice of the join algorithm [medio]
 $A$ has $1000$ rows, $B$ has $10^7$ and an index of height $4$ on the common column. Compare nested loops, loops with an index and dictionary. And if the rows of $A$ were $5\cdot10^6$?
 >>> soluzione
 **A thousand rows.** Nested $10^{10}$; with an index $4000$ reads, plus the rows found; dictionary $10^7$. The index wins.
@@ -214,7 +214,7 @@ $A$ has $1000$ rows, $B$ has $10^7$ and an index of height $4$ on the common col
 **Five million.** With an index $2\cdot10^7$ scattered reads; dictionary $1.5\cdot10^7$ steps in order, much cheaper. The dictionary wins.
 :::
 
-::: esercizio When the estimate misleads [medio]
+::: esercizio Estimation error for correlated columns [medio]
 The machine estimates that $10\%$ of the customers are from Milan and $10\%$ have prefix $02$, which is that of Milan. How many rows does it expect out of a million for "Milan and prefix $02$"? How many are there really? What harm can the mistake do?
 >>> soluzione
 **The estimate.** Assuming the two conditions independent, $0.1\cdot0.1=1\%$: ten thousand.
@@ -224,7 +224,7 @@ The machine estimates that $10\%$ of the customers are from Milan and $10\%$ hav
 **The harm.** Expecting few rows it chooses loops with an index, and does ten times the expected work. Over several joins the errors multiply. Systems allow statistics to be gathered on pairs of columns.
 :::
 
-::: esercizio How much inserting costs [avanzato]
+::: esercizio Amortised cost of insertions [avanzato]
 Prove that in a B+ tree with at most $m$ keys per node, built with $N$ insertions, the divisions are in all at most about $\tfrac{2N}m\cdot\tfrac{1}{1-2/m}$. What is the conclusion for $m=200$?
 >>> soluzione
 **The leaves.** Every division of a leaf creates one, and every leaf has at least $\tfrac m2$ keys: the leaves are at most $\tfrac{2N}m$, and so are the divisions of leaves.
@@ -238,21 +238,21 @@ Prove that in a B+ tree with at most $m$ keys per node, built with $N$ insertion
 
 ## Did you get it? {#domande}
 
-::: domanda Why the leaves are in a row
+::: domanda Links between the leaves
 What are the links from one leaf to the next for?
 ( ) To keep the tree balanced. | The balance comes from the divisions.
 ( ) To find a single key faster. | For one key the descent from the root is enough.
 (x) To read an interval of keys without climbing back. | We go down once and go on sideways.
 :::
 
-::: domanda An ignored index
+::: domanda Low-selectivity index
 There is an index on the column `sex`, and the machine reads the whole table all the same. Why?
 ( ) Because the index is broken. | The choice is reasonable.
 (x) Because every value concerns about half of the rows. | Fetching them one by one would cost more than reading everything.
 ( ) Because indexes work only on numbers. | They work on any value that can be sorted.
 :::
 
-::: domanda Same answer, different times
+::: domanda Equivalence and different plans
 Two equivalent questions take very different times. What should be looked at first?
 ( ) The version of the language. | The question is accepted in both forms.
 ( ) The length of the text. | The text is read in an instant.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Equazioni vere a meno di uno
+::: problema Equazioni con errori di un'unità
 Due numeri segreti, $x$ e $y$, compresi fra $0$ e $16$. Si conoscono tre relazioni, calcolate come su un quadrante di $17$ ore, e ciascuna può essere sbagliata di un'unità in più o in meno:
 
 $$12x+5y\approx2,\qquad14x+10y\approx3,\qquad13x+y\approx8\pmod{17}.$$
@@ -101,7 +101,7 @@ La tabella $A$ è una base cattiva di quel reticolo, scelta a sorte. Chi pubblic
 Chi sapesse risolvere l'apprendimento con errori su esemplari scelti a sorte, con errori abbastanza ampi rispetto a $\sqrt n$, saprebbe trovare vettori quasi minimi in **qualunque** reticolo di dimensione $n$.
 :::
 
-::: approfondimento Una dimostrazione quantistica per una difesa dai quanti
+::: approfondimento Riduzione quantistica di Regev
 Il teorema di Regev ha un dettaglio curioso: la sua dimostrazione usa un calcolatore quantistico. Dice che **se** qualcuno sapesse risolvere le equazioni con errori, allora una macchina quantistica, chiamando in aiuto quella soluzione, risolverebbe i reticoli peggiori. La macchina resta sulla carta, e compare dentro il ragionamento, come un numero immaginario in un calcolo che finisce con un numero reale. Lo strumento più temuto dai cifrari di ieri serve a dare fiducia a quelli di oggi. Il lavoro ricevette il premio Gödel nel $2018$.
 :::
 
@@ -115,7 +115,7 @@ Il teorema di Regev ha un dettaglio curioso: la sua dimostrazione usa un calcola
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le tre equazioni iniziali
+::: esempio Sistema iniziale di tre equazioni
 Il segreto è $(5,12)$. Controlla le tre equazioni, e risolvi le prime due come se fossero esatte.
 
 **Gli scarti.** $12\cdot5+5\cdot12=120\equiv1$, scritto $2$: errore $+1$. $14\cdot5+10\cdot12=190\equiv3$: errore $0$. $13\cdot5+12=77\equiv9$, scritto $8$: errore $-1$.
@@ -264,7 +264,7 @@ Ottocento equazioni determinano un solo segreto di $512$ componenti. Che cosa si
 (x) L'informazione c'è tutta, e la protezione sta nel costo del calcolo. | È la differenza rispetto al cifrario a uso unico.
 :::
 
-::: domanda Senso della riduzione di Regev
+::: domanda Significato della riduzione di Regev
 Che cosa garantisce il teorema sul caso peggiore?
 ( ) Serve una macchina quantistica per cifrare. | Compare soltanto nella dimostrazione.
 (x) Scegliere esemplari a sorte dà problemi difficili quanto i reticoli peggiori. | Mancano chiavi deboli dovute alla cattiva sorte.

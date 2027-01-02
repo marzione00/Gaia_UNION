@@ -237,7 +237,7 @@ For every $\varepsilon$ infinitely many terms are closer than $\varepsilon$ to $
 ( ) The sequence is constant. | The other terms are free.
 :::
 
-::: domanda Convergence of monotone sequences
+::: domanda Increasing bounded sequence
 A sequence increases and stays below $10$. What can be stated?
 ( ) It tends to $10$. | $10$ is a ceiling, and there might be a lower one.
 ( ) Nothing, without the formula. | Increasing and bounded is enough for existence.

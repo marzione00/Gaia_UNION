@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un quadretto più in là
+::: problema Spostamento di una cifra
 Una rete ha imparato a leggere le cifre scritte a mano, tutte ben centrate. Ne riconosce $191$ su duecento mai viste. Poi le stesse duecento cifre vengono spostate di **un** quadretto a destra. Ne riconosce $70$. Che cosa aveva imparato davvero?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due reti, stessa cifra spostata
+::: previsione Rete densa e rete convoluzionale a confronto
 Due reti hanno visto solo cifre centrate, su un foglio di dodici quadretti per dodici. La prima ha uno strato denso. La seconda usa filtri e alla fine tiene, per ogni mappa, soltanto il valore più alto. Le cifre nuove si spostano di due quadretti a destra e due in basso. Quante ne riconosce la seconda?
 ( ) Circa il $10\%$, come tirando a sorte.
 ( ) Circa la metà.
@@ -83,7 +83,7 @@ Una trasformazione lineare che commuta con tutti gli spostamenti è un filtro. S
 
 **Il gradiente di un peso condiviso** è la somma dei contributi di tutti i posti in cui il peso è stato usato. Un solo esempio istruisce il filtro centinaia di volte.
 
-::: approfondimento Dal gatto di Hubel e Wiesel alle buste della posta
+::: approfondimento Hubel, Wiesel e il neocognitron
 Intorno al $1960$ David Hubel e Torsten Wiesel scoprirono che nella corteccia visiva del gatto alcune cellule rispondono a un bordo con una certa inclinazione in un punto preciso, e altre allo stesso bordo in una zona più ampia. Nel $1980$ Kunihiko Fukushima costruì il *neocognitron*, una rete con le stesse due specie di unità. Nel $1989$ Yann LeCun e colleghi addestrarono con la retropropagazione una rete a pesi condivisi sui codici postali scritti a mano. Negli anni seguenti le sue discendenti lessero una parte importante degli assegni bancari americani.
 :::
 
@@ -101,7 +101,7 @@ gli stessi pesi $g$ in ogni posto. Tutto il comportamento di $A$ sta nella sua r
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un filtro contro uno strato denso
+::: esempio Parametri di uno strato convoluzionale e di uno denso
 Da un'immagine $32\times32$ a tre canali si vogliono $16$ mappe $32\times32$. Quanti pesi servono con uno strato denso e con filtri $3\times3$?
 
 **Denso.** Ingressi $3072$, uscite $16\,384$: $3073\cdot16\,384=50\,348\,032$.
@@ -111,7 +111,7 @@ Da un'immagine $32\times32$ a tre canali si vogliono $16$ mappe $32\times32$. Qu
 **La lettura.** Il rapporto supera centomila. E i $448$ pesi restano gli stessi se l'immagine raddoppia di lato.
 :::
 
-::: esempio Ancora dentro il foglio
+::: esempio Spostamenti ammessi in un'immagine
 Una cifra di otto quadretti per otto sta in un foglio di dodici. Quante posizioni sono possibili? Per insegnarle tutte a una rete densa, quanti esempi servono al posto di trecento?
 
 **Le posizioni.** $12-8+1=5$ per lato, $25$ in tutto.
@@ -121,7 +121,7 @@ Una cifra di otto quadretti per otto sta in un foglio di dodici. Quante posizion
 **La lettura.** I filtri danno gratis ciò che la rete densa compra con venticinque volte il lavoro. Con immagini di mille quadretti per lato il conto diventa impossibile.
 :::
 
-::: esempio Un peso, due posti
+::: esempio Derivata di un peso condiviso
 Il filtro $(w_1,w_2)$ scorre su $(1,3,2)$ e dà due uscite, che poi si sommano: $L=u_1+u_2$. Quanto vale $\tfrac{\partial L}{\partial w_1}$?
 
 **Le uscite.** $u_1=w_1+3w_2$ e $u_2=3w_1+2w_2$.
@@ -176,21 +176,21 @@ La prima colonna dice dove sta il segno, le altre quante volte lo trovano il neu
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che i filtri tollerino tutto
+::: errore Invarianze non garantite
 La condivisione protegge dagli spostamenti. Una cifra girata di trenta gradi, ingrandita o in negativo è un'immagine nuova: si impara mostrandola.
 :::
 
-::: errore Provare soltanto con immagini centrate
+::: errore Prova su sole immagini centrate
 Al centro le due reti del laboratorio si equivalgono, $191$ contro $189$. La differenza si vede solo cambiando le condizioni della prova. Una prova troppo simile all'addestramento nasconde ciò che la rete ha capito.
 :::
 
-::: errore Condividere quando il posto conta
+::: errore Condivisione con posizione informativa
 Su una carta geografica con il nord in alto, o in un modulo in cui ogni campo ha il suo riquadro, la posizione è informazione. Un massimo su tutta la mappa la cancella.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare i pesi condivisi [base]
+::: esercizio Parametri di uno strato condiviso [base]
 Uno strato riceve $32$ mappe $20\times20$ e ne produce $64$ con filtri $3\times3$ e cornice $1$. Quanti pesi ha? Quante volte si usa ogni peso di un filtro, per una immagine?
 >>> soluzione
 **I pesi.** $64\cdot(9\cdot32+1)=64\cdot289=18\,496$.
@@ -198,7 +198,7 @@ Uno strato riceve $32$ mappe $20\times20$ e ne produce $64$ con filtri $3\times3
 **Gli usi.** Uno per ogni posto della mappa: $20\cdot20=400$.
 :::
 
-::: esercizio Equivariante o invariante [base]
+::: esercizio Distinzione fra equivarianza e invarianza [base]
 Di ognuna di queste risposte di' se deve spostarsi con l'immagine, restare ferma, o altro: «c'è un gatto»; «il gatto è qui», con un riquadro; «quanti gatti ci sono»; «il gatto è nella metà sinistra».
 >>> soluzione
 **Ferme**: la prima e la terza. **Si sposta** il riquadro della seconda.
@@ -206,7 +206,7 @@ Di ognuna di queste risposte di' se deve spostarsi con l'immagine, restare ferma
 **L'ultima** cambia quando il gatto attraversa la metà: dipende dalla posizione assoluta, che i filtri con un massimo finale hanno dimenticato.
 :::
 
-::: esercizio Massimo, media, somma [medio]
+::: esercizio Riassunto per massimo, media e somma [medio]
 Una mappa $4\times4$ ha un solo valore $8$ e quindici zeri. Un'altra ha tutti i valori uguali a $1$. Quale riassunto le distingue meglio, il massimo o la media? E se la domanda fosse «quanta parte del campo è malata»?
 >>> soluzione
 **Il massimo.** $8$ contro $1$. **La media.** $0{,}5$ contro $1$: l'ordine si rovescia.
@@ -214,7 +214,7 @@ Una mappa $4\times4$ ha un solo valore $8$ e quindici zeri. Un'altra ha tutti i 
 **La scelta.** Il massimo risponde a «c'è, da qualche parte?». La media, o la somma, a «quanto ce n'è?»: per il campo malato serve la media.
 :::
 
-::: esercizio Il primo strato di due reti [medio]
+::: esercizio Primo strato denso e primo strato convoluzionale [medio]
 Le foto hanno lato $224$ e tre canali. Quanti pesi ha un solo neurone denso? Quanti $64$ filtri $7\times7$? Con un milione di foto, quanti esempi per peso si hanno nei due casi, se lo strato denso ha mille neuroni?
 >>> soluzione
 **Un neurone denso.** $224\cdot224\cdot3+1=150\,529$.
@@ -224,7 +224,7 @@ Le foto hanno lato $224$ e tre canali. Quanti pesi ha un solo neurone denso? Qua
 **Gli esempi.** Con mille neuroni i pesi sono $150$ milioni: meno di un centesimo di foto per peso. Con i filtri, più di cento foto per peso, ognuna usata in migliaia di posti.
 :::
 
-::: esercizio Il passo rompe la regola [avanzato]
+::: esercizio Passo maggiore di uno ed equivarianza [avanzato]
 Una riga di toni è filtrata con passo $2$. Mostra con un esempio che, spostando l'ingresso di uno, l'uscita **non** è quella di prima spostata. Per quali spostamenti la regola resta vera?
 >>> soluzione
 **L'esempio.** Filtro $(1)$, cioè copia, con passo $2$: di $(0,5,0,0,0,0)$ restano i posti $0,2,4$, tutti nulli. Spostando di uno, $(0,0,5,0,0,0)$ dà $(0,5,0)$.
@@ -236,21 +236,21 @@ Una riga di toni è filtrata con passo $2$. Mostra con un esempio che, spostando
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si condivide
+::: domanda Elemento comune a due uscite
 In uno strato a filtri che cosa hanno in comune due uscite della stessa mappa?
 ( ) I toni che guardano. | Guardano finestre diverse, che al più si sovrappongono.
 ( ) Il valore. | I valori dipendono da ciò che sta sotto la finestra, che cambia.
 (x) I pesi. | È lo stesso filtro, appoggiato in due posti.
 :::
 
-::: domanda Dove sta il merito
+::: domanda Origine della tolleranza agli spostamenti
 La rete del laboratorio riconosce le cifre spostate, che non ha mai visto. Da dove viene questa capacità?
 ( ) Dal numero più grande di pesi. | Ne ha di meno, $3346$ contro $3730$.
 (x) Dalla sua struttura. | Gli stessi pesi in ogni posto e un massimo finale: la posizione esce dal conto.
 ( ) Dai molti esempi. | Ne ha visti trecento, gli stessi della rete densa, tutti al centro.
 :::
 
-::: domanda Aumentare i dati con giudizio
+::: domanda Trasformazioni ammissibili dei dati
 Per riconoscere le cifre aggiungi alle immagini di addestramento le loro versioni riflesse allo specchio, con la stessa etichetta. È una buona idea?
 ( ) Sì: più dati aiutano sempre. | Aiutano se l'etichetta resta vera dopo la trasformazione.
 ( ) Sì, perché i filtri tollerano le riflessioni. | Tollerano gli spostamenti, le riflessioni no.

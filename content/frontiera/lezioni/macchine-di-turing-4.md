@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto può fare una tabella piccolissima
+::: problema Comportamento massimo di tabelle piccole
 Una tabella con due stati ha quattro righe. Partendo da un nastro vuoto, o la macchina si ferma presto, o gira per sempre: che cos'altro potrebbe fare? Nel $1962$ Tibor Radó propose una gara: fra tutte le macchine con $n$ stati che **si fermano**, qual è quella che lavora più a lungo? Con due stati la risposta è $6$ passi. Con tre, $21$. Con quattro, $107$. Con cinque ci sono voluti sessantadue anni per conoscerla. Che cosa rende così difficile una domanda su tabelle di dieci righe?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Con uno stato in più
+::: previsione Crescita dei valori del castoro operoso
 I record sono $6$, $21$, $107$ passi per due, tre e quattro stati. Quanti ne farà il campione a **cinque** stati?
 ( ) Circa $500$.
 ( ) Circa $5000$.
@@ -90,7 +90,7 @@ La regola $110$ è **universale**: scegliendo bene la riga di partenza può imit
 
 Lo dimostrò Matthew Cook alla fine degli anni Novanta. Un sistema universale si chiama **completo secondo Turing**. Lo sono i linguaggi di programmazione, le formule di un foglio elettronico, il gioco della vita di Conway, certi mazzi di un famoso gioco di carte, e perfino l'istruzione `mov` di un [processore](unit:istruzioni-e-assembly-1), da sola.
 
-::: approfondimento Una dimostrazione scritta in chat
+::: approfondimento Dimostrazione collaborativa di BB(5)
 Il problema dei cinque stati fu chiuso da una comunità nata su Internet nel $2022$, il Busy Beaver Challenge. Ne facevano parte studenti, programmatori, persone note soltanto con un soprannome, sparse in più continenti. Divisero le macchine in famiglie, scrissero programmi capaci di dimostrare che una macchina non si ferma, li controllarono a vicenda. Una sola resistette per mesi: la chiamarono Skelet $1$, e prima di ripetersi compie un numero di passi con decine di cifre. Nella primavera del $2024$ un membro che si firmava mxdys tradusse tutto in un linguaggio in cui ogni passaggio è verificato dal computer. È un esempio di ricerca fatta in un modo nuovo.
 :::
 
@@ -112,7 +112,7 @@ La ragione sta sempre nel terzo esito. Per conoscere $BB(n)$ bisognerebbe sapere
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un passo della regola 110
+::: esempio Passo della regola $110$
 Riga di partenza $\dots0\,0\,1\,0\,1\,1\,0\dots$, con zeri ai lati. Calcolare la riga seguente per le sette caselle mostrate.
 
 **Le terne.** $000,001,010,101,011,110,100$.
@@ -161,21 +161,21 @@ Dieci righe di tabella, e un nastro finale lungo più di dodicimila caselle. Con
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che regole semplici diano comportamenti semplici
+::: errore Semplicità delle regole e dei comportamenti
 La regola $110$ sta in otto risposte e sa calcolare tutto. Guardando le regole è difficile dire come andrà a finire, e spesso bisogna eseguirle.
 :::
 
-::: errore Confondere universale con comodo
+::: errore Universalità confusa con praticità
 Un sistema completo secondo Turing può, in teoria, fare qualunque calcolo. Programmare con la regola $110$ sarebbe un tormento, e lentissimo. La completezza parla di possibilità.
 :::
 
-::: errore Dire che BB(6) non esiste
+::: errore Esistenza confusa con calcolabilità
 Esiste ed è un numero preciso: il massimo di un insieme finito. Manca un **metodo** che dia $BB(n)$ per ogni $n$. Per un $n$ fissato la risposta è un numero, e potrebbe esserci una dimostrazione oppure no.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il campione a due stati [base]
+::: esercizio Castoro operoso a due stati [base]
 Esegui a mano: $A\sqcup:1\rightarrow B$, $A1:1\leftarrow B$, $B\sqcup:1\leftarrow A$, $B1:1\rightarrow H$, dal nastro vuoto. Quanti trattini lascia?
 >>> soluzione
 **I passi.** Chiamo $0$ la casella di partenza. $1$) scrive in $0$, va in $1$, $B$. $2$) scrive in $1$, va in $0$, $A$. $3$) legge $1$, va in $-1$, $B$. $4$) scrive in $-1$, va in $-2$, $A$. $5$) scrive in $-2$, va in $-1$, $B$. $6$) legge $1$, si ferma.
@@ -183,7 +183,7 @@ Esegui a mano: $A\sqcup:1\rightarrow B$, $A1:1\leftarrow B$, $B\sqcup:1\leftarro
 **Il risultato.** Quattro trattini, da $-2$ a $1$, in sei passi.
 :::
 
-::: esercizio Dal numero alla regola [base]
+::: esercizio Tabella della regola $90$ [base]
 Scrivi le otto risposte della regola $90$, e verifica che il nuovo valore è $1$ quando le due vicine sono diverse. La casella stessa conta?
 >>> soluzione
 **In binario.** $90=64+16+8+2=01011010$.
@@ -193,7 +193,7 @@ Scrivi le otto risposte della regola $90$, e verifica che il nuovo valore è $1$
 **La lettura.** Sono $1$ le terne con primo e terzo simbolo diversi, qualunque sia quello di mezzo: la somma delle vicine modulo $2$.
 :::
 
-::: esercizio Le automobili in coda [medio]
+::: esercizio Modello di traffico con la regola $184$ [medio]
 Nella regola $184$ un $1$ avanza a destra se davanti ha uno $0$, altrimenti resta fermo. Ricava le otto risposte e controlla che danno $184$. Il numero di $1$ cambia nel tempo?
 >>> soluzione
 **Casella accesa.** Resta accesa se davanti è occupato: $111\to1$, $011\to1$. Si spegne se davanti è libero: $110\to0$, $010\to0$.
@@ -203,7 +203,7 @@ Nella regola $184$ un $1$ avanza a destra se davanti ha uno $0$, altrimenti rest
 **Il numero.** Nell'ordine da $111$ a $000$: $10111000=128+32+16+8=184$. Le auto si spostano e basta: il loro numero resta lo stesso, purché nessuna esca dai bordi.
 :::
 
-::: esercizio Un castoro risolve l'arresto [medio]
+::: esercizio Castoro operoso e problema dell'arresto [medio]
 Supponi di conoscere il valore di $BB(n)$. Descrivi un procedimento che decide se una macchina con $n$ stati, partendo dal nastro vuoto, si ferma. Che cosa si potrebbe scoprire conoscendo $BB(27)$, sapendo che una macchina con $27$ stati cerca un controesempio alla congettura di Goldbach?
 >>> soluzione
 **Il procedimento.** Si esegue la macchina per $BB(n)$ passi. Se si è fermata, bene. Se lavora ancora, ha superato il massimo di quelle che si fermano: non si fermerà mai.
@@ -211,7 +211,7 @@ Supponi di conoscere il valore di $BB(n)$. Descrivi un procedimento che decide s
 **Goldbach.** La macchina si ferma se e solo se esiste un numero pari maggiore di $2$ che non è somma di due primi. Un conto finito, lungo $BB(27)$ passi, deciderebbe una congettura del $1742$. Il numero è però così grande che il conto resta un'idea.
 :::
 
-::: esercizio Contare con il triangolo [avanzato]
+::: esercizio Regola $90$ e triangolo di Sierpiński [avanzato]
 Partendo da una sola casella accesa con la regola $90$, dimostra che dopo $t=2^k$ passi ne restano accese esattamente due, a distanza $2^k$ dal centro. Suggerimento: rappresenta la riga con un polinomio in $x$ e $x^{-1}$, con coefficienti modulo $2$.
 >>> soluzione
 **La riga come polinomio.** La casella $i$ accesa corrisponde al termine $x^i$. Il nuovo valore è la somma delle vicine: un passo è la moltiplicazione per $x+x^{-1}$, modulo $2$.
@@ -223,21 +223,21 @@ Partendo da una sola casella accesa con la regola $90$, dimostra che dopo $t=2^k
 
 ## Hai capito? {#domande}
 
-::: domanda Perché il massimo esiste
+::: domanda Buona definizione del castoro operoso
 Come facciamo a sapere che $BB(100)$ è un numero ben definito?
 ( ) Perché tutte le macchine prima o poi si fermano. | Molte lavorano per sempre, e restano fuori dalla gara.
 ( ) Perché qualcuno lo ha calcolato. | Oltre $n=5$ nessun valore è noto.
 (x) Perché le macchine con cento stati sono in numero finito, e alcune si fermano. | Un insieme finito e non vuoto di numeri ha un massimo.
 :::
 
-::: domanda Che cosa vuol dire universale
+::: domanda Significato di universalità
 La regola $110$ è universale. Che cosa significa?
 ( ) Che produce tutti i disegni possibili da una sola casella. | Da una casella nasce un disegno solo.
 (x) Che con una riga di partenza adatta può imitare qualunque macchina di Turing. | Programma e dati si scrivono nella riga iniziale.
 ( ) Che compare in molti fenomeni naturali. | L'aggettivo riguarda il calcolo.
 :::
 
-::: domanda Il castoro e i programmi
+::: domanda Crescita non calcolabile
 Perché $BB$ supera, da un certo punto in poi, ogni funzione calcolabile?
 (x) Perché una macchina che calcola la funzione, con pochi stati in più, entra in gara e fa almeno quei passi. | È il montaggio usato nella dimostrazione.
 ( ) Perché le macchine con molti stati sono più veloci. | Si contano i passi, la velocità è estranea.

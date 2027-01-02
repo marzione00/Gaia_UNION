@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il concime che fa male
+::: problema Effetto apparente del concime
 In dieci parcelle si misurano concime e raccolto. La retta scende: più concime, meno raccolto. Il fornitore protesta. Guardando meglio, cinque parcelle stanno in un campo ricco, dove i contadini ne usano poco, e cinque in un campo povero, dove abbondano. Quanto rende davvero un chilo di concime?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Aggiungere il campo
+::: previsione Coefficiente a parità di campo
 Con la sola colonna del concime la pendenza è $-0{,}45$ quintali per chilo. Aggiungendo la colonna «campo povero», quanto diventa?
 ( ) Resta $-0{,}45$: il concime è lo stesso.
 ( ) Circa zero: tutto era dovuto al campo.
@@ -82,7 +82,7 @@ La distorsione sparisce in due casi: $z$ è ininfluente su $y$, oppure è scolle
 
 La tabella richiede di sapere come funziona il fenomeno. Nessun calcolo sui soli dati può riempirla.
 
-::: approfondimento Una nota a piè di pagina del 1899
+::: approfondimento Udny Yule e la povertà inglese
 Il primo grande uso della regressione con più variabili nelle scienze sociali è di George Udny Yule. Nel $1899$ studiò se in Inghilterra i sussidi dati fuori dagli ospizi facessero crescere il numero dei poveri assistiti, tenendo conto della popolazione e della quota di anziani. Trovò un effetto forte e lo scrisse con parole decise. In una nota aggiunse che, a rigore, dove aveva scritto «dovuto a» il lettore doveva intendere «associato a». È passato più di un secolo, le colonne sono diventate centinaia, e quella nota andrebbe ancora stampata sotto molte tabelle.
 :::
 
@@ -96,7 +96,7 @@ Il primo grande uso della regressione con più variabili nelle scienze sociali �
 
 ## Esempi svolti {#esempi}
 
-::: esempio La formula alla prova
+::: esempio Calcolo della distorsione di una pendenza
 Ricostruire la pendenza $-0{,}45$ della retta unica dai coefficienti $0{,}63$ e $-6{,}46$.
 
 **La retta di $g$ su $x$.** Le $x$ hanno media $5$ e $S_{xx}=60$. La somma dei prodotti con $g$ è $0+1+2+3+4=10$, quindi $d=\tfrac16$.
@@ -106,7 +106,7 @@ Ricostruire la pendenza $-0{,}45$ della retta unica dai coefficienti $0{,}63$ e 
 **La lettura.** Ogni chilo in più porta con sé, in media, un sesto di «campo povero». La retta unica somma l'effetto del chilo e quello del campo che lo accompagna.
 :::
 
-::: esempio Il controllo di troppo
+::: esempio Controllo per una variabile intermedia
 Si studia se correre fa dimagrire. Nel modello entrano i minuti di corsa e le calorie consumate in un giorno. Il coefficiente della corsa risulta quasi zero. La corsa è inutile?
 
 **Che cosa misura.** L'effetto di correre di più a parità di calorie consumate, cioè consumandone meno in altro modo.
@@ -152,21 +152,21 @@ L'ultimo numero di ogni riga è la somma dei residui al quadrato. Il campo la fa
 
 ## Gli errori tipici {#errori}
 
-::: errore «Abbiamo controllato per tutto»
+::: errore Controllo completo presunto
 Si controlla per ciò che si è misurato, e nella forma in cui lo si è messo. Una causa ignota, o misurata male, lascia passare parte della confusione.
 :::
 
-::: errore Confrontare coefficienti con unità diverse
+::: errore Confronto di coefficienti in unità diverse
 $0{,}63$ per chilo e $-6{,}46$ per campo misurano cose diverse. Per confrontarli si chiede di quanto cambia $y$ per una variazione realistica di ognuna.
 :::
 
-::: errore Eliminare una colonna perché ha p alto
+::: errore Variabile eliminata per il valore $p$
 Se due colonne si somigliano, entrambe possono avere errori enormi, e insieme essere indispensabili. Si guarda l'$F$ delle due insieme e che cosa significano.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere tre coefficienti [base]
+::: esercizio Interpretazione di tre coefficienti [base]
 Stipendio mensile $=1200+40\times$ anni di lavoro $+300\times$ diploma, con diploma $0$ o $1$. Quanto guadagna in media chi ha dieci anni e il diploma? Che cosa dice il $300$?
 >>> soluzione
 **La previsione.** $1200+400+300=1900$.
@@ -174,7 +174,7 @@ Stipendio mensile $=1200+40\times$ anni di lavoro $+300\times$ diploma, con dipl
 **Il $300$.** La differenza media fra chi ha il diploma e chi non lo ha, a parità di anni di lavoro. Nel modello è la stessa per ogni anzianità, perché manca l'interazione.
 :::
 
-::: esercizio Quattro stagioni [base]
+::: esercizio Variabili indicatrici per le stagioni [base]
 Quante colonne indicatrici servono per la stagione? Se l'inverno fa da riferimento, che cosa sono i coefficienti? Che cosa cambia scegliendo l'estate?
 >>> soluzione
 **Le colonne.** Tre.
@@ -184,7 +184,7 @@ Quante colonne indicatrici servono per la stagione? Se l'inverno fa da riferimen
 **Il riferimento.** Cambiano i numeri, restano uguali le previsioni e le differenze fra stagioni.
 :::
 
-::: esercizio Il segno della distorsione [medio]
+::: esercizio Segno di una distorsione [medio]
 Si stima l'effetto delle ore di studio sul voto ignorando la preparazione iniziale. Chi parte peggio studia di più, e la preparazione aiuta il voto. L'effetto trovato è troppo grande o troppo piccolo? E se studiasse di più chi parte meglio?
 >>> soluzione
 **I segni.** $b_2>0$ e $d<0$: il termine $b_2d$ è negativo, e l'effetto risulta troppo piccolo, forse negativo.
@@ -192,7 +192,7 @@ Si stima l'effetto delle ore di studio sul voto ignorando la preparazione inizia
 **L'altro caso.** $d>0$: l'effetto dello studio viene esagerato, perché si prende il merito della preparazione.
 :::
 
-::: esercizio Due righelli [medio]
+::: esercizio Collinearità [medio]
 Nel modello entrano la statura misurata al mattino e quella misurata alla sera, con correlazione $0{,}99$. Di quanto cresce l'errore standard di ognuna rispetto a colonne scollegate? Le previsioni peggiorano? Che cosa faresti?
 >>> soluzione
 **L'inflazione.** $\tfrac1{1-0{,}9801}\approx 50$: l'errore è circa $7$ volte più grande.
@@ -202,7 +202,7 @@ Nel modello entrano la statura misurata al mattino e quella misurata alla sera, 
 **Il rimedio.** Usare la media delle due misure, o una sola.
 :::
 
-::: esercizio Leggere un'interazione [avanzato]
+::: esercizio Termine di interazione [avanzato]
 $y=10+2x+3g+1{,}5\,gx$, con $g=1$ per i trattati. Trova la pendenza nei due gruppi, l'effetto del trattamento per $x=0$ e per $x=4$. Come va riscritta $x$ perché il coefficiente di $g$ sia l'effetto in $x=4$?
 >>> soluzione
 **Le pendenze.** $2$ nei controlli, $3{,}5$ nei trattati.
@@ -214,21 +214,21 @@ $y=10+2x+3g+1{,}5\,gx$, con $g=1$ per i trattati. Trova la pendenza nei due grup
 
 ## Hai capito? {#domande}
 
-::: domanda A parità di che cosa
+::: domanda Significato di un coefficiente condizionato
 In un modello con superficie e numero di stanze, il coefficiente delle stanze è negativo. Che cosa significa?
 ( ) Le case con più stanze costano meno. | In generale costano di più, perché sono più grandi.
 ( ) C'è un errore nei dati. | Il segno è del tutto plausibile, una volta letta la condizione.
 (x) A parità di superficie, dividere in più stanze abbassa il prezzo medio. | Il confronto è fra case ugualmente grandi.
 :::
 
-::: domanda Il potere del sorteggio
+::: domanda Assegnazione casuale e variabili di controllo
 In un esperimento il concime è assegnato per sorteggio. Serve ancora la colonna del campo?
 ( ) No, è vietato aggiungerla. | È lecito, se decisa prima, e spesso conviene.
 ( ) Sì, altrimenti la stima è distorta. | Il sorteggio rende concime e campo scollegati in media.
 (x) Per la correttezza no; per la precisione sì. | Toglie dai residui una parte grande della varietà.
 :::
 
-::: domanda Una colonna sospetta
+::: domanda Variabile successiva al trattamento
 Si studia se un corso migliora i voti finali. Quale colonna conviene lasciare fuori?
 ( ) L'età. | Può influire sul voto, e toglierla dai residui aiuta.
 (x) La fiducia in sé misurata dopo il corso. | È una conseguenza del corso: tenerla ferma nasconde una parte dell'effetto.

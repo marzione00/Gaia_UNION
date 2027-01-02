@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Chi si salvò dal Titanic
+::: problema Dati del Titanic
 Il registro del Titanic elenca $2201$ persone, con classe, sesso ed età. Se ne salvarono $711$. Puoi fare una domanda sola su ciascuna persona, e poi devi dire se si salvò. Quale domanda scegli?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Classe, sesso o età?
+::: previsione Scelta della prima suddivisione
 Sui dati del Titanic, quale domanda riduce di più il disordine fra salvi e morti?
 ( ) Era un bambino?
 ( ) Viaggiava in prima classe?
@@ -90,7 +90,7 @@ Con Gini e con l'entropia il guadagno è sempre $\ge0$, ed è zero soltanto se i
 
 **Che cosa succede dopo.** Fra le donne la domanda migliore diventa «terza classe?»: si salvarono $90$ su $196$ in terza e $254$ su $274$ altrove. Fra gli uomini è «un bambino?», con un guadagno minuscolo. Lo stesso dato vale molto o poco secondo il ramo in cui lo si chiede: un albero scopre da solo queste **interazioni**.
 
-::: approfondimento Un indice italiano, un metodo nato sulla scacchiera
+::: approfondimento Corrado Gini e l'indice di disordine
 Nel $1912$ Corrado Gini pubblicò *Variabilità e mutabilità*, un saggio su come misurare la diversità in un insieme di persone o di cose. Il suo nome è rimasto a due indici: uno descrive la disuguaglianza dei redditi, l'altro la mescolanza delle categorie, che usiamo qui. L'entropia entrò negli alberi con Ross Quinlan, alla fine degli anni settanta. Il suo programma ID3 doveva decidere se una posizione di un finale di scacchi, torre contro cavallo, fosse persa. Da una grande raccolta di posizioni ricavava un albero di domande che le classificava tutte.
 :::
 
@@ -112,7 +112,7 @@ Il guadagno cresce con la distanza fra le due quote, ed è frenato quando uno de
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il conto del Titanic
+::: esempio Guadagno di Gini per il sesso
 Con $711$ salvi su $2201$, calcola il guadagno di Gini di «era una donna?».
 
 **Le quote.** Donne: $q=\tfrac{344}{470}\approx 0{,}732$. Uomini: $r=\tfrac{367}{1731}\approx 0{,}212$. Peso delle donne: $a=\tfrac{470}{2201}\approx 0{,}2135$.
@@ -122,7 +122,7 @@ Con $711$ salvi su $2201$, calcola il guadagno di Gini di «era una donna?».
 **La lettura.** Rispondendo «si salvò» per le donne e «morì» per gli uomini si sbaglia $126+367=493$ volte, il $22{,}4\%$. Senza domande si sbagliava il $32{,}3\%$.
 :::
 
-::: esempio Perché contare gli errori è miope
+::: esempio Limite della quota di errori come criterio
 Ottanta casi, quaranta per classe. La domanda A dà gruppi $(30,10)$ e $(10,30)$. La domanda B dà $(20,40)$ e $(20,0)$. Quale preferiscono le tre misure?
 
 **Gli errori.** $20$ su $80$ in entrambi i casi: pareggio.
@@ -132,7 +132,7 @@ Ottanta casi, quaranta per classe. La domanda A dà gruppi $(30,10)$ e $(10,30)$
 **La lettura.** B ha già finito il lavoro su venti casi. Gini e l'entropia premiano i pezzi puri, la quota di errori li ignora: per questo si usa di rado per crescere, e spesso per potare.
 :::
 
-::: esempio I petali, soglia per soglia
+::: esempio Scelta della soglia sui petali
 Fra cinquanta *versicolor* e cinquanta *virginica*, la domanda «larghezza $\le1{,}75$?» dà $(49,5)$ e $(1,45)$; «lunghezza $\le4{,}75$?» dà $(44,1)$ e $(6,49)$. Quanto guadagnano, con Gini?
 
 **La prima.** $a=0{,}54$, $q=\tfrac{49}{54}$, $r=\tfrac1{46}$: $2\cdot0{,}54\cdot0{,}46\cdot0{,}8857^2\approx 0{,}390$.
@@ -179,21 +179,21 @@ Il programma rifà le prime due righe di un albero: una domanda per tutti, poi u
 
 ## Gli errori tipici {#errori}
 
-::: errore Premiare la colonna con mille valori
+::: errore Variabile con molti valori distinti
 Il numero di biglietto divide i passeggeri uno per uno: guadagno massimo e valore nullo per chiunque altro. Una misura con molti valori offre molte soglie, e fra tante una va bene per caso. Le colonne identificative si tolgono prima.
 :::
 
-::: errore Confrontare guadagni di nodi diversi
+::: errore Guadagni riferiti a nodi diversi
 $0{,}106$ fra le donne sembra più di $0{,}091$ fra tutti. Il primo riguarda $470$ persone su $2201$: sul totale pesa $0{,}106\cdot\tfrac{470}{2201}\approx 0{,}023$.
 :::
 
-::: errore Trattare un guadagno minuscolo come una scoperta
+::: errore Guadagno trascurabile creduto reale
 Con trenta casi una domanda a caso guadagna in media $\tfrac1{60\ln2}\approx 0{,}024$ bit, e la migliore di molte ben di più. Un guadagno va confrontato con ciò che farebbe la sorte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre gruppi [base]
+::: esercizio Gini, entropia ed errore di tre gruppi [base]
 Calcola Gini, entropia e quota di errori per i gruppi $(10,0)$, $(5,5)$, $(8,2)$.
 >>> soluzione
 **I primi due.** $0$, $0$, $0$. Poi $0{,}5$, $1$ bit, $0{,}5$.
@@ -201,7 +201,7 @@ Calcola Gini, entropia e quota di errori per i gruppi $(10,0)$, $(5,5)$, $(8,2)$
 **Il terzo.** $G=1-0{,}64-0{,}04=0{,}32$; $H=-0{,}8\log_20{,}8-0{,}2\log_20{,}2\approx 0{,}722$; $E=0{,}2$.
 :::
 
-::: esercizio La domanda migliore [base]
+::: esercizio Confronto fra due suddivisioni [base]
 Un gruppo $(20,20)$ si divide in $(18,6)$ e $(2,14)$, oppure in $(20,12)$ e $(0,8)$. Quale domanda guadagna di più, con Gini?
 >>> soluzione
 **La prima.** $a=0{,}6$, $q=0{,}75$, $r=0{,}125$: $2\cdot0{,}6\cdot0{,}4\cdot0{,}625^2=0{,}1875$.
@@ -209,7 +209,7 @@ Un gruppo $(20,20)$ si divide in $(18,6)$ e $(2,14)$, oppure in $(20,12)$ e $(0,
 **La seconda.** $a=0{,}8$, $q=0{,}625$, $r=0$: $2\cdot0{,}8\cdot0{,}2\cdot0{,}625^2=0{,}125$. Vince la prima.
 :::
 
-::: esercizio Dimostrare la formula breve [medio]
+::: esercizio Formula del guadagno con due classi [medio]
 Con due classi mostra che $G=2p(1-p)$, e che il guadagno è $2a(1-a)(q-r)^2$. Quando è massimo?
 >>> soluzione
 **Gini.** $1-p^2-(1-p)^2=2p-2p^2$.
@@ -219,7 +219,7 @@ Con due classi mostra che $G=2p(1-p)$, e che il guadagno è $2a(1-a)(q-r)^2$. Qu
 **Il massimo** è $\tfrac12$, con $a=\tfrac12$, $q=1$, $r=0$: due metà pure.
 :::
 
-::: esercizio Guadagno o fortuna? [medio]
+::: esercizio Significatività di un guadagno [medio]
 Con $100$ casi una domanda guadagna $0{,}03$ bit. È più di quanto farebbe la sorte, al livello del $5\%$? E con $1000$ casi? E se la domanda è la migliore fra venti domande indipendenti?
 >>> soluzione
 **Cento casi.** $2\cdot100\cdot\ln2\cdot0{,}03\approx 4{,}16$, contro la soglia $3{,}84$ di $\chi^2_1$: appena oltre.
@@ -229,7 +229,7 @@ Con $100$ casi una domanda guadagna $0{,}03$ bit. È più di quanto farebbe la s
 **La migliore di venti.** Con $100$ casi il valore $4{,}16$ ha probabilità $0{,}041$ per ciascuna; che almeno una lo superi, $1-0{,}959^{20}\approx 0{,}57$. Può benissimo essere fortuna.
 :::
 
-::: esercizio La scacchiera [avanzato]
+::: esercizio Interazione senza guadagno iniziale [avanzato]
 Quattro punti: $(0,0)$ e $(1,1)$ di classe A, $(0,1)$ e $(1,0)$ di classe B, con cento copie ciascuno. Quanto guadagna la prima domanda su $x$? E su $y$? E una seconda domanda, dopo la prima? Che cosa insegna sul fermarsi quando il guadagno è piccolo?
 >>> soluzione
 **La prima domanda.** Su $x$: ogni pezzo contiene cento A e cento B, come il gruppo intero. Guadagno zero. Lo stesso su $y$.
@@ -241,21 +241,21 @@ Quattro punti: $(0,0)$ e $(1,1)$ di classe A, $(0,1)$ e $(1,0)$ di classe B, con
 
 ## Hai capito? {#domande}
 
-::: domanda Un pezzo puro, piccolissimo
+::: domanda Guadagno di un gruppo piccolo
 Una domanda isola $3$ casi su $1000$, tutti della stessa classe. Il suo guadagno è alto?
 ( ) Sì, perché il pezzo è puro. | La purezza conta in proporzione ai casi che riguarda.
 (x) No: il pezzo pesa tre millesimi, e l'altro resta mescolato come prima. | Nella formula breve il fattore $a(1-a)$ vale circa $0{,}003$.
 ( ) Dipende dalla misura del disordine. | Gini ed entropia pesano entrambe i pezzi con il numero di casi.
 :::
 
-::: domanda Guadagno zero
+::: domanda Variabile con guadagno nullo alla radice
 Una misura ha guadagno zero alla radice. Puoi toglierla dai dati?
 ( ) Sì, se i dati sono molti. | Il numero dei dati rende più sicura la stima, e la scacchiera resta tale.
 ( ) Sì: se da sola tace, è inutile. | La scacchiera è il controesempio: ogni misura da sola tace, insieme dicono tutto.
 (x) No: può servire dopo un'altra domanda. | Il guadagno guarda un passo solo.
 :::
 
-::: domanda Che cosa dice l'albero del Titanic
+::: domanda Interpretazione della prima suddivisione
 La prima domanda dell'albero è il sesso. Che cosa si può concludere?
 ( ) Che su ogni nave accade lo stesso. | I dati vengono da un naufragio solo, con le sue regole e il suo tempo.
 (x) Che in quei dati il sesso è la singola informazione che più aiuta a prevedere la sorte. | È una frase su questa previsione, con queste colonne.

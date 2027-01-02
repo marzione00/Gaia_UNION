@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una posta che perde lettere
+::: problema Affidabilità su una rete inaffidabile
 La rete butta un pacchetto quando un nodo è pieno, senza avvisare nessuno. A volte ne consegna due nell'ordine sbagliato, a volte lo stesso due volte. Eppure un file da un gigabyte, settecentomila pacchetti, arriva intero, in ordine, senza un byte in più. Chi rimette insieme i pezzi, e come si accorge di ciò che **manca**?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanto si aspetta
+::: previsione Tempo di invio con conferme
 Un pacchetto impiega $3$ istanti ad arrivare, la conferma altri $3$. Se ne può spedire uno per istante. Aspettando ogni volta la conferma prima di spedire il seguente, quale parte del canale si usa?
 ( ) La metà.
 ( ) Un terzo.
@@ -77,7 +77,7 @@ Se trasmettere un pacchetto dura $1$ e il viaggio di andata e ritorno $R$, con f
 
 **La scadenza.** Troppo breve fa rispedire pacchetti sani, troppo lunga fa perdere tempo. TCP misura ogni andata e ritorno $r$, tiene una media mobile $m\leftarrow\tfrac78m+\tfrac18r$ e una dello scarto $s\leftarrow\tfrac34s+\tfrac14|r-m|$, e aspetta $m+4s$. Se scade, raddoppia l'attesa.
 
-::: approfondimento Due generali
+::: approfondimento Problema dei due generali
 Due eserciti alleati stanno su due colline, e il nemico in mezzo. Vincono soltanto se attaccano insieme. Comunicano con messaggeri che possono essere catturati. Il primo generale manda «domani all'alba». Attaccherà? Soltanto se sa che il messaggio è arrivato. Il secondo risponde «ricevuto». Ma il secondo attaccherà soltanto se sa che la **sua** risposta è arrivata, e serve una conferma della conferma, e così via. Si dimostra che nessun protocollo, per quanto lungo, dà a entrambi la certezza. È il motivo per cui una chiusura perfetta di un collegamento è impossibile, e per cui un acquisto in rete porta un numero d'ordine: se la risposta si perde si può chiedere di nuovo, e il negozio riconosce che è lo stesso acquisto.
 :::
 
@@ -89,7 +89,7 @@ Due eserciti alleati stanno su due colline, e il nemico in mezzo. Vincono soltan
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una finestra intercontinentale
+::: esempio Finestra per un collegamento intercontinentale
 Fra Europa e Stati Uniti l'andata e ritorno dura $90$ ms, su una linea da $1$ Gbit/s. Quanti dati sono in volo? Che velocità si ottiene con una finestra da $64$ KiB, il limite del TCP originale?
 
 **In volo.** $10^9\cdot0{,}09=9\cdot10^7$ bit, poco più di $11$ MB.
@@ -97,7 +97,7 @@ Fra Europa e Stati Uniti l'andata e ritorno dura $90$ ms, su una linea da $1$ Gb
 **Con $64$ KiB.** Una finestra per ogni andata e ritorno: $65\,536\cdot8/0{,}09\approx5{,}8$ Mbit/s. Lo $0{,}6\%$ della linea. Per questo il TCP ha aggiunto un fattore di scala, e oggi le finestre arrivano a un gigabyte.
 :::
 
-::: esempio Perché servono abbastanza numeri
+::: esempio Ambiguità dei numeri di sequenza
 I numeri di sequenza hanno $2$ bit: $0,1,2,3,0,1,\dots$ Con «si rimanda il mancante» si usa una finestra di $3$. Si spediscono $0,1,2$; arrivano tutti e tre; si perdono tutte e tre le conferme. Che cosa succede?
 
 **Chi riceve.** Ha avuto $0,1,2$ e aspetta $3,0,1$, dove $0$ e $1$ sono i pacchetti **nuovi**.
@@ -149,21 +149,21 @@ Il secondo numero della prima riga è zero: sommando i dati e il loro riassunto 
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che la scadenza significhi «perso»
+::: errore Scadenza interpretata come perdita certa
 Può essere in ritardo, può essersi persa la conferma. Chi manda rispedisce comunque, e chi riceve deve saper riconoscere i doppioni. Un'operazione come «addebita dieci euro» va resa ripetibile con un numero che la identifichi.
 :::
 
-::: errore Aumentare la velocità della linea e lasciare la finestra
+::: errore Velocità aumentata con finestra invariata
 Se la finestra è il limite, una linea dieci volte più veloce trasferisce il file nello stesso tempo. Prima si confronta la finestra con i dati in volo.
 :::
 
-::: errore Pretendere la certezza anche quando è inutile
+::: errore Affidabilità richiesta a una telefonata
 In una telefonata una parola arrivata con mezzo secondo di ritardo è peggio di una parola mancata. Voce, giochi e video in diretta usano spesso UDP, che spedisce e basta, e coprono i buchi in altro modo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Riempire il canale [base]
+::: esercizio Dimensione della finestra e uso della linea [base]
 Un pacchetto da $1500$ byte su una linea da $100$ Mbit/s, con andata e ritorno di $24$ ms. Quale quota del canale si usa con un pacchetto alla volta? Quale finestra lo riempie?
 >>> soluzione
 **Il tempo di un pacchetto.** $12\,000/10^8=0{,}12$ ms. In queste unità $R=24/0{,}12=200$.
@@ -173,7 +173,7 @@ Un pacchetto da $1500$ byte su una linea da $100$ Mbit/s, con andata e ritorno d
 **La finestra.** $201$ pacchetti, circa $300$ kB.
 :::
 
-::: esercizio Leggere le conferme [base]
+::: esercizio Interpretazione delle conferme cumulative [base]
 Chi riceve conferma «ho tutto fino a». Arrivano nell'ordine $0,1,3,4,2,5$. Quali conferme spedisce se conserva quelli fuori posto? E se li butta?
 >>> soluzione
 **Se li conserva.** $0,1,1,1,4,5$: con l'arrivo del $2$ il buco si chiude e la conferma salta a $4$.
@@ -181,7 +181,7 @@ Chi riceve conferma «ho tutto fino a». Arrivano nell'ordine $0,1,3,4,2,5$. Qua
 **Se li butta.** $0,1,1,1,2,2$: $3$, $4$ e $5$ andranno rispediti.
 :::
 
-::: esercizio Uno alla volta, con le perdite [medio]
+::: esercizio Numero medio di invii con perdite [medio]
 Con un pacchetto alla volta ogni tentativo riesce con probabilità $q$, contando andata e ritorno, e dura $1+R$ se la scadenza è scelta bene. Quanti tentativi servono in media? Quale quota del canale si usa? Calcola per $R=6$ e una perdita del $10\%$ in ciascun verso.
 >>> soluzione
 **I tentativi.** È una legge geometrica: in media $\tfrac1q$.
@@ -191,7 +191,7 @@ Con un pacchetto alla volta ogni tentativo riesce con probabilità $q$, contando
 **I numeri.** $q=0{,}9\cdot0{,}9=0{,}81$, e $0{,}81/7\approx11{,}6\%$.
 :::
 
-::: esercizio Che cosa sfugge al controllo [medio]
+::: esercizio Limiti della somma di controllo [medio]
 La somma di controllo aggiunge parole di $16$ bit. Trova due guasti che lascia passare. Perché il controllo della busta di collegamento, calcolato con una divisione fra polinomi, è più severo? Perché si tengono entrambi?
 >>> soluzione
 **I guasti invisibili.** Scambiare due parole: la somma non dipende dall'ordine. Oppure aumentare di uno una parola e diminuire di uno un'altra.
@@ -201,7 +201,7 @@ La somma di controllo aggiunge parole di $16$ bit. Trova due guasti che lascia p
 **Tutti e due.** Quello di collegamento protegge un tratto alla volta. Un dato rovinato **dentro** un router, fra un tratto e l'altro, lo scopre soltanto il controllo da un estremo all'altro.
 :::
 
-::: esercizio La metà dei numeri [avanzato]
+::: esercizio Finestra massima nella ripetizione selettiva [avanzato]
 Con «si rimanda il mancante» e numeri di sequenza da $0$ a $N-1$, dimostra che la finestra $W\le N/2$ basta a evitare ogni confusione, e che $W=\lfloor N/2\rfloor+1$ può fallire.
 >>> soluzione
 **Chi può essere in volo.** Sia $b$ il primo pacchetto che il destinatario aspetta ancora. Ha confermato tutti i precedenti, e chi manda può ignorarlo: la sua finestra comincia fra $b-W$ e $b$. I pacchetti in volo stanno quindi fra $b-W$ e $b+W-1$.
@@ -213,21 +213,21 @@ Con «si rimanda il mancante» e numeri di sequenza da $0$ a $N-1$, dimostra che
 
 ## Hai capito? {#domande}
 
-::: domanda Un doppione
+::: domanda Riconoscimento dei duplicati
 Un pacchetto arriva, la sua conferma si perde, la scadenza passa. Che cosa succede subito dopo?
 ( ) Nulla: chi manda sa che il pacchetto è arrivato. | Dal suo punto di vista le due perdite sono identiche.
 ( ) Chi riceve rispedisce la conferma da solo. | Risponde soltanto quando arriva qualcosa.
 (x) Il pacchetto viene rispedito, e chi riceve riconosce dal numero che lo ha già. | Lo butta e conferma di nuovo.
 :::
 
-::: domanda Una finestra troppo piccola
+::: domanda Limite imposto dalla finestra
 Una linea ha $10$ MB di dati in volo e la finestra è di $1$ MB. Che cosa limita la velocità?
 ( ) La linea, che è piena. | È occupata per un decimo.
 ( ) Le perdite. | Anche senza perdite si aspetterebbe nove decimi del tempo.
 (x) L'attesa delle conferme. | Si spedisce una finestra e si resta fermi fino alla prima risposta.
 :::
 
-::: domanda Una linea ottima
+::: domanda Scelta della strategia di rinvio
 Su una linea quasi priva di perdite conviene «si rimanda tutto da lì» o «si rimanda il mancante»?
 (x) Sono quasi equivalenti, e il primo è più semplice. | Chi riceve può fare a meno di conservare i pezzi fuori posto.
 ( ) Il primo, perché usa finestre più grandi. | La grandezza della finestra si sceglie a parte.

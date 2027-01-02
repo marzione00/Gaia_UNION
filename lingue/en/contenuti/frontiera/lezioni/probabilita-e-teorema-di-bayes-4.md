@@ -82,7 +82,7 @@ If hiding a good message costs $c$ times as much as letting an unwanted one thro
 | surgery | disease | symptoms, tests | depends on the disease and the treatment |
 | courtroom | guilt | evidence, witnesses | convicting an innocent person |
 
-::: approfondimento Sally Clark case
+::: approfondimento Statistical error in an English trial
 In England, at the end of the 1990s, a mother lost two children in the cot and was accused of having killed them. An expert told the jury that the probability of two natural deaths was one in $73$ million: he had squared the estimate of one in $8543$ valid for a single case. The errors were two. The two deaths could have a common family cause, so the square was illegitimate. Moreover that number was the probability of the fact if the accused was innocent, and it was heard as the probability that she was innocent. A double murder is extremely rare too, and the comparison had to be made between the two rarities. The Royal Statistical Society protested publicly in 2001; the conviction was quashed in 2003.
 :::
 

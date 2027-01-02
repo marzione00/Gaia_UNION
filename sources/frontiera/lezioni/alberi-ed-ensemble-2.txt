@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Chi si salvò dal Titanic ¦ Who survived the Titanic
+::: problema Dati del Titanic ¦ Titanic data
 Il registro del Titanic elenca $2201$ persone, con classe, sesso ed età. Se ne salvarono $711$. Puoi fare una domanda sola su ciascuna persona, e poi devi dire se si salvò. Quale domanda scegli?
 @ The register of the Titanic lists $2201$ people, with class, sex and age. $711$ survived. You may ask a single question about each person, and then you must say whether they survived. Which question do you choose?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ With few data even a useless question, by chance, orders a little.
 
 # esperimento
-::: previsione Classe, sesso o età? ¦ Class, sex or age?
+::: previsione Scelta della prima suddivisione ¦ Choice of the first split
 Sui dati del Titanic, quale domanda riduce di più il disordine fra salvi e morti?
 @ On the Titanic data, which question reduces the disorder between survivors and victims most?
 ( ) Era un bambino?
@@ -99,7 +99,7 @@ Con Gini e con l'entropia il guadagno è sempre $\ge0$, ed è zero soltanto se i
 @ | a child? | $0.0042$ | $0.006$ |
 **Che cosa succede dopo.** Fra le donne la domanda migliore diventa «terza classe?»: si salvarono $90$ su $196$ in terza e $254$ su $274$ altrove. Fra gli uomini è «un bambino?», con un guadagno minuscolo. Lo stesso dato vale molto o poco secondo il ramo in cui lo si chiede: un albero scopre da solo queste **interazioni**.
 @ **What happens next.** Among women the best question becomes “third class?”: $90$ out of $196$ survived in third and $254$ out of $274$ elsewhere. Among men it is “a child?”, with a tiny gain. The same datum is worth much or little depending on the branch in which we ask for it: a tree discovers these **interactions** by itself.
-::: approfondimento Un indice italiano, un metodo nato sulla scacchiera ¦ An Italian index, a method born on the chessboard
+::: approfondimento Corrado Gini e l'indice di disordine ¦ Corrado Gini and the impurity index
 Nel $1912$ Corrado Gini pubblicò *Variabilità e mutabilità*, un saggio su come misurare la diversità in un insieme di persone o di cose. Il suo nome è rimasto a due indici: uno descrive la disuguaglianza dei redditi, l'altro la mescolanza delle categorie, che usiamo qui. L'entropia entrò negli alberi con Ross Quinlan, alla fine degli anni settanta. Il suo programma ID3 doveva decidere se una posizione di un finale di scacchi, torre contro cavallo, fosse persa. Da una grande raccolta di posizioni ricavava un albero di domande che le classificava tutte.
 @ In $1912$ Corrado Gini published *Variabilità e mutabilità*, an essay on how to measure diversity in a set of people or things. His name has stayed with two indices: one describes the inequality of incomes, the other the mixture of categories, which we use here. Entropy entered trees with Ross Quinlan, at the end of the seventies. His program ID3 had to decide whether a position in a chess endgame, rook against knight, was lost. From a large collection of positions it derived a tree of questions that classified them all.
 :::
@@ -119,7 +119,7 @@ Il guadagno cresce con la distanza fra le due quote, ed è frenato quando uno de
 @ **How much chance gains.** If the question is useless, $2n\ln2\cdot\Delta_H$ follows approximately a $\chi^2$ law with one degree of freedom, and is worth $1$ on average. With $n$ cases a random question gains about $\tfrac1{2n\ln2}$ bits. $\square$
 
 # esempi
-::: esempio Il conto del Titanic ¦ The Titanic calculation
+::: esempio Guadagno di Gini per il sesso ¦ Gini gain for sex
 Con $711$ salvi su $2201$, calcola il guadagno di Gini di «era una donna?».
 @ With $711$ survivors out of $2201$, calculate the Gini gain of “was it a woman?”.
 **Le quote.** Donne: $q=\tfrac{344}{470}\approx 0{,}732$. Uomini: $r=\tfrac{367}{1731}\approx 0{,}212$. Peso delle donne: $a=\tfrac{470}{2201}\approx 0{,}2135$.
@@ -129,7 +129,7 @@ Con $711$ salvi su $2201$, calcola il guadagno di Gini di «era una donna?».
 **La lettura.** Rispondendo «si salvò» per le donne e «morì» per gli uomini si sbaglia $126+367=493$ volte, il $22{,}4\%$. Senza domande si sbagliava il $32{,}3\%$.
 @ **The reading.** Answering “survived” for women and “died” for men we are wrong $126+367=493$ times, $22.4\%$. Without questions we were wrong $32.3\%$ of the time.
 :::
-::: esempio Perché contare gli errori è miope ¦ Why counting errors is short-sighted
+::: esempio Limite della quota di errori come criterio ¦ Limit of the error rate as a criterion
 Ottanta casi, quaranta per classe. La domanda A dà gruppi $(30,10)$ e $(10,30)$. La domanda B dà $(20,40)$ e $(20,0)$. Quale preferiscono le tre misure?
 @ Eighty cases, forty per class. Question A gives groups $(30,10)$ and $(10,30)$. Question B gives $(20,40)$ and $(20,0)$. Which do the three measures prefer?
 **Gli errori.** $20$ su $80$ in entrambi i casi: pareggio.
@@ -139,7 +139,7 @@ Ottanta casi, quaranta per classe. La domanda A dà gruppi $(30,10)$ e $(10,30)$
 **La lettura.** B ha già finito il lavoro su venti casi. Gini e l'entropia premiano i pezzi puri, la quota di errori li ignora: per questo si usa di rado per crescere, e spesso per potare.
 @ **The reading.** B has already finished the job on twenty cases. Gini and entropy reward pure pieces, the share of errors ignores them: this is why it is rarely used for growing, and often for pruning.
 :::
-::: esempio I petali, soglia per soglia ¦ The petals, threshold by threshold
+::: esempio Scelta della soglia sui petali ¦ Choice of the threshold on the petals
 Fra cinquanta *versicolor* e cinquanta *virginica*, la domanda «larghezza $\le1{,}75$?» dà $(49,5)$ e $(1,45)$; «lunghezza $\le4{,}75$?» dà $(44,1)$ e $(6,49)$. Quanto guadagnano, con Gini?
 @ Among fifty *versicolor* and fifty *virginica*, the question “width $\le1.75$?” gives $(49,5)$ and $(1,45)$; “length $\le4.75$?” gives $(44,1)$ and $(6,49)$. How much do they gain, with Gini?
 **La prima.** $a=0{,}54$, $q=\tfrac{49}{54}$, $r=\tfrac1{46}$: $2\cdot0{,}54\cdot0{,}46\cdot0{,}8857^2\approx 0{,}390$.
@@ -185,21 +185,21 @@ Il programma rifà le prime due righe di un albero: una domanda per tutti, poi u
 @ The program redoes the first two rows of a tree: one question for everyone, then one for every branch. By repeating we would have the whole tree.
 
 # errori
-::: errore Premiare la colonna con mille valori ¦ Rewarding the column with a thousand values
+::: errore Variabile con molti valori distinti ¦ Variable with many distinct values
 Il numero di biglietto divide i passeggeri uno per uno: guadagno massimo e valore nullo per chiunque altro. Una misura con molti valori offre molte soglie, e fra tante una va bene per caso. Le colonne identificative si tolgono prima.
 @ The ticket number divides the passengers one by one: highest gain and no value for anyone else. A measurement with many values offers many thresholds, and among many one works by chance. Identifying columns are removed first.
 :::
-::: errore Confrontare guadagni di nodi diversi ¦ Comparing gains from different nodes
+::: errore Guadagni riferiti a nodi diversi ¦ Gains referred to different nodes
 $0{,}106$ fra le donne sembra più di $0{,}091$ fra tutti. Il primo riguarda $470$ persone su $2201$: sul totale pesa $0{,}106\cdot\tfrac{470}{2201}\approx 0{,}023$.
 @ $0.106$ among women looks like more than $0.091$ among everyone. The first concerns $470$ people out of $2201$: on the total it weighs $0.106\cdot\tfrac{470}{2201}\approx 0.023$.
 :::
-::: errore Trattare un guadagno minuscolo come una scoperta ¦ Treating a tiny gain as a discovery
+::: errore Guadagno trascurabile creduto reale ¦ Negligible gain believed real
 Con trenta casi una domanda a caso guadagna in media $\tfrac1{60\ln2}\approx 0{,}024$ bit, e la migliore di molte ben di più. Un guadagno va confrontato con ciò che farebbe la sorte.
 @ With thirty cases a random question gains on average $\tfrac1{60\ln2}\approx 0.024$ bits, and the best of many a good deal more. A gain must be compared with what chance would do.
 :::
 
 # esercizi
-::: esercizio Tre gruppi ¦ Three groups [base]
+::: esercizio Gini, entropia ed errore di tre gruppi ¦ Gini, entropy and error of three groups [base]
 Calcola Gini, entropia e quota di errori per i gruppi $(10,0)$, $(5,5)$, $(8,2)$.
 @ Calculate Gini, entropy and share of errors for the groups $(10,0)$, $(5,5)$, $(8,2)$.
 >>> soluzione
@@ -209,7 +209,7 @@ Calcola Gini, entropia e quota di errori per i gruppi $(10,0)$, $(5,5)$, $(8,2)$
 **Il terzo.** $G=1-0{,}64-0{,}04=0{,}32$; $H=-0{,}8\log_20{,}8-0{,}2\log_20{,}2\approx 0{,}722$; $E=0{,}2$.
 @ **The third.** $G=1-0.64-0.04=0.32$; $H=-0.8\log_20.8-0.2\log_20.2\approx 0.722$; $E=0.2$.
 :::
-::: esercizio La domanda migliore ¦ The better question [base]
+::: esercizio Confronto fra due suddivisioni ¦ Comparison of two splits [base]
 Un gruppo $(20,20)$ si divide in $(18,6)$ e $(2,14)$, oppure in $(20,12)$ e $(0,8)$. Quale domanda guadagna di più, con Gini?
 @ A group $(20,20)$ is divided into $(18,6)$ and $(2,14)$, or into $(20,12)$ and $(0,8)$. Which question gains more, with Gini?
 >>> soluzione
@@ -219,7 +219,7 @@ Un gruppo $(20,20)$ si divide in $(18,6)$ e $(2,14)$, oppure in $(20,12)$ e $(0,
 **La seconda.** $a=0{,}8$, $q=0{,}625$, $r=0$: $2\cdot0{,}8\cdot0{,}2\cdot0{,}625^2=0{,}125$. Vince la prima.
 @ **The second.** $a=0.8$, $q=0.625$, $r=0$: $2\cdot0.8\cdot0.2\cdot0.625^2=0.125$. The first wins.
 :::
-::: esercizio Dimostrare la formula breve ¦ Proving the short formula [medio]
+::: esercizio Formula del guadagno con due classi ¦ Gain formula with two classes [medio]
 Con due classi mostra che $G=2p(1-p)$, e che il guadagno è $2a(1-a)(q-r)^2$. Quando è massimo?
 @ With two classes show that $G=2p(1-p)$, and that the gain is $2a(1-a)(q-r)^2$. When is it largest?
 >>> soluzione
@@ -232,7 +232,7 @@ Con due classi mostra che $G=2p(1-p)$, e che il guadagno è $2a(1-a)(q-r)^2$. Qu
 **Il massimo** è $\tfrac12$, con $a=\tfrac12$, $q=1$, $r=0$: due metà pure.
 @ **The largest value** is $\tfrac12$, with $a=\tfrac12$, $q=1$, $r=0$: two pure halves.
 :::
-::: esercizio Guadagno o fortuna? ¦ Gain or luck? [medio]
+::: esercizio Significatività di un guadagno ¦ Significance of a gain [medio]
 Con $100$ casi una domanda guadagna $0{,}03$ bit. È più di quanto farebbe la sorte, al livello del $5\%$? E con $1000$ casi? E se la domanda è la migliore fra venti domande indipendenti?
 @ With $100$ cases a question gains $0.03$ bits. Is it more than chance would do, at the $5\%$ level? And with $1000$ cases? And if the question is the best of twenty independent ones?
 >>> soluzione
@@ -245,7 +245,7 @@ Con $100$ casi una domanda guadagna $0{,}03$ bit. È più di quanto farebbe la s
 **La migliore di venti.** Con $100$ casi il valore $4{,}16$ ha probabilità $0{,}041$ per ciascuna; che almeno una lo superi, $1-0{,}959^{20}\approx 0{,}57$. Può benissimo essere fortuna.
 @ **The best of twenty.** With $100$ cases the value $4.16$ has probability $0.041$ for each; that at least one exceeds it, $1-0.959^{20}\approx 0.57$. It may well be luck.
 :::
-::: esercizio La scacchiera ¦ The chessboard [avanzato]
+::: esercizio Interazione senza guadagno iniziale ¦ Interaction without initial gain [avanzato]
 Quattro punti: $(0,0)$ e $(1,1)$ di classe A, $(0,1)$ e $(1,0)$ di classe B, con cento copie ciascuno. Quanto guadagna la prima domanda su $x$? E su $y$? E una seconda domanda, dopo la prima? Che cosa insegna sul fermarsi quando il guadagno è piccolo?
 @ Four points: $(0,0)$ and $(1,1)$ of class A, $(0,1)$ and $(1,0)$ of class B, with a hundred copies each. How much does the first question on $x$ gain? And on $y$? And a second question, after the first? What does it teach about stopping when the gain is small?
 >>> soluzione
@@ -260,7 +260,7 @@ Quattro punti: $(0,0)$ e $(1,1)$ di classe A, $(0,1)$ e $(1,0)$ di classe B, con
 :::
 
 # domande
-::: domanda Un pezzo puro, piccolissimo ¦ A pure, very small piece
+::: domanda Guadagno di un gruppo piccolo ¦ Gain of a small group
 Una domanda isola $3$ casi su $1000$, tutti della stessa classe. Il suo guadagno è alto?
 @ A question isolates $3$ cases out of $1000$, all of the same class. Is its gain high?
 ( ) Sì, perché il pezzo è puro. | La purezza conta in proporzione ai casi che riguarda.
@@ -270,7 +270,7 @@ Una domanda isola $3$ casi su $1000$, tutti della stessa classe. Il suo guadagno
 ( ) Dipende dalla misura del disordine. | Gini ed entropia pesano entrambe i pezzi con il numero di casi.
 @ It depends on the measure of disorder. | Gini and entropy both weight the pieces by the number of cases.
 :::
-::: domanda Guadagno zero ¦ Zero gain
+::: domanda Variabile con guadagno nullo alla radice ¦ Variable with zero gain at the root
 Una misura ha guadagno zero alla radice. Puoi toglierla dai dati?
 @ A measurement has zero gain at the root. Can you remove it from the data?
 ( ) Sì, se i dati sono molti. | Il numero dei dati rende più sicura la stima, e la scacchiera resta tale.
@@ -280,7 +280,7 @@ Una misura ha guadagno zero alla radice. Puoi toglierla dai dati?
 (x) No: può servire dopo un'altra domanda. | Il guadagno guarda un passo solo.
 @ No: it may be useful after another question. | The gain looks one step ahead only.
 :::
-::: domanda Che cosa dice l'albero del Titanic ¦ What the tree of the Titanic says
+::: domanda Interpretazione della prima suddivisione ¦ Interpretation of the first split
 La prima domanda dell'albero è il sesso. Che cosa si può concludere?
 @ The first question of the tree is sex. What can we conclude?
 ( ) Che su ogni nave accade lo stesso. | I dati vengono da un naufragio solo, con le sue regole e il suo tempo.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A hundred programs, eight cooks
+::: problema Processes and computing units
 On your phone at this moment there are hundreds of programs running: the music, the messages, the clock, the notifications. The units that execute instructions are eight. The music goes on without a hitch while you scroll through the photographs. Who works at every instant, who waits, and who decides?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How long the wait is
+::: previsione Order of the jobs and mean waiting time
 Three jobs arrive together and last $10$, $2$ and $2$ seconds. Served in this order, the waits before starting are $0$, $10$ and $12$: on average $7.3$. What is the average if we start with the shortest?
 ( ) Still $7.3$: the total work is the same.
 ( ) $4$
@@ -86,7 +86,7 @@ A short turn makes the machine responsive and wastes a part of it, a long turn d
 
 Real systems mix the ideas. A process that often stops to wait for a key or a file is almost certainly talking to a person, and is favoured. One that always uses up its whole turn is calculating, and receives rarer and longer turns. It is a way of guessing the future from the past, as the cache does.
 
-::: approfondimento The robot that kept restarting on Mars
+::: approfondimento Priority inversion on Mars Pathfinder
 In July 1997 the Mars Pathfinder probe began to restart by itself, a few days after landing. On board a very important process and one of little importance took turns using the same area of data, closed by a lock. At times the second took the lock, and before giving it back was overtaken by long processes of medium importance. The most important was waiting for the lock, the lock was waiting for the last, the last was waiting for the medium ones: the order of priorities had been turned **upside down**. A watchdog saw the important process stopped for too long and restarted everything. The remedy was already provided by the system, and it was enough to switch it on from Earth: whoever holds a lock inherits the priority of the most important among those waiting for it.
 :::
 
@@ -98,7 +98,7 @@ In July 1997 the Mars Pathfinder probe began to restart by itself, a few days af
 
 ## Worked examples {#esempi}
 
-::: esempio Reading a timeline
+::: esempio Timeline of scheduling policies
 $A$ arrives at $0$ with $5$ seconds of work, $B$ at $1$ with $3$, $C$ at $2$ with $1$. Find the mean waiting time serving in order of arrival and serving whoever has least left.
 
 **In order of arrival.** $A$ from $0$ to $5$, $B$ from $5$ to $8$, $C$ from $8$ to $9$. Waits $0$, $4$, $6$: mean $3.3$.
@@ -108,7 +108,7 @@ $A$ arrives at $0$ with $5$ seconds of work, $B$ at $1$ with $3$, $C$ at $2$ wit
 **The waits.** $A$: $9-0-5=4$. $B$: $5-1-3=1$. $C$: $3-2-1=0$. Mean $1.7$, half.
 :::
 
-::: esempio Choosing the length of a turn
+::: esempio Choice of the time slice
 Fifty processes are ready and a switch costs $5$ microseconds. We want each to receive the processor within a tenth of a second, and less than $1\%$ to be lost. Which turns are suitable?
 
 **Responsiveness.** $49(q+c)\le0.1$ s gives $q+c\le2.04$ ms, hence $q\le2.03$ ms.
@@ -171,21 +171,21 @@ The three timelines are those of the figure, with one second per letter. The las
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the programs really all run together
+::: errore Apparent simultaneity of programs
 With eight units at most eight processes advance at the same instant. The others wait. Most of them wait for an event and leave the processor free: this is why so few are enough.
 :::
 
-::: errore Always rewarding the short ones
+::: errore Starvation of long jobs
 If short jobs keep arriving, a long one can wait for ever. The phenomenon is called **starvation**. Systems avoid it by raising the priority of whoever has been waiting for a long time.
 :::
 
-::: errore Shortening the turn to go faster
+::: errore Short time slices and overall speed
 Short turns make the machine more responsive, and the total work increases, because the switches increase. A long calculation ends sooner if it is rarely interrupted.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two orders compared [base]
+::: esercizio Mean waiting time with two orderings [base]
 Four jobs arrive together and last $6$, $3$, $8$, $1$. Calculate the mean waiting time in the given order and in the best one.
 >>> soluzione
 **In the given order.** $0,6,9,17$: mean $8$.
@@ -193,7 +193,7 @@ Four jobs arrive together and last $6$, $3$, $8$, $1$. Calculate the mean waitin
 **In the best order.** $1,3,6,8$: waits $0,1,4,10$, mean $3.75$.
 :::
 
-::: esercizio How much is lost [base]
+::: esercizio Relative cost of a context switch [base]
 A context switch costs $4$ microseconds. What share of the time is lost with turns of $1$ ms? And with turns of $20$ microseconds?
 >>> soluzione
 **One millisecond.** $\tfrac4{1004}\approx0.4\%$.
@@ -201,7 +201,7 @@ A context switch costs $4$ microseconds. What share of the time is lost with tur
 **Twenty microseconds.** $\tfrac4{24}\approx17\%$: a sixth of the machine.
 :::
 
-::: esercizio Drawing the turns [medio]
+::: esercizio Simulation of round-robin scheduling [medio]
 With turns of $2$, draw the timeline of $A$, $B$, $C$ of the example: arrivals $0,1,2$, durations $5,3,1$. If a process arrives at the same instant in which another ends its turn, the newcomer joins the queue first. What are the mean waiting and response times?
 >>> soluzione
 **The line.** $A$ from $0$ to $2$. In the queue there are $B$ and $C$, then $A$. $B$ from $2$ to $4$, $C$ from $4$ to $5$, $A$ from $5$ to $7$, $B$ from $7$ to $8$, $A$ from $8$ to $9$.
@@ -211,7 +211,7 @@ With turns of $2$, draw the timeline of $A$, $B$, $C$ of the example: arrivals $
 **The responses.** $0$, $1$, $2$: mean $1$. In order of arrival the mean response was $3.3$.
 :::
 
-::: esercizio Keeping the processor busy [medio]
+::: esercizio Degree of multiprogramming [medio]
 A process spends $80\%$ of its time waiting for the disk. What share of the processor stays unused if it is alone in memory? And with four equal and independent processes, if the disk serves them all without a queue? How many are needed to keep the processor busy at least $90\%$?
 >>> soluzione
 **One.** $80\%$ stays unused.
@@ -221,7 +221,7 @@ A process spends $80\%$ of its time waiting for the disk. What share of the proc
 **How many.** $0.8^n\le0.1$ gives $n\ge\ln10/\ln1.25\approx10.3$: eleven. This is why many programs are kept in memory together.
 :::
 
-::: esercizio With different weights [avanzato]
+::: esercizio Smith's rule [avanzato]
 Every job is given an importance $w_i>0$, and we want to minimise the sum $\sum w_if_i$, where $f_i$ is the instant in which it ends. The jobs arrive together and have durations $d_i$. Find the best order and prove it with an exchange.
 >>> soluzione
 **The exchange.** Two neighbours $i$, then $j$, starting at $T$, contribute $w_i(T+d_i)+w_j(T+d_i+d_j)$. In the opposite order $w_j(T+d_j)+w_i(T+d_j+d_i)$.
@@ -233,21 +233,21 @@ Every job is given an importance $w_i>0$, and we want to minimise the sum $\sum 
 
 ## Did you get it? {#domande}
 
-::: domanda Who takes the processor away
+::: domanda Timer interrupt and preemption
 A program enters an infinite loop. Why does the computer go on responding?
 ( ) Because the compiler removes infinite loops. | Recognising them all is impossible, and in any case they run.
 (x) Because a timer interrupts the program and gives control back to the system. | The program will have its turn again later.
 ( ) Because the program gives up its place when it notices. | A program in that state gives up nothing.
 :::
 
-::: domanda The rule for a screen
+::: domanda Policy for interactive programs
 We want every program to react quickly to touches, even while a long calculation is under way. Which measure should be kept small?
 ( ) The total time of the calculation. | Lengthening it a little is the acceptable price.
 (x) The response time. | It is what passes between the touch and the first reaction.
 ( ) The number of context switches. | Reducing them would lengthen precisely the wait in front of the screen.
 :::
 
-::: domanda Ready or waiting
+::: domanda States of a process
 A process has asked for a file from the disk, which will arrive in a millisecond. In which state is it?
 ( ) Ready: it lacks only the processor. | It lacks a datum.
 (x) Waiting: even with the processor free it would be stopped. | It will be ready again when the datum arrives.

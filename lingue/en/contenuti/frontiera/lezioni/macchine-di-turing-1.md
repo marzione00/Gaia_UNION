@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema What computing means
+::: problema Definition of computation
 In $1900$ David Hilbert asked mathematicians for a procedure to decide whether certain equations have solutions. Finding it would mean writing it down. And proving that there is **none**? We would have to speak of all possible procedures, including those that nobody has yet invented. To do so we need a definition of "procedure" so simple that we can reason about it and so broad that nothing is left out. What is the bare minimum needed to compute?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Adding one
+::: previsione Increment of a binary number
 The machine must add $1$ to a number written in binary. The head starts on the first digit on the left. How many states are needed, besides the one in which it stops?
 ( ) One for every digit of the number.
 (x) Two: one to go to the end, one to carry.
@@ -77,7 +77,7 @@ A **computation** is a succession of configurations, each obtained from the prev
 4. For every state ask yourself what happens with **every** symbol, the blank square included.
 :::
 
-::: approfondimento A proof found by someone from another trade
+::: approfondimento Alan Turing and the notion of algorithm
 Turing came to the problem by attending a course in Cambridge, in which the lecturer asked whether there was a "mechanical" procedure to decide every mathematical statement. He took the word literally and imagined a machine. The article came out at the end of $1936$. A few months earlier, in Princeton, Alonzo Church had answered the same question with a system made of functions alone, which we shall meet in the [lambda calculus](unit:lambda-calcolo-tipi-e-correttezza-1). The two methods were very far apart, and Turing proved that they compute exactly the same things. When the first electronic computer with its program in memory was switched on, twelve years later, its theory was already written.
 :::
 
@@ -97,7 +97,7 @@ Starting from the binary writing of $n$, the two-state machine halts with the bi
 
 ## Worked examples {#esempi}
 
-::: esempio A computation in full
+::: esempio Configurations of a computation
 Write the configurations on $101$, with $s$ for "scan" and $r$ for "carry".
 
 **To the end.** $s101$, $1s01$, $10s1$, $101s\sqcup$.
@@ -149,21 +149,21 @@ When the table is silent, the machine halts where it is: if the state is other t
 
 ## Common mistakes {#errori}
 
-::: errore Putting in the state what grows
+::: errore Unbounded quantity encoded in the states
 A state "I have seen $5$ letters $a$", one for $6$, one for $7$: infinitely many states would be needed. The table is finite, written before knowing the input. Unlimited counts go on the tape.
 :::
 
-::: errore Forgetting the blank square
+::: errore Neglected blank symbol
 The end of the word is recognised only like this. A missing row for $\sqcup$ stops the machine halfway through its work, or sends it to the right for ever.
 :::
 
-::: errore Thinking that the infinite tape is a trick
+::: errore Unbounded tape understood as actual infinity
 At every instant the written squares are finite in number. What counts is that one can always be added: a real computer stops for lack of memory, and the question "can it be computed?" concerns the method, before the warehouse.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three steps by hand [base]
+::: esercizio Trace of the increment [base]
 On the word $011$ write all the configurations of the machine that adds one. How many steps does it take?
 >>> soluzione
 **To the end.** $s011$, $0s11$, $01s1$, $011s\sqcup$.
@@ -173,7 +173,7 @@ On the word $011$ write all the configurations of the machine that adds one. How
 **The steps.** $n+k+2=3+2+2=7$.
 :::
 
-::: esercizio Even or odd [base]
+::: esercizio Machine for parity [base]
 Write the table of a machine that accepts the words of only $1$ of even length. Is writing needed?
 >>> soluzione
 **The states.** $P$, even so far, initial; $D$, odd.
@@ -183,7 +183,7 @@ Write the table of a machine that accepts the words of only $1$ of even length. 
 **Without writing.** The machine rewrites what it reads and always goes right: it is a finite automaton. Every finite automaton is a Turing machine of this kind.
 :::
 
-::: esercizio Subtracting one [medio]
+::: esercizio Decrement of a binary number [medio]
 Modify the increment machine so that it subtracts $1$ from a positive number in binary. What is left written starting from $1000$?
 >>> soluzione
 **The new rows.** After "scan", the state "borrow": $\delta(p,0)=(p,1,\leftarrow)$, $\delta(p,1)=(\text{done},0,\cdot)$.
@@ -193,7 +193,7 @@ Modify the increment machine so that it subtracts $1$ from a positive number in 
 **The result.** $0111$: it is worth $7$, with an extra zero in front. To remove it one more phase is needed.
 :::
 
-::: esercizio Doubling the strokes [medio]
+::: esercizio Doubling of a unary number [medio]
 Describe in words, phase by phase, a machine that turns $n$ strokes into $2n$ strokes. Roughly how many states do you need, and how does the number of steps grow?
 >>> soluzione
 **The idea.** For every original stroke one is added at the end, with a different mark to tell them apart.
@@ -203,7 +203,7 @@ Describe in words, phase by phase, a machine that turns $n$ strokes into $2n$ st
 **The cost.** Four or five states. Every round covers about $2n$ squares, and the rounds are $n$: steps of the order of $n^2$.
 :::
 
-::: esercizio How many different machines [avanzato]
+::: esercizio Number of possible tables [avanzato]
 Count the possible tables with $n$ states, plus a halting one, and two symbols ($\sqcup$ and $1$), when at every step the head must move right or left. How many are there for $n=1,2,3$? What follows about their set, as $n$ varies?
 >>> soluzione
 **The cells.** Every pair (state, symbol read) asks for an answer: $2n$ cells.
@@ -217,21 +217,21 @@ Count the possible tables with $n$ states, plus a halting one, and two symbols (
 
 ## Did you get it? {#domande}
 
-::: domanda What a move depends on
+::: domanda Data that determine a move
 What does a Turing machine look at to decide its next move?
 ( ) The whole tape. | It sees a single square at a time.
 (x) The state and the symbol under the head. | They are the two entries with which we look into the table.
 ( ) The state and everything it has read so far. | The past counts only for the marks it has left.
 :::
 
-::: domanda What changes compared with a finite automaton
+::: domanda Difference from a finite automaton
 What is the extra ability that makes it possible to recognise $a^nb^n$?
 (x) Writing on the tape and going back to reread. | The marks act as unlimited memory.
 ( ) Having more states. | Their number stays fixed, as in automata.
 ( ) Reading faster. | Speed does not change what can be recognised.
 :::
 
-::: domanda The three outcomes
+::: domanda Possible outcomes of a computation
 A machine reads a word. What are the possible outcomes?
 (x) Yes, no, or working for ever. | The third case is the one that will make so many questions hard.
 ( ) Yes, no, or an error for lack of memory. | The tape can always be extended.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The usual restaurant
+::: problema Exploration of unknown alternatives
 In a new city you ate well at the first restaurant. Tomorrow do you go back there, or try another? If you always go back, you may miss the best in the city, which is round the corner. If you always try, when will you finally eat well? You have a hundred evenings ahead.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Always the best so far
+::: previsione Greedy strategy on three arms
 Three levers pay with probability $0.3$, $0.5$ and $0.6$. A person tries each once, and then always pulls the one with the highest mean so far. In how many games out of a hundred, after $500$ pulls, are they still pulling a worse lever?
 ( ) Hardly any: with $500$ pulls the means are precise.
 ( ) About ten.
@@ -90,7 +90,7 @@ With a fixed share of random moves regret grows in proportion to time. The two s
 
 Over the first few hundred pulls the constants count more than the form: here the margin strategy loses more than the random one. Its advantage comes with time.
 
-::: approfondimento A clinical trial that changes course
+::: approfondimento Thompson sampling and clinical trials
 The last strategy is the oldest: William Thompson proposed it in $1933$ thinking of patients. In a trial with two treatments usually half the patients are assigned to each until the end. If halfway through one treatment seems better, continuing to give the other to half the patients has a human cost. By drawing from the beliefs, more and more patients receive the treatment that is proving better. The method remained almost ignored for seventy years. Today it is used in adaptive clinical trials, and much more in the choice of the headlines and images that sites display.
 :::
 
@@ -106,7 +106,7 @@ The last strategy is the oldest: William Thompson proposed it in $1933$ thinking
 
 ## Worked examples {#esempi}
 
-::: esempio Updating a mean
+::: esempio Incremental update of the mean
 A lever has given $0.40$ on average in $9$ pulls. The tenth gives $1$. What is the new mean? And if we used a fixed step of $0.1$, after a million pulls?
 
 **The mean.** $0.40+\tfrac1{10}(1-0.40)=0.46$.
@@ -116,7 +116,7 @@ A lever has given $0.40$ on average in $9$ pulls. The tenth gives $1$. What is t
 **The reading.** If the world stands still the mean pays off, if it moves it pays to forget.
 :::
 
-::: esempio Who may surprise
+::: esempio Upper confidence bound
 After $100$ pulls lever A has mean $0.60$ in $80$ pulls, lever B $0.45$ in $20$. Which is pulled with the margin $\sqrt{\tfrac{2\ln t}{n}}$?
 
 **The margins.** $2\ln100=9.21$. For A $\sqrt{\tfrac{9.21}{80}}\approx 0.34$, for B $\sqrt{\tfrac{9.21}{20}}\approx 0.68$.
@@ -126,7 +126,7 @@ After $100$ pulls lever A has mean $0.60$ in $80$ pulls, lever B $0.45$ in $20$.
 **The reading.** B has the lower mean and is chosen because little is known about it. If it disappoints again, the margin narrows and it will no longer be chosen so often.
 :::
 
-::: esempio The price of chance
+::: esempio Cost of random exploration
 With levers $0.3$, $0.5$, $0.6$ and $\varepsilon=0.1$, how much is lost at every pull even after having understood everything? And in $10\,000$ pulls?
 
 **The mean loss of a random move.** $\tfrac{0.3+0.1+0}3\approx 0.133$.
@@ -177,21 +177,21 @@ For every strategy: mean regret, median, and the one exceeded one time in twenty
 
 ## Common mistakes {#errori}
 
-::: errore Judging a choice by a single result
+::: errore Assessment of a choice from a single outcome
 Pulling the best lever may give zero, and pulling the worst a prize. With uncertain rewards a good decision may turn out badly: we judge the strategy over many games.
 :::
 
-::: errore Trusting the numbers of what is little tried
+::: errore Estimates based on few trials
 A mean of $0.2$ over five pulls says very little. Comparing it with a mean of $0.5$ over five hundred, as if they were worth the same, is how we get stuck.
 :::
 
-::: errore Experimenting on people without saying so
+::: errore Experimentation without consent
 Choosing which headline to show is harmless. Choosing which price, which news or which treatment to give a person to see what happens is an experiment on them: rules, consent, and a limit to what can be tried are needed.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Lever sums [base]
+::: esercizio Means and greedy choice [base]
 In ten pulls you got: lever A, rewards $1,0,1$; lever B, rewards $0,0,1,1,0$; lever C, rewards $1,1$. What are the means? Which does the best-so-far strategy choose? If the true values are $0.4$, $0.7$, $0.5$, how much regret have you accumulated?
 >>> soluzione
 **The means.** $\tfrac23$, $\tfrac25$, $1$. C is chosen.
@@ -199,7 +199,7 @@ In ten pulls you got: lever A, rewards $1,0,1$; lever B, rewards $0,0,1,1,0$; le
 **The regret.** $3\cdot0.3+5\cdot0+2\cdot0.2=1.3$: the prizes obtained do not matter, the levers chosen do.
 :::
 
-::: esercizio A random move [base]
+::: esercizio Probability of choosing each arm [base]
 With four levers and $\varepsilon=0.2$, with what probability is the lever that seems best pulled? And each of the others?
 >>> soluzione
 **The best.** $0.8+\tfrac{0.2}4=0.85$. **The others.** $0.05$ each.
@@ -207,7 +207,7 @@ With four levers and $\varepsilon=0.2$, with what probability is the lever that 
 **Check.** $0.85+3\cdot0.05=1$.
 :::
 
-::: esercizio When trying pays off [medio]
+::: esercizio Value of an exploratory trial [medio]
 You know a safe lever that pays $0.6$. A second one, never tried, is worth $0.9$ with probability $0.3$ and $0.2$ with probability $0.7$; a single pull is enough to know which. With $N$ pulls available, from which $N$ does it pay to try it?
 >>> soluzione
 **Without trying.** $0.6N$.
@@ -217,7 +217,7 @@ You know a safe lever that pays $0.6$. A second one, never tried, is worth $0.9$
 **The comparison.** $0.41+0.69(N-1)>0.6N$ gives $0.09N>0.28$, that is $N\ge4$. With little time ahead we exploit, with much we explore.
 :::
 
-::: esercizio Beliefs that narrow [medio]
+::: esercizio Update of a beta distribution [medio]
 The beliefs about a lever are a $\text{Beta}(1+s,1+f)$ distribution, with $s$ successes and $f$ failures. Find mean and deviation for $s=3,f=1$ and for $s=30,f=10$. Which of the two levers will more often draw a value above $0.8$?
 >>> soluzione
 **The means.** $\tfrac46\approx 0.667$ and $\tfrac{31}{42}\approx 0.738$.
@@ -227,7 +227,7 @@ The beliefs about a lever are a $\text{Beta}(1+s,1+f)$ distribution, with $s$ su
 **Above $0.8$.** For the first $0.8$ lies at $0.75$ deviations, for the second at $0.93$: the first exceeds it slightly more often, even with a lower mean. It is uncertainty that gets it tried.
 :::
 
-::: esercizio First explore, then decide [avanzato]
+::: esercizio Explore-then-commit strategy [avanzato]
 Two levers have values that differ by $\Delta$. You try each $m$ times, then always pull the one with the highest mean up to $T$. Using that the wrong one is chosen with probability at most $e^{-m\Delta^2}$, write a bound for the regret and find the $m$ that makes it smallest. What do we need to know in advance?
 >>> soluzione
 **The bound.** $R\le m\Delta+T\Delta\,e^{-m\Delta^2}$: the price of trying plus that of being wrong.
@@ -239,21 +239,21 @@ Two levers have values that differ by $\Delta$. You try each $m$ times, then alw
 
 ## Did you get it? {#domande}
 
-::: domanda What is missing, compared with labels
+::: domanda Partial information of the reward
 In what way does a consequence give less information than a label?
 (x) It concerns only the move made. | A label says which the right answer was; a reward says how much the one given was worth.
 ( ) It arrives late. | With the levers it arrives at once, and the problem remains.
 ( ) It is always noisy. | It may be exact; labels too may be wrong.
 :::
 
-::: domanda More time ahead
+::: domanda Time horizon and exploration
 How does the worthwhile amount of exploration change if the number of pulls doubles?
 ( ) It doubles. | After a while we know enough, and going on at the same rate is a waste.
 (x) It grows, much less than twofold. | Good strategies explore in proportion to the logarithm of time.
 ( ) It stays the same. | A discovery can be exploited for longer, and is worth more.
 :::
 
-::: domanda The abandoned lever
+::: domanda Premature abandonment of an alternative
 A lever was pulled twice without prizes, and never again since. Its mean is zero. What do you know about it?
 (x) Little: middling values are still entirely possible. | The beliefs after two failures have mean $\tfrac14$ and are very wide.
 ( ) Nothing. | A very high value has become less credible.

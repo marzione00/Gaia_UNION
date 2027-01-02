@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio il qubit $1$ è di Ada, lo $0$ di Bruno. Le prime due porte creano la coppia. Seguono quelle di Ada, che dipendono dal messaggio, e infine le due di Bruno, sempre le stesse. Le barre dicono che cosa si leggerebbe fermandosi a quel punto.
 @ In the laboratory qubit $1$ belongs to Ada, qubit $0$ to Bruno. The first two gates create the pair. Then come Ada's, which depend on the message, and finally Bruno's two, always the same. The bars tell what would be read by stopping at that point.
-::: previsione Un ladro sulla linea ¦ A thief on the line
+::: previsione Intercettazione del qubit in viaggio ¦ Interception of the travelling qubit
 Ada ha codificato il messaggio $10$ e spedisce il suo qubit. Un ladro lo cattura a metà strada e lo misura, senza possedere la metà di Bruno. Che cosa legge?
 @ Ada has encoded the message $10$ and sends her qubit. A thief captures it halfway and measures it, without holding Bruno's half. What does he read?
 ( ) La prima cifra del messaggio, cioè $1$.
@@ -104,7 +104,7 @@ Se la coppia è una miscela dei quattro stati di Bell con pesi $p_i$, ogni qubit
 :::
 Il termine tolto è l'[entropia](unit:entropia-e-informazione-2) dei pesi: quanto si ignora della coppia, tanto manca al messaggio. Con il difetto ripartito in parti uguali fra i tre stati sbagliati, $I$ scende sotto un bit quando $F$ scende sotto $0{,}811$. Da quel punto in giù conviene spedire un qubit qualunque e dimenticare la coppia.
 @ The subtracted term is the [entropy](unit:entropia-e-informazione-2) of the weights: what is unknown about the pair is missing from the message. With the defect shared equally among the three wrong states, $I$ falls below one bit when $F$ falls below $0.811$. From that point down it is better to send any qubit and forget the pair.
-::: approfondimento Un articolo arrivato in ritardo ¦ An article that arrived late
+::: approfondimento Wiesner e la codifica coniugata ¦ Wiesner and conjugate coding
 Wiesner aveva pensato alle prime comunicazioni quantistiche già verso il $1970$, in un manoscritto intitolato «Conjugate coding» che una rivista respinse. Uscì soltanto nel $1983$. Conteneva banconote impossibili da falsificare, perché portano qubit che nessuno sa copiare, e un modo di spedire due messaggi di cui il destinatario può leggerne uno solo. Da quelle pagine Bennett e Gilles Brassard trassero nel $1984$ la [distribuzione di chiavi](unit:distribuzione-di-chiavi-bb84-1). La prima codifica superdensa in laboratorio, con fotoni, è del $1996$, a Innsbruck.
 @ Wiesner had thought of the first quantum communications as early as about $1970$, in a manuscript titled "Conjugate coding" that a journal rejected. It came out only in $1983$. It contained banknotes impossible to forge, because they carry qubits that nobody can copy, and a way of sending two messages of which the recipient can read only one. From those pages Bennett and Gilles Brassard drew in $1984$ the [key distribution](unit:distribuzione-di-chiavi-bb84-1). The first superdense coding in a laboratory, with photons, dates from $1996$, in Innsbruck.
 :::
@@ -222,7 +222,7 @@ La coppia è $\ket{\Phi^+}$. Quali porte applica Ada per inviare $01$, e in qual
 **Dopo la CNOT.** $\tfrac1{\sqrt2}(\ket{11}+\ket{01})$: il qubit $0$ vale già $1$, la seconda cifra. Il qubit $1$ è in $\ket+$, e leggerlo subito darebbe una moneta.
 @ **After the CNOT.** $\tfrac1{\sqrt2}(\ket{11}+\ket{01})$: qubit $0$ is already $1$, the second digit. Qubit $1$ is in $\ket+$, and reading it at once would give a coin.
 :::
-::: esercizio Coppia di partenza diversa ¦ A different starting pair [base]
+::: esercizio Coppia di partenza diversa ¦ Different starting pair [base]
 La sorgente distribuisce per errore $\ket{\Psi^-}$. Ada e Bruno seguono il protocollo senza saperlo, e Ada invia $10$. Che cosa legge Bruno? Come si rimedia senza rifare la coppia?
 @ The source distributes $\ket{\Psi^-}$ by mistake. Ada and Bruno follow the protocol unaware, and Ada sends $10$. What does Bruno read? How can it be fixed without remaking the pair?
 >>> soluzione

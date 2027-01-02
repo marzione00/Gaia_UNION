@@ -263,7 +263,7 @@ Per ogni $\varepsilon$ infiniti termini distano da $L$ meno di $\varepsilon$. Al
 ( ) La successione è costante. | Gli altri termini sono liberi.
 @ The sequence is constant. | The other terms are free.
 :::
-::: domanda Convergenza delle successioni monotone ¦ Convergence of monotone sequences
+::: domanda Successione crescente e limitata ¦ Increasing bounded sequence
 Una successione cresce e resta sotto $10$. Che cosa si può affermare?
 @ A sequence increases and stays below $10$. What can be stated?
 ( ) Tende a $10$. | $10$ è un tetto, e potrebbe essercene uno più basso.

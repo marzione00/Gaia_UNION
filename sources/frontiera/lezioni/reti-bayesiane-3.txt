@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Mille miliardi di righe ¦ A trillion rows
+::: problema Costo della tabella congiunta ¦ Cost of the joint table
 Con quaranta variabili a due valori la tabella completa ha mille miliardi di righe. La rete le racconta con poche centinaia di numeri. Ma per rispondere a una domanda bisogna pur sommare: le due telefonate sono arrivate, quanto è probabile l'intruso? Si può evitare di passare per tutte le righe?
 @ With forty two-valued variables the full table has a trillion rows. The network tells them with a few hundred numbers. But to answer a question we still have to sum: the two phone calls have come, how probable is the intruder? Can we avoid going through all the rows?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Looking out at random works badly for rare events: we look a thousand times and see nothing at all.
 
 # esperimento
-::: previsione Aspettare l'evento raro ¦ Waiting for the rare event
+::: previsione Campionamento per rifiuto ¦ Rejection sampling
 Simuli trentamila notti e tieni soltanto quelle in cui **entrambi** i vicini hanno telefonato. Quante ne restano?
 @ You simulate thirty thousand nights and keep only those in which **both** neighbours phoned. How many are left?
 ( ) Circa quindicimila.
@@ -88,7 +88,7 @@ Si ripete finché resta la variabile chiesta. Gli indizi si fissano prima di com
 @ **How many cases are worth.** With weights $w_1,\dots,w_n$ the effective number is $\tfrac{(\sum w_i)^2}{\sum w_i^2}$. If a few cases have almost all the weight, a long simulation is worth as much as a short one.
 **Quando usare che cosa.** Esatta, finché le tabelle intermedie stanno in memoria. Altrimenti un nodo alla volta, partendo da più punti diversi e controllando che arrivino alla stessa risposta.
 @ **When to use what.** Exact, as long as the intermediate tables fit in memory. Otherwise one node at a time, starting from several different points and checking that they reach the same answer.
-::: approfondimento Dalle bombe alla statistica ¦ From bombs to statistics
+::: approfondimento Origine del metodo Monte Carlo ¦ Origin of the Monte Carlo method
 Alla fine degli anni quaranta, a Los Alamos, Stanislaw Ulam pensò di stimare la probabilità di vincere un solitario giocandone molti, e con John von Neumann ne fece un metodo per i neutroni. Lo chiamarono Monte Carlo. Nel $1953$ Nicholas Metropolis, Arianna e Marshall Rosenbluth, Augusta ed Edward Teller mostrarono come esplorare gli stati di un fluido cambiandone una particella alla volta. Trent'anni dopo Stuart e Donald Geman lo portarono alle immagini, con il nome del fisico Gibbs. Negli anni novanta gli statistici se ne accorsero, e modelli considerati impossibili diventarono esercizi.
 @ At the end of the forties, at Los Alamos, Stanislaw Ulam thought of estimating the probability of winning a game of solitaire by playing many, and with John von Neumann made it a method for neutrons. They called it Monte Carlo. In $1953$ Nicholas Metropolis, Arianna and Marshall Rosenbluth, Augusta and Edward Teller showed how to explore the states of a fluid by changing one particle at a time. Thirty years later Stuart and Donald Geman brought it to images, with the name of the physicist Gibbs. In the nineties statisticians noticed it, and models considered impossible became exercises.
 :::
@@ -102,7 +102,7 @@ Alla fine degli anni quaranta, a Los Alamos, Stanislaw Ulam pensò di stimare la
 @ **Changing one node leaves the right distribution fixed.** If the case follows $P(z\mid e)$ and we redraw $z_i$ from $P(z_i\mid z_{-i},e)$, the pair (new $z_i$, $z_{-i}$) has probability $P(z_{-i}\mid e)P(z_i\mid z_{-i},e)=P(z\mid e)$. If moreover every case can be reached from every other, the frequencies tend to that distribution from any start. $\square$
 
 # esempi
-::: esempio L'intruso, a mano ¦ The intruder, by hand
+::: esempio Eliminazione di variabili ¦ Variable elimination
 Intruso $L$ ($2\%$), temporale $T$ ($10\%$), allarme $A$ con probabilità $0{,}002$; $0{,}20$; $0{,}95$; $0{,}97$ senza nulla, con il solo temporale, con il solo intruso, con entrambi. La vicina chiama con $0{,}85$ se suona e $0{,}03$ se tace; il custode con $0{,}70$ e $0{,}01$. Hanno chiamato entrambi. Quanto vale $P(L)$?
 @ Intruder $L$ ($2\%$), storm $T$ ($10\%$), alarm $A$ with probability $0.002$; $0.20$; $0.95$; $0.97$ with nothing, with the storm only, with the intruder only, with both. The neighbour calls with $0.85$ if it rings and $0.03$ if it is silent; the caretaker with $0.70$ and $0.01$. Both have called. What is $P(L)$?
 **Gli indizi.** Le due telefonate diventano una tabella su $A$: $0{,}595$ se suona, $0{,}0003$ se tace.
@@ -114,7 +114,7 @@ Intruso $L$ ($2\%$), temporale $T$ ($10\%$), allarme $A$ con probabilità $0{,}0
 **La risposta.** $\tfrac{0{,}02\cdot0{,}56645}{0{,}02\cdot0{,}56645+0{,}98\cdot0{,}01326}=\tfrac{0{,}011329}{0{,}024328}\approx 46{,}6\%$.
 @ **The answer.** $\tfrac{0.02\cdot0.56645}{0.02\cdot0.56645+0.98\cdot0.01326}=\tfrac{0.011329}{0.024328}\approx 46.6\%$.
 :::
-::: esempio L'ordine sbagliato ¦ The wrong order
+::: esempio Ordine di eliminazione sfavorevole ¦ Unfavourable elimination order
 Una stella: un centro $C$ e venti nodi figli, tutti a due valori. Si vuole la probabilità di una foglia. Quanto costa togliere prima il centro? E prima le altre foglie?
 @ A star: a centre $C$ and twenty child nodes, all two-valued. We want the probability of one leaf. How much does it cost to remove the centre first? And the other leaves first?
 **Prima il centro.** Compare in tutte le tabelle: quella nuova lega le venti foglie, con $2^{20}\approx 10^6$ righe.
@@ -124,7 +124,7 @@ Una stella: un centro $C$ e venti nodi figli, tutti a due valori. Si vuole la pr
 **La lettura.** Stessa risposta, un milione di righe contro due. Trovare l'ordine migliore in generale è difficile; regole semplici, come togliere chi ha meno vicini, vanno quasi sempre bene.
 @ **The reading.** Same answer, a million rows against two. Finding the best order in general is hard; simple rules, such as removing whoever has fewest neighbours, almost always do well.
 :::
-::: esempio Pesi troppo diversi ¦ Weights that are too different
+::: esempio Numero effettivo di campioni ¦ Effective sample size
 Cinque casi hanno pesi $1$, $1$, $1$, $1$, $1$. Altri cinque hanno pesi $0{,}96$, $0{,}01$, $0{,}01$, $0{,}01$, $0{,}01$. Quanti casi efficaci ci sono?
 @ Five cases have weights $1$, $1$, $1$, $1$, $1$. Another five have weights $0.96$, $0.01$, $0.01$, $0.01$, $0.01$. How many effective cases are there?
 **I primi.** $\tfrac{25}5=5$.
@@ -183,21 +183,21 @@ Tutti e tre girano attorno a $0{,}466$. Il metodo che scarta usa due notti e mez
 @ All three hover around $0.466$. The method that rejects uses two and a half nights out of a hundred.
 
 # errori
-::: errore Fidarsi di una catena appena partita ¦ Trusting a chain that has just started
+::: errore Campioni iniziali di una catena ¦ Initial samples of a chain
 Cambiando un nodo alla volta i primi casi risentono della partenza. Se due cause si escludono quasi, il metodo può restare per migliaia di giri su una sola. Si parte da più punti e si confrontano.
 @ Changing one node at a time the first cases feel the start. If two causes almost exclude each other, the method may stay for thousands of rounds on one only. We start from several points and compare.
 :::
-::: errore Contare come indipendenti estrazioni legate ¦ Counting tied draws as independent
+::: errore Campioni correlati contati come indipendenti ¦ Correlated samples counted as independent
 Diecimila casi in cui ognuno somiglia al precedente ne valgono forse trecento. L'errore standard calcolato con diecimila è troppo piccolo.
 @ Ten thousand cases in which each resembles the previous one are worth perhaps three hundred. The standard error calculated with ten thousand is too small.
 :::
-::: errore Dimenticare di dividere ¦ Forgetting to divide
+::: errore Normalizzazione omessa ¦ Omitted normalisation
 Dopo l'eliminazione i due numeri ottenuti sono $P(x,e)$ e $P(\bar x,e)$. La risposta è il primo diviso la loro somma.
 @ After the elimination the two numbers obtained are $P(x,e)$ and $P(\bar x,e)$. The answer is the first divided by their sum.
 :::
 
 # esercizi
-::: esercizio Una catena di tre ¦ A chain of three [base]
+::: esercizio Inferenza su una catena di tre nodi ¦ Inference on a chain of three nodes [base]
 $A\to B\to C$, con $P(A)=0{,}3$; $P(B\mid A)=0{,}8$, $P(B\mid\bar A)=0{,}1$; $P(C\mid B)=0{,}9$, $P(C\mid\bar B)=0{,}2$. Trova $P(C)$ eliminando $A$ e poi $B$.
 @ $A\to B\to C$, with $P(A)=0.3$; $P(B\mid A)=0.8$, $P(B\mid\bar A)=0.1$; $P(C\mid B)=0.9$, $P(C\mid\bar B)=0.2$. Find $P(C)$ by eliminating $A$ and then $B$.
 >>> soluzione
@@ -207,7 +207,7 @@ $A\to B\to C$, con $P(A)=0{,}3$; $P(B\mid A)=0{,}8$, $P(B\mid\bar A)=0{,}1$; $P(
 **Via $B$.** $0{,}31\cdot0{,}9+0{,}69\cdot0{,}2=0{,}417$.
 @ **Out with $B$.** $0.31\cdot0.9+0.69\cdot0.2=0.417$.
 :::
-::: esercizio Quante simulazioni ¦ How many simulations [base]
+::: esercizio Simulazioni necessarie per un evento raro ¦ Simulations needed for a rare event [base]
 Gli indizi hanno probabilità $0{,}5\%$. Quante simulazioni servono in media, scartando, per avere $400$ casi utili? Con $400$ casi, quanto è grande l'errore standard di una stima vicina a $0{,}5$?
 @ The clues have probability $0.5\%$. How many simulations are needed on average, by rejecting, to have $400$ useful cases? With $400$ cases, how large is the standard error of an estimate near $0.5$?
 >>> soluzione
@@ -217,7 +217,7 @@ Gli indizi hanno probabilità $0{,}5\%$. Quante simulazioni servono in media, sc
 **L'errore.** $\sqrt{\tfrac{0{,}25}{400}}=2{,}5$ punti percentuali.
 @ **The error.** $\sqrt{\tfrac{0.25}{400}}=2.5$ percentage points.
 :::
-::: esercizio Scegliere l'ordine ¦ Choosing the order [medio]
+::: esercizio Fattori prodotti da due ordini ¦ Factors produced by two orders [medio]
 $A\to C$, $B\to C$, $C\to D$, $C\to E$, tutte a due valori. Si chiede $P(E)$. Qual è la tabella nuova più grande eliminando nell'ordine $C,A,B,D$? E nell'ordine $A,B,D,C$?
 @ $A\to C$, $B\to C$, $C\to D$, $C\to E$, all two-valued. We ask for $P(E)$. Which is the largest new table eliminating in the order $C,A,B,D$? And in the order $A,B,D,C$?
 >>> soluzione
@@ -227,7 +227,7 @@ $A\to C$, $B\to C$, $C\to D$, $C\to E$, tutte a due valori. Si chiede $P(E)$. Qu
 **Prima $A$.** Compare con $B$ e $C$: $4$ righe. Poi $B$: tabella su $C$, $2$ righe. $D$: somma a $1$ per ogni $C$. Infine $C$: tabella su $E$.
 @ **$A$ first.** It appears with $B$ and $C$: $4$ rows. Then $B$: a table on $C$, $2$ rows. $D$: sums to $1$ for every $C$. Finally $C$: a table on $E$.
 :::
-::: esercizio Nodi che non servono ¦ Nodes that are not needed [medio]
+::: esercizio Nodi irrilevanti per una domanda ¦ Nodes irrelevant to a query [medio]
 Mostra che un nodo senza figli, che non è né chiesto né osservato, si può cancellare dalla rete prima di cominciare. Che cosa succede se si ripete il ragionamento? Nella rete dell'allarme, per $P(L\mid V)$, quale nodo si toglie?
 @ Show that a node without children, which is neither asked about nor observed, can be deleted from the network before starting. What happens if the reasoning is repeated? In the alarm network, for $P(L\mid V)$, which node is removed?
 >>> soluzione
@@ -240,7 +240,7 @@ Mostra che un nodo senza figli, che non è né chiesto né osservato, si può ca
 **L'allarme.** Si toglie il custode $C$.
 @ **The alarm.** The caretaker $C$ is removed.
 :::
-::: esercizio Una rete contiene un rompicapo ¦ A network contains a puzzle [avanzato]
+::: esercizio Difficoltà dell'inferenza esatta ¦ Hardness of exact inference [avanzato]
 Una formula logica è un «e» di clausole, ognuna un «o» di tre variabili o loro negazioni. Costruisci una rete in cui un nodo $S$ vale «sì» esattamente quando la formula è soddisfatta, con le variabili estratte da monete oneste. Che cosa rivela $P(S)$? Che cosa ne segue sulla difficoltà del calcolo?
 @ A logical formula is an “and” of clauses, each an “or” of three variables or their negations. Build a network in which a node $S$ is “yes” exactly when the formula is satisfied, with the variables drawn from fair coins. What does $P(S)$ reveal? What follows about the difficulty of the calculation?
 >>> soluzione
@@ -255,7 +255,7 @@ Una formula logica è un «e» di clausole, ognuna un «o» di tre variabili o l
 :::
 
 # domande
-::: domanda Raccogliere a fattor comune ¦ Taking out common factors
+::: domanda Correttezza dell'eliminazione ¦ Correctness of elimination
 Perché l'eliminazione dà lo stesso risultato della tabella completa, con meno lavoro?
 @ Why does elimination give the same result as the full table, with less work?
 ( ) Perché estrae a sorte. | Quella è l'altra strada, e dà una stima.
@@ -265,7 +265,7 @@ Perché l'eliminazione dà lo stesso risultato della tabella completa, con meno 
 (x) Perché esegue le stesse somme raccogliendo i fattori comuni. | $ab+ac=a(b+c)$: due prodotti diventano uno.
 @ Because it performs the same sums taking out the common factors. | $ab+ac=a(b+c)$: two products become one.
 :::
-::: domanda Molti indizi improbabili ¦ Many improbable clues
+::: domanda Campionamento con molti indizi ¦ Sampling with many pieces of evidence
 Hai trenta indizi, e insieme hanno probabilità di uno su un miliardo. Quale modo di estrarre è impraticabile?
 @ You have thirty clues, and together they have a probability of one in a billion. Which way of drawing is impracticable?
 (x) Scartare. | In media servono un miliardo di simulazioni per tenerne una.
@@ -275,7 +275,7 @@ Hai trenta indizi, e insieme hanno probabilità di uno su un miliardo. Quale mod
 ( ) Pesare. | È possibile, benché i pesi possano diventare molto disuguali.
 @ Weighting. | It is possible, although the weights may become very unequal.
 :::
-::: domanda Due catene in disaccordo ¦ Two chains in disagreement
+::: domanda Mancata convergenza di due catene ¦ Lack of convergence of two chains
 Due esecuzioni del metodo di Gibbs, da partenze diverse, danno $0{,}15$ e $0{,}82$ dopo diecimila giri. Che cosa fai?
 @ Two runs of Gibbs' method, from different starts, give $0.15$ and $0.82$ after ten thousand rounds. What do you do?
 ( ) La media: $0{,}485$. | Se ognuna è rimasta in una zona, la media dipende da dove sono partite.

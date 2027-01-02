@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Il qubit $2$ porta lo stato da spedire. I qubit $1$ e $0$ sono la coppia: il primo di Ada, il secondo di Bruno. Ogni sezione della sfera mostra ciò che un qubit, guardato da solo, ha da dire. La freccia grigia è lo stato di partenza.
 
-::: previsione Il qubit di Bruno prima della telefonata
+::: previsione Stato di Bruno prima della comunicazione
 Ada ha appena misurato i suoi due qubit, e Bruno ancora non lo sa. Bruno misura subito il suo, nella base che preferisce. Che cosa ottiene?
 ( ) Lo stato di Ada, già completo.
 ( ) Lo stato di Ada tre volte su quattro.
@@ -128,7 +128,7 @@ Lo stato è $0{,}6\ket0+0{,}8\ket1$, e Ada legge $m_2=1$, $m_1=0$. Che cosa ha i
 **La correzione.** $m_1=0$: nessuna $X$. $m_2=1$: una $Z$, che restituisce $0{,}6\ket0+0{,}8\ket1$.
 :::
 
-::: esempio Bruno che dimentica di correggere
+::: esempio Teletrasporto senza correzione
 Bruno tiene il suo qubit com'è, qualunque cosa dica Ada. Quanto somiglia in media allo stato spedito?
 
 **I quattro casi.** Le probabilità di riconoscere $\ket\psi$ in $\ket\psi$, $X\ket\psi$, $Z\ket\psi$, $XZ\ket\psi$ sono $1$, $x^2$, $z^2$, $y^2$, con $(x,y,z)$ il punto di $\ket\psi$ sulla sfera.
@@ -187,7 +187,7 @@ Prima della correzione la somiglianza dipende dalla lettura e dallo stato. Dopo,
 La misura di Ada cambia all'istante la descrizione del qubit di Bruno. Finché mancano le due cifre quel qubit risponde come una moneta, in ogni base. Il trasferimento si compie quando arriva la telefonata, che va alla velocità della luce o meno.
 :::
 
-::: errore Le due cifre come descrizione dello stato
+::: errore Cifre classiche credute descrizione dello stato
 Le cifre $m_2m_1$ sono quattro casi ugualmente probabili per ogni $\ket\psi$. Un ascoltatore che le sente non impara nulla. Dicono a Bruno quale specchio togliere, e tacciono su ciò che lo specchio riflette.
 :::
 
@@ -223,7 +223,7 @@ La sorgente distribuisce $\ket{\Psi^-}=\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ al pos
 **La correzione.** Aggiunge $1$ a entrambe le cifre, modulo $2$: applica $X$ se $m_1=0$ e $Z$ se $m_2=0$. Resta al più un segno davanti a tutto lo stato, che nessuna misura vede.
 :::
 
-::: esercizio Una cifra persa al telefono [medio]
+::: esercizio Perdita di una cifra classica [medio]
 La linea cade e Bruno riceve soltanto $m_1$. Corregge con $X$ quando serve, e di $m_2$ ignora tutto. Quali stati arrivano indenni? Qual è la fedeltà media su tutta la sfera?
 >>> soluzione
 **Lo stato.** Con probabilità un mezzo Bruno ha $\ket\psi$, altrimenti $Z\ket\psi$: la sua freccia $(x,y,z)$ diventa $(0,0,z)$.

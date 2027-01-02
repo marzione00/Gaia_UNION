@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una strada impossibile
+::: problema Classi non separabili e margine morbido
 Fra le due specie di iris una strada senza fiori è impossibile, perché qualche *versicolor* ha il petalo di una *virginica*. Il metodo della strada più larga, con la sua regola di zero errori, si rifiuta di rispondere. E anche quando la strada esiste, un solo dato trascritto male può ridurla a un sentiero.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Alzare la multa
+::: previsione Effetto del parametro $C$
 Sui petali si passa da $C=0{,}1$ a $C=100$. Che cosa succede alla strada e ai punti che la decidono?
 ( ) Si allarga, e i punti di supporto aumentano.
 (x) Si stringe, e i punti di supporto diminuiscono.
@@ -86,7 +86,7 @@ Nessun punto può pesare più di $C$: un dato assurdo ha un'influenza limitata.
 
 **Più di due classi.** Si addestra un confine per ogni coppia di classi, $\tfrac{K(K-1)}2$ in tutto, e si fanno votare. Con dieci cifre sono $45$ confini, ognuno su un quinto dei dati.
 
-::: approfondimento Una scommessa a cena
+::: approfondimento Cortes e Vapnik, 1995
 Nel $1995$ Corinna Cortes e Vladimir Vapnik pubblicarono il margine morbido, provandolo su cifre scritte a mano prese dalle buste postali. Lo stesso anno, ai laboratori Bell, Vapnik e il suo capo Larry Jackel firmarono due scommesse, con una cena in palio. Jackel sosteneva che entro il $2000$ si sarebbe capito perché le grandi reti neurali funzionano. Vapnik, che entro il $2005$ nessuno sano di mente avrebbe usato reti come quelle di allora. Testimone, Yann LeCun. Persero entrambi. Le macchine a vettori di supporto dominarono per quindici anni, e poi le reti tornarono.
 :::
 
@@ -102,7 +102,7 @@ Se $\xi_i>0$ allora $\mu_i=0$ e $\alpha_i=C$. Se $0<\alpha_i<C$ allora $\mu_i>0$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto paga ogni fiore
+::: esempio Variabili di scarto sui petali
 Con $C=1$ sui petali $f=-14{,}415+2{,}183\,\ell+2{,}254\,w$. Quanto pagano una *virginica* di $5{,}0\times1{,}7$ e una *versicolor* con le stesse misure? E una *versicolor* di $4{,}5\times1{,}5$?
 
 **Il primo punto.** $f\approx 0{,}33$. Se è *virginica*, $\xi=1-0{,}33=0{,}67$: dal lato giusto, sulla strada. Se è *versicolor*, $\xi=1{,}33$: dal lato sbagliato.
@@ -112,7 +112,7 @@ Con $C=1$ sui petali $f=-14{,}415+2{,}183\,\ell+2{,}254\,w$. Quanto pagano una *
 **La lettura.** Dei cento fiori, $25$ stanno sul bordo o oltre. Gli altri settantacinque potrebbero mancare.
 :::
 
-::: esempio Una griglia di prove
+::: esempio Ricerca a griglia di $C$ e $\gamma$
 Sui due archi del laboratorio, con dieci pieghe su cento punti, gli errori sono $15$ per $(\gamma=0{,}1,\,C=0{,}1)$, $8$ per $(1,1)$, $18$ per $(30;\,0{,}1)$, $18$ per $(30,100)$. Quale coppia tieni?
 
 **La scelta.** $(1,1)$. Sui mille punti nuovi quella coppia sbaglia il $10{,}2\%$, le altre $18{,}7\%$, $19{,}3\%$ e $15{,}6\%$.
@@ -120,7 +120,7 @@ Sui due archi del laboratorio, con dieci pieghe su cento punti, gli errori sono 
 **La lettura.** Ai due estremi si sbaglia per motivi opposti. Con $\gamma$ piccola il confine è quasi dritto; con $\gamma$ grande ogni punto ha il suo cerchietto.
 :::
 
-::: esempio Dieci malati e novanta sani
+::: esempio Classi sbilanciate e pesi
 Con classi così diverse il modello può pagare le dieci multe e dichiarare tutti sani. Come si rimedia?
 
 **Due prezzi.** Si usa $C_+$ per i malati e $C_-$ per i sani, per esempio $C_+=9C_-$: così i due gruppi pesano uguale.
@@ -159,21 +159,21 @@ Il punto in $2$ è positivo, vicinissimo ai negativi. Con $C$ grande la strada g
 
 ## Gli errori tipici {#errori}
 
-::: errore Lasciare i valori predefiniti
+::: errore Parametri predefiniti
 $C=1$ e $\gamma=1$ non hanno nulla di speciale. Cambiando l'unità di una misura, la stessa $\gamma$ diventa cento volte troppo grande o troppo piccola.
 :::
 
-::: errore Scegliere con l'errore sui dati visti
+::: errore Scelta con l'errore di addestramento
 Con $\gamma$ grande scende sempre a zero. Un segnale d'allarme è il numero di punti di supporto: se sono quasi tutti, il modello è un elenco di dati.
 :::
 
-::: errore Credere che più $C$ sia più severo con gli errori veri
+::: errore Valore di $C$ e qualità della previsione
 Un $C$ alto è severo con i dati visti, compresi quelli trascritti male. Sui dati nuovi può sbagliare di più.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare le multe [base]
+::: esercizio Calcolo della perdita a cerniera [base]
 Quattro punti hanno $y f=2$, $1$, $0{,}4$, $-0{,}5$. Trova le invasioni, quanti sono sbagliati, e la spesa totale con $C=2$ e $\lVert w\rVert=1$.
 >>> soluzione
 **Le invasioni.** $0$, $0$, $0{,}6$, $1{,}5$. È sbagliato soltanto l'ultimo.
@@ -181,7 +181,7 @@ Quattro punti hanno $y f=2$, $1$, $0{,}4$, $-0{,}5$. Trova le invasioni, quanti 
 **La spesa.** $\tfrac12+2\cdot2{,}1=4{,}7$.
 :::
 
-::: esercizio Riconoscere i punti [base]
+::: esercizio Posizione dei punti dai moltiplicatori [base]
 Con $C=1$ tre punti hanno $\alpha=0$, $0{,}3$, $1$. Dove stanno rispetto alla strada? Quale, tolto, lascia tutto uguale?
 >>> soluzione
 **I posti.** Fuori, dal lato giusto. Sul bordo. Sulla strada o oltre.
@@ -189,7 +189,7 @@ Con $C=1$ tre punti hanno $\alpha=0$, $0{,}3$, $1$. Dove stanno rispetto alla st
 **Quello inutile** è il primo.
 :::
 
-::: esercizio Il punto scomodo [medio]
+::: esercizio Soluzione in una dimensione [medio]
 Un negativo in $0$, due in $1$; positivi in $2$, $4$, $5$. Il bordo negativo passa per $1$. Scrivi la spesa in funzione di $w$ per $\tfrac23\le w\le2$, e trova la strada migliore per ogni $C$ fra $\tfrac23$ e $2$. Per quale $C$ il punto in $2$ sta sul confine?
 >>> soluzione
 **La spesa.** $f(x)=w(x-1)-1$, quindi $f(2)=w-1$ e $\xi=2-w$. Gli altri positivi stanno a posto se $3w-1\ge1$. La spesa è $\tfrac12w^2+C(2-w)$.
@@ -199,7 +199,7 @@ Un negativo in $0$, due in $1$; positivi in $2$, $4$, $5$. Il bordo negativo pas
 **Sul confine.** $f(2)=0$ per $w=1$, cioè $C=1$.
 :::
 
-::: esercizio Il limite delle molte classi [medio]
+::: esercizio Costo del caso a più classi [medio]
 Con $K$ classi di $m$ casi ciascuna si addestra un confine per coppia. Il tempo di un addestramento cresce come il quadrato dei casi. Confronta il lavoro con quello di $K$ confini «una contro tutte».
 >>> soluzione
 **A coppie.** $\tfrac{K(K-1)}2\,(2m)^2\approx2K^2m^2$.
@@ -207,7 +207,7 @@ Con $K$ classi di $m$ casi ciascuna si addestra un confine per coppia. Il tempo 
 **Una contro tutte.** $K\,(Km)^2=K^3m^2$: con dieci classi circa cinque volte tanto. Tanti problemi piccoli costano meno di pochi grandi.
 :::
 
-::: esercizio Che cosa stima ogni perdita [avanzato]
+::: esercizio Minimo della perdita a cerniera attesa [avanzato]
 In un punto la classe $+1$ ha probabilità $p$. Trova la $f$ che rende minima la perdita media con la cerniera e con la logistica $\ln(1+e^{-yf})$. Quale delle due permette di risalire a $p$?
 >>> soluzione
 **La cerniera.** Fra $-1$ e $1$ la media è $p(1-f)+(1-p)(1+f)=1+(1-2p)f$, una retta; fuori cresce. Il minimo è in $f=1$ se $p>\tfrac12$, in $f=-1$ se $p<\tfrac12$.
@@ -219,21 +219,21 @@ In un punto la classe $+1$ ha probabilità $p$. Trova la $f$ che rende minima la
 
 ## Hai capito? {#domande}
 
-::: domanda Una multa infinita
+::: domanda Limite di $C$ infinito
 Che cosa succede con $C\to\infty$ quando le classi sono mescolate?
 ( ) Il modello dichiara sempre la classe più numerosa. | Succede semmai con $C$ piccolissimo.
 (x) Conta soltanto la somma delle invasioni, e la larghezza smette di pesare. | Il freno sparisce, e con un kernel ricco il modello insegue ogni punto.
 ( ) Si ottiene la strada più larga senza errori. | Con classi mescolate quella strada non esiste.
 :::
 
-::: domanda Novantasei punti di supporto su cento
+::: domanda Molti vettori di supporto
 Un modello con kernel a campana ha zero errori sui dati visti e $96$ punti di supporto su $100$. Che cosa sospetti?
 ( ) Che $C$ sia troppo piccolo. | Con $C$ piccolo molti punti stanno sulla strada, e gli errori sui visti di solito compaiono.
 ( ) Che i dati siano pochi e vadano bene così. | Il conto dei punti di supporto parla del modello.
 (x) Che $\gamma$ sia troppo grande: ogni punto decide soltanto per sé. | Nel laboratorio, con $\gamma=100$, sui punti nuovi si sbaglia il $20\%$.
 :::
 
-::: domanda Un dato lontanissimo
+::: domanda Influenza di un errore di registrazione
 Una *versicolor* è stata registrata con misure enormi, in piena zona *virginica*. Quale metodo ne risente di meno?
 (x) Il margine morbido con $C$ moderato. | Il suo $\alpha$ è al massimo $C$, per quanto sia lontana.
 ( ) La strada senza errori. | Con quel dato la strada smette di esistere.

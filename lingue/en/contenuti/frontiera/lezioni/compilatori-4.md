@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Sixteen places for two hundred names
+::: problema Register allocation
 A function uses two hundred names. The processor has sixteen registers, and reads them in the blink of an eye; everything else is in [memory](unit:memoria-e-cache-1), tens or hundreds of times farther away. Who gets the sixteen places? The compiler answers in a few thousandths of a second, for every function, and usually manages to accommodate **all two hundred**. How does it do it?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many registers are enough?
+::: previsione Minimum number of registers
 The stretch `c = a + b`, `d = c * a`, `e = d - b`, `f = e + c`, `g = f * d` uses seven names. At the bottom only `g` is needed. How many registers are enough for nobody to end up in memory?
 ( ) Seven, one per name.
 ( ) Five, as many as the lines.
@@ -69,7 +69,7 @@ $$n^*=\frac{C}{i-m}.$$
 
 **Who collects.** An object created during execution takes up memory as long as someone can reach it. In many languages a **garbage collector** every now and then travels the graph of the objects starting from the live names: what it has visited stays, the rest is free. It is a [visit](unit:grafi-e-alberi-3), and costs in proportion to what is alive.
 
-::: approfondimento The compiler that compiles itself
+::: approfondimento Self-compiling compiler
 The C compiler is written in C. The first had to be born elsewhere: a minimal translator is written by hand, with it a slightly richer compiler is translated, and from then on each one translates the next. Ken Thompson, in his Turing award lecture, published in $1984$, drew a warning from this. A modified compiler can recognise when it is translating the program that checks passwords, and add a secret door to it. It can also recognise when it is translating **itself**, and add the modification to the new copy. The text of the compiler, at that point, can go back to being clean: the door is only in the translated program, and is handed down. Today remedies are sought by comparing compilers born along different paths, and with builds that anyone can redo obtaining the same bytes.
 :::
 
@@ -83,7 +83,7 @@ The C compiler is written in C. The first had to be born elsewhere: a minimal tr
 
 ## Worked examples {#esempi}
 
-::: esempio Translating on the fly
+::: esempio Advantage of just-in-time translation
 Interpreting a line costs $50$ nanoseconds, running it translated $2$, translating it $24$ microseconds, that is $24\,000$ nanoseconds.
 
 **The break-even point.** $n^*=24\,000/(50-2)=500$ executions.
@@ -147,21 +147,21 @@ The seven names fit in three registers, and in a thousand cases the receptionist
 
 ## Common mistakes {#errori}
 
-::: errore Using fewer names to save registers
+::: errore Reuse of a variable for different purposes
 Reusing the same variable for three different purposes does not help the compiler, and confuses the reader. What counts is how many names are alive together, and the compiler separates by itself the different lives of the same name.
 :::
 
-::: errore Judging a just-in-time translator by its first moments
+::: errore Measurement limited to the warm-up phase
 The first executions are interpreted, those in the middle pay for the translation, the last ones run fast. A measurement that averages them all tells of something that never happens.
 :::
 
-::: errore Believing that with a collector memory cannot leak
+::: errore Memory leaks with a garbage collector
 A dictionary that remembers every request received is reachable, and therefore stays, with everything it contains. The collector frees what nobody can reach; forgetting is the job of whoever writes the program.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The most crowded night [base]
+::: esercizio Maximum of overlapping intervals [base]
 Five names live in the intervals $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, $e:[5,8)$. How many registers are needed? Assign them.
 >>> soluzione
 **The crowd.** Between $2$ and $3$ there are $a,b,c$; between $5$ and $6$ there are $c,d,e$. The maximum is $3$.
@@ -169,7 +169,7 @@ Five names live in the intervals $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, $e:
 **The assignment.** $a\to r_1$, $b\to r_2$, $c\to r_3$. At $4$ $r_1$ and $r_2$ are free: $d\to r_1$, and $e\to r_2$.
 :::
 
-::: esercizio Translating or interpreting [base]
+::: esercizio Threshold between interpretation and translation [base]
 Interpreting costs $30$, running the translated code $5$, translating $1000$. (a) Find the break-even. (b) A function is called $25$ times: what is best? (c) And $400$ times? How much is saved?
 >>> soluzione
 **(a)** $1000/(30-5)=40$ executions. **(b)** Interpreting: $750$ against $1000+125$.
@@ -177,7 +177,7 @@ Interpreting costs $30$, running the translated code $5$, translating $1000$. (a
 **(c)** Translating: $1000+2000=3000$ against $12\,000$. $9000$ are saved, three quarters.
 :::
 
-::: esercizio Four in a circle [medio]
+::: esercizio Cyclic interferences and number of registers [medio]
 The interference graph is a cycle of four nodes, $a\,b\,c\,d$, and there are $k=2$ registers. (a) Can the rule "set aside whoever has fewer than $k$ neighbours" be applied? (b) If $a$ is set aside in hope, what happens to the others? (c) On its return does $a$ find a colour? And if the cycle had five nodes?
 >>> soluzione
 **(a)** No: all have two neighbours, and $2$ is not less than $2$.
@@ -187,7 +187,7 @@ The interference graph is a cycle of four nodes, $a\,b\,c\,d$, and there are $k=
 **(c)** $b$ and $d$ have the same colour, different from $c$: one is left for $a$, and the hope was right. With five nodes the cycle is odd, two colours are not enough, and someone goes to memory.
 :::
 
-::: esercizio Who stays [medio]
+::: esercizio Reachable objects [medio]
 From the live names object A is reached. A leads to B and C, C leads to A, D leads to B, E leads to F and F leads to E. (a) What does the collector free? (b) A different method counts, for every object, how many references arrive at it, and frees it when they are zero. Which objects does it free? (c) What escapes it, and why?
 >>> soluzione
 **(a)** A, B, C are visited. D, E, F are freed.
@@ -197,7 +197,7 @@ From the live names object A is reached. A leads to B and C, C leads to A, D lea
 **(c)** E and F hold each other: each has one incoming reference, from the other. The count looks only at the neighbours, and to notice a detached loop one must start from the live names. Python uses both methods.
 :::
 
-::: esercizio A loop that wants three [avanzato]
+::: esercizio Circular intervals and registers [avanzato]
 A loop has three points, $1,2,3$, and after $3$ we go back to $1$. The name $a$ is alive in the passage from $1$ to $2$ and in that from $2$ to $3$; $b$ from $2$ to $3$ and from $3$ to $1$; $c$ from $3$ to $1$ and from $1$ to $2$. (a) How many are alive in each passage? (b) How many registers are needed, if every name must always stay in the same one? (c) Why does the proof of the intervals fail here? (d) With one extra copy, `mov`, are two registers enough?
 >>> soluzione
 **(a)** From $1$ to $2$: $a,c$. From $2$ to $3$: $a,b$. From $3$ to $1$: $b,c$. Always two.
@@ -211,21 +211,21 @@ A loop has three points, $1,2,3$, and after $3$ we go back to $1$. The name $a$ 
 
 ## Did you get it? {#domande}
 
-::: domanda Who can share a register
+::: domanda Sharing of a register
 When can two names stay in the same register?
 ( ) When they appear on different lines. | A name may be needed even on lines where it does not appear.
 (x) When at no point are both needed. | One leaves before the other arrives.
 ( ) When they always have the same value. | Much less is enough, and in that case one of the two is superfluous.
 :::
 
-::: domanda Why warm up
+::: domanda Delay of the translation
 A just-in-time translator waits until a function has been run many times. Why does it not translate it at once?
 ( ) Because the processor must warm up. | It is a metaphor, and it is about the counts.
 (x) Because translating costs, and many functions run only once. | Below the break-even time would be lost.
 ( ) Because at first the function might be wrong. | Correctness has nothing to do with the choice.
 :::
 
-::: domanda What gets freed
+::: domanda Reachability and future use
 An object is reachable from a live name, and the program will never use it again. What does the collector do?
 (x) It keeps it. | It looks at whether it can be reached, which is a question with an answer.
 ( ) It stops the program with a warning. | Keeping too much is allowed, and costs only space.

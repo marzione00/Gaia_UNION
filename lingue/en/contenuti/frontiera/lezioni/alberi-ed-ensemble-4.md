@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A mediocre pupil, a hundred times
+::: problema Combination of weak models
 A tree with a single question can do very little: it divides the data into two and answers with two numbers. A forest of such trees stays weak, because the mean of rough answers is rough. Can we build an excellent model using only mediocre pieces?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Going on forever
+::: previsione Overfitting in boosting
 We add small trees with one question, each taken at three tenths. The error on the points seen always falls. What does the one on the three hundred new points do?
 ( ) It always falls too, as in a forest.
 ( ) It stays still after the first small tree.
@@ -86,7 +86,7 @@ It is the gradient descent already seen for the coefficients, with one differenc
 | too many trees | no harm | the noise is learned |
 | calculated | in parallel | one step after another |
 
-::: approfondimento A question of theory, and faces in cameras
+::: approfondimento From Kearns and Valiant's theory to AdaBoost
 At the end of the eighties Michael Kearns and Leslie Valiant asked whether a method slightly better than a coin could be turned into one as precise as we like. Robert Schapire answered yes in $1990$, with a construction nobody would have used in practice. With Yoav Freund, a few years later, he drew AdaBoost from it, which can be written in ten lines. In $2001$ Paul Viola and Michael Jones used it to find faces in an image in real time: it is the frame that for years appeared on the screens of cameras. In the same year Jerome Friedman reread it as a gradient descent.
 :::
 
@@ -104,7 +104,7 @@ smaller than $\lVert r\rVert^2$ for $0<\nu<2$, as long as $h\ne0$. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio Two steps by hand
+::: esempio Two boosting steps
 Data: $x=1,2,3,4$ and $y=1,2,6,7$. We use a small tree with one question. What is left after one step with $\nu=1$? And with $\nu=0.5$?
 
 **The beginning.** $F_0=4$, residuals $-3,-2,2,3$. The best cut is at $2.5$, with answers $-2.5$ and $2.5$.
@@ -116,7 +116,7 @@ Data: $x=1,2,3,4$ and $y=1,2,6,7$. We use a small tree with one question. What i
 **The reading.** The formula of the proof works out, with $\lVert h\rVert^2=25$.
 :::
 
-::: esempio Weights that shift
+::: esempio Weight update in AdaBoost
 Ten data of weight $0.1$. A classifier gets three wrong. What is its vote worth, and what are the new weights?
 
 **The vote.** $\varepsilon=0.3$, $\alpha=\tfrac12\ln\tfrac{0.7}{0.3}\approx 0.424$.
@@ -126,7 +126,7 @@ Ten data of weight $0.1$. A classifier gets three wrong. What is its vote worth,
 **The reading.** Three data out of ten are now worth half the total.
 :::
 
-::: esempio Forest or boosting?
+::: esempio Choice between forest and boosting
 You have $500$ cases, many useless measurements, little time to try settings. A colleague has $200\,000$ and a week of computing. What suits each of you?
 
 **For you** a forest: it does well almost without adjustments and gives the free test of the out-of-bag cases.
@@ -178,21 +178,21 @@ The first column of errors always falls, as the proof says. The second has a min
 
 ## Common mistakes {#errori}
 
-::: errore Adding trees to be on the safe side
+::: errore Trees added without control
 In a forest it is harmless. In boosting every extra tree works on the residuals left, which in the end are only noise. We stop when the error on the choosing data stops falling.
 :::
 
-::: errore Raising the share to be quicker
+::: errore High learning rate
 With $\nu=1$ a few steps are enough, and the result is usually worse: every small tree decides alone too large a part of the model.
 :::
 
-::: errore Ignoring the wrong labels
+::: errore Wrong labels
 A datum with its class written wrongly stays wrong at every step, and its weight grows. After many steps the model devotes itself mostly to it. It pays to look at the heaviest data: often they are transcription errors.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio One step by hand [base]
+::: esercizio Boosting step with rate $0.5$ [base]
 With $x=1,2,3,4$ and $y=2,4,9,13$, take one step with $\nu=0.5$ and a small tree. What are the new predictions?
 >>> soluzione
 **The residuals.** $F_0=7$: $-5,-3,2,6$.
@@ -202,7 +202,7 @@ With $x=1,2,3,4$ and $y=2,4,9,13$, take one step with $\nu=0.5$ and a small tree
 **The predictions.** $7\mp0.5\cdot4$: $5,5,9,9$.
 :::
 
-::: esercizio How many blows [base]
+::: esercizio Steps to reduce a residual [base]
 A datum is alone in its leaf at every step and has residual $8$. After how many steps does the residual fall below $1$, with $\nu=0.1$? And with $\nu=0.3$?
 >>> soluzione
 **The rule.** At every step the residual is multiplied by $1-\nu$.
@@ -210,7 +210,7 @@ A datum is alone in its leaf at every step and has residual $8$. After how many 
 **The steps.** $8\cdot0.9^k<1$ for $k\ge20$; $8\cdot0.7^k<1$ for $k\ge6$.
 :::
 
-::: esercizio The fastest share [medio]
+::: esercizio Optimal rate for a single step [medio]
 From the formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ find the share that lowers the error most in one step. What happens with $\nu=2$, and with $\nu=2.5$? Why then do we use $0.1$?
 >>> soluzione
 **The maximum** of $\nu(2-\nu)$ is at $\nu=1$: the whole $\lVert h\rVert^2$ is removed.
@@ -220,7 +220,7 @@ From the formula $\lVert r\rVert^2-\nu(2-\nu)\lVert h\rVert^2$ find the share th
 **The reason.** The formula speaks of the data seen. Small steps let many different trees take part, and their sum is smoother on new data.
 :::
 
-::: esercizio Other losses [medio]
+::: esercizio Gradient of other loss functions [medio]
 Find what every tree must learn with $L=|y-F|$, and with the surprise of the logistic for $(y=1,p=0.9)$ and $(y=0,p=0.9)$. Which loss best resists an absurd datum?
 >>> soluzione
 **The absolute value.** $-\tfrac{\partial L}{\partial F}=\operatorname{sgn}(y-F)$: only $+1$ or $-1$.
@@ -230,7 +230,7 @@ Find what every tree must learn with $L=|y-F|$, and with the surprise of the log
 **The absurd.** With squares a very distant datum gives an enormous residual. With the absolute value it weighs as much as the others.
 :::
 
-::: esercizio How fast AdaBoost learns [avanzato]
+::: esercizio Convergence of AdaBoost [avanzato]
 Every weak classifier has weighted error $\varepsilon_t$. It can be shown that the final error on the data seen is at most $\prod_t2\sqrt{\varepsilon_t(1-\varepsilon_t)}$. With $\varepsilon_t=0.3$ always and a hundred data, after how many steps is the error certainly zero? Explain where the product comes from.
 >>> soluzione
 **The steps.** $2\sqrt{0.21}\approx 0.9165$. The error is a multiple of $\tfrac1{100}$: it is enough to go below $0.01$, that is $T>\tfrac{\ln100}{0.0872}\approx 52.8$. Fifty-three steps.
@@ -242,21 +242,21 @@ Every weak classifier has weighted error $\varepsilon_t$. It can be shown that t
 
 ## Did you get it? {#domande}
 
-::: domanda Sharing out the work
+::: domanda Parallelism of forests and boosting
 You have a hundred processors. Which method lends itself best to using them all, one tree each?
 ( ) It is the same, the number of trees is the same. | What counts is the order in which they are needed, which in boosting is forced.
 (x) The forest. | Its trees do not need each other.
 ( ) Boosting. | Tree $t$ needs the residuals left by tree $t-1$.
 :::
 
-::: domanda Trees with one question
+::: domanda Limits of single-split trees
 A boosting uses only trees with one question. What can it never learn?
 ( ) A smooth curve. | With many small steps we can get as close as we like.
 ( ) A decreasing relationship. | Every step may go up or down.
 (x) A chessboard, where the combination of two measurements counts. | A sum of functions of one measurement at a time sees it as flat.
 :::
 
-::: domanda Residuals that look like noise
+::: domanda Residuals without structure
 After eighty trees the residuals on the data seen look like pure noise, and the error on the choosing data has been still for thirty steps. What do you do?
 ( ) You go on until the residuals are zero. | What is left to learn is the noise, which in new data will be different.
 ( ) You move to larger trees, to finish sooner. | They would learn the noise faster.

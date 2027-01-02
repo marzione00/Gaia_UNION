@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Comparison between different locks
+::: problema Comparison between different ciphers
 ML-KEM exists in three sizes, $512$, $768$ and $1024$. AES in three, $128$, $192$ and $256$. RSA has one of $2048$, which is worth as much as AES with $112$. The numbers measure different things: unknowns, bits of key, digits of a product. An administrator must choose one for each system, and must justify it. With which yardstick are they compared?
 :::
 
@@ -103,7 +103,7 @@ The quantum numbers are those of an analysis of $2020$; the original NIST call, 
 4. All the links of the chain must have a similar category: what counts is the weakest one's.
 :::
 
-::: approfondimento A quantum gate is expensive
+::: approfondimento Cost of a quantum gate
 Counting ordinary and quantum gates in the same way is a gift to the attacker. An ordinary processor performs billions of gates per second for each of its units, at a tiny expense of energy for each. A Toffoli gate protected by a [correcting code](unit:correzione-degli-errori-4) occupies thousands of qubits for a few microseconds, inside a plant that cools and watches over them. The gap is many orders of magnitude, and translates into tens of bits that the tables leave out. The silence is deliberate: if one day quantum gates became cheap, the levels would remain valid.
 :::
 
@@ -135,7 +135,7 @@ If a gate lasted a nanosecond, how would the computation change?
 **The machines.** $2^{157-2\cdot58.13}=2^{40.7}$: almost two thousand billion. The speed enters squared, and the number stays out of reach.
 :::
 
-::: esempio The weakest link
+::: esempio Security of the weakest link
 A service uses ML-KEM-1024 to exchange the key, AES-128 to encrypt and signs with $256$-bit ECDSA. What is its level?
 
 **Against ordinary machines.** $128$ bits, for AES and for the signature: the category $5$ of the exchange is wasted.

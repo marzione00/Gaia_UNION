@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La frase che si morde la coda
+::: problema Generazione di testo per estrazioni successive
 Un modello sa dire, per ogni inizio di frase, quanto è probabile ogni parola seguente. Per fargli scrivere un testo sembra ovvio prendere ogni volta la più probabile. Prova: con un modello nato da ventiquattro lezioni di statistica si ottiene «la lettura. la lettura. la lettura.», all'infinito. Che cosa è andato storto?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Guardare più indietro
+::: previsione Lunghezza del contesto in un modello a conteggi
 Il modello del laboratorio conta quali parole seguono le ultime che ha scritto. Se passa da guardare una parola indietro a guardarne tre, che cosa succede su un testo **nuovo**?
 ( ) Prevede molto meglio: ha più informazioni.
 (x) Prevede un po' peggio: quasi tutte le terne sono nuove.
@@ -89,7 +89,7 @@ Un modello addestrato a prevedere il pezzo seguente impara ciò che **suona** pl
 
 Rimedi parziali: dare al modello le fonti da consultare e chiedergli di citarle, fargli usare una calcolatrice per i conti, premiarlo quando dichiara di non sapere. Chi legge controlla comunque ciò che conta.
 
-::: approfondimento Quanto grande, quanto letto
+::: approfondimento Leggi di scala dei modelli linguistici
 Nel $1948$ Claude Shannon mostrò testi inglesi composti a sorte: prima lettere con le frequenze giuste, poi parole scelte guardando la precedente. Aveva fatto il lavoro a mano, aprendo libri a caso. Nel $2020$ un gruppo guidato da Jared Kaplan osservò che la sorpresa media cala con regolarità quando crescono insieme pesi, testi e conti. Nel $2022$ Jordan Hoffmann e colleghi trovarono che molti modelli erano troppo grandi per ciò che avevano letto: con lo stesso calcolo, settanta miliardi di pesi e $1400$ miliardi di pezzi facevano meglio di modelli quattro volte più grandi. Circa venti pezzi letti per ogni peso.
 :::
 
@@ -105,7 +105,7 @@ Nel $1948$ Claude Shannon mostrò testi inglesi composti a sorte: prima lettere 
 
 ## Esempi svolti {#esempi}
 
-::: esempio La probabilità di una frase
+::: esempio Probabilità e perplessità di una frase
 Un modello dà $P(\text{il})=0{,}1$, $P(\text{mare}\mid\text{il})=0{,}02$, $P(\text{luccica}\mid\text{il mare})=0{,}05$. Quanto vale la probabilità della frase, e quanto la perplessità?
 
 **La probabilità.** $0{,}1\cdot0{,}02\cdot0{,}05=0{,}0001$.
@@ -115,7 +115,7 @@ Un modello dà $P(\text{il})=0{,}1$, $P(\text{mare}\mid\text{il})=0{,}02$, $P(\t
 **La lettura.** Ogni testo preciso è improbabilissimo. Si confrontano perplessità, che tolgono l'effetto della lunghezza.
 :::
 
-::: esempio Raffreddare e tagliare
+::: esempio Temperatura e troncamento della distribuzione
 Le quote sono $0{,}4$, $0{,}25$, $0{,}18$, $0{,}12$, $0{,}05$. Calcola quelle con $T=\tfrac12$, con il taglio alle prime tre, e con il taglio di massa all'$80\%$.
 
 **Con $T=\tfrac12$** si fanno i quadrati: $0{,}16$; $0{,}0625$; $0{,}0324$; $0{,}0144$; $0{,}0025$, somma $0{,}2718$. Quote $59\%$, $23\%$, $12\%$, $5\%$, $1\%$.
@@ -125,7 +125,7 @@ Le quote sono $0{,}4$, $0{,}25$, $0{,}18$, $0{,}12$, $0{,}05$. Calcola quelle co
 **Massa $80\%$.** $0{,}4+0{,}25=0{,}65$ è poco, con la terza si arriva a $0{,}83$: di nuovo tre parole. Se la prima avesse avuto $0{,}85$ ne sarebbe bastata una.
 :::
 
-::: esempio Quanto costa un addestramento
+::: esempio Costo di un addestramento
 Un modello ha $70$ miliardi di pesi e legge $1400$ miliardi di pezzi. Per ogni pezzo servono circa $6$ operazioni per peso, fra andata e ritorno. Quante operazioni in tutto? Quanto tempo con mille schede da $10^{15}$ operazioni al secondo, usate a metà?
 
 **Le operazioni.** $6\cdot7\cdot10^{10}\cdot1{,}4\cdot10^{12}=5{,}88\cdot10^{23}$.
@@ -169,21 +169,21 @@ Il primo attore prende sempre la parola più frequente e gira in tondo. Il secon
 
 ## Gli errori tipici {#errori}
 
-::: errore Scambiare sicurezza e verità
+::: errore Probabilità elevata scambiata per verità
 Una quota del $95\%$ sulla parola seguente dice che nei testi, dopo quell'inizio, viene quasi sempre quella parola. Se i testi ripetono un errore, il modello lo ripete con sicurezza.
 :::
 
-::: errore Confrontare perplessità diverse
+::: errore Perplessità con vocabolari diversi
 La perplessità conta i pezzi. Due modelli con vocabolari diversi tagliano lo stesso testo in un numero diverso di pezzi, e i loro valori non si confrontano direttamente. Si passa ai bit per carattere.
 :::
 
-::: errore Credere che ricordi la conversazione
+::: errore Memoria attribuita al modello
 A ogni passo il modello rilegge tutto il testo che gli si dà, e nient'altro. Se una conversazione supera la lunghezza massima, l'inizio esce dalla finestra e per lui è come se mancasse, a meno che un programma attorno glielo riporti.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Temperatura a mano [base]
+::: esercizio Effetto della temperatura su tre parole [base]
 Tre parole hanno quote $0{,}5$, $0{,}3$, $0{,}2$. Trova le quote con $T=0{,}5$ e con la sola prima coppia.
 >>> soluzione
 **Con $T=0{,}5$.** Quadrati $0{,}25$; $0{,}09$; $0{,}04$, somma $0{,}38$: $65{,}8\%$, $23{,}7\%$, $10{,}5\%$.
@@ -191,7 +191,7 @@ Tre parole hanno quote $0{,}5$, $0{,}3$, $0{,}2$. Trova le quote con $T=0{,}5$ e
 **Prime due.** $\tfrac{0{,}5}{0{,}8}=62{,}5\%$ e $37{,}5\%$.
 :::
 
-::: esercizio Quante terne [base]
+::: esercizio Numero di coppie e di terne [base]
 Un vocabolario ha $20\,000$ parole. Quante coppie e quante terne diverse sono possibili? Se una biblioteca contiene un miliardo di parole, quale quota delle terne può contenere al massimo?
 >>> soluzione
 **Coppie.** $4\cdot10^8$. **Terne.** $8\cdot10^{12}$.
@@ -199,7 +199,7 @@ Un vocabolario ha $20\,000$ parole. Quante coppie e quante terne diverse sono po
 **La quota.** $\tfrac{10^9}{8\cdot10^{12}}\approx 0{,}01\%$. Molte terne mancanti sono comunque frasi sensate.
 :::
 
-::: esercizio La frase migliore [medio]
+::: esercizio Ricerca a fascio e scelta avida [medio]
 Dopo l'inizio, un modello dà: «rosso» $0{,}5$, «verde» $0{,}3$, «blu» $0{,}2$. Dopo «rosso»: due seguiti da $0{,}5$. Dopo «verde»: uno da $0{,}9$ e uno da $0{,}1$. Dopo «blu»: uno da $1$. Quale coppia è la più probabile? Quale si ottiene scegliendo sempre la più probabile? E tenendo aperte le **due** strade migliori a ogni passo?
 >>> soluzione
 **Tutte.** Rosso: $0{,}25$ e $0{,}25$. Verde: $0{,}27$ e $0{,}03$. Blu: $0{,}2$. La migliore comincia con «verde».
@@ -209,7 +209,7 @@ Dopo l'inizio, un modello dà: «rosso» $0{,}5$, «verde» $0{,}3$, «blu» $0{
 **Due strade aperte.** Si tengono «rosso» e «verde», e al passo dopo si trova $0{,}27$. È una ricerca a fascio: utile per tradurre, meno per raccontare, perché le frasi più probabili sono anche le più scontate.
 :::
 
-::: esercizio Riconoscere la copia [medio]
+::: esercizio Riconoscimento di un testo copiato [medio]
 Nel laboratorio, con tre parole di contesto, il 95% degli inizi visti ha una sola continuazione (93% in inglese). Che cosa ne segue per i testi che il modello scrive? Come controlleresti se un modello molto più grande sta ricopiando?
 >>> soluzione
 **La conseguenza.** Quasi a ogni passo la scelta è obbligata: il modello riproduce frasi intere finché incontra un inizio con due seguiti, dove può cambiare binario.
@@ -217,7 +217,7 @@ Nel laboratorio, con tre parole di contesto, il 95% degli inizi visti ha una sol
 **Il controllo.** Si cercano nel testo di addestramento le sequenze lunghe scritte dal modello, per esempio dodici parole di fila uguali. Oppure gli si dà l'inizio di un testo noto e si guarda se lo continua alla lettera.
 :::
 
-::: esercizio Il limite di chi prevede [avanzato]
+::: esercizio Entropia come limite della perdita [avanzato]
 Un autore scrive estraendo ogni parola da una distribuzione $p$. Un modello la crede $q$. Mostra che la sorpresa media del modello supera quella dell'autore di una quantità mai negativa, e di' quale. Che cosa significa per un modello con perplessità $12$ su un testo la cui perplessità vera è $10$?
 >>> soluzione
 **La differenza.** $-\sum p\ln q+\sum p\ln p=\sum p\ln\tfrac pq=D(p\Vert q)$.
@@ -229,21 +229,21 @@ Un autore scrive estraendo ogni parola da una distribuzione $p$. Un modello la c
 
 ## Hai capito? {#domande}
 
-::: domanda Una citazione perfetta
+::: domanda Verifica di una citazione generata
 Un modello ti dà una citazione con autore, titolo, anno e pagina. Che cosa ne sai?
 ( ) Che esiste: nessuno inventerebbe un numero di pagina. | Un numero di pagina è facilissimo da comporre, ha la forma giusta.
 ( ) Che è falsa. | Può essere vera, soprattutto se l'opera è molto citata.
 (x) Che ha la forma di una citazione; se esiste va controllato. | Il modello produce sequenze plausibili, e la forma delle citazioni è regolare.
 :::
 
-::: domanda Temperatura zero
+::: domanda Affidabilità a temperatura zero
 Con la temperatura quasi nulla un modello diventa più affidabile?
 ( ) No, perché sceglie a caso. | A temperatura quasi nulla il caso sparisce.
 ( ) Sì, perché smette di inventare. | Se la continuazione più probabile è falsa, la ripete ogni volta.
 (x) Diventa ripetibile: dà sempre la risposta che ritiene più probabile, giusta o sbagliata. | La temperatura cambia la scelta, le quote restano quelle.
 :::
 
-::: domanda Contesti nuovi
+::: domanda Generalizzazione a contesti mai visti
 Perché un transformer prevede bene dopo un inizio di cento parole mai visto, mentre un modello a conteggi fallisce già con tre?
 ( ) Perché guarda soltanto l'ultima parola. | Le guarda tutte, con pesi che dipendono dal contenuto.
 (x) Perché confronta significati: inizi simili ricevono previsioni simili. | Le righe imparate e l'attenzione trasferiscono ciò che ha visto altrove.

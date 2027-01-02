@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A hundred papers almost in order
+::: problema Sorting of a nearly sorted list
 A teacher collects a hundred papers already in alphabetical order. Three students hand in late and their sheets end up at the bottom. Putting three sheets back in place is a matter of a minute. A program that sorts from scratch would make almost five thousand comparisons. How does one write a method that notices the work already done?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A list already in place
+::: previsione Insertion sort on sorted data
 A thousand numbers are **already** in increasing order. How many comparisons does selection sort make?
 ( ) Zero.
 ( ) $999$.
@@ -76,7 +76,7 @@ For a random row the inversions are on average $\tfrac{n(n-1)}4$. With a million
 
 The two methods have a trade all the same. Selection writes little, and pays when writing is expensive. Insertion is unbeatable under twenty elements or so and on almost sorted data.
 
-::: approfondimento The method that sorts the world, and its mistake
+::: approfondimento Timsort
 In $2002$ Tim Peters wrote a sort for Python starting from an observation: real data contain stretches already in order. His program looks for these stretches, lengthens the shorter ones **by insertion**, and then merges them in pairs. It worked so well that it passed to Java and to Android phones. In $2015$ a group led by Stijn de Gouw tried to prove the Java version correct, with the help of a program for proofs. The proof always stopped at the same point: the invariant that the code declared on certain lengths was false, in extremely rare cases. They built a list that made the most used method in the world fail, and proposed the correction. Thirteen years of tests had seen billions of successful sorts. The mistake was found by those who were trying to write **why** it works.
 :::
 
@@ -90,7 +90,7 @@ In $2002$ Tim Peters wrote a sort for Python starting from an observation: real 
 
 ## Worked examples {#esempi}
 
-::: esempio Following the two methods
+::: esempio Comparisons and moves of two methods
 Sort $5,2,4,6,1,3$ with both. Count comparisons and moves.
 
 **Selection.** The minimum $1$ is exchanged with $5$: $1,2,4,6,5,3$. Then $2$ stays. $3$ is exchanged with $4$: $1,2,3,6,5,4$. $4$ with $6$: $1,2,3,4,5,6$. Three exchanges, and $5+4+3+2+1=15$ comparisons.
@@ -100,7 +100,7 @@ Sort $5,2,4,6,1,3$ with both. Count comparisons and moves.
 **The comparisons.** One for each climbed over, plus one that stops, except for $2$ and $1$, which got to the head: $1+2+1+4+4=12$.
 :::
 
-::: esempio How similar two rankings are
+::: esempio Distance between two rankings
 Anna ranks five films $A,B,C,D,E$. Bruno ranks them $B,A,D,E,C$. How is their disagreement measured?
 
 **The numbers.** In place of Bruno's films we write the places they have for Anna: $2,1,4,5,3$.
@@ -174,21 +174,21 @@ The column of the boxes and that of the inversions are equal, as proved. With th
 
 ## Common mistakes {#errori}
 
-::: errore Believing that a method is simply slow
+::: errore Worst case extended to every input
 "Insertion is quadratic" describes the average and the worst case. On almost sorted data it is linear, and in real libraries it sorts the short stretches inside the fast methods.
 :::
 
-::: errore Counting only the comparisons
+::: errore Cost limited to comparisons
 If every element is a heavy object, moving it costs more than comparing it. Selection makes at most $n-1$ exchanges, and on certain data it is the right choice. Before counting we decide what costs.
 :::
 
-::: errore Sorting to find the minimum
+::: errore Full sorting for the minimum alone
 For the minimum one pass is enough, $n-1$ comparisons. We sort when the order will be needed several times, or when we want the whole list.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four cards [base]
+::: esercizio Trace of an insertion sort [base]
 Sort $3,1,4,2$ by insertion, writing the row after every card. How many boxes in all? List the inversions and check.
 >>> soluzione
 **The rows.** $1,3,4,2$ (one box); $1,3,4,2$ (none); $1,2,3,4$ (two).
@@ -196,7 +196,7 @@ Sort $3,1,4,2$ by insertion, writing the row after every card. How many boxes in
 **The inversions.** $(3,1)$, $(3,2)$, $(4,2)$: three, like the boxes.
 :::
 
-::: esercizio The hundred papers [base]
+::: esercizio Cost of adding a few elements [base]
 A list of $100$ names is sorted, and $3$ are added at the end. How many comparisons does insertion make at most? And selection, on the $103$?
 >>> soluzione
 **Insertion.** The first $100$ cost $99$ comparisons. The three new ones climb over at most $100$, $101$, $102$ names: $99+303=402$.
@@ -204,7 +204,7 @@ A list of $100$ names is sorted, and $3$ are added at the end. How many comparis
 **Selection.** $\tfrac{103\cdot102}2=5253$, in any case.
 :::
 
-::: esercizio Nobody is far from home [medio]
+::: esercizio Elements close to their final position [medio]
 In a row every element is at most $1$ place away from the one it will have at the end. How many inversions are there at most? How much does insertion work? What shape do these rows have?
 >>> soluzione
 **The shape.** The smallest is at place $1$ or $2$. If it is at $2$, at place $1$ there is someone who must go to $2$: they are two exchanged neighbours. Having removed them, we repeat on the rest.
@@ -214,7 +214,7 @@ In a row every element is at most $1$ place away from the one it will have at th
 **The work.** At most $\tfrac n2+n-1$ comparisons: linear. It is the case of data that arrive from a network with small delays.
 :::
 
-::: esercizio Jumping instead of walking [medio]
+::: esercizio Insertion with binary search [medio]
 To find the place of $v_k$ in the part already sorted we can use the search by halves. How many comparisons are needed in all with $n=1000$, at most? What stays quadratic?
 >>> soluzione
 **The comparisons.** Inserting among $k-1$ elements requires at most $\lceil\log_2k\rceil$. The sum from $2$ to $1000$ is less than $1000\cdot10=10\,000$; the exact count gives $8977$.
@@ -224,7 +224,7 @@ To find the place of $v_k$ in the part already sorted we can use the search by h
 **When it pays.** If comparing is expensive and moving almost free, for example long texts of which only the addresses are moved.
 :::
 
-::: esercizio The minimum of exchanges [avanzato]
+::: esercizio Minimum swaps and cycles of a permutation [avanzato]
 Now any two elements **whatever** can be exchanged. Draw an arrow from every place to the place where its element must go: cycles are formed. Prove that at least $n-c$ exchanges are needed, where $c$ is the number of cycles, counting also those of a single place, and that they are enough. How many for $3,1,2,5,4$?
 >>> soluzione
 **An exchange.** Exchanging two elements of the same cycle, the cycle splits into two. Exchanging two of different cycles, the cycles merge. So $c$ changes by $1$.
@@ -236,21 +236,21 @@ Now any two elements **whatever** can be exchanged. Draw an arrow from every pla
 
 ## Did you get it? {#domande}
 
-::: domanda Which method notices the order
+::: domanda Choice of the method for nearly sorted data
 A file with a million lines is already sorted, except for two neighbouring lines exchanged. Which method ends in about a million comparisons?
 ( ) Selection. | It makes five hundred billion, in any case.
 ( ) Neither. | Insertion exploits the order already present.
 (x) Insertion. | $I=1$: the comparisons are at most $n$.
 :::
 
-::: domanda The greatest disorder
+::: domanda Maximum number of inversions
 How many inversions does the row $5,4,3,2,1$ have?
 ( ) $5$. | One per element would be too few.
 ( ) $4$. | They are the pairs of neighbours only.
 (x) $10$. | All the pairs: $\tfrac{5\cdot4}2$.
 :::
 
-::: domanda Why neighbours are a limit
+::: domanda Limit of swaps between adjacent elements
 Why is a method that exchanges only neighbouring elements slow on random data?
 (x) Because every exchange removes at most one inversion. | And on average there are $\tfrac{n(n-1)}4$.
 ( ) Because it uses too much memory. | It works in place, without other memory.

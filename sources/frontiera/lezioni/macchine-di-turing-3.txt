@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una macchina per ogni lavoro? ¦ One machine for every job?
+::: problema Esistenza di una macchina universale ¦ Existence of a universal machine
 Un frullatore frulla, un ferro stira. Una [macchina di Turing](unit:macchine-di-turing-1) che somma sa soltanto sommare: per moltiplicare se ne costruisce un'altra, con un'altra tabella. Il telefono che hai in tasca fa la calcolatrice, la mappa, il pianoforte, e i circuiti restano gli stessi. Come può una macchina, costruita una volta sola, fare il lavoro di tutte, comprese quelle che nessuno ha ancora pensato?
 @ A blender blends, an iron irons. A [Turing machine](unit:macchine-di-turing-1) that adds can only add: to multiply we build another, with another table. The telephone in your pocket is a calculator, a map, a piano, and the circuits stay the same. How can a machine, built only once, do the work of all of them, including those that nobody has yet thought of?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ A score speaks of notes, never of pianists. A table written on the tape is a datum like the others: the universal machine can receive **itself**.
 
 # esperimento
-::: previsione Correggere un carattere ¦ Correcting one character
+::: previsione Programma come dato modificabile ¦ Program as modifiable data
 La macchina qui sotto è scritta come testo e somma due numeri di trattini. Nella seconda riga cambiamo soltanto il simbolo scritto al posto del $+$: da `1` a `_`. Che cosa lascia sul nastro con `111+11`?
 @ The machine below is written as text and adds two numbers made of strokes. In the second line we change only the symbol written in place of the $+$: from `1` to `_`. What does it leave on the tape with `111+11`?
 ( ) Ancora cinque trattini.
@@ -84,7 +84,7 @@ Tutto ciò che si può calcolare seguendo un procedimento preciso, passo dopo pa
 @ | $U$ | processor, or interpreter |
 | cambiare $\langle M\rangle$ | installare un programma |
 @ | changing $\langle M\rangle$ | installing a program |
-::: approfondimento Cinquantadue minuti a Manchester ¦ Fifty-two minutes in Manchester
+::: approfondimento Primo programma memorizzato ¦ First stored program
 Per far cambiare lavoro ai primi calcolatori elettronici si spostavano cavi e interruttori, per giorni. Nel $1945$ John von Neumann, che conosceva l'articolo di Turing, descrisse una macchina in cui istruzioni e dati stanno nella stessa memoria; Turing ne progettò una sua pochi mesi dopo. Il $21$ giugno $1948$, a Manchester, un prototipo con una memoria di $32$ parole eseguì il primo programma mai conservato in una memoria elettronica: cercava il più grande divisore di $2^{18}$ provando tutti i numeri dall'alto in basso. Rispose $131\,072$ dopo $52$ minuti e tre milioni e mezzo di operazioni. Il programma, scritto da Tom Kilburn, era lungo diciassette istruzioni.
 @ To make the first electronic computers change job, cables and switches were moved, for days. In $1945$ John von Neumann, who knew Turing's article, described a machine in which instructions and data lie in the same memory; Turing designed one of his own a few months later. On $21$ June $1948$, in Manchester, a prototype with a memory of $32$ words ran the first program ever kept in an electronic memory: it looked for the largest divisor of $2^{18}$ by trying all the numbers from the top down. It answered $131\,072$ after $52$ minutes and three and a half million operations. The program, written by Tom Kilburn, was seventeen instructions long.
 :::
@@ -104,7 +104,7 @@ Costruiamo $U$ con tre nastri, che si possono poi [ridurre a uno](unit:macchine-
 @ **The cost.** One step of $M$ costs $U$ one reading of the encoding: $O(\lvert\langle M\rangle\rvert)$. For a fixed $M$ it is a constant: interpreting slows down by a factor, and no more.
 
 # esempi
-::: esempio Una macchina scritta come numero ¦ A machine written as a number
+::: esempio Codifica numerica di una macchina ¦ Numerical encoding of a machine
 **Le cifre.** Usiamo $1$ per dare i numeri in trattini e $0$ come separatore. Stati $q_1,q_2,\dots$; simboli $a_1=\sqcup$, $a_2=1$; mosse $m_1=\leftarrow$, $m_2=\rightarrow$, $m_3=\cdot$.
 @ **The digits.** We use $1$ to give numbers in strokes and $0$ as a separator. States $q_1,q_2,\dots$; symbols $a_1=\sqcup$, $a_2=1$; moves $m_1=\leftarrow$, $m_2=\rightarrow$, $m_3=\cdot$.
 **Una riga.** $\delta(q_1,a_2)=(q_2,a_1,m_2)$ diventa $1\,0\,11\,0\,11\,0\,1\,0\,11$.
@@ -155,21 +155,21 @@ La funzione è scritta una volta, e i lavori arrivano come dati; la seconda macc
 @ The function is written once, and the jobs arrive as data; the second machine doubles the strokes, writing them as $X$ and $Y$. The very long number is the machine that adds: a program, seen from the tape, is a number like any other.
 
 # errori
-::: errore Dire che la tesi di Church e Turing è un teorema ¦ Saying that the Church-Turing thesis is a theorem
+::: errore Tesi di Church e Turing intesa come teorema ¦ Church-Turing thesis understood as a theorem
 Il teorema è l'esistenza di $U$, e si dimostra. La tesi collega una definizione alla nostra idea di procedimento, e si sostiene con l'esperienza.
 @ The theorem is the existence of $U$, and it is proved. The thesis connects a definition to our idea of procedure, and is supported by experience.
 :::
-::: errore Credere che la macchina universale sappia che cosa farà l'altra ¦ Believing that the universal machine knows what the other will do
+::: errore Previsione attribuita alla macchina universale ¦ Prediction attributed to the universal machine
 $U$ esegue, un passo dopo l'altro. Se $M$ lavora per sempre, $U$ resta al lavoro insieme a lei, senza scoprirlo.
 @ $U$ runs, one step after another. If $M$ works for ever, $U$ stays at work with it, without finding out.
 :::
-::: errore Confondere potenza e velocità ¦ Confusing power and speed
+::: errore Potenza di calcolo confusa con velocità ¦ Computational power confused with speed
 Un telefono e un supercalcolatore, con memoria sufficiente, risolvono gli stessi problemi. Cambia il tempo, a volte di un fattore di miliardi, e nella pratica conta moltissimo.
 @ A telephone and a supercomputer, with enough memory, solve the same problems. The time changes, sometimes by a factor of billions, and in practice it counts a great deal.
 :::
 
 # esercizi
-::: esercizio Leggere una codifica ¦ Reading an encoding [base]
+::: esercizio Decodifica di una riga di tabella ¦ Decoding of a table row [base]
 Con le convenzioni dell'esempio, quale riga di tabella è $11\,0\,1\,0\,1\,0\,11\,0\,1$?
 @ With the conventions of the example, which row of a table is $11\,0\,1\,0\,1\,0\,11\,0\,1$?
 >>> soluzione
@@ -179,7 +179,7 @@ Con le convenzioni dell'esempio, quale riga di tabella è $11\,0\,1\,0\,1\,0\,11
 **La riga.** $\delta(q_2,a_1)=(q_1,a_2,m_1)$: nello stato $q_2$, su una casella vuota, scrive $1$, va a sinistra e passa a $q_1$.
 @ **The row.** $\delta(q_2,a_1)=(q_1,a_2,m_1)$: in state $q_2$, on a blank square, it writes $1$, goes left and passes to $q_1$.
 :::
-::: esercizio Che cosa fa questa macchina ¦ What this machine does [base]
+::: esercizio Analisi di una macchina assegnata ¦ Analysis of a given machine [base]
 Nel formato del programma: `A11>B B11>A A__=H`. Su quali ingressi di soli $1$ si ferma nello stato `H`? E sugli altri?
 @ In the format of the program: `A11>B B11>A A__=H`. On which inputs of only $1$ does it halt in state `H`? And on the others?
 >>> soluzione
@@ -189,7 +189,7 @@ Nel formato del programma: `A11>B B11>A A__=H`. Su quali ingressi di soli $1$ si
 **Lunghezza dispari.** Arriva in fondo in `B`, dove manca una riga per la casella vuota: si ferma lì. Letta così, `H` vuol dire sì e `B` no.
 @ **Odd length.** It reaches the end in `B`, where a row for the blank square is missing: it halts there. Read this way, `H` means yes and `B` means no.
 :::
-::: esercizio Quante macchine in un chilobyte ¦ How many machines in a kilobyte [medio]
+::: esercizio Numero di programmi di lunghezza limitata ¦ Number of programs of bounded length [medio]
 Quanti testi di al più $1000$ caratteri si possono scrivere con $100$ simboli? Quante macchine diverse, al massimo, hanno una codifica così corta? Perché ne segue che certe parole di $10\,000$ cifre binarie non sono prodotte da nessuna macchina così corta, a partire dal nastro vuoto?
 @ How many texts of at most $1000$ characters can be written with $100$ symbols? How many different machines, at most, have such a short encoding? Why does it follow that certain words of $10\,000$ binary digits are not produced by any machine so short, starting from the blank tape?
 >>> soluzione
@@ -202,7 +202,7 @@ Quanti testi di al più $1000$ caratteri si possono scrivere con $100$ simboli? 
 **Il conto.** Ogni macchina produce al più una parola: non bastano. Quasi tutte le parole lunghe sono **incomprimibili**, e nessun programma corto le genera.
 @ **The count.** Every machine produces at most one word: they are not enough. Almost all long words are **incompressible**, and no short program generates them.
 :::
-::: esercizio Interpretare un interprete ¦ Interpreting an interpreter [medio]
+::: esercizio Composizione di interpreti ¦ Composition of interpreters [medio]
 $U$ esegue $M$ rallentandola di un fattore $20$. Che cosa succede dando a $U$ la codifica di $U$ con la codifica di $M$ e un ingresso? Quanto costa? Dove hai già visto qualcosa di simile?
 @ $U$ runs $M$ slowing it down by a factor of $20$. What happens when $U$ is given the encoding of $U$ with the encoding of $M$ and an input? How much does it cost? Where have you already seen something similar?
 >>> soluzione
@@ -215,7 +215,7 @@ $U$ esegue $M$ rallentandola di un fattore $20$. Che cosa succede dando a $U$ la
 **Nella vita di ogni giorno.** Un programma Python è eseguito dall'interprete, che è un programma eseguito dal processore, a volte dentro una macchina virtuale: strati di macchine universali.
 @ **In everyday life.** A Python program is run by the interpreter, which is a program run by the processor, sometimes inside a virtual machine: layers of universal machines.
 :::
-::: esercizio Un programma che stampa sé stesso ¦ A program that prints itself [avanzato]
+::: esercizio Programma che stampa sé stesso ¦ Self-printing program [avanzato]
 Scrivi un programma che stampi esattamente il proprio testo, senza leggere file. Suggerimento: dividi il lavoro fra una parte «dati» e una parte che usa i dati **due** volte. Che cosa dice sulle macchine di Turing?
 @ Write a program that prints exactly its own text, without reading files. Hint: divide the work between a "data" part and a part that uses the data **twice**. What does it say about Turing machines?
 >>> soluzione
@@ -230,7 +230,7 @@ Scrivi un programma che stampi esattamente il proprio testo, senza leggere file.
 :::
 
 # domande
-::: domanda Che cosa riceve la macchina universale ¦ What the universal machine receives
+::: domanda Ingresso della macchina universale ¦ Input of the universal machine
 Per eseguire la macchina $M$ sull'ingresso $w$, che cosa c'è sul nastro di $U$?
 @ To run the machine $M$ on the input $w$, what is on the tape of $U$?
 (x) La tabella di $M$ scritta come parola, e $w$. | La macchina da imitare arriva come un dato.
@@ -240,7 +240,7 @@ Per eseguire la macchina $M$ sull'ingresso $w$, che cosa c'è sul nastro di $U$?
 ( ) Soltanto $w$: $U$ conosce già tutte le macchine. | $U$ ha una tabella finita, e le macchine sono infinite.
 @ Only $w$: $U$ already knows all the machines. | $U$ has a finite table, and the machines are infinite in number.
 :::
-::: domanda Il numero di stati ¦ The number of states
+::: domanda Simulazione di macchine con molti stati ¦ Simulation of machines with many states
 $M$ ha un milione di stati, $U$ ne ha qualche centinaio. Come fa $U$ a seguirla?
 @ $M$ has a million states, $U$ has a few hundred. How does $U$ follow it?
 ( ) Raggruppa gli stati di $M$ in poche classi. | Perderebbe informazioni, e la risposta potrebbe cambiare.
@@ -250,7 +250,7 @@ $M$ ha un milione di stati, $U$ ne ha qualche centinaio. Come fa $U$ a seguirla?
 (x) Tiene sul nastro il numero dello stato, e lo confronta cifra per cifra. | Ciò che cresce sta sul nastro.
 @ It keeps the number of the state on the tape, and compares it digit by digit. | What grows lies on the tape.
 :::
-::: domanda Che cosa smentirebbe la tesi ¦ What would refute the thesis
+::: domanda Confutazione possibile della tesi ¦ Possible refutation of the thesis
 Quale scoperta metterebbe in crisi la tesi di Church e Turing?
 @ Which discovery would put the Church-Turing thesis in trouble?
 ( ) Un problema che nessuno sa risolvere. | Che manchi un metodo è compatibile con la tesi.

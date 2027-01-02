@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Sedici posti per duecento nomi ¦ Sixteen places for two hundred names
+::: problema Assegnazione dei registri ¦ Register allocation
 Una funzione usa duecento nomi. Il processore ha sedici registri, e li legge in un batter d'occhio; tutto il resto sta in [memoria](unit:memoria-e-cache-1), decine o centinaia di volte più lontano. A chi si danno i sedici posti? Il compilatore risponde in pochi millesimi di secondo, per ogni funzione, e di solito riesce a sistemarli **tutti e duecento**. Come fa?
 @ A function uses two hundred names. The processor has sixteen registers, and reads them in the blink of an eye; everything else is in [memory](unit:memoria-e-cache-1), tens or hundreds of times farther away. Who gets the sixteen places? The compiler answers in a few thousandths of a second, for every function, and usually manages to accommodate **all two hundred**. How does it do it?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ A guest without a room goes elsewhere. A name without a register goes to memory, and every time it is needed it must be fetched.
 
 # esperimento
-::: previsione Quanti registri bastano? ¦ How many registers are enough?
+::: previsione Numero minimo di registri ¦ Minimum number of registers
 Il tratto `c = a + b`, `d = c * a`, `e = d - b`, `f = e + c`, `g = f * d` usa sette nomi. In fondo serve soltanto `g`. Quanti registri bastano perché nessuno finisca in memoria?
 @ The stretch `c = a + b`, `d = c * a`, `e = d - b`, `f = e + c`, `g = f * d` uses seven names. At the bottom only `g` is needed. How many registers are enough for nobody to end up in memory?
 ( ) Sette, uno per nome.
@@ -70,7 +70,7 @@ $$n^*=\frac{C}{i-m}.$$
 :::
 **Chi raccoglie.** Un oggetto creato durante l'esecuzione occupa memoria finché qualcuno lo può raggiungere. In molti linguaggi un **raccoglitore** percorre ogni tanto il grafo degli oggetti a partire dai nomi vivi: ciò che ha visitato resta, il resto è libero. È una [visita](unit:grafi-e-alberi-3), e costa in proporzione a ciò che è vivo.
 @ **Who collects.** An object created during execution takes up memory as long as someone can reach it. In many languages a **garbage collector** every now and then travels the graph of the objects starting from the live names: what it has visited stays, the rest is free. It is a [visit](unit:grafi-e-alberi-3), and costs in proportion to what is alive.
-::: approfondimento Il compilatore che compila se stesso ¦ The compiler that compiles itself
+::: approfondimento Compilatore autocompilante ¦ Self-compiling compiler
 Il compilatore di C è scritto in C. Il primo dovette nascere altrove: si scrive a mano un traduttore minimo, con quello si traduce un compilatore un po' più ricco, e da lì in poi ognuno traduce il successivo. Ken Thompson, nel discorso per il premio Turing uscito nel $1984$, ne trasse un avvertimento. Un compilatore modificato può riconoscere quando sta traducendo il programma che controlla le parole d'ordine, e aggiungervi una porta segreta. Può anche riconoscere quando sta traducendo **se stesso**, e aggiungere la modifica alla copia nuova. Il testo del compilatore, a quel punto, può tornare pulito: la porta è soltanto nel programma tradotto, e si tramanda. Oggi si cercano rimedi confrontando compilatori nati da strade diverse, e costruzioni che chiunque possa rifare ottenendo gli stessi byte.
 @ The C compiler is written in C. The first had to be born elsewhere: a minimal translator is written by hand, with it a slightly richer compiler is translated, and from then on each one translates the next. Ken Thompson, in his Turing award lecture, published in $1984$, drew a warning from this. A modified compiler can recognise when it is translating the program that checks passwords, and add a secret door to it. It can also recognise when it is translating **itself**, and add the modification to the new copy. The text of the compiler, at that point, can go back to being clean: the door is only in the translated program, and is handed down. Today remedies are sought by comparing compilers born along different paths, and with builds that anyone can redo obtaining the same bytes.
 :::
@@ -84,7 +84,7 @@ Il compilatore di C è scritto in C. Il primo dovette nascere altrove: si scrive
 @ **The collector never removes too much.** If the program can still use an object, it reaches it starting from a live name and following references: the visit follows the same paths and marks it. It may instead keep a reachable object that nobody will use: knowing whether it will be used is a question [without an algorithm](unit:indecidibilita-e-riduzioni-3). $\square$
 
 # esempi
-::: esempio Tradurre al volo ¦ Translating on the fly
+::: esempio Convenienza della traduzione al volo ¦ Advantage of just-in-time translation
 Interpretare una riga costa $50$ nanosecondi, eseguirla tradotta $2$, tradurla $24$ microsecondi, cioè $24\,000$ nanosecondi.
 @ Interpreting a line costs $50$ nanoseconds, running it translated $2$, translating it $24$ microseconds, that is $24\,000$ nanoseconds.
 **Il punto di pareggio.** $n^*=24\,000/(50-2)=500$ esecuzioni.
@@ -147,21 +147,21 @@ I sette nomi stanno in tre registri, e su mille casi il portiere ne ha usati ogn
 @ The seven names fit in three registers, and in a thousand cases the receptionist used every time exactly as many as the most crowded night asks for. It is what the proof says, and here it has been seen with numbers.
 
 # errori
-::: errore Usare meno nomi per risparmiare registri ¦ Using fewer names to save registers
+::: errore Riuso di una variabile per scopi diversi ¦ Reuse of a variable for different purposes
 Riusare la stessa variabile per tre scopi diversi non aiuta il compilatore, e confonde chi legge. Conta quanti nomi sono vivi insieme, e il compilatore separa da solo le vite diverse di uno stesso nome.
 @ Reusing the same variable for three different purposes does not help the compiler, and confuses the reader. What counts is how many names are alive together, and the compiler separates by itself the different lives of the same name.
 :::
-::: errore Giudicare un traduttore al volo dai primi istanti ¦ Judging a just-in-time translator by its first moments
+::: errore Misura limitata alla fase iniziale ¦ Measurement limited to the warm-up phase
 Le prime esecuzioni sono interpretate, quelle in mezzo pagano la traduzione, le ultime vanno veloci. Una misura che fa la media di tutte racconta qualcosa che non accade mai.
 @ The first executions are interpreted, those in the middle pay for the translation, the last ones run fast. A measurement that averages them all tells of something that never happens.
 :::
-::: errore Credere che con un raccoglitore la memoria non si perda ¦ Believing that with a collector memory cannot leak
+::: errore Perdite di memoria con un raccoglitore ¦ Memory leaks with a garbage collector
 Un dizionario che ricorda ogni richiesta ricevuta è raggiungibile, e quindi resta, con tutto ciò che contiene. Il raccoglitore libera ciò che nessuno può raggiungere; dimenticare è compito di chi scrive il programma.
 @ A dictionary that remembers every request received is reachable, and therefore stays, with everything it contains. The collector frees what nobody can reach; forgetting is the job of whoever writes the program.
 :::
 
 # esercizi
-::: esercizio La notte più affollata ¦ The most crowded night [base]
+::: esercizio Massimo di intervalli sovrapposti ¦ Maximum of overlapping intervals [base]
 Cinque nomi vivono negli intervalli $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, $e:[5,8)$. Quanti registri servono? Assegnali.
 @ Five names live in the intervals $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, $e:[5,8)$. How many registers are needed? Assign them.
 >>> soluzione
@@ -171,7 +171,7 @@ Cinque nomi vivono negli intervalli $a:[0,4)$, $b:[1,3)$, $c:[2,6)$, $d:[4,7)$, 
 **L'assegnazione.** $a\to r_1$, $b\to r_2$, $c\to r_3$. A $4$ sono liberi $r_1$ e $r_2$: $d\to r_1$, ed $e\to r_2$.
 @ **The assignment.** $a\to r_1$, $b\to r_2$, $c\to r_3$. At $4$ $r_1$ and $r_2$ are free: $d\to r_1$, and $e\to r_2$.
 :::
-::: esercizio Tradurre o interpretare ¦ Translating or interpreting [base]
+::: esercizio Soglia fra interpretazione e traduzione ¦ Threshold between interpretation and translation [base]
 Interpretare costa $30$, eseguire il codice tradotto $5$, tradurre $1000$. (a) Trova il pareggio. (b) Una funzione viene chiamata $25$ volte: che cosa conviene? (c) E $400$ volte? Quanto si risparmia?
 @ Interpreting costs $30$, running the translated code $5$, translating $1000$. (a) Find the break-even. (b) A function is called $25$ times: what is best? (c) And $400$ times? How much is saved?
 >>> soluzione
@@ -181,7 +181,7 @@ Interpretare costa $30$, eseguire il codice tradotto $5$, tradurre $1000$. (a) T
 **(c)** Tradurre: $1000+2000=3000$ contro $12\,000$. Si risparmiano $9000$, tre quarti.
 @ **(c)** Translating: $1000+2000=3000$ against $12\,000$. $9000$ are saved, three quarters.
 :::
-::: esercizio Quattro in cerchio ¦ Four in a circle [medio]
+::: esercizio Interferenze a ciclo e numero di registri ¦ Cyclic interferences and number of registers [medio]
 Il grafo delle interferenze è un ciclo di quattro nodi, $a\,b\,c\,d$, e ci sono $k=2$ registri. (a) La regola «metti da parte chi ha meno di $k$ vicini» si può applicare? (b) Se si mette da parte $a$ sperando, che cosa succede agli altri? (c) Al ritorno $a$ trova un colore? E se il ciclo avesse cinque nodi?
 @ The interference graph is a cycle of four nodes, $a\,b\,c\,d$, and there are $k=2$ registers. (a) Can the rule "set aside whoever has fewer than $k$ neighbours" be applied? (b) If $a$ is set aside in hope, what happens to the others? (c) On its return does $a$ find a colour? And if the cycle had five nodes?
 >>> soluzione
@@ -194,7 +194,7 @@ Il grafo delle interferenze è un ciclo di quattro nodi, $a\,b\,c\,d$, e ci sono
 **(c)** $b$ e $d$ hanno lo stesso colore, diverso da $c$: per $a$ ne resta uno, e la speranza era giusta. Con cinque nodi il ciclo è dispari, due colori sono insufficienti, e qualcuno va in memoria.
 @ **(c)** $b$ and $d$ have the same colour, different from $c$: one is left for $a$, and the hope was right. With five nodes the cycle is odd, two colours are not enough, and someone goes to memory.
 :::
-::: esercizio Chi resta ¦ Who stays [medio]
+::: esercizio Oggetti raggiungibili ¦ Reachable objects [medio]
 Dai nomi vivi si raggiunge l'oggetto A. A porta a B e C, C porta ad A, D porta a B, E porta a F e F porta a E. (a) Che cosa libera il raccoglitore? (b) Un metodo diverso conta, per ogni oggetto, quanti riferimenti gli arrivano, e lo libera quando sono zero. Quali oggetti libera? (c) Che cosa gli sfugge, e perché?
 @ From the live names object A is reached. A leads to B and C, C leads to A, D leads to B, E leads to F and F leads to E. (a) What does the collector free? (b) A different method counts, for every object, how many references arrive at it, and frees it when they are zero. Which objects does it free? (c) What escapes it, and why?
 >>> soluzione
@@ -207,7 +207,7 @@ Dai nomi vivi si raggiunge l'oggetto A. A porta a B e C, C porta ad A, D porta a
 **(c)** E e F si tengono a vicenda: ciascuno ha un riferimento in arrivo, dall'altro. Il conto guarda soltanto i vicini, e per accorgersi di un giro staccato bisogna partire dai nomi vivi. Python usa tutti e due i metodi.
 @ **(c)** E and F hold each other: each has one incoming reference, from the other. The count looks only at the neighbours, and to notice a detached loop one must start from the live names. Python uses both methods.
 :::
-::: esercizio Un giro che ne vuole tre ¦ A loop that wants three [avanzato]
+::: esercizio Intervalli circolari e registri ¦ Circular intervals and registers [avanzato]
 Un ciclo ha tre punti, $1,2,3$, e dopo il $3$ si torna all'$1$. Il nome $a$ è vivo nel passaggio da $1$ a $2$ e in quello da $2$ a $3$; $b$ da $2$ a $3$ e da $3$ a $1$; $c$ da $3$ a $1$ e da $1$ a $2$. (a) Quanti sono vivi in ogni passaggio? (b) Quanti registri servono, se ogni nome deve restare sempre nello stesso? (c) Perché la dimostrazione degli intervalli qui cade? (d) Con una copia in più, `mov`, bastano due registri?
 @ A loop has three points, $1,2,3$, and after $3$ we go back to $1$. The name $a$ is alive in the passage from $1$ to $2$ and in that from $2$ to $3$; $b$ from $2$ to $3$ and from $3$ to $1$; $c$ from $3$ to $1$ and from $1$ to $2$. (a) How many are alive in each passage? (b) How many registers are needed, if every name must always stay in the same one? (c) Why does the proof of the intervals fail here? (d) With one extra copy, `mov`, are two registers enough?
 >>> soluzione
@@ -225,7 +225,7 @@ Un ciclo ha tre punti, $1,2,3$, e dopo il $3$ si torna all'$1$. Il nome $a$ è v
 :::
 
 # domande
-::: domanda Chi può dividere un registro ¦ Who can share a register
+::: domanda Condivisione di un registro ¦ Sharing of a register
 Quando due nomi possono stare nello stesso registro?
 @ When can two names stay in the same register?
 ( ) Quando compaiono in righe diverse. | Un nome può servire anche in righe in cui non compare.
@@ -235,7 +235,7 @@ Quando due nomi possono stare nello stesso registro?
 ( ) Quando hanno sempre lo stesso valore. | Basta molto meno, e in quel caso uno dei due è superfluo.
 @ When they always have the same value. | Much less is enough, and in that case one of the two is superfluous.
 :::
-::: domanda Perché scaldarsi ¦ Why warm up
+::: domanda Ritardo della traduzione ¦ Delay of the translation
 Un traduttore al volo aspetta che una funzione sia stata eseguita molte volte. Perché non la traduce subito?
 @ A just-in-time translator waits until a function has been run many times. Why does it not translate it at once?
 ( ) Perché il processore deve scaldarsi. | È una metafora, e riguarda i conteggi.
@@ -245,7 +245,7 @@ Un traduttore al volo aspetta che una funzione sia stata eseguita molte volte. P
 ( ) Perché all'inizio la funzione potrebbe essere sbagliata. | La correttezza resta fuori dalla scelta.
 @ Because at first the function might be wrong. | Correctness has nothing to do with the choice.
 :::
-::: domanda Che cosa si libera ¦ What gets freed
+::: domanda Raggiungibilità e utilizzo futuro ¦ Reachability and future use
 Un oggetto è raggiungibile da un nome vivo, e il programma non lo userà mai più. Che cosa fa il raccoglitore?
 @ An object is reachable from a live name, and the program will never use it again. What does the collector do?
 (x) Lo tiene. | Guarda se si può raggiungere, che è una domanda con risposta.

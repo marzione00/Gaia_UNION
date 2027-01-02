@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How long until the next eruption
+::: problema Waiting times of Old Faithful
 At Yellowstone the geyser Old Faithful erupts several times a day. A visitor asks how long one waits, on average, between one eruption and the next. Forty measured waits give about seventy minutes. The visitor sits down and expects to get up after seventy minutes. Waits near seventy, however, are among the rarest. What did the mean hide, and which drawing would have shown it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many humps
+::: previsione Number of modes and class width
 The same forty waiting times are divided first into classes of ten minutes and then into classes of twenty-five. What happens to the number of visible peaks?
 ( ) It stays the same: the data are the same.
 (x) It decreases: two humps become a single climb.
@@ -86,7 +86,7 @@ Finally, there is a drawing without any choice. The **empirical distribution fun
 | box | none | many groups together | humps |
 | cumulative curve | none | quantiles | humps, to an untrained eye |
 
-::: approfondimento A threshold worn away by footsteps
+::: approfondimento Distributions visible in wear
 There are histograms that nobody has drawn. The stone threshold of an ancient church is worn in the centre and almost intact at the sides: every footstep removed a few grains at the point where it fell, and the profile that remains is the histogram of all the footsteps. The same goes for the keys of a telephone, for the path that cuts across a lawn, for the edges of the most read pages of a manual. Those who look for data before collecting any would do well to see where the world has already been worn away.
 :::
 
@@ -100,7 +100,7 @@ The mean squared error therefore has the form $\tfrac{A}{nh}+B\,h^2$. The deriva
 
 ## Worked examples {#esempi}
 
-::: esempio A rule put to the test
+::: esempio Freedman-Diaconis rule
 The forty waits have $Q_1=54.75$ and $Q_3=80$. What width does the rule propose? How many classes are needed, and what do we see?
 
 **The calculation.** $\sqrt[3]{40}\approx 3.42$, so $h\approx\tfrac{2\cdot 25.25}{3.42}\approx 14.8$ minutes.
@@ -110,7 +110,7 @@ The forty waits have $Q_1=54.75$ and $Q_3=80$. What width does the rule propose?
 **The reason.** Here the interquartile range measures the distance between the humps, much larger than the width of each. We start from the rule, then try with half and with double.
 :::
 
-::: esempio Classes of different widths
+::: esempio Histogram with classes of different width
 A survey of a hundred families reports the distance from the supermarket: $40$ within $1$ kilometre, $30$ between $1$ and $3$, $30$ between $3$ and $13$. Draw the histogram.
 
 **The densities.** $\tfrac{0.4}{1}=0.4$; $\tfrac{0.3}{2}=0.15$; $\tfrac{0.3}{10}=0.03$ per kilometre.
@@ -153,21 +153,21 @@ In the first drawing the valley between $60$ and $70$ separates two kinds of wai
 
 ## Common mistakes {#errori}
 
-::: errore Accepting the first width proposed
+::: errore Default width accepted without examination
 Programs choose a width and apply it without saying so. Always try at least three: a true structure withstands reasonable choices.
 :::
 
-::: errore Reading a smooth curve as if it were the truth
+::: errore Estimated density mistaken for the true density
 The estimated density goes beyond the data: with waits between $47$ and $90$ it gives positive probability even to $40$ minutes, and with positive quantities it can go below zero. The curve is a drawing, and its weakest part lies at the edges.
 :::
 
-::: errore Counting the humps of a small sample
+::: errore Modes of a small sample
 With twenty data drawn from a single bell, two or three humps often appear by chance. Before telling a story we collect more data, or check whether the hump comes back in a second sample.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting and drawing [base]
+::: esercizio Construction of two histograms [base]
 Data: $1,2,2,3,5,6,6,7,7,8$. Build the histograms with classes of width $2$ starting from $0$ and from $1$. Do the two shapes coincide?
 >>> soluzione
 **From zero.** $[0,2)$: $1$; $[2,4)$: $3$; $[4,6)$: $1$; $[6,8)$: $4$; $[8,10)$: $1$.
@@ -177,7 +177,7 @@ Data: $1,2,2,3,5,6,6,7,7,8$. Build the histograms with classes of width $2$ star
 **The comparison.** The valley around $4$ appears in both; the isolated peak between $6$ and $8$ only in the first.
 :::
 
-::: esercizio From the area to the share [base]
+::: esercizio Frequency from a density histogram [base]
 In a density histogram the column between $20$ and $25$ is $0.06$ high. What share of the data does it contain? If the data are $200$, how many are they?
 >>> soluzione
 **The share.** $5\cdot 0.06=0.30$.
@@ -185,7 +185,7 @@ In a density histogram the column between $20$ and $25$ is $0.06$ high. What sha
 **The number.** $0.30\cdot 200=60$.
 :::
 
-::: esercizio The staircase of the cumulative curve [medio]
+::: esercizio Empirical distribution function [medio]
 Write $\hat F$ for the data $2,3,3,7$. What is $\hat F(3)$? And $\hat F(5)$? Read the median off the graph.
 >>> soluzione
 **The steps.** $0$ before $2$; $\tfrac14$ from $2$ to $3$; $\tfrac34$ from $3$ to $7$; $1$ from $7$ on. At $3$ the jump is double because there are two equal data.
@@ -195,7 +195,7 @@ Write $\hat F$ for the data $2,3,3,7$. What is $\hat F(3)$? And $\hat F(5)$? Rea
 **The median.** The staircase crosses the level $0.5$ at $x=3$.
 :::
 
-::: esercizio How many data for a finer class [medio]
+::: esercizio Sample size and class width [medio]
 The ideal width goes like $n^{-1/3}$. With a hundred data you used classes of $4$ minutes. Which width is appropriate with eight hundred? How many data are needed to go down to one minute?
 >>> soluzione
 **With eight hundred.** There are eight times as many data and $\sqrt[3]8=2$: classes of $2$ minutes.
@@ -205,7 +205,7 @@ The ideal width goes like $n^{-1/3}$. With a hundred data you used classes of $4
 **The reading.** The detail of a distribution costs much more than its mean.
 :::
 
-::: esercizio When two bells make two humps [avanzato]
+::: esercizio Bimodality of a mixture of normals [avanzato]
 A population is a mixture in equal parts of two normals with the same standard deviation $\sigma$ and means $-d$ and $d$. For which $d$ does the density have two maxima?
 >>> soluzione
 **The density.** $f(x)\propto e^{-(x-d)^2/2\sigma^2}+e^{-(x+d)^2/2\sigma^2}$. By symmetry $f'(0)=0$: at zero there is a maximum if there is one hump, a minimum if there are two.
@@ -219,21 +219,21 @@ A population is a mixture in equal parts of two normals with the same standard d
 
 ## Did you get it? {#domande}
 
-::: domanda Tall and short columns
+::: domanda Height and area of the columns
 In a histogram with classes of different widths, what represents the share of data of a class?
 ( ) The width of the column. | It is chosen by whoever draws, before counting.
 ( ) The height of the column. | A wide class can contain many data and be low.
 (x) The area of the column. | The height is a density: share divided by width.
 :::
 
-::: domanda A curve that is too nervous
+::: domanda Bandwidth too small
 A kernel density estimate has a narrow peak on almost every datum. What should we do?
 ( ) Remove the farthest data. | The curve would stay nervous: the problem is the width.
 ( ) Accept it: every peak is a feature of the population. | With another sample the peaks would fall elsewhere.
 (x) Widen the bells. | With a larger $b$ every bell merges with its neighbours and the common structure remains.
 :::
 
-::: domanda What the box lacks
+::: domanda Information hidden by a box plot
 The forty waits of the geyser are drawn with a box with whiskers. What is lost?
 (x) The existence of two groups of waits. | The five numbers are compatible with one hump or with two.
 ( ) The median. | It is the line inside the box.

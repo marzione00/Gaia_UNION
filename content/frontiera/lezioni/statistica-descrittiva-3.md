@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto manca alla prossima eruzione
+::: problema Tempi di attesa di Old Faithful
 A Yellowstone il geyser Old Faithful erutta più volte al giorno. Un visitatore chiede quanto si aspetta, in media, fra un'eruzione e la successiva. Quaranta attese misurate danno circa settanta minuti. Il visitatore si siede e conta di alzarsi dopo settanta minuti. Le attese vicine a settanta, però, sono fra le più rare. Che cosa ha nascosto la media, e quale disegno lo avrebbe mostrato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante gobbe
+::: previsione Numero di mode e larghezza delle classi
 Gli stessi quaranta tempi di attesa vengono divisi prima in classi di dieci minuti e poi in classi di venticinque. Che cosa succede al numero di picchi visibili?
 ( ) Resta uguale: i dati sono gli stessi.
 (x) Diminuisce: due gobbe diventano una salita sola.
@@ -86,7 +86,7 @@ Esiste infine un disegno senza alcuna scelta. La **funzione di ripartizione empi
 | scatola | nessuna | molti gruppi insieme | le gobbe |
 | ripartizione | nessuna | i quantili | le gobbe, a un occhio poco allenato |
 
-::: approfondimento Una soglia consumata dai passi
+::: approfondimento Distribuzioni visibili nell'usura
 Ci sono istogrammi che nessuno ha disegnato. La soglia di pietra di una chiesa antica è consumata al centro e quasi intatta ai lati: ogni passo ha tolto qualche granello nel punto in cui è caduto, e il profilo che resta è l'istogramma di tutti i passi. Lo stesso vale per i tasti di un telefono, per il sentiero che taglia un prato, per i bordi delle pagine più lette di un manuale. Chi cerca dati prima di raccoglierne farebbe bene a guardare dove il mondo si è già consumato.
 :::
 
@@ -100,7 +100,7 @@ L'errore quadratico medio ha quindi la forma $\tfrac{A}{nh}+B\,h^2$. La derivata
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una regola alla prova
+::: esempio Regola di Freedman e Diaconis
 Le quaranta attese hanno $Q_1=54{,}75$ e $Q_3=80$. Quale larghezza propone la regola? Quante classi servono, e che cosa si vede?
 
 **Il conto.** $\sqrt[3]{40}\approx 3{,}42$, quindi $h\approx\tfrac{2\cdot 25{,}25}{3{,}42}\approx 14{,}8$ minuti.
@@ -110,7 +110,7 @@ Le quaranta attese hanno $Q_1=54{,}75$ e $Q_3=80$. Quale larghezza propone la re
 **La ragione.** Lo scarto interquartile qui misura la distanza fra le gobbe, molto più grande della larghezza di ognuna. Si parte dalla regola, poi si prova con la metà e con il doppio.
 :::
 
-::: esempio Classi di larghezza diversa
+::: esempio Istogramma con classi di larghezza diversa
 Un'indagine su cento famiglie riporta la distanza dal supermercato: $40$ entro $1$ chilometro, $30$ fra $1$ e $3$, $30$ fra $3$ e $13$. Disegnare l'istogramma.
 
 **Le densità.** $\tfrac{0{,}4}{1}=0{,}4$; $\tfrac{0{,}3}{2}=0{,}15$; $\tfrac{0{,}3}{10}=0{,}03$ per chilometro.
@@ -153,21 +153,21 @@ Nel primo disegno la valle fra $60$ e $70$ separa due tipi di attesa. Nel second
 
 ## Gli errori tipici {#errori}
 
-::: errore Accettare la prima larghezza proposta
+::: errore Larghezza predefinita accettata senza esame
 I programmi scelgono una larghezza e la applicano senza dirlo. Provane sempre almeno tre: una struttura vera resiste a scelte ragionevoli.
 :::
 
-::: errore Leggere una curva liscia come se fosse la verità
+::: errore Densità stimata scambiata per densità vera
 La densità stimata esce dai dati: con attese fra $47$ e $90$ dà probabilità positiva anche a $40$ minuti, e con grandezze positive può scendere sotto zero. La curva è un disegno, e la sua parte più debole sta ai bordi.
 :::
 
-::: errore Contare le gobbe di un campione piccolo
+::: errore Mode di un campione piccolo
 Con venti dati estratti da una campana sola, due o tre gobbe compaiono spesso per caso. Prima di raccontare una storia si raccolgono altri dati, o si controlla se la gobba torna in un secondo campione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare e disegnare [base]
+::: esercizio Costruzione di due istogrammi [base]
 Dati: $1,2,2,3,5,6,6,7,7,8$. Costruisci gli istogrammi con classi di larghezza $2$ che cominciano da $0$ e da $1$. Le due forme coincidono?
 >>> soluzione
 **Da zero.** $[0,2)$: $1$; $[2,4)$: $3$; $[4,6)$: $1$; $[6,8)$: $4$; $[8,10)$: $1$.
@@ -177,7 +177,7 @@ Dati: $1,2,2,3,5,6,6,7,7,8$. Costruisci gli istogrammi con classi di larghezza $
 **Il confronto.** La valle attorno a $4$ compare in entrambi; il picco isolato fra $6$ e $8$ soltanto nel primo.
 :::
 
-::: esercizio Dall'area alla quota [base]
+::: esercizio Frequenza da un istogramma di densità [base]
 In un istogramma di densità la colonna fra $20$ e $25$ è alta $0{,}06$. Quale quota dei dati contiene? Se i dati sono $200$, quanti sono?
 >>> soluzione
 **La quota.** $5\cdot 0{,}06=0{,}30$.
@@ -185,7 +185,7 @@ In un istogramma di densità la colonna fra $20$ e $25$ è alta $0{,}06$. Quale 
 **Il numero.** $0{,}30\cdot 200=60$.
 :::
 
-::: esercizio La scala della ripartizione [medio]
+::: esercizio Funzione di ripartizione empirica [medio]
 Scrivi $\hat F$ per i dati $2,3,3,7$. Quanto vale $\hat F(3)$? E $\hat F(5)$? Leggi sul grafico la mediana.
 >>> soluzione
 **I gradini.** $0$ prima di $2$; $\tfrac14$ da $2$ a $3$; $\tfrac34$ da $3$ a $7$; $1$ da $7$ in poi. In $3$ il salto è doppio perché i dati uguali sono due.
@@ -195,7 +195,7 @@ Scrivi $\hat F$ per i dati $2,3,3,7$. Quanto vale $\hat F(3)$? E $\hat F(5)$? Le
 **La mediana.** La scala attraversa il livello $0{,}5$ in $x=3$.
 :::
 
-::: esercizio Quanti dati per una classe più fine [medio]
+::: esercizio Numerosità e larghezza delle classi [medio]
 La larghezza ideale va come $n^{-1/3}$. Con cento dati hai usato classi di $4$ minuti. Quale larghezza conviene con ottocento? Quanti dati servono per scendere a un minuto?
 >>> soluzione
 **Con ottocento.** I dati sono otto volte tanti e $\sqrt[3]8=2$: classi di $2$ minuti.
@@ -205,7 +205,7 @@ La larghezza ideale va come $n^{-1/3}$. Con cento dati hai usato classi di $4$ m
 **La lettura.** Il dettaglio di una distribuzione costa molto più della sua media.
 :::
 
-::: esercizio Quando due campane fanno due gobbe [avanzato]
+::: esercizio Bimodalità di una miscela di normali [avanzato]
 Una popolazione è mescolata in parti uguali da due normali con la stessa deviazione $\sigma$ e medie $-d$ e $d$. Per quali $d$ la densità ha due massimi?
 >>> soluzione
 **La densità.** $f(x)\propto e^{-(x-d)^2/2\sigma^2}+e^{-(x+d)^2/2\sigma^2}$. Per simmetria $f'(0)=0$: in zero c'è un massimo se la gobba è una, un minimo se sono due.
@@ -219,21 +219,21 @@ Una popolazione è mescolata in parti uguali da due normali con la stessa deviaz
 
 ## Hai capito? {#domande}
 
-::: domanda Colonne alte e basse
+::: domanda Altezza e area delle colonne
 In un istogramma con classi di larghezza diversa, che cosa rappresenta la quota di dati di una classe?
 ( ) La larghezza della colonna. | È scelta da chi disegna, prima di contare.
 ( ) L'altezza della colonna. | Una classe larga può contenere molti dati ed essere bassa.
 (x) L'area della colonna. | L'altezza è una densità: quota divisa per larghezza.
 :::
 
-::: domanda Una curva troppo nervosa
+::: domanda Ampiezza di banda troppo piccola
 Una densità stimata con un nucleo ha un picco stretto su quasi ogni dato. Che cosa conviene fare?
 ( ) Togliere i dati più lontani. | La curva resterebbe nervosa: il problema è la larghezza.
 ( ) Accettarla: ogni picco è una caratteristica della popolazione. | Con un altro campione i picchi cadrebbero altrove.
 (x) Allargare le campane. | Con $b$ più grande ogni campana si fonde con le vicine e resta la struttura comune.
 :::
 
-::: domanda Che cosa manca alla scatola
+::: domanda Informazione nascosta da una scatola
 Le quaranta attese del geyser vengono disegnate con una scatola con i baffi. Che cosa si perde?
 (x) L'esistenza di due gruppi di attese. | I cinque numeri sono compatibili con una gobba o con due.
 ( ) La mediana. | È la linea dentro la scatola.

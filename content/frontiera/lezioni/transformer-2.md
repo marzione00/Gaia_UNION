@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Chi ha mangiato che cosa
+::: problema Riferimento di un pronome
 «La gatta vide una mela e la mangiò.» Il secondo «la» è una parola di due lettere, e da sola vuol dire quasi nulla. Per capirla bisogna tornare indietro e trovare la mela. In una frase lunga la parola da ritrovare può stare tre righe prima. Come fa una rete a sapere **dove** guardare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Domande senza forza
+::: previsione Scala delle domande e quote di attenzione
 Nel laboratorio la parola «la» cerca una cosa, e dà il $65\%$ del suo ascolto a «mela». Se si moltiplicano tutte le domande per zero, come si distribuisce l'ascolto fra le otto parole?
 ( ) Va tutto a «mela».
 ( ) Sparisce: ogni parola riceve zero.
@@ -80,7 +80,7 @@ Senza maschera e senza segno del posto, se si scambiano due righe di $X$ si scam
 
 **Che cosa costa.** I confronti sono $n^2$: raddoppiare il testo quadruplica il lavoro. In cambio due parole qualsiasi distano **un** passo solo, e tutti i conti si possono fare insieme, senza aspettare la parola precedente.
 
-::: approfondimento Nata per tradurre
+::: approfondimento Origine del meccanismo di attenzione
 Nel $2014$ le reti traducevano leggendo tutta la frase e comprimendola in una sola fila di numeri, da cui poi ricavavano la traduzione. Con le frasi lunghe si perdevano. Dzmitry Bahdanau, Kyunghyun Cho e Yoshua Bengio lasciarono che, a ogni parola scritta, la rete tornasse a guardare tutta la frase di partenza, pesandone i posti. Funzionò, e la tabella dei pesi mostrava quasi da sola quale parola traduceva quale. Nel $2017$ otto ricercatori proposero di tenere **soltanto** l'attenzione, eliminando la lettura in fila: l'articolo si intitolava «Attention Is All You Need», e la rete si chiamava *transformer*.
 :::
 
@@ -96,7 +96,7 @@ Nel $2014$ le reti traducevano leggendo tutta la frase e comprimendola in una so
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il pronome del laboratorio
+::: esempio Attenzione di un pronome calcolata a mano
 La domanda di «la» è $(0;4)$. Le chiavi sono $(0;1)$ per «mela», $(0;0{,}2)$ per «gatta», $(0;0{,}3)$ per «la» stesso e zero per le altre cinque parole. Con $d=2$, quanto ascolto riceve «mela»?
 
 **I confronti.** Divisi per $\sqrt2$: $\tfrac4{\sqrt2}=2{,}83$; $\tfrac{0{,}8}{\sqrt2}=0{,}57$; $\tfrac{1{,}2}{\sqrt2}=0{,}85$; zero per le altre.
@@ -106,7 +106,7 @@ La domanda di «la» è $(0;4)$. Le chiavi sono $(0;1)$ per «mela», $(0;0{,}2)
 **La lettura.** Anche con una corrispondenza netta un terzo dell'ascolto si disperde. Una rete addestrata impara a usare domande più forti dove serve.
 :::
 
-::: esempio Due posti, due numeri
+::: esempio Attenzione su due posizioni
 Le chiavi sono $k_1=(1,0)$ e $k_2=(1,1)$, i valori $v_1=10$ e $v_2=20$. Senza dividere per $\sqrt d$, che cosa ottengono le domande $(1,0)$, $(0,1)$ e $(0,5)$?
 
 **La prima.** Confronti $1$ e $1$: metà e metà, risultato $15$.
@@ -118,7 +118,7 @@ Le chiavi sono $k_1=(1,0)$ e $k_2=(1,1)$, i valori $v_1=10$ e $v_2=20$. Senza di
 **La lettura.** Il risultato sta sempre fra $10$ e $20$: l'attenzione fa medie, e per ottenere qualcosa di nuovo servono gli strati densi che la seguono.
 :::
 
-::: esempio Quanto costa un testo lungo
+::: esempio Costo quadratico nella lunghezza
 Un modello legge $1000$ pezzi in un decimo di secondo, quasi tutto speso nei confronti. Quanto impiega con $8000$? Quanta memoria serve per una tabella dei pesi, con quattro byte per numero?
 
 **Il tempo.** Otto volte i pezzi, sessantaquattro volte i confronti: $6{,}4$ secondi.
@@ -160,21 +160,21 @@ Tre forze della stessa domanda: indifferenza, preferenza, scelta quasi netta. La
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere i pesi come una spiegazione
+::: errore Pesi di attenzione letti come spiegazione
 Un peso alto dice da dove è arrivata l'informazione in **quella** testa. Quanto quell'informazione abbia deciso la risposta finale è un'altra domanda, perché dopo ci sono altre teste, altri strati e le scorciatoie.
 :::
 
-::: errore Dimenticare la maschera
+::: errore Maschera causale omessa
 Senza maschera l'addestramento sembra un miracolo: la perdita crolla in pochi minuti. La rete copia la parola seguente, che ha sotto gli occhi. Quando poi deve scrivere da sola, quella parola manca, e il risultato è disastroso.
 :::
 
-::: errore Applicare la softmax nel verso sbagliato
+::: errore Softmax applicata alle colonne
 Le quote devono sommare a uno lungo la riga di chi **chiede**. Se si normalizza lungo le colonne, un posto molto richiesto divide la sua voce fra tutti, e chi chiede può ritrovarsi con un totale qualunque.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quote da tre confronti [base]
+::: esercizio Quote da tre punteggi [base]
 I confronti di una domanda con tre chiavi, già divisi per $\sqrt d$, sono $\ln6$, $\ln3$ e $0$. Trova le quote e il risultato se i valori sono $5$, $10$, $20$.
 >>> soluzione
 **Le quote.** $6$, $3$, $1$ su $10$: $0{,}6$; $0{,}3$; $0{,}1$.
@@ -182,7 +182,7 @@ I confronti di una domanda con tre chiavi, già divisi per $\sqrt d$, sono $\ln6
 **Il risultato.** $3+3+2=8$.
 :::
 
-::: esercizio Le misure delle tabelle [base]
+::: esercizio Dimensioni delle matrici di attenzione [base]
 Un testo ha $12$ pezzi con righe di $64$ numeri. Domande, chiavi e valori sono lunghi $16$. Che misure hanno $W_Q$, $Q$, $QK^{\mathsf T}$ e il risultato? Quanti pesi hanno le tre matrici?
 >>> soluzione
 **Le misure.** $64\times16$; $12\times16$; $12\times12$; $12\times16$.
@@ -190,7 +190,7 @@ Un testo ha $12$ pezzi con righe di $64$ numeri. Domande, chiavi e valori sono l
 **I pesi.** $3\cdot64\cdot16=3072$, senza traccia della lunghezza del testo: la stessa testa legge dodici pezzi o dodicimila.
 :::
 
-::: esercizio Guardare un posto indietro [medio]
+::: esercizio Attenzione alla posizione precedente [medio]
 Vuoi una testa che dia quasi tutto l'ascolto al posto precedente, qualunque sia la parola. Che cosa devono contenere domande e chiavi? Perché bastano i segni del posto?
 >>> soluzione
 **Le chiavi** riportano il segno del proprio posto, $k_j=P_j$. **Le domande** il segno del posto prima, moltiplicato per una forza: $q_i=cP_{i-1}$.
@@ -200,7 +200,7 @@ Vuoi una testa che dia quasi tutto l'ascolto al posto precedente, qualunque sia 
 **Si può imparare**: passare da $P_i$ a $P_{i-1}$ è una rotazione, cioè una matrice fissa, che $W_Q$ può contenere.
 :::
 
-::: esercizio Un collo di bottiglia [medio]
+::: esercizio Memoria di una rete ricorrente e attenzione [medio]
 Una rete che legge in fila riassume tutto in una memoria di $512$ numeri. Un testo ha $2000$ pezzi con righe di $512$ numeri. Quante volte deve comprimere? Con l'attenzione, che cosa resta disponibile, e a quale prezzo in confronti?
 >>> soluzione
 **La compressione.** Da $2000\cdot512$ numeri a $512$: duemila volte.
@@ -210,7 +210,7 @@ Una rete che legge in fila riassume tutto in una memoria di $512$ numeri. Un tes
 **Il prezzo.** $2000^2=4$ milioni di confronti, circa la metà con la maschera: $\tfrac{2000\cdot2001}2\approx 2$ milioni.
 :::
 
-::: esercizio Una media pesata che conosci già [avanzato]
+::: esercizio Attenzione e regressione a kernel [avanzato]
 Hai $n$ esempi $(x_j,y_j)$ e un punto nuovo $x$. Prendi come domanda $x$, come chiavi gli $x_j$, come valori gli $y_j$, e come confronto $-\tfrac{(x-x_j)^2}{2h^2}$ al posto del prodotto. Che cosa calcola l'attenzione? Che ruolo ha $h$? Che cosa cambia quando domande e chiavi si imparano?
 >>> soluzione
 **Il conto.** $\sum_j\tfrac{e^{-(x-x_j)^2/2h^2}}{\sum_le^{-(x-x_l)^2/2h^2}}\,y_j$: una media degli $y_j$, pesata con una campana attorno a $x$.
@@ -222,21 +222,21 @@ Hai $n$ esempi $(x_j,y_j)$ e un punto nuovo $x$. Prendi come domanda $x$, come c
 
 ## Hai capito? {#domande}
 
-::: domanda Il totale dell'ascolto
+::: domanda Somma delle quote di attenzione
 Le chiavi di una frase sono tutte lontane dalla domanda di una parola: i confronti sono molto negativi e quasi uguali. Che cosa riceve?
 ( ) Zero: nessuno risponde. | Le quote sommano sempre a uno, anche fra risposte cattive.
 ( ) Il valore della parola più vicina nel testo. | La distanza conta solo se è scritta nelle domande e nelle chiavi.
 (x) Circa la media di tutti i valori. | Contano le differenze fra i confronti, e qui sono quasi nulle.
 :::
 
-::: domanda Il doppio delle parole
+::: domanda Parametri e memoria con un testo doppio
 Un testo passa da $500$ a $1000$ pezzi. Che cosa succede ai pesi da imparare e ai confronti da fare?
 ( ) I pesi quadruplicano, i confronti restano uguali. | È il contrario.
 (x) I pesi restano uguali, i confronti quadruplicano. | Le matrici trasformano una riga alla volta; le coppie crescono con il quadrato.
 ( ) Raddoppiano entrambi. | Le matrici ignorano la lunghezza del testo, e i confronti sono coppie.
 :::
 
-::: domanda A che cosa serve la maschera
+::: domanda Funzione della maschera causale
 In un modello che scrive, ogni posto può guardare soltanto sé stesso e quelli prima. Perché?
 ( ) Per risparmiare metà dei conti. | È un vantaggio secondario.
 ( ) Perché le parole seguenti sono meno importanti. | Per capire una frase sono utilissime, e chi classifica testi le usa.

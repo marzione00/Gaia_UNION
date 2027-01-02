@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre pulsanti, uno sconto solo ¦ Three buttons, a single discount
+::: problema Variabile condivisa fra chiusure ¦ Variable shared by closures
 Un negozio ha tre pulsanti: sconto del dieci, del venti, del trenta per cento. Il programma li costruisce in un ciclo, e a ogni giro consegna al pulsante una piccola funzione che applicherà lo sconto quando qualcuno lo premerà. Si prova il primo pulsante su un articolo da $200$ euro e ne escono $140$: il trenta per cento. Anche il secondo fa trenta. Le tre funzioni sono state scritte con la riga giusta. Che cosa **ricordano**?
 @ A shop has three buttons: a discount of ten, twenty, thirty per cent. The program builds them in a loop, and at every turn it hands the button a small function that will apply the discount when someone presses it. The first button is tried on an item of $200$ euros and out come $140$: thirty per cent. The second does thirty too. The three functions were written with the right line. What do they **remember**?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ On a real belt the stations can be swapped only if their jobs are independent. With functions it is the same: the order and the number of the calls become irrelevant when the functions are **pure**, and we shall see it with a proof.
 
 # esperimento
-::: previsione Quanti quadrati si calcolano? ¦ How many squares are computed?
+::: previsione Valutazione pigra e numero di calcoli ¦ Lazy evaluation and number of computations
 Da otto numeri si tengono i pari, se ne calcola il quadrato e si prendono i primi due risultati. I numeri sono $3,8,5,12,7,10,4,9$. Se ogni elemento percorre tutta la catena prima che parta il successivo, quanti quadrati si calcolano?
 @ From eight numbers we keep the even ones, compute their square and take the first two results. The numbers are $3,8,5,12,7,10,4,9$. If each element goes through the whole chain before the next one starts, how many squares are computed?
 ( ) Otto, uno per numero.
@@ -75,7 +75,7 @@ Se le funzioni sono pure:
 :::
 **Calcolo pigro.** Un **generatore** produce un valore quando qualcuno lo chiede, poi si mette in attesa. Così una catena tiene in memoria un elemento per volta, si ferma appena il risultato è pronto, e può partire da una fila **senza fine**, come tutti i numeri interi.
 @ **Lazy computation.** A **generator** produces a value when someone asks for it, then waits. This way a chain keeps one element at a time in memory, stops as soon as the result is ready, and can start from an **endless** row, such as all the integers.
-::: approfondimento Da due parole a migliaia di macchine ¦ From two words to thousands of machines
+::: approfondimento Modello MapReduce ¦ MapReduce model
 I nomi `map` e `reduce` vengono dal Lisp, il linguaggio che John McCarthy presentò nel $1960$ ispirandosi al [lambda calcolo](unit:lambda-calcolo-tipi-e-correttezza-1). Nel $2004$ Jeffrey Dean e Sanjay Ghemawat raccontarono come Google indicizzava il web con un sistema chiamato MapReduce: chi programma scrive due funzioni pure, e il sistema decide su quali macchine eseguirle, le ripete se una si rompe, riunisce i pezzi. La purezza è ciò che rende innocuo ripetere. Il linguaggio Haskell, nato nel $1990$, ha fatto una scelta più radicale: tutto è puro e tutto è pigro, e un programma può definire la lista infinita dei numeri primi e poi leggerne dieci.
 @ The names `map` and `reduce` come from Lisp, the language that John McCarthy presented in $1960$ taking inspiration from the [lambda calculus](unit:lambda-calcolo-tipi-e-correttezza-1). In $2004$ Jeffrey Dean and Sanjay Ghemawat told how Google indexed the web with a system called MapReduce: the programmer writes two pure functions, and the system decides on which machines to run them, repeats them if one breaks, gathers the pieces. Purity is what makes repeating harmless. The language Haskell, born in $1990$, made a more radical choice: everything is pure and everything is lazy, and a program can define the infinite list of the prime numbers and then read ten of them.
 :::
@@ -87,7 +87,7 @@ I nomi `map` e `reduce` vengono dal Lisp, il linguaggio che John McCarthy presen
 @ **Where purity was used.** On the left the calls happen in the order $g,g,g,\dots,f,f,f$; on the right $g,f,g,f,\dots$ The proof speaks only of **values**, and takes for granted that $g(x)$ is the same number in both orders. If $g$ prints one line and $f$ another, the values coincide and the lines come out in a different order. If $g$ reads a counter that $f$ increases, the values change too. $\square$
 
 # esempi
-::: esempio Rifare un ciclo ¦ Remaking a loop
+::: esempio Ciclo riscritto come catena di trasformazioni ¦ Loop rewritten as a chain of transformations
 Dagli scontrini di una giornata si vuole la somma di quelli sopra i venti euro, senza l'IVA. Gli importi sono $12$, $61$, $8$, $36{,}60$, $24{,}40$, e il prezzo senza IVA si ottiene dividendo per $1{,}22$.
 @ From the receipts of a day we want the sum of those above twenty euros, without VAT. The amounts are $12$, $61$, $8$, $36.60$, $24.40$, and the price without VAT is obtained by dividing by $1.22$.
 **Le tre domande.** Quali? Quelli con $x>20$: $61$, $36{,}60$, $24{,}40$. Che cosa se ne fa? $x/1{,}22$: $50$, $30$, $20$. Come si riuniscono? Con la somma, partendo da zero: $100$.
@@ -144,21 +144,21 @@ Scrivere `s=s` fra i parametri fotografa il valore nel momento in cui la funzion
 @ Writing `s=s` among the parameters photographs the value at the moment the function is born: it is a way of putting in the backpack the number instead of the name. The two counters have different backpacks, one for each call of whoever created them. The lazy chain looked at six numbers instead of a million, and then resumed from where it had stopped.
 
 # errori
-::: errore Creare funzioni in un ciclo e fidarsi del nome ¦ Creating functions in a loop and trusting the name
+::: errore Cattura della variabile di un ciclo ¦ Capture of a loop variable
 Tutte le funzioni nate nello stesso giro di programma vedono lo stesso nome, e lo leggono **quando vengono chiamate**. Il valore va fissato alla nascita, con un parametro già riempito o con una funzione che ne costruisce un'altra.
 @ All the functions born in the same stretch of program see the same name, and read it **when they are called**. The value must be fixed at birth, with a parameter already filled in or with a function that builds another.
 :::
-::: errore Percorrere due volte un generatore ¦ Going through a generator twice
+::: errore Generatore percorso due volte ¦ Generator traversed twice
 Un generatore si consuma. Se la prima passata calcola la somma e la seconda conta gli elementi, la seconda trova zero, senza alcun avviso. Se i dati servono due volte si tengono in una lista, oppure si ricrea la catena.
 @ A generator is used up. If the first pass computes the sum and the second counts the elements, the second finds zero, without any warning. If the data are needed twice they are kept in a list, or the chain is created again.
 :::
-::: errore Nascondere un effetto dentro una trasformazione ¦ Hiding an effect inside a transformation
+::: errore Effetto collaterale in una trasformazione ¦ Side effect in a transformation
 Se la funzione data a `map` spedisce una lettera, una catena pigra ne spedisce quante ne servono, forse nessuna. Le trasformazioni si tengono pure, e gli effetti si mettono in un ciclo esplicito, in fondo, dove si vedono.
 @ If the function given to `map` sends a letter, a lazy chain sends as many as are needed, perhaps none. Transformations are kept pure, and effects are put in an explicit loop, at the end, where they can be seen.
 :::
 
 # esercizi
-::: esercizio Tre domande ¦ Three questions [base]
+::: esercizio Filtro, trasformazione e riduzione ¦ Filter, map and reduce [base]
 Scrivi con filtro, trasformazione e riunione: (a) la lunghezza della parola più lunga fra quelle che cominciano per vocale; (b) quanti numeri di una lista sono negativi. Calcola tutti e due su `["onda", "sale", "aquilone", "eco"]` e su $[3,-1,-4,0]$.
 @ Write with filter, transformation and gathering: (a) the length of the longest word among those that start with a vowel; (b) how many numbers of a list are negative. Compute both on `["onda", "sale", "aquilone", "eco"]` and on $[3,-1,-4,0]$.
 >>> soluzione
@@ -168,7 +168,7 @@ Scrivi con filtro, trasformazione e riunione: (a) la lunghezza della parola più
 **(b)** Filtro: $x<0$, restano $-1$ e $-4$. Trasformazione: ogni elemento diventa $1$. Riunione: la somma, $2$.
 @ **(b)** Filter: $x<0$, leaving $-1$ and $-4$. Transformation: every element becomes $1$. Gathering: the sum, $2$.
 :::
-::: esercizio Che cosa stampano ¦ What they print [base]
+::: esercizio Valori stampati da una chiusura ¦ Values printed by a closure [base]
 La funzione `moltiplica(k)` restituisce la funzione che manda $x$ in $k\,x$. Si scrive `d = moltiplica(2)` e `t = moltiplica(3)`. Quanto valgono `d(5)`, `t(5)`, `d(t(5))`? La composizione di `d` e `t` dipende dall'ordine?
 @ The function `times(k)` returns the function that sends $x$ to $k\,x$. We write `d = times(2)` and `t = times(3)`. What are `d(5)`, `t(5)`, `d(t(5))`? Does the composition of `d` and `t` depend on the order?
 >>> soluzione
@@ -178,7 +178,7 @@ La funzione `moltiplica(k)` restituisce la funzione che manda $x$ in $k\,x$. Si 
 **L'ordine.** Qui è indifferente, perché $2(3x)=3(2x)$. In generale conta: con $f(x)=x+1$ e $g(x)=2x$ si ha $f(g(5))=11$ e $g(f(5))=12$.
 @ **The order.** Here it is irrelevant, because $2(3x)=3(2x)$. In general it matters: with $f(x)=x+1$ and $g(x)=2x$ we have $f(g(5))=11$ and $g(f(5))=12$.
 :::
-::: esercizio Contare le chiamate ¦ Counting the calls [medio]
+::: esercizio Numero di chiamate in una catena pigra ¦ Number of calls in a lazy chain [medio]
 Dai numeri da $1$ a $1000$ si tengono i multipli di $7$, se ne calcola il quadrato, si prendono i primi $3$. Quante chiamate al filtro e quante al quadrato, (a) con tutta la fila per volta, (b) un elemento per volta? (c) Se il quadrato si mette prima del filtro, il risultato cambia? E i conteggi del caso pigro?
 @ From the numbers from $1$ to $1000$ we keep the multiples of $7$, compute their square, take the first $3$. How many calls to the filter and how many to the square, (a) with the whole row at a time, (b) one element at a time? (c) If the square is put before the filter, does the result change? And the counts of the lazy case?
 >>> soluzione
@@ -191,7 +191,7 @@ Dai numeri da $1$ a $1000$ si tengono i multipli di $7$, se ne calcola il quadra
 **(c)** $7$ è primo, quindi divide $x^2$ se e solo se divide $x$: il risultato è lo stesso. Nel caso pigro si calcolano $21$ quadrati e $21$ controlli, $42$ in tutto. Conviene filtrare presto.
 @ **(c)** $7$ is prime, so it divides $x^2$ if and only if it divides $x$: the result is the same. In the lazy case $21$ squares and $21$ checks are computed, $42$ in all. It pays to filter early.
 :::
-::: esercizio Pura o no ¦ Pure or not [medio]
+::: esercizio Riconoscimento delle funzioni pure ¦ Recognition of pure functions [medio]
 Quali sono pure? (a) il massimo di una lista; (b) la data di oggi; (c) una funzione che ordina la lista ricevuta sul posto e la restituisce; (d) una funzione che ricorda in un dizionario privato i risultati già calcolati di una funzione pura. Per ciascuna impura di' che cosa si rompe se la si chiama due volte.
 @ Which are pure? (a) the maximum of a list; (b) today's date; (c) a function that sorts the received list in place and returns it; (d) a function that remembers in a private dictionary the results already computed of a pure function. For each impure one say what breaks if it is called twice.
 >>> soluzione
@@ -207,7 +207,7 @@ Quali sono pure? (a) il massimo di una lista; (b) la data di oggi; (c) una funzi
 **(d)** Dentro cambia un dizionario, da fuori si vede sempre lo stesso risultato: per chi la usa è pura. Se ci si fida soltanto di ciò che si osserva, il ricordo è invisibile. È lo stesso trucco dei [sottoproblemi ricordati](unit:progettazione-di-algoritmi-2).
 @ **(d)** Inside it changes a dictionary, from outside the same result is always seen: for whoever uses it, it is pure. If we trust only what can be observed, the memory is invisible. It is the same trick as the [remembered subproblems](unit:progettazione-di-algoritmi-2).
 :::
-::: esercizio Riunire a pezzi ¦ Gathering in pieces [avanzato]
+::: esercizio Riduzione parallela e associatività ¦ Parallel reduction and associativity [avanzato]
 Una lista viene divisa in due metà, ciascuna riunita con $\oplus$ su una macchina diversa, poi i due risultati si riuniscono fra loro. (a) Dimostra che il risultato è quello di sempre per ogni lista e ogni taglio se $\oplus$ è associativa. (b) Con la sottrazione, che cosa succede su $[1,2,3,4]$? (c) La media di due medie è la media? Proponi una riunione associativa che permetta di calcolare la media.
 @ A list is split into two halves, each gathered with $\oplus$ on a different machine, then the two results are gathered together. (a) Prove that the result is the usual one for every list and every cut if $\oplus$ is associative. (b) With subtraction, what happens on $[1,2,3,4]$? (c) Is the average of two averages the average? Propose an associative gathering that makes it possible to compute the average.
 >>> soluzione
@@ -222,7 +222,7 @@ Una lista viene divisa in due metà, ciascuna riunita con $\oplus$ su una macchi
 :::
 
 # domande
-::: domanda Che cosa c'è nello zaino ¦ What is in the backpack
+::: domanda Valore catturato da una chiusura ¦ Value captured by a closure
 Una funzione nata dentro un'altra usa un nome esterno. Quale valore trova quando la si chiama?
 @ A function born inside another uses an outer name. Which value does it find when it is called?
 ( ) Quello che il nome aveva quando la funzione è nata. | È ciò che ci si aspetta dai tre pulsanti, e per averlo bisogna fissarlo.
@@ -232,7 +232,7 @@ Una funzione nata dentro un'altra usa un nome esterno. Quale valore trova quando
 ( ) Nessuno, perché la funzione esterna è finita. | I suoi nomi restano vivi finché qualcuno li tiene nello zaino.
 @ None, because the outer function has ended. | Its names stay alive as long as someone keeps them in a backpack.
 :::
-::: domanda Fondere due trasformazioni ¦ Merging two transformations
+::: domanda Fusione di due trasformazioni ¦ Fusion of two maps
 Quando si può sostituire `map(f, map(g, v))` con una trasformazione sola?
 @ When can `map(f, map(g, v))` be replaced by a single transformation?
 ( ) Soltanto se $f\circ g=g\circ f$. | L'ordine fra $f$ e $g$ resta quello: prima $g$.
@@ -242,7 +242,7 @@ Quando si può sostituire `map(f, map(g, v))` con una trasformazione sola?
 (x) Quando $f$ e $g$ sono pure. | Allora contano soltanto i valori, e i valori coincidono.
 @ When $f$ and $g$ are pure. | Then only the values matter, and the values coincide.
 :::
-::: domanda Una fila senza fine ¦ An endless row
+::: domanda Sequenze infinite e valutazione pigra ¦ Infinite sequences and lazy evaluation
 Da tutti gli interi, uno per volta, si filtrano i quadrati perfetti e se ne prendono cinque. Che cosa succede?
 @ From all the integers, one at a time, we filter the perfect squares and take five of them. What happens?
 ( ) Il programma gira per sempre, perché la fila è infinita. | Girerebbe se ogni stadio volesse prima tutta la fila.

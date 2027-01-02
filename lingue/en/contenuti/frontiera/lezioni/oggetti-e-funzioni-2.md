@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The hexagon that measures zero
+::: problema Unhandled case in a chain of conditionals
 A drawing program knows five shapes. Twelve functions start in the same way: "if it is a circle do this, if it is a square do that…". The hexagon is added, and all twelve must be touched up. Eleven are fine. In the twelfth, the one that computes the cost of the paint, nobody remembered: for months hexagons leave the calculation with an area of $0$. Could the area have been asked **of the shape**?
 :::
 
@@ -25,7 +25,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One call inside another
+::: previsione Dynamic dispatch within a class
 The class Shape has two methods: `area`, which returns $0$, and `describe`, which prints "area" followed by what `self.area()` returns. Square descends from Shape and writes its own `area`, the side squared; `describe` it inherits. A square of side $3$ receives `describe()`. What does it print?
 ( ) "area 0", because `describe` is written inside Shape.
 (x) "area 9", because the object is a square.
@@ -74,7 +74,7 @@ $S$ asks at most what $T$ asks, and guarantees at least what $T$ guarantees.
 
 **Is, or has.** A square **is** a shape: descending makes sense. A car **has** an engine: the engine sits in a field, and the car passes requests on to it. This second way is called **composition**. It is freer, because the engine can be changed even while the program is running, and for reusing a piece of code it is almost always the right choice.
 
-::: approfondimento What it costs to choose at the last moment
+::: approfondimento Cost of a virtual call
 In C++ and in Java the compiler prepares for every class a **table** of addresses, one per method, always in the same order: `area` sits, for example, in place $1$ for all shapes. Every object carries the address of its class's table. Calling `f.area()` means reading that address, reading place $1$ and [jumping there](unit:istruzioni-e-assembly-3): two memory reads and one jump. The climb has already been done, once and for all, during compilation. In Python classes can be changed while the program runs, and the search goes through dictionaries; the interpreter remembers the last answer found at each point of the program and reuses it if the class is the same.
 :::
 
@@ -86,7 +86,7 @@ In C++ and in Java the compiler prepares for every class a **table** of addresse
 
 ## Worked examples {#esempi}
 
-::: esempio Three channels and one more try
+::: esempio Common interface for three channels
 A shop notifies its customers by e-mail, by text message or on the phone, on four occasions: order, shipping, delivery, return.
 
 **With questions.** In each of the four occasions there is an "if it is e-mail, if it is a text, if it is the phone": $4\cdot3=12$ branches. A new channel adds four, scattered in four places.
@@ -148,21 +148,21 @@ The square inherits `area` from the rectangle, and its `describe` extends that o
 
 ## Common mistakes {#errori}
 
-::: errore Asking the type instead of calling
+::: errore Explicit type check
 A chain of `if type(f) == Circle` repeated in several places says that a method is missing. The day a new type arrives, every chain must be found by hand, and the forgotten one stays silent. With a missing method, instead, the program stops and says its name.
 :::
 
-::: errore Descending to save lines
+::: errore Inheritance for code reuse
 A Stack that descends from `list` gets `append` and `pop` for free, and with them `insert`, which slips an element into the middle: the [promise of the stack](unit:strutture-dati-1) is already broken. A Stack that **contains** a list offers only the methods it wants.
 :::
 
-::: errore Believing that inside the parent class one stays in the parent class
+::: errore Static dispatch presumed in the parent class
 Whoever writes `self.area()` in Shape calls the version of the object, which may be written ten years from now by someone else. It is the strength of the mechanism and its fragility: overriding one method can change the behaviour of others that call it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three generations [base]
+::: esercizio Resolution over three generations [base]
 A has the methods `f` and `g`; B descends from A and overrides `g`; C descends from B and overrides `f`. The method `f` of A calls `self.g()`. Who answers to: (a) `f` on an object B; (b) `g` on an object C; (c) the `g` called by `f` on an object B?
 >>> soluzione
 **(a)** B has no `f`: we climb, A answers.
@@ -172,7 +172,7 @@ A has the methods `f` and `g`; B descends from A and overrides `g`; C descends f
 **(c)** We start again from the class of the object, B: B answers, even though the call is written in A.
 :::
 
-::: esercizio Is or has [base]
+::: esercizio Inheritance and composition [base]
 Descend or contain? (a) Cat and Animal; (b) Playlist and list of tracks; (c) Lift and Door; (d) CompressedFile and File, if everything one does with a file can be done with a compressed one.
 >>> soluzione
 **(a)** A cat is an animal: descend.
@@ -182,7 +182,7 @@ Descend or contain? (a) Cat and Animal; (b) Playlist and list of tracks; (c) Lif
 **(c)** Contain: indeed, it has one per floor. **(d)** Descending is fine, because the condition is exactly that of substitution.
 :::
 
-::: esercizio Who can stand in [medio]
+::: esercizio Contracts compatible with substitution [medio]
 The method `root(x)` of T asks $x\ge0$ and guarantees $|r^2-x|\le0.01$. Which classes can stand in for T? $S_1$ asks $x\ge0$ and guarantees $|r^2-x|\le0.001$. $S_2$ asks $x\ge1$ and guarantees $|r^2-x|\le0.01$. $S_3$ accepts every $x$, guarantees $|r^2-x|\le0.01$ if $x\ge0$ and returns $0$ otherwise.
 >>> soluzione
 **$S_1$ yes.** It asks the same and guarantees more.
@@ -192,7 +192,7 @@ The method `root(x)` of T asks $x\ge0$ and guarantees $|r^2-x|\le0.01$. Which cl
 **$S_3$ yes.** It asks less, and for every $x$ that T would have accepted it guarantees the same. The behaviour on negative numbers is extra, and whoever knows only T does not see it.
 :::
 
-::: esercizio Two parents [medio]
+::: esercizio Multiple inheritance and linearisation [medio]
 In Python a class can descend from two. A is at the top; B and C descend from A; D is declared `class D(B, C)`. Python searches in the order D, B, C, A. If `m` is written in A and in C, who answers for an object D? What would happen with the order D, B, A, C, and why would it be inconvenient?
 >>> soluzione
 **With Python's order.** D and B have no `m`; C has it: C answers.
@@ -202,7 +202,7 @@ In Python a class can descend from two. A is at the top; B and C descend from A;
 **The rule.** A class always comes after all those that descend from it: A waits for both B and C. It is an [order compatible with the arrows](unit:insiemi-e-relazioni-4) of the drawing.
 :::
 
-::: esercizio Counting twice [avanzato]
+::: esercizio Fragile base class [avanzato]
 A Set has `add(x)` and `add_all(v)`; the second calls `self.add` for each element. A subclass wants to count how many additions have been requested: it overrides `add` (counts one and calls `super`) and `add_all` (counts the length of `v` and calls `super`). Three elements are added with `add_all`. What is the value of the counter? Why can't whoever writes the subclass notice it by reading the interface? Propose a solution that stays right however the parent class is written.
 >>> soluzione
 **The count.** `add_all` counts $3$, then the parent version calls `self.add` three times, which is the new one and counts another $3$. The counter is $6$.
@@ -214,21 +214,21 @@ A Set has `add(x)` and `add_all(v)`; the second calls `self.add` for each elemen
 
 ## Did you get it? {#domande}
 
-::: domanda Where the search starts
+::: domanda Starting point of method lookup
 A method written in the parent class calls `self.colour()`. Which version answers?
 ( ) That of the parent class, because the call is written there. | It would happen if the choice were made before running.
 (x) The first found by climbing from the class of the object. | The place where the call is written is irrelevant.
 ( ) The one written last in the file. | The order in the file is irrelevant.
 :::
 
-::: domanda A weaker promise
+::: domanda Weakened guarantee in a subclass
 A method of T guarantees a sorted list. The method of S, which descends from T, returns the same elements in disorder and takes half the time. Can S replace T?
 (x) No: whoever relies on the order would find wrong results. | It guarantees less than T.
 ( ) Yes, because the name and the parameters are the same. | That is what the language checks, and it is too little.
 ( ) Yes, because it is faster. | A wrong answer given quickly is still wrong.
 :::
 
-::: domanda Adding a type
+::: domanda Extension with a new type
 Twelve functions call `f.area()` on arbitrary shapes. The class Hexagon is added, with its own `area`. How many of the twelve must be changed?
 ( ) Twelve. | That happens when every function asks the type.
 (x) None. | They send the signal, and the new class answers.

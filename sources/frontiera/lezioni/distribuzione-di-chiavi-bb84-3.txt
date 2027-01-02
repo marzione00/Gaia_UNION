@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Chiave imperfetta per due ragioni ¦ A key imperfect for two reasons
+::: problema Chiave imperfetta per due ragioni ¦ Key imperfect for two reasons
 Ada e Bruno hanno mille cifre ciascuno. Quaranta sono diverse, e ignorano quali. Un intruso può conoscere fino a $242$ bit sull'insieme, e anche qui ignorano quali. Con una chiave simile un messaggio arriverebbe guasto, e in parte letto. Buttare tutto? Oppure c'è un modo di ricavarne qualche centinaio di cifre uguali per entrambi e ignote a chiunque altro, parlando soltanto su una linea pubblica?
 @ Ada and Bruno have a thousand digits each. Forty are different, and they do not know which. An intruder may know up to $242$ bits about the whole, and here too they do not know which. With such a key a message would arrive damaged, and partly read. Throw everything away? Or is there a way to extract a few hundred digits equal for both and unknown to anyone else, by speaking only on a public line?
 :::
@@ -104,7 +104,7 @@ $$r=1-\parte{c}{h(Q)}-\parte{e}{h(Q)}$$
 Con annunci in una sola direzione BB84 produce chiave segreta finché $h(Q)<\tfrac12$, cioè per $Q<11{,}0\%$.
 @ With announcements in one direction only BB84 produces a secret key as long as $h(Q)<\tfrac12$, that is for $Q<11.0\%$.
 :::
-::: approfondimento Le due entropie sono due errori ¦ The two entropies are two errors
+::: approfondimento Significato delle due entropie ¦ Meaning of the two entropies
 Perché $h(Q)$ compare due volte? Peter Shor e John Preskill ne diedero nel $2000$ una ragione profonda. Immaginiamo che Ada, invece di spedire fotoni preparati, spedisca metà di coppie di Bell e misuri dopo. Nessuno, guardando, noterebbe la differenza. Con le coppie in mano lei e Bruno potrebbero [distillarle](unit:teletrasporto-e-codifica-superdensa-3), correggendo prima gli scambi di cifre e poi i segni: ciascuna correzione costa $h(Q)$. Le coppie perfette danno cifre uguali e, essendo perfette, sciolte da chiunque altro. Correggere i segni di coppie mai esistite diventa, sulla carta, comprimere la chiave. L'amplificazione della riservatezza è l'ombra di una correzione quantistica.
 @ Why does $h(Q)$ appear twice? In $2000$ Peter Shor and John Preskill gave a deep reason for it. Imagine that Ada, instead of sending prepared photons, sends halves of Bell pairs and measures later. Nobody, looking on, would notice the difference. With the pairs in hand she and Bruno could [distil them](unit:teletrasporto-e-codifica-superdensa-3), correcting first the swaps of digits and then the signs: each correction costs $h(Q)$. Perfect pairs give equal digits and, being perfect, are untied from anyone else. Correcting the signs of pairs that never existed becomes, on paper, compressing the key. Privacy amplification is the shadow of a quantum correction.
 :::
@@ -271,7 +271,7 @@ Eva conosce le prime sei cifre di una chiave di otto, $x_1\dots x_6$. Ada e Brun
 **La lettura.** Contano tutte le somme di righe, e di questo si occupa la tabella casuale.
 @ **The reading.** All the sums of rows matter, and the random table takes care of this.
 :::
-::: esercizio Parità necessaria per una moneta ¦ Parity needed for a coin [avanzato]
+::: esercizio Parità minime per un bit imprevedibile ¦ Minimum parities for an unpredictable bit [avanzato]
 Eva indovina ogni cifra con probabilità $0{,}9$. Quante cifre bisogna sommare perché il suo vantaggio sulla parità, $P_m-\tfrac12$, scenda sotto $10^{-6}$? Confronta con la resa teorica, sapendo che Eva possiede $1-h(0{,}1)$ bit per cifra.
 @ Eve guesses every digit with probability $0.9$. How many digits must be added for her advantage on the parity, $P_m-\tfrac12$, to fall below $10^{-6}$? Compare with the theoretical yield, knowing that Eve holds $1-h(0.1)$ bits per digit.
 >>> soluzione

@@ -98,7 +98,7 @@ $$r=1-\parte{c}{h(Q)}-\parte{e}{h(Q)}$$
 Con annunci in una sola direzione BB84 produce chiave segreta finché $h(Q)<\tfrac12$, cioè per $Q<11{,}0\%$.
 :::
 
-::: approfondimento Le due entropie sono due errori
+::: approfondimento Significato delle due entropie
 Perché $h(Q)$ compare due volte? Peter Shor e John Preskill ne diedero nel $2000$ una ragione profonda. Immaginiamo che Ada, invece di spedire fotoni preparati, spedisca metà di coppie di Bell e misuri dopo. Nessuno, guardando, noterebbe la differenza. Con le coppie in mano lei e Bruno potrebbero [distillarle](unit:teletrasporto-e-codifica-superdensa-3), correggendo prima gli scambi di cifre e poi i segni: ciascuna correzione costa $h(Q)$. Le coppie perfette danno cifre uguali e, essendo perfette, sciolte da chiunque altro. Correggere i segni di coppie mai esistite diventa, sulla carta, comprimere la chiave. L'amplificazione della riservatezza è l'ombra di una correzione quantistica.
 :::
 
@@ -257,7 +257,7 @@ Eva conosce le prime sei cifre di una chiave di otto, $x_1\dots x_6$. Ada e Brun
 **La lettura.** Contano tutte le somme di righe, e di questo si occupa la tabella casuale.
 :::
 
-::: esercizio Parità necessaria per una moneta [avanzato]
+::: esercizio Parità minime per un bit imprevedibile [avanzato]
 Eva indovina ogni cifra con probabilità $0{,}9$. Quante cifre bisogna sommare perché il suo vantaggio sulla parità, $P_m-\tfrac12$, scenda sotto $10^{-6}$? Confronta con la resa teorica, sapendo che Eva possiede $1-h(0{,}1)$ bit per cifra.
 >>> soluzione
 **Le cifre.** $\tfrac12\cdot0{,}8^m<10^{-6}$ dà $m>\tfrac{\ln(5\cdot10^5)}{-\ln0{,}8}=58{,}8$: cinquantanove cifre per una.

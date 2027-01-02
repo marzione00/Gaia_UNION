@@ -131,7 +131,7 @@ Per la catena di due spin con $h=0{,}7$ il circuito dà $E(a,b)=-\cos^2b-\sin a\
 **Il controllo.** $\partial_aE=-\cos a\sin^2b+1{,}4\sin a\sin b=0{,}1118+0{,}3683=0{,}4801$. I due valori coincidono in tutte le cifre.
 :::
 
-::: esempio Un parametro su due porte
+::: esempio Parametro condiviso da due porte
 Due qubit partono da $\ket{00}$ e ricevono lo stesso giro $R_y(b)$. Vale $\langle ZZ\rangle=\cos^2b$. Ricava la derivata spostando una porta alla volta, poi tutte e due insieme.
 
 **Una alla volta.** Con angoli diversi $\langle ZZ\rangle=\cos b_1\cos b_0$. Spostando $b_1$: $\tfrac{-\sin b\cos b-\sin b\cos b}2=-\sin b\cos b$. Lo stesso per $b_0$. La somma è $-2\sin b\cos b=-\sin2b$, la derivata giusta.
@@ -240,7 +240,7 @@ Lungo un angolo si misura $E(0)=1$, $E(90°)=-2$, $E(180°)=-3$. Trova $A$, $B$,
 **Il minimo.** $A-\sqrt{B^2+C^2}=-1-\sqrt5\approx-3{,}24$. Tre misure bastano per saltare direttamente al minimo lungo quell'angolo: ripetendo per ogni angolo a turno si ottiene un metodo che fa a meno del passo $\eta$.
 :::
 
-::: esercizio Spostamento qualunque [avanzato]
+::: esercizio Spostamento arbitrario [avanzato]
 Mostra che per ogni $s$ con $\sin s\neq0$ vale $E'(\theta)=\tfrac{E(\theta+s)-E(\theta-s)}{2\sin s}$. Se ogni energia ha la stessa incertezza $\sigma_E$, quale $s$ rende minima quella della derivata?
 >>> soluzione
 **La formula.** $\cos(\theta+s)-\cos(\theta-s)=-2\sin\theta\sin s$ e $\sin(\theta+s)-\sin(\theta-s)=2\cos\theta\sin s$. Quindi $E(\theta+s)-E(\theta-s)=2\sin s\,(-B\sin\theta+C\cos\theta)$.

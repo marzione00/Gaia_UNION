@@ -38,7 +38,7 @@ Con due equazioni si trova a occhio la combinazione che elimina un'incognita, pe
 ```
 
 - Il titolo nomina l'argomento con il termine in uso nei libri universitari, in non più di 55 caratteri, e quel termine compare anche nel testo. Il sottotitolo lo spiega con parole comuni, senza ripeterlo.
-- Lo stesso vale per definizioni, leggi e metodi, in non più di 65 caratteri, e per i laboratori e i loro strumenti: «Legge di Amdahl», «Teorema di non clonazione», «Matrici densità». Il titolo comincia dal nome, senza articolo e senza domande. «Idea in parole», problemi ed esempi usano parole comuni.
+- Lo stesso vale per tutti i riquadri, entro 65 caratteri, e per i laboratori e i loro strumenti: «Legge di Amdahl», «Esecuzione dell'algoritmo di Dijkstra», «Valore $p$ confuso con grandezza dell'effetto». Il titolo comincia dal nome, senza articolo e senza domande, ed è diverso da quelli degli altri riquadri della lezione. Chi legge l'indice di una lezione deve capire di che cosa parla ogni esercizio prima di aprirlo. Soltanto «Idea in parole» e la sintesi usano parole comuni. `tests/frontiera/titoli.test.mjs` controlla ogni titolo nelle due lingue.
 - La riga che comincia con `@` è l'inglese di quella che la precede.
 - La riga che comincia con `=` vale per entrambe; le parole diverse stanno fra `⟦italiano¦inglese⟧`.
 - Formule, tabelle di soli numeri e righe JSON valgono da sole per le due lingue. Nelle formule la virgola decimale diventa un punto in inglese.

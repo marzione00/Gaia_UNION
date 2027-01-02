@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il silenzio è una risposta?
+::: problema Assenza di risposta e risposta negativa
 Cerchi un amico in una città infinita, una via dopo l'altra. Se c'è, prima o poi lo trovi e torni a dirlo. Se manca, continui a cercare, e a casa ti aspettano. Dopo un anno senza notizie, che cosa sanno? Niente: forse manca, forse abita nella prossima via. Una [macchina di Turing](unit:macchine-di-turing-1) può trovarsi in questa situazione. Come si distinguono i problemi che si possono **risolvere** da quelli in cui si può soltanto sperare?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una macchina che cerca
+::: previsione Macchina che non si ferma su alcuni ingressi
 La macchina del laboratorio va a destra finché trova una $a$, e lì si ferma e accetta. Che cosa fa con la parola `bbb`?
 ( ) La rifiuta dopo tre passi.
 ( ) Si ferma alla prima casella vuota.
@@ -85,7 +85,7 @@ Le due leggi dicono la stessa cosa sul **possibile** e cose molto diverse sul **
 | memoria ad accesso diretto, come nei calcolatori | gli stessi | una potenza di $t$ |
 | non deterministica | gli stessi | $t\to b^t$, per quanto si sa |
 
-::: approfondimento Contare passi prima dei calcolatori
+::: approfondimento Macchina di Wang
 Nel $1957$ Hao Wang, logico a Oxford, riscrisse la macchina di Turing come un programma con istruzioni del tipo «se il simbolo è segnato, salta alla riga $7$». Nel $1965$ Juris Hartmanis e Richard Stearns, in un articolo di una ventina di pagine, proposero di classificare i problemi secondo i passi che una macchina di Turing impiega. Fu l'inizio della teoria della complessità, e della scala di classi che troverai più avanti. Scelsero le macchine a più nastri perché su quelle i conti venivano puliti. La legge del quadrato, dimostrata nello stesso articolo, assicura che la scelta cambia poco.
 :::
 
@@ -99,7 +99,7 @@ Nel $1957$ Hao Wang, logico a Oxford, riscrisse la macchina di Turing come un pr
 
 ## Esempi svolti {#esempi}
 
-::: esempio I palindromi con uno e con due nastri
+::: esempio Palindromi con uno e con due nastri
 **Un nastro.** La macchina del laboratorio cancella il primo simbolo, corre in fondo, confronta l'ultimo, torna. Su una parola di $n$ simboli i viaggi sono circa $\tfrac n2$, lunghi $n$, poi $n-1$, e così via: in tutto circa $\tfrac{n^2}2$ passi.
 
 **Due nastri.** Si copia la parola sul secondo nastro ($n$ passi), si riporta la prima testina all'inizio ($n$ passi), poi si legge un nastro in avanti e l'altro indietro ($n$ passi): circa $3n$.
@@ -150,21 +150,21 @@ Da sola la prima ricerca girerebbe per sempre sui primi, e la seconda sui compos
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere «non ha ancora risposto» per un no
+::: errore Silenzio interpretato come rifiuto
 Il riconoscimento dà certezza soltanto sul sì. Fissare un tempo massimo e dichiarare «no» alla scadenza produce errori, piccoli o grandi, su parole che ne volevano di più.
 :::
 
-::: errore Eseguire una sentinella alla volta
+::: errore Esecuzione in sequenza di due riconoscitori
 «Prima $M_1$ fino in fondo, poi $M_2$» si blocca se $M_1$ non si ferma. L'alternanza è il cuore della dimostrazione.
 :::
 
-::: errore Leggere il non determinismo come una moneta
+::: errore Non determinismo confuso con probabilità
 Una macchina non deterministica accetta se **esiste** una strada buona, anche una su un miliardo. Una macchina che tira a sorte sceglie una strada e può sbagliare: è un altro modello, e lo vedremo con le [classi probabilistiche](unit:spazio-casualita-e-bqp-2).
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Unire e intersecare [base]
+::: esercizio Chiusura rispetto a unione e intersezione [base]
 $L_1$ e $L_2$ sono decidibili. Lo sono anche $L_1\cup L_2$ e $L_1\cap L_2$? E se sono soltanto riconoscibili, che cosa resta vero?
 >>> soluzione
 **Decidibili.** Si eseguono le due macchine una dopo l'altra, tanto si fermano, e si combinano le risposte: sì per entrambi.
@@ -174,7 +174,7 @@ $L_1$ e $L_2$ sono decidibili. Lo sono anche $L_1\cup L_2$ e $L_1\cap L_2$? E se
 **Riconoscibili, unione.** Vanno alternate: basta che una accetti, e l'altra potrebbe girare per sempre. Entrambi i linguaggi restano riconoscibili.
 :::
 
-::: esercizio Quanto costa imitare [base]
+::: esercizio Costo della simulazione con un nastro [base]
 Una macchina a due nastri risolve un problema in $100\,n$ passi. Che ordine di grandezza garantisce la legge per un nastro solo? E una non deterministica che accetta in $n$ passi con due scelte per passo, quante strade ha?
 >>> soluzione
 **Un nastro.** $O(t^2)=O(n^2)$, con una costante più grande.
@@ -182,7 +182,7 @@ Una macchina a due nastri risolve un problema in $100\,n$ passi. Che ordine di g
 **Le strade.** $2^n$: per $n=60$ sono più di $10^{18}$.
 :::
 
-::: esercizio Elencare le parole [medio]
+::: esercizio Enumerazione delle parole di un linguaggio [medio]
 Una macchina **enumera** $L$ se, lavorando senza ingresso, stampa prima o poi ogni parola di $L$ e nessun'altra. Dimostra che da una macchina che enumera $L$ se ne ricava una che lo riconosce.
 >>> soluzione
 **La costruzione.** Data $w$, si fa partire l'enumerazione e si confronta ogni parola stampata con $w$. Se è uguale, si accetta.
@@ -190,7 +190,7 @@ Una macchina **enumera** $L$ se, lavorando senza ingresso, stampa prima o poi og
 **Perché funziona.** Se $w\in L$ prima o poi compare. Se $w\notin L$ non compare mai, e la macchina continua, o si ferma senza accettare se l'elenco finisce.
 :::
 
-::: esercizio Elencare in ordine [medio]
+::: esercizio Enumerazione ordinata e decidibilità [medio]
 Se la macchina stampa le parole di $L$ in ordine di lunghezza, e $L$ è infinito, dimostra che $L$ è decidibile. Dove si usa l'ordine?
 >>> soluzione
 **La decisione.** Data $w$, si aspetta che compaia $w$, e allora sì, oppure una parola **più lunga** di $w$, e allora no.
@@ -200,7 +200,7 @@ Se la macchina stampa le parole di $L$ in ordine di lunghezza, e $L$ è infinito
 **L'ordine.** Dopo una parola più lunga di $w$ non possono uscirne altre della lunghezza di $w$. Senza ordine l'assenza di $w$ non sarebbe mai certa.
 :::
 
-::: esercizio Dal riconoscere all'elencare [avanzato]
+::: esercizio Enumeratore da un riconoscitore [avanzato]
 Sia $M$ una macchina che riconosce $L$. Costruisci una macchina che enumera $L$, facendo attenzione alle parole su cui $M$ non si ferma.
 >>> soluzione
 **Il tentativo ingenuo.** Eseguire $M$ sulla prima parola fino in fondo, poi sulla seconda, si blocca alla prima parola su cui $M$ gira per sempre.
@@ -212,21 +212,21 @@ Sia $M$ una macchina che riconosce $L$. Costruisci una macchina che enumera $L$,
 
 ## Hai capito? {#domande}
 
-::: domanda Un problema riconoscibile
+::: domanda Conclusioni da un'attesa
 Una macchina riconosce $L$. La fai partire su $w$ e dopo un'ora lavora ancora. Che cosa sai?
 ( ) Che la macchina è entrata in un giro senza fine. | Può essere soltanto un lavoro lungo.
 ( ) Che $w$ sta fuori da $L$. | Potrebbe accettare fra un minuto.
 (x) Nulla su $w$. | Il riconoscimento dà notizie soltanto quando arriva il sì.
 :::
 
-::: domanda A che cosa servono due nastri
+::: domanda Vantaggio di due nastri
 Che cosa si guadagna passando da uno a due nastri?
 ( ) Nulla, nemmeno in velocità. | Per i palindromi si passa da circa $n^2$ a circa $n$.
 ( ) La capacità di risolvere problemi nuovi. | Un nastro solo li imita entrambi.
 (x) Tempo, fino a un fattore quadratico. | I problemi risolti restano gli stessi.
 :::
 
-::: domanda Perché per livelli
+::: domanda Visita in ampiezza dell'albero di computazione
 Per imitare una macchina non deterministica si visita l'albero delle scelte per livelli. Perché scendere in profondità sarebbe sbagliato?
 ( ) Perché servirebbero infiniti stati. | Gli stati bastano in entrambi i modi.
 (x) Perché un ramo infinito può impedire di arrivare a uno che accetta. | Per livelli ogni ramo finito viene raggiunto.

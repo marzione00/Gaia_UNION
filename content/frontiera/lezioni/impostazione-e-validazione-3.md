@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Venti misure e basta
+::: problema Scelta di un modello con venti misure
 Hai venti misure, costose, e vuoi scegliere il grado di una curva. Se ne metti cinque da parte, impari da quindici e giudichi con cinque: poco per entrambe le cose. C'è un modo di usare tutte e venti per imparare e tutte e venti per giudicare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due parti o venti
+::: previsione Numero di parti della suddivisione
 Con venti misure puoi fare due parti da dieci oppure venti parti da una. Che cosa cambia nella stima dell'errore?
 (x) Con due parti si impara da soli dieci dati, e l'errore stimato è di solito troppo alto.
 ( ) Con due parti la stima è più precisa, perché ogni esame ha dieci domande.
@@ -85,7 +85,7 @@ Con i minimi quadrati, l'errore che si farebbe sull'osservazione $i$ imparando d
 - Più misure della stessa persona, o dello stesso apparecchio: stanno tutte nella stessa parte.
 - Dati nel tempo: si impara dal passato e si giudica su ciò che viene dopo.
 
-::: approfondimento Quando la potenza di calcolo era una persona
+::: approfondimento Origine della validazione incrociata
 L'idea di lasciare fuori una parte dei dati è vecchia, e fino agli anni settanta restò poco praticata: ogni giro era un adattamento da fare a mano o su un calcolatore condiviso. Nel $1974$ Mervyn Stone e nel $1975$ Seymour Geisser, ognuno per conto suo, ne fecero un metodo generale per scegliere e giudicare previsioni. Le scorciatoie come quella della leva nacquero in quegli anni, per ottenere $n$ esami al prezzo di uno.
 :::
 
@@ -99,7 +99,7 @@ I valori adattati sono lineari nelle $y$, con coefficienti $h_{ij}$. Cambiando l
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro esami per una retta
+::: esempio Validazione lasciando fuori un dato
 Per i punti $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$ la retta è $0{,}9+0{,}9x$, con residui $0{,}1$, $0{,}2$, $-0{,}7$, $0{,}4$ e leve $0{,}7$, $0{,}3$, $0{,}3$, $0{,}7$. Quanto vale l'errore lasciando fuori un punto alla volta?
 
 **Gli errori.** $\tfrac{0{,}1}{0{,}3}\approx 0{,}33$; $\tfrac{0{,}2}{0{,}7}\approx 0{,}29$; $\tfrac{-0{,}7}{0{,}7}=-1$; $\tfrac{0{,}4}{0{,}3}\approx 1{,}33$.
@@ -109,7 +109,7 @@ Per i punti $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$ la retta è $0{,}9+0{,}9x$, con r
 **La lettura.** Con quattro punti e due coefficienti la retta insegue i dati da vicino. Il punto all'estremo pesa di più, e lasciarlo fuori costa caro.
 :::
 
-::: esempio Scegliere con sobrietà
+::: esempio Regola di un errore standard
 Con dieci parti cinque ricette, dalla più semplice alla più libera, ricevono $0{,}31$, $0{,}24$, $0{,}21$, $0{,}20$, $0{,}23$. L'incertezza della migliore è $0{,}02$. Quale si sceglie?
 
 **La soglia.** $0{,}20+0{,}02=0{,}22$.
@@ -119,7 +119,7 @@ Con dieci parti cinque ricette, dalla più semplice alla più libera, ricevono $
 **La lettura.** Il vantaggio della quarta è metà dell'incertezza: rifacendo la divisione potrebbe sparire.
 :::
 
-::: esempio Quanti adattamenti
+::: esempio Numero di adattamenti richiesti
 Vuoi scegliere fra nove valori di una manopola con cinque parti, e giudicare onestamente il risultato con un giro esterno di cinque parti. Quante volte la macchina deve imparare?
 
 **Il giro interno.** $9\cdot5=45$ volte, più una per rifare la regola scelta: $46$.
@@ -163,21 +163,21 @@ Le due strade danno lo stesso numero. La seconda adatta una retta sola.
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare il voto come esame finale
+::: errore Errore di validazione usato come errore finale
 Il voto della ricetta scelta è il più piccolo di molti, e una parte del merito è della sorte. Va dichiarato come voto di scelta, e l'esame si fa altrove.
 :::
 
-::: errore Dividere a caso misure della stessa persona
+::: errore Suddivisione casuale di misure dipendenti
 Se dieci battiti dello stesso cuore finiscono in parti diverse, la macchina impara a riconoscere quel cuore. Il voto promette una precisione che con una persona nuova sparisce.
 :::
 
-::: errore Tenere le regole di un turno
+::: errore Regola di una sola suddivisione conservata
 Finiti i turni, qualcuno conserva la regola con il voto migliore. Quel voto è alto anche perché la parte da giudicare era facile. Si impara di nuovo da tutti i dati, con la manopola scelta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare i ruoli [base]
+::: esercizio Ruolo dei dati nelle suddivisioni [base]
 Con $60$ dati e $6$ parti, da quanti dati si impara a ogni turno? Quante volte ogni dato giudica, e quante volte aiuta a imparare?
 >>> soluzione
 **A ogni turno** si impara da $50$ dati e si giudica con $10$.
@@ -185,7 +185,7 @@ Con $60$ dati e $6$ parti, da quanti dati si impara a ogni turno? Quante volte o
 **Ogni dato** giudica una volta e aiuta a imparare cinque volte.
 :::
 
-::: esercizio Media e incertezza [base]
+::: esercizio Media ed errore standard di validazione [base]
 Cinque parti danno i voti $0{,}20$, $0{,}26$, $0{,}18$, $0{,}30$, $0{,}21$. Calcola il voto della ricetta e la sua incertezza.
 >>> soluzione
 **La media.** $\tfrac{1{,}15}5=0{,}23$.
@@ -193,7 +193,7 @@ Cinque parti danno i voti $0{,}20$, $0{,}26$, $0{,}18$, $0{,}30$, $0{,}21$. Calc
 **L'incertezza.** Gli scarti al quadrato sommano a $0{,}0096$: $s_E=\sqrt{\tfrac{0{,}0096}4}\approx 0{,}049$, e $\tfrac{0{,}049}{\sqrt5}\approx 0{,}022$.
 :::
 
-::: esercizio La media, un punto alla volta [medio]
+::: esercizio Formula abbreviata per la media [medio]
 La regola è la media dei dati. Trova l'errore su $y_i$ quando lo si lascia fuori, in funzione dello scarto $y_i-\bar y$. Verifica con $1$, $2$, $6$.
 >>> soluzione
 **La formula.** Per il modello con la sola costante ogni leva vale $\tfrac1n$, quindi l'errore è $\tfrac{n}{n-1}(y_i-\bar y)$.
@@ -201,7 +201,7 @@ La regola è la media dei dati. Trova l'errore su $y_i$ quando lo si lascia fuor
 **La verifica.** $\bar y=3$ e $n=3$. Senza il $6$ la media è $1{,}5$ e l'errore $4{,}5=\tfrac32\cdot3$.
 :::
 
-::: esercizio Il vicino che si toglie [medio]
+::: esercizio Validazione del vicino più prossimo [medio]
 Nella regola del vicino più vicino ogni dato è il vicino di se stesso. Di' quanto vale l'errore sui dati visti e come si ottengono gli $n$ esami senza imparare $n$ volte.
 >>> soluzione
 **Sui dati visti.** Zero, se non ci sono due casi identici con risposte diverse.
@@ -209,7 +209,7 @@ Nella regola del vicino più vicino ogni dato è il vicino di se stesso. Di' qua
 **Gli esami.** Per ogni dato si cerca il vicino escludendo il dato stesso: è la stessa ricerca, con un confronto in meno.
 :::
 
-::: esercizio Quando un punto è indispensabile [avanzato]
+::: esercizio Dato con leva unitaria [avanzato]
 Che cosa succede alla scorciatoia se $h_i=1$? Trova un esempio con una retta e spiega che cosa significa per l'esame di quel punto.
 >>> soluzione
 **La formula.** Anche $e_i=0$, e il rapporto $\tfrac00$ è privo di significato.
@@ -221,21 +221,21 @@ Che cosa succede alla scorciatoia se $h_i=1$? Trova un esempio con una retta e s
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si giudica
+::: domanda Oggetto della validazione incrociata
 Il voto ottenuto con dieci parti riguarda
 ( ) la regola imparata da tutti i dati. | Le regole giudicate sono dieci, imparate dal $90\%$ dei dati, e quella finale viene dopo.
 (x) la ricetta: metodo e manopola, con circa quel numero di dati. | È ciò che si vuole sapere prima di imparare un'ultima volta.
 ( ) la migliore delle dieci regole. | Il voto è una media, e nessuna delle dieci viene premiata.
 :::
 
-::: domanda Previsioni per domani
+::: domanda Validazione di una serie temporale
 Hai tre anni di consumi giornalieri e vuoi prevedere il giorno dopo. Come dividi?
 ( ) Si tengono da parte tutti i lunedì. | I giorni vicini restano fra i dati visti, e il lunedì può avere consumi particolari.
 ( ) In dieci parti a caso, così ognuna contiene tutte le stagioni. | Si imparerebbe dal futuro: il giorno prima e quello dopo stanno quasi sempre fra i dati visti.
 (x) Si impara fino a una data e si giudica sui giorni seguenti, spostando la data in avanti. | È la stessa situazione in cui la regola verrà usata.
 :::
 
-::: domanda Un voto che cambia
+::: domanda Instabilità della scelta
 Rifacendo la divisione in cinque parti, la ricetta migliore passa dal grado $4$ al grado $3$. Che cosa se ne conclude?
 ( ) C'è un errore nei calcoli. | La divisione è a sorte, e un poco di variazione è normale.
 (x) I due voti sono vicini rispetto alla loro incertezza, e si può scegliere il più semplice. | Ripetere la divisione più volte e fare la media rende il confronto più stabile.

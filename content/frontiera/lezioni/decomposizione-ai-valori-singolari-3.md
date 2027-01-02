@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Soluzione di norma minima
+::: previsione Scelta fra infinite soluzioni
 Il sistema $x+2y=5$, $2x+4y=10$ ha infinite soluzioni: $(5,0)$, $(3,1)$, $(1,2)$, $(-1,3)$, e tutti i punti di una retta. Qual è la più vicina all'origine?
 ( ) $(5,0)$, perché ha uno zero.
 (x) $(1,2)$

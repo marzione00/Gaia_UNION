@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema «perchÃ©»
+::: problema Codifica letta con la convenzione sbagliata
 Arriva un messaggio in cui ogni «perché» è scritto «perchÃ©». Le lettere senza accento sono a posto, quelle con l'accento sono diventate due segni strani. Il messaggio si è rovinato lungo il viaggio? Si può riparare?
 :::
 
@@ -29,7 +29,7 @@ Il paragone con le schede di biblioteca ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sette caratteri, quanti byte
+::: previsione Lunghezza in byte di un testo
 Il testo «caffè ☕» ha sette caratteri, contando lo spazio. Quanti byte occupa in UTF-8, la scrittura usata da quasi tutto il web?
 ( ) $7$, uno per carattere.
 ( ) $14$, due per carattere.
@@ -85,7 +85,7 @@ $$\text{immagine}=m\cdot n\cdot3\ \text{byte}\qquad\text{suono}=\frac{f\cdot b\c
 
 Quanto spesso va misurato un suono per non perderne nulla, e come JPEG e MP3 riducono di dieci volte questi numeri, è materia di [Identità di Parseval e campionamento](unit:serie-di-potenze-e-di-fourier-4) e di [Codifica senza perdite](unit:entropia-e-informazione-3).
 
-::: approfondimento Una tovaglietta di carta
+::: approfondimento Origine di UTF-8
 All'inizio degli anni Novanta Unicode esisteva già, e il modo proposto per scriverlo creava problemi: usava byte che nei sistemi Unix avevano un significato speciale, come lo zero e la barra. Nel settembre del 1992 Ken Thompson e Rob Pike ne discussero a cena in una tavola calda del New Jersey. Thompson disegnò lo schema dei byte su una tovaglietta di carta, e in pochi giorni l'intero loro sistema operativo lo usava. L'idea decisiva è che nei caratteri lunghi ogni byte ha il primo bit acceso: un programma vecchio che cerca una barra o uno spazio è al riparo dal trovarne di falsi in mezzo a un ideogramma. Una convenzione nuova ha avuto successo perché rispettava quelle precedenti.
 :::
 
@@ -99,7 +99,7 @@ All'inizio degli anni Novanta Unicode esisteva già, e il modo proposto per scri
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una fotografia e un disco
+::: esempio Dimensione di immagini e suoni non compressi
 Quanto occupa senza compressione una fotografia di $4000\times3000$ pixel? E un disco di $74$ minuti, con due canali, $44\,100$ misure al secondo e $16$ bit per misura?
 
 **La fotografia.** $12$ milioni di pixel per tre byte: $36$ MB. Il telefono ne salva circa quattro: il resto è lavoro della compressione.
@@ -107,7 +107,7 @@ Quanto occupa senza compressione una fotografia di $4000\times3000$ pixel? E un 
 **Il disco.** $44\,100\cdot16\cdot2=1\,411\,200$ bit al secondo. Per $4440$ secondi, diviso otto: $783$ milioni di byte.
 :::
 
-::: esempio Un numero letto a rovescio
+::: esempio Ordine dei byte
 Un file contiene i byte `2A 01 00 00`. Quale intero sono nei due ordini?
 
 **Little-endian.** Il primo byte pesa di meno: $42+1\cdot256=298$.
@@ -152,21 +152,21 @@ La riparazione funziona perché l'errore era reversibile: si rimettono i byte co
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che lunghezza e byte coincidano
+::: errore Lunghezza confusa con numero di byte
 Tagliare un testo al centesimo byte può spezzare un carattere a metà. Contare i caratteri, contare i byte e misurare la larghezza sullo schermo sono tre domande diverse, e certe faccine sono fatte di più punti di codice uniti insieme.
 :::
 
-::: errore Scrivere un file senza dichiarare la convenzione
+::: errore Codifica non dichiarata
 Un programma che apre un testo «con la codifica del sistema» funziona sul computer di chi lo ha scritto e sbaglia su un altro. Conviene nominare UTF-8 in ogni apertura, e dichiararlo nelle pagine web.
 :::
 
-::: errore Aggiungere dettaglio ingrandendo
+::: errore Dettaglio atteso da un ingrandimento
 Raddoppiare i pixel di una fotografia già scattata quadruplica i byte e lascia la stessa informazione. Lo stesso vale per una registrazione convertita a più bit per misura: le misure fini mancavano in partenza.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Decifrare quattro byte [base]
+::: esercizio Decodifica di quattro byte [base]
 Che testo è `43 69 C3 B2`? Le lettere maiuscole cominciano da «A» $=65$, le minuscole da «a» $=97$; «ò» è `U+00F2`.
 >>> soluzione
 **I primi due.** `43` $=67$, «C». `69` $=105$, «i».
@@ -174,7 +174,7 @@ Che testo è `43 69 C3 B2`? Le lettere maiuscole cominciano da «A» $=65$, le m
 **Gli ultimi due.** $110\,00011$ e $10\,110010$: le cifre utili sono $00011\,110010=11110010_2=242=$ `F2`, «ò». Il testo è «Ciò».
 :::
 
-::: esercizio Uno schermo senza compressione [base]
+::: esercizio Dimensione di una schermata [base]
 Quanti byte servono per una schermata di $1920\times1080$ pixel? E per un secondo di video a $60$ immagini?
 >>> soluzione
 **Una schermata.** $1920\cdot1080\cdot3=6\,220\,800$ byte, circa $6{,}2$ MB.
@@ -182,7 +182,7 @@ Quanti byte servono per una schermata di $1920\times1080$ pixel? E per un second
 **Un secondo.** $60$ volte tanto: circa $373$ MB. Un film di due ore passerebbe i $2{,}6$ TB, e per questo ogni video che vediamo è compresso.
 :::
 
-::: esercizio Il simbolo dell'euro [medio]
+::: esercizio Codifica UTF-8 di un simbolo [medio]
 Il simbolo «€» è `U+20AC`. Scrivi i suoi byte in UTF-8.
 >>> soluzione
 **La forma.** `20AC` $=8364$, fra $2048$ e $65\,535$: tre byte, sedici cifre utili.
@@ -192,7 +192,7 @@ Il simbolo «€» è `U+20AC`. Scrivi i suoi byte in UTF-8.
 **I byte.** $1110\,0010$, $10\,000010$, $10\,101100$: `E2 82 AC`.
 :::
 
-::: esercizio Quanti caratteri in un messaggio [medio]
+::: esercizio Caratteri in un messaggio di $140$ byte [medio]
 Un servizio accetta messaggi di $140$ byte. Quanti caratteri ci stanno se il testo è in inglese senza accenti? E se è in greco, con lettere tutte fra `U+0370` e `U+03FF`? E se sono soltanto faccine da `U+1F600` in su?
 >>> soluzione
 **In inglese.** Un byte ciascuno: $140$.
@@ -202,7 +202,7 @@ Un servizio accetta messaggi di $140$ byte. Quanti caratteri ci stanno se il tes
 **Faccine.** `1F600` $=128\,512$, sopra $65\,535$: quattro byte, $35$ faccine.
 :::
 
-::: esercizio La scrittura più lunga del dovuto [avanzato]
+::: esercizio Codifiche non minime e sicurezza [avanzato]
 La barra «/» è il numero $47$, cioè $101111_2$. Scrivila nella forma a due byte. Lo standard vieta questa scrittura: quali guai creerebbe a un controllo che respinge i nomi di file contenenti una barra?
 >>> soluzione
 **I due byte.** Undici cifre utili, $00000\,101111$: $110\,00000$ e $10\,101111$, cioè `C0 AF`.
@@ -214,21 +214,21 @@ La barra «/» è il numero $47$, cioè $101111_2$. Scrivila nella forma a due b
 
 ## Hai capito? {#domande}
 
-::: domanda Due segni al posto di uno
+::: domanda Diagnosi di un errore di codifica
 Al posto di ogni lettera accentata compaiono due segni strani. Che cosa è successo?
 ( ) Il tipo di caratteri è privo delle lettere accentate. | In quel caso si vedrebbe un quadratino per lettera.
 ( ) Il file si è corrotto durante la copia. | Un danno colpirebbe a caso, anche le lettere senza accento.
 (x) Un testo in UTF-8 è letto come se ogni byte fosse un carattere. | I due byte della lettera accentata vengono mostrati separati.
 :::
 
-::: domanda Un byte che comincia con $10$
+::: domanda Byte di continuazione in UTF-8
 Leggendo un testo UTF-8 da un punto qualsiasi si trova un byte che comincia con $10$. Che cosa se ne deduce?
 (x) Siamo nel mezzo di un carattere. | I byte che proseguono cominciano sempre così.
 ( ) È una lettera dell'alfabeto latino. | Quelle hanno il primo bit spento.
 ( ) Comincia un carattere di due byte. | L'inizio di un carattere di due byte è $110$.
 :::
 
-::: domanda Ridurre un'immagine
+::: domanda Dimensione di un'immagine ridotta
 Un'immagine senza compressione viene ridotta alla metà in larghezza e alla metà in altezza. Come cambiano i byte?
 ( ) Diventano la metà. | Succederebbe riducendo un lato solo.
 ( ) Restano uguali, perché i colori sono gli stessi. | I byte per pixel restano tre, e i pixel calano.

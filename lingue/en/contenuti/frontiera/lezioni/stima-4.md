@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three perfect reviews
+::: problema Comparison of ratings with few reviews
 Two shops sell the same object. The first has $3$ reviews, all positive: $100\%$. The second has $100$, of which $92$ are positive. The maximum likelihood estimate puts the first on top. Where would you buy?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two opinions, the same data
+::: previsione Convergence of two prior distributions
 Before the data, Anna considers every share between $0$ and $1$ equally plausible. Bruno is almost certain that the share is close to $\tfrac12$: his opinion is worth forty data. $7$ successes out of $10$ come out, then $70$ out of $100$. How do their estimates change?
 ( ) Bruno stays at $\tfrac12$: he is already certain.
 ( ) They coincide at once, because the data are the same.
@@ -79,7 +79,7 @@ For every centred estimator $\hat\theta$, under regularity conditions, $\operato
 
 The theorem closes a search. For a share $\tfrac1I=\tfrac{p(1-p)}n$, which is the variance of $\tfrac kn$: no centred recipe, however ingenious, can do better than the simple frequency. Whoever wants to go below must accept a bias, that is information coming from outside.
 
-::: approfondimento How far apart two coins are
+::: approfondimento Fisher-Rao metric
 The shares $0.50$ and $0.60$ differ by $0.10$, like $0.01$ and $0.11$. Telling the first two apart, however, requires many more tosses. Fisher information suggests a distance that takes this into account: we travel the stretch between the two values counting each step in units of the local error. For a share the distance is $2\,|\arcsin\sqrt{p_1}-\arcsin\sqrt{p_2}|$, that is $0.20$ in the first case and $0.48$ in the second. In the $1945$ article in which he proved the bound, the Indian statistician C. R. Rao also proposed this idea: probability laws form a curved surface, and information is its metre. Today that field is called information geometry.
 :::
 
@@ -95,7 +95,7 @@ Equality holds when $\hat\theta-\theta$ is proportional to the score, as for the
 
 ## Worked examples {#esempi}
 
-::: esempio How many fish there are in the lake
+::: esempio Capture-recapture method
 $100$ fish are caught, marked and released. A week later $60$ are caught, and $12$ bear the mark. How many fish does the lake have, and with what error?
 
 **The idea.** The share of marked fish in the second net, $\tfrac{12}{60}$, mimics that of the lake, $\tfrac{100}N$. So $\hat N=\tfrac{100\cdot 60}{12}=500$.
@@ -105,7 +105,7 @@ $100$ fish are caught, marked and released. A week later $60$ are caught, and $1
 **The conditions.** Nobody enters or leaves the lake, the marks last, the marked ones mix and let themselves be caught as much as the others.
 :::
 
-::: esempio Zero accidents in twenty flights
+::: esempio Estimate with zero observed events
 A new drone has flown $20$ times without accidents. The observed frequency is zero. What probability of accident can be put in a quotation?
 
 **With a flat opinion.** $\text{Beta}(1,1)$ becomes $\text{Beta}(1,21)$, with mean $\tfrac1{22}\approx 0.045$. It is Laplace's rule of succession: one imaginary success and one imaginary failure.
@@ -144,21 +144,21 @@ The errors are in cases per thousand inhabitants. Shrinkage almost halves the ov
 
 ## Common mistakes {#errori}
 
-::: errore Ranking samples of different size
+::: errore Ranking of samples of different size
 At the top and at the bottom end up the smallest groups, through the effect of chance alone. Before sorting we shrink the estimates, or show for each the band of credible values.
 :::
 
-::: errore Hiding the starting opinion
+::: errore Undeclared prior distribution
 A Bayesian result is worth as much as the prior it contains. We write which it is, where it comes from, and how much the result changes with a different choice.
 :::
 
-::: errore Marking the easiest fish to catch
+::: errore Captures with unequal probabilities
 If some animals fall into the trap more willingly than others, in the second catch the marked ones abound and the population turns out too small. The independence of the two catches must be thought about before casting the net.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An opinion and twenty trials [base]
+::: esercizio Updating of a beta distribution [base]
 The starting opinion is $\text{Beta}(3,7)$. $14$ successes out of $20$ follow. Find the final law and its mean, and compare it with the two starting shares.
 >>> soluzione
 **The law.** $\text{Beta}(17,13)$.
@@ -166,7 +166,7 @@ The starting opinion is $\text{Beta}(3,7)$. $14$ successes out of $20$ follow. F
 **The mean.** $\tfrac{17}{30}\approx 0.57$, between $0.3$ and $0.7$, closer to the second because twenty trials weigh twice as much as ten imaginary data.
 :::
 
-::: esercizio Two proofreaders [base]
+::: esercizio Estimate of the errors missed by two proofreaders [base]
 Two proofreaders read the same book without talking to each other. The first finds $40$ errors, the second $30$, and $24$ are in common. How many errors does the book have? How many remain to be found?
 >>> soluzione
 **The total.** The second found again $24$ of the $40$ errors “marked” by the first: he sees about $60\%$ of the errors. $\hat N=\tfrac{40\cdot 30}{24}=50$.
@@ -174,7 +174,7 @@ Two proofreaders read the same book without talking to each other. The first fin
 **The missing ones.** $40+30-24=46$ have been seen. About $4$ errors remain.
 :::
 
-::: esercizio The order of the news [medio]
+::: esercizio Independence of the order of the data [medio]
 Start from $\text{Beta}(a,b)$. First come $k_1$ successes out of $n_1$, then $k_2$ out of $n_2$. Show that the result is equal to that obtained with all the data together or in reverse order. Which property of the likelihood guarantees it in general?
 >>> soluzione
 **The calculation.** After the first group $\text{Beta}(a+k_1,b+n_1-k_1)$, after the second $\text{Beta}(a+k_1+k_2,\ b+n_1+n_2-k_1-k_2)$. The expression is symmetric in the two groups.
@@ -182,7 +182,7 @@ Start from $\text{Beta}(a,b)$. First come $k_1$ successes out of $n_1$, then $k_
 **The property.** For independent data the total likelihood is the product of the two, and the product is commutative: $L_1L_2\,\pi=L_2L_1\,\pi$. Today's final opinion is tomorrow's starting one.
 :::
 
-::: esercizio The bound for counts [medio]
+::: esercizio Cramér-Rao bound for the Poisson distribution [medio]
 For $n$ Poisson counts with mean $\lambda$ calculate the Fisher information and check that the sample mean reaches the Cramér and Rao bound.
 >>> soluzione
 **The curve.** $\ell(\lambda)=-n\lambda+\sum_ix_i\ln\lambda+c$, with $c$ independent of $\lambda$.
@@ -192,7 +192,7 @@ For $n$ Poisson counts with mean $\lambda$ calculate the Fisher information and 
 **The comparison.** $\operatorname{Var}(\bar X)=\tfrac\lambda n=\tfrac1I$. Equality: among the centred estimators the mean cannot be beaten.
 :::
 
-::: esercizio How much to shrink [avanzato]
+::: esercizio Optimal shrinkage [avanzato]
 A datum $x$ has mean $\theta$ and variance $\sigma^2$. The parameter $\theta$ is in turn drawn from a law with mean $m$ and variance $\tau^2$. Among the estimates $cx+(1-c)m$ find the $c$ that minimises $E\big((cx+(1-c)m-\theta)^2\big)$. What is the error obtained compared with that of $x$?
 >>> soluzione
 **The decomposition.** $cx+(1-c)m-\theta=c(x-\theta)-(1-c)(\theta-m)$. The two pieces have zero covariance.
@@ -206,21 +206,21 @@ A datum $x$ has mean $\theta$ and variance $\sigma^2$. The parameter $\theta$ is
 
 ## Did you get it? {#domande}
 
-::: domanda The sickest province
+::: domanda Crude rates and population
 In the map of the raw rates of a rare disease the highest values are almost all in mountain towns with a few hundred inhabitants. The lowest values too. What do you suspect?
 ( ) That mountain doctors get diagnoses wrong. | Possible, and superfluous: chance is enough.
 ( ) That altitude makes people ill. | It would explain the high values and leave the low ones a mystery.
 (x) That small towns fluctuate more by chance. | With a few hundred inhabitants one or two extra cases change the whole rate.
 :::
 
-::: domanda Beating the bound
+::: domanda Biased estimators and the Cramér-Rao bound
 A colleague has found an estimator with squared error smaller than $\tfrac1{I(\theta)}$. Is it possible?
 ( ) No: the theorem forbids it. | The theorem concerns centred estimators.
 ( ) Yes, with enough data. | With more data the error and the bound go down together.
 (x) Yes, if the estimator is biased. | Shrinkage does it, when the mean towards which it pushes is close to the truth.
 :::
 
-::: domanda The marks that come off
+::: domanda Loss of the marks
 In the lake a third of the marks came off before the second catch. The estimate of $N$ turns out
 ( ) too small. | It would happen if the marked ones let themselves be caught more than the others.
 (x) too large. | Fewer marked fish are found, and $\tfrac{100\cdot 60}m$ grows when $m$ decreases.

@@ -7,7 +7,7 @@ applica: formalismo esempi esercizi
 ---
 ## Il problema {#problema}
 
-::: problema Una sonda perduta per un'unità di misura
+::: problema Perdita della Mars Climate Orbiter
 Il $23$ settembre $1999$ la sonda Mars Climate Orbiter arrivò a Marte dopo nove mesi di viaggio, passò dietro il pianeta e non tornò più. Le istruzioni erano corrette, i calcoli pure. Un programma a terra scriveva in un file la spinta dei piccoli motori in libbre per secondo; un altro la leggeva credendola in newton per secondo, $4{,}45$ volte più piccola. Quel numero passò da un programma all'altro per mesi. Che cosa sarebbe servito per fermarlo?
 :::
 
@@ -28,7 +28,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dieci monete da dieci centesimi
+::: previsione Importi decimali in virgola mobile
 Un programma parte da `s = 0.0` e per dieci volte esegue `s = s + 0.1`. Che cosa risponde `s == 1.0`?
 ( ) Vero.
 (x) Falso, per una differenza minuscola.
@@ -77,13 +77,13 @@ Se un dato è sbagliato, più vicino al suo ingresso compare l'errore, meno righ
 
 **Unità e formati.** Un numero nudo è un'informazione a metà. Il nome della colonna deve dire l'unità, `spinta_N_s`, `prezzo_cent`; le date si scrivono `2027-03-04`, che ha una sola lettura e si ordina come testo; la codifica dei caratteri si dichiara.
 
-::: approfondimento Il file che nessuno contestò
+::: approfondimento Contratti fra componenti
 L'inchiesta sulla sonda perduta racconta più di un'unità sbagliata. La specifica del file esisteva e chiedeva i newton per secondo. Per i primi mesi il file fu inutilizzabile per altri difetti, e i valori arrivarono per posta. Quando i dati cominciarono a scorrere, i navigatori notarono che la traiettoria si spostava più del previsto, e lo dissero a voce, senza aprire una segnalazione formale. L'ultima correzione portò la sonda a passare a circa $57$ chilometri dal suolo invece di oltre $200$: troppo in basso per l'atmosfera. La commissione scrisse che le cause erano la mancanza di prove da un capo all'altro e la fiducia in un programma già usato. Una dogana sull'unità di misura sarebbe costata una riga: una colonna con il nome giusto e un confronto con un valore atteso.
 :::
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere un prezzo
+::: esempio Lettura e convalida di un prezzo
 Un negozio riceve i prezzi come testo: «12,50», «12.5», « 7 », «1.250,00», «gratis». Scrivi le regole della dogana e il valore in centesimi.
 
 **La regola.** Si tolgono gli spazi ai bordi. Si accettano una o più cifre, poi facoltativamente un separatore, virgola o punto, e **una o due** cifre. Tutto il resto si rifiuta.
@@ -93,7 +93,7 @@ Un negozio riceve i prezzi come testo: «12,50», «12.5», « 7 », «1.250,00�
 **Il caso insidioso.** «1.250»: per un italiano è milleduecentocinquanta, per un inglese uno e un quarto. Tre cifre dopo il separatore si rifiutano. Una dogana preferisce chiedere piuttosto che indovinare.
 :::
 
-::: esempio Una spia per l'unità sbagliata
+::: esempio Controllo di plausibilità di una misura
 Un motorino dà a ogni accensione una spinta fra $3$ e $5$ newton per secondo. Nel file compaiono $0{,}81$, $0{,}95$, $1{,}02$. Che cosa può fare il programma?
 
 **L'intervallo.** I valori sono fuori da $[3,5]$: la dogana li rifiuta. Basta questo a fermare tutto.
@@ -156,21 +156,21 @@ Il nucleo, il ciclo che somma, è di due righe e ignora virgole, spazi e parole.
 
 ## Gli errori tipici {#errori}
 
-::: errore Catturare tutto e tacere
+::: errore Cattura indiscriminata delle eccezioni
 Un blocco che cattura **qualunque** errore e prosegue nasconde anche gli sbagli di chi programma: un nome scritto male diventa una riga saltata. Si cattura il tipo di errore previsto, e lo si annota.
 :::
 
-::: errore Sostituire un dato mancante con zero
+::: errore Valore assente sostituito con zero
 Una temperatura assente registrata come $0$ abbassa la media e sembra un giorno di gelo. «Assente» è un valore a sé, da tenere distinto fino alla fine.
 :::
 
-::: errore Tagliare a mano un formato noto
+::: errore Analisi manuale di un formato standard
 Dividere una riga alla virgola funziona fino al giorno in cui un nome contiene una virgola fra virgolette. Per CSV, JSON, date esistono lettori già provati da milioni di persone.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Che cosa passa [base]
+::: esercizio Testi accettati da una convalida [base]
 Una dogana accetta un voto se il testo, tolti gli spazi, è fatto di sole cifre e il numero sta fra $1$ e $10$. Che cosa succede a «8», « 10 », «7,5», «011», «zero», «»?
 >>> soluzione
 **Accettati.** «8» e « 10 ».
@@ -178,7 +178,7 @@ Una dogana accetta un voto se il testo, tolti gli spazi, è fatto di sole cifre 
 **Rifiutati.** «7,5» per la virgola, «zero» per le lettere, il testo vuoto perché senza cifre. «011» ha sole cifre e vale $11$: rifiutato dall'intervallo. «07» sarebbe passato, e bisogna decidere se va bene.
 :::
 
-::: esercizio Il resto in centesimi [base]
+::: esercizio Calcolo del resto in centesimi [base]
 Un caffè costa $1{,}10$ euro e si paga con $2$. In virgola mobile `2 - 1.10` stampa `0.8999999999999999`. Riscrivi il conto e spiega perché il risultato è esatto.
 >>> soluzione
 **In centesimi.** $200-110=90$. Per stampare: quoziente e resto per cento, `0,90`.
@@ -186,7 +186,7 @@ Un caffè costa $1{,}10$ euro e si paga con $2$. In virgola mobile `2 - 1.10` st
 **Perché.** Gli interi si rappresentano senza approssimazioni e la sottrazione fra interi è esatta. L'unica divisione avviene alla fine, per mostrare il numero.
 :::
 
-::: esercizio Una data che non esiste [medio]
+::: esercizio Convalida di una data [medio]
 Scrivi in parole la dogana per una data `aaaa-mm-gg`. Che cosa risponde a `2027-02-29`, `2028-02-29`, `2027-13-01`, `27-1-5`? Quale funzione della lezione precedente serve?
 >>> soluzione
 **La forma.** Quattro cifre, trattino, due cifre, trattino, due cifre. `27-1-5` cade qui.
@@ -196,7 +196,7 @@ Scrivi in parole la dogana per una data `aaaa-mm-gg`. Che cosa risponde a `2027-
 **L'ordine.** Il mese si controlla prima del giorno: chiedere quanti giorni ha il tredicesimo mese violerebbe il contratto della funzione.
 :::
 
-::: esercizio Invertire un dizionario [medio]
+::: esercizio Inversione di un dizionario [medio]
 Un dizionario associa a ogni studente la sua classe. Si vuole l'elenco degli studenti di ogni classe. Descrivi il ciclo. Che cosa succede se si usa un dizionario che associa a ogni classe **uno** studente?
 >>> soluzione
 **Il ciclo.** Si parte da un dizionario vuoto. Per ogni coppia studente, classe: se la classe manca si crea una lista vuota, poi si aggiunge lo studente alla lista.
@@ -206,7 +206,7 @@ Un dizionario associa a ogni studente la sua classe. Si vuole l'elenco degli stu
 **Con un solo valore.** Ogni nuovo studente cancella il precedente, e resta l'ultimo di ogni classe. Se una funzione dà lo stesso valore a più persone, la sua inversa smette di essere una funzione: servono gli insiemi delle controimmagini.
 :::
 
-::: esercizio Quanto vale una cifra di controllo [avanzato]
+::: esercizio Errori rilevati da una cifra di controllo [avanzato]
 Il codice di un articolo ha dodici cifre $c_1,\dots,c_{12}$ e una tredicesima scelta in modo che $c_1+3c_2+c_3+3c_4+\dots+3c_{12}+c_{13}$ sia multiplo di $10$. Dimostra che un errore in una sola cifra è sempre scoperto. Quali scambi di due cifre vicine sfuggono?
 >>> soluzione
 **Una cifra.** La somma cambia di $\delta$ o di $3\delta$, con $\delta$ fra $-9$ e $9$, diverso da zero. $\delta$ da solo è minore di $10$ in valore assoluto: impossibile che sia multiplo. $3\delta$ è multiplo di $10$ soltanto se lo è $\delta$, perché $3$ e $10$ sono primi fra loro.
@@ -218,21 +218,21 @@ Il codice di un articolo ha dodici cifre $c_1,\dots,c_{12}$ e una tredicesima sc
 
 ## Hai capito? {#domande}
 
-::: domanda Dove mettere i controlli
+::: domanda Posizione dei controlli in un programma
 Un programma di venti funzioni usa quantità lette da un file. Dove conviene controllare che siano positive?
 ( ) Da nessuna parte: il file è affidabile. | Lo era anche quello della sonda, finché qualcuno lo cambiò.
 ( ) All'inizio di ognuna delle venti funzioni. | Venti copie della stessa regola, e la ventunesima dimenticata.
 (x) Dove il testo diventa numero, una volta sola. | Da lì in poi ogni funzione può contarci.
 :::
 
-::: domanda Una riga illeggibile
+::: domanda Trattamento delle righe illeggibili
 Su diecimila righe tre sono illeggibili. Qual è il comportamento migliore?
 ( ) Leggerle come zero. | Uno zero inventato è indistinguibile da uno vero.
 (x) Elencarle con numero e motivo, e dichiarare che il totale è parziale. | Chi legge può correggere il file e ripetere.
 ( ) Saltarle senza dire nulla. | Il totale sarebbe sbagliato, e nessuno lo saprebbe.
 :::
 
-::: domanda A che cosa serve un'eccezione
+::: domanda Funzione di un'eccezione
 Perché una funzione che riceve un importo illeggibile solleva un'eccezione?
 (x) Perché chi chiama non possa scambiare un guasto per un risultato. | Un valore qualunque verrebbe usato senza sospetto.
 ( ) Per rendere il programma più veloce. | La velocità qui è indifferente.

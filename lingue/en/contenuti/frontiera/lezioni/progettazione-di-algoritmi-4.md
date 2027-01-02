@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Twenty deliveries
+::: problema Travelling salesman problem
 A courier leaves the depot, makes nineteen deliveries and comes back. In what order, to travel least? The possible tours are $\tfrac{19!}2$, about sixty million billion: checking a billion a second it takes two years. With ten more deliveries, the time far exceeds the age of the universe. Nobody has ever found a fast method that **always** gives the best tour, and it is thought that none exists. And yet couriers leave every morning. What is done?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Always to the nearest
+::: previsione Nearest-neighbour heuristic
 From the depot you go to the nearest delivery, from there to the nearest among those left, and so on, then you come back. With a thousand deliveries scattered at random, how is the tour, usually?
 ( ) The best possible.
 (x) About a quarter longer than the best, with a very long way back.
@@ -80,7 +80,7 @@ If the distances respect the **triangle inequality**, $d(a,c)\le d(a,b)+d(b,c)$,
 | tree and shortcuts | $n^2$ | at most $2\,OPT$ |
 | the nearest, then exchanges | a few times $n^2$ | nothing, and it does well |
 
-::: approfondimento Forty-nine cities, one after the other
+::: approfondimento Forty-nine-city problem
 In $1954$ George Dantzig, Delbert Fulkerson and Selmer Johnson took a city for each of the States of the Union at the time, plus Washington: forty-nine. They stretched a string on a map and found a good tour. Then they wrote inequalities that every tour must respect, and by hand, adding a few at a time, proved that that string was the shortest possible. In $2006$ the same method, grown over fifty years, found the optimal tour among $85\,900$ points of a circuit. On the side of guarantees, Nicos Christofides went down in $1976$ from $2$ to $\tfrac32$. For forty-four years nobody did better. In $2020$ three researchers lowered that factor by a number with thirty-five zeros after the point: almost nothing, and a door believed closed has opened.
 :::
 
@@ -92,7 +92,7 @@ In $1954$ George Dantzig, Delbert Fulkerson and Selmer Johnson took a city for e
 
 ## Worked examples {#esempi}
 
-::: esempio A certificate without the optimum
+::: esempio Estimate of the quality of a solution
 On thirty cities the minimum tree weighs $410$ km. With exchanges you have found a tour of $498$ km. How far can it be from the best?
 
 **The limit.** $OPT\ge410$.
@@ -102,7 +102,7 @@ On thirty cities the minimum tree weighs $410$ km. With exchanges you have found
 **In reality.** The tree usually lies well below the best tour, so the true excess is much smaller. A higher limit from below would give a finer certificate, **with the same tour**: half the work on hard problems is improving the limits.
 :::
 
-::: esempio Dividing the work among machines
+::: esempio Load balancing between machines
 Jobs of duration $5,5,4,4,3,3,3$ on $3$ equal machines. Every job is given to the freest machine. When do we finish? How far wrong can we go?
 
 **In this order.** $5,5,4$; then $4$ to the third ($8$), $3$ and $3$ to the first two ($8,8$), $3$ to any of them: $11$.
@@ -194,21 +194,21 @@ The tree lies below the optimum, the two quick tours a little above, the exchang
 
 ## Common mistakes {#errori}
 
-::: errore Saying "it is good" without a comparison
+::: errore Quality claimed without a bound
 A tour of $498$ km can be excellent or terrible. Without a limit from below, or another method, the number alone is mute.
 :::
 
-::: errore Believing that a local minimum is the best
+::: errore Local minimum believed global
 When no exchange helps, we are at the bottom of **one** valley. We start again from other tours, or accept now and then an uphill step, and keep the best found.
 :::
 
-::: errore Forgetting the hypothesis of the shortcuts
+::: errore Triangle inequality not verified
 With air fares a direct flight can cost more than two flights with a stopover. Then the guarantee of twice falls, because shortcuts can lengthen.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the tours [base]
+::: esercizio Number of closed tours [base]
 How many different tours are there among $5$ cities? And among $10$? At a billion per second, how long does it take for $15$?
 >>> soluzione
 **The formula.** With the start fixed, $(n-1)!$ orders, and every tour is counted in both directions: $\tfrac{(n-1)!}2$. Hence $12$ and $181\,440$.
@@ -216,7 +216,7 @@ How many different tours are there among $5$ cities? And among $10$? At a billio
 **Fifteen.** $\tfrac{14!}2\approx4.36\cdot10^{10}$: forty-four seconds.
 :::
 
-::: esercizio Cities on a road [base]
+::: esercizio Unfavourable case of the nearest neighbour [base]
 The cities are at kilometres $0,1,-2,5$ of a straight road, and we start from $0$. How long is the tour of the nearest? And the best? Find the general rule.
 >>> soluzione
 **The nearest.** $0\to1\to-2\to5\to0$: $1+3+7+5=16$. From $1$ the city at $-2$ is $3$ away, that at $5$ is $4$ away.
@@ -224,7 +224,7 @@ The cities are at kilometres $0,1,-2,5$ of a straight road, and we start from $0
 **The best.** To one end, then to the other, then home: $2\cdot7=14$. In general twice the distance between the ends, because every intermediate point must be crossed at least twice.
 :::
 
-::: esercizio The large jobs first [medio]
+::: esercizio Order of the jobs and maximum load [medio]
 On the machines of the example try the jobs in the order $3,3,3,4,4,5,5$, always to the freest machine. When do we finish? Why does it pay to start with the long jobs?
 >>> soluzione
 **From the small ones.** $3,3,3$; $4$ and $4$: $7,7,3$; $5$ to the third: $8$; $5$ to one at $7$: $12$.
@@ -234,7 +234,7 @@ On the machines of the example try the jobs in the order $3,3,3,4,4,5,5$, always
 **Why.** The damage is done by a long job arriving at the end, when the machines are level. Putting the large ones first the last job is small: the guarantee improves from $2$ to $\tfrac43$, and it is proved.
 :::
 
-::: esercizio Undoing a crossing [medio]
+::: esercizio Removal of a crossing [medio]
 In a tour in the plane two stretches $a\to b$ and $c\to d$ cross at a point $x$. Prove that replacing them with $a\to c$ and $b\to d$ the tour gets shorter. What follows about the best tour?
 >>> soluzione
 **The inequalities.** $|ac|<|ax|+|xc|$ and $|bd|<|bx|+|xd|$, strict because the points are not aligned.
@@ -244,7 +244,7 @@ In a tour in the plane two stretches $a\to b$ and $c\to d$ cross at a point $x$.
 **The consequence.** The best tour in the plane has no crossings. The converse is false: a tour without crossings can be long.
 :::
 
-::: esercizio Without shortcuts, no guarantee [avanzato]
+::: esercizio Inapproximability without the triangle inequality [avanzato]
 A **Hamiltonian cycle** of a graph is a tour that touches every node only once, using only edges of the graph. Deciding whether it exists is a problem for which nobody knows a fast method. Suppose there is a fast $\rho$-approximation for tours with **arbitrary** distances. Build distances that make it decide whether a graph has a Hamiltonian cycle. What do you conclude?
 >>> soluzione
 **The distances.** Between two nodes connected in the graph $1$, between the others $\rho n+1$.
@@ -256,21 +256,21 @@ A **Hamiltonian cycle** of a graph is a tour that touches every node only once, 
 
 ## Did you get it? {#domande}
 
-::: domanda What an approximation promises
+::: domanda Meaning of an approximation factor
 An algorithm is a $\tfrac32$-approximation for a minimum problem. What is certain?
 (x) That the cost found is always at most one and a half times the optimal one. | Even if the optimum remains unknown.
 ( ) That it is always wrong by $50\%$. | It is the worst case, and it often does much better.
 ( ) That it finds the optimum in two cases out of three. | The factor concerns the cost, and holds on every input.
 :::
 
-::: domanda What a limit from below is for
+::: domanda Usefulness of a lower bound
 You have a tour of $120$ km and know that every tour is at least $100$ long. What can you say?
 ( ) That there is a tour of $110$. | Neither piece of information ensures it.
 ( ) That the best is $100$ km long. | The limit may be unreachable.
 (x) That yours is at most $20\%$ above the best. | $OPT\ge100$, hence $\tfrac{120}{OPT}\le1.2$.
 :::
 
-::: domanda Pruning a branch
+::: domanda Pruning in exact search
 When can the exact search abandon a group of tours without examining them?
 ( ) When the first stretches look long. | A long start can end well.
 ( ) When it has already seen enough. | It would lose the guarantee of the optimum.

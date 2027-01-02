@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Before take-off
+::: problema Verification of flight software
 The program that controls the surfaces of an aeroplane has hundreds of thousands of lines. Before letting it fly someone must guarantee that it will never divide by zero and never use a square outside a table. By [Rice's theorem](unit:indecidibilita-e-riduzioni-3) no program can always answer such questions correctly. And yet that check is made, automatically, and the planes fly. What has been given up?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 A rule on a number: if it is even halve it, if it is odd triple it and add $1$. We go on until $1$. Nobody knows whether we get there **from every** start: it is the Collatz conjecture.
 
-::: previsione How much patience
+::: previsione Choice of a step limit
 We try all the starts from $1$ to $100$, each with a maximum of $50$ steps. How many will not yet have finished?
 ( ) None.
 ( ) One or two.
@@ -84,7 +84,7 @@ If at the line `100 / x` the interval of $x$ excludes zero, the division is safe
 - **Limiting the language.** [Regular expressions](unit:automi-3) and many configuration languages always halt, by construction.
 - **Asking for help.** The programmer writes an [invariant](unit:fondamenti-di-programmazione-2), and the machine checks it: verifying a proof is decidable, finding it is not.
 
-::: approfondimento The perfect antivirus
+::: approfondimento Fred Cohen and virus detection
 In $1984$ Fred Cohen, a student at the University of Southern California, studied the programs that copy themselves inside other programs, and his professor Leonard Adleman suggested calling them viruses. Cohen proved that a perfect detector is impossible, with the usual contrarian: a program that questions the detector about itself, and spreads only if it is declared harmless. Real antivirus programs look for known fingerprints, observe suspicious behaviour, run programs inside a fence on a time limit. They are wrong on both sides, and for this reason they are updated every day.
 :::
 
@@ -102,7 +102,7 @@ If before an instruction every variable lies in its interval, after the instruct
 
 ## Worked examples {#esempi}
 
-::: esempio A false alarm
+::: esempio False alarm of an interval analysis
 With integer $x$ in $[-5,5]$ we run `y = x * x`, then `z = 100 / (y + 1)`. Is the division safe? What does the analysis say?
 
 **The truth.** $x^2+1\ge1$: always safe.
@@ -161,21 +161,21 @@ The second report is a real defect. The third and the last are false alarms: in 
 
 ## Common mistakes {#errori}
 
-::: errore Reading "no alarm" as a guarantee without knowing the tool
+::: errore Silence of an unsound tool
 It holds only for a sound analysis. Many widespread tools prefer few false alarms and let something through: their silence says "I have not found any".
 :::
 
-::: errore Giving up because it is undecidable
+::: errore Undecidability as a reason to give up
 The theorem excludes perfection on **all** programs. On those that are really written, with a disciplined style, sound analyses reach very few false alarms, sometimes zero.
 :::
 
-::: errore Trying many cases and believing oneself safe
+::: errore Safety inferred from tests
 Tests show the presence of defects, never their absence, unless every input is tried. With two $64$-bit numbers the inputs are $2^{128}$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Classifying four tools [base]
+::: esercizio Classification of analysis tools [base]
 Say whether each is sound, complete, both or neither, for the property "the program divides by zero on some input": (a) it always reports; (b) it is always silent; (c) it tries a thousand random inputs and reports if it finds a bad one; (d) it reports if the symbol `/` appears.
 >>> soluzione
 **(a)** No missed alarms: sound, with many false ones. **(b)** No false alarms: complete, and useless.
@@ -185,7 +185,7 @@ Say whether each is sound, complete, both or neither, for the property "the prog
 **(d)** Without `/` no division: sound. `x / 2` is a false alarm: incomplete.
 :::
 
-::: esercizio Intervals by hand [base]
+::: esercizio Interval arithmetic [base]
 With $x\in[1,4]$ and $y\in[-2,3]$ calculate the intervals of $x+y$, $x-y$, $x\cdot y$ and $2x+y$. Which contain zero? For which would the alarm be justified, with integer $x$ and $y$?
 >>> soluzione
 **The intervals.** $[-1,7]$; $[-2,6]$; the products are $-2,3,-8,12$: $[-8,12]$; $[2,8]+[-2,3]=[0,11]$.
@@ -193,7 +193,7 @@ With $x\in[1,4]$ and $y\in[-2,3]$ calculate the intervals of $x+y$, $x-y$, $x\cd
 **Zero.** They all contain it. It is really reached: $1+(-1)$, $1-1$, $1\cdot0$, $2\cdot1+(-2)$. Four right alarms.
 :::
 
-::: esercizio A reasonable deadline [medio]
+::: esercizio Time limit for third-party programs [medio]
 A site runs the students' programs for at most $2$ seconds. Describe a case in which the deadline gives a wrong verdict, and one in which the same program is accepted one day and rejected another. How can work be measured in a repeatable way?
 >>> soluzione
 **The wrong verdict.** A right solution that takes $2.1$ seconds on a large input is taken for an endless loop.
@@ -203,7 +203,7 @@ A site runs the students' programs for at most $2$ seconds. Describe a case in w
 **A stable measure.** Counting the instructions executed, which for the same program and input are always the same. It is what some systems that charge for computation do.
 :::
 
-::: esercizio Rejoining two roads [medio]
+::: esercizio Join of two abstract states [medio]
 Analyse: `if c: a = 1; b = -1` `else: a = -1; b = 1`, then `s = a + b`. Which interval does the analysis find for $s$? What is the true value? What should be remembered to be precise?
 >>> soluzione
 **The intervals.** After the rejoining $a\in[-1,1]$ and $b\in[-1,1]$: $s\in[-2,2]$.
@@ -213,7 +213,7 @@ Analyse: `if c: a = 1; b = -1` `else: a = -1; b = 1`, then `s = a + b`. Which in
 **What is missing.** A link **between** the variables, $a+b=0$. Richer analyses remember inequalities between pairs of variables, and cost more time.
 :::
 
-::: esercizio A virus detector [avanzato]
+::: esercizio Impossibility of a perfect antivirus [avanzato]
 Let $V$ be a program that always halts and answers "virus" or "harmless". Let us call virus a program that, when run, copies itself into other files. Build a program on which $V$ is wrong. Then show that a **sound** detector (one that reports all the viruses) exists, and why it is not enough.
 >>> soluzione
 **The contrarian.** $D$: obtain its [own text](unit:macchine-di-turing-3) $d$; ask $V(d)$; if the answer is "virus" halt without doing anything; if it is "harmless" copy itself into other files.
@@ -225,21 +225,21 @@ Let $V$ be a program that always halts and answers "virus" or "harmless". Let us
 
 ## Did you get it? {#domande}
 
-::: domanda The silence of a sound analysis
+::: domanda Guarantee of a sound analysis
 A sound analysis examines a program and reports no divisions by zero. What can be concluded?
 ( ) That the program has no mistakes of any kind. | The guarantee concerns the property examined.
 ( ) That the program is probably fine. | It is more than a probability, if the analysis is sound.
 (x) That no run will divide by zero. | It is the definition of sound: no missed alarms.
 :::
 
-::: domanda Where false alarms come from
+::: domanda Origin of false alarms
 Why does an interval analyser report harmless programs?
 ( ) Because it tries few values. | It computes with sets of values, without trying any.
 ( ) Because it is badly written. | Improving it they decrease, and by Rice some always remain.
 (x) Because it describes the possible values on the large side, including unreachable ones. | If zero is among them, the alarm rings.
 :::
 
-::: domanda Limiting the language
+::: domanda Languages with guaranteed termination
 Why are languages in which every program halts used for certain tasks?
 ( ) Because they are faster than all the others. | A program that halts can take a very long time.
 (x) Because guarantees are gained in exchange for a little expressiveness. | Some computations stay out, and for those tasks that is fine.

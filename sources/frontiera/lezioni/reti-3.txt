@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una posta che perde lettere ¦ A post that loses letters
+::: problema Affidabilità su una rete inaffidabile ¦ Reliability over an unreliable network
 La rete butta un pacchetto quando un nodo è pieno, senza avvisare nessuno. A volte ne consegna due nell'ordine sbagliato, a volte lo stesso due volte. Eppure un file da un gigabyte, settecentomila pacchetti, arriva intero, in ordine, senza un byte in più. Chi rimette insieme i pezzi, e come si accorge di ciò che **manca**?
 @ The network throws a packet away when a node is full, and warns nobody. At times it delivers two in the wrong order, at times the same one twice. And yet a one-gigabyte file, seven hundred thousand packets, arrives whole, in order, without an extra byte. Who puts the pieces back together, and how do they notice what is **missing**?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A conversation has a stable rhythm. In the network the response time changes from one moment to the next, and deciding when to stop waiting is part of the problem.
 
 # esperimento
-::: previsione Quanto si aspetta ¦ How long we wait
+::: previsione Tempo di invio con conferme ¦ Sending time with acknowledgements
 Un pacchetto impiega $3$ istanti ad arrivare, la conferma altri $3$. Se ne può spedire uno per istante. Aspettando ogni volta la conferma prima di spedire il seguente, quale parte del canale si usa?
 @ A packet takes $3$ instants to arrive, the acknowledgement another $3$. One can be sent per instant. Waiting every time for the acknowledgement before sending the next, what share of the channel is used?
 ( ) La metà.
@@ -83,7 +83,7 @@ Se trasmettere un pacchetto dura $1$ e il viaggio di andata e ritorno $R$, con f
 @ **After a loss** there are two rules, those of the laboratory. They are called *go-back-N* and *selective repeat*. Today's TCP mixes them. Its acknowledgements say "I have everything up to byte $n$", and moreover list the pieces that arrived beyond a gap. Three equal acknowledgements in a row are a clue that a packet is lost, and it is resent at once, without waiting for the timeout.
 **La scadenza.** Troppo breve fa rispedire pacchetti sani, troppo lunga fa perdere tempo. TCP misura ogni andata e ritorno $r$, tiene una media mobile $m\leftarrow\tfrac78m+\tfrac18r$ e una dello scarto $s\leftarrow\tfrac34s+\tfrac14|r-m|$, e aspetta $m+4s$. Se scade, raddoppia l'attesa.
 @ **The timeout.** Too short it resends healthy packets, too long it wastes time. TCP measures every round trip $r$, keeps a moving average $m\leftarrow\tfrac78m+\tfrac18r$ and one of the deviation $s\leftarrow\tfrac34s+\tfrac14|r-m|$, and waits $m+4s$. If it expires, it doubles the wait.
-::: approfondimento Due generali ¦ Two generals
+::: approfondimento Problema dei due generali ¦ Two generals' problem
 Due eserciti alleati stanno su due colline, e il nemico in mezzo. Vincono soltanto se attaccano insieme. Comunicano con messaggeri che possono essere catturati. Il primo generale manda «domani all'alba». Attaccherà? Soltanto se sa che il messaggio è arrivato. Il secondo risponde «ricevuto». Ma il secondo attaccherà soltanto se sa che la **sua** risposta è arrivata, e serve una conferma della conferma, e così via. Si dimostra che nessun protocollo, per quanto lungo, dà a entrambi la certezza. È il motivo per cui una chiusura perfetta di un collegamento è impossibile, e per cui un acquisto in rete porta un numero d'ordine: se la risposta si perde si può chiedere di nuovo, e il negozio riconosce che è lo stesso acquisto.
 @ Two allied armies are on two hills, with the enemy in between. They win only if they attack together. They communicate by messengers who can be captured. The first general sends "tomorrow at dawn". Will he attack? Only if he knows that the message arrived. The second answers "received". But the second will attack only if he knows that **his** answer arrived, and an acknowledgement of the acknowledgement is needed, and so on. It can be proved that no protocol, however long, gives both the certainty. It is the reason why a perfect closing of a connection is impossible, and why an online purchase carries an order number: if the answer is lost one can ask again, and the shop recognises that it is the same purchase.
 :::
@@ -95,7 +95,7 @@ Due eserciti alleati stanno su due colline, e il nemico in mezzo. Vincono soltan
 @ **The two generals.** Suppose there is a protocol that leads both to attack, and take one with the smallest possible number of delivered messages, $k\ge1$. The last message can be captured. Whoever sent it does not notice, hence behaves as before and attacks. The protocol must be correct, hence the other attacks too. Then $k-1$ delivered messages are enough, against the choice of $k$ as minimum. And with zero messages the second general does not know the plan. $\square$
 
 # esempi
-::: esempio Una finestra intercontinentale ¦ An intercontinental window
+::: esempio Finestra per un collegamento intercontinentale ¦ Window for an intercontinental link
 Fra Europa e Stati Uniti l'andata e ritorno dura $90$ ms, su una linea da $1$ Gbit/s. Quanti dati sono in volo? Che velocità si ottiene con una finestra da $64$ KiB, il limite del TCP originale?
 @ Between Europe and the United States the round trip lasts $90$ ms, on a $1$ Gbit/s line. How many data are in flight? What rate is obtained with a $64$ KiB window, the limit of the original TCP?
 **In volo.** $10^9\cdot0{,}09=9\cdot10^7$ bit, poco più di $11$ MB.
@@ -103,7 +103,7 @@ Fra Europa e Stati Uniti l'andata e ritorno dura $90$ ms, su una linea da $1$ Gb
 **Con $64$ KiB.** Una finestra per ogni andata e ritorno: $65\,536\cdot8/0{,}09\approx5{,}8$ Mbit/s. Lo $0{,}6\%$ della linea. Per questo il TCP ha aggiunto un fattore di scala, e oggi le finestre arrivano a un gigabyte.
 @ **With $64$ KiB.** One window for every round trip: $65\,536\cdot8/0.09\approx5.8$ Mbit/s. $0.6\%$ of the line. This is why TCP added a scale factor, and today windows reach a gigabyte.
 :::
-::: esempio Perché servono abbastanza numeri ¦ Why enough numbers are needed
+::: esempio Ambiguità dei numeri di sequenza ¦ Ambiguity of sequence numbers
 I numeri di sequenza hanno $2$ bit: $0,1,2,3,0,1,\dots$ Con «si rimanda il mancante» si usa una finestra di $3$. Si spediscono $0,1,2$; arrivano tutti e tre; si perdono tutte e tre le conferme. Che cosa succede?
 @ The sequence numbers have $2$ bits: $0,1,2,3,0,1,\dots$ With "resend the missing one" a window of $3$ is used. $0,1,2$ are sent; all three arrive; all three acknowledgements are lost. What happens?
 **Chi riceve.** Ha avuto $0,1,2$ e aspetta $3,0,1$, dove $0$ e $1$ sono i pacchetti **nuovi**.
@@ -154,21 +154,21 @@ Il secondo numero della prima riga è zero: sommando i dati e il loro riassunto 
 @ The second number of the first line is zero: adding the data and their summary always gives zero, and this is how the receiver makes the check. In the other lines, with equal losses, resending everything costs many more transmissions; the difference widens when the line gets worse.
 
 # errori
-::: errore Credere che la scadenza significhi «perso» ¦ Believing that the timeout means "lost"
+::: errore Scadenza interpretata come perdita certa ¦ Timeout interpreted as certain loss
 Può essere in ritardo, può essersi persa la conferma. Chi manda rispedisce comunque, e chi riceve deve saper riconoscere i doppioni. Un'operazione come «addebita dieci euro» va resa ripetibile con un numero che la identifichi.
 @ It may be late, the acknowledgement may have been lost. The sender resends anyway, and the receiver must be able to recognise duplicates. An operation such as "charge ten euros" must be made repeatable with a number that identifies it.
 :::
-::: errore Aumentare la velocità della linea e lasciare la finestra ¦ Increasing the line's rate and leaving the window
+::: errore Velocità aumentata con finestra invariata ¦ Bandwidth increased with an unchanged window
 Se la finestra è il limite, una linea dieci volte più veloce trasferisce il file nello stesso tempo. Prima si confronta la finestra con i dati in volo.
 @ If the window is the limit, a line ten times faster transfers the file in the same time. First compare the window with the data in flight.
 :::
-::: errore Pretendere la certezza anche quando è inutile ¦ Demanding certainty even when it is useless
+::: errore Affidabilità richiesta a una telefonata ¦ Reliability demanded of a voice call
 In una telefonata una parola arrivata con mezzo secondo di ritardo è peggio di una parola mancata. Voce, giochi e video in diretta usano spesso UDP, che spedisce e basta, e coprono i buchi in altro modo.
 @ In a phone call a word that arrives half a second late is worse than a missing word. Voice, games and live video often use UDP, which sends and no more, and cover the gaps in another way.
 :::
 
 # esercizi
-::: esercizio Riempire il canale ¦ Filling the channel [base]
+::: esercizio Dimensione della finestra e uso della linea ¦ Window size and link utilisation [base]
 Un pacchetto da $1500$ byte su una linea da $100$ Mbit/s, con andata e ritorno di $24$ ms. Quale quota del canale si usa con un pacchetto alla volta? Quale finestra lo riempie?
 @ A packet of $1500$ bytes on a $100$ Mbit/s line, with a round trip of $24$ ms. What share of the channel is used with one packet at a time? Which window fills it?
 >>> soluzione
@@ -181,7 +181,7 @@ Un pacchetto da $1500$ byte su una linea da $100$ Mbit/s, con andata e ritorno d
 **La finestra.** $201$ pacchetti, circa $300$ kB.
 @ **The window.** $201$ packets, about $300$ kB.
 :::
-::: esercizio Leggere le conferme ¦ Reading the acknowledgements [base]
+::: esercizio Interpretazione delle conferme cumulative ¦ Interpretation of cumulative acknowledgements [base]
 Chi riceve conferma «ho tutto fino a». Arrivano nell'ordine $0,1,3,4,2,5$. Quali conferme spedisce se conserva quelli fuori posto? E se li butta?
 @ The receiver acknowledges "I have everything up to". $0,1,3,4,2,5$ arrive in this order. Which acknowledgements does it send if it keeps those out of place? And if it throws them away?
 >>> soluzione
@@ -191,7 +191,7 @@ Chi riceve conferma «ho tutto fino a». Arrivano nell'ordine $0,1,3,4,2,5$. Qua
 **Se li butta.** $0,1,1,1,2,2$: $3$, $4$ e $5$ andranno rispediti.
 @ **If it throws them away.** $0,1,1,1,2,2$: $3$, $4$ and $5$ will have to be resent.
 :::
-::: esercizio Uno alla volta, con le perdite ¦ One at a time, with losses [medio]
+::: esercizio Numero medio di invii con perdite ¦ Mean number of transmissions with losses [medio]
 Con un pacchetto alla volta ogni tentativo riesce con probabilità $q$, contando andata e ritorno, e dura $1+R$ se la scadenza è scelta bene. Quanti tentativi servono in media? Quale quota del canale si usa? Calcola per $R=6$ e una perdita del $10\%$ in ciascun verso.
 @ With one packet at a time every attempt succeeds with probability $q$, counting the way out and the way back, and lasts $1+R$ if the timeout is well chosen. How many attempts are needed on average? What share of the channel is used? Calculate for $R=6$ and a loss of $10\%$ in each direction.
 >>> soluzione
@@ -204,7 +204,7 @@ Con un pacchetto alla volta ogni tentativo riesce con probabilità $q$, contando
 **I numeri.** $q=0{,}9\cdot0{,}9=0{,}81$, e $0{,}81/7\approx11{,}6\%$.
 @ **The numbers.** $q=0.9\cdot0.9=0.81$, and $0.81/7\approx11.6\%$.
 :::
-::: esercizio Che cosa sfugge al controllo ¦ What escapes the check [medio]
+::: esercizio Limiti della somma di controllo ¦ Limits of the checksum [medio]
 La somma di controllo aggiunge parole di $16$ bit. Trova due guasti che lascia passare. Perché il controllo della busta di collegamento, calcolato con una divisione fra polinomi, è più severo? Perché si tengono entrambi?
 @ The checksum adds $16$-bit words. Find two faults that it lets through. Why is the check of the link envelope, calculated with a division between polynomials, stricter? Why are both kept?
 >>> soluzione
@@ -217,7 +217,7 @@ La somma di controllo aggiunge parole di $16$ bit. Trova due guasti che lascia p
 **Tutti e due.** Quello di collegamento protegge un tratto alla volta. Un dato rovinato **dentro** un router, fra un tratto e l'altro, lo scopre soltanto il controllo da un estremo all'altro.
 @ **Both.** The link one protects one hop at a time. A datum ruined **inside** a router, between one hop and the next, is discovered only by the end-to-end check.
 :::
-::: esercizio La metà dei numeri ¦ Half of the numbers [avanzato]
+::: esercizio Finestra massima nella ripetizione selettiva ¦ Maximum window in selective repeat [avanzato]
 Con «si rimanda il mancante» e numeri di sequenza da $0$ a $N-1$, dimostra che la finestra $W\le N/2$ basta a evitare ogni confusione, e che $W=\lfloor N/2\rfloor+1$ può fallire.
 @ With "resend the missing one" and sequence numbers from $0$ to $N-1$, prove that the window $W\le N/2$ is enough to avoid any confusion, and that $W=\lfloor N/2\rfloor+1$ can fail.
 >>> soluzione
@@ -232,7 +232,7 @@ Con «si rimanda il mancante» e numeri di sequenza da $0$ a $N-1$, dimostra che
 :::
 
 # domande
-::: domanda Un doppione ¦ A duplicate
+::: domanda Riconoscimento dei duplicati ¦ Recognition of duplicates
 Un pacchetto arriva, la sua conferma si perde, la scadenza passa. Che cosa succede subito dopo?
 @ A packet arrives, its acknowledgement is lost, the timeout passes. What happens right after?
 ( ) Nulla: chi manda sa che il pacchetto è arrivato. | Dal suo punto di vista le due perdite sono identiche.
@@ -242,7 +242,7 @@ Un pacchetto arriva, la sua conferma si perde, la scadenza passa. Che cosa succe
 (x) Il pacchetto viene rispedito, e chi riceve riconosce dal numero che lo ha già. | Lo butta e conferma di nuovo.
 @ The packet is resent, and the receiver recognises from the number that it already has it. | It throws it away and acknowledges again.
 :::
-::: domanda Una finestra troppo piccola ¦ A window too small
+::: domanda Limite imposto dalla finestra ¦ Limit imposed by the window
 Una linea ha $10$ MB di dati in volo e la finestra è di $1$ MB. Che cosa limita la velocità?
 @ A line has $10$ MB of data in flight and the window is of $1$ MB. What limits the rate?
 ( ) La linea, che è piena. | È occupata per un decimo.
@@ -252,7 +252,7 @@ Una linea ha $10$ MB di dati in volo e la finestra è di $1$ MB. Che cosa limita
 (x) L'attesa delle conferme. | Si spedisce una finestra e si resta fermi fino alla prima risposta.
 @ The wait for the acknowledgements. | We send a window and stand still until the first answer.
 :::
-::: domanda Una linea ottima ¦ An excellent line
+::: domanda Scelta della strategia di rinvio ¦ Choice of the retransmission strategy
 Su una linea quasi priva di perdite conviene «si rimanda tutto da lì» o «si rimanda il mancante»?
 @ On a line almost free of losses does "resend everything from there" or "resend the missing one" pay?
 (x) Sono quasi equivalenti, e il primo è più semplice. | Chi riceve può fare a meno di conservare i pezzi fuori posto.

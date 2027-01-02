@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Minimum-norm solution
+::: previsione Choice among infinitely many solutions
 The system $x+2y=5$, $2x+4y=10$ has infinitely many solutions: $(5,0)$, $(3,1)$, $(1,2)$, $(-1,3)$, and all the points of a line. Which is nearest to the origin?
 ( ) $(5,0)$, because it has a zero.
 (x) $(1,2)$

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La canzone in testa
+::: problema Vantaggio fra due opzioni di un sondaggio
 Un sondaggio su mille ascoltatori dà la canzone A al $46\%$ e la canzone B al $43\%$, con «margine d'errore di $3$ punti». Tre titoli di giornale: «A è in testa», «Pareggio tecnico», «Il margine è uguale al distacco: A ha vinto di un soffio». Quale è giustificato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Barrette che si toccano
+::: previsione Sovrapposizione di due intervalli
 Due medie indipendenti hanno intervalli al $95\%$ $[8{,}0;\ 12{,}0]$ e $[11{,}0;\ 15{,}0]$. Si accavallano. Che cosa si può dire della differenza fra le due quantità?
 ( ) Che potrebbe essere zero, perché hanno valori in comune.
 (x) Che al $95\%$ è diversa da zero.
@@ -70,7 +70,7 @@ Se $k$ studi indipendenti stimano la stessa quantità con stime $y_i$ ed errori 
 
 Quando $Q$ supera di molto $k-1$ gli studi misurano cose un po' diverse: altri pazienti, altre dosi. Allora si aggiunge a ogni $e_i^2$ una varianza $\tau^2$ fra gli studi. I pesi diventano più simili fra loro e l'intervallo si allarga. Nel secondo gruppo del laboratorio $Q=28{,}7$ con quattro gradi di libertà, e l'intervallo passa da $[-3{,}4;\,-1{,}4]$ a $[-5{,}5;\ 0{,}0]$.
 
-::: approfondimento Quindici misure della stessa distanza
+::: approfondimento Youden e le incertezze sottostimate
 In un articolo apparso nel $1972$, dopo la sua morte, lo statistico William Youden mise in fila quindici misure della distanza media fra la Terra e il Sole, pubblicate fra il $1895$ e il $1961$. Ognuna dichiarava i propri limiti d'errore, e ognuna cadeva fuori dai limiti di quella che la precedeva. Gli autori erano ottimi astronomi. I loro margini descrivevano la ripetibilità del proprio strumento e ignoravano gli errori sistematici, che cambiavano da un metodo all'altro. Il rimedio proposto da Youden vale ancora: far misurare la stessa cosa a laboratori diversi e guardare quanto si contraddicono.
 :::
 
@@ -86,7 +86,7 @@ con uguaglianza quando $a_ie_i$ è proporzionale a $\tfrac1{e_i}$, cioè $a_i\pr
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il distacco fra le canzoni
+::: esempio Intervallo per un distacco
 Mille risposte, A al $46\%$ e B al $43\%$. Trovare l'intervallo al $95\%$ per il distacco e scegliere il titolo.
 
 **L'errore standard.** $\sqrt{\tfrac{0{,}89-0{,}0009}{1000}}\approx 0{,}0298$.
@@ -96,7 +96,7 @@ Mille risposte, A al $46\%$ e B al $43\%$. Trovare l'intervallo al $95\%$ per il
 **Il titolo.** Nessuno dei tre. «A leggermente favorita» è onesto: i dati sono un po' più probabili se A è avanti, e molto compatibili con il contrario. «Pareggio» direbbe che le due canzoni hanno le stesse possibilità, e i dati dicono altro.
 :::
 
-::: esempio Importante, dimostrato, entrambi
+::: esempio Rilevanza pratica e significatività
 Quattro cure contro il mal di testa sono confrontate con un placebo. I minuti di dolore in meno sono: $[1;\ 3]$, $[-5;\ 45]$, $[20;\ 40]$, $[-2;\ 2]$. Sotto i dieci minuti un paziente non nota nulla. Che cosa si conclude?
 
 **La prima.** L'effetto esiste ed è troppo piccolo per interessare.
@@ -141,21 +141,21 @@ Il quarto studio, il più preciso, pesa da solo il $40\%$. Il disaccordo è sott
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere il margine come errore totale
+::: errore Margine scambiato per errore totale
 Il margine calcolato copre soltanto il caso nella scelta delle persone. Rifiuti, domande tendenziose e liste incomplete spesso pesano di più, e crescere di $n$ li lascia dove sono.
 :::
 
-::: errore Usare il margine generale per un sottogruppo
+::: errore Margine generale applicato a un sottogruppo
 «Fra i giovani A sale al $60\%$, margine $3$ punti.» Se i giovani sono $90$ dei mille intervistati, il margine è di circa $10$ punti.
 :::
 
-::: errore Contare gli studi favorevoli e contrari
+::: errore Conteggio degli studi significativi
 «Tre studi trovano l'effetto e sette no.» Con studi piccoli, ognuno con molta incertezza, è quanto ci si aspetta da un effetto vero. Si uniscono le stime, con i loro pesi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattrocento risposte [base]
+::: esercizio Margine di quattrocento risposte [base]
 Un sondaggio raccoglie $400$ risposte. Calcola il margine al $95\%$ per una quota del $50\%$ e per una del $10\%$. Quale margine relativo è peggiore?
 >>> soluzione
 **Al $50\%$.** $1{,}96\cdot\sqrt{\tfrac{0{,}25}{400}}=0{,}049$: $4{,}9$ punti.
@@ -165,7 +165,7 @@ Un sondaggio raccoglie $400$ risposte. Calcola il margine al $95\%$ per una quot
 **Il relativo.** $\tfrac{4{,}9}{50}\approx 10\%$ e $\tfrac{2{,}9}{10}=29\%$: la quota piccola è nota meno bene, benché il margine sia più corto.
 :::
 
-::: esercizio Due misure della stessa cosa [base]
+::: esercizio Media pesata di due laboratori [base]
 Due laboratori trovano $10{,}2$ con errore standard $0{,}2$ e $10{,}8$ con errore standard $0{,}4$. Trova la media pesata, il suo errore e $Q$.
 >>> soluzione
 **I pesi.** $25$ e $6{,}25$.
@@ -175,7 +175,7 @@ Due laboratori trovano $10{,}2$ con errore standard $0{,}2$ e $10{,}8$ con error
 **Il disaccordo.** $25\cdot 0{,}12^2+6{,}25\cdot 0{,}48^2=0{,}36+1{,}44=1{,}8$, da confrontare con $1$: normale.
 :::
 
-::: esercizio Un distacco vero? [medio]
+::: esercizio Significatività di un distacco [medio]
 In un sondaggio con $2000$ risposte due opzioni hanno il $38\%$ e il $35\%$, e il resto è indeciso. Trova l'intervallo per il distacco. Quante risposte servirebbero perché un distacco osservato di $3$ punti escludesse lo zero?
 >>> soluzione
 **L'errore standard.** $\sqrt{\tfrac{0{,}73-0{,}0009}{2000}}\approx 0{,}0191$.
@@ -185,7 +185,7 @@ In un sondaggio con $2000$ risposte due opzioni hanno il $38\%$ e il $35\%$, e i
 **Il numero.** $1{,}96\sqrt{\tfrac{0{,}729}n}<0{,}03$ dà $n>\left(\tfrac{1{,}96}{0{,}03}\right)^2\cdot 0{,}729\approx 3112$.
 :::
 
-::: esercizio Il peso di uno studio enorme [medio]
+::: esercizio Peso di uno studio dominante [medio]
 Dieci studi piccoli con errore standard $3$ trovano in media $-5$. Uno studio grande con errore $0{,}5$ trova $-1$. Calcola la media pesata. Quale sospetto nasce sui piccoli?
 >>> soluzione
 **I pesi.** I dieci insieme: $\tfrac{10}9\approx 1{,}11$. Il grande: $4$.
@@ -195,7 +195,7 @@ Dieci studi piccoli con errore standard $3$ trovano in media $-5$. Uno studio gr
 **Il sospetto.** La media dei piccoli ha errore $\tfrac3{\sqrt{10}}\approx 0{,}95$ e dista $4$ dal grande: è troppo per il solo caso. Forse gli studi piccoli con risultati deludenti sono rimasti in un cassetto, e si vedono soltanto quelli fortunati.
 :::
 
-::: esercizio Barrette su misura [avanzato]
+::: esercizio Livello degli intervalli per il confronto visivo [avanzato]
 Due medie indipendenti hanno lo stesso errore standard $e$. A quale livello bisogna disegnare le barrette perché due barrette che si toccano appena corrispondano a una differenza al limite del $95\%$? E a quale livello corrispondono due intervalli al $95\%$ che si toccano?
 >>> soluzione
 **La condizione.** Le barrette lunghe $c\,e$ si toccano quando la distanza è $2ce$. Il limite del $95\%$ per la differenza è $1{,}96\sqrt2\,e$.
@@ -207,21 +207,21 @@ Due medie indipendenti hanno lo stesso errore standard $e$. A quale livello biso
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa resta fuori
+::: domanda Errori esclusi dal margine
 Un sondaggio telefonico ha margine $\pm 1$ punto, con diecimila risposte su centomila chiamate. Qual è il dubbio principale?
 ( ) Il margine doveva essere $3$ punti. | Tre punti è il margine di mille risposte.
 (x) Chi ha risposto potrebbe essere diverso dal $90\%$ che ha rifiutato. | È una distorsione, e il margine calcolato la ignora.
 ( ) Diecimila risposte sono poche per un Paese grande. | Il margine dipende dalle risposte, e la grandezza del Paese quasi non conta.
 :::
 
-::: domanda Due barrette separate
+::: domanda Conclusioni da intervalli separati
 Gli intervalli al $95\%$ di due medie indipendenti sono del tutto separati. Che cosa segue?
 ( ) La differenza è importante nella pratica. | Può essere minuscola, se entrambe le medie sono molto precise.
 (x) Anche l'intervallo al $95\%$ della differenza esclude lo zero. | Il margine della differenza è più piccolo della somma dei due margini.
 ( ) Niente, finché non si calcola la differenza. | Il calcolo serve quando gli intervalli si accavallano.
 :::
 
-::: domanda Studi che litigano
+::: domanda Eterogeneità fra studi
 Otto studi danno $Q=41$ con sette gradi di libertà. Che cosa conviene fare?
 ( ) Eliminare gli studi più lontani finché $Q$ scende. | È scegliere i dati in base al risultato.
 ( ) Pubblicare la media pesata con il suo piccolo errore. | Quell'errore suppone una sola quantità comune, e i dati lo smentiscono.

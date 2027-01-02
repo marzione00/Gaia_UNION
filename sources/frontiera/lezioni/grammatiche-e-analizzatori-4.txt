@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La vecchia legge la regola ¦ Time flies like an arrow
+::: problema Frase a doppia lettura ¦ Garden-path sentence
 Leggi la frase del titolo. Chi fa che cosa? Una donna anziana sta leggendo una regola. Oppure: una legge antica disciplina qualcosa, già nominato prima. Le parole sono le stesse, e nessuna grammatica dell'italiano può scegliere al posto nostro. Un programma che traduce o risponde a domande deve trovare **tutte** le letture, e in fretta, anche quando la grammatica è ambigua e l'analizzatore della [lezione scorsa](unit:grammatiche-e-analizzatori-3) si arrende. Esiste un metodo che funziona per qualunque grammatica? E ci sono strutture che nessuna grammatica di questo tipo descrive?
 @ Read the sentence in the title. Who does what? Time passes as fast as an arrow. Or else: certain insects, the time flies, are fond of an arrow. The words are the same, and no grammar of English can choose for us. A program that translates or answers questions must find **all** the readings, and quickly, even when the grammar is ambiguous and the parser of the [last lesson](unit:grammatiche-e-analizzatori-3) gives up. Is there a method that works for any grammar? And are there structures that no grammar of this kind describes?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ The waiter always decides what to do. A pushdown machine can be **non-deterministic**, and it really needs this freedom, because for palindromes it must guess where the middle is.
 
 # esperimento
-::: previsione Tre quantità uguali ¦ Three equal quantities
+::: previsione Linguaggio $a^nb^nc^n$ ¦ Language $a^nb^nc^n$
 Per $a^nb^n$ basta la regola $S\to aSb\mid\varepsilon$. Per $a^nb^nc^n$, tante $a$ quante $b$ quante $c$, che cosa ti aspetti?
 @ For $a^nb^n$ the rule $S\to aSb\mid\varepsilon$ is enough. For $a^nb^nc^n$, as many $a$ as $b$ as $c$, what do you expect?
 ( ) Una regola simile, un po' più lunga.
@@ -94,7 +94,7 @@ I tratti sono circa $\tfrac{n^2}2$ e ognuno si taglia in al più $n-1$ modi: tem
 @ | context-sensitive | $\alpha\to\beta$, $\lvert\beta\rvert\ge\lvert\alpha\rvert$ | tape as long as the word | $a^nb^nc^n$ |
 | senza limiti | $\alpha\to\beta$ | [macchina di Turing](unit:macchine-di-turing-1) | qualunque calcolo |
 @ | unrestricted | $\alpha\to\beta$ | [Turing machine](unit:macchine-di-turing-1) | any computation |
-::: approfondimento Quando due programmi leggono lo stesso testo ¦ When two programs read the same text
+::: approfondimento Interpretazioni divergenti di una richiesta ¦ Divergent interpretations of a request
 Una richiesta a un sito passa spesso da due programmi: un guardiano che la controlla e un servitore che la esegue. Se i due hanno grammatiche anche di poco diverse, uno stesso testo può voler dire «innocuo» per il primo e «cancella tutto» per il secondo. Molti attacchi degli ultimi vent'anni nascono da questo scarto: messaggi che un programma taglia in un punto e il vicino in un altro, dati scritti in modo che vengano letti come comandi. La difesa è la stessa di queste lezioni: una grammatica **sola**, scritta e senza ambiguità, e un analizzatore che rifiuta tutto ciò che ne esce, prima che qualcuno lo interpreti.
 @ A request to a website often passes through two programs: a guard that checks it and a server that carries it out. If the two have even slightly different grammars, the same text can mean "harmless" for the first and "delete everything" for the second. Many attacks of the last twenty years are born from this gap: messages that one program cuts at one point and its neighbour at another, data written so as to be read as commands. The defence is the same as in these lessons: a **single** grammar, written down, unambiguous, and a parser that rejects everything outside it, before anyone interprets it.
 :::
@@ -110,7 +110,7 @@ Se $L$ è libero dal contesto esiste un numero $p$ tale che ogni $w\in L$ lunga 
 @ **The consequence.** If $\{a^nb^nc^n\}$ were context-free, take $w=a^pb^pc^p$. The stretch $vxy$, at most $p$ long, touches at most **two** kinds of letters: it does not reach from the $a$ to the $c$. Repeating $v$ and $y$ at most two quantities grow and the third stays still. The word obtained is outside the language, against the lemma. $\square$
 
 # esempi
-::: esempio Una macchina per a alla n b alla n ¦ A machine for a to the n b to the n
+::: esempio Automa a pila per $a^nb^n$ ¦ Pushdown automaton for $a^nb^n$
 **Gli stati.** $q$, mentre si leggono le $a$; $r$, mentre si leggono le $b$; $f$, finale. In fondo alla pila un segno $\$$.
 @ **The states.** $q$, while reading the $a$; $r$, while reading the $b$; $f$, final. At the bottom of the stack a mark $\$$.
 **Le mosse.** In $q$ con $a$: posa $A$. In $q$ con $b$ e $A$ in cima: toglila, vai in $r$. In $r$ con $b$ e $A$ in cima: toglila. In $q$ o in $r$ con $\$$ in cima, senza leggere: vai in $f$.
@@ -164,21 +164,21 @@ La frase ha due letture, trovate con lo stesso lavoro che serve per una sola. Un
 @ The sentence has two readings, found with the same work needed for a single one. A real grammar has thousands of rules, and a sentence of twenty words can have millions of trees: to choose among them every rule is given a probability.
 
 # errori
-::: errore Usare il lemma per dimostrare che una grammatica esiste ¦ Using the lemma to prove that a grammar exists
+::: errore Lemma usato come condizione sufficiente ¦ Lemma used as a sufficient condition
 Il lemma dice che cosa succede **se** il linguaggio è libero dal contesto. Alcuni linguaggi lo rispettano e sono ugualmente fuori: per dimostrare che un linguaggio è dentro si scrive una grammatica.
 @ The lemma says what happens **if** the language is context-free. Some languages respect it and are outside all the same: to prove that a language is inside we write a grammar.
 :::
-::: errore Scegliere noi la divisione ¦ Choosing the division ourselves
+::: errore Suddivisione scelta da chi dimostra ¦ Division chosen by the prover
 Per arrivare alla contraddizione bisogna escludere **ogni** divisione $uvxyz$ permessa. Trattarne una comoda lascia aperte le altre.
 @ To reach the contradiction we must exclude **every** allowed division $uvxyz$. Dealing with a convenient one leaves the others open.
 :::
-::: errore Credere che due pile siano una comodità ¦ Believing that two stacks are a convenience
+::: errore Potenza di due pile sottovalutata ¦ Power of two stacks underestimated
 Con una pila in più la macchina riconosce $a^nb^nc^n$, e molto altro: due pile, usate come le due metà di un nastro, fanno tutto ciò che fa una macchina di Turing.
 @ With one more stack the machine recognises $a^nb^nc^n$, and much more: two stacks, used as the two halves of a tape, do everything a Turing machine does.
 :::
 
 # esercizi
-::: esercizio Seguire la pila ¦ Following the stack [base]
+::: esercizio Evoluzione della pila ¦ Evolution of the stack [base]
 Con la macchina dell'esempio scrivi la pila dopo ogni simbolo di $aabb$, con la cima a sinistra.
 @ With the machine of the example write the stack after every symbol of $aabb$, with the top on the left.
 >>> soluzione
@@ -188,7 +188,7 @@ Con la macchina dell'esempio scrivi la pila dopo ogni simbolo di $aabb$, con la 
 **In discesa.** Dopo la prima $b$: $A\$$, stato $r$. Dopo la seconda: $\$$. Senza leggere si va in $f$: accettata.
 @ **Going down.** After the first $b$: $A\$$, state $r$. After the second: $\$$. Without reading we go to $f$: accepted.
 :::
-::: esercizio Riempire un triangolo ¦ Filling a triangle [base]
+::: esercizio Algoritmo CYK ¦ CYK algorithm [base]
 Con $S\to AT\mid AB$, $T\to SB$, $A\to a$, $B\to b$, riempi il triangolo di $aabb$.
 @ With $S\to AT\mid AB$, $T\to SB$, $A\to a$, $B\to b$, fill the triangle of $aabb$.
 >>> soluzione
@@ -201,7 +201,7 @@ Con $S\to AT\mid AB$, $T\to SB$, $A\to a$, $B\to b$, riempi il triangolo di $aab
 **Lunghi tre e quattro.** $aab$: servirebbe $A$ con $T$ su $ab$, che manca: niente. $abb$: $S$ su $ab$ e $B$: $T$. In cima $a$ e $abb$: $A$ e $T$ danno $S$. Accettata.
 @ **Length three and four.** $aab$: $A$ with $T$ on $ab$ would be needed, which is missing: nothing. $abb$: $S$ on $ab$ and $B$: $T$. At the top $a$ and $abb$: $A$ and $T$ give $S$. Accepted.
 :::
-::: esercizio In forma di Chomsky ¦ In Chomsky form [medio]
+::: esercizio Forma normale di Chomsky ¦ Chomsky normal form [medio]
 Riscrivi $S\to aSa\mid bSb\mid c$ usando soltanto regole $A\to BC$ e $A\to a$.
 @ Rewrite $S\to aSa\mid bSb\mid c$ using only rules $A\to BC$ and $A\to a$.
 >>> soluzione
@@ -214,7 +214,7 @@ Riscrivi $S\to aSa\mid bSb\mid c$ usando soltanto regole $A\to BC$ e $A\to a$.
 **Il controllo.** $aca$: $S\Rightarrow AX\Rightarrow aX\Rightarrow aSA\Rightarrow acA\Rightarrow aca$.
 @ **The check.** $aca$: $S\Rightarrow AX\Rightarrow aX\Rightarrow aSA\Rightarrow acA\Rightarrow aca$.
 :::
-::: esercizio Quante operazioni nel triangolo ¦ How many operations in the triangle [medio]
+::: esercizio Costo dell'algoritmo CYK ¦ Cost of the CYK algorithm [medio]
 Quante coppie (tratto, taglio) guarda l'algoritmo su una parola di $n$ simboli? Calcolale per $n=5$ e confrontale con i passi del programma.
 @ How many pairs (stretch, cut) does the algorithm look at on a word of $n$ symbols? Calculate them for $n=5$ and compare them with the steps of the program.
 >>> soluzione
@@ -227,7 +227,7 @@ Quante coppie (tratto, taglio) guarda l'algoritmo su una parola di $n$ simboli? 
 **Per $n=5$.** $\binom63=20$, e con sei regole $120$ passi: il numero stampato dal programma.
 @ **For $n=5$.** $\binom63=20$, and with six rules $120$ steps: the number printed by the program.
 :::
-::: esercizio Una parola copiata ¦ A copied word [avanzato]
+::: esercizio Linguaggio delle parole ripetute ¦ Language of repeated words [avanzato]
 Dimostra che $L=\{ww: w\in\{a,b\}^*\}$ è fuori dai linguaggi liberi dal contesto. Suggerimento: guarda $a^pb^pa^pb^p$.
 @ Prove that $L=\{ww: w\in\{a,b\}^*\}$ is outside the context-free languages. Hint: look at $a^pb^pa^pb^p$.
 >>> soluzione
@@ -245,7 +245,7 @@ Dimostra che $L=\{ww: w\in\{a,b\}^*\}$ è fuori dai linguaggi liberi dal contest
 :::
 
 # domande
-::: domanda Che cosa aggiunge la pila ¦ What the stack adds
+::: domanda Capacità aggiunta dalla pila ¦ Capability added by the stack
 Un automa finito con una pila può riconoscere $a^nb^n$. Che cosa gli permette la pila?
 @ A finite automaton with a stack can recognise $a^nb^n$. What does the stack allow it to do?
 ( ) Usare infiniti stati. | Gli stati restano in numero finito: cresce soltanto la pila.
@@ -255,7 +255,7 @@ Un automa finito con una pila può riconoscere $a^nb^n$. Che cosa gli permette l
 (x) Ricordare un numero grande a piacere e consumarlo una volta. | Una $A$ per ogni $a$, tolta da ogni $b$.
 @ To remember an arbitrarily large number and use it up once. | One $A$ for every $a$, removed by every $b$.
 :::
-::: domanda Il prezzo della generalità ¦ The price of generality
+::: domanda Generalità e velocità dell'analisi ¦ Generality and speed of parsing
 L'algoritmo del triangolo funziona con ogni grammatica. Perché un compilatore usa di solito un analizzatore LL(1) o simili?
 @ The triangle algorithm works with every grammar. Why does a compiler usually use an LL(1) parser or the like?
 ( ) Perché il triangolo sbaglia con le grammatiche ambigue. | Le tratta benissimo, e conta gli alberi.
@@ -265,7 +265,7 @@ L'algoritmo del triangolo funziona con ogni grammatica. Perché un compilatore u
 (x) Perché $n^3$ è troppo per file di centomila simboli, e con LL(1) basta un tempo proporzionale a $n$. | $10^{15}$ passi contro $10^5$.
 @ Because $n^3$ is too much for files of a hundred thousand symbols, and with LL(1) a time proportional to $n$ is enough. | $10^{15}$ steps against $10^5$.
 :::
-::: domanda Leggere il lemma ¦ Reading the lemma
+::: domanda Interpretazione del lemma di iterazione ¦ Interpretation of the pumping lemma
 Nel lemma di iterazione i due pezzi $v$ e $y$ si ripetono insieme. Da dove viene la coppia?
 @ In the pumping lemma the two pieces $v$ and $y$ are repeated together. Where does the pair come from?
 (x) Da una variabile che, lungo un ramo dell'albero, ricompare sotto sé stessa. | $A\Rightarrow^*vAy$ si può ripetere quante volte si vuole.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Time flies like an arrow
+::: problema Garden-path sentence
 Read the sentence in the title. Who does what? Time passes as fast as an arrow. Or else: certain insects, the time flies, are fond of an arrow. The words are the same, and no grammar of English can choose for us. A program that translates or answers questions must find **all** the readings, and quickly, even when the grammar is ambiguous and the parser of the [last lesson](unit:grammatiche-e-analizzatori-3) gives up. Is there a method that works for any grammar? And are there structures that no grammar of this kind describes?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three equal quantities
+::: previsione Language $a^nb^nc^n$
 For $a^nb^n$ the rule $S\to aSb\mid\varepsilon$ is enough. For $a^nb^nc^n$, as many $a$ as $b$ as $c$, what do you expect?
 ( ) A similar rule, a little longer.
 ( ) Two rules, one for the $a$ and the $b$ and one for the $b$ and the $c$.
@@ -84,7 +84,7 @@ The stretches are about $\tfrac{n^2}2$ and each is cut in at most $n-1$ ways: ti
 | context-sensitive | $\alpha\to\beta$, $\lvert\beta\rvert\ge\lvert\alpha\rvert$ | tape as long as the word | $a^nb^nc^n$ |
 | unrestricted | $\alpha\to\beta$ | [Turing machine](unit:macchine-di-turing-1) | any computation |
 
-::: approfondimento When two programs read the same text
+::: approfondimento Divergent interpretations of a request
 A request to a website often passes through two programs: a guard that checks it and a server that carries it out. If the two have even slightly different grammars, the same text can mean "harmless" for the first and "delete everything" for the second. Many attacks of the last twenty years are born from this gap: messages that one program cuts at one point and its neighbour at another, data written so as to be read as commands. The defence is the same as in these lessons: a **single** grammar, written down, unambiguous, and a parser that rejects everything outside it, before anyone interprets it.
 :::
 
@@ -100,7 +100,7 @@ If $L$ is context-free there is a number $p$ such that every $w\in L$ at least $
 
 ## Worked examples {#esempi}
 
-::: esempio A machine for a to the n b to the n
+::: esempio Pushdown automaton for $a^nb^n$
 **The states.** $q$, while reading the $a$; $r$, while reading the $b$; $f$, final. At the bottom of the stack a mark $\$$.
 
 **The moves.** In $q$ with $a$: push $A$. In $q$ with $b$ and $A$ on top: pop it, go to $r$. In $r$ with $b$ and $A$ on top: pop it. In $q$ or in $r$ with $\$$ on top, without reading: go to $f$.
@@ -155,21 +155,21 @@ The sentence has two readings, found with the same work needed for a single one.
 
 ## Common mistakes {#errori}
 
-::: errore Using the lemma to prove that a grammar exists
+::: errore Lemma used as a sufficient condition
 The lemma says what happens **if** the language is context-free. Some languages respect it and are outside all the same: to prove that a language is inside we write a grammar.
 :::
 
-::: errore Choosing the division ourselves
+::: errore Division chosen by the prover
 To reach the contradiction we must exclude **every** allowed division $uvxyz$. Dealing with a convenient one leaves the others open.
 :::
 
-::: errore Believing that two stacks are a convenience
+::: errore Power of two stacks underestimated
 With one more stack the machine recognises $a^nb^nc^n$, and much more: two stacks, used as the two halves of a tape, do everything a Turing machine does.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following the stack [base]
+::: esercizio Evolution of the stack [base]
 With the machine of the example write the stack after every symbol of $aabb$, with the top on the left.
 >>> soluzione
 **Going up.** $\$$, then $A\$$, then $AA\$$.
@@ -177,7 +177,7 @@ With the machine of the example write the stack after every symbol of $aabb$, wi
 **Going down.** After the first $b$: $A\$$, state $r$. After the second: $\$$. Without reading we go to $f$: accepted.
 :::
 
-::: esercizio Filling a triangle [base]
+::: esercizio CYK algorithm [base]
 With $S\to AT\mid AB$, $T\to SB$, $A\to a$, $B\to b$, fill the triangle of $aabb$.
 >>> soluzione
 **Stretches of length one.** $A$, $A$, $B$, $B$.
@@ -187,7 +187,7 @@ With $S\to AT\mid AB$, $T\to SB$, $A\to a$, $B\to b$, fill the triangle of $aabb
 **Length three and four.** $aab$: $A$ with $T$ on $ab$ would be needed, which is missing: nothing. $abb$: $S$ on $ab$ and $B$: $T$. At the top $a$ and $abb$: $A$ and $T$ give $S$. Accepted.
 :::
 
-::: esercizio In Chomsky form [medio]
+::: esercizio Chomsky normal form [medio]
 Rewrite $S\to aSa\mid bSb\mid c$ using only rules $A\to BC$ and $A\to a$.
 >>> soluzione
 **The terminals on their own.** $A\to a$, $B\to b$, and $S\to c$ is already fine.
@@ -197,7 +197,7 @@ Rewrite $S\to aSa\mid bSb\mid c$ using only rules $A\to BC$ and $A\to a$.
 **The check.** $aca$: $S\Rightarrow AX\Rightarrow aX\Rightarrow aSA\Rightarrow acA\Rightarrow aca$.
 :::
 
-::: esercizio How many operations in the triangle [medio]
+::: esercizio Cost of the CYK algorithm [medio]
 How many pairs (stretch, cut) does the algorithm look at on a word of $n$ symbols? Calculate them for $n=5$ and compare them with the steps of the program.
 >>> soluzione
 **The sum.** The stretches of length $l$ are $n-l+1$, with $l-1$ cuts: $\sum_{l=2}^{n}(n-l+1)(l-1)$.
@@ -207,7 +207,7 @@ How many pairs (stretch, cut) does the algorithm look at on a word of $n$ symbol
 **For $n=5$.** $\binom63=20$, and with six rules $120$ steps: the number printed by the program.
 :::
 
-::: esercizio A copied word [avanzato]
+::: esercizio Language of repeated words [avanzato]
 Prove that $L=\{ww: w\in\{a,b\}^*\}$ is outside the context-free languages. Hint: look at $a^pb^pa^pb^p$.
 >>> soluzione
 **The word.** If $L$ were context-free, $a^pb^pa^pb^p=uvxyz$ with $\lvert vxy\rvert\le p$. Let us take $k=0$: $uxz$ is left, shorter by at least $1$ and at most $p$ letters.
@@ -221,21 +221,21 @@ Prove that $L=\{ww: w\in\{a,b\}^*\}$ is outside the context-free languages. Hint
 
 ## Did you get it? {#domande}
 
-::: domanda What the stack adds
+::: domanda Capability added by the stack
 A finite automaton with a stack can recognise $a^nb^n$. What does the stack allow it to do?
 ( ) To use infinitely many states. | The states stay finite in number: only the stack grows.
 ( ) To go back and read the word from the beginning. | The word is read only once.
 (x) To remember an arbitrarily large number and use it up once. | One $A$ for every $a$, removed by every $b$.
 :::
 
-::: domanda The price of generality
+::: domanda Generality and speed of parsing
 The triangle algorithm works with every grammar. Why does a compiler usually use an LL(1) parser or the like?
 ( ) Because the triangle goes wrong with ambiguous grammars. | It treats them very well, and counts the trees.
 ( ) Because the triangle uses the Chomsky form, impossible for programming languages. | Every grammar can be rewritten like that.
 (x) Because $n^3$ is too much for files of a hundred thousand symbols, and with LL(1) a time proportional to $n$ is enough. | $10^{15}$ steps against $10^5$.
 :::
 
-::: domanda Reading the lemma
+::: domanda Interpretation of the pumping lemma
 In the pumping lemma the two pieces $v$ and $y$ are repeated together. Where does the pair come from?
 (x) From a variable that, along a branch of the tree, reappears below itself. | $A\Rightarrow^*vAy$ can be repeated as many times as we like.
 ( ) From two equal states of the automaton. | It is the argument for regular languages, where a single piece is repeated.

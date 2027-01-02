@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una sola strada per tutti
+::: problema Commutazione di pacchetto
 Mille persone vogliono parlare, scrivere e guardare film attraverso lo stesso cavo. La vecchia telefonia dava a ciascuno un filo tutto suo per la durata della chiamata, anche nei silenzi. Con mille persone e un cavo solo novecentonovantanove resterebbero fuori. Come può un cavo servire tutti, e come fa ogni parola ad arrivare alla persona giusta?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un byte da solo
+::: previsione Costo delle intestazioni
 Le buste aggiungono in tutto $58$ byte. Un programma spedisce ogni lettera appena la digiti: un byte per volta, ciascuno nelle sue buste. Quale parte della linea trasporta davvero lettere?
 ( ) Circa il $98\%$
 ( ) La metà
@@ -83,7 +83,7 @@ Un messaggio diviso in $k$ pacchetti da $L$ bit attraversa $n$ tratti uguali, ci
 $$T=(n+k-1)\,\frac LR+n\,p.$$
 :::
 
-::: approfondimento Due lettere
+::: approfondimento Primo messaggio su ARPANET
 La sera del 29 ottobre 1969, all'università della California a Los Angeles, uno studente di nome Charley Kline provò a collegarsi a un computer di Stanford, a cinquecento chilometri. Doveva scrivere «login». Al telefono confermarono la «l», poi la «o», e alla «g» il computer lontano si bloccò. Il primo messaggio di quella che sarebbe diventata Internet fu «lo». Un'ora dopo funzionò. L'idea di tagliare i messaggi era stata trovata indipendentemente da Paul Baran, che cercava una rete capace di sopravvivere alla distruzione di molti nodi, e da Donald Davies, nel laboratorio di fisica inglese, che cercava di far usare lo stesso computer a tante persone. Fu Davies a chiamare i pezzi «pacchetti», una parola scelta perché facile da tradurre.
 :::
 
@@ -95,7 +95,7 @@ La sera del 29 ottobre 1969, all'università della California a Los Angeles, uno
 
 ## Esempi svolti {#esempi}
 
-::: esempio Da Milano a New York
+::: esempio Ritardo di trasmissione e di propagazione
 Un cavo di $6500$ km unisce le due città, a $100$ Mbit/s per chi lo usa. Quanto impiega un pacchetto di $1500$ byte? E un file da $10$ MB? Che cosa cambia con una linea dieci volte più veloce?
 
 **Un pacchetto.** Trasmissione: $12\,000/10^8=0{,}12$ ms. Propagazione: $6500/200\,000=32{,}5$ ms. Quasi tutto è distanza.
@@ -105,7 +105,7 @@ Un cavo di $6500$ km unisce le due città, a $100$ Mbit/s per chi lo usa. Quanto
 **Dieci volte più veloce.** Il file scende a $0{,}11$ s, il pacchetto resta a $32{,}5$ ms. La velocità della luce è l'unico limite che nessun contratto migliora.
 :::
 
-::: esempio Dividersi una linea
+::: esempio Condivisione statistica di una linea
 Su una linea da $10$ Mbit/s ogni utente, quando è attivo, chiede $1$ Mbit/s, ed è attivo il $10\%$ del tempo. Con fili riservati se ne servono dieci. Quanti con i pacchetti?
 
 **Con $35$ utenti.** La linea si riempie soltanto se ne sono attivi insieme più di dieci. Con attività indipendenti è una legge binomiale, e la probabilità è circa $0{,}0004$: quattro volte su diecimila.
@@ -152,21 +152,21 @@ La seconda riga mostra a che cosa serve la coda: basta un bit cambiato e la tram
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere velocità e ritardo
+::: errore Velocità confusa con ritardo
 Una linea «veloce» porta molti bit al secondo. Il ritardo dice quanto impiega il primo ad arrivare. Un camion pieno di dischi ha una velocità enorme e un ritardo di giorni; per una telefonata servono pochi bit e un ritardo piccolissimo.
 :::
 
-::: errore Confondere bit e byte al secondo
+::: errore Bit al secondo confusi con byte al secondo
 Le linee si vendono in megabit, i programmi mostrano megabyte. Cento megabit al secondo sono al più dodici megabyte e mezzo, buste comprese.
 :::
 
-::: errore Credere che la rete garantisca la consegna
+::: errore Consegna garantita attribuita alla rete
 Lo strato di rete fa del suo meglio: se un nodo è pieno butta il pacchetto, in silenzio. Chi vuole la certezza la costruisce agli estremi, con conferme e ripetizioni: è il tema della terza lezione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare le trame [base]
+::: esercizio Numero di trame ed efficienza [base]
 Con buste per $58$ byte e al più $1460$ byte di messaggio per trama, quante trame servono per $5000$ byte? Quanti byte passano sul filo? Quale quota è utile?
 >>> soluzione
 **Le trame.** $5000/1460\approx3{,}4$: quattro, l'ultima con $5000-3\cdot1460=620$ byte.
@@ -174,7 +174,7 @@ Con buste per $58$ byte e al più $1460$ byte di messaggio per trama, quante tra
 **Il filo.** $5000+4\cdot58=5232$ byte, e $5000/5232\approx95{,}6\%$.
 :::
 
-::: esercizio Due tempi [base]
+::: esercizio Ritardi di un satellite geostazionario [base]
 Un satellite geostazionario sta a $36\,000$ km, e il segnale viaggia a $300\,000$ km/s. Quanto impiega un pacchetto a salire e scendere? E una domanda con risposta? Una linea più veloce aiuterebbe in una telefonata?
 >>> soluzione
 **Su e giù.** $72\,000/300\,000=0{,}24$ s.
@@ -184,7 +184,7 @@ Un satellite geostazionario sta a $36\,000$ km, e il segnale viaggia a $300\,000
 **La linea.** Una voce occupa poche decine di kilobit al secondo: il ritardo è tutto distanza, e la velocità non lo tocca. I satelliti a $550$ km lo riducono di sessantacinque volte.
 :::
 
-::: esercizio Tagliare quanto basta [medio]
+::: esercizio Dimensione ottimale del pacchetto [medio]
 Un messaggio di $10^6$ bit attraversa $5$ tratti da $10^7$ bit/s, senza ritardi. Quanto dura intero? E in $100$ pezzi? Con $k$ pezzi, ognuno con $400$ bit di buste, scrivi il tempo e trova il $k$ migliore.
 >>> soluzione
 **Intero e in cento.** $5\cdot0{,}1=0{,}5$ s. $(5+99)\cdot0{,}001=0{,}104$ s.
@@ -194,7 +194,7 @@ Un messaggio di $10^6$ bit attraversa $5$ tratti da $10^7$ bit/s, senza ritardi.
 **Il migliore.** Il minimo è dove $400=4\cdot10^6/k^2$, cioè $k=100$. Con pezzi troppo piccoli vincono le buste, con pezzi troppo grandi l'attesa nei nodi.
 :::
 
-::: esercizio Quale busta legge chi [medio]
+::: esercizio Intestazioni lette dai router [medio]
 Un messaggio va dal tuo computer a un server attraverso due router. Quante volte viene rifatta la busta di collegamento? Quante quella di rete e quella di trasporto? Che cosa succede se un router vuole sapere a quale programma è diretto il messaggio?
 >>> soluzione
 **Collegamento.** Tre tratti: tre buste diverse.
@@ -204,7 +204,7 @@ Un messaggio va dal tuo computer a un server attraverso due router. Quante volte
 **Il curioso.** Può aprire una busta che spetta ad altri: lo fanno i filtri di sicurezza e i router di casa. Funziona finché il formato della busta interna resta quello previsto, e per questo rende la rete più rigida.
 :::
 
-::: esercizio Il tratto più lento [avanzato]
+::: esercizio Collo di bottiglia su più tratti [avanzato]
 Un messaggio di $k$ pacchetti attraversa tratti con velocità diverse $R_1,\dots,R_n$, senza ritardi di propagazione. Dimostra che il tempo totale è $\sum_i\tfrac L{R_i}+(k-1)\tfrac L{R_{\min}}$. Che cosa conviene migliorare per un file lungo?
 >>> soluzione
 **Il primo.** Trova sempre la via libera, e impiega $\sum_i\tfrac L{R_i}$.
@@ -218,21 +218,21 @@ Un messaggio di $k$ pacchetti attraversa tratti con velocità diverse $R_1,\dots
 
 ## Hai capito? {#domande}
 
-::: domanda Il compito della porta
+::: domanda Funzione del numero di porta
 Sullo stesso computer girano un server web e uno di posta. Chi decide a quale dei due va un pacchetto in arrivo?
 ( ) L'indirizzo di rete. | È lo stesso per tutti i programmi di quel computer.
 (x) Il numero di porta nella busta di trasporto. | L'indirizzo trova il computer, la porta il programma.
 ( ) L'indirizzo della scheda. | Serve per il passaggio fra due vicini.
 :::
 
-::: domanda Una linea più veloce
+::: domanda Effetto di una velocità maggiore
 Si raddoppia la velocità di una linea fra due città lontane. Che cosa resta uguale?
 ( ) Il numero di pacchetti al secondo. | Raddoppia.
 ( ) Il tempo per spedire un film. | È quasi tutto trasmissione, e si dimezza.
 (x) Il tempo impiegato dal primo bit ad arrivare. | Dipende dalla distanza e dalla velocità del segnale.
 :::
 
-::: domanda A che servono gli strati
+::: domanda Indipendenza fra gli strati
 Una rete sostituisce i cavi con una radio. Quali programmi vanno riscritti?
 ( ) Tutti, perché i dati viaggiano in modo diverso. | Il viaggio è nascosto dagli strati inferiori.
 (x) Nessuno: cambia lo strato di collegamento. | Quelli di sopra continuano a chiedergli lo stesso servizio.

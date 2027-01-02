@@ -169,7 +169,7 @@ Con un malato su cento e sensibilità del $90\%$, quale tasso di falsi positivi 
 **La regola.** Per eventi rari i falsi positivi devono essere rari quanto l'evento stesso.
 :::
 
-::: esercizio Paradosso di Bertrand [medio]
+::: esercizio Paradosso dei cassetti di Bertrand [medio]
 Tre cassetti contengono due monete ciascuno: due d'oro nel primo, due d'argento nel secondo, una d'oro e una d'argento nel terzo. Si apre un cassetto a caso e si estrae una moneta a caso: è d'oro. Quanto è probabile che l'altra moneta dello stesso cassetto sia d'oro?
 >>> soluzione
 **Le monete.** Le tre monete d'oro hanno la stessa probabilità di essere quella estratta: due stanno nel primo cassetto, una nel terzo.

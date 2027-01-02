@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An isolated case, or the rule?
+::: problema Prevalence of undecidable problems
 The [halting problem](unit:indecidibilita-e-riduzioni-1) has no judge. Perhaps it is an oddity, built on purpose with a program that contradicts itself, and all the other problems can be solved. Or perhaps the solvable problems are a few islands in a sea. How can we count how many there are of each, if both are infinite?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many problems have a program
+::: previsione Cardinality of problems and programs
 A problem is a set of natural numbers: those for which the answer is yes. Let us choose one "at random", flipping a coin for every number. What is the probability that some program decides it?
 ( ) About half.
 ( ) Almost certain: programs are infinite in number.
@@ -86,7 +86,7 @@ The last line follows from the theorem of the [two sentries](unit:macchine-di-tu
 A formal theory that speaks of programs, or of integers, and proves only true things leaves **unproved** some true statement.
 :::
 
-::: approfondimento An answer given on the eve
+::: approfondimento Hilbert's programme and Gödel's answer
 On $8$ September $1930$, in Königsberg, David Hilbert concluded a speech with the sentence that would be engraved on his tomb: we must know, we shall know. The day before, in the same city, at a round table, a twenty-four-year-old named Kurt Gödel had announced in a low voice that he had found true and unprovable statements. Almost nobody noticed, except John von Neumann, who took him aside and within a few weeks derived on his own a further consequence, only to discover that Gödel already had it. Six years later Turing showed that the limit lies in computing itself, whatever the theory.
 :::
 
@@ -107,7 +107,7 @@ Which of the two? If $P$ halted, writing its steps one by one would be enough to
 
 ## Worked examples {#esempi}
 
-::: esempio A function that grows too much to be computed
+::: esempio Function uncomputable by growth
 Let us define $f(n)=1+$ the largest number printed by a program at most $n$ characters long, without input, that halts.
 
 **It is well defined.** The programs at most $n$ long are finite in number.
@@ -157,21 +157,21 @@ $D$ is computable, because all the functions of the list always give a result. I
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that the diagonal requires a wrong list
+::: errore Diagonal attributed to an incomplete list
 It holds for **every** list. Adding the missing row produces a new one, with a new missing row.
 :::
 
-::: errore "True and unprovable, hence mysterious"
+::: errore Unprovability understood as mystery
 Unprovable **in that theory**. A theory with more axioms may prove it, and will leave out other sentences. The limit concerns every system, one at a time.
 :::
 
-::: errore Using Gödel for everything
+::: errore Improper extension of Gödel's theorems
 The theorem speaks of formal theories that contain a little arithmetic or programs. On consciousness, politics, love it is silent.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The diagonal of a small table [base]
+::: esercizio Diagonal of a finite table [base]
 The rows are $0110$, $1101$, $0011$, $1010$. Write the row opposite to the diagonal. How many rows different from all four are there?
 >>> soluzione
 **The diagonal.** $0,1,1,0$. The opposite is $1001$.
@@ -179,7 +179,7 @@ The rows are $0110$, $1101$, $0011$, $1010$. Write the row opposite to the diago
 **The others.** The possible rows are $2^4=16$, so $12$ are missing. The diagonal points to one without searching, and works even when the rows are infinite.
 :::
 
-::: esercizio Which signal arrives [base]
+::: esercizio Recognisable and co-recognisable problems [base]
 For each problem say whether "yes" and "no" have a signal: (a) $P$ prints sooner or later the word `hello`; (b) $P$ never reaches its third line; (c) a number $n$ has more than ten divisors.
 >>> soluzione
 **(a)** The yes arrives: we run it and watch. The no is missing.
@@ -189,7 +189,7 @@ For each problem say whether "yes" and "no" have a signal: (a) $P$ prints sooner
 **(c)** Both arrive: we count the divisors and finish.
 :::
 
-::: esercizio Counting the solvable problems [medio]
+::: esercizio Countability of the decidable languages [medio]
 Prove that the decidable languages are infinite and countable, and that the recognisable ones are countable too. What do you conclude about the unrecognisable languages?
 >>> soluzione
 **Infinite.** For every $n$ the language $\{a^n\}$ is decidable, and they are all different.
@@ -199,7 +199,7 @@ Prove that the decidable languages are infinite and countable, and that the reco
 **The others.** The languages in all are as many as the subsets of a countable set, that is uncountably many. Removing a countable quantity leaves uncountably many: almost all are unrecognisable.
 :::
 
-::: esercizio The barber and the adjectives [medio]
+::: esercizio Grelling's paradox [medio]
 An adjective is **autological** if it describes itself ("short" is short) and **heterological** if it does not ("long" is brief). Is the word "heterological" heterological? Recognise the table, the diagonal and the opposite row. Why is no theorem proved here?
 >>> soluzione
 **The table.** Rows: adjectives. Columns: words. A cell says whether the adjective describes the word.
@@ -223,21 +223,21 @@ Let $T=\{\langle P\rangle: P\text{ halts on every input}\}$. Prove that $T$ is u
 
 ## Did you get it? {#domande}
 
-::: domanda Why the green row is missing
+::: domanda Difference of the diagonal row
 How do we prove that the row opposite to the diagonal is different from row number $1000$?
 ( ) By observing that it is written at the bottom. | Its position in the drawing makes no difference.
 ( ) By comparing them in all the columns. | They would be infinite, and one is sufficient.
 (x) By looking at column $1000$, where the two rows are opposite by construction. | One place is enough, chosen in advance for every row.
 :::
 
-::: domanda Recognisable and undecidable
+::: domanda Missing signal in the halting problem
 What is missing from the halting problem, which is recognisable and undecidable?
 ( ) A signal when the answer is yes. | There is one: the program halts, and we see it.
 ( ) A precise definition. | The definition is there, and it is what makes the proof possible.
 (x) A signal when the answer is no. | "Runs for ever" is never seen to happen.
 :::
 
-::: domanda Gödel's theorem
+::: domanda Incompleteness from the halting problem
 How is incompleteness obtained from the halting problem?
 ( ) Some statements are neither true nor false. | A program halts or it does not: one of the two sentences is true.
 ( ) Proofs are too long to be written. | Their length is finite, and in theory this is enough.

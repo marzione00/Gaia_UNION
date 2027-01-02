@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A billion additions
+::: problema Cost of a growing list
 A list in Python grows by one element at a time with `append`. Memory comes in blocks: when the block is full a larger one must be taken and **everything copied**. With a million elements, a single addition can cost a million copies. And yet the manuals say that `append` has constant cost. Who is right?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many copies in all
+::: previsione Total number of copies
 A list starts with one place and **doubles** every time it is full. Adding $1025$ elements, how many copies are made in all?
 ( ) About half a million.
 ( ) About $10\,000$.
@@ -76,7 +76,7 @@ A structure has **amortised cost** at most $c$ if every sequence of $m$ operatio
 
 Now the initial problem has an answer: `append` costs $\Theta(n)$ in the worst case, and amortised $O(1)$. Whoever writes a million lines in a file can rely on the second; whoever controls the brakes of a car must look at the first.
 
-::: approfondimento A letter that changed trade
+::: approfondimento Origin of big O notation
 The $O$ was born in $1894$ in a book on number theory by Paul Bachmann, to say how large an error can be, and was made popular by Edmund Landau. For eighty years it stayed with the mathematicians. When computer scientists took it, they began to use it for everything, even to say "at least". In $1976$ Donald Knuth, tired of the confusion, wrote a short letter to a journal with a playful title, in which he proposed $\Omega$ for limits from below and $\Theta$ for exact ones. He had searched old texts for whoever had already used those symbols, and had asked the opinion of many colleagues by post. The proposal concluded that, failing objections, journals should adopt it. So it went, and in conversation $O$ goes on being used even where $\Theta$ is meant.
 :::
 
@@ -90,7 +90,7 @@ The $O$ was born in $1894$ in a book on number theory by Paul Bachmann, to say h
 
 ## Worked examples {#esempi}
 
-::: esempio Finding the constants
+::: esempio Proof with the constants
 Prove from the definition that $3n^2+50n+7=\Theta(n^2)$.
 
 **The floor.** $3n^2+50n+7\ge3n^2$ for every $n\ge1$: $c_1=3$.
@@ -100,7 +100,7 @@ Prove from the definition that $3n^2+50n+7=\Theta(n^2)$.
 **A narrower band.** $c_2=4$ requires $50n+7\le n^2$, true from $n_0=51$. A lower ceiling, a more distant $n_0$. For the definition finding one is enough.
 :::
 
-::: esempio A binary counter
+::: esempio Amortised cost of a binary counter
 A counter of $k$ bits starts from zero and increases by one $m$ times. An increase can change up to $k$ bits. How many does it change on average?
 
 **Column by column.** Bit $0$ changes every time, bit $1$ once in two, bit $j$ once every $2^j$.
@@ -153,21 +153,21 @@ Widening by an eighth costs more copies than doubling, and the average stops all
 
 ## Common mistakes {#errori}
 
-::: errore Saying "O" and meaning "exactly"
+::: errore Upper bound used as an exact estimate
 "This method is $O(n^3)$, that one is $O(n^2)$, so the second is faster": the first could cost $n$, and the sentence would be true. To compare we need $\Theta$, or a limit from below on the first.
 :::
 
-::: errore Tying O to the worst case
+::: errore Big O tied to the worst case
 $O$ and $\Omega$ are relations between functions. The worst case, the average and the best are three functions, and of each all three letters can be said.
 :::
 
-::: errore Forgetting the factor when it matters
+::: errore Constant neglected when it matters
 Two $\Theta(n)$ methods can differ by a thousand times. The notation serves to choose between different growths; for equal growth we measure.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio True or false [base]
+::: esercizio Check of four relations [base]
 Decide: (a) $5n+3=O(n^2)$; (b) $n^2=O(5n+3)$; (c) $\log_2n=\Theta(\log_{10}n)$; (d) $2^{n+1}=O(2^n)$; (e) $2^{2n}=O(2^n)$.
 >>> soluzione
 **True.** (a), (c) with factor $\log_210\approx3.32$, (d) with factor $2$.
@@ -175,7 +175,7 @@ Decide: (a) $5n+3=O(n^2)$; (b) $n^2=O(5n+3)$; (c) $\log_2n=\Theta(\log_{10}n)$; 
 **False.** (b): $\tfrac{n^2}{5n+3}$ grows without limit. (e): $\tfrac{2^{2n}}{2^n}=2^n$, no constant contains it.
 :::
 
-::: esercizio Simplifying [base]
+::: esercizio Simplification with Theta [base]
 Write with $\Theta$, in the simplest way: $7n\log_2n+n^2$; $\tfrac{n(n-1)}2$; $3\sqrt n+\log_2n$; $\log_2(n^5)$; $n+n\,(1+\tfrac12+\dots+\tfrac1n)$.
 >>> soluzione
 **The first.** $\Theta(n^2)$; $\Theta(n^2)$; $\Theta(\sqrt n)$.
@@ -183,7 +183,7 @@ Write with $\Theta$, in the simplest way: $7n\log_2n+n^2$; $\tfrac{n(n-1)}2$; $3
 **The others.** $5\log_2n=\Theta(\log n)$; the harmonic sum is $\Theta(\log n)$, hence $\Theta(n\log n)$.
 :::
 
-::: esercizio The growth factor [medio]
+::: esercizio Cost for a generic growth factor [medio]
 A list widens each time by a factor $\varphi>1$. Show that the copies per addition are at most about $\tfrac{\varphi}{\varphi-1}$ right after a copy. How much is it for $\varphi=2$, $1.5$, $1.125$? How much memory stays empty, at most?
 >>> soluzione
 **The sum.** The copies are $m+\tfrac m\varphi+\tfrac m{\varphi^2}+\dots\le m\,\tfrac1{1-1/\varphi}=m\,\tfrac\varphi{\varphi-1}$, where $m$ are the elements of the last copy.
@@ -193,7 +193,7 @@ A list widens each time by a factor $\varphi>1$. Show that the copies per additi
 **The space.** Just widened, the list uses $\tfrac1\varphi$ of the places: the fraction $1-\tfrac1\varphi$ stays empty, that is $50\%$, $33\%$, $11\%$. Fewer copies or less waste: one chooses.
 :::
 
-::: esercizio Removing without dancing [medio]
+::: esercizio Thrashing in resizing [medio]
 A list doubles when it is full and is halved as soon as it is half full. Find a sequence of additions and removals that costs $\Theta(n)$ **every** time. Why does halving when it is a quarter full solve it?
 >>> soluzione
 **The sequence.** With $n=2^k$ full places, add one: it doubles, $n$ copies. Remove one: it is half full, it is halved, $n$ copies. Add, remove, and so on.
@@ -203,7 +203,7 @@ A list doubles when it is full and is halved as soon as it is half full. Find a 
 **The cost.** Every change is preceded by at least $\tfrac n4$ operations and copies at most $n$ elements: four coins per operation are enough. Amortised $O(1)$.
 :::
 
-::: esercizio Two incomparable growths [avanzato]
+::: esercizio Incomparable functions [avanzato]
 Find two increasing positive functions $f,g$ for which $f=O(g)$ and $g=O(f)$ are both false. Then prove that $\log_2n!=\Theta(n\log n)$ without Stirling's formula.
 >>> soluzione
 **Two staggered staircases.** Build two staircases that in turn stay still while the other explodes. $f$ is constant on the odd-numbered intervals and $g$ on the even-numbered ones; when it moves, each rises to $n$ times the value of the other. For example $f(n)=k!$ with $k$ the largest even number $\le n$, $g(n)=k!$ with $k$ the largest odd number $\le n$.
@@ -215,21 +215,21 @@ Find two increasing positive functions $f,g$ for which $f=O(g)$ and $g=O(f)$ are
 
 ## Did you get it? {#domande}
 
-::: domanda What O says
+::: domanda Interpretation of an upper bound
 An algorithm has cost $O(n^2)$ in the worst case. Which sentence is guaranteed?
 ( ) Doubling $n$ the time quadruples. | It could grow less: $O$ is a ceiling.
 ( ) On some input it makes at least $n^2$ operations. | It would be a statement with $\Omega$.
 (x) For $n$ large enough no input costs more than $c\,n^2$. | With a certain constant $c$, the same for all.
 :::
 
-::: domanda Average and amortised
+::: domanda Average cost and amortised cost
 How does amortised cost differ from average cost on random data?
 (x) It holds for every sequence of operations, without hypotheses about chance. | It is a guaranteed total, divided by the number of operations.
 ( ) It ensures that every operation is fast. | A single operation can cost a great deal.
 ( ) It is always smaller. | The two quantities answer different questions.
 :::
 
-::: domanda A base that matters
+::: domanda Change of base and growth
 Which change of base changes the growth?
 ( ) From $\log_2n$ to $\log_{10}n$. | They differ by the factor $3.32$.
 ( ) From $n\log_2n$ to $n\ln n$. | Here too there is only a factor.

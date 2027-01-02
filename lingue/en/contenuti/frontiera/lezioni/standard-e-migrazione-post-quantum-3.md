@@ -115,7 +115,7 @@ A tree of height $h$ serves $2^h$ signatures, has a public key of a single finge
 
 The letters `s` and `f` denote the short variant and the fast one. For everyday use one chooses ML-DSA. SLH-DSA is the reserve, and the natural choice for what must last.
 
-::: approfondimento A napkin in Berkeley
+::: approfondimento Origin of the Lamport signature
 Lamport has recounted that around $1975$, in a coffee house in Berkeley, Whitfield Diffie described to him an open problem: finding a digital signature. Lamport answered at once, writing the solution on a napkin. Diffie judged it impractical, because every key served only once and took a lot of room. It was true, and for thirty years RSA won, being more compact. Today the napkin idea is the standard chosen by those who want to sleep soundly: its only assumption is that fingerprints cannot be inverted, and without that all the other signatures would collapse anyway.
 :::
 
@@ -214,7 +214,7 @@ After two signatures the forger knows, for every chain, the earlier of the two p
 A system with a counter is backed up, signs ten more times, breaks down and is restored from the backup. The counter has gone back, and the next ten signatures will reuse keys already spent. This is why the standard forbids exporting those keys from the devices that hold them.
 :::
 
-::: errore Encryption with a signature
+::: errore Signature used to encrypt
 A hash function is enough for signing, and there is a known argument by which alone it is insufficient for exchanging keys with someone never met. For that task an extra structure is needed, such as [lattices](unit:crittografia-su-reticoli-4).
 :::
 
@@ -236,7 +236,7 @@ How many signatures does a tree of height $10$ offer? By how many bytes does it 
 **The second.** More than a billion signatures, $960$ bytes. The path grows like the logarithm; the construction grows with the number of leaves.
 :::
 
-::: esercizio Fatal reuse [medio]
+::: esercizio Reuse of a one-time key [medio]
 In base $8$ Bruno signs with the same chains $6\,1\,4$ and $2\,5\,4$, check included. Which points does the forger know? Show that he can sign $2\,1\,4$.
 >>> soluzione
 **The checks.** $6\,1\,4$ has sum $10$, that is $1\,2$. $2\,5\,4$ has sum $5+2+3=10$, again $1\,2$.
@@ -266,7 +266,7 @@ To avoid the counter the leaf is chosen by lot among $2^h$. With $h=20$, what is
 
 ## Did you get it? {#domande}
 
-::: domanda Task of the check digits
+::: domanda Function of the check digits
 What do the check digits prevent?
 (x) Increasing the digits of the message by computing fingerprints forwards. | Raising a digit lowers a check one.
 ( ) Transmission errors in the signature. | The verification already reveals them.

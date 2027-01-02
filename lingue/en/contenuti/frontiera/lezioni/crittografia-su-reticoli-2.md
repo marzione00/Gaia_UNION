@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Equations true up to one
+::: problema Equations with errors of one unit
 Two secret numbers, $x$ and $y$, between $0$ and $16$. Three relations are known, computed as on a dial of $17$ hours, and each may be wrong by one unit more or less:
 
 $$12x+5y\approx2,\qquad14x+10y\approx3,\qquad13x+y\approx8\pmod{17}.$$
@@ -101,7 +101,7 @@ The table $A$ is a bad basis of that lattice, chosen by lot. Whoever publishes $
 Whoever could solve learning with errors on specimens chosen by lot, with errors wide enough relative to $\sqrt n$, could find almost minimal vectors in **any** lattice of dimension $n$.
 :::
 
-::: approfondimento A quantum proof for a defence against the quantum
+::: approfondimento Regev's quantum reduction
 Regev's theorem has a curious detail: its proof uses a quantum computer. It says that **if** someone could solve equations with errors, then a quantum machine, calling that solution to its aid, would solve the worst lattices. The machine stays on paper, and appears inside the reasoning, like an imaginary number in a computation that ends with a real number. The instrument most feared by yesterday's ciphers serves to give confidence to today's. The work received the Gödel prize in $2018$.
 :::
 
@@ -115,7 +115,7 @@ Regev's theorem has a curious detail: its proof uses a quantum computer. It says
 
 ## Worked examples {#esempi}
 
-::: esempio The three initial equations
+::: esempio Initial system of three equations
 The secret is $(5,12)$. Check the three equations, and solve the first two as if they were exact.
 
 **The discrepancies.** $12\cdot5+5\cdot12=120\equiv1$, written $2$: error $+1$. $14\cdot5+10\cdot12=190\equiv3$: error $0$. $13\cdot5+12=77\equiv9$, written $8$: error $-1$.
@@ -264,7 +264,7 @@ Eight hundred equations determine a single secret of $512$ components. What is c
 (x) The information is all there, and the protection lies in the cost of the computation. | It is the difference from the one-time pad.
 :::
 
-::: domanda Sense of Regev's reduction
+::: domanda Meaning of Regev's reduction
 What does the theorem on the worst case guarantee?
 ( ) A quantum machine is needed to encrypt. | It appears only in the proof.
 (x) Choosing specimens by lot gives problems as hard as the worst lattices. | There are no weak keys due to bad luck.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un semaforo a chiamata ¦ A traffic light on request
+::: problema Semaforo pedonale a chiamata ¦ Push-button pedestrian light
 Davanti a una scuola le auto hanno il verde. Quando qualcuno preme il pulsante viene il giallo, poi il rosso con il via ai pedoni, poi di nuovo il verde. Con quante memorie e quante porte si costruisce? E che cosa succede se un disturbo elettrico porta le memorie in una combinazione che nessuno aveva previsto?
 @ In front of a school the cars have the green light. When somebody presses the button yellow comes, then red with the go for pedestrians, then green again. With how many flip-flops and how many gates is it built? And what happens if an electrical disturbance takes the flip-flops into a combination that nobody had foreseen?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A player can wait for their turn. The circuit moves at every tick, even when the move is "stay where you are".
 
 # esperimento
-::: previsione Un contatore che si ferma ¦ A counter that stops
+::: previsione Contatore con abilitazione ¦ Counter with enable
 Un contatore a tre memorie avanza di uno a ogni colpo quando l'ingresso `on` è acceso, e resta fermo quando è spento. Parte da $0$ e riceve $1,1,0,1,1,1,1,1,1$. Quale numero mostra dopo questi nove colpi?
 @ A counter with three flip-flops moves on by one at every tick when the input `on` is on, and stays still when it is off. It starts from $0$ and receives $1,1,0,1,1,1,1,1,1$. Which number does it show after these nine ticks?
 ( ) $9$, uno per colpo.
@@ -96,7 +96,7 @@ Dentro, i quattro risultati si calcolano tutti insieme e una scelta a quattro in
 @ Inside, the four results are all calculated together and a four-input selector, controlled by $o$, lets one through. It looks like a waste, and it saves time: nobody has to wait to know which will be needed.
 Mettendo insieme un registro, un'unità di calcolo e una memoria che contiene i codici $o$, si ottiene una macchina che esegue un elenco di operazioni. Un contatore dice a quale riga si è arrivati. Quell'elenco è un **programma**.
 @ Putting together a register, an arithmetic unit and a memory containing the codes $o$, we obtain a machine that carries out a list of operations. A counter says which row has been reached. That list is a **program**.
-::: approfondimento Da duemilatrecento a cento miliardi ¦ From two thousand three hundred to a hundred billion
+::: approfondimento Evoluzione dei processori integrati ¦ Evolution of integrated processors
 Nel 1971 la Intel mise in vendita il 4004, un processore intero su un solo pezzo di silicio, con circa $2300$ transistor e numeri di quattro bit. Sei anni prima Gordon Moore, che della Intel sarebbe stato fra i fondatori, aveva osservato che il numero di componenti per circuito raddoppiava ogni anno; nel 1975 corresse la previsione a ogni due. In mezzo secolo i raddoppi sono stati circa venticinque, e $2300\cdot2^{25}\approx7{,}7\cdot10^{10}$: i circuiti più grandi di oggi passano i cento miliardi. La «legge» di Moore è un'osservazione economica, diventata un obiettivo comune dell'industria. Dal 2005 circa la frequenza degli orologi ha quasi smesso di crescere, perché il calore era troppo, e i transistor in più servono a mettere più processori sullo stesso pezzo.
 @ In 1971 Intel put on sale the 4004, a whole processor on a single piece of silicon, with about $2300$ transistors and four-bit numbers. Six years earlier Gordon Moore, who was to be among the founders of Intel, had observed that the number of components per circuit was doubling every year; in 1975 he corrected the forecast to every two. In half a century the doublings have been about twenty-five, and $2300\cdot2^{25}\approx7.7\cdot10^{10}$: the largest circuits of today exceed a hundred billion. Moore's "law" is an economic observation, which became a common goal of the industry. Since about 2005 clock frequency has almost stopped growing, because the heat was too much, and the extra transistors serve to put more processors on the same piece.
 :::
@@ -108,7 +108,7 @@ Nel 1971 la Intel mise in vendita il 4004, un processore intero su un solo pezzo
 @ **Without inputs we end in a loop.** A machine with $n$ flip-flops and without inputs goes through the states $q_0,q_1,q_2,\dots$ Among the first $2^n+1$ two are equal, by the pigeonhole principle. From there on history repeats identically, because the state decides everything that follows. Hence every closed circuit is sooner or later periodic, with period at most $2^n$. $\square$
 
 # esempi
-::: esempio Il semaforo davanti alla scuola ¦ The traffic light in front of the school
+::: esempio Sintesi del controllo di un semaforo ¦ Synthesis of a traffic-light controller
 Costruisci il circuito del problema, con il pulsante $p$ come ingresso.
 @ Build the circuit of the problem, with the button $p$ as input.
 **Gli stati.** Verde $00$, giallo $01$, rosso $10$: tre stati, due memorie $q_1q_0$.
@@ -120,7 +120,7 @@ Costruisci il circuito del problema, con il pulsante $p$ come ingresso.
 **La combinazione avanzata.** Da $11$ le formule danno $d_1=1$, $d_0=0$: rosso, poi verde. Un disturbo si ripara da solo in due colpi, passando per il rosso.
 @ **The leftover combination.** From $11$ the formulas give $d_1=1$, $d_0=0$: red, then green. A disturbance repairs itself in two ticks, going through red.
 :::
-::: esempio Una memoria da mille byte ¦ A memory of a thousand bytes
+::: esempio Organizzazione di una memoria da $1024$ byte ¦ Organisation of a $1024$-byte memory
 Una memoria conserva $1024$ byte. Quanti fili di indirizzo ha? Quante uscite ha il decodificatore? Come si riducono?
 @ A memory holds $1024$ bytes. How many address wires does it have? How many outputs does the decoder have? How are they reduced?
 **In colonna.** $1024=2^{10}$: dieci fili di indirizzo, un decodificatore con $1024$ uscite, $8$ celle per riga.
@@ -163,21 +163,21 @@ Il primo giro parte dal verde, aspetta il pulsante e fa il giro. Nella seconda p
 @ The first run starts from green, waits for the button and goes round. In the second part the meaning of every line is all in the two bits of the code: changing the list the same machine calculates something else. It is the idea from which the station [From the program to the instructions](unit:istruzioni-e-assembly-1) begins.
 
 # errori
-::: errore Confondere stato e uscita ¦ Confusing state and output
+::: errore Stato confuso con uscita ¦ State confused with output
 Due stati possono accendere le stesse lampade e avere futuri diversi: il rosso «appena scattato» e il rosso «che sta per finire». Lo stato è ciò che serve a decidere il seguito, e un'uscita uguale può nasconderne molti.
 @ Two states can light the same lamps and have different futures: the red that has "just come on" and the red that is "about to end". The state is what is needed to decide what follows, and an equal output can hide many of them.
 :::
-::: errore Lasciare al caso le combinazioni avanzate ¦ Leaving the leftover combinations to chance
+::: errore Codici di stato non utilizzati ¦ Unused state codes
 Con cinque stati e tre memorie avanzano tre combinazioni. Se due di loro si rimandano a vicenda, un disturbo può intrappolare il circuito per sempre. Il controllo richiede pochi minuti, e va fatto prima di costruire.
 @ With five states and three flip-flops three combinations are left over. If two of them send to each other, a disturbance can trap the circuit for ever. The check takes a few minutes, and must be made before building.
 :::
-::: errore Leggere un pulsante così com'è ¦ Reading a button as it is
+::: errore Rimbalzo dei contatti ¦ Contact bounce
 Il contatto di un pulsante rimbalza per qualche millesimo di secondo, e un contatore veloce conta decine di pressioni. Inoltre il segnale arriva senza rispetto per l'orologio. Lo si fa passare per due memorie, poi si accetta il valore soltanto se resta uguale per qualche millesimo.
 @ The contact of a button bounces for a few thousandths of a second, and a fast counter counts dozens of presses. Moreover the signal arrives without respect for the clock. It is passed through two flip-flops, then the value is accepted only if it stays the same for a few thousandths.
 :::
 
 # esercizi
-::: esercizio Quante memorie ¦ How many flip-flops [base]
+::: esercizio Numero di memorie per gli stati ¦ Number of memory elements for the states [base]
 Quante memorie servono per una macchina con $5$ stati? E per un contatore che arriva a $59$? Quante combinazioni avanzano in ciascun caso?
 @ How many flip-flops are needed for a machine with $5$ states? And for a counter that reaches $59$? How many combinations are left over in each case?
 >>> soluzione
@@ -187,7 +187,7 @@ Quante memorie servono per una macchina con $5$ stati? E per un contatore che ar
 **Fino a $59$.** I valori sono $60$, e $2^5<60\le2^6$: sei memorie, quattro in più.
 @ **Up to $59$.** The values are $60$, and $2^5<60\le2^6$: six flip-flops, four extra.
 :::
-::: esercizio Eseguire una tavola ¦ Executing a table [base]
+::: esercizio Esecuzione di una tavola degli stati ¦ Execution of a state table [base]
 Il semaforo dell'esempio parte dal verde e riceve $p=1,1,1,1,1,1$. Quali colori si susseguono? Quanto dura al minimo il verde fra due chiamate?
 @ The traffic light of the example starts from green and receives $p=1,1,1,1,1,1$. Which colours follow one another? How long does green last at least between two calls?
 >>> soluzione
@@ -197,7 +197,7 @@ Il semaforo dell'esempio parte dal verde e riceve $p=1,1,1,1,1,1$. Quali colori 
 **Il verde.** Un colpo solo: con il pulsante bloccato le auto passerebbero pochissimo. In un semaforo vero il verde ha una durata minima, e servono altri stati per contarla.
 @ **The green.** One tick only: with the button stuck the cars would hardly pass. In a real traffic light green has a minimum duration, and more states are needed to count it.
 :::
-::: esercizio Riconoscere una successione ¦ Recognising a sequence [medio]
+::: esercizio Riconoscitore di una sequenza ¦ Sequence recogniser [medio]
 Una macchina riceve un bit per colpo e accende l'uscita quando gli ultimi tre sono stati $1,1,0$. Trova gli stati e la tavola.
 @ A machine receives one bit per tick and lights its output when the last three were $1,1,0$. Find the states and the table.
 >>> soluzione
@@ -210,7 +210,7 @@ Una macchina riceve un bit per colpo e accende l'uscita quando gli ultimi tre so
 **Una prova.** $1,1,1,0,1,1,0$: gli stati sono $A,B,B,T,A,B,T$. Due ritrovamenti, corretti.
 @ **A test.** $1,1,1,0,1,1,0$: the states are $A,B,B,T,A,B,T$. Two findings, correct.
 :::
-::: esercizio Contare fino a sei ¦ Counting up to six [medio]
+::: esercizio Contatore modulo sei ¦ Modulo-six counter [medio]
 Un contatore a tre cifre $q_2q_1q_0$ deve fare $0,1,2,3,4,5$ e tornare a $0$. Trova la formula che riconosce l'ultimo valore, e di' come usarla per ricominciare. Che cosa accade se all'accensione il contatore si trova in $6$ o in $7$?
 @ A three-digit counter $q_2q_1q_0$ must go $0,1,2,3,4,5$ and return to $0$. Find the formula that recognises the last value, and say how to use it to start again. What happens if at power-on the counter is in $6$ or in $7$?
 >>> soluzione
@@ -223,7 +223,7 @@ Un contatore a tre cifre $q_2q_1q_0$ deve fare $0,1,2,3,4,5$ e tornare a $0$. Tr
 **Le combinazioni avanzate.** Da $6=110$ si ha $f=0$ e si passa a $7$. Da $7=111$ si ha $f=1$ e si torna a $0$. In due colpi al più il contatore rientra nel giro.
 @ **The leftover combinations.** From $6=110$ we have $f=0$ and go to $7$. From $7=111$ we have $f=1$ and return to $0$. In two ticks at most the counter comes back into the loop.
 :::
-::: esercizio Che cosa una macchina non può contare ¦ What a machine cannot count [avanzato]
+::: esercizio Limite di una macchina a stati finiti ¦ Limit of a finite-state machine [avanzato]
 Una macchina con $n$ memorie legge parentesi aperte e chiuse, una per colpo, e alla fine deve accendere l'uscita se sono bilanciate. Dimostra che sbaglia su qualche ingresso, per quanto grande sia $n$. Perché allora un computer vero controlla le parentesi di un programma senza difficoltà?
 @ A machine with $n$ flip-flops reads open and closed brackets, one per tick, and at the end must light its output if they are balanced. Prove that it goes wrong on some input, however large $n$ is. Why then does a real computer check the brackets of a program without difficulty?
 >>> soluzione
@@ -238,7 +238,7 @@ Una macchina con $n$ memorie legge parentesi aperte e chiuse, una per colpo, e a
 :::
 
 # domande
-::: domanda Che cos'è uno stato ¦ What a state is
+::: domanda Stati di un distributore automatico ¦ States of a vending machine
 Un distributore vende bibite da un euro e accetta monete da $20$ e $50$ centesimi. Che cosa deve contenere il suo stato?
 @ A vending machine sells drinks for one euro and accepts $20$ and $50$ cent coins. What must its state contain?
 ( ) Il numero di monete. | Due da $20$ e due da $50$ si confonderebbero.
@@ -248,7 +248,7 @@ Un distributore vende bibite da un euro e accetta monete da $20$ e $50$ centesim
 (x) La somma inserita finora. | Basta a decidere il seguito, comunque ci si sia arrivati.
 @ The amount inserted so far. | It is enough to decide what follows, however it was reached.
 :::
-::: domanda A che cosa serve il codice ¦ What the code is for
+::: domanda Selezione dell'operazione ¦ Operation selection
 In un'unità di calcolo il codice dell'operazione arriva a una scelta. Che cosa fa la scelta?
 @ In an arithmetic unit the operation code goes to a selector. What does the selector do?
 (x) Lascia passare uno dei risultati già calcolati. | I bit del codice sono i suoi comandi.
@@ -258,7 +258,7 @@ In un'unità di calcolo il codice dell'operazione arriva a una scelta. Che cosa 
 ( ) Accende i circuiti dell'operazione voluta e spegne gli altri. | Nel disegno semplice tutti calcolano sempre.
 @ It switches on the circuits of the wanted operation and off the others. | In the simple design they all calculate all the time.
 :::
-::: domanda Una memoria più grande ¦ A larger memory
+::: domanda Capacità e fili di indirizzo ¦ Capacity and address lines
 A una memoria si aggiunge un filo di indirizzo. Che cosa cambia?
 @ One address wire is added to a memory. What changes?
 ( ) Si aggiunge una riga. | Ogni indirizzo di prima ne genera due.

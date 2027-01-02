@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Earning by going round in a circle
+::: problema Currency arbitrage
 One euro is exchanged for $1.10$ dollars, one dollar for $150$ yen, one yen for $0.0061$ euros. Multiplying, $1.10\cdot150\cdot0.0061=1.0065$: whoever goes round comes back with more money than before. With three currencies it is seen at a glance. The currencies are over a hundred, the exchange rates thousands, and the possible rounds more than the stars of the galaxy. How does one find, in an instant, a round that gains?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many rounds of corrections
+::: previsione Number of Bellman-Ford passes
 A graph has $6$ nodes and no cycle of negative weight. Looking at **all** the edges at every round, after how many rounds are the distances certainly right, in the worst case?
 ( ) $1$.
 ( ) $3$.
@@ -76,7 +76,7 @@ $$\parte{f}{\max_{\text{flows}}|f|}\;=\;\parte{t}{\min_{\text{cuts}}\;\sum_{u\in
 At the third step the flow is worth $9$ and no forward path has room. Which edge is travelled backwards? At the end, which edges form the bottleneck?
 :::
 
-::: approfondimento The railway and the secret
+::: approfondimento Harris and Ross on the Soviet railway network
 In $1955$ two American researchers, Harris and the general Ross, wrote a secret report on the Soviet railway network towards Eastern Europe: forty-four nodes, a hundred and five stretches, each with the tons it could carry. They wanted to know how much could pass at most, and above all which stretches to hit to stop everything at the lowest cost. They found a bottleneck of $163\,000$ tons a day. Lester Ford and Delbert Fulkerson worked in the same institute, and from that problem they drew the theorem: the maximum quantity and the minimum bottleneck are the same number. The report was made public in $1999$. Today the theorem is used for transport, to assign shifts, to separate a figure from the background in a photograph, and to decide which team is already out of a championship.
 :::
 
@@ -90,7 +90,7 @@ In $1955$ two American researchers, Harris and the general Ross, wrote a secret 
 
 ## Worked examples {#esempi}
 
-::: esempio How long a construction takes
+::: esempio Critical path of a project
 Jobs in days: foundations $A$ $4$; walls $B$ $6$, after $A$; plumbing $C$ $3$, after $B$; roof $D$ $5$, after $B$; finishing $E$ $2$, after $C$ and $D$. How soon do we finish, working in parallel? Which jobs cannot be late?
 
 **A topological order.** $A,B,C,D,E$.
@@ -100,7 +100,7 @@ Jobs in days: foundations $A$ $4$; walls $B$ $6$, after $A$; plumbing $C$ $3$, a
 **The critical jobs.** $A,B,D,E$ form the longest road: a day lost there is a day lost overall. $C$ may be late by $2$.
 :::
 
-::: esempio Assigning the shifts
+::: esempio Shift assignment as a flow
 Anna can do Monday or Tuesday, Bruno Monday, Carla Monday. Every day needs only one person. How many shifts are covered?
 
 **The network.** From $s$ an edge of $1$ to every person; edges of $1$ from the people to the possible days; from every day an edge of $1$ to $t$.
@@ -181,21 +181,21 @@ Lowering the yen rate by one ten-thousandth the round disappears. In real market
 
 ## Common mistakes {#errori}
 
-::: errore Adding a constant to remove negative weights
+::: errore Constant added to the weights
 Adding $10$ to every edge penalises roads with many edges: a road with three edges pays $30$, one with a single edge $10$. The shortest path changes, and Dijkstra answers another question.
 :::
 
-::: errore Filling the pipes and stopping
+::: errore Flow without return edges
 If only forward paths are looked for one can get stuck below the maximum: in the network of the laboratory at $9$. The possibility of **going back** is what makes the method right.
 :::
 
-::: errore Looking for the longest road by changing the signs
+::: errore Longest path with changed signs
 It works in graphs without cycles. With cycles, changing sign, the positive ones become negative and the minimum stops existing. Finding the longest path without repeating nodes is one of the hard problems.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Exams in order [base]
+::: esercizio Topological ordering of exams [base]
 Analysis before Physics; Algebra before Physics and Statistics; Physics before Mechanics; Statistics before Data. Write a valid order. What happens if we add "Mechanics before Algebra"?
 >>> soluzione
 **An order.** Analysis, Algebra, Physics, Statistics, Mechanics, Data. There are others.
@@ -203,7 +203,7 @@ Analysis before Physics; Algebra before Physics and Statistics; Physics before M
 **With the extra constraint.** Algebra, Physics, Mechanics, Algebra: a cycle. After Analysis no exam is without pending precedences, and the algorithm stops saying that an order is missing.
 :::
 
-::: esercizio Correcting the signs [base]
+::: esercizio Execution of the Bellman-Ford algorithm [base]
 Arcs, looked at in this order: $B\to C$ weight $-2$, $A\to B$ weight $4$, $A\to C$ weight $3$. Write the distances from $A$ after every round. How many rounds are needed? And looking at $A\to B$ first?
 >>> soluzione
 **First round.** $B\to C$ is still useless, because $B$ is worth $\infty$; $B=4$; $C=3$.
@@ -213,7 +213,7 @@ Arcs, looked at in this order: $B\to C$ weight $-2$, $A\to B$ weight $4$, $A\to 
 **With the other order.** $A\to B$, $B\to C$, $A\to C$ is a topological order: $B=4$, $C=2$, and $3$ does not improve. One round is enough.
 :::
 
-::: esercizio An aqueduct [medio]
+::: esercizio Maximum flow of an aqueduct [medio]
 Capacities: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$. Find a maximum flow and a cut that proves it. Which pipe is it worth widening?
 >>> soluzione
 **The flow.** $4$ through $S,A,T$; $5$ through $S,B,T$; $1$ through $S,A,B,T$: total $10$.
@@ -223,7 +223,7 @@ Capacities: $S\to A$ $7$, $S\to B$ $5$, $A\to B$ $3$, $A\to T$ $4$, $B\to T$ $6$
 **What to widen.** One of those of the cut. At most $12$ leave $S$, so we can get to $12$: widening $B\to T$ to $8$ another $2$ pass, from $A$ to $B$. Widening $S\to A$ alone is useless.
 :::
 
-::: esercizio Roads that do not touch [medio]
+::: esercizio Disjoint paths in a network [medio]
 In a computer network we want as many roads as possible from $s$ to $t$, with no two using the same link. How are they found with a flow? What does the cut theorem then say?
 >>> soluzione
 **The capacities.** All equal to $1$. With integer capacities the algorithm gives an integer flow: every edge is used or free.
@@ -233,7 +233,7 @@ In a computer network we want as many roads as possible from $s$ to $t$, with no
 **The theorem.** The maximum number of separate roads equals the minimum number of links to break to isolate $t$ from $s$. It is a result by Karl Menger, from $1927$: it measures how robust a network is.
 :::
 
-::: esercizio Impossible timetables [avanzato]
+::: esercizio Systems of difference constraints [avanzato]
 We look for numbers $x_1,\dots,x_n$ that satisfy conditions of the type $x_j-x_i\le c$. Draw an edge $i\to j$ of weight $c$ for each, plus a node $s$ with edges of weight $0$ to all. Prove that a solution exists if and only if the graph has no negative cycles, and that the distances from $s$ give one. Try with $x_2-x_1\le3$, $x_3-x_2\le-2$, $x_1-x_3\le-2$.
 >>> soluzione
 **If there are distances.** Without negative cycles $d$ exists, and for every edge $d(j)\le d(i)+c$: it is precisely the condition, with $x_i=d(i)$.
@@ -245,21 +245,21 @@ We look for numbers $x_1,\dots,x_n$ that satisfy conditions of the type $x_j-x_i
 
 ## Did you get it? {#domande}
 
-::: domanda Why several rounds
+::: domanda Rationale of the repeated passes
 Why do Bellman and Ford look at all the edges several times?
 (x) Because an improved sign can improve those after it. | Every round lengthens by one edge the paths settled.
 ( ) Because the weights change during the calculation. | The weights stay fixed; the estimates change.
 ( ) To discover forgotten edges. | At the first round it has already seen them all.
 :::
 
-::: domanda An equal flow and cut
+::: domanda Optimality certificate of a flow
 In a network you find a flow of value $12$ and a cut of capacity $12$. What follows?
 ( ) That all the edges are full. | Those of the cut are, from the side of $s$ to the other.
 ( ) That the maximum may be even larger. | No flow exceeds a cut.
 (x) That the flow is maximum and the cut is minimum. | Each is the proof of the other.
 :::
 
-::: domanda One round is enough
+::: domanda Distances with a single pass
 In which case does a single pass over the edges give the right distances?
 ( ) The nodes are fewer than ten. | Even with three nodes two rounds may be needed.
 (x) The graph has no cycles, and the edges are looked at in topological order. | When a node is left, its value is final.

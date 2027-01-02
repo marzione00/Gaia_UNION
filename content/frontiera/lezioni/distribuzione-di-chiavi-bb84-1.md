@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Ogni colonna è un fotone. Dall'alto: la cifra e la base scelte da Ada, la polarizzazione spedita, la base e la lettura di Bruno. Le colonne verdi sono quelle in cui le basi coincidono.
 
-::: previsione Cifre diverse prima della telefonata
+::: previsione Cifre discordi prima del confronto delle basi
 Mille fotoni, linea perfetta, nessuno in ascolto. Prima di confrontare le basi, in quante posizioni la lettura di Bruno è diversa dalla cifra di Ada?
 ( ) Nessuna: la linea è perfetta.
 (x) Circa $250$.
@@ -99,7 +99,7 @@ Chi intercetta un fotone deve quindi indovinare. Se aspetta la telefonata per co
 
 **La firma sulla telefonata.** La linea pubblica può essere ascoltata da tutti, purché nessuno la **modifichi**. Un intruso che tagliasse la fibra e il telefono potrebbe recitare la parte di Bruno con Ada e quella di Ada con Bruno. Occorre un controllo di autenticità, e per quello una piccola chiave condivisa in anticipo. Una parte di ogni chiave nuova serve ad autenticare la telefonata seguente: il protocollo **allunga** un segreto, e per cominciare ne vuole uno breve.
 
-::: approfondimento Trentadue centimetri
+::: approfondimento Prima realizzazione sperimentale, 1989
 L'idea fu presentata a un convegno a Bangalore e per anni quasi nessuno la prese sul serio. Nell'autunno del $1989$ Bennett, Brassard e alcuni studenti costruirono il primo apparecchio: i fotoni attraversavano trentadue centimetri d'aria. Brassard raccontò più tardi che gli alimentatori emettevano un ronzio diverso secondo la polarizzazione preparata: la trasmissione era inviolabile, a patto che la spia fosse sorda. La battuta contiene una lezione seria. Le dimostrazioni riguardano gli stati, e gli apparecchi hanno altre voci.
 :::
 
@@ -113,7 +113,7 @@ L'idea fu presentata a un convegno a Bangalore e per anni quasi nessuno la prese
 
 ## Esempi svolti {#esempi}
 
-::: esempio Otto fotoni
+::: esempio Scambio di otto fotoni
 Ada sceglie le cifre $0\,1\,1\,0\,1\,0\,0\,1$ e le basi $+\times\times++\times+\times$. Bruno misura con $+\,+\times\times+\times\times\,\times$. Qual è la chiave vagliata?
 
 **Le posizioni.** Le basi coincidono nella prima, terza, quinta, sesta e ottava.
@@ -177,7 +177,7 @@ Quattro lettere sono trentadue bit. Con le sedici cifre spese nel controllo serv
 I fotoni portano cifre tirate a sorte, e nessuno sa in anticipo quali diventeranno la chiave. Il messaggio viaggia dopo, cifrato, su una linea qualunque. Se un intruso disturba lo scambio si butta una sequenza casuale, e nessun segreto è andato perso.
 :::
 
-::: errore Basi annunciate troppo presto
+::: errore Annuncio prematuro delle basi
 Se Ada annuncia le basi prima che Bruno abbia misurato, chi sta sulla linea misura in quella giusta, legge ogni cifra e rispedisce un fotone identico. Nessun errore lo tradisce. L'ordine dei passi è la sicurezza.
 :::
 
@@ -211,7 +211,7 @@ Ada cifra due messaggi con la stessa chiave: $c_1=m_1\oplus k$ e $c_2=m_2\oplus 
 **La parola nota.** Sommando $m_1$ si legge $m_2$ per intero, e da $c_1$ si ricava $k$. Negli anni quaranta alcune chiavi sovietiche furono stampate due volte, e una parte di quei messaggi fu letta per questa via.
 :::
 
-::: esercizio Cifre al secondo [medio]
+::: esercizio Velocità di generazione della chiave [medio]
 Una sorgente emette $10^8$ fotoni al secondo, ne arriva e se ne rivela l'$1\%$, e un quarto delle posizioni tenute va nel controllo. Quante cifre di chiave si ottengono al secondo? Bastano per una telefonata da $10$ chilobit al secondo? E per un film da $5$ megabit al secondo?
 >>> soluzione
 **Le cifre.** $10^8\cdot0{,}01\cdot\tfrac12\cdot\tfrac34=3{,}75\cdot10^5$ al secondo.
@@ -231,7 +231,7 @@ Ada e Bruno scelgono la base $+$ con probabilità $0{,}9$. Quale quota delle pos
 
 ## Hai capito? {#domande}
 
-::: domanda Contenuto della telefonata
+::: domanda Contenuto della comunicazione pubblica
 Ada e Bruno annunciano in pubblico tutte le basi. Perché chi ascolta non conosce la chiave?
 (x) La base dice quale domanda fare al fotone, e il fotone è già stato misurato da Bruno. | La risposta è rimasta fra Ada e Bruno.
 ( ) Le basi annunciate sono false. | Sono vere, altrimenti la chiave verrebbe diversa.
@@ -245,7 +245,7 @@ Ada spedisce la cifra $0$ nella base $\times$. Bruno misura nella base $+$ e leg
 ( ) Che la base era giusta. | La lettura $0$ esce con entrambe le basi.
 :::
 
-::: domanda Telefonata senza controllo di autenticità
+::: domanda Canale pubblico non autenticato
 Un intruso controlla sia la fibra sia la linea pubblica, e può modificarle entrambe. Che cosa può fare?
 ( ) Copiare i fotoni e rispedirli intatti. | La copia è vietata comunque.
 ( ) Nulla: la meccanica quantistica protegge anche la telefonata. | Protegge i fotoni. La telefonata è una comunicazione ordinaria.

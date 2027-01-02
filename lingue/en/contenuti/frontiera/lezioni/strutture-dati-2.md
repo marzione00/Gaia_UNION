@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A name among ten million
+::: problema Search for a name among ten million
 A site with ten million members receives a user name and must say whether it already exists. Going through the list takes five million comparisons on average. Keeping it sorted and halving takes twenty-four. The dictionary of Python makes little more than **one**, and the number stays the same with a thousand members or a billion. How can it find something without looking for it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The first coincidence
+::: previsione First collision in a table
 Random keys are put in a table of a **million** boxes. After about how many keys is it more likely than not that two have ended up in the same box?
 ( ) Half a million.
 ( ) A hundred thousand.
@@ -77,7 +77,7 @@ If $h$ scatters the keys as if they were drawn at random and $\alpha$ is kept un
 
 The worst case remains: if **all** the keys end up in the same box, we are back to going through a list. With keys chosen by an adversary it can happen, and this is why many languages mix a secret number into the function, different at every start.
 
-::: approfondimento A note from 1953
+::: approfondimento Hans Peter Luhn and the origin of the idea
 Hans Peter Luhn had joined a computer company after inventing, among other things, an instrument for counting the threads of fabrics. In January $1953$ he wrote an internal note proposing to put information in "buckets" chosen with a calculation on the key, and to link in a chain those that ended up in the same bucket. It is the hash table with lists. The version with neighbours was born the following year, in a group that was writing a translator for the same machine and had little memory. How much it really cost stayed obscure for years, because the clusters of full boxes influence one another. Donald Knuth found the formula in $1963$, and has told that this calculation changed his profession: since then the exact analysis of algorithms has become a subject of study.
 :::
 
@@ -93,7 +93,7 @@ $$\frac1n\sum_{i=1}^n\Bigl(1+\frac{i-1}m\Bigr)=1+\frac{n-1}{2m}\approx1+\frac\al
 
 ## Worked examples {#esempi}
 
-::: esempio Calculating a table by hand
+::: esempio Insertion with chaining and with probing
 Keys $27,14,35,6,20$, with $h(k)=k$ and $m=7$. Fill the table with lists, then with neighbours. How many comparisons are needed on average to find a key again?
 
 **The boxes.** Remainders: $27\to6$, $14\to0$, $35\to0$, $6\to6$, $20\to6$.
@@ -103,7 +103,7 @@ Keys $27,14,35,6,20$, with $h(k)=k$ and $m=7$. Fill the table with lists, then w
 **With neighbours.** $27$ in $6$, $14$ in $0$, $35$ in $1$. $6$ finds $6,0,1$ full and goes to $2$: four boxes. $20$ tries $6,0,1,2$ and goes to $3$: five. Average $\tfrac{1+1+2+4+5}5=2.6$. The two clusters have merged.
 :::
 
-::: esempio Choosing the threshold
+::: esempio Choice of the load factor
 A table with neighbours holds ten million keys. How many boxes are needed for a key to be found on average with at most $1.5$ comparisons? And with $3$?
 
 **The formula.** $\tfrac12(1+\tfrac1{1-\alpha})=1.5$ gives $\tfrac1{1-\alpha}=2$, $\alpha=\tfrac12$: twenty million boxes.
@@ -157,21 +157,21 @@ Measurements and formulas agree. With three thousand words the sum of the letter
 
 ## Common mistakes {#errori}
 
-::: errore Believing that collisions can be avoided
+::: errore Absence of collisions as an expectation
 The possible keys are infinite and the boxes a finite number: two keys certainly coincide. A table that mistakes "same box" for "same key" returns somebody else's data. The final comparison between the keys is compulsory.
 :::
 
-::: errore Deleting by emptying
+::: errore Deletion with open addressing
 With neighbours, emptying a box breaks the path: whoever ended up further on can no longer be found. We leave a mark "it was occupied", which the search steps over and an insertion can reuse.
 :::
 
-::: errore Using as a key something that changes
+::: errore Mutable key
 If a key changes after being inserted, its calculated box is another one and the datum seems to have disappeared. This is why Python refuses lists as keys and accepts tuples.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Six keys in five boxes [base]
+::: esercizio Table with collision lists [base]
 With $h(k)=k$, $m=5$ and lists, insert $12,7,22,3,18,5$. What is the load? How many comparisons are needed to find $22$? And to say that $17$ is missing?
 >>> soluzione
 **The boxes.** Box $2$: $12,7,22$. Box $3$: $3,18$. Box $0$: $5$. Load $\tfrac65$: with lists it can exceed $1$.
@@ -179,7 +179,7 @@ With $h(k)=k$, $m=5$ and lists, insert $12,7,22,3,18,5$. What is the load? How m
 **The searches.** $22$ is third: three comparisons. $17$ falls in box $2$: three comparisons, all failed.
 :::
 
-::: esercizio A rule that scatters badly [base]
+::: esercizio Poorly uniform hash function [base]
 A table has $m=100$ boxes and uses as keys prices in cents with $h(k)=k$. Almost all the prices end in $99$. What happens? What would improve with $m=101$?
 >>> soluzione
 **With $100$.** $k\bmod100$ is the last two digits: almost all in box $99$. The table is a list.
@@ -187,7 +187,7 @@ A table has $m=100$ boxes and uses as keys prices in cents with $h(k)=k$. Almost
 **With $101$.** $99,199,299,\dots$ give $99,98,97,\dots$: every price in a different box, because $100\equiv-1$. A prime number of boxes hides the regularities of the keys.
 :::
 
-::: esercizio How many boxes stay empty [medio]
+::: esercizio Expected fraction of empty slots [medio]
 $n$ keys fall at random in $m$ boxes. What is the probability that a given box stays empty? How many are empty on average with $n=m$, for $m$ large? What does it say about the idea "as many boxes as keys"?
 >>> soluzione
 **The probability.** Every key avoids it with probability $1-\tfrac1m$: $(1-\tfrac1m)^n\approx e^{-\alpha}$ in all.
@@ -197,7 +197,7 @@ $n$ keys fall at random in $m$ boxes. What is the probability that a given box s
 **What it says.** There would be room for all and more than a third stays unused, while other boxes hold two or three. It is the price of chance: a table lives with free space.
 :::
 
-::: esercizio Finding two numbers that make a hundred [medio]
+::: esercizio Pairs with a given sum [medio]
 In a list of $n$ integers we look for a pair with sum $100$. How many pairs does the direct method try? Describe a method that reads the list only once, and do it on $30,85,12,70$.
 >>> soluzione
 **Direct.** $\tfrac{n(n-1)}2$ pairs.
@@ -207,7 +207,7 @@ In a list of $n$ integers we look for a pair with sum $100$. How many pairs does
 **On the list.** $30$: $70$ is missing. $85$: $15$ is missing. $12$: $88$ is missing. $70$: $30$ is there. Found in four questions.
 :::
 
-::: esercizio A filter that can say "perhaps" [avanzato]
+::: esercizio Error probability of a Bloom filter [avanzato]
 A **Bloom filter** keeps $m$ bits, all at zero. To insert a key we switch on the $k$ bits indicated by $k$ hash functions; a key is "perhaps present" if its $k$ bits are all on. Can it be wrong in saying "missing"? With $n$ keys what is the probability of a false "perhaps"? Calculate it with $m=10n$ and $k=7$.
 >>> soluzione
 **"Missing" is certain.** If the key had been inserted, its bits would be on, and nobody ever switches them off.
@@ -219,21 +219,21 @@ A **Bloom filter** keeps $m$ bits, all at zero. To insert a key we switch on the
 
 ## Did you get it? {#domande}
 
-::: domanda What decides the speed
+::: domanda Dependence on the load factor
 A table with a thousand keys and one with a billion have the same load and the same good function. How do the average comparisons compare?
 ( ) The second makes about twenty more. | It would hold when halving a sorted list.
 ( ) The second makes a million times as many. | It would hold when going through a list.
 (x) They are equal. | The formulas contain $\alpha$ and nothing else.
 :::
 
-::: domanda Almost full
+::: domanda Performance of a nearly full table
 A table with neighbours goes from a load of $0.5$ to $0.95$. What happens to the searches?
 ( ) Almost nothing: there is still room. | There is room, and to get there one crosses long clusters.
 ( ) They double, because the load has doubled. | The growth is much faster than the load.
 (x) From about $1.5$ to over $10$ comparisons. | $\tfrac12(1+\tfrac1{0.05})=10.5$.
 :::
 
-::: domanda What is lost
+::: domanda Operations penalised by a hash table
 Compared with a sorted list, what does a hash table do **worse**?
 (x) Listing the keys between two values. | Neighbouring keys have been scattered on purpose.
 ( ) Saying whether a key is present. | It is what it does best.

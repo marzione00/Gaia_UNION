@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema I denti delle cavie ¦ The teeth of guinea pigs
+::: problema Esperimento a due fattori ¦ Two-factor experiment
 Sessanta cavie ricevono vitamina C, come succo d'arancia oppure come vitamina pura, a tre dosi. Alla fine si misura la lunghezza delle cellule che fanno crescere i denti. Il succo è migliore della vitamina pura? Alle dosi basse di oltre cinque unità, alla dose alta di niente. La domanda «è migliore?» ha due risposte diverse. Come se ne accorge un'analisi?
 @ Sixty guinea pigs receive vitamin C, as orange juice or as pure vitamin, at three doses. At the end the length of the cells that make the teeth grow is measured. Is the juice better than the pure vitamin? At the low doses by over five units, at the high dose by nothing. The question “is it better?” has two different answers. How does an analysis notice?
 :::
@@ -29,7 +29,7 @@ L'immagine ha due limiti.
 @ An oven can be chosen. Many blocks are imposed: the day, the batch, the person.
 
 # esperimento
-::: previsione Leggere due spezzate ¦ Reading two broken lines
+::: previsione Grafico di interazione ¦ Interaction plot
 Si disegna la crescita media per dose, una spezzata per il succo e una per la vitamina pura. Che aspetto ha il disegno se i due fattori sono indipendenti nei loro effetti?
 @ The mean growth is drawn against the dose, one broken line for the juice and one for the pure vitamin. What does the drawing look like if the two factors are independent in their effects?
 ( ) Le due spezzate si incrociano.
@@ -86,7 +86,7 @@ $$\parte{a}{\bar y_{1j}}-\parte{v}{\bar y_{2j}}=\parte{d}{5{,}3},\ \parte{d}{5{,
 @ | rest | $712.1$ | $54$ | | |
 **L'ordine di lettura.** Si guarda prima l'interazione. Se c'è, gli effetti principali sono medie di cose diverse, e si raccontano gli effetti a ogni livello: il succo conviene fino a un milligrammo, oltre è indifferente.
 @ **The order of reading.** We look at the interaction first. If it is there, the main effects are means of different things, and we tell the effects at every level: the juice pays up to one milligram, beyond that it makes no difference.
-::: approfondimento Una domanda alla volta? ¦ One question at a time?
+::: approfondimento Disegni fattoriali ¦ Factorial designs
 La vecchia regola del laboratorio diceva di cambiare una cosa sola per volta. Nel $1926$ Fisher la rovesciò: la natura, scrisse, risponde meglio a un questionario ben costruito che a una domanda isolata, e spesso si rifiuta di rispondere a una finché non se ne pone un'altra. Provare insieme tutte le combinazioni dei fattori ha due vantaggi. Ogni osservazione serve a stimare tutti gli effetti, quindi se ne sprecano meno. E soltanto così si vedono le interazioni, che chi cambia una cosa per volta incontra di solito più tardi, in produzione o in corsia.
 @ The old rule of the laboratory said to change only one thing at a time. In $1926$ Fisher overturned it: nature, he wrote, answers a well-built questionnaire better than an isolated question, and often refuses to answer one until another is asked. Trying all the combinations of the factors together has two advantages. Every observation serves to estimate all the effects, so fewer are wasted. And only in this way are the interactions seen, which those who change one thing at a time usually meet later, in production or on the ward.
 :::
@@ -101,7 +101,7 @@ I tre termini, visti come vettori, sono perpendicolari: il primo dipende solo da
 @ **What a block gains.** The rest without blocks contains $\operatorname{Var}(\beta)+\sigma^2$, with the blocks only $\sigma^2$. We lose $b-1$ degrees and gain a factor $1+\tfrac{\operatorname{Var}(\beta)}{\sigma^2}$ in precision. With two treatments the calculation is that of [pairs](unit:intervalli-di-confidenza-3). $\square$
 
 # esempi
-::: esempio Quali piante sono diverse ¦ Which plants are different
+::: esempio Confronti a coppie con la correzione di Holm ¦ Pairwise comparisons with Holm's correction
 Per i tre gruppi di piante $QM_d=0{,}389$ con $27$ gradi e dieci piante per gruppo. Confrontare le coppie con la correzione di Holm.
 @ For the three groups of plants $QM_d=0.389$ with $27$ degrees and ten plants per group. Compare the pairs with Holm's correction.
 **L'errore.** $\sqrt{\tfrac{2\cdot 0{,}389}{10}}\approx 0{,}279$ per ogni coppia.
@@ -113,7 +113,7 @@ Per i tre gruppi di piante $QM_d=0{,}389$ con $27$ gradi e dieci piante per grup
 **La lettura.** I due trattamenti differiscono fra loro. Che uno dei due differisca dal controllo resta da dimostrare: una situazione strana solo in apparenza, perché il controllo sta in mezzo.
 @ **The reading.** The two treatments differ from each other. That either differs from the control remains to be proven: a situation only apparently strange, because the control lies in the middle.
 :::
-::: esempio Tre farine, quattro forni ¦ Three flours, four ovens
+::: esempio Analisi di un disegno a blocchi ¦ Analysis of a block design
 Altezza del pane in centimetri, dati costruiti. Forno $1$: $9{,}1;\ 10{,}2;\ 11{,}0$. Forno $2$: $7{,}3;\ 8{,}1;\ 9{,}3$. Forno $3$: $11{,}8;\ 12{,}6;\ 13{,}9$. Forno $4$: $8{,}2;\ 9{,}6;\ 10{,}1$. La farina conta?
 @ Height of the bread in centimetres, constructed data. Oven $1$: $9.1;\ 10.2;\ 11.0$. Oven $2$: $7.3;\ 8.1;\ 9.3$. Oven $3$: $11.8;\ 12.6;\ 13.9$. Oven $4$: $8.2;\ 9.6;\ 10.1$. Does the flour matter?
 **Ignorando i forni.** Farine $7{,}8$ con $2$ gradi, resto $33{,}9$ con $9$: $F\approx 1{,}0$. Nessun indizio.
@@ -145,21 +145,21 @@ print("⟦con i forni¦with the ovens⟧", f"F = {⟦farine¦flours⟧ / (k - 1)
 ```
 
 # errori
-::: errore Parlare di effetto medio quando c'è interazione ¦ Speaking of a mean effect when there is interaction
+::: errore Effetto medio in presenza di interazione ¦ Mean effect in the presence of interaction
 «Il succo dà in media $3{,}7$ unità in più.» È la media di $5{,}3$, $5{,}9$ e $-0{,}1$, e nessuna cavia l'ha vista. Si descrive l'effetto a ogni dose.
 @ “The juice gives on average $3.7$ units more.” It is the mean of $5.3$, $5.9$ and $-0.1$, and no guinea pig has seen it. We describe the effect at every dose.
 :::
-::: errore Dedurre un'interazione da due test separati ¦ Deducing an interaction from two separate tests
+::: errore Interazione dedotta da test separati ¦ Interaction inferred from separate tests
 «Nelle femmine l'effetto è significativo, nei maschi no, quindi dipende dal sesso.» I due effetti possono essere quasi uguali, con $p$ ai due lati della soglia. L'interazione va misurata direttamente, con il proprio errore.
 @ “In females the effect is significant, in males it is not, so it depends on the sex.” The two effects may be almost equal, with $p$ on either side of the threshold. The interaction must be measured directly, with its own error.
 :::
-::: errore Dimenticare i blocchi nell'analisi ¦ Forgetting the blocks in the analysis
+::: errore Blocchi omessi dall'analisi ¦ Blocks omitted from the analysis
 Se le prove sono state organizzate per giorno, il giorno va nella tavola. Lasciarlo fuori gonfia il resto e butta la fatica fatta per organizzarle.
 @ If the trials were organised by day, the day goes into the table. Leaving it out inflates the rest and throws away the effort made to organise them.
 :::
 
 # esercizi
-::: esercizio Parallele o no ¦ Parallel or not [base]
+::: esercizio Riconoscimento di un'interazione ¦ Recognition of an interaction [base]
 Due tabelle di medie, con fertilizzante in riga e irrigazione in colonna. A: $10,14$ e $12,16$. B: $10,14$ e $12,20$. Calcola in entrambe l'interazione come differenza fra le due differenze di riga.
 @ Two tables of means, with fertiliser in rows and irrigation in columns. A: $10,14$ and $12,16$. B: $10,14$ and $12,20$. Calculate in both the interaction as the difference between the two row differences.
 >>> soluzione
@@ -169,7 +169,7 @@ Due tabelle di medie, con fertilizzante in riga e irrigazione in colonna. A: $10
 **B.** $(20-12)-(14-10)=4$: con il fertilizzante l'acqua rende il doppio.
 @ **B.** $(20-12)-(14-10)=4$: with the fertiliser the water yields twice as much.
 :::
-::: esercizio Quante coppie ¦ How many pairs [base]
+::: esercizio Numero di confronti e soglie ¦ Number of comparisons and thresholds [base]
 Con quattro gruppi quante coppie si confrontano? Quali soglie usa Holm per il più piccolo e per il secondo valore $p$, con $\alpha=0{,}05$? Se interessa soltanto il confronto di tre trattamenti con il controllo, che cosa cambia?
 @ With four groups how many pairs are compared? What thresholds does Holm use for the smallest and for the second $p$-value, with $\alpha=0.05$? If only the comparison of three treatments with the control matters, what changes?
 >>> soluzione
@@ -179,7 +179,7 @@ Con quattro gruppi quante coppie si confrontano? Quali soglie usa Holm per il pi
 **Il controllo.** I confronti sono tre, decisi prima: si parte da $0{,}0167$. Chiedere meno rende le risposte più facili.
 @ **The control.** The comparisons are three, decided beforehand: we start from $0.0167$. Asking less makes the answers easier.
 :::
-::: esercizio Una tavola a due fattori ¦ A two-factor table [medio]
+::: esercizio Tavola della varianza a due fattori ¦ Two-way analysis-of-variance table [medio]
 Caselle con tre dati ognuna: $8,10,12$; $11,13,15$ nella prima riga, $9,11,13$; $20,22,24$ nella seconda. Calcola le medie, le somme per righe, colonne, interazione e resto, e i tre rapporti $F$.
 @ Boxes with three data each: $8,10,12$; $11,13,15$ in the first row, $9,11,13$; $20,22,24$ in the second. Calculate the means, the sums for rows, columns, interaction and rest, and the three ratios $F$.
 >>> soluzione
@@ -195,7 +195,7 @@ Caselle con tre dati ognuna: $8,10,12$; $11,13,15$ nella prima riga, $9,11,13$; 
 **I rapporti.** $18{,}75$; $36{,}75$; $12$. Tutti oltre la soglia $5{,}32$. L'effetto delle righe viene quasi tutto dalla seconda colonna: $1$ nella prima, $9$ nella seconda.
 @ **The ratios.** $18.75$; $36.75$; $12$. All beyond the threshold $5.32$. The effect of the rows comes almost entirely from the second column: $1$ in the first, $9$ in the second.
 :::
-::: esercizio Quanto valgono i forni ¦ What the ovens are worth [medio]
+::: esercizio Efficienza dei blocchi ¦ Efficiency of blocking [medio]
 Nell'esempio del pane il quadrato medio del resto è $0{,}038$ con i blocchi e $3{,}77$ senza. Quante cotture per farina servirebbero, senza blocchi, per la stessa precisione di quattro forni?
 @ In the example of the bread the mean square of the rest is $0.038$ with the blocks and $3.77$ without. How many bakes per flour would be needed, without blocks, for the same precision as four ovens?
 >>> soluzione
@@ -205,7 +205,7 @@ Nell'esempio del pane il quadrato medio del resto è $0{,}038$ con i blocchi e $
 **Il numero.** $n\approx 397$. I dati sono costruiti per essere estremi, e il principio è quello: organizzare bene sostituisce centinaia di prove.
 @ **The number.** $n\approx 397$. The data are constructed to be extreme, and the principle is this: organising well replaces hundreds of trials.
 :::
-::: esercizio Un confronto su misura ¦ A tailored comparison [avanzato]
+::: esercizio Contrasti lineari ¦ Linear contrasts [avanzato]
 Un **contrasto** è $L=\sum c_i\bar y_i$ con $\sum c_i=0$. Trova la sua varianza con $n$ dati per gruppo. Per le piante calcola il contrasto fra controllo, $5{,}03$, e la media dei due trattamenti, $4{,}66$ e $5{,}53$, con il suo $t$. Che cosa ne concludi?
 @ A **contrast** is $L=\sum c_i\bar y_i$ with $\sum c_i=0$. Find its variance with $n$ data per group. For the plants calculate the contrast between the control, $5.03$, and the mean of the two treatments, $4.66$ and $5.53$, with its $t$. What do you conclude?
 >>> soluzione
@@ -220,7 +220,7 @@ Un **contrasto** è $L=\sum c_i\bar y_i$ con $\sum c_i=0$. Trova la sua varianza
 :::
 
 # domande
-::: domanda Linee che si incrociano ¦ Crossing lines
+::: domanda Interazione con effetti opposti ¦ Interaction with opposite effects
 Un farmaco abbassa la pressione nei giovani e la alza negli anziani, della stessa quantità. Che cosa mostra la tavola?
 @ A drug lowers the blood pressure of the young and raises that of the elderly, by the same amount. What does the table show?
 ( ) Niente: gli effetti si cancellano. | Si cancellano nella media, e l'interazione li conserva.
@@ -230,7 +230,7 @@ Un farmaco abbassa la pressione nei giovani e la alza negli anziani, della stess
 (x) Nessun effetto principale del farmaco e una forte interazione. | Chi guardasse soltanto la media lo direbbe inutile.
 @ No main effect of the drug and a strong interaction. | Whoever looked only at the mean would call it useless.
 :::
-::: domanda A che cosa serve un blocco ¦ What a block is for
+::: domanda Vantaggio dei blocchi ¦ Advantage of blocks
 Quale vantaggio porta provare ogni trattamento in ogni giorno di lavoro?
 @ What advantage comes from trying every treatment on every working day?
 ( ) Raddoppia i dati. | Il numero resta lo stesso; cambia la loro disposizione.
@@ -240,7 +240,7 @@ Quale vantaggio porta provare ogni trattamento in ogni giorno di lavoro?
 (x) Le differenze fra giorni escono dal resto, e il confronto fra trattamenti diventa più preciso. | Il giorno influisce ugualmente su tutti.
 @ The differences between days leave the rest, and the comparison between treatments becomes more precise. | The day affects all of them equally.
 :::
-::: domanda Il caso delle dosi ¦ The case of the doses
+::: domanda Raccomandazione condizionata alla dose ¦ Recommendation conditional on the dose
 Nell'esperimento sui denti, che cosa si può raccomandare?
 @ In the experiment on the teeth, what can be recommended?
 ( ) Sempre il succo: il suo effetto medio è significativo. | Alla dose alta la differenza è nulla.

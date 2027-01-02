@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Telecamere, inviti, amicizie
+::: problema Tre problemi equivalenti su grafi
 Un museo ha sale collegate da corridoi. **Primo**: mettere meno telecamere possibile nelle sale, in modo che ogni corridoio ne abbia una a un capo. **Secondo**: invitare a cena più persone possibile, senza che due di loro siano in lite. **Terzo**: trovare il gruppo più numeroso di amici che si conoscono tutti fra loro. Tre uffici diversi ci lavorano da mesi. Un giorno uno trova un metodo veloce. Gli altri due possono chiudere, oppure festeggiare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Chi resta fuori
+::: previsione Complementare di un insieme indipendente
 In un grafo scegli un gruppo di nodi in cui **nessuna** coppia è collegata. Che cosa si può dire dei nodi rimasti fuori?
 ( ) Sono tutti collegati fra loro.
 ( ) Anche fra loro mancano gli archi.
@@ -85,7 +85,7 @@ $$\parte{p}{P}\subseteq\parte{n}{NP},\qquad\parte{c}{\text{NP-completi}}\subsete
 
 La terza riga è la ricetta pratica: per aggiungere un problema alla lista basta **una** riduzione, da un problema che c'è già. Il primo della lista, però, va conquistato senza aiuti, ed è l'argomento della [prossima lezione](unit:p-np-e-np-completezza-3).
 
-::: approfondimento Un disegno in un libro del 1979
+::: approfondimento Elenco di Karp e libro di Garey e Johnson
 Nel $1972$ Richard Karp prese il risultato di Cook sulle formule e mostrò, con una catena di riduzioni, che ventun problemi famosi, lo zaino, la copertura, i giri, la colorazione, erano tutti NP-completi. Problemi studiati da comunità che non si parlavano si rivelarono lo stesso. Nel $1979$ Michael Garey e David Johnson raccolsero più di trecento casi in un libro che nelle prime pagine ha una vignetta: un impiegato racconta al capo che un algoritmo veloce manca a lui e manca a tutta la fila di celebrità che ha alle spalle. È esattamente il valore pratico di una dimostrazione di NP-completezza: dice dove smettere di cercare. Oggi i problemi noti nella lista sono migliaia.
 :::
 
@@ -101,7 +101,7 @@ Nel $1972$ Richard Karp prese il risultato di Cook sulle formule e mostrò, con 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dalle telecamere agli inviti
+::: esempio Copertura e insieme indipendente
 Il museo ha $7$ sale e ci si chiede se bastano $3$ telecamere.
 
 **La traduzione.** Stesso grafo, soglia $7-3=4$: esistono $4$ sale a due a due senza corridoio diretto?
@@ -111,7 +111,7 @@ Il museo ha $7$ sale e ci si chiede se bastano $3$ telecamere.
 **Il costo.** Si copia il grafo e si fa una sottrazione. I due uffici del museo possono festeggiare insieme.
 :::
 
-::: esempio Dividere un'eredità
+::: esempio Problema della partizione
 **Partizione**: dei numeri si possono dividere in due gruppi con la stessa somma? Si riduce alla [somma fissata](unit:p-np-e-np-completezza-1).
 
 **La traduzione.** Se il totale $s$ è pari, stessi numeri e obiettivo $\tfrac s2$. Se è dispari, si produce una domanda con risposta no, per esempio numeri $\{2\}$ e obiettivo $1$.
@@ -165,21 +165,21 @@ I primi due numeri di ogni terna sommano al numero dei nodi: è la prima equival
 
 ## Gli errori tipici {#errori}
 
-::: errore Ridurre dal problema nuovo a quello difficile
+::: errore Verso errato di una riduzione
 Mostra che il nuovo è al più difficile quanto l'altro. Per dire che è **almeno** altrettanto difficile la freccia parte dal problema NP-completo noto e arriva al nuovo.
 :::
 
-::: errore Dimenticare metà della doppia freccia
+::: errore Equivalenza dimostrata in un solo verso
 Trasformare soluzioni in soluzioni è metà del lavoro. Bisogna anche mostrare che, quando la domanda tradotta ha risposta sì, l'aveva anche quella di partenza.
 :::
 
-::: errore Credere che le tre facce si approssimino ugualmente
+::: errore Approssimabilità di problemi equivalenti
 Una copertura grande al più il **doppio** della migliore si trova subito. Per gli insiemi indipendenti nessuna garanzia simile è possibile, se $P\ne NP$. Con $100$ nodi, coperture da $49$ e da $98$ lasciano fuori $51$ e $2$ nodi: un fattore due è diventato venticinque.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Le tre risposte su un ciclo [base]
+::: esercizio Tre parametri di un ciclo [base]
 In un ciclo di $5$ nodi trova la dimensione del più grande insieme indipendente, della più piccola copertura, della più grande cricca. E in un ciclo di $6$?
 >>> soluzione
 **Cinque.** Indipendente: $2$. Copertura: $5-2=3$. Cricca: $2$, un arco.
@@ -187,7 +187,7 @@ In un ciclo di $5$ nodi trova la dimensione del più grande insieme indipendente
 **Sei.** Un nodo sì e uno no: $3$. Copertura $3$. Cricca $2$.
 :::
 
-::: esercizio Il verso giusto [base]
+::: esercizio Uso di un problema NP-completo noto [base]
 Sai che $X$ è NP-completo. Quale affermazione dimostra che $Y$ è NP-arduo: $X\le_pY$ oppure $Y\le_pX$? E quale segue dal solo fatto che $Y\in NP$?
 >>> soluzione
 **NP-arduo.** $X\le_pY$: chi risolve $Y$ risolve $X$, e quindi tutto NP.
@@ -195,7 +195,7 @@ Sai che $X$ è NP-completo. Quale affermazione dimostra che $Y$ è NP-arduo: $X\
 **Dal solo stare in NP.** $Y\le_pX$, perché a un problema NP-completo si riduce ogni problema di NP.
 :::
 
-::: esercizio Dalla cricca a un sottografo [medio]
+::: esercizio Isomorfismo di sottografi [medio]
 **Sottografo**: dati due grafi $G$ e $M$, dentro $G$ c'è una copia di $M$ (nodi diversi, con almeno gli archi di $M$)? Dimostra che è NP-completo, sapendo che la cricca lo è.
 >>> soluzione
 **In NP.** Certificato: a quale nodo di $G$ corrisponde ogni nodo di $M$. Si controllano gli archi.
@@ -205,7 +205,7 @@ Sai che $X$ è NP-completo. Quale affermazione dimostra che $Y$ è NP-arduo: $X\
 **La doppia freccia.** Una copia di $M$ in $G$ è una cricca di $k$ nodi, e viceversa.
 :::
 
-::: esercizio Il doppio, senza fatica [medio]
+::: esercizio Copertura con fattore due [medio]
 Finché resta un arco scoperto, prendi **entrambi** i suoi estremi. Dimostra che la copertura ottenuta ha al più il doppio dei nodi della migliore.
 >>> soluzione
 **Gli archi scelti.** Due archi scelti in momenti diversi sono senza estremi in comune: il secondo era scoperto. Siano $m$: la copertura ha $2m$ nodi.
@@ -215,7 +215,7 @@ Finché resta un arco scoperto, prendi **entrambi** i suoi estremi. Dimostra che
 **Il rapporto.** $2m\le2\cdot OPT$. $\square$
 :::
 
-::: esercizio Dalla somma fissata alla partizione [avanzato]
+::: esercizio Riduzione da somma fissata a partizione [avanzato]
 Riduci la somma fissata (numeri positivi $a_1,\dots,a_n$, obiettivo $T$, totale $s\ge T$) alla partizione, aggiungendo due numeri. Dimostra la doppia freccia.
 >>> soluzione
 **I due numeri.** $u=2s-T$ e $v=s+T$. Il nuovo totale è $s+2s-T+s+T=4s$: ogni gruppo deve fare $2s$.
@@ -227,21 +227,21 @@ Riduci la somma fissata (numeri positivi $a_1,\dots,a_n$, obiettivo $T$, totale 
 
 ## Hai capito? {#domande}
 
-::: domanda Il museo e la cena
+::: domanda Conseguenze di un algoritmo polinomiale
 Qualcuno trova un algoritmo polinomiale per la copertura di un grafo. Che cosa segue?
 ( ) Che i problemi indecidibili diventano decidibili. | Restano fuori: NP contiene soltanto problemi decidibili.
 ( ) Che anche l'insieme indipendente è veloce, e nient'altro. | La copertura è NP-completa: segue molto di più.
 (x) Che ogni problema di NP è in P. | Ognuno si riduce alla copertura.
 :::
 
-::: domanda Che cosa si chiede alla traduzione
+::: domanda Requisiti di una riduzione polinomiale
 Quali condizioni deve rispettare $f$ perché sia $A\le_pB$?
 (x) Conservare la risposta in entrambi i versi e calcolarsi in tempo polinomiale. | Sono le due parti della definizione.
 ( ) Trasformare soltanto i sì in sì. | Anche i no devono diventare no.
 ( ) Essere invertibile. | Può mandare domande diverse nella stessa.
 :::
 
-::: domanda A che serve sapere che è NP-completo
+::: domanda Utilità pratica della NP-completezza
 Il tuo capo ti chiede un metodo veloce ed esatto per un problema, e tu dimostri che è NP-completo. Che cosa gli hai detto?
 ( ) Che ogni caso concreto del problema è intrattabile. | Molti casi reali si risolvono bene.
 ( ) Che il metodo è impossibile. | Nessuno lo ha dimostrato: dipende da P e NP.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema I buoni stanno in mezzo ¦ The good ones are in the middle
+::: problema Classe centrale non separabile linearmente ¦ Central class not linearly separable
 Una dose bassa non cura, una dose alta fa male, una dose media guarisce. Su una retta, i pazienti guariti stanno in mezzo e gli altri ai due lati. Nessuna soglia li separa. Eppure un metodo che traccia soltanto soglie può risolvere il problema, se prima si aggiunge una colonna.
 @ A low dose does not cure, a high dose harms, a middle dose heals. On a line, the healed patients are in the middle and the others on the two sides. No threshold separates them. Yet a method that draws only thresholds can solve the problem, if we first add a column.
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The archivist learns from the answers. The kernel is chosen by whoever builds the model, before seeing the data.
 
 # esperimento
-::: previsione Quante colonne servirebbero ¦ How many columns would be needed
+::: previsione Numero di monomi ¦ Number of monomials
 Una cifra scritta a mano ha $64$ quadretti. Vuoi tutte le colonne fatte con prodotti di al massimo quattro quadretti. Quante sono?
 @ A handwritten digit has $64$ squares. You want all the columns made of products of at most four squares. How many are there?
 ( ) $256$.
@@ -94,7 +94,7 @@ Con questa regola si costruiscono kernel per oggetti privi di coordinate, come p
 @ It is a curve obtained by adding one bell for every datum, each with its own height. Clusters, distances, principal components can be rewritten this way too: wherever we find a dot product between two data, we can put a likeness.
 **Quale scegliere.** Il lineare se le misure sono già tantissime, come le parole di un testo. Il polinomio se contano i prodotti fra poche misure. La campana negli altri casi, con le misure portate sulla stessa scala e $\gamma$ scelto con la validazione.
 @ **Which to choose.** The linear one if there are already very many measurements, like the words of a text. The polynomial if products of a few measurements count. The bell in the other cases, with the measurements brought to the same scale and $\gamma$ chosen by validation.
-::: approfondimento Confrontare proteine come parole ¦ Comparing proteins like words
+::: approfondimento Teorema di Mercer e kernel per sequenze ¦ Mercer's theorem and sequence kernels
 Il teorema sulle somiglianze lecite viene da un lavoro di James Mercer del $1909$ sulle equazioni integrali. A usarlo per riconoscere forme furono Mark Ajzerman, Emmanuil Braverman e Lev Rozonoer a Mosca nel $1964$. Nel $1992$ Bernhard Boser, Isabelle Guyon e Vladimir Vapnik lo unirono alla strada più larga. Dieci anni dopo, un kernel che conta quante brevi sequenze di amminoacidi due proteine hanno in comune permise di assegnarle alle loro famiglie senza allinearle una per una. Per calcolarlo le proteine restano parole: nessuno ne scrive le coordinate.
 @ The theorem on lawful likenesses comes from a work by James Mercer of $1909$ on integral equations. Those who used it to recognise shapes were Mark Aizerman, Emmanuel Braverman and Lev Rozonoer in Moscow in $1964$. In $1992$ Bernhard Boser, Isabelle Guyon and Vladimir Vapnik joined it to the widest road. Ten years later, a kernel that counts how many short sequences of amino acids two proteins have in common made it possible to assign them to their families without aligning them one by one. To calculate it the proteins stay words: nobody writes their coordinates.
 :::
@@ -116,7 +116,7 @@ quindi $\varphi_k(x)=e^{-\gamma x^2}\sqrt{\tfrac{(2\gamma)^k}{k!}}\,x^k$ per $k=
 @ so $\varphi_k(x)=e^{-\gamma x^2}\sqrt{\tfrac{(2\gamma)^k}{k!}}\,x^k$ for $k=0,1,2,\dots$ $\square$
 
 # esempi
-::: esempio Una parabola nascosta ¦ A hidden parabola
+::: esempio Frontiera di un kernel quadratico ¦ Boundary of a quadratic kernel
 Nel laboratorio, con il kernel $(xx'+1)^2$, la strada più larga tocca tre punti: $-1{,}9$ e $1{,}7$ fuori, $0{,}8$ dentro, con $\alpha=0{,}0635$, $0{,}2820$, $0{,}3455$ e $b=1{,}658$. Dove cambia la risposta?
 @ In the laboratory, with the kernel $(xx'+1)^2$, the widest road touches three points: $-1.9$ and $1.7$ outside, $0.8$ inside, with $\alpha=0.0635$, $0.2820$, $0.3455$ and $b=1.658$. Where does the answer change?
 **La funzione.** Sviluppando i quadrati e sommando con i segni, $f(x)\approx1{,}658-0{,}165x-0{,}823x^2$.
@@ -126,7 +126,7 @@ Nel laboratorio, con il kernel $(xx'+1)^2$, la strada più larga tocca tre punti
 **La lettura.** Il metodo sapeva tracciare soltanto confini dritti. Quaggiù ha prodotto due soglie.
 @ **The reading.** The method could draw only straight borders. Down here it has produced two thresholds.
 :::
-::: esempio Distanze in uno spazio mai visitato ¦ Distances in a space never visited
+::: esempio Distanza nello spazio delle caratteristiche ¦ Distance in the feature space
 Quanto distano $\varphi(x)$ e $\varphi(x')$ con il kernel gaussiano? Calcola per $\gamma=1$ e due punti a distanza $0{,}5$ e $3$.
 @ How far apart are $\varphi(x)$ and $\varphi(x')$ with the Gaussian kernel? Calculate for $\gamma=1$ and two points at distance $0.5$ and $3$.
 **La formula.** $\lVert\varphi(x)-\varphi(x')\rVert^2=K(x,x)-2K(x,x')+K(x',x')=2-2K(x,x')$.
@@ -136,7 +136,7 @@ Quanto distano $\varphi(x)$ e $\varphi(x')$ con il kernel gaussiano? Calcola per
 **La lettura.** Tutti i punti stanno su una sfera di raggio uno, e i lontani finiscono quasi perpendicolari.
 @ **The reading.** All the points lie on a sphere of radius one, and the distant ones end up almost perpendicular.
 :::
-::: esempio Quando conviene ¦ When it pays
+::: esempio Costo del kernel e delle coordinate esplicite ¦ Cost of the kernel and of explicit coordinates
 Hai $n$ dati con $p$ misure e vuoi i prodotti a due a due. Scrivere le colonne costa circa $n\,p^2/2$ numeri, la tabella del kernel $n^2$. Con $p=64$, quale è più piccola per $n=500$? E per $n=50\,000$?
 @ You have $n$ data with $p$ measurements and want the pairwise products. Writing the columns costs about $n\,p^2/2$ numbers, the kernel table $n^2$. With $p=64$, which is smaller for $n=500$? And for $n=50\,000$?
 **Pochi dati.** Colonne $500\cdot2048\approx 10^6$; tabella $250\,000$: vince il kernel.
@@ -192,21 +192,21 @@ for ⟦nome¦name⟧, K in ⟦kernel¦kernels⟧.items():
 @ It is the same perceptron as in the previous lesson. Instead of the coefficients it remembers how many times it got each datum wrong, and questions only the kernel. The columns give the rounds, the data remembered, the error on a thousand new points. With the plain product the fifty rounds end without finding a border, because a disc and the ring around it stay mixed for every line. With the other two, two rounds are enough, and about ten data out of a hundred and twenty decide.
 
 # errori
-::: errore Inventare una somiglianza qualunque ¦ Inventing any likeness at all
+::: errore Funzione non semidefinita positiva ¦ Function not positive semidefinite
 $K(x,x')=-\lVert x-x'\rVert$ sembra ragionevole, e la sua tabella viola la condizione. Il problema della strada perde la convessità, e il programma può restituire risultati senza senso.
 @ $K(x,x')=-\lVert x-x'\rVert$ seems reasonable, and its table violates the condition. The problem of the road loses its convexity, and the program may return meaningless results.
 :::
-::: errore Credere che più dimensioni significhi più sicurezza ¦ Believing that more dimensions mean more safety
+::: errore Separabilità in dimensione elevata ¦ Separability in high dimension
 In uno spazio abbastanza grande qualunque insieme di punti distinti si separa, anche con le classi assegnate a sorte. Zero errori sui dati visti, con un kernel ricco, è la norma.
 @ In a large enough space any set of distinct points can be separated, even with the classes assigned at random. Zero errors on the data seen, with a rich kernel, is the norm.
 :::
-::: errore Cercare i coefficienti delle misure ¦ Looking for the coefficients of the measurements
+::: errore Pesi delle variabili con un kernel non lineare ¦ Weights of the variables with a non-linear kernel
 Con un kernel curvo il peso di una singola misura non esiste più. Per capire che cosa guarda il modello si provano le sue risposte, mescolando una colonna alla volta.
 @ With a curved kernel the weight of a single measurement no longer exists. To understand what the model looks at we test its answers, shuffling one column at a time.
 :::
 
 # esercizi
-::: esercizio Tre somiglianze ¦ Three likenesses [base]
+::: esercizio Calcolo di tre kernel ¦ Computation of three kernels [base]
 Per $x=(1,2)$ e $x'=(3,1)$ calcola il kernel lineare, quello quadrato $(x\cdot x'+1)^2$, la campana con $\gamma=0{,}1$.
 @ For $x=(1,2)$ and $x'=(3,1)$ calculate the linear kernel, the square one $(x\cdot x'+1)^2$, the bell with $\gamma=0.1$.
 >>> soluzione
@@ -216,7 +216,7 @@ Per $x=(1,2)$ e $x'=(3,1)$ calcola il kernel lineare, quello quadrato $(x\cdot x
 **La campana.** La distanza al quadrato è $4+1=5$: $e^{-0{,}5}\approx 0{,}607$.
 @ **The bell.** The squared distance is $4+1=5$: $e^{-0.5}\approx 0.607$.
 :::
-::: esercizio Trovare le coordinate ¦ Finding the coordinates [base]
+::: esercizio Coordinate di un kernel quadratico ¦ Coordinates of a quadratic kernel [base]
 Per $K(x,x')=(x\cdot x')^2$ con due misure trova $\varphi$, e verificala con $x=(1,2)$, $x'=(3,1)$.
 @ For $K(x,x')=(x\cdot x')^2$ with two measurements find $\varphi$, and check it with $x=(1,2)$, $x'=(3,1)$.
 >>> soluzione
@@ -226,7 +226,7 @@ Per $K(x,x')=(x\cdot x')^2$ con due misure trova $\varphi$, e verificala con $x=
 **Il controllo.** $(1,2\sqrt2,4)\cdot(9,3\sqrt2,1)=9+12+4=25=5^2$.
 @ **The check.** $(1,2\sqrt2,4)\cdot(9,3\sqrt2,1)=9+12+4=25=5^2$.
 :::
-::: esercizio Lecita o illecita ¦ Lawful or unlawful [medio]
+::: esercizio Validità di una funzione kernel ¦ Validity of a kernel function [medio]
 Su due punti una somiglianza dà la tabella $\begin{pmatrix}1&2\\2&1\end{pmatrix}$. Può venire da un kernel? E $K(x,x')=xx'-1$ per numeri reali? E $K(x,x')=\min(x,x')$ per numeri positivi, sui punti $1$ e $3$?
 @ On two points a likeness gives the table $\begin{pmatrix}1&2\\2&1\end{pmatrix}$. Can it come from a kernel? And $K(x,x')=xx'-1$ for real numbers? And $K(x,x')=\min(x,x')$ for positive numbers, on the points $1$ and $3$?
 >>> soluzione
@@ -239,7 +239,7 @@ Su due punti una somiglianza dà la tabella $\begin{pmatrix}1&2\\2&1\end{pmatrix
 **Il minimo.** $\begin{pmatrix}1&1\\1&3\end{pmatrix}$: $c_1^2+2c_1c_2+3c_2^2=(c_1+c_2)^2+2c_2^2\ge0$. Sì, ed è vero per ogni scelta di punti: conta la parte comune dei segmenti $[0,x]$ e $[0,x']$.
 @ **The minimum.** $\begin{pmatrix}1&1\\1&3\end{pmatrix}$: $c_1^2+2c_1c_2+3c_2^2=(c_1+c_2)^2+2c_2^2\ge0$. Yes, and it is true for every choice of points: it measures the common part of the segments $[0,x]$ and $[0,x']$.
 :::
-::: esercizio Il centro di un gruppo ¦ The centre of a group [medio]
+::: esercizio Distanza dal centro di un gruppo ¦ Distance from the centre of a group [medio]
 Hai $m$ punti di un gruppo e un kernel. Trova la distanza al quadrato fra $\varphi(x)$ e la media delle $\varphi(x_i)$, usando soltanto $K$. Come se ne ricava un classificatore?
 @ You have $m$ points of a group and a kernel. Find the squared distance between $\varphi(x)$ and the mean of the $\varphi(x_i)$, using only $K$. How do we get a classifier from it?
 >>> soluzione
@@ -249,7 +249,7 @@ Hai $m$ punti di un gruppo e un kernel. Trova la distanza al quadrato fra $\varp
 **Il classificatore.** Si calcola per ogni classe e si sceglie il centro più vicino. L'ultimo termine è una costante di ogni gruppo.
 @ **The classifier.** We calculate it for every class and choose the nearest centre. The last term is a constant of each group.
 :::
-::: esercizio Costruire kernel nuovi ¦ Building new kernels [avanzato]
+::: esercizio Somma e prodotto di kernel ¦ Sum and product of kernels [avanzato]
 Mostra che se $K_1$ e $K_2$ sono kernel lo sono anche $K_1+K_2$ e $K_1K_2$. Deduci che per insiemi finiti $K(A,B)=2^{|A\cap B|}$ è un kernel.
 @ Show that if $K_1$ and $K_2$ are kernels so are $K_1+K_2$ and $K_1K_2$. Deduce that for finite sets $K(A,B)=2^{|A\cap B|}$ is a kernel.
 >>> soluzione
@@ -264,7 +264,7 @@ Mostra che se $K_1$ e $K_2$ sono kernel lo sono anche $K_1+K_2$ e $K_1K_2$. Dedu
 :::
 
 # domande
-::: domanda Dove abita il trucco ¦ Where the trick lives
+::: domanda Condizione per applicare un kernel ¦ Condition for applying a kernel
 Che cosa permette di usare un kernel in un metodo?
 @ What allows us to use a kernel in a method?
 ( ) Che i dati abbiano poche misure. | Anzi, i kernel servono soprattutto quando le misure sono tante.
@@ -274,7 +274,7 @@ Che cosa permette di usare un kernel in un metodo?
 (x) Che i dati compaiano soltanto attraverso prodotti scalari. | Allora si sostituisce ogni prodotto con $K$, e il resto rimane uguale.
 @ That the data appear only through dot products. | Then every product is replaced with $K$, and the rest stays the same.
 :::
-::: domanda Una campana strettissima ¦ A very narrow bell
+::: domanda Kernel gaussiano molto stretto ¦ Very narrow Gaussian kernel
 Con $\gamma$ enorme, che aspetto ha la tabella delle somiglianze?
 @ With an enormous $\gamma$, what does the table of likenesses look like?
 ( ) Numeri a caso. | Ogni numero è fissato dalla distanza fra i due punti.
@@ -284,7 +284,7 @@ Con $\gamma$ enorme, che aspetto ha la tabella delle somiglianze?
 ( ) Tutti uno. | È il caso opposto, $\gamma$ vicino a zero.
 @ All ones. | It is the opposite case, $\gamma$ near zero.
 :::
-::: domanda Quanto ricordare ¦ How much to remember
+::: domanda Dati conservati dopo l'addestramento ¦ Data kept after training
 Dopo l'addestramento, che cosa bisogna conservare per classificare casi nuovi con un kernel gaussiano?
 @ After training, what must be kept to classify new cases with a Gaussian kernel?
 ( ) Tutti i dati. | Quelli con $\alpha_i=0$ non entrano nella somma.

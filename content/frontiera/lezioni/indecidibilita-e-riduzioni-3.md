@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una domanda da nulla
+::: problema Indecidibilità di una proprietà semplice
 Rinunciamo a sapere se un programma si ferma. Accontentiamoci di una domanda più modesta: dato un programma, stamperà mai la parola `ciao`? Sembra un controllo da bambini. Oppure: due programmi fanno la stessa cosa? O ancora, senza programmi: con queste quattro tessere di domino, ripetute a piacere, si può ottenere la stessa parola sopra e sotto? Per ciascuna bisognerebbe rifare da capo il ragionamento del [dispettoso](unit:indecidibilita-e-riduzioni-1). C'è una scorciatoia?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 Le tessere di Emil Post: ognuna ha una parola sopra e una sotto. Si mettono in fila quante se ne vuole, anche ripetute, finché sopra e sotto si legge la stessa parola.
 
-::: previsione Quanto può essere lunga la soluzione
+::: previsione Problema della corrispondenza di Post
 Quattro tessere: $\tfrac{aab}{a}$, $\tfrac{ab}{abb}$, $\tfrac{ab}{bab}$, $\tfrac{ba}{aab}$. La fila più corta che riesce, quante tessere usa?
 ( ) Quattro, una per tipo.
 ( ) Otto.
@@ -83,7 +83,7 @@ Sia $\mathcal P$ una proprietà che riguarda **che cosa calcola** un programma, 
 | È lungo più di cento righe? | come è scritto | sì |
 | Si ferma entro mille passi su `x`? | un pezzo finito di esecuzione | sì |
 
-::: approfondimento Tessere, piastrelle, equazioni
+::: approfondimento Problemi indecidibili in matematica
 Emil Post trovò le idee principali di questa teoria negli anni Venti, prima di tutti, e per anni le tenne nel cassetto, temendo che fossero incomplete. Nel $1946$ dimostrò che il gioco delle tessere è indecidibile, e da allora è il punto di partenza preferito per ridurre: è un problema sulle parole, senza macchine in vista. Nel $1966$ Robert Berger fece lo stesso con le piastrelle colorate: nessun programma dice se un insieme di forme può coprire il piano. Nel $1970$ Yuri Matiyasevich, ventiduenne, completò il lavoro di Martin Davis, Hilary Putnam e Julia Robinson, e chiuse il problema da cui eravamo partiti: per le equazioni con numeri interi il procedimento cercato da Hilbert non esiste.
 :::
 
@@ -112,7 +112,7 @@ Da $A$ nascono le parole «ciò che si legge sopra, seguito dall'elenco delle te
 
 ## Esempi svolti {#esempi}
 
-::: esempio Stamperà mai ciao?
+::: esempio Riduzione dall'arresto alla stampa di una parola
 **Il verso giusto.** Si riduce $H$ alla domanda nuova.
 
 **La traduzione.** Dati $P$ e $x$, si cancellano da $P$ tutte le istruzioni di stampa e si aggiunge: esegui $P$ su $x$, poi stampa `ciao`.
@@ -164,21 +164,21 @@ Per l'ultimo gruppo la ricerca si arrende: aumentando il limite potrebbe trovare
 
 ## Gli errori tipici {#errori}
 
-::: errore Ridurre nel verso sbagliato
+::: errore Riduzione nel verso sbagliato
 «Il mio problema si riduce all'arresto» dice soltanto che **con** un giudice dell'arresto lo risolverei. Anche sommare due numeri si riduce all'arresto, e sommare è facilissimo.
 :::
 
-::: errore Eseguire il programma dentro la traduzione
+::: errore Esecuzione del programma durante la traduzione
 La funzione $f$ deve fermarsi sempre. Può **scrivere** «esegui $P$ su $x$» nel testo che produce, e scrivere non è eseguire.
 :::
 
-::: errore Applicare Rice a come il programma è scritto
+::: errore Teorema di Rice su proprietà del testo
 «Contiene la parola `while`» si controlla in un attimo. Il teorema riguarda le proprietà uguali per due programmi che danno sempre le stesse risposte, anche se scritti in modo diverso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Verificare una riduzione [base]
+::: esercizio Verifica di una riduzione fra insiemi [base]
 Sia $A$ l'insieme dei numeri pari e $B$ quello dei multipli di $10$. La funzione $f(n)=5n$ riduce $A$ a $B$? E $f(n)=10n$?
 >>> soluzione
 **La prima.** $5n$ è multiplo di $10$ se e solo se $n$ è pari: sì.
@@ -186,7 +186,7 @@ Sia $A$ l'insieme dei numeri pari e $B$ quello dei multipli di $10$. La funzione
 **La seconda.** $10n$ è sempre multiplo di $10$, anche per $n=3$, che è dispari: la doppia freccia cade. No.
 :::
 
-::: esercizio Quali cadono sotto Rice [base]
+::: esercizio Campo di applicazione del teorema di Rice [base]
 Quali domande sono indecidibili per il teorema di Rice? (a) $P$ dà lo stesso risultato su $3$ e su $5$. (b) $P$ usa più di dieci variabili. (c) $P$ si ferma su infiniti ingressi. (d) $P$ calcola una funzione calcolabile.
 >>> soluzione
 **(a) e (c).** Riguardano che cosa calcola, e valgono per alcuni programmi soltanto: indecidibili.
@@ -196,7 +196,7 @@ Quali domande sono indecidibili per il teorema di Rice? (a) $P$ dà lo stesso ri
 **(d)** Vale per ogni programma: la risposta è sempre sì, e si decide senza guardare.
 :::
 
-::: esercizio Due programmi uguali [medio]
+::: esercizio Equivalenza fra programmi [medio]
 Dimostra che decidere se due programmi danno le stesse risposte su ogni ingresso è impossibile, riducendo a questo il problema «$P$ accetta almeno una parola?».
 >>> soluzione
 **Il punto di partenza.** «$P$ accetta almeno una parola» è indecidibile per il teorema di Rice, e quindi anche «$P$ non ne accetta nessuna».
@@ -206,7 +206,7 @@ Dimostra che decidere se due programmi danno le stesse risposte su ogni ingresso
 **Il controllo.** $P'$ si ferma sempre. Se $P$ non accetta nulla, $P'$ rifiuta tutto come $N$. Se $P$ accetta una parola, $P'$ accetta le $y$ abbastanza lunghe, e differisce da $N$. Un giudice dell'uguaglianza deciderebbe la domanda iniziale.
 :::
 
-::: esercizio Tessere con una lettera sola [medio]
+::: esercizio Problema di Post con una sola lettera [medio]
 Se le parole delle tessere usano soltanto la lettera $a$, il gioco diventa decidibile. Trova il criterio e applicalo a $\tfrac{aaa}{a}$, $\tfrac{a}{aaaaa}$.
 >>> soluzione
 **La traduzione in numeri.** Conta soltanto la differenza $d_i=\lvert s_i\rvert-\lvert t_i\rvert$, e l'ordine è indifferente: si cercano quantità non tutte nulle con somma delle differenze zero.
@@ -216,7 +216,7 @@ Se le parole delle tessere usano soltanto la lettera $a$, il gioco diventa decid
 **L'esempio.** $d_1=2$, $d_2=-4$: quattro della prima e due della seconda, o più in breve due e una. Sopra $3+3+1=7$ lettere, sotto $1+1+5=7$.
 :::
 
-::: esercizio Le riduzioni si incollano [avanzato]
+::: esercizio Transitività delle riduzioni [avanzato]
 Dimostra che se $A\le_mB$ e $B\le_mC$ allora $A\le_mC$, e che $A\le_mB$ equivale a $\overline A\le_m\overline B$. Deduci che $H$ non si riduce al proprio complemento.
 >>> soluzione
 **Incollare.** Se $f$ e $g$ sono le due riduzioni, $g(f(w))$ si calcola sempre, e $w\in A\iff f(w)\in B\iff g(f(w))\in C$.
@@ -228,21 +228,21 @@ Dimostra che se $A\le_mB$ e $B\le_mC$ allora $A\le_mC$, e che $A\le_mB$ equivale
 
 ## Hai capito? {#domande}
 
-::: domanda Il verso della riduzione
+::: domanda Costruzione di una riduzione
 Vuoi dimostrare che il problema $N$ è indecidibile. Che cosa costruisci?
 ( ) Una traduzione da $N$ all'arresto. | Mostra che $N$ è al più difficile quanto l'arresto: potrebbe essere facile.
 ( ) Un programma che risolve $N$ in molti casi. | Sui casi difficili resterebbe il dubbio.
 (x) Una traduzione dall'arresto a $N$. | Un giudice per $N$ ne darebbe uno per l'arresto.
 :::
 
-::: domanda Che cosa riguarda Rice
+::: domanda Proprietà semantiche e sintattiche
 A quale domanda si applica il teorema di Rice?
 ( ) Il programma finisce con una riga vuota? | È una proprietà del testo, si guarda.
 (x) Il programma restituisce il massimo di ogni lista che riceve? | Riguarda ciò che calcola, e vale per alcuni programmi soltanto.
 ( ) Il programma si ferma entro cento passi sull'ingresso $0$? | Si esegue per cento passi e si sa.
 :::
 
-::: domanda La ricerca che si arrende
+::: domanda Ricerca limitata priva di esito
 Un programma prova tutte le file fino a cento tessere e non trova soluzioni. Che cosa si può concludere?
 ( ) Che il gioco è senza soluzione. | Servirebbe sapere quando fermarsi, e nessuna regola generale lo dice.
 (x) Che ogni eventuale soluzione usa più di cento tessere. | Oltre quel punto resta il silenzio.

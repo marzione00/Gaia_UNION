@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La stessa somma, sedici volte più lenta
+::: problema Ordine di visita di una matrice
 Una tabella ha $4096$ righe e $4096$ colonne di numeri. La si somma due volte. La prima percorrendo una riga dopo l'altra, la seconda una colonna dopo l'altra. Le addizioni sono le stesse, circa diciassette milioni, e il risultato è identico. Su una macchina di prova la prima richiede $0{,}6$ nanosecondi per numero e la seconda $9{,}5$. Che cosa fa il processore in quel tempo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due strade sulla stessa tabella
+::: previsione Visita per righe e per colonne
 Una tabella $16\times16$ è scritta in memoria riga dopo riga. La memoria vicina contiene otto blocchi, e ogni blocco quattro valori consecutivi. Leggendo **per colonne**, quante delle $256$ letture trovano il valore già vicino?
 ( ) $192$, tre su quattro.
 ( ) $128$, la metà.
@@ -74,7 +74,7 @@ Se un piano risponde in un tempo $t$ e una frazione $m$ delle letture manca, il 
 
 La formula si applica dal fondo verso l'alto. Il suo messaggio è che pochi mancati pesano molto: con $t=1$ ns e memoria a $100$ ns, passare dal $5\%$ all'$1\%$ di mancati porta il tempo medio da $6$ a $2$ ns. Tre volte più veloce, cambiando quattro letture su cento.
 
-::: approfondimento Il muro della memoria
+::: approfondimento Divario fra processore e memoria
 Verso il 1980 un processore e la sua memoria andavano allo stesso passo, e le cache erano una rarità. Nei vent'anni seguenti i processori diventarono più veloci di circa la metà ogni anno, le memorie di meno di un decimo. Due crescite esponenziali con basi diverse si allontanano esponenzialmente: nel 1995 William Wulf e Sally McKee pubblicarono poche pagine con un titolo che annunciava l'urto contro il muro della memoria. Da allora una parte crescente dei transistor è dedicata alle cache: nei processori di oggi occupano spesso più superficie dei circuiti che calcolano. Il motivo della lentezza è fisico. Una cella è un condensatore minuscolo: cede poca carica e va letta con pazienza, e un segnale che attraversa la scheda impiega già qualche nanosecondo.
 :::
 
@@ -88,7 +88,7 @@ Verso il 1980 un processore e la sua memoria andavano allo stesso passo, e le ca
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre piani, un tempo solo
+::: esempio Tempo medio di accesso a tre livelli
 L1 risponde in $4$ colpi di orologio e manca il $5\%$ delle letture. L2 risponde in $12$ e manca il $20\%$ di quelle che riceve. L3 risponde in $40$ e ne manca la metà. La memoria costa $200$ colpi. Qual è il tempo medio?
 
 **Dal basso.** Per chi arriva a L3: $40+0{,}5\cdot200=140$. Per chi arriva a L2: $12+0{,}2\cdot140=40$.
@@ -98,7 +98,7 @@ L1 risponde in $4$ colpi di orologio e manca il $5\%$ delle letture. L2 risponde
 **Chi arriva in fondo.** $0{,}05\cdot0{,}2\cdot0{,}5=0{,}005$: cinque letture su mille raggiungono la memoria.
 :::
 
-::: esempio Il conto del problema
+::: esempio Numero di mancati di due visite
 Nella tabella del problema i numeri sono da $4$ byte e i blocchi da $64$. Quante letture mancano nei due ordini?
 
 **Per righe.** Un blocco contiene $16$ numeri: un mancato ogni $16$, circa un milione. Inoltre il processore si accorge che si sta andando in fila e chiede i blocchi seguenti in anticipo.
@@ -148,21 +148,21 @@ Con quindici blocchi la strada per colonne manca sempre, con sedici fa bene quan
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che ogni lettura costi uguale
+::: errore Costo uniforme degli accessi
 Contare le operazioni basta a confrontare algoritmi molto diversi fra loro. Fra due programmi che fanno le stesse operazioni il tempo può variare di dieci volte, e a decidere è l'ordine in cui toccano i dati.
 :::
 
-::: errore Credere che una cache più grande risolva tutto
+::: errore Dimensione della cache come rimedio generale
 Una cache più grande è anche più lenta, e più lontana. Per questo i piani sono molti. E un programma che salta a caso su un miliardo di dati manca quasi sempre, con qualunque cache.
 :::
 
-::: errore Guardare la percentuale di letture a segno
+::: errore Frequenza di successo al posto dei mancati
 $97\%$ e $99\%$ sembrano quasi uguali. In mancati sono $3\%$ e $1\%$: tre volte tanto, e sono i mancati a costare. Conviene sempre ragionare sulla parte piccola.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un tempo medio [base]
+::: esercizio Calcolo del tempo medio di accesso [base]
 Una cache risponde in $2$ ns e la memoria in $80$ ns. Quanto vale il tempo medio con il $4\%$ di mancati? Quale percentuale di mancati lo porterebbe a $3$ ns?
 >>> soluzione
 **Il tempo.** $2+0{,}04\cdot80=5{,}2$ ns.
@@ -170,7 +170,7 @@ Una cache risponde in $2$ ns e la memoria in $80$ ns. Quanto vale il tempo medio
 **La percentuale.** $2+80m=3$ dà $m=\tfrac1{80}=1{,}25\%$.
 :::
 
-::: esercizio Quanti blocchi si toccano [base]
+::: esercizio Numero di blocchi letti [base]
 Un vettore di $1000$ interi da $8$ byte comincia all'inizio di un blocco da $64$ byte. Quanti mancati ci sono leggendolo tutto, partendo da una cache vuota? E leggendo un elemento ogni otto? E uno ogni sedici?
 >>> soluzione
 **Tutto.** $8000/64=125$ blocchi, $125$ mancati su $1000$ letture.
@@ -180,7 +180,7 @@ Un vettore di $1000$ interi da $8$ byte comincia all'inizio di un blocco da $64$
 **Uno ogni sedici.** Le letture sono $63$, e i mancati altrettanti.
 :::
 
-::: esercizio Riconoscere la località [medio]
+::: esercizio Località temporale e spaziale [medio]
 Il ciclo `for (i = 0; i < n; i++) s = s + v[i] * v[i];` tocca `s`, `i`, `v[i]` e le proprie istruzioni. Per ciascuno di' quale località sfrutta.
 >>> soluzione
 **`s` e `i`.** Nel tempo: gli stessi due valori a ogni giro. Un compilatore li tiene nei registri.
@@ -190,7 +190,7 @@ Il ciclo `for (i = 0; i < n; i++) s = s + v[i] * v[i];` tocca `s`, `i`, `v[i]` e
 **Le istruzioni.** Tutte e due: sono in fila, e si rileggono a ogni giro. Anche per loro c'è una cache L1, separata da quella dei dati.
 :::
 
-::: esercizio Quando conviene una cache più grande [medio]
+::: esercizio Convenienza di una cache più grande [medio]
 Oggi L1 risponde in $4$ colpi e manca il $5\%$; dopo L1 il tempo medio è $40$. Raddoppiandola i mancati scendono al $4\%$ e il tempo sale a $5$ colpi. Conviene? E se il piano di sotto costasse $140$ colpi?
 >>> soluzione
 **Oggi.** $4+0{,}05\cdot40=6$. Raddoppiata: $5+0{,}04\cdot40=6{,}6$. Peggiora.
@@ -198,7 +198,7 @@ Oggi L1 risponde in $4$ colpi e manca il $5\%$; dopo L1 il tempo medio è $40$. 
 **Con $140$.** $4+7=11$ contro $5+5{,}6=10{,}6$: conviene. Più il viaggio è lungo, più vale la pena di evitarlo.
 :::
 
-::: esercizio Il viaggio più lungo del dovuto [avanzato]
+::: esercizio Caso sfavorevole della politica LRU [avanzato]
 Una cache contiene $k$ blocchi e fa uscire quello usato meno di recente. Un programma visita in cerchio $k+1$ blocchi, molte volte. Dimostra che ogni visita manca. Quanti mancati farebbe chi conoscesse il futuro e scegliesse sempre l'uscita migliore?
 >>> soluzione
 **Sempre mancato.** Quando si arriva a un blocco, dall'ultima sua visita se ne sono toccati altri $k$, tutti diversi. Sono i $k$ più recenti, riempiono la cache, e quello cercato ne è fuori. $\square$
@@ -210,21 +210,21 @@ Una cache contiene $k$ blocchi e fa uscire quello usato meno di recente. Un prog
 
 ## Hai capito? {#domande}
 
-::: domanda Perché a blocchi
+::: domanda Motivazione dei trasferimenti a blocchi
 Perché la memoria consegna $64$ byte anche quando ne è stato chiesto uno?
 ( ) Per semplicità: un byte solo è troppo piccolo per essere trasportato. | Si potrebbe, e il viaggio costerebbe quasi uguale.
 (x) Perché è probabile che servano presto anche i suoi vicini. | È la località nello spazio, trasformata in circuito.
 ( ) Per controllare che il byte sia giusto. | I controlli sugli errori esistono, e sono un'altra faccenda.
 :::
 
-::: domanda Il dato riusato
+::: domanda Località temporale insufficiente
 Un programma rilegge lo stesso valore dopo un miliardo di altre letture, sparse in tutta la memoria. Lo trova in cache?
 (x) Quasi certamente no. | Il suo blocco è uscito da molto tempo.
 ( ) Sì, perché è già stato letto una volta. | Una cache conserva ciò che è recente, e nel frattempo si è riempita di altro.
 ( ) Dipende dal valore. | Il contenuto è irrilevante: conta l'indirizzo.
 :::
 
-::: domanda Dove si guadagna di più
+::: domanda Priorità nella riduzione del tempo medio
 Un programma ha $98$ letture su $100$ a segno, a $1$ ns, e due mancate, a $100$ ns. Che cosa conviene migliorare?
 ( ) È indifferente. | I due pesi sono diversi: $98$ ns contro $200$ ogni cento letture.
 (x) I mancati. | Due letture costano il doppio di tutte le altre insieme.

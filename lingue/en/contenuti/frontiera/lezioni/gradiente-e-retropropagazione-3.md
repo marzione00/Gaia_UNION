@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One step an hour
+::: problema Cost of the gradient over all the data
 You have a million photographs. The gradient of the error is a mean over all of them: to calculate it the network must look at them one by one, and it takes an hour. Then you take **one** step of descent. Tens of thousands are needed. What would you change?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Adding the memory
+::: previsione Effect of momentum in a narrow valley
 In a valley $64$ times steeper sideways than along the floor, with step $0.02$, it takes $223$ plain steps for the height to go below one thousandth and stay there. With the same step and a momentum that keeps $80\%$ of the speed, how many are needed?
 ( ) About $180$: we save a fifth.
 (x) Fewer than $50$.
@@ -86,7 +86,7 @@ With $\kappa=64$ the two factors are $\tfrac{63}{65}\approx 0.969$ and $\tfrac79
 
 **When to stop.** We follow the error on data kept aside. As long as it falls we go on; when it rises again, while that on the data seen still falls, the network has begun to learn by heart. A brake that shortens the weights at every step delays that moment.
 
-::: approfondimento Learning from wrong estimates
+::: approfondimento Robbins, Monro and stochastic approximation
 In $1951$ Herbert Robbins and Sutton Monro proved that we can find the zero of a function knowing only noisy measurements of it, provided the steps shrink neither too much nor too little: their sum must be infinite, that of their squares finite. Like $\tfrac1k$, for example. Momentum is from $1964$, by Boris Polyak, who was thinking precisely of a heavy ball. Adam is from $2014$, by Diederik Kingma and Jimmy Ba. Three ideas born in three eras, and every training run today uses them together.
 :::
 
@@ -102,7 +102,7 @@ In $1951$ Herbert Robbins and Sutton Monro proved that we can find the zero of a
 
 ## Worked examples {#esempi}
 
-::: esempio How reliable a batch is
+::: esempio Standard error of a batch gradient
 One component of the true gradient is $0.5$. From one example to another it varies with deviation $5$. With batches of $100$ and of $400$, with what probability does the estimate have the right sign?
 
 **The standard errors.** $\tfrac5{\sqrt{100}}=0.5$ and $\tfrac5{\sqrt{400}}=0.25$.
@@ -112,7 +112,7 @@ One component of the true gradient is $0.5$. From one example to another it vari
 **The reading.** Four times the work to halve the error. Four steps with small batches cost the same, and usually take us further.
 :::
 
-::: esempio Two steps with memory
+::: esempio Two steps with momentum
 The weight starts from $1$, the gradient is $2$ at both steps, $\eta=0.1$ and $\beta=0.9$. Where do we get to? And without memory?
 
 **The velocity.** $v=2$, then $0.9\cdot2+2=3.8$.
@@ -122,7 +122,7 @@ The weight starts from $1$, the gradient is $2$ at both steps, $\eta=0.1$ and $\
 **The reading.** If the gradient stays the same the velocity tends to $\tfrac2{1-0.9}=20$: the step becomes ten times longer.
 :::
 
-::: esempio Adam's first step
+::: esempio First Adam update
 Two weights have gradients $100$ and $0.001$. How far do they move at the first step, with $\eta=0.01$?
 
 **The corrected means.** At step $1$ we have $\hat m=g$ and $\hat q=g^2$, so the ratio is $\tfrac{g}{|g|}=1$ for both.
@@ -167,21 +167,21 @@ Every row has read ten thousand examples. With the full batch we take ten steps 
 
 ## Common mistakes {#errori}
 
-::: errore Blaming the network when the step is wrong
+::: errore Excessive step attributed to the network
 A loss that grows or becomes infinite asks for a shorter step. One that falls very slowly asks for a longer one. Before changing the shape of the network we try the step, in jumps of three or ten times.
 :::
 
-::: errore Batches that are all alike
+::: errore Unshuffled batches
 If the data are sorted by class, one batch contains only cats and the next only dogs: the estimate of the gradient is biased at every step. Before every epoch we shuffle the examples.
 :::
 
-::: errore Watching only the loss on the data seen
+::: errore Monitoring limited to the training loss
 That one almost always falls. The moment to stop is seen on the other curve, that of the data kept aside.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the steps [base]
+::: esercizio Number of steps per epoch [base]
 You have $50\,000$ examples and batches of $128$. How many steps does an epoch take, counting the last incomplete batch too? How many do ten epochs take?
 >>> soluzione
 **One epoch.** $\tfrac{50\,000}{128}=390.625$: that is $390$ full batches and one of $80$ examples, $391$ steps.
@@ -189,7 +189,7 @@ You have $50\,000$ examples and batches of $128$. How many steps does an epoch t
 **Ten epochs**: $3910$ steps.
 :::
 
-::: esercizio The longest step [base]
+::: esercizio Maximum stable step [base]
 $f(x,y)=\tfrac12(x^2+25y^2)$. Which plain step makes the descent blow up? Which is the best, and what factor does it give?
 >>> soluzione
 **The limit.** $\tfrac2{25}=0.08$.
@@ -197,7 +197,7 @@ $f(x,y)=\tfrac12(x^2+25y^2)$. Which plain step makes the descent blow up? Which 
 **The best.** $\tfrac2{1+25}\approx 0.077$, with factor $\tfrac{24}{26}\approx 0.923$.
 :::
 
-::: esercizio With the best momentum [medio]
+::: esercizio Optimal momentum parameters [medio]
 For the valley of the previous exercise find $\beta$ and the factor of the best momentum. How many steps does it take, roughly, to reduce the distance a thousand times with the two methods?
 >>> soluzione
 **The factor.** $\sqrt\kappa=5$, so $\tfrac{5-1}{5+1}=\tfrac23$, and $\beta=\tfrac49\approx 0.44$.
@@ -205,7 +205,7 @@ For the valley of the previous exercise find $\beta$ and the factor of the best 
 **The steps.** $\tfrac{\ln1000}{-\ln(24/26)}\approx 86$ against $\tfrac{\ln1000}{-\ln(2/3)}\approx 17$.
 :::
 
-::: esercizio Equal pushes and alternating pushes [medio]
+::: esercizio Limiting velocity with momentum [medio]
 With memory $\beta$, what velocity do we reach if the gradient is always $g$? And if it alternates $g$, $-g$, $g$, $-g$? Calculate the two values with $\beta=0.9$ and interpret them in the valley.
 >>> soluzione
 **Always equal.** $v=\beta v+g$ gives $v=\tfrac g{1-\beta}=10g$.
@@ -215,7 +215,7 @@ With memory $\beta$, what velocity do we reach if the gradient is always $g$? An
 **In the valley.** Along the floor we go ten times faster; between the walls the knocks are halved.
 :::
 
-::: esercizio How wide the cloud is [avanzato]
+::: esercizio Stationary spread around the minimum [avanzato]
 In the valley with curvatures $1$ and $64$ the gradient has noise of deviation $2$ per component. With plain step $0.02$, what is the mean height $\tfrac12(x^2+64y^2)$ in the steady state? What happens if we halve the step?
 >>> soluzione
 **The variances.** $V=\tfrac{\eta s^2}{\lambda(2-\eta\lambda)}$: for $\lambda=1$ we have $\tfrac{0.08}{1.98}\approx 0.0404$; for $\lambda=64$ we have $\tfrac{0.08}{64\cdot0.72}\approx 0.00174$.
@@ -227,21 +227,21 @@ In the valley with curvatures $1$ and $64$ the gradient has noise of deviation $
 
 ## Did you get it? {#domande}
 
-::: domanda Larger batches
+::: domanda Batch size and step size
 You go from batches of $32$ to batches of $128$ examples. What happens to the error in estimating the gradient?
 ( ) It vanishes, because $128$ is a lot. | It stays as long as the batch is smaller than the data.
 (x) It halves. | Four times the examples, the square root of four times less error.
 ( ) It becomes a quarter. | What becomes a quarter is the variance; the typical error is its root.
 :::
 
-::: domanda The loss blows up
+::: domanda Diagnosis of a diverging loss
 After a few steps the loss becomes enormous. What is the first thing to try?
 ( ) Wait: the noise of the batches will calm down. | A step beyond the limit amplifies the errors every time.
 ( ) Add layers. | The larger network would have the same problem with the step.
 (x) Shorten the step. | If it exceeds two divided by the largest curvature, every bounce is higher than the one before.
 :::
 
-::: domanda What memory does
+::: domanda Conditions favourable to momentum
 In which situation does momentum bring the greatest advantage?
 ( ) When the valley is round. | There the plain step already goes straight to the minimum.
 ( ) When the gradient is null. | If the gradient stays null the velocity dies out on its own.

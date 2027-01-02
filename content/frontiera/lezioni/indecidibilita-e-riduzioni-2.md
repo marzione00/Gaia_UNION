@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un caso isolato, o la regola?
+::: problema Diffusione dei problemi indecidibili
 Il [problema dell'arresto](unit:indecidibilita-e-riduzioni-1) è senza giudice. Forse è una stranezza, costruita apposta con un programma che si contraddice da solo, e tutti gli altri problemi si risolvono. Oppure i problemi risolvibili sono poche isole in un mare. Come si può contare quanti sono gli uni e quanti gli altri, se sono infiniti entrambi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti problemi hanno un programma
+::: previsione Cardinalità di problemi e programmi
 Un problema è un insieme di numeri naturali: quelli per cui la risposta è sì. Scegliamone uno «a caso», tirando una moneta per ogni numero. Che probabilità c'è che qualche programma lo decida?
 ( ) Circa metà.
 ( ) Quasi certa: i programmi sono infiniti.
@@ -86,7 +86,7 @@ L'ultima riga segue dal teorema delle [due sentinelle](unit:macchine-di-turing-2
 Una teoria formale che parla di programmi, o di numeri interi, e dimostra soltanto cose vere lascia **indimostrata** qualche affermazione vera.
 :::
 
-::: approfondimento Una risposta data alla vigilia
+::: approfondimento Programma di Hilbert e risposta di Gödel
 L'$8$ settembre $1930$, a Königsberg, David Hilbert concluse un discorso con la frase che sarebbe stata incisa sulla sua tomba: dobbiamo sapere, sapremo. Il giorno prima, nella stessa città, a una tavola rotonda, un ventiquattrenne di nome Kurt Gödel aveva annunciato a bassa voce di avere trovato affermazioni vere e indimostrabili. Quasi nessuno ci fece caso, tranne John von Neumann, che lo prese da parte e nel giro di poche settimane ne ricavò da solo una conseguenza ulteriore, per scoprire che Gödel l'aveva già. Sei anni dopo Turing mostrò che il limite sta nel calcolare stesso, qualunque sia la teoria.
 :::
 
@@ -107,7 +107,7 @@ Quale delle due? Se $P$ si fermasse, basterebbe scrivere i suoi passi uno per un
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una funzione che cresce troppo per essere calcolata
+::: esempio Funzione non calcolabile per crescita
 Definiamo $f(n)=1+$ il più grande numero stampato da un programma lungo al più $n$ caratteri, senza ingresso, che si ferma.
 
 **È ben definita.** I programmi lunghi al più $n$ sono in numero finito.
@@ -157,21 +157,21 @@ $D$ è calcolabile, perché tutte le funzioni dell'elenco danno sempre un risult
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che la diagonale richieda un elenco sbagliato
+::: errore Diagonale attribuita a un elenco incompleto
 Vale per **ogni** elenco. Aggiungere la riga mancante ne produce uno nuovo, con una nuova riga che manca.
 :::
 
-::: errore «Vero e indimostrabile, quindi misterioso»
+::: errore Indimostrabilità intesa come mistero
 Indimostrabile **in quella teoria**. Una teoria con assiomi in più può dimostrarla, e lascerà fuori altre frasi. Il limite riguarda ogni sistema, uno alla volta.
 :::
 
-::: errore Usare Gödel per ogni cosa
+::: errore Estensione impropria dei teoremi di Gödel
 Il teorema parla di teorie formali che contengono un po' di aritmetica o di programmi. Sulla coscienza, sulla politica, sull'amore tace.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio La diagonale di una tabella piccola [base]
+::: esercizio Diagonale di una tabella finita [base]
 Le righe sono $0110$, $1101$, $0011$, $1010$. Scrivi la riga contraria della diagonale. Quante righe diverse da tutte e quattro esistono?
 >>> soluzione
 **La diagonale.** $0,1,1,0$. La contraria è $1001$.
@@ -179,7 +179,7 @@ Le righe sono $0110$, $1101$, $0011$, $1010$. Scrivi la riga contraria della dia
 **Le altre.** Le righe possibili sono $2^4=16$, quindi $12$ mancano. La diagonale ne indica una senza cercarla, e funziona anche quando le righe sono infinite.
 :::
 
-::: esercizio Quale segnale arriva [base]
+::: esercizio Problemi riconoscibili e co-riconoscibili [base]
 Per ciascun problema di' se il «sì» e il «no» hanno un segnale: (a) $P$ stampa prima o poi la parola `ciao`; (b) $P$ non legge mai la sua terza riga; (c) un numero $n$ ha più di dieci divisori.
 >>> soluzione
 **(a)** Il sì arriva: si esegue e si guarda. Il no manca.
@@ -189,7 +189,7 @@ Per ciascun problema di' se il «sì» e il «no» hanno un segnale: (a) $P$ sta
 **(c)** Arrivano entrambi: si contano i divisori e si finisce.
 :::
 
-::: esercizio Contare i problemi risolvibili [medio]
+::: esercizio Numerabilità dei linguaggi decidibili [medio]
 Dimostra che i linguaggi decidibili sono infiniti e numerabili, e che quelli riconoscibili sono anch'essi numerabili. Che cosa concludi sui linguaggi irriconoscibili?
 >>> soluzione
 **Infiniti.** Per ogni $n$ il linguaggio $\{a^n\}$ è decidibile, e sono tutti diversi.
@@ -199,7 +199,7 @@ Dimostra che i linguaggi decidibili sono infiniti e numerabili, e che quelli ric
 **Gli altri.** I linguaggi in tutto sono tanti quanti i sottoinsiemi di un insieme numerabile, cioè più che numerabili. Togliendone una quantità numerabile ne restano più che numerabili: quasi tutti sono irriconoscibili.
 :::
 
-::: esercizio Il barbiere e gli aggettivi [medio]
+::: esercizio Paradosso di Grelling [medio]
 Un aggettivo è **autologico** se descrive sé stesso («corto» è corto) ed **eterologico** se non lo fa («lunghissimo» è breve). La parola «eterologico» è eterologica? Riconosci la tabella, la diagonale e la riga contraria. Perché qui non si dimostra un teorema?
 >>> soluzione
 **La tabella.** Righe: aggettivi. Colonne: parole. Una casella dice se l'aggettivo descrive la parola.
@@ -209,7 +209,7 @@ Un aggettivo è **autologico** se descrive sé stesso («corto» è corto) ed **
 **La differenza.** Nella lingua comune nessuno ha promesso che ogni aggettivo sia applicabile a ogni parola con un sì o un no. Per i programmi la tabella è definita con precisione, e la contraddizione cade per forza sull'ipotesi che esista il giudice.
 :::
 
-::: esercizio Fermarsi su ogni ingresso [avanzato]
+::: esercizio Arresto su ogni ingresso [avanzato]
 Sia $T=\{\langle P\rangle: P\text{ si ferma su ogni ingresso}\}$. Dimostra che $T$ è irriconoscibile, usando una diagonale sui programmi che si fermano sempre. Suggerimento: se $T$ fosse riconoscibile si potrebbero [elencare](unit:macchine-di-turing-2) tutti i suoi elementi.
 >>> soluzione
 **L'elenco.** Da una macchina che riconosce $T$ se ne ricava una che stampa uno dopo l'altro tutti i programmi di $T$: $P_1,P_2,\dots$
@@ -223,21 +223,21 @@ Sia $T=\{\langle P\rangle: P\text{ si ferma su ogni ingresso}\}$. Dimostra che $
 
 ## Hai capito? {#domande}
 
-::: domanda Perché la riga verde manca
+::: domanda Diversità della riga diagonale
 Come si dimostra che la riga contraria alla diagonale è diversa dalla riga numero $1000$?
 ( ) Osservando che è scritta in fondo. | La posizione nel disegno è indifferente.
 ( ) Confrontandole in tutte le colonne. | Sarebbero infinite, e una è sufficiente.
 (x) Guardando la colonna $1000$, dove le due righe sono opposte per costruzione. | Basta un posto, scelto in anticipo per ogni riga.
 :::
 
-::: domanda Riconoscibile e indecidibile
+::: domanda Segnale mancante nel problema dell'arresto
 Che cosa manca al problema dell'arresto, che è riconoscibile e indecidibile?
 ( ) Un segnale quando la risposta è sì. | C'è: il programma si ferma, e lo si vede.
 ( ) Una definizione precisa. | La definizione c'è, ed è ciò che permette la dimostrazione.
 (x) Un segnale quando la risposta è no. | «Gira per sempre» non si vede mai accadere.
 :::
 
-::: domanda Il teorema di Gödel
+::: domanda Incompletezza dal problema dell'arresto
 Come si ricava l'incompletezza dal problema dell'arresto?
 ( ) Alcune affermazioni sono né vere né false. | Un programma si ferma oppure no: una delle due frasi è vera.
 ( ) Le dimostrazioni sono troppo lunghe per essere scritte. | La lunghezza è finita, e nella teoria basta questo.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The perfect mark
+::: problema Memorisation and generalisation
 Two students prepare on the same fifty solved exercises. At the check, on the same fifty, the first gets them all right and the second gets six wrong. Which of the two would you choose to solve exercise fifty-one?
 :::
 
@@ -29,7 +29,7 @@ The analogy with school has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione An ever freer curve
+::: previsione Error and flexibility of the model
 Twelve points follow a wave, with a little noise. To them we fit a polynomial of degree $0$, then $1$, $2$, up to $11$. What happens to the errors on the twelve points seen and on two hundred new points?
 ( ) Both fall, ever more slowly.
 (x) The first falls to zero, the second falls and then rises.
@@ -85,7 +85,7 @@ If we compare $M$ rules decided in advance, with losses between $0$ and $1$, on 
 
 The number of rules enters through a logarithm: trying a hundred instead of one, with a thousand examples and $\delta=0.05$, widens the margin from $0.039$ to $0.062$. The number of examples enters through a root in the denominator: halving the margin takes four times as many.
 
-::: approfondimento What learning means
+::: approfondimento Vapnik, Chervonenkis and learning theory
 At the end of the nineteen-sixties Vladimir Vapnik and Alexey Chervonenkis asked when the seen risk approaches the true one even if the rules to choose from are infinitely many. The answer is a measure of flexibility: the largest number of points that the family of rules manages to divide in every possible way. The lines of the plane divide three points in every way, never four. If that number is finite, with enough data the two risks come close, whatever the population. Today's neural networks have an enormous flexibility and work all the same: understanding why is still an open question.
 :::
 
@@ -99,7 +99,7 @@ At the end of the nineteen-sixties Vladimir Vapnik and Alexey Chervonenkis asked
 
 ## Worked examples {#esempi}
 
-::: esempio Four points, two rules
+::: esempio Comparison of two rules on four points
 The examples are $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$. One rule is the least-squares line, the other is the cubic that passes through all four. How much do they err on the data seen, and what do they predict for $x=4$?
 
 **The line.** $f(x)=0.9+0.9\,x$, with mean squared error $0.175$. It predicts $4.5$.
@@ -109,7 +109,7 @@ The examples are $(0,1)$, $(1,2)$, $(2,2)$, $(3,4)$. One rule is the least-squar
 **The reading.** The zero error only says that four coefficients are enough to chase four numbers. If the fifth point were $(4,5)$, the line would be off by $0.5$ and the cubic by $6$.
 :::
 
-::: esempio How precise an envelope is
+::: esempio Uncertainty of an estimated error
 A rule gets $12$ cases wrong out of $100$ set aside. What is its true risk? And if the cases were $1000$, with $120$ errors?
 
 **With a hundred cases.** The standard error is $\sqrt{\tfrac{0.12\cdot0.88}{100}}\approx 0.032$: the risk lies roughly between $6\%$ and $18\%$.
@@ -119,7 +119,7 @@ A rule gets $12$ cases wrong out of $100$ set aside. What is its true risk? And 
 **The reading.** Two rules with $12$ and $14$ errors out of a hundred cannot be told apart. Advantages this small call for much larger envelopes.
 :::
 
-::: esempio The machine that remembers everything
+::: esempio Rule of pure memory
 A rule keeps the list of the examples. If the case is in the list it gives the answer written there, otherwise it always answers “no”. The cases with answer “yes” are $30\%$. What is its risk?
 
 **On the data seen.** Zero.
@@ -171,21 +171,21 @@ The rule of the neighbours answers with the mean of the $k$ nearest examples. Wi
 
 ## Common mistakes {#errori}
 
-::: errore Measuring on the wrong pile
+::: errore Error measured on the training data
 “The model is $99\%$ accurate” is an empty sentence until we know the pile on which it was measured. On the data seen even a telephone directory reaches $100\%$.
 :::
 
-::: errore Opening the envelope more than once
+::: errore Repeated use of the test data
 After a disappointing exam we change something and try again on the same envelope. At the third attempt that envelope has become a choosing pile, and its score is as generous as all the others.
 :::
 
-::: errore Forgetting where the data come from
+::: errore Ignored source population
 The guarantee holds for cases drawn from the same population. A rule learned on photographs taken by day may be excellent on the envelope, also by day, and useless at night.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio What is happening here [base]
+::: esercizio Diagnosis of overfitting and underfitting [base]
 Three rules have these errors (seen, new): A $(2\%,25\%)$, B $(22\%,24\%)$, C $(9\%,11\%)$. Always saying the most frequent category gives $25\%$. What would you say of each?
 >>> soluzione
 **A** has learned by heart: excellent on the data seen, on the new ones it is worth as much as always saying the same thing.
@@ -195,7 +195,7 @@ Three rules have these errors (seen, new): A $(2\%,25\%)$, B $(22\%,24\%)$, C $(
 **C** is the only one that has learned something that holds elsewhere too.
 :::
 
-::: esercizio How large an envelope [base]
+::: esercizio Size of the test set [base]
 You expect a risk close to $10\%$ and want a standard error of $0.01$. How many cases do you put in the envelope? And for $0.005$?
 >>> soluzione
 **The calculation.** $m=\tfrac{0.1\cdot0.9}{0.01^2}=900$.
@@ -203,7 +203,7 @@ You expect a risk close to $10\%$ and want a standard error of $0.01$. How many 
 **Half.** $3600$: four times as many.
 :::
 
-::: esercizio Its own neighbour [medio]
+::: esercizio Training error of the nearest neighbour [medio]
 A rule answers with the category of the nearest example. At every point there are two categories, with probabilities $0.8$ and $0.2$, and position does not matter. What is the error on the data seen, the one on new data, and that of the rule that always says the frequent category?
 >>> soluzione
 **On the seen.** Zero: every example finds itself.
@@ -213,7 +213,7 @@ A rule answers with the category of the nearest example. At every point there ar
 **The comparison.** The fixed rule errs $0.20$ of the time. Following the neighbour means imitating the odd cases too.
 :::
 
-::: esercizio Fifty rules in a race [medio]
+::: esercizio Selection bias among fifty rules [medio]
 With two hundred choosing examples you compare $50$ rules, decided before looking at them. The best has a seen error of $0.18$. With $\delta=0.05$, how high can its true risk be? And what margin would you have with a single rule?
 >>> soluzione
 **Fifty.** $\sqrt{\tfrac{\ln(1000)}{400}}\approx 0.131$, so at most $0.31$.
@@ -223,7 +223,7 @@ With two hundred choosing examples you compare $50$ rules, decided before lookin
 **The reading.** The formula is cautious, because it holds for any population. Its message remains: the margin grows with the number of trials, slowly, and falls with the data, slowly too.
 :::
 
-::: esercizio Generosity, calculated [avanzato]
+::: esercizio Optimism of the training error [avanzato]
 The rule is a constant, the mean $\bar y$ of $n$ examples with variance $\sigma^2$. Find the mean of the seen risk $\tfrac1n\sum(y_i-\bar y)^2$ and that of the true risk $E(y-\bar y)^2$ on a new case. What is the difference?
 >>> soluzione
 **The seen.** $E\big[\sum(y_i-\bar y)^2\big]=(n-1)\sigma^2$, so on average $\sigma^2\big(1-\tfrac1n\big)$.
@@ -235,21 +235,21 @@ The rule is a constant, the mean $\bar y$ of $n$ examples with variance $\sigma^
 
 ## Did you get it? {#domande}
 
-::: domanda What the second pile is for
+::: domanda Function of the validation data
 Why, besides the one for the exam, do we keep a pile for choosing?
 (x) Because whoever was chosen with some data receives a generous score from those data. | The choice uses up the honesty of the pile; the exam must stay intact.
 ( ) Because two measurements are more precise than one. | Precision depends on how many cases there are, and a single larger pile would do better.
 ( ) Because the machine must learn twice. | On the second pile the machine only answers.
 :::
 
-::: domanda An error equal to zero
+::: domanda Meaning of a zero error
 A rule has zero error on the thousand examples it learned from. What does this tell us about its true risk?
 (x) Almost nothing, until it is tried on new cases. | It depends on how much freedom it had and how much noise there was.
 ( ) It is high: the rule has certainly learned the noise. | If there is no noise, a correct rule has zero error.
 ( ) It is zero, or very close. | A list that remembers everything has zero error and may be wrong everywhere else.
 :::
 
-::: domanda More data or more freedom
+::: domanda Choice between more data and more flexibility
 A rule errs $30\%$ of the time on the data seen and $31\%$ on the new ones. You can collect ten times more data. Is it worth it?
 ( ) No, coefficients should be removed. | Removing freedom from a rule that is already too rigid makes it worse.
 (x) First a freer rule is better, or more informative columns. | The limit is rigidity, and more data do not cure it.

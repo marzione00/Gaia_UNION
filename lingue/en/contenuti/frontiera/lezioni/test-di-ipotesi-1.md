@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The lady of the tea
+::: problema Lady tasting tea experiment
 A lady claims to recognise from the taste whether the milk or the tea was poured into the cup first. Eight cups are prepared for her, four of each kind, in random order, and she is told that there are four and four. She gets them all right. Do you believe her?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Shuffling the labels
+::: previsione Permutation test
 Ten similar plants: five at random receive a fertiliser, the others do not. The fertilised ones grow on average $4.4$ centimetres more. To judge the fertiliser without formulas, what is best to do with the ten numbers?
 ( ) Check whether $4.4$ is a large number.
 ( ) Repeat the measurement of the same plants.
@@ -70,7 +70,7 @@ With three right cups out of four the calculation changes: the choices with thre
 
 **Tests and intervals.** An interval at $95\%$ contains precisely the values that a test at $5\%$ would not reject. The interval says more, because it also shows how large the effect may be.
 
-::: approfondimento A tea at Rothamsted
+::: approfondimento Ronald Fisher at Rothamsted
 The episode is true, or almost. In the nineteen-twenties, at the agricultural station of Rothamsted, the algae specialist Muriel Bristol refused a cup offered by Ronald Fisher because the milk had been poured in first. Fisher said that the difference was impossible to taste, and a colleague proposed a trial. In $1935$ Fisher opened with this story the second chapter of *The Design of Experiments*, without naming the lady and without saying how it had gone. A witness recounted many years later that she had recognised them all. The chapter explains above all how to prepare the trial: how many cups, in what order, and why only the draw protects against the differences nobody has thought of.
 :::
 
@@ -84,7 +84,7 @@ The episode is true, or almost. In the nineteen-twenties, at the agricultural st
 
 ## Worked examples {#esempi}
 
-::: esempio Fifteen heads out of twenty
+::: esempio Test for the fairness of a coin
 A coin tossed twenty times gives fifteen heads. We want to know whether it is loaded, in one direction or the other.
 
 **The null hypothesis.** $p_{\text{head}}=\tfrac12$. The statistic is the distance from ten: $5$.
@@ -96,7 +96,7 @@ A coin tossed twenty times gives fifteen heads. We want to know whether it is lo
 **The reading.** If the coin comes from your pocket, the suspicion stays weak. If it comes from a juggler's stall, it is enough to ask for another.
 :::
 
-::: esempio Sleep, again
+::: esempio Paired $t$ test
 The ten sleep differences have mean $1.58$ and standard error $0.389$. Test the hypothesis that the second substance is equivalent to the first.
 
 **The statistic.** $t=\tfrac{1.58-0}{0.389}\approx 4.06$, with nine degrees of freedom.
@@ -138,21 +138,21 @@ With larger groups the divisions become too many: twenty against twenty has over
 
 ## Common mistakes {#errori}
 
-::: errore “p is the probability that the null hypothesis is true”
+::: errore $p$-value read as the probability of the hypothesis
 $p$ is calculated supposing $H_0$ true, so it is silent about its probability. It is the same exchange between $P(A\mid B)$ and $P(B\mid A)$ as for [rare diseases](unit:probabilita-e-teorema-di-bayes-1).
 :::
 
-::: errore Taking a large p as proof of equality
+::: errore Large $p$-value read as proof of equality
 With $p=0.40$ the data are compatible with the absence of effect, and perhaps also with a considerable effect. A small experiment almost always gives a large $p$. To maintain “no difference” we look at whether the interval is narrow around zero.
 :::
 
-::: errore Choosing the direction after seeing the data
+::: errore Direction chosen after the data
 Counting only one tail because the difference turned out positive halves $p$ without any merit. If we were also willing to declare the opposite direction, there are two tails.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Twelve cups [base]
+::: esercizio Number of choices with twelve cups [base]
 With twelve cups, six of each kind, how many choices are there? What is $p$ if the lady recognises them all? And if she gets one of each kind wrong?
 >>> soluzione
 **The choices.** $\binom{12}6=924$.
@@ -162,7 +162,7 @@ With twelve cups, six of each kind, how many choices are there? What is $p$ if t
 **Five out of six.** $\binom65\binom61=36$ choices, plus the perfect one: $\tfrac{37}{924}\approx 0.040$. With twelve cups one mistake is still tolerable.
 :::
 
-::: esercizio True or false, about p [base]
+::: esercizio Correct statements about the $p$-value [base]
 A study finds $p=0.03$. Which sentences are right? (a) There is a $3\%$ probability that the effect is absent. (b) Without an effect, a result at least this extreme would happen $3$ times in $100$. (c) The effect is important. (d) At the level $0.01$ the result would not be declared significant.
 >>> soluzione
 **The right ones.** The second, which is the definition, and the fourth, because $0.03>0.01$.
@@ -170,7 +170,7 @@ A study finds $p=0.03$. Which sentences are right? (a) There is a $3\%$ probabil
 **The wrong ones.** The first swaps the condition. The third confuses how visible an effect is with how large it is.
 :::
 
-::: esercizio Three against three [medio]
+::: esercizio Minimum $p$-value with six plants [medio]
 An experiment has three treated plants and three controls. What is the smallest two-sided $p$ that shuffling can give? What do you deduce?
 >>> soluzione
 **The divisions.** $\binom63=20$.
@@ -180,7 +180,7 @@ An experiment has three treated plants and three controls. What is the smallest 
 **The deduction.** With three per group no result can go below $0.05$: the experiment was decided before it began.
 :::
 
-::: esercizio From the interval to the test [medio]
+::: esercizio Correspondence between interval and test [medio]
 An interval at $95\%$ for a mean difference is $[0.4;\ 3.6]$, from a large sample. Derive the standard error, the statistic of the test of “no difference” and an approximation of $p$.
 >>> soluzione
 **The estimate.** The centre: $2$. The half-width: $1.6=1.96\,e$, so $e\approx 0.816$.
@@ -190,7 +190,7 @@ An interval at $95\%$ for a mean difference is $[0.4;\ 3.6]$, from a large sampl
 **The p-value.** $P(|Z|\ge 2.45)\approx 0.014$, less than $0.05$ as it had to be.
 :::
 
-::: esercizio The law of p [avanzato]
+::: esercizio Distribution of the $p$-value [avanzato]
 In a test with a continuous right-tailed statistic show that, if the effect exists and the density of $T$ shifts to the right, small $p$ become more frequent than large ones. What does the histogram of a thousand $p$-values look like when in $700$ cases the effect is absent?
 >>> soluzione
 **The density of $p$.** With $p=G(T)$, where $G$ is the tail under $H_0$, the density of $p$ in the world with the effect is the ratio $\tfrac{f_1(t)}{f_0(t)}$ calculated at $t=G^{-1}(p)$.
@@ -202,21 +202,21 @@ In a test with a continuous right-tailed statistic show that, if the effect exis
 
 ## Did you get it? {#domande}
 
-::: domanda Why draw lots
+::: domanda Rationale of randomisation
 In the comparison between plants, why must the fertiliser be assigned by lot?
 ( ) To have two identical groups. | The draw produces different groups, with differences governed by a known law.
 (x) Because under the null hypothesis it makes all the divisions equally probable, and therefore $p$ calculable. | And it protects against the differences nobody has thought of.
 ( ) Because it serves to hide the treatment from whoever measures. | It is another precaution, also useful, which is obtained with covered labels.
 :::
 
-::: domanda Two studies, two p-values
+::: domanda Comparison of two $p$-values
 Study A has $p=0.04$, study B $p=0.06$, on the same treatment and with similar estimates. What do we conclude?
 ( ) A confirms the treatment and B refutes it. | The difference between the two is minimal; the threshold magnifies it.
 (x) The two studies say almost the same thing, and together they weigh more. | It is best to join the estimates, as with margins of error.
 ( ) B used fewer data. | Possible, but from the $p$ alone it is impossible to know.
 :::
 
-::: domanda One surprise too many
+::: domanda Journalistic interpretation of a test
 A newspaper writes: “Significant result: the probability that it is due to chance is $2\%$”. How should the sentence be corrected?
 ( ) “The treatment works in $98\%$ of patients.” | It confuses the evidence with the effectiveness.
 (x) “If there were only chance, a result this extreme would happen $2$ times in $100$.” | The condition “if” is the missing part.

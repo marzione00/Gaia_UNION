@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre sportelli, la stessa media ¦ Three counters, the same mean
+::: problema Medie uguali e distribuzioni diverse ¦ Equal means and different distributions
 Un ufficio ha tre sportelli. In ognuno l'attesa media è di dieci minuti, e il cartello all'ingresso lo dichiara con orgoglio. Allo sportello A si aspetta quasi sempre dieci minuti. Allo sportello B metà delle persone esce entro cinque, e qualcuno resta quasi un'ora. Allo sportello C l'attesa è brevissima oppure lunga, mai intermedia. Quale scegli, e che cosa manca al cartello?
 @ An office has three counters. At each of them the mean wait is ten minutes, and the sign at the entrance states it proudly. At counter A you almost always wait ten minutes. At counter B half of the people are out within five, and somebody stays for almost an hour. At counter C the wait is either very short or long, never in between. Which one do you choose, and what is missing from the sign?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The pebbles are all alike. In real data some values represent more people than others, and must be weighted.
 
 # esperimento
-::: previsione Il più ricco del bar ¦ The richest in the bar
+::: previsione Sensibilità della media ai valori estremi ¦ Sensitivity of the mean to extreme values
 In un bar ci sono nove persone con un reddito annuo fra ventimila e quarantamila euro. Entra qualcuno che ne guadagna dieci milioni. Che cosa succede alla media e alla mediana dei redditi?
 @ In a bar there are nine people with a yearly income between twenty and forty thousand euros. Someone who earns ten million walks in. What happens to the mean and to the median of the incomes?
 ( ) Salgono entrambe di molto.
@@ -82,7 +82,7 @@ $$\parte{m}{\bar x}=\frac{\parte{x}{2+2+3+4+5+5+6+8+15+50}}{10}=\parte{m}{10}\qq
 @ | median | the sum of the distances | at most to the neighbouring datum | the typical case matters: incomes, waits, prices |
 La media ha un vantaggio che la mediana le invidia: conosciute le medie e le numerosità di due gruppi, si ottiene subito quella del gruppo unito, $\bar x=\dfrac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}$. Con le mediane bisogna tornare ai dati.
 @ The mean has an advantage that the median envies: knowing the means and the sizes of two groups, we immediately obtain that of the joint group, $\bar x=\dfrac{n_1\bar x_1+n_2\bar x_2}{n_1+n_2}$. With medians we have to go back to the data.
-::: approfondimento Un astronomo e l'uomo medio ¦ An astronomer and the average man
+::: approfondimento Adolphe Quetelet e l'uomo medio ¦ Adolphe Quetelet and the average man
 Nel $1835$ l'astronomo belga Adolphe Quetelet applicò alle persone gli strumenti nati per le misure del cielo. Raccolse altezze, pesi, matrimoni, crimini, e propose l'«uomo medio», in cui vedeva il modello di cui ogni individuo sarebbe una copia imperfetta. L'idea ebbe un successo enorme e lasciò un equivoco. Per le misure di una stella la media avvicina un valore che esiste davvero. Per le altezze di un popolo la media descrive il popolo, e la varietà attorno a essa è il fenomeno da capire.
 @ In $1835$ the Belgian astronomer Adolphe Quetelet applied to people the tools born for the measurements of the sky. He collected heights, weights, marriages, crimes, and proposed the “average man”, in whom he saw the model of which every individual would be an imperfect copy. The idea was enormously successful and left a misunderstanding. For the measurements of a star the mean approaches a value that really exists. For the heights of a people the mean describes the people, and the variety around it is the phenomenon to be understood.
 :::
@@ -102,7 +102,7 @@ Il primo passo dice che il valore assoluto di una media non supera la media dei 
 @ The first step says that the absolute value of a mean does not exceed the mean of the absolute values, the second uses the previous point, the third the inequality between mean and mean of squares. $\square$
 
 # esempi
-::: esempio Tre sportelli in sei numeri ¦ Three counters in six numbers
+::: esempio Indici di posizione e dispersione a confronto ¦ Measures of location and spread compared
 Le attese allo sportello A sono $8,9,9,10,10,10,10,11,11,12$; allo sportello C sono $1,2,3,4,5,15,16,17,18,19$. Calcolare media, mediana e deviazione standard.
 @ The waits at counter A are $8,9,9,10,10,10,10,11,11,12$; at counter C they are $1,2,3,4,5,15,16,17,18,19$. Calculate mean, median and standard deviation.
 **Le medie.** Le somme valgono $100$ in entrambi i casi: $\bar x=10$.
@@ -114,7 +114,7 @@ Le attese allo sportello A sono $8,9,9,10,10,10,10,11,11,12$; allo sportello C s
 **La lettura.** Media e mediana sono identiche nei due sportelli. Li distingue soltanto la dispersione, e la doppia gobba di C si vede unicamente disegnando i dati.
 @ **The reading.** Mean and median are identical at the two counters. Only the spread tells them apart, and the double hump of C is seen only by drawing the data.
 :::
-::: esempio Una media che pesa ¦ A mean with weights
+::: esempio Media ponderata ¦ Weighted mean
 Un corso ha due classi. La prima, $30$ studenti, ha media $24$; la seconda, $10$ studenti, ha media $28$. Qual è la media del corso?
 @ A course has two classes. The first, $30$ students, has mean $24$; the second, $10$ students, has mean $28$. What is the mean of the course?
 **La tentazione.** $\tfrac{24+28}2=26$ tratta i due gruppi come se fossero uguali.
@@ -146,21 +146,21 @@ Le colonne sono media, mediana, deviazione standard e numero di attese entro cin
 @ The columns are mean, median, standard deviation and number of waits within five minutes. The first is the same for all; each of the others tells a difference.
 
 # errori
-::: errore Dire «in media» e pensare «di solito» ¦ Saying “on average” and thinking “usually”
+::: errore Media confusa con valore tipico ¦ Mean confused with typical value
 Allo sportello B otto persone su dieci aspettano meno della media. Con dati molto asimmetrici la maggioranza sta da una parte sola, e la media descrive il totale diviso in parti uguali.
 @ At counter B eight people out of ten wait less than the mean. With very asymmetric data the majority lies on one side, and the mean describes the total divided into equal parts.
 :::
-::: errore Fare la media delle medie ¦ Averaging the averages
+::: errore Media delle medie di gruppo ¦ Mean of the group means
 Se i gruppi hanno numerosità diverse bisogna pesare. Lo stesso vale per le percentuali: il $50\%$ di due e il $10\%$ di mille non danno il $30\%$ di qualcosa.
 @ If the groups have different sizes we must weight. The same holds for percentages: $50\%$ of two and $10\%$ of a thousand do not give $30\%$ of something.
 :::
-::: errore Dare il centro senza la dispersione ¦ Giving the centre without the spread
+::: errore Posizione priva di dispersione ¦ Location without spread
 Un fiume profondo in media un metro può annegare chi lo attraversa. Accanto a ogni centro va scritto quanto i dati se ne allontanano, e con quale misura.
 @ A river one metre deep on average can drown whoever crosses it. Beside every centre we must write how far the data move away from it, and with which measure.
 :::
 
 # esercizi
-::: esercizio Cinque temperature ¦ Five temperatures [base]
+::: esercizio Indici di cinque temperature ¦ Summary measures of five temperatures [base]
 Le temperature di cinque giorni sono $18,21,19,25,17$ gradi. Calcola media, mediana e deviazione standard.
 @ The temperatures of five days are $18,21,19,25,17$ degrees. Calculate mean, median and standard deviation.
 >>> soluzione
@@ -173,7 +173,7 @@ Le temperature di cinque giorni sono $18,21,19,25,17$ gradi. Calcola media, medi
 **La deviazione.** I quadrati degli scarti sono $4,1,1,25,9$, in tutto $40$. $s=\sqrt{40/4}\approx 3{,}16$ gradi.
 @ **The deviation.** The squared deviations are $4,1,1,25,9$, in all $40$. $s=\sqrt{40/4}\approx 3.16$ degrees.
 :::
-::: esercizio Il dato mancante ¦ The missing datum [base]
+::: esercizio Ricostruzione di un dato dalla media ¦ Reconstruction of a datum from the mean [base]
 Sei misure hanno media $12$. Cinque di esse sono $10,11,12,12,14$. Quanto vale la sesta? La mediana cambia aggiungendola alle altre cinque?
 @ Six measurements have mean $12$. Five of them are $10,11,12,12,14$. What is the sixth? Does the median change when it is added to the other five?
 >>> soluzione
@@ -183,7 +183,7 @@ Sei misure hanno media $12$. Cinque di esse sono $10,11,12,12,14$. Quanto vale l
 **La mediana.** Con cinque dati è $12$. Con $10,11,12,12,13,14$ i due centrali sono $12$ e $12$: resta $12$.
 @ **The median.** With five data it is $12$. With $10,11,12,12,13,14$ the two central ones are $12$ and $12$: it stays $12$.
 :::
-::: esercizio Cambiare unità ¦ Changing units [medio]
+::: esercizio Trasformazione lineare degli indici ¦ Linear transformation of the measures [medio]
 Una serie di temperature ha media $20\,^\circ\mathrm C$ e deviazione $5\,^\circ\mathrm C$. In gradi Fahrenheit $y=1{,}8\,x+32$. Quanto valgono media, deviazione e varianza della serie convertita?
 @ A series of temperatures has mean $20\,^\circ\mathrm C$ and standard deviation $5\,^\circ\mathrm C$. In degrees Fahrenheit $y=1.8\,x+32$. What are the mean, standard deviation and variance of the converted series?
 >>> soluzione
@@ -196,7 +196,7 @@ Una serie di temperature ha media $20\,^\circ\mathrm C$ e deviazione $5\,^\circ\
 **La varianza.** $9^2=81$, cioè $1{,}8^2=3{,}24$ volte i $25$ gradi quadrati di partenza.
 @ **The variance.** $9^2=81$, that is $1.8^2=3.24$ times the $25$ square degrees we started from.
 :::
-::: esercizio Aggiornare al volo ¦ Updating on the fly [medio]
+::: esercizio Aggiornamento progressivo della media ¦ Running update of the mean [medio]
 Un contatore conosce soltanto quante misure ha visto, $n$, e la loro media $\bar x_n$. Arriva $x_{n+1}$. Scrivi la nuova media senza rileggere i dati, e applicala: dopo nove misure di media $10$ arriva $20$.
 @ A counter knows only how many measurements it has seen, $n$, and their mean $\bar x_n$. $x_{n+1}$ arrives. Write the new mean without rereading the data, and apply it: after nine measurements of mean $10$ a $20$ arrives.
 >>> soluzione
@@ -209,7 +209,7 @@ Un contatore conosce soltanto quante misure ha visto, $n$, e la loro media $\bar
 **La lettura.** La media si sposta verso il nuovo dato di una frazione $\tfrac1{n+1}$ della distanza: più dati ha visto, meno si lascia sorprendere. Con la mediana una regola simile manca, perché serve ricordare la fila.
 @ **The reading.** The mean moves towards the new datum by a fraction $\tfrac1{n+1}$ of the distance: the more data it has seen, the less it lets itself be surprised. For the median a similar rule is missing, because the queue must be remembered.
 :::
-::: esercizio Quanti possono stare lontani ¦ How many can be far away [avanzato]
+::: esercizio Disuguaglianza di Chebyshev per i dati ¦ Chebyshev's inequality for data [avanzato]
 Sia $\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. Dimostra che la quota dei dati con $|x_i-\bar x|\ge k\sigma$ è al massimo $\tfrac1{k^2}$. Quanti dati dello sportello B stanno oltre due deviazioni?
 @ Let $\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. Prove that the share of data with $|x_i-\bar x|\ge k\sigma$ is at most $\tfrac1{k^2}$. How many data of counter B lie beyond two standard deviations?
 >>> soluzione
@@ -224,7 +224,7 @@ Sia $\sigma^2=\tfrac1n\sum_i(x_i-\bar x)^2$. Dimostra che la quota dei dati con 
 :::
 
 # domande
-::: domanda Il prezzo delle case ¦ The price of houses
+::: domanda Media e mediana in dati asimmetrici ¦ Mean and median in skewed data
 In una città la media dei prezzi delle case è molto più alta della mediana. Che cosa suggerisce?
 @ In a city the mean of house prices is much higher than the median. What does this suggest?
 ( ) Più della metà delle case costa più della media. | Accade l'opposto: più della metà costa meno della mediana, che è già sotto la media.
@@ -234,7 +234,7 @@ In una città la media dei prezzi delle case è molto più alta della mediana. C
 ( ) C'è un errore di calcolo: le due cifre dovrebbero coincidere. | Coincidono quando i dati sono simmetrici attorno al centro.
 @ There is a calculation error: the two figures should coincide. | They coincide when the data are symmetric around the centre.
 :::
-::: domanda Un aumento uguale per tutti ¦ The same rise for everyone
+::: domanda Effetto di una traslazione ¦ Effect of a shift
 Un'azienda aggiunge cento euro a ogni stipendio. Che cosa cambia?
 @ A company adds a hundred euros to every salary. What changes?
 (x) Media e mediana salgono di cento, la deviazione standard resta uguale. | Tutti i dati si spostano insieme, e le distanze fra loro restano quelle.
@@ -244,7 +244,7 @@ Un'azienda aggiunge cento euro a ogni stipendio. Che cosa cambia?
 ( ) La media e la deviazione standard aumentano di cento. | Gli scarti dalla media restano uguali, perché anche la media si sposta.
 @ The mean and the standard deviation increase by a hundred. | The deviations from the mean stay the same, because the mean moves too.
 :::
-::: domanda Che cosa scrivere sul cartello ¦ What to write on the sign
+::: domanda Scelta dell'indice da comunicare ¦ Choice of the measure to report
 Vuoi informare chi entra in un ufficio in cui le attese sono spesso brevi e a volte lunghissime. Quale frase è più utile?
 @ You want to inform those who enter an office where waits are often short and sometimes very long. Which sentence is more useful?
 ( ) «Attesa massima: cinquanta minuti.» | Il massimo dipende da una persona sola, e crescerà continuando a osservare.

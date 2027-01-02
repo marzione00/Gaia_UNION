@@ -265,7 +265,7 @@ Prima di misurare si applica ai due stati la stessa porta unitaria, scelta bene.
 ( ) Sì, se la porta li allontana. | Una porta conserva i prodotti interni, quindi gli angoli.
 @ Yes, if the gate moves them apart. | A gate preserves inner products, and so angles.
 :::
-::: domanda Discriminazione senza ambiguità ¦ Unambiguous discrimination
+::: domanda Discriminazione senza ambiguità ¦ Role of unambiguous discrimination
 Con due stati a $60°$, su $1000$ fotoni lo strumento a tre risposte dà $500$ «non so». Le altre $500$ risposte come sono?
 @ With two states at $60°$, on $1000$ photons the three-answer instrument gives $500$ “I don't know”. What are the other $500$ answers like?
 ( ) Giuste a metà. | Chi tira a caso avrebbe questa quota.

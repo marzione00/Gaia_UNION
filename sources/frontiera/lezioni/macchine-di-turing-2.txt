@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il silenzio è una risposta? ¦ Is silence an answer?
+::: problema Assenza di risposta e risposta negativa ¦ Absence of an answer and negative answer
 Cerchi un amico in una città infinita, una via dopo l'altra. Se c'è, prima o poi lo trovi e torni a dirlo. Se manca, continui a cercare, e a casa ti aspettano. Dopo un anno senza notizie, che cosa sanno? Niente: forse manca, forse abita nella prossima via. Una [macchina di Turing](unit:macchine-di-turing-1) può trovarsi in questa situazione. Come si distinguono i problemi che si possono **risolvere** da quelli in cui si può soltanto sperare?
 @ You are looking for a friend in an infinite city, one street after another. If he is there, sooner or later you find him and come back to say so. If he is not, you go on looking, and they wait for you at home. After a year without news, what do they know? Nothing: perhaps he is not there, perhaps he lives in the next street. A [Turing machine](unit:macchine-di-turing-1) can find itself in this situation. How do we tell the problems that can be **solved** from those in which we can only hope?
 :::
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 @ A sentry can be replaced with a better one. For certain problems it is proved that **no** machine can act as a judge.
 
 # esperimento
-::: previsione Una macchina che cerca ¦ A machine that searches
+::: previsione Macchina che non si ferma su alcuni ingressi ¦ Machine that does not halt on some inputs
 La macchina del laboratorio va a destra finché trova una $a$, e lì si ferma e accetta. Che cosa fa con la parola `bbb`?
 @ The machine in the laboratory goes right until it finds an $a$, and there it halts and accepts. What does it do with the word `bbb`?
 ( ) La rifiuta dopo tre passi.
@@ -92,7 +92,7 @@ Le due leggi dicono la stessa cosa sul **possibile** e cose molto diverse sul **
 @ | random access memory, as in computers | the same | a power of $t$ |
 | non deterministica | gli stessi | $t\to b^t$, per quanto si sa |
 @ | non-deterministic | the same | $t\to b^t$, as far as we know |
-::: approfondimento Contare passi prima dei calcolatori ¦ Counting steps before computers
+::: approfondimento Macchina di Wang ¦ Wang's machine
 Nel $1957$ Hao Wang, logico a Oxford, riscrisse la macchina di Turing come un programma con istruzioni del tipo «se il simbolo è segnato, salta alla riga $7$». Nel $1965$ Juris Hartmanis e Richard Stearns, in un articolo di una ventina di pagine, proposero di classificare i problemi secondo i passi che una macchina di Turing impiega. Fu l'inizio della teoria della complessità, e della scala di classi che troverai più avanti. Scelsero le macchine a più nastri perché su quelle i conti venivano puliti. La legge del quadrato, dimostrata nello stesso articolo, assicura che la scelta cambia poco.
 @ In $1957$ Hao Wang, a logician at Oxford, rewrote the Turing machine as a program with instructions such as "if the symbol is marked, jump to line $7$". In $1965$ Juris Hartmanis and Richard Stearns, in an article of about twenty pages, proposed classifying problems by the steps that a Turing machine takes. It was the beginning of complexity theory, and of the ladder of classes that you will find further on. They chose machines with several tapes because on those the sums came out clean. The law of the square, proved in the same article, ensures that the choice changes little.
 :::
@@ -106,7 +106,7 @@ Nel $1957$ Hao Wang, logico a Oxford, riscrisse la macchina di Turing come un pr
 @ **Simulation of nondeterminism.** The tree of the choices is visited **by levels**: all the successions of one choice, then of two, then of three. Going deep would be a mistake, because a branch can be infinite and hide for ever a yes that lies beside it. The branches at most $t$ long are at most $1+b+\dots+b^t$, and redoing them from the start costs at most $t$ steps each time. $\square$
 
 # esempi
-::: esempio I palindromi con uno e con due nastri ¦ Palindromes with one and with two tapes
+::: esempio Palindromi con uno e con due nastri ¦ Palindromes with one and two tapes
 **Un nastro.** La macchina del laboratorio cancella il primo simbolo, corre in fondo, confronta l'ultimo, torna. Su una parola di $n$ simboli i viaggi sono circa $\tfrac n2$, lunghi $n$, poi $n-1$, e così via: in tutto circa $\tfrac{n^2}2$ passi.
 @ **One tape.** The machine in the laboratory erases the first symbol, runs to the end, compares the last, comes back. On a word of $n$ symbols the trips are about $\tfrac n2$, of length $n$, then $n-1$, and so on: in all about $\tfrac{n^2}2$ steps.
 **Due nastri.** Si copia la parola sul secondo nastro ($n$ passi), si riporta la prima testina all'inizio ($n$ passi), poi si legge un nastro in avanti e l'altro indietro ($n$ passi): circa $3n$.
@@ -156,21 +156,21 @@ Da sola la prima ricerca girerebbe per sempre sui primi, e la seconda sui compos
 @ On its own the first search would run for ever on primes, and the second on composites. Alternating them, one of the two always arrives.
 
 # errori
-::: errore Prendere «non ha ancora risposto» per un no ¦ Taking "it has not answered yet" for a no
+::: errore Silenzio interpretato come rifiuto ¦ Silence interpreted as rejection
 Il riconoscimento dà certezza soltanto sul sì. Fissare un tempo massimo e dichiarare «no» alla scadenza produce errori, piccoli o grandi, su parole che ne volevano di più.
 @ Recognition gives certainty only on yes. Setting a time limit and declaring "no" when it expires produces mistakes, small or large, on words that needed more.
 :::
-::: errore Eseguire una sentinella alla volta ¦ Running one sentry at a time
+::: errore Esecuzione in sequenza di due riconoscitori ¦ Sequential execution of two recognisers
 «Prima $M_1$ fino in fondo, poi $M_2$» si blocca se $M_1$ non si ferma. L'alternanza è il cuore della dimostrazione.
 @ "First $M_1$ to the end, then $M_2$" gets stuck if $M_1$ does not halt. The alternation is the heart of the proof.
 :::
-::: errore Leggere il non determinismo come una moneta ¦ Reading non-determinism as a coin
+::: errore Non determinismo confuso con probabilità ¦ Non-determinism confused with probability
 Una macchina non deterministica accetta se **esiste** una strada buona, anche una su un miliardo. Una macchina che tira a sorte sceglie una strada e può sbagliare: è un altro modello, e lo vedremo con le [classi probabilistiche](unit:spazio-casualita-e-bqp-2).
 @ A non-deterministic machine accepts if a good road **exists**, even one in a billion. A machine that draws lots chooses one road and can be wrong: it is another model, and we shall see it with the [probabilistic classes](unit:spazio-casualita-e-bqp-2).
 :::
 
 # esercizi
-::: esercizio Unire e intersecare ¦ Union and intersection [base]
+::: esercizio Chiusura rispetto a unione e intersezione ¦ Closure under union and intersection [base]
 $L_1$ e $L_2$ sono decidibili. Lo sono anche $L_1\cup L_2$ e $L_1\cap L_2$? E se sono soltanto riconoscibili, che cosa resta vero?
 @ $L_1$ and $L_2$ are decidable. Are $L_1\cup L_2$ and $L_1\cap L_2$ decidable too? And if they are only recognisable, what remains true?
 >>> soluzione
@@ -183,7 +183,7 @@ $L_1$ e $L_2$ sono decidibili. Lo sono anche $L_1\cup L_2$ e $L_1\cap L_2$? E se
 **Riconoscibili, unione.** Vanno alternate: basta che una accetti, e l'altra potrebbe girare per sempre. Entrambi i linguaggi restano riconoscibili.
 @ **Recognisable, union.** They must be alternated: it is enough that one accepts, and the other might run for ever. Both languages stay recognisable.
 :::
-::: esercizio Quanto costa imitare ¦ How much imitating costs [base]
+::: esercizio Costo della simulazione con un nastro ¦ Cost of the simulation with one tape [base]
 Una macchina a due nastri risolve un problema in $100\,n$ passi. Che ordine di grandezza garantisce la legge per un nastro solo? E una non deterministica che accetta in $n$ passi con due scelte per passo, quante strade ha?
 @ A two-tape machine solves a problem in $100\,n$ steps. What order of magnitude does the law guarantee for a single tape? And a non-deterministic one that accepts in $n$ steps with two choices per step, how many roads does it have?
 >>> soluzione
@@ -193,7 +193,7 @@ Una macchina a due nastri risolve un problema in $100\,n$ passi. Che ordine di g
 **Le strade.** $2^n$: per $n=60$ sono più di $10^{18}$.
 @ **The roads.** $2^n$: for $n=60$ they are more than $10^{18}$.
 :::
-::: esercizio Elencare le parole ¦ Listing the words [medio]
+::: esercizio Enumerazione delle parole di un linguaggio ¦ Enumeration of the words of a language [medio]
 Una macchina **enumera** $L$ se, lavorando senza ingresso, stampa prima o poi ogni parola di $L$ e nessun'altra. Dimostra che da una macchina che enumera $L$ se ne ricava una che lo riconosce.
 @ A machine **enumerates** $L$ if, working without input, it prints sooner or later every word of $L$ and no other. Prove that from a machine that enumerates $L$ we obtain one that recognises it.
 >>> soluzione
@@ -203,7 +203,7 @@ Una macchina **enumera** $L$ se, lavorando senza ingresso, stampa prima o poi og
 **Perché funziona.** Se $w\in L$ prima o poi compare. Se $w\notin L$ non compare mai, e la macchina continua, o si ferma senza accettare se l'elenco finisce.
 @ **Why it works.** If $w\in L$ sooner or later it appears. If $w\notin L$ it never appears, and the machine goes on, or halts without accepting if the list ends.
 :::
-::: esercizio Elencare in ordine ¦ Listing in order [medio]
+::: esercizio Enumerazione ordinata e decidibilità ¦ Ordered enumeration and decidability [medio]
 Se la macchina stampa le parole di $L$ in ordine di lunghezza, e $L$ è infinito, dimostra che $L$ è decidibile. Dove si usa l'ordine?
 @ If the machine prints the words of $L$ in order of length, and $L$ is infinite, prove that $L$ is decidable. Where is the order used?
 >>> soluzione
@@ -216,7 +216,7 @@ Se la macchina stampa le parole di $L$ in ordine di lunghezza, e $L$ è infinito
 **L'ordine.** Dopo una parola più lunga di $w$ non possono uscirne altre della lunghezza di $w$. Senza ordine l'assenza di $w$ non sarebbe mai certa.
 @ **The order.** After a word longer than $w$ no others of the length of $w$ can come out. Without order the absence of $w$ would never be certain.
 :::
-::: esercizio Dal riconoscere all'elencare ¦ From recognising to listing [avanzato]
+::: esercizio Enumeratore da un riconoscitore ¦ Enumerator from a recogniser [avanzato]
 Sia $M$ una macchina che riconosce $L$. Costruisci una macchina che enumera $L$, facendo attenzione alle parole su cui $M$ non si ferma.
 @ Let $M$ be a machine that recognises $L$. Build a machine that enumerates $L$, paying attention to the words on which $M$ does not halt.
 >>> soluzione
@@ -231,7 +231,7 @@ Sia $M$ una macchina che riconosce $L$. Costruisci una macchina che enumera $L$,
 :::
 
 # domande
-::: domanda Un problema riconoscibile ¦ A recognisable problem
+::: domanda Conclusioni da un'attesa ¦ Conclusions from a wait
 Una macchina riconosce $L$. La fai partire su $w$ e dopo un'ora lavora ancora. Che cosa sai?
 @ A machine recognises $L$. You start it on $w$ and after an hour it is still working. What do you know?
 ( ) Che la macchina è entrata in un giro senza fine. | Può essere soltanto un lavoro lungo.
@@ -241,7 +241,7 @@ Una macchina riconosce $L$. La fai partire su $w$ e dopo un'ora lavora ancora. C
 (x) Nulla su $w$. | Il riconoscimento dà notizie soltanto quando arriva il sì.
 @ Nothing about $w$. | Recognition gives news only when the yes arrives.
 :::
-::: domanda A che cosa servono due nastri ¦ What two tapes are for
+::: domanda Vantaggio di due nastri ¦ Advantage of two tapes
 Che cosa si guadagna passando da uno a due nastri?
 @ What do we gain by passing from one to two tapes?
 ( ) Nulla, nemmeno in velocità. | Per i palindromi si passa da circa $n^2$ a circa $n$.
@@ -251,7 +251,7 @@ Che cosa si guadagna passando da uno a due nastri?
 (x) Tempo, fino a un fattore quadratico. | I problemi risolti restano gli stessi.
 @ Time, up to a quadratic factor. | The problems solved stay the same.
 :::
-::: domanda Perché per livelli ¦ Why by levels
+::: domanda Visita in ampiezza dell'albero di computazione ¦ Breadth-first visit of the computation tree
 Per imitare una macchina non deterministica si visita l'albero delle scelte per livelli. Perché scendere in profondità sarebbe sbagliato?
 @ To imitate a non-deterministic machine we visit the tree of the choices by levels. Why would going deep be wrong?
 ( ) Perché servirebbero infiniti stati. | Gli stati bastano in entrambi i modi.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Cento compiti quasi in ordine
+::: problema Ordinamento di un elenco quasi ordinato
 Un insegnante raccoglie cento compiti già in ordine alfabetico. Tre studenti consegnano in ritardo e i loro fogli finiscono in fondo. Rimettere a posto tre fogli è questione di un minuto. Un programma che ordina da capo farebbe quasi cinquemila confronti. Come si scrive un metodo che si accorge del lavoro già fatto?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un elenco già a posto
+::: previsione Inserimento su dati già ordinati
 Mille numeri sono **già** in ordine crescente. Quanti confronti fa l'ordinamento per selezione?
 ( ) Zero.
 ( ) $999$.
@@ -76,7 +76,7 @@ Per una fila a caso le inversioni sono in media $\tfrac{n(n-1)}4$. Con un milion
 
 I due metodi hanno comunque un mestiere. La selezione scrive poco, e conviene quando scrivere è caro. L'inserimento è imbattibile sotto la ventina di elementi e su dati quasi in ordine.
 
-::: approfondimento Il metodo che ordina il mondo, e il suo errore
+::: approfondimento Timsort
 Nel $2002$ Tim Peters scrisse un ordinamento per Python partendo da un'osservazione: i dati veri contengono tratti già in ordine. Il suo programma cerca questi tratti, allunga i più corti **per inserimento**, e poi li fonde a coppie. Funzionò così bene che passò a Java e ai telefoni Android. Nel $2015$ un gruppo guidato da Stijn de Gouw provò a dimostrare la versione di Java corretta, con l'aiuto di un programma per dimostrazioni. La dimostrazione si fermava sempre nello stesso punto: l'invariante che il codice dichiarava su certe lunghezze era falso, in casi rarissimi. Costruirono un elenco che faceva fallire il metodo più usato del mondo, e proposero la correzione. Tredici anni di prove avevano visto miliardi di ordinamenti riusciti. L'errore lo ha trovato chi cercava di scrivere **perché** funziona.
 :::
 
@@ -90,7 +90,7 @@ Nel $2002$ Tim Peters scrisse un ordinamento per Python partendo da un'osservazi
 
 ## Esempi svolti {#esempi}
 
-::: esempio Seguire i due metodi
+::: esempio Confronti e movimenti di due metodi
 Ordina $5,2,4,6,1,3$ con entrambi. Conta confronti e movimenti.
 
 **Selezione.** Il minimo $1$ si scambia con $5$: $1,2,4,6,5,3$. Poi $2$ resta. $3$ si scambia con $4$: $1,2,3,6,5,4$. $4$ con $6$: $1,2,3,4,5,6$. Tre scambi, e $5+4+3+2+1=15$ confronti.
@@ -100,7 +100,7 @@ Ordina $5,2,4,6,1,3$ con entrambi. Conta confronti e movimenti.
 **I confronti.** Uno per scavalcato, più uno che ferma, tranne per $2$ e $1$, arrivati in testa: $1+2+1+4+4=12$.
 :::
 
-::: esempio Quanto si somigliano due classifiche
+::: esempio Distanza fra due classifiche
 Anna ordina cinque film $A,B,C,D,E$. Bruno li ordina $B,A,D,E,C$. Come si misura il loro disaccordo?
 
 **I numeri.** Al posto dei film di Bruno si scrivono i posti che hanno per Anna: $2,1,4,5,3$.
@@ -174,21 +174,21 @@ La colonna delle caselle e quella delle inversioni sono uguali, come dimostrato.
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che un metodo sia lento e basta
+::: errore Caso peggiore esteso a ogni ingresso
 «L'inserimento è quadratico» descrive il caso medio e il peggiore. Su dati quasi in ordine è lineare, e nelle librerie vere ordina i tratti corti dentro i metodi veloci.
 :::
 
-::: errore Contare soltanto i confronti
+::: errore Costo limitato ai confronti
 Se ogni elemento è un oggetto pesante, spostarlo costa più che confrontarlo. La selezione fa al più $n-1$ scambi, e su certi dati è la scelta giusta. Prima di contare si decide che cosa costa.
 :::
 
-::: errore Ordinare per trovare il minimo
+::: errore Ordinamento completo per il solo minimo
 Per il minimo basta una passata, $n-1$ confronti. Si ordina quando l'ordine servirà più volte, o quando si vuole tutto l'elenco.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quattro carte [base]
+::: esercizio Traccia di un ordinamento per inserimento [base]
 Ordina $3,1,4,2$ per inserimento, scrivendo la fila dopo ogni carta. Quante caselle in tutto? Elenca le inversioni e controlla.
 >>> soluzione
 **Le file.** $1,3,4,2$ (una casella); $1,3,4,2$ (nessuna); $1,2,3,4$ (due).
@@ -196,7 +196,7 @@ Ordina $3,1,4,2$ per inserimento, scrivendo la fila dopo ogni carta. Quante case
 **Le inversioni.** $(3,1)$, $(3,2)$, $(4,2)$: tre, come le caselle.
 :::
 
-::: esercizio I cento compiti [base]
+::: esercizio Costo dell'aggiunta di pochi elementi [base]
 Un elenco di $100$ nomi è ordinato, e in fondo se ne aggiungono $3$. Quanti confronti fa al più l'inserimento? E la selezione, sui $103$?
 >>> soluzione
 **Inserimento.** I primi $100$ costano $99$ confronti. I tre nuovi scavalcano al più $100$, $101$, $102$ nomi: $99+303=402$.
@@ -204,7 +204,7 @@ Un elenco di $100$ nomi è ordinato, e in fondo se ne aggiungono $3$. Quanti con
 **Selezione.** $\tfrac{103\cdot102}2=5253$, in ogni caso.
 :::
 
-::: esercizio Nessuno è lontano da casa [medio]
+::: esercizio Elementi vicini alla posizione finale [medio]
 In una fila ogni elemento dista al più $1$ posto da quello che avrà alla fine. Quante inversioni ci sono al massimo? Quanto lavora l'inserimento? Che forma hanno queste file?
 >>> soluzione
 **La forma.** Il più piccolo sta al posto $1$ o al $2$. Se è al $2$, al posto $1$ c'è qualcuno che deve andare al $2$: sono due vicini scambiati. Tolti quelli, si ripete sul resto.
@@ -214,7 +214,7 @@ In una fila ogni elemento dista al più $1$ posto da quello che avrà alla fine.
 **Il lavoro.** Al più $\tfrac n2+n-1$ confronti: lineare. È il caso dei dati che arrivano da una rete con piccoli ritardi.
 :::
 
-::: esercizio Saltare invece di camminare [medio]
+::: esercizio Inserimento con ricerca binaria [medio]
 Per trovare il posto di $v_k$ nella parte già ordinata si può usare la ricerca per metà. Quanti confronti servono in tutto con $n=1000$, al più? Che cosa resta quadratico?
 >>> soluzione
 **I confronti.** Inserire fra $k-1$ elementi ne richiede al più $\lceil\log_2k\rceil$. La somma da $2$ a $1000$ è minore di $1000\cdot10=10\,000$; il conto esatto dà $8977$.
@@ -224,7 +224,7 @@ Per trovare il posto di $v_k$ nella parte già ordinata si può usare la ricerca
 **Quando conviene.** Se confrontare è caro e spostare quasi gratis, per esempio lunghi testi di cui si spostano soltanto gli indirizzi.
 :::
 
-::: esercizio Il minimo degli scambi [avanzato]
+::: esercizio Scambi minimi e cicli di una permutazione [avanzato]
 Ora si possono scambiare due elementi **qualunque**. Disegna una freccia da ogni posto al posto in cui deve andare il suo elemento: si formano dei cicli. Dimostra che servono almeno $n-c$ scambi, dove $c$ è il numero di cicli, contando anche quelli di un solo posto, e che bastano. Quanti per $3,1,2,5,4$?
 >>> soluzione
 **Uno scambio.** Scambiando due elementi dello stesso ciclo, il ciclo si spezza in due. Scambiandone due di cicli diversi, i cicli si fondono. $c$ cambia quindi di $1$.
@@ -236,21 +236,21 @@ Ora si possono scambiare due elementi **qualunque**. Disegna una freccia da ogni
 
 ## Hai capito? {#domande}
 
-::: domanda Quale metodo si accorge dell'ordine
+::: domanda Scelta del metodo per dati quasi ordinati
 Un file con un milione di righe è già ordinato, tranne due righe vicine scambiate. Quale metodo finisce in circa un milione di confronti?
 ( ) La selezione. | Ne fa cinquecento miliardi, in ogni caso.
 ( ) Nessuno dei due. | L'inserimento sfrutta l'ordine già presente.
 (x) L'inserimento. | $I=1$: i confronti sono al più $n$.
 :::
 
-::: domanda Il massimo disordine
+::: domanda Massimo numero di inversioni
 Quante inversioni ha la fila $5,4,3,2,1$?
 ( ) $5$. | Uno per elemento sarebbe troppo poco.
 ( ) $4$. | Sono le coppie di vicini soltanto.
 (x) $10$. | Tutte le coppie: $\tfrac{5\cdot4}2$.
 :::
 
-::: domanda Perché i vicini sono un limite
+::: domanda Limite degli scambi fra elementi adiacenti
 Perché un metodo che scambia soltanto elementi vicini è lento su dati a caso?
 (x) Perché ogni scambio toglie al più un'inversione. | E in media ce ne sono $\tfrac{n(n-1)}4$.
 ( ) Perché usa troppa memoria. | Lavora sul posto, senza altra memoria.

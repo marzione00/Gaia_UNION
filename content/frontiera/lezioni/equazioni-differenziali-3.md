@@ -191,7 +191,7 @@ Le costanti $c_1$ e $c_2$ si trovano sulla soluzione completa, quando la partico
 
 ## Esercizi {#esercizi}
 
-::: esercizio Equazioni a variabili separabili [base]
+::: esercizio Separazione delle variabili [base]
 Risolvi $y'=2xy$ con $y(0)=3$ e $y'=\tfrac xy$ con $y(0)=2$.
 >>> soluzione
 **La prima.** $\ln|y|=x^2+C$: $y=3e^{x^2}$.

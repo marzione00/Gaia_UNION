@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Chiave pubblica di quattro megabyte ¦ A four-megabyte public key
+::: problema Chiave pubblica di quattro megabyte ¦ Public key of four megabytes
 Il [cifrario di Regev](unit:crittografia-su-reticoli-3), con misure sicure, ha una chiave pubblica di oltre quattro milioni di byte e spende centinaia di byte per ogni bit. Un telefono che apre una pagina fa decine di scambi di chiavi, e ciascuno dovrebbe stare in un pacchetto o due di rete, circa $1400$ byte l'uno. Serve una riduzione di mille volte, senza perdere la protezione delle [equazioni con errori](unit:crittografia-su-reticoli-2). Dove si può risparmiare?
 @ [Regev's cipher](unit:crittografia-su-reticoli-3), with secure sizes, has a public key of more than four million bytes and spends hundreds of bytes for every bit. A phone opening a page makes dozens of key exchanges, and each should fit into one or two network packets, about $1400$ bytes each. A reduction by a thousand times is needed, without losing the protection of [equations with errors](unit:crittografia-su-reticoli-2). Where can one save?
 :::
@@ -108,7 +108,7 @@ La chiave comune è sempre di $32$ byte.
 :::
 **La velocità.** Il numero $3329=13\cdot256+1$ è primo, e modulo $3329$ esistono radici $256$-esime dell'unità. Una [trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1) fatta con quelle, al posto dei numeri complessi, trasforma il prodotto di due polinomi in prodotti quasi indipendenti: poche migliaia di operazioni invece di $65\,536$. Un intero scambio dura qualche decina di microsecondi, meno di quello con le curve ellittiche.
 @ **The speed.** The number $3329=13\cdot256+1$ is prime, and modulo $3329$ there are $256$-th roots of unity. A [Fourier transform](unit:trasformata-di-fourier-quantistica-1) made with those, instead of complex numbers, turns the product of two polynomials into almost independent products: a few thousand operations instead of $65\,536$. A whole exchange takes a few tens of microseconds, less than one with elliptic curves.
-::: approfondimento Il prezzo della struttura ¦ The price of the structure
+::: approfondimento Struttura algebrica e sicurezza ¦ Algebraic structure and security
 Un reticolo con una regola interna offre a chi attacca un appiglio in più. Per vent'anni nessuno ha saputo usarlo contro parametri come questi, e gli attacchi migliori trattano ML-KEM come un reticolo qualunque. Il $30$ novembre $2026$ Anthropic ha pubblicato un algoritmo quantistico che su alcune famiglie di reticoli strutturati diventa efficiente quando cresce il **grado** $n$ dei polinomi. In ML-KEM il grado è fermo a $256$, e per salire di sicurezza si aumenta $k$: la via aperta riguarda la direzione che lo standard non percorre. Un gruppo di ventuno crittografi, chiamato a valutarlo, ha concluso che contro ML-KEM-512 servirebbero più di $2^{1000}$ operazioni quantistiche, molto peggio degli attacchi noti. La loro raccomandazione: proseguire la migrazione, scegliere la taglia più alta sostenibile, costruire sistemi in cui l'algoritmo si possa **sostituire**. Chi legge più tardi controlli se la valutazione è cambiata.
 @ A lattice with an inner rule offers whoever attacks an extra handhold. For twenty years nobody has been able to use it against parameters like these, and the best attacks treat ML-KEM as any lattice. On $30$ November $2026$ Anthropic published a quantum algorithm that on certain families of structured lattices becomes efficient as the **degree** $n$ of the polynomials grows. In ML-KEM the degree is fixed at $256$, and to raise security one increases $k$: the open route concerns the direction that the standard does not take. A group of twenty-one cryptographers, asked to evaluate it, concluded that against ML-KEM-512 more than $2^{1000}$ quantum operations would be needed, far worse than the known attacks. Their recommendation: continue the migration, choose the highest sustainable size, build systems in which the algorithm can be **replaced**. Whoever reads this later should check whether the evaluation has changed.
 :::
@@ -144,7 +144,7 @@ Con $q=97$, $n=4$, $k=1$: $a=35+80x+12x^2+61x^3$, $s=1-x^2+x^3$, $e=x-x^3$. Ada 
 **La lettura.** $v-su=49+x+49x^2+49x^3$: vicino a $48$, a $0$, a $48$, a $48$. Il messaggio è $1011$.
 @ **The reading.** $v-su=49+x+49x^2+49x^3$: near $48$, $0$, $48$, $48$. The message is $1011$.
 :::
-::: esempio Peso di uno scambio ¦ Weight of an exchange
+::: esempio Byte trasmessi in uno scambio ¦ Bytes transmitted in an exchange
 Quanti byte viaggiano in tutto con ML-KEM-768? Confronta con uno scambio su curva ellittica, che ne richiede $32$ per parte.
 @ How many bytes travel in all with ML-KEM-768? Compare with an exchange on an elliptic curve, which requires $32$ per side.
 **Il conto.** $1184+1088=2272$, contro $64$: trentacinque volte tanto.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Valore di una coppia rovinata ¦ Value of a damaged pair
+::: problema Valore di una coppia imperfetta ¦ Value of an imperfect pair
 Le due metà di una coppia hanno viaggiato in venti chilometri di fibra, e sono rimaste qualche millisecondo in una memoria. Una verifica dice che il legame è ancora quello giusto otto volte su dieci. Ada la usa per un [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2). Il risultato è migliore di quello che otterrebbe misurando lo stato e raccontando al telefono la cifra letta?
 @ The two halves of a pair have travelled through twenty kilometres of fibre, and have stayed a few milliseconds in a memory. A check says that the bond is still the right one eight times out of ten. Ada uses it for a [teleportation](unit:teletrasporto-e-codifica-superdensa-2). Is the result better than what she would get by measuring the state and telling over the phone the digit she read?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nella sezione della sfera la freccia grigia è lo stato spedito, quella gialla lo stato arrivato. L'ovale verde raccoglie gli arrivi di tutti gli stati possibili. A destra la linea tratteggiata è ciò che si ottiene senza nessuna coppia.
 @ In the section of the sphere the grey arrow is the sent state, the yellow one the state that arrived. The green oval gathers the arrivals of all the possible states. On the right the dashed line is what is obtained without any pair.
-::: previsione Un giro di confronto ¦ One round of comparison
+::: previsione Giro di distillazione ¦ Distillation round
 Due coppie hanno fedeltà $0{,}80$, con il difetto ripartito in parti uguali fra i tre legami sbagliati. Ada e Bruno fanno il confronto, le risposte coincidono, e una coppia si salva. Quanto vale ora la sua fedeltà?
 @ Two pairs have fidelity $0.80$, with the defect shared equally among the three wrong bonds. Ada and Bruno make the comparison, the answers coincide, and one pair survives. What is its fidelity now?
 ( ) $0{,}94$, come per le cifre degli elenchi.
@@ -114,7 +114,7 @@ Ogni giro consuma in media $\tfrac2p$ coppie per ognuna che restituisce. Partend
 = | ⟦Coppie per ognuna¦Pairs for each⟧ | $1$ | $⟦2{,}8¦2.8⟧$ | $⟦7{,}3¦7.3⟧$ | $18$ | $101$ | $482$ | $2107$ |
 Il costo è alto perché il rimescolamento, a ogni giro, trasforma errori di un tipo in errori di tutti i tipi. Le ricette successive lo evitano: alternano il controllo delle cifre a quello dei segni, e superano $0{,}98$ in quattro giri, con quaranta coppie al posto di duemila.
 @ The cost is high because the shuffling, at every round, turns errors of one kind into errors of all kinds. Later recipes avoid it: they alternate the check of the digits with that of the signs, and exceed $0.98$ in four rounds, with forty pairs instead of two thousand.
-::: approfondimento Legami che nessuno può estrarre ¦ Bonds that nobody can extract
+::: approfondimento Intreccio legato ¦ Bound entanglement
 La distillazione è del $1996$, di Bennett, Brassard, Popescu, Schumacher, Smolin e Wootters. Due anni dopo la famiglia Horodecki, padre e due figli, trovò stati di sistemi più grandi di due qubit che sono intrecciati eppure sterili: nessuna quantità di copie, porte locali e telefonate ne ricava una sola coppia buona. Fu chiamato entanglement **vincolato**. Il legame c'è, è costato qualcosa produrlo, e resta chiuso dentro. Per due qubit il caso è escluso: se sono intrecciati, si possono distillare.
 @ Distillation dates from $1996$, by Bennett, Brassard, Popescu, Schumacher, Smolin and Wootters. Two years later the Horodecki family, a father and two sons, found states of systems larger than two qubits that are entangled and yet sterile: no quantity of copies, local gates and phone calls extracts a single good pair from them. It was called **bound** entanglement. The bond is there, it cost something to produce, and it stays locked inside. For two qubits the case is excluded: if they are entangled, they can be distilled.
 :::
@@ -147,7 +147,7 @@ Un gruppo annuncia stati teletrasportati verso un satellite con fedeltà media $
 **La lettura.** Sopra $\tfrac12$, quindi legate. Questa stima attribuisce tutto il difetto alle coppie: una parte viene dalla misura di Ada e dalla sorgente, e le coppie erano migliori.
 @ **The reading.** Above $\tfrac12$, hence bonded. This estimate blames the pairs for the whole defect: part of it comes from Ada's measurement and from the source, and the pairs were better.
 :::
-::: esempio Un giro a mano ¦ One round by hand
+::: esempio Calcolo di un giro di distillazione ¦ Computation of a distillation round
 Da $F=0{,}75$, calcola $p$ e $F'$. Quante coppie restano su mille?
 @ From $F=0.75$, compute $p$ and $F'$. How many pairs are left out of a thousand?
 **I pesi.** $g=\tfrac{0{,}25}3=0{,}0833$.
@@ -194,15 +194,15 @@ Ogni riga ha circa un terzo delle coppie della precedente. La fedeltà sale pian
 @ Every row has about a third of the pairs of the previous one. The fidelity rises slowly, then faster when the errors become rare.
 
 # errori
-::: errore Fedeltà del 50% creduta mediocre ¦ A 50% fidelity thought to be mediocre
+::: errore Fedeltà del 50% creduta mediocre ¦ Fidelity of 50% thought mediocre
 Una coppia di Werner con $F=\tfrac12$ sembra buona a metà, e vale zero: due persone con un telefono la fabbricano da sole, preparando ciascuna il proprio qubit secondo cifre concordate. Il legame comincia oltre quel valore.
 @ A Werner pair with $F=\tfrac12$ seems half good, and is worth nothing: two people with a telephone make it on their own, each preparing their own qubit according to agreed digits. The bond begins beyond that value.
 :::
-::: errore Distillare dal nulla ¦ Distilling from nothing
+::: errore Distillazione da coppie non intrecciate ¦ Distillation from unentangled pairs
 Porte locali e telefonate trasformano legami esistenti, e sono incapaci di crearne. Partendo da $F\le\tfrac12$ nessuna ricetta porta una coppia di Werner oltre $\tfrac12$.
 @ Local gates and phone calls transform existing bonds, and create none. Starting from $F\le\tfrac12$ no recipe takes a Werner pair beyond $\tfrac12$.
 :::
-::: errore Un solo stato usato come verifica ¦ A single state used as a check
+::: errore Verifica su uno stato solo ¦ Check on a single state
 Una linea che sbaglia soltanto i segni trasmette $\ket0$ e $\ket1$ senza difetti. Chi la controlla con quei due stati la dichiara perfetta. Servono stati in direzioni diverse della sfera, almeno uno per asse.
 @ A line that errs only on signs transmits $\ket0$ and $\ket1$ without defects. Whoever checks it with those two states declares it perfect. States in different directions of the sphere are needed, at least one per axis.
 :::

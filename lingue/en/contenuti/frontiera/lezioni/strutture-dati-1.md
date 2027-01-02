@@ -7,7 +7,7 @@ applica: formalismo esempi esercizi
 ---
 ## The problem {#problema}
 
-::: problema A word in the middle of a novel
+::: problema Insertion into a long text
 Open a novel of a million characters in a word processor and add a comma on page one. If the text is a row of boxes, all the characters that follow must move by one place: a million copies, at every key. And yet the comma appears at once. Where does that program keep the text?
 :::
 
@@ -28,7 +28,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Who leaves first
+::: previsione Exit order of stack and queue
 $A$, $B$, $C$ enter a container in this order. A **stack** always lets out the last to arrive, a **queue** the first. If after one exit $D$ enters and then everything is emptied, in which order does one leave the stack?
 ( ) $A,B,C,D$
 (x) $C,D,B,A$
@@ -81,13 +81,13 @@ A text has well-nested brackets if and only if, reading it from the left, every 
 
 The same stack serves a browser for the "back" button, a word processor for "undo", a processor to remember where a function was called from. A queue lies between those who produce and those who consume at different rates: printers, network packets, mouse clicks.
 
-::: approfondimento The gap in the text
+::: approfondimento Gap buffer
 A word processor famous among programmers keeps the text in an array with a **gap** at the point where one is writing. The new letters fill the gap, and nobody moves. When the cursor changes place, the gap is transferred, copying the stretch of text it has passed over: a writer moves little, so the copies are short. Other programs keep two stores, the original text never modified and the additions at the end of a second list, and a list of stretches: "from here to here from the first, then these from the second". Adding a comma splits a stretch into three. Undoing means putting back the list as it was, because no character has ever been erased. In both cases the idea is the same: observe **where** one really works, and make that point cheap.
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio A calculator with two stacks
+::: esempio Postfix calculator
 Calculate `3 4 + 2 *`, in which every operator follows its numbers: a number is pushed on the stack, an operator pops two numbers and pushes the result. Then write $(8-3)\cdot(2+5)$ this way.
 
 **The first.** Stack: $3$; $3,4$; `+` pops $4$ and $3$, pushes $7$; $7,2$; `*` pushes $14$.
@@ -97,7 +97,7 @@ Calculate `3 4 + 2 *`, in which every operator follows its numbers: a number is 
 **The advantage.** The brackets have disappeared. Many compilers translate expressions into exactly this form.
 :::
 
-::: esempio A round waiting room
+::: esempio Circular queue
 A queue uses an array of $5$ boxes, with head $t=3$ and $q=4$ elements. Where are the elements? Where does the next one enter? And after an exit?
 
 **Occupied.** $3,4,0,1$: the row continues from the start.
@@ -146,21 +146,21 @@ Writing four hundred letters at two points of a novel, the simple array moves al
 
 ## Common mistakes {#errori}
 
-::: errore Saying that the list always inserts in one step
+::: errore List insertion without search cost
 Inserting costs one step **if one is already there**. Finding the place by walking from the head costs $i$. A list pays when whoever inserts has already arrived, for example while going through it.
 :::
 
-::: errore Removing from the head of an array
+::: errore Removal from the head of an array
 In Python `v.pop(0)` moves all the other elements. A queue made this way, emptied completely, costs about $\tfrac{n^2}2$ moves. We use `collections.deque`, which removes from both ends in one step.
 :::
 
-::: errore Losing the thread
+::: errore Loss of a reference in a list
 To insert a node one writes the arrow of the new node **first**, then that of the previous one. Inverting the two steps erases the address of the rest of the list, and all that followed is unreachable.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following a stack [base]
+::: esercizio Trace of stack operations [base]
 We run: push $1$, push $2$, pop, push $3$, push $4$, pop, pop. What comes out, in order, and what remains? And with a queue?
 >>> soluzione
 **The stack.** Out come $2,4,3$. $1$ remains.
@@ -168,7 +168,7 @@ We run: push $1$, push $2$, pop, push $3$, push $4$, pop, pop. What comes out, i
 **The queue.** Out come $1,2,3$. $4$ remains.
 :::
 
-::: esercizio An address to calculate [base]
+::: esercizio Address of an array element [base]
 An array of $4$-byte integers starts at address $2000$. Where is element $25$? A table with $10$ columns, written row after row in the same way, where does it put the element of row $3$ and column $7$?
 >>> soluzione
 **The array.** $2000+25\cdot4=2100$.
@@ -176,7 +176,7 @@ An array of $4$-byte integers starts at address $2000$. Where is element $25$? A
 **The table.** Before it there are $3$ rows of $10$ and $7$ elements: place $37$, address $2000+148=2148$. We count from zero.
 :::
 
-::: esercizio A queue with two stacks [medio]
+::: esercizio Queue implemented with two stacks [medio]
 You have two stacks, `in` and `out`. Whoever arrives is pushed on `in`. To let someone out: if `out` is empty the whole of `in` is poured into it, then we pop from `out`. Why is the order that of a queue? How many moves does every element make in all?
 >>> soluzione
 **The order.** Pouring a stack inverts its order: the oldest ends up on top of `out`. As long as `out` has elements, they all arrived before those in `in`.
@@ -186,7 +186,7 @@ You have two stacks, `in` and `out`. Whoever arrives is pushed on `in`. To let s
 **The cost.** A single exit can cost a lot, if we must pour. Over $n$ elements the total is at most $4n$: on average a fixed number per operation.
 :::
 
-::: esercizio Reversing a list [medio]
+::: esercizio Reversal of a linked list [medio]
 A linked list $A\to B\to C\to D$ must be reversed by changing only the arrows, in one pass. Which three names are needed? Write the invariant and follow the steps.
 >>> soluzione
 **The names.** `done`, the head of the part already reversed; `now`, the first node still to be treated; `next`, its successor, saved before changing the arrow.
@@ -196,7 +196,7 @@ A linked list $A\to B\to C\to D$ must be reversed by changing only the arrows, i
 **The steps.** `done`: empty, $A$, $B\to A$, $C\to B\to A$, $D\to C\to B\to A$. `now` gets to the end and `done` is the answer. Four rounds, fixed memory.
 :::
 
-::: esercizio Which orders a stack can give [avanzato]
+::: esercizio Permutations obtainable with a stack [avanzato]
 Wagons $1,2,3$ enter a dead-end track in this order, and may leave at any time, the last in first. Which exit orders are possible? Prove that with $n$ wagons it is impossible that $c$, then $a$, then $b$ leave with $a<b<c$. How many orders remain for $n=4$?
 >>> soluzione
 **Three wagons.** $123$, $132$, $213$, $231$, $321$: five out of six. $312$ is missing.
@@ -208,21 +208,21 @@ Wagons $1,2,3$ enter a dead-end track in this order, and may leave at any time, 
 
 ## Did you get it? {#domande}
 
-::: domanda Reading at random
+::: domanda Random access by index
 A program reads millions of times "element number $i$", with $i$ chosen at random, and never inserts anything. Which structure pays?
 ( ) The linked list. | Every reading would go through half the list on average.
 ( ) The stack. | It shows only the last element.
 (x) The array. | The address is calculated with a multiplication and an addition.
 :::
 
-::: domanda The "undo" button
+::: domanda Structure for the undo command
 Which structure is needed by the "undo" command of a drawing program?
 ( ) A queue: the operations are undone in the order in which they were made. | The oldest would be undone first.
 ( ) An array sorted by importance. | Importance makes no difference here: time matters.
 (x) A stack: the last operation is undone first. | The last to arrive is the first to leave.
 :::
 
-::: domanda A queue in a circle
+::: domanda Position in a circular queue
 A queue uses $8$ boxes, the head is at $6$ and there are $3$ elements. Where does the next one enter?
 (x) In box $1$. | $(6+3)\bmod8=1$: the occupied ones are $6,7,0$.
 ( ) Nowhere: the queue is full. | There are three elements in eight places.

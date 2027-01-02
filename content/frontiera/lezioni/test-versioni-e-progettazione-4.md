@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La data al contrario
+::: problema Propagazione di una modifica
 Un'azienda decide di scrivere le date con l'anno davanti. Si cambia una riga, nel modulo che le scrive sullo schermo. Il giorno dopo le fatture escono senza scadenza, le etichette dei pacchi sono in disordine e un rapporto mensile somma i giorni agli anni. I tre pezzi rotti non sapevano di dipendere da quella riga, e nessuno sapeva di loro. Si poteva **prevedere** dove sarebbe arrivato il cambiamento?
 :::
 
@@ -25,7 +25,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una freccia sola
+::: previsione Dipendenza che crea un ciclo
 Un negozio ha cinque moduli. `schermo` usa `ordini` e `clienti`; `ordini` usa `prezzi` e `clienti`; `clienti` e `prezzi` usano `archivio`; e `archivio`, per un dettaglio, usa `ordini`. Si cambia `prezzi`. Quanti moduli, lui compreso, possono risentirne?
 ( ) Due: `prezzi` e `ordini`, che lo usa.
 ( ) Tre: anche `schermo`, che usa `ordini`.
@@ -68,7 +68,7 @@ Se $A$ usa $B$ e la freccia chiude un giro, si può scrivere un'interfaccia $I$ 
 
 **Unire spesso.** Più a lungo due strade restano separate, più conflitti si preparano. Nell'**integrazione continua** ognuno unisce il proprio lavoro ogni giorno, una macchina costruisce tutto e ripete le [prove](unit:test-versioni-e-progettazione-1), e una versione che le rompe si ferma sulla porta.
 
-::: approfondimento Undici righe
+::: approfondimento Caso left-pad
 Nel marzo del $2016$ un programmatore, in lite con l'archivio pubblico delle librerie JavaScript, ritirò tutto ciò che vi aveva pubblicato. Fra le altre c'era una libreria di undici righe che aggiungeva spazi a sinistra di un testo. La usavano altre librerie, usate da altre ancora, e in poche ore migliaia di progetti nel mondo, alcuni famosissimi, smisero di potersi costruire. Quasi nessuno sapeva di dipendere da quelle undici righe. L'archivio le rimise al loro posto e cambiò le regole sul ritiro. Molto prima, nel $1968$, Melvin Conway aveva osservato un'altra forza che disegna le dipendenze: un'organizzazione produce sistemi che ricalcano il modo in cui le persone si parlano. Quattro gruppi al lavoro su un compilatore faranno un compilatore a quattro fasi.
 :::
 
@@ -80,7 +80,7 @@ Nel marzo del $2016$ un programmatore, in lite con l'archivio pubblico delle lib
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sciogliere il giro del negozio
+::: esempio Eliminazione di un ciclo di dipendenze
 Nel laboratorio `archivio` usa `ordini` perché, quando scrive un ordine, chiama una sua funzione per trasformarlo in testo.
 
 **Prima.** Quattro moduli in un giro. Le coppie in cui un cambiamento si sente sono $21$ su $25$: l'$84$ per cento. Per provare `prezzi` bisogna costruire quasi tutto.
@@ -142,21 +142,21 @@ Lo stesso ordine dice alla macchina che integra come lavorare: prima `archivio`,
 
 ## Gli errori tipici {#errori}
 
-::: errore Il modulo «utilità»
+::: errore Modulo privo di coesione
 Raccoglie tutto ciò che era rimasto senza un posto, come date, rete, colori. Lo usano tutti, e lui a sua volta usa mezzo progetto. Ogni cambiamento passa da lì. Le sue parti vanno restituite a chi ha motivo di cambiarle.
 :::
 
-::: errore Dividere in tanti pezzi senza guardare le frecce
+::: errore Suddivisione senza analisi delle dipendenze
 Cento file che si usano a vicenda sono peggio di uno solo: la stessa quantità di cose da sapere, più il viaggio fra un file e l'altro. Una divisione è buona se si può lavorare a una parte dimenticando l'interno delle altre.
 :::
 
-::: errore Cambiare una promessa e aumentare l'ultimo numero
+::: errore Modifica incompatibile e numero di versione
 Chi dipende da te aggiorna da solo da $2.4.1$ a $2.4.2$, di notte, fidandosi. Se in quella versione una funzione restituisce un risultato diverso, il guasto compare da un'altra parte e nessuno pensa a te. Una promessa cambiata vuole il primo numero.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quale numero cambia [base]
+::: esercizio Scelta del numero di versione [base]
 Una libreria è alla versione $1.6.3$. Quale sarà la prossima se: (a) si corregge un errore di arrotondamento; (b) si aggiunge una funzione; (c) si rinomina una funzione; (d) si riscrive tutto l'interno e le promesse restano?
 >>> soluzione
 **(a)** $1.6.4$. **(b)** $1.7.0$: gli ultimi numeri ripartono da zero.
@@ -164,7 +164,7 @@ Una libreria è alla versione $1.6.3$. Quale sarà la prossima se: (a) si correg
 **(c)** $2.0.0$: chi la chiama con il nome vecchio si rompe. **(d)** $1.6.4$, per quanto sia stato il lavoro: contano le promesse.
 :::
 
-::: esercizio Piani e propagazione [base]
+::: esercizio Livelli e propagazione [base]
 A usa B e C; B usa D; C usa D; D non usa nessuno. (a) Trova i piani. (b) Quante coppie si propagano, su $16$? (c) Che cosa cambia se D comincia a usare A?
 >>> soluzione
 **(a)** D al piano $0$, B e C all'$1$, A al $2$.
@@ -174,7 +174,7 @@ A usa B e C; B usa D; C usa D; D non usa nessuno. (a) Trova i piani. (b) Quante 
 **(c)** Tutti e quattro sono in un giro: i piani spariscono e le coppie diventano $16$ su $16$.
 :::
 
-::: esercizio Rovesciare una dipendenza [medio]
+::: esercizio Applicazione dell'inversione delle dipendenze [medio]
 Il modulo `ordini` chiama `posta.manda(...)` quando un ordine è pronto, e `posta` legge da `ordini` l'elenco delle righe da scrivere nel messaggio. (a) Perché c'è un giro? (b) Scioglilo in due modi. (c) Quale dei due permette di provare `ordini` senza spedire messaggi?
 >>> soluzione
 **(a)** `ordini` usa `posta` e `posta` usa `ordini`: nessuno dei due funziona da solo.
@@ -184,7 +184,7 @@ Il modulo `ordini` chiama `posta.manda(...)` quando un ordine è pronto, e `post
 **(c)** Il secondo: nella prova si consegna una funzione che aggiunge il testo a una lista, e si guarda la lista. È la [strategia](unit:oggetti-e-funzioni-4) ricevuta come funzione.
 :::
 
-::: esercizio Il ramo principale verde [medio]
+::: esercizio Probabilità di un ramo principale corretto [medio]
 Ogni unione, da sola, ha il $2$ per cento di probabilità di rompere qualcosa. (a) Se si uniscono $50$ lavori senza provare, con quale probabilità alla fine tutto funziona? (b) Se le prove fermano il $90$ per cento delle unioni guaste, quanto diventa? (c) Perché, trovato il guasto dopo $50$ unioni, conviene averle fatte piccole?
 >>> soluzione
 **(a)** $0{,}98^{50}\approx0{,}364$: quasi due volte su tre il progetto è rotto.
@@ -194,7 +194,7 @@ Ogni unione, da sola, ha il $2$ per cento di probabilità di rompere qualcosa. (
 **(c)** Per dimezzamenti bastano sei prove per sapere quale unione è colpevole. Se è di venti righe si legge in un minuto; se è di duemila, il lavoro comincia adesso.
 :::
 
-::: esercizio Scegliere le versioni è difficile [avanzato]
+::: esercizio Complessità della scelta delle versioni [avanzato]
 Ogni versione di una libreria richiede certe versioni di altre, e di ogni libreria se ne può installare **una sola**. Dimostra che decidere se esiste una scelta che accontenti tutti è almeno difficile quanto soddisfare una formula fatta di [clausole con tre letterali](unit:p-np-e-np-completezza-3).
 >>> soluzione
 **Le variabili.** Per ogni variabile $x$ una libreria $L_x$ con due versioni, $1$ per vero e $2$ per falso. Installarne una sola vuol dire dare a $x$ un solo valore.
@@ -206,21 +206,21 @@ Ogni versione di una libreria richiede certe versioni di altre, e di ogni librer
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si può cambiare tranquilli
+::: domanda Modifica interna a interfaccia invariata
 Un modulo cambia il modo in cui conserva i dati, e la sua interfaccia resta identica. Chi deve preoccuparsi?
 (x) Soltanto lui, se gli altri si affidano all'interfaccia. | È il motivo per cui l'interfaccia esiste.
 ( ) I moduli che lui usa. | Le frecce vanno nell'altro verso: loro lo ignorano.
 ( ) Tutti quelli che lo usano. | Conoscono la promessa, e quella è rimasta.
 :::
 
-::: domanda Due moduli in un giro
+::: domanda Inconvenienti di un ciclo di dipendenze
 Perché un giro di dipendenze è un problema, se il programma funziona?
 (x) Perché nessuna delle parti si può capire, provare o cambiare da sola. | Sono un pezzo unico, diviso in più file.
 ( ) Perché il programma diventa lento. | La velocità è quasi la stessa.
 ( ) Perché i linguaggi lo vietano. | Alcuni sì, molti lo permettono.
 :::
 
-::: domanda Da due a tre
+::: domanda Informazione di un cambio di versione maggiore
 La libreria che usi passa da $2.9.4$ a $3.0.0$. Che cosa ti dice?
 ( ) Che è diventata più veloce. | Se le promesse restano, basterebbe il terzo numero.
 ( ) Che ci sono molte novità. | Le novità, da sole, fanno crescere il secondo numero.

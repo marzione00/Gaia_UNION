@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il doppio del tempo
+::: problema Effetto di un tempo maggiore
 Due squadre ricevono lo stesso calcolatore. La prima può usarlo per $n^2$ passi, la seconda per $n^3$. Esiste un problema che la seconda risolve e la prima **mai**, con nessun programma, nemmeno uno che sarà inventato fra cent'anni? Sembra ovvio di sì. Ma come si dimostra una cosa su tutti i programmi futuri?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un confine sicuro
+::: previsione Separazioni dimostrate
 Quale di queste differenze è stata dimostrata?
 ( ) $P\ne NP$.
 ( ) $P\ne PSPACE$.
@@ -87,7 +87,7 @@ Ecco che cosa si sa, e che cosa no.
 | $P=PSPACE$? | aperta; si pensa di no |
 | $L=P$? | aperta; si pensa di no |
 
-::: approfondimento Perché è così difficile dimostrare P diverso da NP
+::: approfondimento Relativizzazione
 Si può provare a usare la diagonale. Nel $1975$ Theodore Baker, John Gill e Robert Solovay mostrarono perché da sola fallisce. Immaginarono di dare a tutti i calcolatori un **oracolo**, cioè una scatola che risponde in un passo a un certo tipo di domande. La diagonale funziona identica con qualunque oracolo. Eppure esiste un oracolo con cui P e NP diventano uguali, e un altro con cui diventano diverse. Un ragionamento che vale in entrambi i mondi è cieco proprio su questa domanda. Vent'anni dopo Alexander Razborov e Steven Rudich trovarono un secondo ostacolo per un'intera famiglia di metodi sui circuiti. Sapere **quali strade sono chiuse** è una delle parti più istruttive di questa storia.
 :::
 
@@ -104,7 +104,7 @@ $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dedurre un salto
+::: esempio Separazioni dedotte dalla gerarchia
 **Che cosa si sa.** $L\subseteq P\subseteq NP\subseteq PSPACE$, e $L\ne PSPACE$.
 
 **La deduzione.** Se le tre inclusioni fossero tutte uguaglianze, si avrebbe $L=PSPACE$, che è falso. Quindi **almeno una** delle tre è stretta.
@@ -112,7 +112,7 @@ $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo
 **Che cosa resta aperto.** Quale. Il candidato favorito di quasi tutti è: tutte e tre.
 :::
 
-::: esempio Un gioco difficile per davvero
+::: esempio Problema completo per EXP
 **La domanda.** Esiste un problema **naturale** di cui si sappia con certezza che sta fuori da P?
 
 **Il candidato.** Gli scacchi su una scacchiera $n\times n$: data una posizione, chi vince? Nel $1981$ Aviezri Fraenkel e David Lichtenstein dimostrarono che è EXP-completo, cioè che ogni problema di EXP vi si riduce in tempo polinomiale.
@@ -120,7 +120,7 @@ $D$ impiega un tempo esponenziale, quindi il suo problema sta in EXP. Supponiamo
 **La conclusione.** Se stesse in P, tutto EXP starebbe in P, contro il teorema. Per gli scacchi ingranditi, quindi, un metodo polinomiale è impossibile, senza bisogno di congetture. Per il problema dei giri o per 3-SAT una frase così nessuno sa ancora scriverla.
 :::
 
-::: esempio Un labirinto con pochi segnalibri
+::: esempio Raggiungibilità in poco spazio
 **Il problema.** In un grafo orientato con un milione di nodi si può andare da $a$ a $b$?
 
 **Con la visita in ampiezza.** Si segnano i nodi già visti: un milione di bit, e pochi secondi.
@@ -178,21 +178,21 @@ Con sedici nodi il metodo di Savitch chiede perfino più memoria della visita. I
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere un'inclusione come una differenza
+::: errore Inclusione letta come inclusione stretta
 $P\subseteq NP$ è un teorema facile, e lascia aperta la possibilità che siano uguali. La differenza si scrive $\subsetneq$, e per molti confini della mappa nessuno sa metterla.
 :::
 
-::: errore Usare Savitch per il tempo
+::: errore Teorema di Savitch applicato al tempo
 Il teorema dice che indovinare fa risparmiare poca **memoria**. La seconda metà della strada riusa le caselle della prima; per il tempo questo è impossibile, e infatti il tempo del metodo esplode.
 :::
 
-::: errore Dire «EXP è difficile, quindi P è diversa da NP»
+::: errore Separazione di P e NP dedotta da EXP
 Il salto fra P ed EXP potrebbe stare tutto fra NP e PSPACE, o fra PSPACE ed EXP. Sapere che una scala sale non dice quale gradino sia alto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Conseguenze sulla mappa [base]
+::: esercizio Conseguenze di $P=PSPACE$ [base]
 Supponi che domani si dimostri $P=PSPACE$. Quali altre classi coincidono con P? Quale differenza resta certa?
 >>> soluzione
 **Coincidono.** NP, BPP e coNP stanno fra P e PSPACE, quindi sarebbero tutte uguali a P.
@@ -200,7 +200,7 @@ Supponi che domani si dimostri $P=PSPACE$. Quali altre classi coincidono con P? 
 **Resta certo.** $P\ne EXP$, quindi anche $PSPACE\ne EXP$. E $L\ne PSPACE$ darebbe $L\ne P$.
 :::
 
-::: esercizio Quando l'esponenziale vince [base]
+::: esercizio Confronto fra polinomio ed esponenziale [base]
 Trova il più piccolo $n_0$ tale che $n^{10}<2^n$ per ogni $n\ge n_0$. Suggerimento: confronta $10\log_2n$ con $n$.
 >>> soluzione
 **La condizione.** $10\log_2 n<n$.
@@ -208,7 +208,7 @@ Trova il più piccolo $n_0$ tale che $n^{10}<2^n$ per ogni $n\ge n_0$. Suggerime
 **Le prove.** Per $n=58$: $58{,}58>58$. Per $n=59$: $58{,}83<59$. Da lì in poi $n$ cresce più in fretta di $10\log_2n$: $n_0=59$.
 :::
 
-::: esercizio Metà strada, a mano [medio]
+::: esercizio Esecuzione del metodo di Savitch [medio]
 Nel grafo $1\to2\to3\to4\to5$ calcola $\text{va}(1,5,2)$. Quali punti di mezzo hanno successo a ogni livello? Quante situazioni si ricordano nel momento peggiore?
 >>> soluzione
 **Primo livello.** Servono $\text{va}(1,m,1)$ e $\text{va}(m,5,1)$, cioè al più due passi per parte: soltanto $m=3$.
@@ -218,7 +218,7 @@ Nel grafo $1\to2\to3\to4\to5$ calcola $\text{va}(1,5,2)$. Quali punti di mezzo h
 **La memoria.** Tre livelli aperti ($k=2,1,0$): al più $(1,5)$ con $m=3$, poi una coppia con il suo $m$, poi l'ultima coppia. Mai entrambe le metà insieme.
 :::
 
-::: esercizio Un'altra strada verso P diverso da NP [medio]
+::: esercizio Relazione fra NP e coNP [medio]
 coNP raccoglie i problemi in cui è il **no** ad avere un certificato breve. Dimostra che, se $NP\ne coNP$, allora $P\ne NP$.
 >>> soluzione
 **P è simmetrica.** Se un algoritmo decide un problema, scambiando le due risposte decide il problema contrario, nello stesso tempo.
@@ -226,7 +226,7 @@ coNP raccoglie i problemi in cui è il **no** ad avere un certificato breve. Dim
 **Il contrario.** Se fosse $P=NP$, anche NP sarebbe simmetrica, cioè $NP=coNP$. Letta al contrario, è la tesi. $\square$
 :::
 
-::: esercizio Allungare gli ingressi [avanzato]
+::: esercizio Argomento di riempimento [avanzato]
 Sia NEXP la classe con certificati e controllo in tempo $2^{n^c}$. Dimostra che, se $P=NP$, allora $EXP=NEXP$. Suggerimento: aggiungi all'ingresso $2^{n^c}$ zeri.
 >>> soluzione
 **L'ingresso gonfiato.** Sia $A\in NEXP$ con tempo $2^{n^c}$, e $A'$ l'insieme delle parole «$x$ seguita da $2^{\lvert x\rvert^c}$ zeri» con $x\in A$. Rispetto alla nuova lunghezza $N>2^{n^c}$, il controllo di $A$ è polinomiale: $A'\in NP$.
@@ -238,21 +238,21 @@ Sia NEXP la classe con certificati e controllo in tempo $2^{n^c}$. Dimostra che,
 
 ## Hai capito? {#domande}
 
-::: domanda Perché serve più tempo
+::: domanda Costo della simulazione diagonale
 Nella dimostrazione di $P\ne EXP$, perché $D$ ha bisogno di un tempo più grande di quello dei programmi che contraddice?
 ( ) Perché deve provare tutti i certificati. | Qui certificati non ce ne sono.
 (x) Perché deve simularli fino in fondo prima di rispondere il contrario. | Se il tempo scade prima, la contraddizione salta.
 ( ) Perché il suo codice è più lungo. | La lunghezza del codice conta poco.
 :::
 
-::: domanda Almeno una
+::: domanda Conseguenze della separazione di P ed EXP
 Da $P\ne EXP$ e dalle inclusioni segue che
 ( ) $PSPACE\ne EXP$. | È possibile, e resta da dimostrare.
 (x) almeno una fra $P\subseteq NP$, $NP\subseteq PSPACE$, $PSPACE\subseteq EXP$ è stretta. | Altrimenti P ed EXP coinciderebbero.
 ( ) $P\ne NP$. | Il salto potrebbe trovarsi più in alto.
 :::
 
-::: domanda Il segreto di Savitch
+::: domanda Risparmio di memoria nel metodo di Savitch
 Perché il metodo di Savitch usa poca memoria?
 (x) Perché le due metà del cammino si controllano una dopo l'altra, nelle stesse caselle. | A ogni livello si aggiunge soltanto il punto di mezzo.
 ( ) Perché segna i nodi già visitati. | Segnarli costerebbe un bit per nodo.

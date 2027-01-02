@@ -178,7 +178,7 @@ Calculate $f_x$ and $f_y$ for $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 **The third.** $h_x=\tfrac{2x}{x^2+y^2}$, $h_y=\tfrac{2y}{x^2+y^2}$. The gradient points away from the origin.
 :::
 
-::: esercizio Directional derivative [base]
+::: esercizio Computation of a directional derivative [base]
 For $f=x^2y$ at the point $(2,1)$ find the slope in the direction $(3,4)$ and the greatest slope.
 >>> soluzione
 **The gradient.** $(2xy,x^2)=(4,4)$.

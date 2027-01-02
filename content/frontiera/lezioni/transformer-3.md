@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Indovina il prossimo
+::: problema Previsione per ripetizione di un motivo
 $7\;2\;5\;9\;1\;7\;2$ … Che numero viene? Quasi tutti rispondono $5$. Eppure nessuno ti ha dato una regola: hai notato che $7\,2$ era già passato, e hai ripreso ciò che veniva dopo. Una sola testa di attenzione può fare lo stesso ragionamento?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un motivo mai visto
+::: previsione Generalizzazione a motivi nuovi
 La rete del laboratorio ha due strati di sola attenzione e $9600$ pesi. È stata addestrata su sequenze casuali di dieci simboli, in cui un pezzo si ripete. Le si mostra un motivo nuovo di sette simboli, tutti diversi, che poi ricomincia. Alla seconda passata, quante volte indovina il simbolo seguente?
 ( ) Una volta su dieci: il motivo è casuale.
 ( ) Circa la metà delle volte.
@@ -91,7 +91,7 @@ In uno strato solo di attenzione, l'ascolto che il posto $i$ dà al posto $j$ di
 
 **Due usi dello stesso blocco.** Con la maschera la rete prevede il pezzo seguente e può scrivere. Senza maschera ogni posto vede tutta la frase: va bene per capire, classificare, cercare. Per tradurre si uniscono le due: una legge, l'altra scrive e consulta la prima con un'attenzione in cui domande e chiavi vengono da testi diversi.
 
-::: approfondimento Imparare leggendo la richiesta
+::: approfondimento Apprendimento dal contesto
 Il meccanismo a due strati è stato riconosciuto nel $2022$ da Catherine Olsson e colleghi in molte reti addestrate su testi veri. Compare all'improvviso, in un breve tratto dell'addestramento, e nello stesso momento la rete diventa capace di sfruttare gli esempi scritti nella richiesta: le si danno tre parole con la traduzione, e traduce la quarta, senza che un solo peso cambi. La teoria dice che due strati bastano per riprendere un motivo. Quanto di ciò che fanno le reti grandi si spieghi così è una domanda ancora aperta.
 :::
 
@@ -105,7 +105,7 @@ Il meccanismo a due strati è stato riconosciuto nel $2022$ da Catherine Olsson 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tutti i pesi di un modello
+::: esempio Parametri di GPT-2
 Il GPT-2 più piccolo ha $12$ blocchi con $d=768$, un vocabolario di $50\,257$ pezzi e testi fino a $1024$. Quanti pesi ha? L'uscita riusa la tabella dei pezzi.
 
 **I blocchi.** $12\cdot7\,087\,872=85\,054\,464$.
@@ -117,7 +117,7 @@ Il GPT-2 più piccolo ha $12$ blocchi con $d=768$, un vocabolario di $50\,257$ p
 **La lettura.** È il numero dichiarato dagli autori, $124$ milioni. Un modello si pesa con carta e penna.
 :::
 
-::: esempio Il motivo, passo per passo
+::: esempio Meccanismo di induzione in due strati
 Segui i due strati sulla sequenza A B C A. Che cosa contiene il fascicolo di ogni posto dopo il primo strato? Che cosa trova l'ultimo posto nel secondo?
 
 **Dopo il primo**: A con niente prima; B dopo A; C dopo B; A dopo C.
@@ -127,7 +127,7 @@ Segui i due strati sulla sequenza A B C A. Che cosa contiene il fascicolo di ogn
 **La lettura.** Se A fosse comparso due volte con seguiti diversi, le risposte sarebbero due, e l'uscita una via di mezzo: è ciò che si chiede a un modello che scrive.
 :::
 
-::: esempio Otto teste, otto domande
+::: esempio Dimensione delle teste
 Una rete ha $d=512$ e $8$ teste. Quanto è lunga ogni chiave? Con un testo di $100$ pezzi, quanti confronti fa uno strato?
 
 **La lunghezza.** $\tfrac{512}8=64$.
@@ -175,21 +175,21 @@ Il segno ^ apre ogni testo, così anche il primo simbolo ha qualcuno prima di s�
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che più teste vogliano dire più pesi
+::: errore Numero di teste e numero di pesi
 A parità di $d$ il numero dei pesi è lo stesso con una testa o con sedici. Cambia quanto è lunga ogni chiave, e teste troppo corte distinguono male.
 :::
 
-::: errore Dimenticare gli strati densi
+::: errore Strati densi trascurati
 L'attenzione ha dato il nome alla famiglia, e fa soltanto medie di valori. Le trasformazioni dentro ogni posto, e la maggior parte dei pesi, stanno negli strati densi.
 :::
 
-::: errore Dare a una testa un mestiere troppo umano
+::: errore Funzione di una testa dedotta dalle immagini
 «Questa è la testa dei pronomi» è un'ipotesi. La si prova spegnendo la testa, e cercando i casi in cui fa altro. Molte teste si possono spegnere una alla volta senza danni visibili.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Pesare un blocco [base]
+::: esercizio Parametri di un blocco [base]
 Un blocco ha $d=512$ e uno strato di mezzo largo $2048$. Quanti pesi ha ogni parte, soglie comprese? E in tutto?
 >>> soluzione
 **Le teste.** $4\cdot512\cdot513=1\,050\,624$.
@@ -199,7 +199,7 @@ Un blocco ha $d=512$ e uno strato di mezzo largo $2048$. Quanti pesi ha ogni par
 **In tutto** $3\,152\,384$.
 :::
 
-::: esercizio Che cosa consegna il secondo strato [base]
+::: esercizio Previsione con il meccanismo di induzione [base]
 Con la costruzione a due strati, che cosa prevede la rete dopo K M K P K? E dopo K M P?
 >>> soluzione
 **Dopo K M K P K.** K è stato seguito da M e da P: metà e metà.
@@ -207,7 +207,7 @@ Con la costruzione a due strati, che cosa prevede la rete dopo K M K P K? E dopo
 **Dopo K M P.** P compare per la prima volta: nessuna chiave corrisponde, e le quote si distribuiscono su tutti. Una rete addestrata ha imparato una scommessa di riserva.
 :::
 
-::: esercizio Il peso del vocabolario [medio]
+::: esercizio Quota di pesi del vocabolario [medio]
 Un modello ha $V=32\,000$, $d=4096$ e $32$ blocchi con uno strato di mezzo largo $4d$. Stima i pesi dei blocchi con $12d^2$ ciascuno e quelli della tabella dei pezzi. Che quota ha la tabella? Per quale numero di blocchi peserebbe la metà del totale?
 >>> soluzione
 **I blocchi.** $12\cdot4096^2\approx 2{,}01\cdot10^8$ ciascuno; $32$ blocchi: $6{,}44\cdot10^9$.
@@ -217,7 +217,7 @@ Un modello ha $V=32\,000$, $d=4096$ e $32$ blocchi con uno strato di mezzo largo
 **La metà.** Servirebbe $L\cdot12d^2=Vd$, cioè $L=\tfrac{V}{12d}\approx 0{,}65$: con questa larghezza nemmeno un blocco. Nel piccolo GPT-2 il rapporto è $\tfrac{50\,257}{12\cdot768}\approx 5{,}5$ blocchi.
 :::
 
-::: esercizio Conservare le chiavi [medio]
+::: esercizio Memoria delle chiavi e dei valori [medio]
 Un modello con maschera scrive un pezzo alla volta dopo una richiesta di $n$ pezzi. Perché le chiavi e i valori dei pezzi già scritti si possono conservare? Quanti confronti fa una testa per scrivere $m$ pezzi con e senza questa memoria? Calcola con $n=1000$ e $m=500$.
 >>> soluzione
 **Si possono conservare** perché con la maschera la riga di un posto dipende solo da ciò che viene prima, e resta uguale quando il testo si allunga.
@@ -227,7 +227,7 @@ Un modello con maschera scrive un pezzo alla volta dopo una richiesta di $n$ pez
 **Senza** si rifà ogni volta mezza tabella: $\sum\tfrac{(n+i)^2}2\approx \tfrac{1500^3-1000^3}6\approx 3{,}96\cdot10^8$. Seicento volte di più.
 :::
 
-::: esercizio Sola attenzione [avanzato]
+::: esercizio Collasso di rango con sola attenzione [avanzato]
 Togli da una rete tutti gli strati densi e le normalizzazioni, e tieni fisse le quote di ascolto. Mostra che l'uscita è una funzione lineare dell'ingresso, e scrivi quella di due strati come somma di strade. Quale termine corrisponde al meccanismo del motivo?
 >>> soluzione
 **Uno strato.** $X'=X+\alpha XW_VW_O$: con $\alpha$ fissa è lineare in $X$.
@@ -239,21 +239,21 @@ Togli da una rete tutti gli strati densi e le normalizzazioni, e tieni fisse le 
 
 ## Hai capito? {#domande}
 
-::: domanda Chi parla con chi
+::: domanda Scambio di informazione fra posizioni
 In un blocco, quale parte porta informazioni da una parola all'altra?
 ( ) Lo strato denso. | Lavora su una riga alla volta, con gli stessi pesi per tutte.
 ( ) La normalizzazione. | Media e deviazione si calcolano dentro la riga di un solo posto.
 (x) L'attenzione. | È l'unica che combina righe di posti diversi.
 :::
 
-::: domanda Riprendere un motivo
+::: domanda Necessità di due strati
 Perché per continuare un motivo appena visto servono due strati?
 (x) Perché il secondo cerca un appunto scritto dal primo. | L'appunto dice quale simbolo stava prima di ogni posto.
 ( ) Perché uno strato solo ha troppo pochi pesi. | Con qualunque numero di pesi un solo strato ignora chi sta accanto a chi.
 ( ) Perché il motivo compare due volte. | Il numero delle comparse è indifferente al numero degli strati.
 :::
 
-::: domanda Togliere le scorciatoie
+::: domanda Effetto delle connessioni residuali
 Che cosa succederebbe a un transformer di dodici blocchi senza scorciatoie?
 ( ) Nulla: l'attenzione guarda già ovunque. | Guarda ovunque dentro il suo strato, e il gradiente deve attraversarli tutti.
 ( ) Diventerebbe una rete a filtri. | I filtri nascono dal guardare vicino con pesi fissi, le scorciatoie non c'entrano.

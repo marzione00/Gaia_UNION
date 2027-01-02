@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Gerarchia degli infiniti
+::: problema Confronto fra infiniti
 Per $x$ grande, chi è più grande fra $x^{100}$ e $2^x$? Con $x=10$ la potenza vince di larghissima misura. Con $x=100$ vince ancora. Vincerà per sempre?
 :::
 

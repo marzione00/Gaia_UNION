@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The missing division
+::: problema Division replaced by a multiplication
 A function in C contains a single line: `return x / 10;`. It is compiled with optimisations and the result is examined. There is a multiplication, a shift and the number $14\,757\,395\,258\,967\,641\,293$. The division has disappeared. The result is right for every $x$. How can a multiplication divide by ten?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The same numbers, in order
+::: previsione Branch prediction and sorted data
 A program adds up, among $65\,536$ random numbers from $0$ to $255$, those from $128$ up. Then the numbers are sorted and the addition is repeated: same code, same instructions, same result. How does the time change?
 ( ) It stays the same: the instructions are the same.
 ( ) It falls by a few per cent.
@@ -74,7 +74,7 @@ Real pipelines have from fifteen to twenty stages, and a lost bet costs as many 
 
 **Asking the system.** A program by itself can only calculate and move data in its own memory. To write on the screen, open a file or finish it must ask the operating system: it puts the number of the service into `rax`, the arguments into the other registers, and executes `syscall`. On Linux service $1$ writes and $60$ ends.
 
-::: approfondimento The traces of a bet
+::: approfondimento Speculative execution and side channels
 When a bet is lost, the processor erases the early results from the registers. In the fast memory, the cache, a trace nevertheless remains: the data read by mistake are there by now. In January 2018 several research groups made public that by measuring reading times one can discover which data had been touched, and hence reconstruct information that the program had no right to read. They called the attacks Spectre and Meltdown. The contract between programs and processors was respected to the letter, because it says nothing about **time**. It was a lesson on what "the same result" means, and it changed the way of designing processors, compilers and operating systems.
 :::
 
@@ -88,7 +88,7 @@ Substitute $m$: $\dfrac{mx}{2^{67}}=\dfrac x{10}+\dfrac{2x}{10\cdot2^{67}}$. The
 
 ## Worked examples {#esempi}
 
-::: esempio Recognising a loop
+::: esempio Reconstruction of a compiled function
 What does this function, produced by a compiler, do? `test rsi, rsi`; `jle empty`; `xor ecx, ecx`; `xor eax, eax`; `round:` `add rax, [rdi + 8*rcx]`; `inc rcx`; `cmp rsi, rcx`; `jne round`; `ret`; `empty:` `xor eax, eax`; `ret`.
 
 **The arguments.** It uses `rdi` as base and `rsi` as limit: an address and a number, $v$ and $n$.
@@ -98,7 +98,7 @@ What does this function, produced by a compiler, do? `test rsi, rsi`; `jle empty
 **The result.** `rax` accumulates: it is the sum of the elements, and is $0$ when $n\le0$. In C: `for (i = 0; i < n; i++) s += v[i];`.
 :::
 
-::: esempio With and without optimisations
+::: esempio Effect of compiler optimisations
 The same loop compiled without optimisations keeps $i$, $s$, $v$ and $n$ on the stack. At every round the compiler used for this lesson writes ten instructions, and seven touch memory. With optimisations they are four, and only one touches it.
 
 **When the first version is useful.** To look for a mistake line by line: every variable has a fixed address and its value can be read at any moment.
@@ -143,21 +143,21 @@ The first line of the output is the number written by the program. The second is
 
 ## Common mistakes {#errori}
 
-::: errore Optimising by eye
+::: errore Premature manual optimisation
 Writing `x << 3` in place of `x * 8` makes the program more obscure and leaves the code produced identical: the compiler knows the trick. The effort pays elsewhere, in the choice of the algorithm and in the order in which the data are visited. Before changing anything we measure.
 :::
 
-::: errore Measuring a loop that serves nobody
+::: errore Measurement of an eliminated computation
 If the result of a calculation is lost, the compiler has the right to remove the calculation. Many speed tests end up timing an empty program. The result must be used, for example by printing it.
 :::
 
-::: errore Counting the instructions to estimate the time
+::: errore Time estimated from the number of instructions
 A division may cost as much as twenty additions, a read from far memory as much as two hundred, a wrong jump as much as fifteen. And four independent instructions may finish in the same tick. The number of lines is weak evidence.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Translating backwards [base]
+::: esercizio From assembly to the formula [base]
 A function is `mov rax, rdi`, `shl rax, 5`, `sub rax, rdi`, `ret`. Which formula does it calculate? And `mov rax, rdi`, `and eax, 7`, `ret`?
 >>> soluzione
 **The first.** $32x-x=31x$.
@@ -165,7 +165,7 @@ A function is `mov rax, rdi`, `shl rax, 5`, `sub rax, rdi`, `ret`. Which formula
 **The second.** It keeps the last three bits: the remainder of $x$ divided by $8$, for $x\ge0$.
 :::
 
-::: esercizio The cost of bets [base]
+::: esercizio Cost of mispredictions [base]
 A loop has one jump per round. Without mistakes every round lasts $2$ ticks; a lost bet adds $16$. How long does a round last on average if the guess is wrong one time in two? And one time in a hundred?
 >>> soluzione
 **One in two.** $2+0.5\cdot16=10$ ticks.
@@ -173,7 +173,7 @@ A loop has one jump per round. Without mistakes every round lasts $2$ ticks; a l
 **One in a hundred.** $2+0.01\cdot16=2.16$. The ratio is about $4.6$: the same calculations, on more predictable data.
 :::
 
-::: esercizio Dividing by three [medio]
+::: esercizio Division by three with a reciprocal [medio]
 For unsigned $32$-bit $x$ compilers calculate $\lfloor x/3\rfloor$ as $\lfloor mx/2^{33}\rfloor$ with $m=\tfrac{2^{33}+1}3$. Prove that it is correct.
 >>> soluzione
 **$m$ is an integer.** $2\equiv-1$ modulo $3$, hence $2^{33}\equiv-1$ and $2^{33}+1$ is a multiple of $3$.
@@ -183,7 +183,7 @@ For unsigned $32$-bit $x$ compilers calculate $\lfloor x/3\rfloor$ as $\lfloor m
 **The conclusion.** The fractional part of $\tfrac x3$ is at most $\tfrac23$, and $\tfrac23+\tfrac16<1$: the integer part stays the same. $\square$
 :::
 
-::: esercizio A calculation out of the loop [medio]
+::: esercizio Loop-invariant computation [medio]
 The loop `for (i = 0; i < strlen(s); i++)` examines a text of $n$ characters, and `strlen` goes through it all to measure it. How many characters are read in all? How is it rewritten? Why can the compiler sometimes not do it by itself?
 >>> soluzione
 **The count.** The length is measured at every check, $n+1$ times: about $n^2$ reads plus the $n$ of the body. With $n=10^5$ they are ten billion.
@@ -193,7 +193,7 @@ The loop `for (i = 0; i < strlen(s); i++)` examines a text of $n$ characters, an
 **The compiler.** If the body modifies the text, the length could change. To move the calculation one must prove that it stays the same, and in that case the proof is missing.
 :::
 
-::: esercizio From the loop to the formula [avanzato]
+::: esercizio Replacement of a loop by a formula [avanzato]
 A compiler replaces the loop that adds $1^2+2^2+\dots+n^2$ with a formula. Explain how one can recognise that the sum is a polynomial of degree $3$ in $n$ and find it from the values for $n=0,1,2,3$. Why are four values enough?
 >>> soluzione
 **The recognition.** At every round a polynomial of degree $2$ in the counter is added. A sequence whose differences are a polynomial of degree $d$ is a polynomial of degree $d+1$.
@@ -207,21 +207,21 @@ A compiler replaces the loop that adds $1^2+2^2+\dots+n^2$ with a formula. Expla
 
 ## Did you get it? {#domande}
 
-::: domanda What must be kept
+::: domanda Observable behaviour
 Can a compiler change the order of the instructions of a program?
 (x) Yes, if whoever looks at the results cannot notice. | It is the freedom on which optimisations rest.
 ( ) No, the order written by the programmer is binding. | What is observed from outside is binding.
 ( ) Yes, provided the instructions stay the same in number. | Usually the number falls a lot.
 :::
 
-::: domanda A predictable jump
+::: domanda Predictable branches
 Which jump costs almost nothing to a modern processor?
 (x) The one at the bottom of a loop of a thousand rounds. | It always goes the same way, except the last time.
 ( ) The one that depends on a number drawn at random. | It is the worst case: the guess is wrong half of the time.
 ( ) The one that leads far away in the program. | The distance matters little compared with predictability.
 :::
 
-::: domanda What `syscall` is for
+::: domanda Function of system calls
 Why does a program not write on the screen by itself, with a series of `mov`?
 ( ) Because too many instructions would be needed. | The number of instructions would be acceptable: the permission is missing.
 (x) Because devices are managed by the system, which accepts requests and checks permissions. | The program sees only its own memory.

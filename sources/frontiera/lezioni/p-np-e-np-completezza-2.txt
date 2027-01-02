@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Telecamere, inviti, amicizie ¦ Cameras, invitations, friendships
+::: problema Tre problemi equivalenti su grafi ¦ Three equivalent graph problems
 Un museo ha sale collegate da corridoi. **Primo**: mettere meno telecamere possibile nelle sale, in modo che ogni corridoio ne abbia una a un capo. **Secondo**: invitare a cena più persone possibile, senza che due di loro siano in lite. **Terzo**: trovare il gruppo più numeroso di amici che si conoscono tutti fra loro. Tre uffici diversi ci lavorano da mesi. Un giorno uno trova un metodo veloce. Gli altri due possono chiudere, oppure festeggiare?
 @ A museum has rooms connected by corridors. **First**: put as few cameras as possible in the rooms, so that every corridor has one at one end. **Second**: invite to dinner as many people as possible, without any two of them being at odds. **Third**: find the largest group of friends who all know one another. Three different offices have been working on this for months. One day one of them finds a fast method. Should the other two close down, or celebrate?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The adapter works one way, and often another is needed to go back. Reductions too have a direction, and confusing it is the most common mistake.
 
 # esperimento
-::: previsione Chi resta fuori ¦ Who is left out
+::: previsione Complementare di un insieme indipendente ¦ Complement of an independent set
 In un grafo scegli un gruppo di nodi in cui **nessuna** coppia è collegata. Che cosa si può dire dei nodi rimasti fuori?
 @ In a graph choose a group of nodes in which **no** pair is connected. What can be said of the nodes left out?
 ( ) Sono tutti collegati fra loro.
@@ -93,7 +93,7 @@ $$\parte{p}{P}\subseteq\parte{n}{NP},\qquad\parte{c}{\text{⟦NP-completi¦NP-co
 :::
 La terza riga è la ricetta pratica: per aggiungere un problema alla lista basta **una** riduzione, da un problema che c'è già. Il primo della lista, però, va conquistato senza aiuti, ed è l'argomento della [prossima lezione](unit:p-np-e-np-completezza-3).
 @ The third line is the practical recipe: to add a problem to the list **one** reduction is enough, from a problem already there. The first of the list, though, must be conquered without help, and is the subject of the [next lesson](unit:p-np-e-np-completezza-3).
-::: approfondimento Un disegno in un libro del 1979 ¦ A drawing in a book of 1979
+::: approfondimento Elenco di Karp e libro di Garey e Johnson ¦ Karp's list and the Garey-Johnson book
 Nel $1972$ Richard Karp prese il risultato di Cook sulle formule e mostrò, con una catena di riduzioni, che ventun problemi famosi, lo zaino, la copertura, i giri, la colorazione, erano tutti NP-completi. Problemi studiati da comunità che non si parlavano si rivelarono lo stesso. Nel $1979$ Michael Garey e David Johnson raccolsero più di trecento casi in un libro che nelle prime pagine ha una vignetta: un impiegato racconta al capo che un algoritmo veloce manca a lui e manca a tutta la fila di celebrità che ha alle spalle. È esattamente il valore pratico di una dimostrazione di NP-completezza: dice dove smettere di cercare. Oggi i problemi noti nella lista sono migliaia.
 @ In $1972$ Richard Karp took Cook's result on formulas and showed, with a chain of reductions, that twenty-one famous problems, the knapsack, the cover, the tours, the colouring, were all NP-complete. Problems studied by communities that did not talk to one another turned out to be the same one. In $1979$ Michael Garey and David Johnson gathered more than three hundred cases in a book that has a cartoon in its first pages: an employee tells the boss that a fast algorithm has escaped both him and the whole queue of celebrities behind him. It is exactly the practical value of a proof of NP-completeness: it says where to stop searching. Today the known problems on the list are thousands.
 :::
@@ -109,7 +109,7 @@ Nel $1972$ Richard Karp prese il risultato di Cook sulle formule e mostrò, con 
 @ **Third line.** For every $A\in NP$ we have $A\le_pB\le_pC$, and composing the two functions the time stays polynomial, as above. $\square$
 
 # esempi
-::: esempio Dalle telecamere agli inviti ¦ From the cameras to the invitations
+::: esempio Copertura e insieme indipendente ¦ Vertex cover and independent set
 Il museo ha $7$ sale e ci si chiede se bastano $3$ telecamere.
 @ The museum has $7$ rooms and we ask whether $3$ cameras are enough.
 **La traduzione.** Stesso grafo, soglia $7-3=4$: esistono $4$ sale a due a due senza corridoio diretto?
@@ -119,7 +119,7 @@ Il museo ha $7$ sale e ci si chiede se bastano $3$ telecamere.
 **Il costo.** Si copia il grafo e si fa una sottrazione. I due uffici del museo possono festeggiare insieme.
 @ **The cost.** We copy the graph and do a subtraction. The two offices of the museum can celebrate together.
 :::
-::: esempio Dividere un'eredità ¦ Dividing an inheritance
+::: esempio Problema della partizione ¦ Partition problem
 **Partizione**: dei numeri si possono dividere in due gruppi con la stessa somma? Si riduce alla [somma fissata](unit:p-np-e-np-completezza-1).
 @ **Partition**: can some numbers be divided into two groups with the same sum? It reduces to the [fixed sum](unit:p-np-e-np-completezza-1).
 **La traduzione.** Se il totale $s$ è pari, stessi numeri e obiettivo $\tfrac s2$. Se è dispari, si produce una domanda con risposta no, per esempio numeri $\{2\}$ e obiettivo $1$.
@@ -172,21 +172,21 @@ I primi due numeri di ogni terna sommano al numero dei nodi: è la prima equival
 @ The first two numbers of every triple add up to the number of nodes: it is the first equivalence, read on the data.
 
 # errori
-::: errore Ridurre dal problema nuovo a quello difficile ¦ Reducing from the new problem to the hard one
+::: errore Verso errato di una riduzione ¦ Wrong direction of a reduction
 Mostra che il nuovo è al più difficile quanto l'altro. Per dire che è **almeno** altrettanto difficile la freccia parte dal problema NP-completo noto e arriva al nuovo.
 @ It shows that the new one is at most as hard as the other. To say that it is **at least** as hard the arrow starts from the known NP-complete problem and arrives at the new one.
 :::
-::: errore Dimenticare metà della doppia freccia ¦ Forgetting half of the double arrow
+::: errore Equivalenza dimostrata in un solo verso ¦ Equivalence proved in one direction only
 Trasformare soluzioni in soluzioni è metà del lavoro. Bisogna anche mostrare che, quando la domanda tradotta ha risposta sì, l'aveva anche quella di partenza.
 @ Turning solutions into solutions is half the work. We must also show that, when the translated question has answer yes, the starting one had it too.
 :::
-::: errore Credere che le tre facce si approssimino ugualmente ¦ Believing that the three faces are approximated equally well
+::: errore Approssimabilità di problemi equivalenti ¦ Approximability of equivalent problems
 Una copertura grande al più il **doppio** della migliore si trova subito. Per gli insiemi indipendenti nessuna garanzia simile è possibile, se $P\ne NP$. Con $100$ nodi, coperture da $49$ e da $98$ lasciano fuori $51$ e $2$ nodi: un fattore due è diventato venticinque.
 @ A cover at most **twice** as large as the best is found at once. For independent sets no such guarantee is possible, if $P\ne NP$. With $100$ nodes, covers of $49$ and of $98$ leave out $51$ and $2$ nodes: a factor of two has become twenty-five.
 :::
 
 # esercizi
-::: esercizio Le tre risposte su un ciclo ¦ The three answers on a cycle [base]
+::: esercizio Tre parametri di un ciclo ¦ Three parameters of a cycle [base]
 In un ciclo di $5$ nodi trova la dimensione del più grande insieme indipendente, della più piccola copertura, della più grande cricca. E in un ciclo di $6$?
 @ In a cycle of $5$ nodes find the size of the largest independent set, of the smallest cover, of the largest clique. And in a cycle of $6$?
 >>> soluzione
@@ -196,7 +196,7 @@ In un ciclo di $5$ nodi trova la dimensione del più grande insieme indipendente
 **Sei.** Un nodo sì e uno no: $3$. Copertura $3$. Cricca $2$.
 @ **Six.** Every other node: $3$. Cover $3$. Clique $2$.
 :::
-::: esercizio Il verso giusto ¦ The right direction [base]
+::: esercizio Uso di un problema NP-completo noto ¦ Use of a known NP-complete problem [base]
 Sai che $X$ è NP-completo. Quale affermazione dimostra che $Y$ è NP-arduo: $X\le_pY$ oppure $Y\le_pX$? E quale segue dal solo fatto che $Y\in NP$?
 @ You know that $X$ is NP-complete. Which statement proves that $Y$ is NP-hard: $X\le_pY$ or $Y\le_pX$? And which follows from the mere fact that $Y\in NP$?
 >>> soluzione
@@ -206,7 +206,7 @@ Sai che $X$ è NP-completo. Quale affermazione dimostra che $Y$ è NP-arduo: $X\
 **Dal solo stare in NP.** $Y\le_pX$, perché a un problema NP-completo si riduce ogni problema di NP.
 @ **From merely being in NP.** $Y\le_pX$, because every problem of NP reduces to an NP-complete problem.
 :::
-::: esercizio Dalla cricca a un sottografo ¦ From the clique to a subgraph [medio]
+::: esercizio Isomorfismo di sottografi ¦ Subgraph isomorphism [medio]
 **Sottografo**: dati due grafi $G$ e $M$, dentro $G$ c'è una copia di $M$ (nodi diversi, con almeno gli archi di $M$)? Dimostra che è NP-completo, sapendo che la cricca lo è.
 @ **Subgraph**: given two graphs $G$ and $M$, is there a copy of $M$ inside $G$ (different nodes, with at least the edges of $M$)? Prove that it is NP-complete, knowing that clique is.
 >>> soluzione
@@ -219,7 +219,7 @@ Sai che $X$ è NP-completo. Quale affermazione dimostra che $Y$ è NP-arduo: $X\
 **La doppia freccia.** Una copia di $M$ in $G$ è una cricca di $k$ nodi, e viceversa.
 @ **The double arrow.** A copy of $M$ in $G$ is a clique of $k$ nodes, and vice versa.
 :::
-::: esercizio Il doppio, senza fatica ¦ Twice as much, effortlessly [medio]
+::: esercizio Copertura con fattore due ¦ Vertex cover within factor two [medio]
 Finché resta un arco scoperto, prendi **entrambi** i suoi estremi. Dimostra che la copertura ottenuta ha al più il doppio dei nodi della migliore.
 @ While an uncovered edge remains, take **both** its ends. Prove that the cover obtained has at most twice as many nodes as the best.
 >>> soluzione
@@ -232,7 +232,7 @@ Finché resta un arco scoperto, prendi **entrambi** i suoi estremi. Dimostra che
 **Il rapporto.** $2m\le2\cdot OPT$. $\square$
 @ **The ratio.** $2m\le2\cdot OPT$. $\square$
 :::
-::: esercizio Dalla somma fissata alla partizione ¦ From the fixed sum to partition [avanzato]
+::: esercizio Riduzione da somma fissata a partizione ¦ Reduction from subset sum to partition [avanzato]
 Riduci la somma fissata (numeri positivi $a_1,\dots,a_n$, obiettivo $T$, totale $s\ge T$) alla partizione, aggiungendo due numeri. Dimostra la doppia freccia.
 @ Reduce the fixed sum (positive numbers $a_1,\dots,a_n$, target $T$, total $s\ge T$) to partition, adding two numbers. Prove the double arrow.
 >>> soluzione
@@ -247,7 +247,7 @@ Riduci la somma fissata (numeri positivi $a_1,\dots,a_n$, obiettivo $T$, totale 
 :::
 
 # domande
-::: domanda Il museo e la cena ¦ The museum and the dinner
+::: domanda Conseguenze di un algoritmo polinomiale ¦ Consequences of a polynomial algorithm
 Qualcuno trova un algoritmo polinomiale per la copertura di un grafo. Che cosa segue?
 @ Someone finds a polynomial algorithm for the cover of a graph. What follows?
 ( ) Che i problemi indecidibili diventano decidibili. | Restano fuori: NP contiene soltanto problemi decidibili.
@@ -257,7 +257,7 @@ Qualcuno trova un algoritmo polinomiale per la copertura di un grafo. Che cosa s
 (x) Che ogni problema di NP è in P. | Ognuno si riduce alla copertura.
 @ That every problem of NP is in P. | Each one reduces to cover.
 :::
-::: domanda Che cosa si chiede alla traduzione ¦ What is asked of the translation
+::: domanda Requisiti di una riduzione polinomiale ¦ Requirements of a polynomial reduction
 Quali condizioni deve rispettare $f$ perché sia $A\le_pB$?
 @ Which conditions must $f$ respect for $A\le_pB$?
 (x) Conservare la risposta in entrambi i versi e calcolarsi in tempo polinomiale. | Sono le due parti della definizione.
@@ -267,7 +267,7 @@ Quali condizioni deve rispettare $f$ perché sia $A\le_pB$?
 ( ) Essere invertibile. | Può mandare domande diverse nella stessa.
 @ To be invertible. | It can send different questions to the same one.
 :::
-::: domanda A che serve sapere che è NP-completo ¦ What knowing it is NP-complete is for
+::: domanda Utilità pratica della NP-completezza ¦ Practical use of NP-completeness
 Il tuo capo ti chiede un metodo veloce ed esatto per un problema, e tu dimostri che è NP-completo. Che cosa gli hai detto?
 @ Your boss asks you for a fast and exact method for a problem, and you prove that it is NP-complete. What have you told them?
 ( ) Che ogni caso concreto del problema è intrattabile. | Molti casi reali si risolvono bene.

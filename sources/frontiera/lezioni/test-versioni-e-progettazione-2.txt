@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quattromila numeri in allegato ¦ Four thousand numbers attached
+::: problema Generazione automatica di casi di prova ¦ Automatic generation of test cases
 Una funzione che ordina ha venti prove scritte a mano, tutte superate. Un cliente scrive che sbaglia e allega il file che la mette in crisi: quattromila numeri. Il risultato è quasi ordinato, e «quasi» è tutto ciò che si riesce a vedere. Due domande: perché le venti prove non l'hanno trovato, e **quale parte** di quei quattromila numeri dà fastidio?
 @ A sorting function has twenty hand-written tests, all passed. A customer writes that it is wrong and attaches the file that throws it off: four thousand numbers. The result is almost sorted, and "almost" is all that can be seen. Two questions: why did the twenty tests not find it, and **which part** of those four thousand numbers is troublesome?
 :::
@@ -23,7 +23,7 @@ L'analogia ha due limiti.
 @ A real monkey gets tired. A computer's chance repeats identically starting from the same number, the **seed**, and an error found at night is found again in the morning.
 
 # esperimento
-::: previsione Quanti casi a sorte servono? ¦ How many random cases are needed?
+::: previsione Probabilità di scoprire un difetto ¦ Probability of discovering a defect
 Una funzione ordina una lista scambiando vicini, e ha un difetto: non confronta mai l'elemento al primo posto. Si tirano a sorte liste lunghe da $0$ a $9$ numeri. Quante ne servono, di solito, per trovare il difetto?
 @ A function sorts a list by swapping neighbours, and has a defect: it never compares the element in first place. Lists of $0$ to $9$ numbers are drawn at random. How many are usually needed to find the defect?
 (x) Una o due.
@@ -80,7 +80,7 @@ $$\parte{t}{\text{⟦fallisce: si tiene¦fails: keep it⟧}}\qquad\parte{p}{\tex
 :::
 **Quando è cominciato.** La stessa idea di dimezzare funziona nel tempo. Se la versione di marzo andava bene e quella di oggi no, si prova quella di mezzo, poi la metà della metà. Con $1000$ versioni bastano $10$ prove per sapere quale ha introdotto l'errore: una [ricerca per dimezzamenti](unit:fondamenti-di-programmazione-3) nella storia del progetto.
 @ **When it started.** The same idea of halving works in time. If the March version was fine and today's is not, we try the middle one, then half of the half. With $1000$ versions $10$ tests are enough to know which one introduced the error: a [search by halving](unit:fondamenti-di-programmazione-3) in the history of the project.
-::: approfondimento Una notte di temporale ¦ A stormy night
+::: approfondimento Barton Miller e il collaudo con dati casuali ¦ Barton Miller and fuzz testing
 In una notte di temporale del $1988$ Barton Miller lavorava da casa, collegato all'università del Wisconsin attraverso il telefono. I disturbi sulla linea infilavano caratteri a caso nei suoi comandi, e lui rimase sorpreso: i programmi di sistema **cadevano**, invece di rifiutare con un messaggio. Ne fece un esercizio per gli studenti, che provarono decine di comandi di Unix con ingressi casuali e ne mandarono in crisi più di uno su quattro. Il metodo si chiama **fuzzing**, e oggi macchine intere lo usano giorno e notte sui programmi da cui dipende la sicurezza, guidate dalla copertura: un ingresso che accende righe nuove viene tenuto e variato. Le proprietà con la riduzione automatica nacquero nel $2000$ con QuickCheck, di Koen Claessen e John Hughes, per il linguaggio Haskell.
 @ On a stormy night in $1988$ Barton Miller was working from home, connected to the university of Wisconsin by telephone. Noise on the line slipped random characters into his commands, and he was surprised: the system programs **crashed**, instead of refusing with a message. He made it an exercise for his students, who tried dozens of Unix commands with random inputs and brought down more than one in four. The method is called **fuzzing**, and today whole machines use it day and night on the programs on which security depends, guided by coverage: an input that lights up new lines is kept and varied. Properties with automatic shrinking were born in $2000$ with QuickCheck, by Koen Claessen and John Hughes, for the language Haskell.
 :::
@@ -94,7 +94,7 @@ In una notte di temporale del $1988$ Barton Miller lavorava da casa, collegato a
 @ **The smallest for a single step.** This is a **local** minimum. In the third example we get to $[-3,0,-3]$: changing only one $-3$ breaks the pair of duplicates and cures the case, and to get to $[1,0,1]$ they would have to be changed together. The case found is in any case short, and that is what we need. $\square$
 
 # esempi
-::: esempio Da mille versioni a una ¦ From a thousand versions to one
+::: esempio Bisezione della storia di un progetto ¦ Bisection of a project history
 Un sito è diventato lento. Un anno fa era veloce, e da allora ci sono state $1000$ versioni. Provarne una richiede sei minuti.
 @ A site has become slow. A year ago it was fast, and since then there have been $1000$ versions. Trying one takes six minutes.
 **Una alla volta.** In media si guarda metà delle versioni: $500\cdot6$ minuti, cinquanta ore.
@@ -151,21 +151,21 @@ Con le sole lettere mille casi passano: il generatore era troppo gentile. Appena
 @ With letters alone a thousand cases pass: the generator was too kind. As soon as it can produce digits, the first counterexample arrives at once, and once shrunk it says everything: the digit of the text gets confused with that of the count. Neither program was wrong on its own; the agreement between them was.
 
 # errori
-::: errore Una proprietà che si accontenta ¦ A property that is easily satisfied
+::: errore Proprietà troppo debole ¦ Property too weak
 «Il risultato ha la stessa lunghezza» è vero anche per una funzione che ordina restituendo tutti zeri. Prima di fidarsi conviene inventare due o tre programmi sbagliati e controllare che la proprietà li bocci, come con i [mutanti](unit:test-versioni-e-progettazione-1).
 @ "The result has the same length" is true even of a function that sorts by returning all zeros. Before trusting it, it pays to invent two or three wrong programs and check that the property fails them, as with [mutants](unit:test-versioni-e-progettazione-1).
 :::
-::: errore Un caso che capita di rado per costruzione ¦ A case that is rare by construction
+::: errore Precondizione raramente soddisfatta ¦ Rarely satisfied precondition
 Due numeri a caso fra un miliardo sono quasi sempre diversi: un errore sui doppi resterebbe nascosto per sempre. Il generatore deve produrre spesso i casi scomodi, cioè liste vuote, elementi uguali, zero, negativi.
 @ Two random numbers among a billion are almost always different: an error on duplicates would stay hidden forever. The generator must often produce the awkward cases, that is empty lists, equal elements, zero, negatives.
 :::
-::: errore Perdere il seme ¦ Losing the seed
+::: errore Seme casuale non registrato ¦ Random seed not recorded
 Una prova a caso che fallisce una notte e il mattino dopo passa lascia soltanto un sospetto. Il seme va stampato, e il caso ridotto diventa una prova fissa, che da quel giorno si ripete sempre.
 @ A random test that fails one night and passes the next morning leaves only a suspicion. The seed must be printed, and the shrunk case becomes a fixed test, repeated from that day on forever.
 :::
 
 # esercizi
-::: esercizio Trovare proprietà ¦ Finding properties [base]
+::: esercizio Proprietà di tre funzioni ¦ Properties of three functions [base]
 Scrivi due proprietà, senza conoscere l'esito atteso caso per caso, per: (a) una funzione che rovescia una lista; (b) una che calcola la radice quadrata; (c) una che traduce un numero in lettere e un'altra che fa il contrario.
 @ Write two properties, without knowing the expected outcome case by case, for: (a) a function that reverses a list; (b) one that computes the square root; (c) one that translates a number into words and another that does the opposite.
 >>> soluzione
@@ -178,7 +178,7 @@ Scrivi due proprietà, senza conoscere l'esito atteso caso per caso, per: (a) un
 **(c)** Andata e ritorno: numero, lettere, numero. E due numeri diversi hanno scritture diverse.
 @ **(c)** There and back: number, words, number. And two different numbers have different spellings.
 :::
-::: esercizio Quanti casi ¦ How many cases [base]
+::: esercizio Numero di casi casuali necessari ¦ Number of random cases needed [base]
 Un errore si mostra nell'uno per cento degli ingressi. (a) Qual è la probabilità di trovarlo con $100$ casi? (b) Quanti ne servono per arrivare al $95$ per cento? (c) Hai provato $3000$ casi senza errori: che cosa puoi dire?
 @ An error shows in one per cent of the inputs. (a) What is the probability of finding it with $100$ cases? (b) How many are needed to reach $95$ per cent? (c) You have tried $3000$ cases without errors: what can you say?
 >>> soluzione
@@ -191,7 +191,7 @@ Un errore si mostra nell'uno per cento degli ingressi. (a) Qual è la probabilit
 **(c)** Con fiducia del $95$ per cento, meno di un ingresso su mille rivela un errore. Vale per ingressi **estratti in quel modo**: se il generatore ignora un caso, il conto lo ignora con lui.
 @ **(c)** With a confidence of $95$ per cent, fewer than one input in a thousand reveals an error. This holds for inputs **drawn in that way**: if the generator ignores a case, the count ignores it too.
 :::
-::: esercizio Bocciare i falsi ordinamenti ¦ Failing the false sorts [medio]
+::: esercizio Proprietà che caratterizzano l'ordinamento ¦ Properties that characterise sorting [medio]
 Tre proprietà di un ordinamento: P, ogni elemento è al più il successivo; Q, la lunghezza resta la stessa; R, gli elementi sono gli stessi, con le stesse ripetizioni. Quali superano: (a) chi restituisce la lista vuota; (b) chi restituisce $0,1,2,\dots,n-1$; (c) chi restituisce l'ingresso com'è; (d) chi ordina e toglie i doppi? Quale coppia di proprietà basta?
 @ Three properties of a sort: P, each element is at most the next; Q, the length stays the same; R, the elements are the same, with the same repetitions. Which are passed by: (a) one that returns the empty list; (b) one that returns $0,1,2,\dots,n-1$; (c) one that returns the input as it is; (d) one that sorts and removes duplicates? Which pair of properties is enough?
 >>> soluzione
@@ -204,7 +204,7 @@ Tre proprietà di un ordinamento: P, ogni elemento è al più il successivo; Q, 
 **Bastano P e R.** Una lista crescente con gli stessi elementi e le stesse ripetizioni è una sola: quella ordinata. Q segue da R.
 @ **P and R are enough.** There is a single increasing list with the same elements and the same repetitions: the sorted one. Q follows from R.
 :::
-::: esercizio Dimezzare la storia ¦ Halving the history [medio]
+::: esercizio Numero di passi della bisezione ¦ Number of bisection steps [medio]
 Fra una versione buona e una guasta ce ne sono $1023$ intermedie. (a) Quante prove servono al più? (b) Una prova su dieci dà un responso sbagliato. Con quale probabilità dieci prove di fila sono tutte giuste? (c) Se ogni prova si ripete tre volte e vince la maggioranza, quanto diventa?
 @ Between a good version and a faulty one there are $1023$ in between. (a) How many tests are needed at most? (b) One test in ten gives a wrong verdict. With what probability are ten tests in a row all right? (c) If each test is repeated three times and the majority wins, what does it become?
 >>> soluzione
@@ -217,7 +217,7 @@ Fra una versione buona e una guasta ce ne sono $1023$ intermedie. (a) Quante pro
 **(c)** La maggioranza di tre sbaglia con probabilità $3\cdot0{,}1^2\cdot0{,}9+0{,}1^3=0{,}028$. Dieci giuste di fila: $0{,}972^{10}\approx0{,}75$. È il trucco delle [prove ripetute](unit:spazio-casualita-e-bqp-2).
 @ **(c)** The majority of three is wrong with probability $3\cdot0.1^2\cdot0.9+0.1^3=0.028$. Ten right in a row: $0.972^{10}\approx0.75$. It is the trick of [repeated trials](unit:spazio-casualita-e-bqp-2).
 :::
-::: esercizio Quanto costa ridurre ¦ How much shrinking costs [avanzato]
+::: esercizio Costo della riduzione di un caso ¦ Cost of shrinking a case [avanzato]
 Una lista di $n=2^m$ elementi fallisce per colpa di **uno** solo. (a) Togliendo un elemento per volta, quanti tentativi servono al più in un giro? (b) Provando prima metà, poi quarti e così via, quanti tentativi portano a un elemento solo? (c) Se i colpevoli sono due, agli estremi opposti, che cosa succede al primo dimezzamento, e come si va avanti?
 @ A list of $n=2^m$ elements fails because of a **single** one. (a) Removing one element at a time, how many attempts are needed at most in one round? (b) Trying first halves, then quarters and so on, how many attempts lead to a single element? (c) If the culprits are two, at opposite ends, what happens at the first halving, and how do we go on?
 >>> soluzione
@@ -232,7 +232,7 @@ Una lista di $n=2^m$ elementi fallisce per colpa di **uno** solo. (a) Togliendo 
 :::
 
 # domande
-::: domanda Che cosa sostituisce l'esito atteso ¦ What replaces the expected outcome
+::: domanda Verifica senza esito atteso ¦ Verification without an expected result
 Con ingressi tirati a sorte, come si sa se il risultato è giusto?
 @ With inputs drawn at random, how do we know whether the result is right?
 (x) Si controlla una proprietà che deve valere per tutti. | Per esempio l'andata e ritorno.
@@ -242,7 +242,7 @@ Con ingressi tirati a sorte, come si sa se il risultato è giusto?
 ( ) Si guarda soltanto se il programma cade. | È la proprietà più debole, ed è già utile: il fuzzing comincia da lì.
 @ We look only at whether the program crashes. | It is the weakest property, and already useful: fuzzing starts from there.
 :::
-::: domanda Il caso ridotto ¦ The shrunk case
+::: domanda Minimalità locale di un caso ridotto ¦ Local minimality of a shrunk case
 La riduzione si è fermata su $[1,0]$. Che cosa è garantito?
 @ Shrinking stopped at $[1,0]$. What is guaranteed?
 ( ) Che è l'unico caso che fallisce. | Ne esistono infiniti altri, anche $[2,1]$.
@@ -252,7 +252,7 @@ La riduzione si è fermata su $[1,0]$. Che cosa è garantito?
 (x) Che ogni semplificazione di un passo lo farebbe riuscire. | Tutto ciò che è rimasto serve a far fallire.
 @ That every one-step simplification would make it succeed. | Everything that is left is needed for the failure.
 :::
-::: domanda Mille casi e nessun errore ¦ A thousand cases and no error
+::: domanda Limite superiore alla frequenza dei difetti ¦ Upper bound on the defect rate
 Mille casi a sorte senza errori. Quale conclusione è corretta?
 @ A thousand random cases without errors. Which conclusion is correct?
 ( ) Le prove a caso sono inutili per questo programma. | Hanno escluso ogni errore frequente.

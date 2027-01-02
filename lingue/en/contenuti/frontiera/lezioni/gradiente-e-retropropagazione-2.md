@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A million knobs
+::: problema Derivatives with respect to a million weights
 A network has a million weights and answers badly. To know how to change one weight we can move it very slightly, redo the whole computation and see whether the error goes down. With a million weights that is a million complete computations, for **a single** step of descent. Can we do better?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Who is more to blame
+::: previsione Comparison of the derivatives of two weights
 A logistic neuron receives $x_1=2$ and $x_2=1$, with weights $w_1=1$, $w_2=-1$ and threshold $0$. The right answer was $0$, and the error is the square of the gap. Which derivative is largest in absolute value?
 (x) The one with respect to $w_1$.
 ( ) The one with respect to $w_2$.
@@ -87,7 +87,7 @@ It is what happens with filters sliding over an image and with networks that rea
 
 **We can also go the other way.** Pushing forwards the derivative with respect to **one** input gives its influence on all the outputs. It pays off when the inputs are few and the outputs many. For a network the opposite holds: millions of inputs, the weights, and a single loss.
 
-::: approfondimento An idea found several times
+::: approfondimento History of backpropagation
 Backward accumulation appears in the thesis of Seppo Linnainmaa, in Helsinki in $1970$, as a method for tracking rounding errors. Paul Werbos proposed using it for network-like models in his $1974$ thesis. The paper that made it popular is from $1986$, by David Rumelhart, Geoffrey Hinton and Ronald Williams: it showed that hidden neurons, trained this way, invent useful representations on their own. Today nobody writes these derivatives by hand: programs such as PyTorch and JAX record the computation while it happens and retrace it in reverse.
 :::
 
@@ -111,7 +111,7 @@ $$\frac{dL}{dz}=\Big(-\frac yp+\frac{1-y}{1-p}\Big)p(1-p)=-y(1-p)+(1-y)p=p-y.\qq
 
 ## Worked examples {#esempi}
 
-::: esempio One neuron, the full round
+::: esempio Backpropagation in a logistic neuron
 With the numbers of the experiment, $L=(\sigma(w_1x_1+w_2x_2+b)-y)^2$: calculate the derivatives with respect to the weights.
 
 **Forwards.** $z=2-1+0=1$, $a=\sigma(1)=0.7311$, $L=0.7311^2\approx 0.534$.
@@ -123,7 +123,7 @@ With the numbers of the experiment, $L=(\sigma(w_1x_1+w_2x_2+b)-y)^2$: calculate
 **The reading.** All positive: to bring the answer closer to $0$ the three numbers must go down, $w_1$ more than the others.
 :::
 
-::: esempio Two layers in a row
+::: esempio Backpropagation in two layers
 $L=(v\tanh(wx)-y)^2$ with $x=1$, $w=1.5$, $v=2$, $y=1$. Find the derivatives with respect to $v$ and $w$.
 
 **Forwards.** $a=\tanh1.5=0.9051$, answer $1.8103$, gap $0.8103$.
@@ -133,7 +133,7 @@ $L=(v\tanh(wx)-y)^2$ with $x=1$, $w=1.5$, $v=2$, $y=1$. Find the derivatives wit
 **The reading.** The factor $1-a^2$ is small, because the $\tanh$ is already almost flat: the first layer receives a reduced signal. With many layers these factors pile up.
 :::
 
-::: esempio One weight, two uses
+::: esempio Weight shared between two branches
 $L=(\tanh(wx_1)+wx_2)^2$ with $w=0.5$, $x_1=2$, $x_2=-1$. What is $\tfrac{dL}{dw}$?
 
 **Forwards.** $\tanh1=0.7616$, sum $0.2616$, so $\tfrac{\partial L}{\partial s}=0.5232$.
@@ -195,21 +195,21 @@ The first line is the engine's result, the others the finite differences with sm
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting to add up
+::: errore Omitted sum of the contributions
 If a value enters two operations, its derivative is the sum of the two contributions. A program that writes the second over the first works on every network without shared values, and is silently wrong on the others.
 :::
 
-::: errore Confusing backpropagation and training
+::: errore Gradient computation and weight update
 Backpropagation calculates the gradient, and that is all. What to do with it is decided by the descent method: how long the step, with what memory, on how many examples.
 :::
 
-::: errore Starting with all the weights equal
+::: errore Initialisation with equal weights
 If the neurons of a layer have the same weights, they receive the same error and change in the same way: they stay copies for ever. We start with weights chosen at random, small and different.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio One step back [base]
+::: esercizio Derivatives of a ReLU neuron [base]
 A neuron calculates $a=\max(0,wx+b)$ with $w=3$, $x=2$, $b=-1$. From the rest of the network $\tfrac{\partial L}{\partial a}=-0.5$ arrives. Find the derivatives with respect to $w$, $b$ and $x$. What changes if $b=-7$?
 >>> soluzione
 **Forwards.** $z=5>0$: the ramp has slope $1$ and $\delta=-0.5$.
@@ -219,7 +219,7 @@ A neuron calculates $a=\max(0,wx+b)$ with $w=3$, $x=2$, $b=-1$. From the rest of
 **With $b=-7$** we have $z=-1$: the slope is zero and all the derivatives vanish. For this example the neuron stops learning.
 :::
 
-::: esercizio The sizes that must match [base]
+::: esercizio Matrix dimensions in the backward pass [base]
 A layer goes from $50$ to $30$ neurons. What sizes do $W$, $\delta$, $a^{(k-1)}$ and the gradient with respect to $W$ have? Check that the formula respects them.
 >>> soluzione
 **The sizes.** $W$: $30\times50$. $\delta$: $30$ rows. $a^{(k-1)}$: $50$ rows.
@@ -227,7 +227,7 @@ A layer goes from $50$ to $30$ neurons. What sizes do $W$, $\delta$, $a^{(k-1)}$
 **The gradient** $\delta\,(a^{(k-1)})^{\mathsf T}$ is $30\times1$ times $1\times50$, that is $30\times50$: like $W$. Backwards, $W^{\mathsf T}\delta$ gives $50$ numbers, one per neuron of the layer before.
 :::
 
-::: esercizio How much we save [medio]
+::: esercizio Cost compared with finite differences [medio]
 A dense network has layers of $100$, $100$, $100$ and $1$ neurons. Count the multiplications of one forward pass. How many are needed for all the derivatives with finite differences, moving one weight at a time? And with backpropagation, counting for each weight one product for the error coming back and one for the derivative?
 >>> soluzione
 **Forwards.** One per weight: $100\cdot100+100\cdot100+100=20\,100$.
@@ -237,7 +237,7 @@ A dense network has layers of $100$, $100$, $100$ and $1$ neurons. Count the mul
 **Backwards.** Two per weight, plus the forward pass: $3\cdot20\,100\approx 6\cdot10^4$. The ratio is about $6700$, and it grows with the network.
 :::
 
-::: esercizio With respect to the inputs [medio]
+::: esercizio Derivatives with respect to the inputs [medio]
 Backpropagation also gives $\tfrac{\partial L}{\partial x}$ for free. Write the formula, and propose two uses of this gradient that leave the weights as they are.
 >>> soluzione
 **The formula.** $\tfrac{\partial L}{\partial x}=\big(W^{(1)}\big)^{\mathsf T}\delta^{(1)}$.
@@ -247,7 +247,7 @@ Backpropagation also gives $\tfrac{\partial L}{\partial x}$ for free. Write the 
 **Fooling.** Moving the input along the gradient the loss grows: it is the simplest way to build an example that the network gets wrong.
 :::
 
-::: esercizio The memory of the way back [avanzato]
+::: esercizio Memory required by the backward pass [avanzato]
 The way back needs the values of the way out, one layer after another. With $n$ layers in a row we can keep only some layers and recalculate the others. Show that by keeping one every $\sqrt n$ the memory falls to about $2\sqrt n$ layers, and that the forward work at most doubles.
 >>> soluzione
 **The fixed memory.** The values kept are $\tfrac{n}{\sqrt n}=\sqrt n$ layers.
@@ -259,21 +259,21 @@ The way back needs the values of the way out, one layer after another. With $n$ 
 
 ## Did you get it? {#domande}
 
-::: domanda Two paths to the loss
+::: domanda Sum of two contributions
 A value enters two neurons. From the first a derivative of $0.6$ comes back, from the second $-0.6$. What can we say?
 ( ) The computation is wrong, because a derivative has a single sign. | The total derivative has one sign, the contributions of the paths may have two different ones.
 (x) A small move of that value leaves the loss almost the same. | The two contributions add up to zero.
 ( ) The first to arrive counts. | The order does not matter: they are all added.
 :::
 
-::: domanda Why backwards
+::: domanda Advantage of reverse accumulation
 A network has ten million weights and a single loss. Why are the derivatives calculated starting from the end?
 ( ) Because the chain rule does not hold forwards. | It holds in both directions; forwards we would need one pass per weight.
 ( ) Because the weights of the last layers count more. | The direction depends on how many outputs and inputs there are, all weights are treated the same.
 (x) Because a single pass gives them all. | With a single output we gather in each node the sum of the paths that lead there.
 :::
 
-::: domanda A null gradient
+::: domanda Meaning of a zero gradient
 For a certain example the derivative with respect to all the weights of a ramp neuron is zero. What is the simplest explanation?
 (x) For that example its sum is negative. | The ramp is flat below zero, and its null slope wipes out everything that comes back.
 ( ) The neuron already has the best weights. | It may be, and a single example says too little to know.

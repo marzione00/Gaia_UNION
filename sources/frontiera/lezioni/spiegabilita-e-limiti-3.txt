@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due adesivi su un cartello ¦ Two stickers on a sign
+::: problema Perturbazione di un segnale stradale ¦ Perturbation of a road sign
 Un cartello di stop ha due strisce di nastro adesivo sopra. Tu lo riconosci senza pensarci. Il sistema di un'auto legge un limite di velocità. Eppure sulle foto di prova aveva un'accuratezza altissima. Che cosa misurava quell'accuratezza, e che cosa dimenticava?
 @ A stop sign has two strips of tape on it. You recognise it without thinking. A car's system reads a speed limit. And yet on the test photos its accuracy was very high. What did that accuracy measure, and what did it forget?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Una rete riconosce $192$ cifre su $200$ mai viste. Ogni cifra ha $64$ quadretti con un tono fra $0$ e $1$.
 @ A network recognises $192$ digits out of $200$ never seen. Every digit has $64$ squares with a tone between $0$ and $1$.
-::: previsione Lo stesso ritocco, due modi ¦ The same retouch, two ways
+::: previsione Rumore casuale e perturbazione avversaria ¦ Random noise and adversarial perturbation
 Cambiamo ogni quadretto di $0{,}1$, in più o in meno. Quante delle $200$ cifre restano riconosciute se il segno è scelto a caso, e quante se è scelto nel verso peggiore?
 @ We change every square by $0.1$, up or down. How many of the $200$ digits are still recognised if the sign is chosen at random, and how many if it is chosen in the worst direction?
 ( ) Circa $190$ in entrambi i casi.
@@ -95,7 +95,7 @@ Per una risposta lineare $w\cdot x$ con $n$ entrate, un ritocco di grandezza $\v
 @ **Hidden instructions.** A writing model reads a page in which someone has hidden an order, and may mistake it for a request from the user. The text read must be treated as data, and important actions confirmed by a person.
 - **I segreti ricordati.** Una rete troppo adattata tradisce chi era fra i suoi esempi, perché su quelli è più sicura.
 @ **Remembered secrets.** A network fitted too closely betrays who was among its examples, because it is more confident on those.
-::: approfondimento Il panda che diventò un gibbone ¦ The panda that became a gibbon
+::: approfondimento Scoperta degli esempi avversari ¦ Discovery of adversarial examples
 La scoperta è del $2013$: chi la fece cercava di capire che cosa vedono le reti, e trovò che ritocchi invisibili bastavano a rovesciarne la risposta. L'anno dopo un articolo mostrò la foto di un panda, riconosciuto con il $58\%$ di sicurezza. Aggiunto un disturbo che nessuno potrebbe notare, la rete disse «gibbone», sicura al $99\%$. La spiegazione proposta era quella di questa lezione: reti quasi lineari, con migliaia di entrate. In seguito si sono visti occhiali stampati che confondono il riconoscimento dei volti, e oggetti solidi scambiati per altri da ogni angolo.
 @ The discovery dates from $2013$: those who made it were trying to understand what networks see, and found that invisible retouches were enough to reverse their answer. The year after, an article showed the photo of a panda, recognised with $58\%$ confidence. After adding a disturbance nobody could notice, the network said “gibbon”, $99\%$ confident. The explanation proposed was that of this lesson: almost linear networks, with thousands of inputs. Later came printed glasses that confuse face recognition, and solid objects mistaken for others from every angle.
 :::
@@ -109,7 +109,7 @@ La scoperta è del $2013$: chi la fece cercava di capire che cosa vedono le reti
 @ **A safe radius.** If two scores differ by $m$ and their difference changes by at most $K$ for every unit of retouch, no $\varepsilon<\tfrac mK$ can reverse the answer. For a linear function $K=\sum_i|w_i|$, and the radius is exact. $\square$
 
 # esempi
-::: esempio Cento spinte da un centesimo ¦ A hundred pushes of a hundredth
+::: esempio Somma di molte perturbazioni minime ¦ Sum of many minimal perturbations
 Un classificatore lineare ha $100$ pesi, metà $+0{,}5$ e metà $-0{,}5$, e risponde «sì» quando $w\cdot x>0$. Per un caso $w\cdot x=1{,}2$. Quale $\varepsilon$ basta a rovesciare la risposta? Che effetto fa lo stesso ritocco con segni a caso?
 @ A linear classifier has $100$ weights, half $+0.5$ and half $-0.5$, and answers “yes” when $w\cdot x>0$. For one case $w\cdot x=1.2$. Which $\varepsilon$ is enough to reverse the answer? What effect does the same retouch have with random signs?
 **Il caso peggiore.** $\varepsilon\cdot100\cdot0{,}5=1{,}2$, quindi $\varepsilon=0{,}024$.
@@ -119,7 +119,7 @@ Un classificatore lineare ha $100$ pesi, metà $+0{,}5$ e metà $-0{,}5$, e risp
 **La lettura.** Ogni entrata cambia di due centesimi e mezzo. Nessuna, da sola, avrebbe insospettito qualcuno.
 @ **The reading.** Every input changes by two and a half hundredths. None, on its own, would have made anyone suspicious.
 :::
-::: esempio Una prova contro le prove a caso ¦ A test against random tests
+::: esempio Robustezza verificata con prove casuali ¦ Robustness checked with random tests
 Un'azienda prova il suo classificatore con un milione di ritocchi a caso e nessuno lo inganna. In $100$ dimensioni il caso peggiore dista $10$ deviazioni da quelli a caso. Che cosa ha dimostrato la prova?
 @ A company tests its classifier with a million random retouches and none deceives it. In $100$ dimensions the worst case is $10$ deviations away from the random ones. What has the test proved?
 **La probabilità** di arrivare a $10$ deviazioni per caso è minore di $e^{-50}\approx 2\cdot10^{-22}$.
@@ -129,7 +129,7 @@ Un'azienda prova il suo classificatore con un milione di ritocchi a caso e nessu
 **La lettura.** La prova ha escluso i guasti casuali, e chi cerca il punto debole lo trova al primo colpo. La sicurezza si prova mettendosi nei panni di chi attacca.
 @ **The reading.** The test has ruled out random faults, and whoever looks for the weak spot finds it at the first attempt. Security is tested by putting oneself in the attacker's place.
 :::
-::: esempio Il prezzo della difesa ¦ The price of defence
+::: esempio Accuratezza e robustezza ¦ Accuracy and robustness
 Una rete normale indovina il $96\%$ dei casi puliti e il $4\%$ di quelli ritoccati; una addestrata sul caso peggiore l'$87\%$ e il $55\%$. Se una quota $q$ dei casi è ritoccata, da quale $q$ conviene la seconda?
 @ A normal network guesses $96\%$ of the clean cases and $4\%$ of the retouched ones; one trained on the worst case $87\%$ and $55\%$. If a share $q$ of the cases is retouched, from which $q$ does the second pay?
 **L'uguaglianza.** $0{,}96-0{,}92q=0{,}87-0{,}32q$, quindi $q=\tfrac{0{,}09}{0{,}6}=15\%$.
@@ -183,21 +183,21 @@ Per ogni addestramento: quante giuste su mille casi puliti, ritoccati a caso, ri
 @ For every training: how many right out of a thousand clean cases, retouched at random, retouched in the worst direction, and the share of weight given to the sturdy signal. The sturdy signal tells the truth nine times in ten: the defence forces reliance on that one alone, holds up against every retouch, and is paid for with almost nine more errors in every hundred clean cases.
 
 # errori
-::: errore Provare una difesa contro l'attacco di ieri ¦ Testing a defence against yesterday's attack
+::: errore Difesa provata su attacchi noti ¦ Defence tested on known attacks
 Molte difese pubblicate sono cadute in poche settimane, perché erano state provate contro attacchi che le ignoravano. Una difesa si giudica contro qualcuno che la conosce nei dettagli e cerca di aggirarla.
 @ Many published defences fell within a few weeks, because they had been tested against attacks that ignored them. A defence is judged against someone who knows it in detail and tries to get round it.
 :::
-::: errore Leggere la sicurezza come prova ¦ Reading confidence as proof
+::: errore Sicurezza dichiarata intesa come prova ¦ Declared confidence taken as proof
 Una risposta al $99\%$ può essere sbagliata, e il ritocco peggiore spesso produce risposte **più** sicure di quelle vere. Il numero misura la distanza da un confine, e la direzione giusta per attraversarlo può essere vicinissima.
 @ An answer at $99\%$ may be wrong, and the worst retouch often produces answers **more** confident than the true ones. The number measures the distance from a boundary, and the right direction for crossing it may be very close.
 :::
-::: errore Provare gli attacchi su sistemi altrui ¦ Trying attacks on other people's systems
+::: errore Prove su sistemi altrui ¦ Tests on other people's systems
 Cercare il punto debole è un mestiere utile, e si fa sui propri modelli o con un permesso scritto. Chi trova una falla in un sistema in uso avvisa chi lo gestisce, e gli dà il tempo di ripararla prima di parlarne.
 @ Looking for the weak spot is a useful trade, and it is practised on one's own models or with written permission. Whoever finds a flaw in a system in use tells those who run it, and gives them time to repair it before talking about it.
 :::
 
 # esercizi
-::: esercizio Un ritocco a mano ¦ A retouch by hand [base]
+::: esercizio Perturbazione di un modello lineare ¦ Perturbation of a linear model [base]
 $w=(2;-1;0{,}5)$ e $x=(0{,}3;0{,}2;0{,}4)$: la risposta è «sì» se $w\cdot x>0$. Trova $w\cdot x$, il ritocco peggiore con $\varepsilon=0{,}2$ e la risposta nuova. Qual è il più piccolo $\varepsilon$ che inganna?
 @ $w=(2;-1;0.5)$ and $x=(0.3;0.2;0.4)$: the answer is “yes” if $w\cdot x>0$. Find $w\cdot x$, the worst retouch with $\varepsilon=0.2$ and the new answer. What is the smallest $\varepsilon$ that deceives?
 >>> soluzione
@@ -210,7 +210,7 @@ $w=(2;-1;0{,}5)$ e $x=(0{,}3;0{,}2;0{,}4)$: la risposta è «sì» se $w\cdot x>
 **Il più piccolo.** $\tfrac{0{,}6}{3{,}5}\approx 0{,}171$.
 @ **The smallest.** $\tfrac{0.6}{3.5}\approx 0.171$.
 :::
-::: esercizio Quante entrate ¦ How many inputs [base]
+::: esercizio Effetto avversario e dimensione ¦ Adversarial effect and dimension [base]
 Tutti i pesi valgono $\pm1$. Quanto vale il rapporto fra effetto peggiore ed effetto tipico a caso con $16$, $784$ e $150\,528$ entrate? L'ultima è una foto $224\times224$ a tre colori.
 @ All the weights are $\pm1$. What is the ratio between the worst effect and the typical random effect with $16$, $784$ and $150\,528$ inputs? The last is a $224\times224$ photo in three colours.
 >>> soluzione
@@ -220,7 +220,7 @@ Tutti i pesi valgono $\pm1$. Quanto vale il rapporto fra effetto peggiore ed eff
 **I numeri.** $4$, $28$ e circa $388$: più dettagli entrano, più lo spazio offre direzioni pericolose.
 @ **The numbers.** $4$, $28$ and about $388$: the more details come in, the more dangerous directions the space offers.
 :::
-::: esercizio Un'altra misura del ritocco ¦ Another measure of the retouch [medio]
+::: esercizio Perturbazione limitata in norma euclidea ¦ Perturbation bounded in Euclidean norm [medio]
 Supponi che il vincolo riguardi la lunghezza totale, $\lVert\delta\rVert\le\rho$, invece che ogni entrata. Qual è il ritocco peggiore per $w\cdot x$? E se si possono cambiare al massimo $k$ entrate, di quanto si vuole ciascuna fra $-1$ e $1$? Quale dei tre descrive meglio un adesivo?
 @ Suppose the constraint concerns the total length, $\lVert\delta\rVert\le\rho$, instead of every input. What is the worst retouch for $w\cdot x$? And if at most $k$ inputs can be changed, each by any amount between $-1$ and $1$? Which of the three best describes a sticker?
 >>> soluzione
@@ -233,7 +233,7 @@ Supponi che il vincolo riguardi la lunghezza totale, $\lVert\delta\rVert\le\rho$
 **L'adesivo** cambia molto pochi punti vicini fra loro: somiglia al terzo.
 @ **The sticker** changes few dots, near one another, by a lot: it resembles the third.
 :::
-::: esercizio Chi era nell'elenco ¦ Who was on the list [medio]
+::: esercizio Inferenza di appartenenza ¦ Membership inference [medio]
 Una rete dà sicurezza sopra $0{,}95$ al $90\%$ degli esempi visti in addestramento e al $30\%$ di quelli nuovi. Un curioso prova la cartella di una persona, che con probabilità $0{,}5$ era fra gli esempi, e ottiene $0{,}98$. Che probabilità le assegna adesso? Perché è un problema, se la rete riguarda una malattia? Come si riduce?
 @ A network gives confidence above $0.95$ to $90\%$ of the examples seen in training and to $30\%$ of the new ones. A snooper tries the file of a person, who with probability $0.5$ was among the examples, and gets $0.98$. What probability do they assign now? Why is it a problem, if the network concerns a disease? How is it reduced?
 >>> soluzione
@@ -246,7 +246,7 @@ Una rete dà sicurezza sopra $0{,}95$ al $90\%$ degli esempi visti in addestrame
 **I rimedi.** Ridurre il sovradattamento, aggiungere un rumore calibrato durante l'addestramento, dare la risposta senza la sicurezza esatta.
 @ **The remedies.** Reducing overfitting, adding calibrated noise during training, giving the answer without the exact confidence.
 :::
-::: esercizio Addestrarsi sul peggiore, in formula ¦ Training on the worst, in a formula [avanzato]
+::: esercizio Addestramento avversario di un modello lineare ¦ Adversarial training of a linear model [avanzato]
 Per un classificatore lineare con perdita $\ln(1+e^{-m})$, dove $m=y\,(w\cdot x)$, mostra che addestrarsi sul caso peggiore entro $\varepsilon$ equivale a usare $m-\varepsilon\sum_i|w_i|$. A quale freno sui pesi somiglia? In che cosa è diverso? Che cosa succede ai pesi piccoli?
 @ For a linear classifier with loss $\ln(1+e^{-m})$, where $m=y\,(w\cdot x)$, show that training on the worst case within $\varepsilon$ is equivalent to using $m-\varepsilon\sum_i|w_i|$. Which brake on the weights does it resemble? How is it different? What happens to the small weights?
 >>> soluzione
@@ -261,7 +261,7 @@ Per un classificatore lineare con perdita $\ln(1+e^{-m})$, dove $m=y\,(w\cdot x)
 :::
 
 # domande
-::: domanda Che cosa si deriva ¦ What is differentiated
+::: domanda Variabile di derivazione nell'attacco ¦ Differentiation variable in the attack
 Nel calcolo del ritocco peggiore si deriva la perdita rispetto…
 @ In computing the worst retouch the loss is differentiated with respect to…
 ( ) ai pesi, come in addestramento. | I pesi qui restano fermi.
@@ -271,7 +271,7 @@ Nel calcolo del ritocco peggiore si deriva la perdita rispetto…
 ( ) alla risposta giusta. | L'etichetta è un dato, uguale per tutto il conto.
 @ the right answer. | The label is given, the same throughout the calculation.
 :::
-::: domanda Una prova generosa ¦ A generous test
+::: domanda Limite delle prove casuali ¦ Limit of random tests
 Un sistema supera $10\,000$ prove con immagini sfocate, storte e rumorose. Che cosa si può affermare?
 @ A system passes $10\,000$ tests with blurred, crooked and noisy images. What can be stated?
 ( ) È sicuro contro chi vuole ingannarlo. | Nessuna di quelle immagini cercava il punto debole.
@@ -281,7 +281,7 @@ Un sistema supera $10\,000$ prove con immagini sfocate, storte e rumorose. Che c
 ( ) Nulla: servono milioni di prove. | Anche milioni di prove a caso mancherebbero la direzione peggiore.
 @ Nothing: millions of tests are needed. | Even millions of random tests would miss the worst direction.
 :::
-::: domanda Pesi segreti ¦ Secret weights
+::: domanda Segretezza dei pesi e sicurezza ¦ Secrecy of the weights and security
 Un'azienda tiene segreti i pesi della sua rete, e si sente protetta. Perché è una protezione debole?
 @ A company keeps the weights of its network secret, and feels protected. Why is it a weak protection?
 ( ) Perché i pesi si indovinano facilmente. | Sono milioni di numeri, e indovinarli è impossibile.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre desideri a testa
+::: problema Soddisfacibilità con tre letterali
 Si organizza una festa. Ogni invitato esprime tre desideri, del tipo «ci sia la musica», «niente fuochi», «si mangi all'aperto», ed è contento se **almeno uno** è rispettato. Con quattro invitati si trova un accordo a occhio. Con duecento invitati e sessanta decisioni da prendere, si può accontentare tutti? E che cosa c'entra questa festa con un gruppo di persone senza litigi, cioè con un disegno di punti e linee?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Accontentare quattro clausole
+::: previsione Formula insoddisfacibile di quattro clausole
 Le quattro richieste sono $x\lor y$, $x\lor\neg y$, $\neg x\lor y$, $\neg x\lor\neg y$. Nel disegno ci sono quattro gruppi da due nodi. Quanti nodi si riescono a scegliere senza due collegati?
 ( ) Due.
 (x) Tre.
@@ -73,7 +73,7 @@ $$\varphi=\parte{i}{\varphi_{\text{inizio}}}\land\parte{f}{\varphi_{\text{finest
 
 È l'idea del teorema: la storia di un calcolo è una **tabella**, e le regole di una [macchina di Turing](unit:macchine-di-turing-1) sono locali. Per sapere se la tabella è onesta basta guardarla a pezzetti, e ogni pezzetto è una piccola formula.
 
-::: approfondimento Due scoperte lontane
+::: approfondimento Scoperta indipendente di Cook e Levin
 Stephen Cook presentò il teorema a un convegno nel maggio $1971$, a Shaker Heights, in Ohio. Leonid Levin ci arrivò a Mosca in quegli stessi anni e pubblicò due pagine nel $1973$, con sei problemi al posto di uno; in Occidente se ne seppe con molto ritardo. L'anno dopo l'articolo di Cook, Karp mostrò quanto fosse contagioso. Oggi il teorema si usa ogni giorno **nel verso opposto** a quello per cui era nato: invece di dire «questo problema è difficile come SAT», si traduce il proprio problema in SAT e lo si affida a un programma specializzato. È l'argomento della [prossima lezione](unit:p-np-e-np-completezza-4).
 :::
 
@@ -100,7 +100,7 @@ Se un $a_i$ è vero, si rendono vere le $u$ prima di lui e false quelle dopo. Se
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tradurre a mano
+::: esempio Riduzione di una formula assegnata
 $\varphi=(x\lor y\lor z)\land(\neg x\lor\neg y\lor z)$.
 
 **I nodi.** Sei: $x_1,y_1,z_1$ e $\bar x_2,\bar y_2,z_2$.
@@ -159,21 +159,21 @@ I due metodi vanno d'accordo ogni volta. Con poche clausole le formule si soddis
 
 ## Gli errori tipici {#errori}
 
-::: errore Collegare anche i letterali uguali
+::: errore Archi fra letterali uguali
 Due nodi con la stessa etichetta $z$ in gruppi diversi vanno lasciati **senza** arco: possono testimoniare insieme. Gli archi fra gruppi uniscono soltanto un letterale al suo contrario.
 :::
 
-::: errore Trattare 2-SAT come 3-SAT
+::: errore Differenza fra 2-SAT e 3-SAT
 Con due letterali per clausola il problema sta in P. $a\lor b$ vuol dire «se $a$ è falso allora $b$», cioè due frecce, e la formula si soddisfa quando nessuna variabile raggiunge il suo contrario e torna indietro: una visita del grafo. Il terzo letterale cambia tutto.
 :::
 
-::: errore Spezzare una clausola senza variabili nuove
+::: errore Suddivisione di una clausola senza variabili ausiliarie
 $(a\lor b\lor c\lor d)$ è diversa da $(a\lor b)\land(c\lor d)$: con $a$ vera e il resto falso la prima è vera e la seconda è falsa. Serve la variabile $u$ che porta la promessa da un pezzo all'altro.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare nodi e archi [base]
+::: esercizio Dimensione del grafo di una formula [base]
 Per $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ quanti nodi e quanti archi ha il grafo? Trova tre nodi indipendenti.
 >>> soluzione
 **I nodi.** $3\cdot3=9$.
@@ -183,7 +183,7 @@ Per $(x\lor y\lor\neg z)\land(\neg x\lor y\lor z)\land(x\lor\neg y\lor z)$ quant
 **Tre nodi.** $x$ nella prima, $y$ nella seconda, $x$ nella terza: con $x$ e $y$ vere le clausole sono soddisfatte.
 :::
 
-::: esercizio Spezzare una clausola [base]
+::: esercizio Clausole con cinque letterali [base]
 Riscrivi $(a\lor b\lor c\lor d\lor e)$ come clausole da tre letterali. Verifica il caso in cui soltanto $d$ è vera.
 >>> soluzione
 **Le clausole.** $(a\lor b\lor u)\land(\neg u\lor c\lor v)\land(\neg v\lor d\lor e)$.
@@ -191,7 +191,7 @@ Riscrivi $(a\lor b\lor c\lor d\lor e)$ come clausole da tre letterali. Verifica 
 **Soltanto $d$ vera.** $u$ vera soddisfa la prima, $v$ vera la seconda, $d$ la terza.
 :::
 
-::: esercizio Una colorazione come formula [medio]
+::: esercizio Colorazione espressa come formula [medio]
 Riduci «questo grafo si colora con tre colori?» a SAT. Quante variabili e quante clausole servono per $n$ nodi e $m$ archi?
 >>> soluzione
 **Le variabili.** $c_{v,k}$: il nodo $v$ ha il colore $k$. Sono $3n$.
@@ -201,7 +201,7 @@ Riduci «questo grafo si colora con tre colori?» a SAT. Quante variabili e quan
 **Vicini diversi.** Per ogni arco $vw$ e colore $k$: $(\neg c_{v,k}\lor\neg c_{w,k})$. Sono $3m$, in tutto $n+3m$ clausole.
 :::
 
-::: esercizio Disequazioni a numeri interi [medio]
+::: esercizio Programmazione intera [medio]
 **Programmazione intera**: esistono numeri interi che soddisfano un sistema di disequazioni lineari? Riduci 3-SAT a questo problema.
 >>> soluzione
 **Le incognite.** Per ogni variabile un intero con $0\le x\le1$: $1$ vuol dire vera.
@@ -211,7 +211,7 @@ Riduci «questo grafo si colora con tre colori?» a SAT. Quante variabili e quan
 **La doppia freccia.** La somma è almeno $1$ quando almeno un addendo vale $1$, cioè quando un letterale è vero. Con numeri reali al posto degli interi il sistema si risolve in fretta: è l'obbligo di essere interi a renderlo difficile.
 :::
 
-::: esercizio Tre colori che fanno un «oppure» [avanzato]
+::: esercizio Dispositivo per la disgiunzione [avanzato]
 Un grafo ha un triangolo di base con i colori V (vero), F (falso), N. Il pezzo «oppure» per $a$, $b$ ha tre nodi nuovi $p,q,r$ collegati fra loro, con gli archi $ap$ e $bq$. I nodi $a$, $b$ sono V o F. Dimostra che $r$ può essere colorato V quando almeno uno fra $a$ e $b$ è V, ed è costretto a F quando sono tutti e due F.
 >>> soluzione
 **Entrambi F.** $p$ e $q$ sono diversi da F, e diversi fra loro: occupano V e N. A $r$ resta F.
@@ -223,21 +223,21 @@ Un grafo ha un triangolo di base con i colori V (vero), F (falso), N. Il pezzo �
 
 ## Hai capito? {#domande}
 
-::: domanda Perché i triangoli
+::: domanda Funzione dei triangoli nella riduzione
 A che cosa serve l'arco fra due letterali della stessa clausola?
 ( ) A impedire che siano veri entrambi. | Possono esserlo; il grafo ne sceglie uno come testimone.
 ( ) A ricordare l'ordine dei letterali. | L'ordine è indifferente.
 (x) A fare in modo che ogni clausola dia al più un nodo. | Così $m$ nodi obbligano a coprire tutte le clausole.
 :::
 
-::: domanda Il certificato nella tabella
+::: domanda Certificato nella tabella di Cook e Levin
 Nella dimostrazione di Cook e Levin, dove si nasconde la ricerca del certificato?
 ( ) Nel numero di passi $p(n)$. | È una misura fissata prima.
 ( ) Nelle finestre $2\times3$. | Quelle controllano che ogni passo segua le regole.
 (x) Nelle caselle della prima riga lasciate libere. | Soddisfare la formula vuol dire riempirle bene.
 :::
 
-::: domanda Una riduzione in più
+::: domanda Riduzione verso SAT
 Un collega riduce il suo problema di orari a SAT in tempo polinomiale. Che cosa ha dimostrato?
 (x) Che gli orari si possono affidare a un programma per SAT. | È l'uso pratico più comune.
 ( ) Che SAT è facile. | Dagli orari su SAT non si impara nulla.

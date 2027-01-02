@@ -95,7 +95,7 @@ La prima ipotesi nasconde il segreto nella chiave pubblica. La seconda nasconde 
 
 **Il difetto.** Un bit solo costa $n+1$ numeri, e la chiave ne contiene $m(n+1)$. Con $n=512$ e $q=3329$ sono circa $770$ byte per ogni bit spedito, e più di quattro milioni per la chiave. La [prossima lezione](unit:crittografia-su-reticoli-4) riduce entrambi di oltre mille volte.
 
-::: approfondimento Calcoli su numeri che nessuno vede
+::: approfondimento Crittografia omomorfa
 Sommando due messaggi cifrati, componente per componente, si ottiene un messaggio cifrato valido: il suo bit è la somma modulo $2$ dei due, e chi ha fatto la somma ignora tutti e tre. Nel $2009$ Craig Gentry mostrò come aggiungere il prodotto, e con somma e prodotto si calcola qualunque cosa. È la **cifratura omomorfa**: un ospedale può far analizzare i suoi dati a un servizio esterno senza mostrarglieli. A ogni operazione l'errore cresce, e il trucco centrale di Gentry è una pulizia periodica, in cui il cifrario decifra sé stesso dall'interno, mentre resta cifrato.
 :::
 

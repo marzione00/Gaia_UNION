@@ -92,7 +92,7 @@ Nel 1936 la rivista americana *Literary Digest* spedì dieci milioni di schede e
 
 ## Esempi svolti {#esempi}
 
-::: esempio Riduzione della varianza
+::: esempio Confronto fra stime Monte Carlo
 $\pi$ si può scrivere anche come $\int_0^1 4\sqrt{1-x^2}\,dx$. Confrontare la stima per media di $4\sqrt{1-U^2}$ con il conteggio dei punti.
 
 **La varianza della media.** $E(16(1-U^2))-\pi^2=16\cdot\tfrac23-\pi^2\approx 0{,}797$.

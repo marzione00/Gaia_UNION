@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Pagare un euro
+::: problema Numero di modi per formare un importo
 Si ha a disposizione un numero illimitato di monete da $1$, $2$, $5$, $10$, $20$ e $50$ centesimi. In quanti modi diversi si può formare un euro?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 La ricerca binaria applica il metodo nel modo più economico: una decisione, un problema solo, grande la metà.
 
-::: previsione Undici numeri in ordine
+::: previsione Ricerca binaria su undici elementi
 L'elenco contiene $11$ numeri ordinati, da $3$ a $59$, e si cerca $40$, che manca. Quanti numeri dell'elenco vengono guardati prima di poterlo dire?
 ( ) Tutti e undici, perché bisogna essere sicuri.
 ( ) Sei, cioè la metà.
@@ -133,7 +133,7 @@ Anche la correttezza si dimostra per induzione, questa volta forte, sulla lunghe
 
 ## Esempi svolti {#esempi}
 
-::: esempio I modi di pagare un euro
+::: esempio Conteggio delle combinazioni di monete
 Applicare le quattro domande al problema iniziale.
 
 **Il problema.** `modi(importo, tagli)` restituisce il numero di modi di formare `importo` usando soltanto le monete dell'elenco `tagli`, ciascuna quante volte si vuole. L'ordine in cui si posano è irrilevante.
@@ -164,7 +164,7 @@ print(modi(100, [50, 20, 10, 5, 2, 1]))
 **Il controllo su un caso piccolo.** Per $10$ centesimi con tagli da $5$, $2$ e $1$: con due monete da $5$ c'è un modo; con una resta $5$, che si forma con zero, una o due monete da $2$, tre modi; senza monete da $5$ si usano da zero a cinque monete da $2$, sei modi. In tutto $1+3+6=10$.
 :::
 
-::: esempio Ordinare per fusione
+::: esempio Ordinamento per fusione in C++
 Scrivere l'ordinamento in C++, seguendo le quattro domande.
 
 **Il problema.** `ordina(v)` restituisce un elenco con gli stessi elementi di `v`, dal più piccolo al più grande.
@@ -211,21 +211,21 @@ Il segno `<=` nel confronto ha una conseguenza utile: a parità di valore passa 
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare due volte lo stesso caso
+::: errore Conteggio ripetuto delle stesse combinazioni
 Una prima idea per le monete è: scelgo una moneta qualunque, poi formo il resto. Il codice è breve e il risultato è sbagliato, perché conta $2+1$ e $1+2$ come modi diversi. Le possibilità considerate dalla decisione devono essere disgiunte. Procedere un taglio alla volta, senza mai tornare a un taglio già abbandonato, elimina le ripetizioni.
 :::
 
-::: errore Copiare i dati a ogni chiamata
+::: errore Copia dei dati a ogni chiamata
 In Python `v[1:]` costruisce un elenco nuovo e costa quanto la sua lunghezza. Una funzione che percorre un elenco di $n$ elementi passando ogni volta `v[1:]` esegue circa $n^2/2$ copie. Per dati grandi conviene passare gli indici degli estremi, come fa la ricerca binaria del laboratorio.
 :::
 
-::: errore Memorizzare quando manca la ripetizione
+::: errore Memorizzazione senza sottoproblemi ripetuti
 La memorizzazione aiuta soltanto se gli stessi argomenti tornano più volte. Nell'ordinamento per fusione i sottoproblemi sono tutti diversi, e tenerne nota occupa spazio senza risparmiare tempo. Prima di aggiungere una memoria conviene disegnare l'albero per un caso piccolo e cercare i nodi uguali.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Seguire una ricerca binaria [base]
+::: esercizio Traccia di una ricerca binaria [base]
 Nell'elenco $1,3,5,8,13,21,34,55$, con posizioni da $0$ a $7$, si cerca $21$. Quali posizioni vengono guardate, se il centro è la parte intera della media degli estremi?
 >>> soluzione
 **Primo passo.** Gli estremi sono $0$ e $7$, il centro è $3$. Il numero in posizione $3$ è $8$, minore di $21$: si continua a destra.
@@ -235,7 +235,7 @@ Nell'elenco $1,3,5,8,13,21,34,55$, con posizioni da $0$ a $7$, si cerca $21$. Qu
 **Il conto.** Sono bastati due confronti. Il massimo, con otto elementi, è $\log_2 8+1=4$.
 :::
 
-::: esercizio Fondere due elenchi [base]
+::: esercizio Confronti in una fusione [base]
 Fondi gli elenchi ordinati $2,5,9$ e $1,6,7,8$. Quanti confronti servono?
 >>> soluzione
 **La sequenza.** $2$ con $1$: passa $1$. $2$ con $6$: passa $2$. $5$ con $6$: passa $5$. $9$ con $6$, $7$ e $8$: passano $6$, $7$, $8$.
@@ -245,7 +245,7 @@ Fondi gli elenchi ordinati $2,5,9$ e $1,6,7,8$. Quanti confronti servono?
 **Il conto.** I confronti sono $6$. In generale sono al massimo la somma delle lunghezze meno uno, qui proprio $3+4-1=6$, perché ogni confronto sistema un elemento e l'ultimo si sistema da solo.
 :::
 
-::: esercizio Percorsi in una griglia [medio]
+::: esercizio Percorsi monotoni in una griglia [medio]
 Da un angolo di una griglia si raggiunge l'angolo opposto muovendosi di un passo a destra o in basso, con $r$ passi in basso e $c$ a destra. Scrivi una definizione ricorsiva del numero di percorsi $p(r,c)$, calcola $p(3,3)$ e confronta il numero di chiamate con e senza memoria.
 >>> soluzione
 **La decisione.** L'ultimo passo arriva dall'alto oppure da sinistra: $p(r,c)=p(r-1,c)+p(r,c-1)$.
@@ -257,7 +257,7 @@ Da un angolo di una griglia si raggiunge l'angolo opposto muovendosi di un passo
 **Le chiamate.** Senza memoria l'albero ha una foglia per ogni percorso, quindi $20$ foglie. Un albero in cui ogni nodo interno ha due rami e le foglie sono $20$ ha $19$ nodi interni: in tutto $39$ chiamate. Con la memoria i calcoli diversi sono al massimo quanti gli incroci, $4\cdot 4=16$.
 :::
 
-::: esercizio Il massimo diviso a metà [medio]
+::: esercizio Massimo per divisione a metà [medio]
 Per trovare il massimo di un elenco si può dividere in due, trovare il massimo di ciascuna metà e confrontarli. Quanti confronti servono con $n$ elementi? Il metodo è migliore di un ciclo?
 >>> soluzione
 **La ricorrenza.** Un confronto per combinare, più quelli delle due metà: $T(n)=2T(n/2)+1$, con $T(1)=0$.
@@ -269,7 +269,7 @@ Per trovare il massimo di un elenco si può dividere in due, trovare il massimo 
 **La ragione.** Per conoscere il massimo ogni elemento diverso dal massimo deve perdere almeno un confronto, quindi $n-1$ confronti sono inevitabili. Dividere a metà conviene quando la divisione permette di scartare qualcosa o di combinare in modo più economico.
 :::
 
-::: esercizio Moltiplicare con tre prodotti [avanzato]
+::: esercizio Algoritmo di Karatsuba [avanzato]
 Due numeri di $n$ cifre si scrivono $x=a\cdot 10^{n/2}+b$ e $y=c\cdot 10^{n/2}+d$. Il prodotto richiede $ac$, $ad+bc$ e $bd$, cioè quattro prodotti più piccoli. Karatsuba osservò che $ad+bc=(a+b)(c+d)-ac-bd$. Verifica l'identità, applicala a $12\cdot 34$ e confronta i costi.
 >>> soluzione
 **L'identità.** $(a+b)(c+d)=ac+ad+bc+bd$. Sottraendo $ac$ e $bd$ resta $ad+bc$.
@@ -283,21 +283,21 @@ Due numeri di $n$ cifre si scrivono $x=a\cdot 10^{n/2}+b$ e $y=c\cdot 10^{n/2}+d
 
 ## Hai capito? {#domande}
 
-::: domanda Quando serve la memoria
+::: domanda Condizioni per la memorizzazione
 In quale situazione conservare i risultati delle chiamate fa risparmiare molto tempo?
 ( ) Nell'ordinamento per fusione, perché le chiamate sono tante. | Le chiamate sono tante e tutte su elenchi diversi: nessun risultato verrebbe riusato.
 (x) Nel conteggio dei percorsi in una griglia, perché molti percorsi passano dallo stesso incrocio. | Il numero di percorsi da un incrocio serve più volte, e calcolarlo una volta sola riduce le chiamate da migliaia a poche decine.
 ( ) Nella ricerca binaria, perché l'elenco è ordinato. | La ricerca apre una sola catena di chiamate, ciascuna su un intervallo diverso.
 :::
 
-::: domanda La decisione giusta
+::: domanda Scelta della decisione ricorsiva
 Per contare i modi di formare un importo qualcuno propone: «scelgo la prima moneta fra tutti i tagli, poi conto i modi per il resto». Che cosa produce?
 ( ) Il risultato corretto, con più chiamate. | Il risultato cambia: i casi considerati si sovrappongono.
 (x) Il numero di sequenze ordinate di monete, più grande di quello cercato. | $2+1$ e $1+2$ vengono contati separatamente. La funzione risponde a una domanda diversa, quella in cui l'ordine conta.
 ( ) Una ricorsione senza fine. | L'importo diminuisce a ogni passo, quindi le chiamate terminano.
 :::
 
-::: domanda Il costo dei livelli
+::: domanda Costo per livelli di una ricorsione
 Una funzione divide i dati in due metà, le risolve entrambe e poi combina i risultati con un lavoro costante, indipendente da $n$. Come cresce il costo?
 ( ) Come $n\log n$, come nell'ordinamento per fusione. | Nella fusione il lavoro di combinazione è proporzionale a $n$. Qui è costante.
 ( ) Come $\log n$, perché i dati si dimezzano. | Si dimezzano, e le metà da risolvere sono due: i problemi raddoppiano a ogni livello.

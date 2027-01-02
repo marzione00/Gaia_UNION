@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una domanda da nulla ¦ A trivial question
+::: problema Indecidibilità di una proprietà semplice ¦ Undecidability of a simple property
 Rinunciamo a sapere se un programma si ferma. Accontentiamoci di una domanda più modesta: dato un programma, stamperà mai la parola `ciao`? Sembra un controllo da bambini. Oppure: due programmi fanno la stessa cosa? O ancora, senza programmi: con queste quattro tessere di domino, ripetute a piacere, si può ottenere la stessa parola sopra e sotto? Per ciascuna bisognerebbe rifare da capo il ragionamento del [dispettoso](unit:indecidibilita-e-riduzioni-1). C'è una scorciatoia?
 @ Let us give up knowing whether a program halts. Let us settle for a more modest question: given a program, will it ever print the word `hello`? It looks like a check for children. Or: do two programs do the same thing? Or again, without programs: with these four domino tiles, repeated at will, can the same word be obtained above and below? For each we would have to redo from scratch the argument of the [contrarian](unit:indecidibilita-e-riduzioni-1). Is there a shortcut?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 # esperimento
 Le tessere di Emil Post: ognuna ha una parola sopra e una sotto. Si mettono in fila quante se ne vuole, anche ripetute, finché sopra e sotto si legge la stessa parola.
 @ Emil Post's tiles: each has a word above and one below. We line up as many as we like, even repeated, until the same word is read above and below.
-::: previsione Quanto può essere lunga la soluzione ¦ How long the solution can be
+::: previsione Problema della corrispondenza di Post ¦ Post correspondence problem
 Quattro tessere: $\tfrac{aab}{a}$, $\tfrac{ab}{abb}$, $\tfrac{ab}{bab}$, $\tfrac{ba}{aab}$. La fila più corta che riesce, quante tessere usa?
 @ Four tiles: $\tfrac{aab}{a}$, $\tfrac{ab}{abb}$, $\tfrac{ab}{bab}$, $\tfrac{ba}{aab}$. The shortest row that succeeds, how many tiles does it use?
 ( ) Quattro, una per tipo.
@@ -91,7 +91,7 @@ Sia $\mathcal P$ una proprietà che riguarda **che cosa calcola** un programma, 
 @ | Is it longer than a hundred lines? | how it is written | yes |
 | Si ferma entro mille passi su `x`? | un pezzo finito di esecuzione | sì |
 @ | Does it halt within a thousand steps on `x`? | a finite piece of the run | yes |
-::: approfondimento Tessere, piastrelle, equazioni ¦ Tiles, paving stones, equations
+::: approfondimento Problemi indecidibili in matematica ¦ Undecidable problems in mathematics
 Emil Post trovò le idee principali di questa teoria negli anni Venti, prima di tutti, e per anni le tenne nel cassetto, temendo che fossero incomplete. Nel $1946$ dimostrò che il gioco delle tessere è indecidibile, e da allora è il punto di partenza preferito per ridurre: è un problema sulle parole, senza macchine in vista. Nel $1966$ Robert Berger fece lo stesso con le piastrelle colorate: nessun programma dice se un insieme di forme può coprire il piano. Nel $1970$ Yuri Matiyasevich, ventiduenne, completò il lavoro di Martin Davis, Hilary Putnam e Julia Robinson, e chiuse il problema da cui eravamo partiti: per le equazioni con numeri interi il procedimento cercato da Hilbert non esiste.
 @ Emil Post found the main ideas of this theory in the nineteen-twenties, before everyone, and for years kept them in a drawer, fearing they were incomplete. In $1946$ he proved that the game of the tiles is undecidable, and since then it has been the favourite starting point for reductions: it is a problem about words, with no machines in sight. In $1966$ Robert Berger did the same with coloured paving stones: no program says whether a set of shapes can cover the plane. In $1970$ Yuri Matiyasevich, aged twenty-two, completed the work of Martin Davis, Hilary Putnam and Julia Robinson, and closed the problem from which we had started: for equations with integers the procedure sought by Hilbert does not exist.
 :::
@@ -119,7 +119,7 @@ Da $A$ nascono le parole «ciò che si legge sopra, seguito dall'elenco delle te
 @ From $A$ are born the words "what is read above, followed by the list of the tiles backwards"; from $B$ the same with what is read below. Inside $A$ the final list forces the derivation, and so inside $B$. A word has two trees only if it is born from both sides: same list of tiles, same word above and below. It is a solution of the game. $\square$
 
 # esempi
-::: esempio Stamperà mai ciao? ¦ Will it ever print hello?
+::: esempio Riduzione dall'arresto alla stampa di una parola ¦ Reduction from halting to printing a word
 **Il verso giusto.** Si riduce $H$ alla domanda nuova.
 @ **The right direction.** We reduce $H$ to the new question.
 **La traduzione.** Dati $P$ e $x$, si cancellano da $P$ tutte le istruzioni di stampa e si aggiunge: esegui $P$ su $x$, poi stampa `ciao`.
@@ -170,21 +170,21 @@ Per l'ultimo gruppo la ricerca si arrende: aumentando il limite potrebbe trovare
 @ For the last group the search gives up: raising the limit it might find something, or not. It is a sentry, and the theorem says that not much more can be done.
 
 # errori
-::: errore Ridurre nel verso sbagliato ¦ Reducing in the wrong direction
+::: errore Riduzione nel verso sbagliato ¦ Reduction in the wrong direction
 «Il mio problema si riduce all'arresto» dice soltanto che **con** un giudice dell'arresto lo risolverei. Anche sommare due numeri si riduce all'arresto, e sommare è facilissimo.
 @ "My problem reduces to halting" only says that **with** a judge of halting I would solve it. Adding two numbers reduces to halting too, and adding is very easy.
 :::
-::: errore Eseguire il programma dentro la traduzione ¦ Running the program inside the translation
+::: errore Esecuzione del programma durante la traduzione ¦ Execution of the program during the translation
 La funzione $f$ deve fermarsi sempre. Può **scrivere** «esegui $P$ su $x$» nel testo che produce, e scrivere non è eseguire.
 @ The function $f$ must always halt. It may **write** "run $P$ on $x$" in the text it produces, and writing is not running.
 :::
-::: errore Applicare Rice a come il programma è scritto ¦ Applying Rice to how the program is written
+::: errore Teorema di Rice su proprietà del testo ¦ Rice's theorem on properties of the text
 «Contiene la parola `while`» si controlla in un attimo. Il teorema riguarda le proprietà uguali per due programmi che danno sempre le stesse risposte, anche se scritti in modo diverso.
 @ "It contains the word `while`" is checked in a moment. The theorem concerns the properties that are the same for two programs that always give the same answers, even if written differently.
 :::
 
 # esercizi
-::: esercizio Verificare una riduzione ¦ Checking a reduction [base]
+::: esercizio Verifica di una riduzione fra insiemi ¦ Checking a reduction between sets [base]
 Sia $A$ l'insieme dei numeri pari e $B$ quello dei multipli di $10$. La funzione $f(n)=5n$ riduce $A$ a $B$? E $f(n)=10n$?
 @ Let $A$ be the set of the even numbers and $B$ that of the multiples of $10$. Does the function $f(n)=5n$ reduce $A$ to $B$? And $f(n)=10n$?
 >>> soluzione
@@ -194,7 +194,7 @@ Sia $A$ l'insieme dei numeri pari e $B$ quello dei multipli di $10$. La funzione
 **La seconda.** $10n$ è sempre multiplo di $10$, anche per $n=3$, che è dispari: la doppia freccia cade. No.
 @ **The second.** $10n$ is always a multiple of $10$, even for $n=3$, which is odd: the double arrow falls. No.
 :::
-::: esercizio Quali cadono sotto Rice ¦ Which fall under Rice [base]
+::: esercizio Campo di applicazione del teorema di Rice ¦ Scope of Rice's theorem [base]
 Quali domande sono indecidibili per il teorema di Rice? (a) $P$ dà lo stesso risultato su $3$ e su $5$. (b) $P$ usa più di dieci variabili. (c) $P$ si ferma su infiniti ingressi. (d) $P$ calcola una funzione calcolabile.
 @ Which questions are undecidable by Rice's theorem? (a) $P$ gives the same result on $3$ and on $5$. (b) $P$ uses more than ten variables. (c) $P$ halts on infinitely many inputs. (d) $P$ computes a computable function.
 >>> soluzione
@@ -207,7 +207,7 @@ Quali domande sono indecidibili per il teorema di Rice? (a) $P$ dà lo stesso ri
 **(d)** Vale per ogni programma: la risposta è sempre sì, e si decide senza guardare.
 @ **(d)** It holds for every program: the answer is always yes, and is decided without looking.
 :::
-::: esercizio Due programmi uguali ¦ Two equal programs [medio]
+::: esercizio Equivalenza fra programmi ¦ Equivalence of programs [medio]
 Dimostra che decidere se due programmi danno le stesse risposte su ogni ingresso è impossibile, riducendo a questo il problema «$P$ accetta almeno una parola?».
 @ Prove that deciding whether two programs give the same answers on every input is impossible, reducing to this the problem "does $P$ accept at least one word?".
 >>> soluzione
@@ -220,7 +220,7 @@ Dimostra che decidere se due programmi danno le stesse risposte su ogni ingresso
 **Il controllo.** $P'$ si ferma sempre. Se $P$ non accetta nulla, $P'$ rifiuta tutto come $N$. Se $P$ accetta una parola, $P'$ accetta le $y$ abbastanza lunghe, e differisce da $N$. Un giudice dell'uguaglianza deciderebbe la domanda iniziale.
 @ **The check.** $P'$ always halts. If $P$ accepts nothing, $P'$ rejects everything like $N$. If $P$ accepts a word, $P'$ accepts the long enough $y$, and differs from $N$. A judge of equality would decide the initial question.
 :::
-::: esercizio Tessere con una lettera sola ¦ Tiles with a single letter [medio]
+::: esercizio Problema di Post con una sola lettera ¦ Post problem with a single letter [medio]
 Se le parole delle tessere usano soltanto la lettera $a$, il gioco diventa decidibile. Trova il criterio e applicalo a $\tfrac{aaa}{a}$, $\tfrac{a}{aaaaa}$.
 @ If the words of the tiles use only the letter $a$, the game becomes decidable. Find the criterion and apply it to $\tfrac{aaa}{a}$, $\tfrac{a}{aaaaa}$.
 >>> soluzione
@@ -233,7 +233,7 @@ Se le parole delle tessere usano soltanto la lettera $a$, il gioco diventa decid
 **L'esempio.** $d_1=2$, $d_2=-4$: quattro della prima e due della seconda, o più in breve due e una. Sopra $3+3+1=7$ lettere, sotto $1+1+5=7$.
 @ **The example.** $d_1=2$, $d_2=-4$: four of the first and two of the second, or more briefly two and one. Above $3+3+1=7$ letters, below $1+1+5=7$.
 :::
-::: esercizio Le riduzioni si incollano ¦ Reductions stick together [avanzato]
+::: esercizio Transitività delle riduzioni ¦ Transitivity of reductions [avanzato]
 Dimostra che se $A\le_mB$ e $B\le_mC$ allora $A\le_mC$, e che $A\le_mB$ equivale a $\overline A\le_m\overline B$. Deduci che $H$ non si riduce al proprio complemento.
 @ Prove that if $A\le_mB$ and $B\le_mC$ then $A\le_mC$, and that $A\le_mB$ is equivalent to $\overline A\le_m\overline B$. Deduce that $H$ does not reduce to its own complement.
 >>> soluzione
@@ -248,7 +248,7 @@ Dimostra che se $A\le_mB$ e $B\le_mC$ allora $A\le_mC$, e che $A\le_mB$ equivale
 :::
 
 # domande
-::: domanda Il verso della riduzione ¦ The direction of the reduction
+::: domanda Costruzione di una riduzione ¦ Construction of a reduction
 Vuoi dimostrare che il problema $N$ è indecidibile. Che cosa costruisci?
 @ You want to prove that problem $N$ is undecidable. What do you build?
 ( ) Una traduzione da $N$ all'arresto. | Mostra che $N$ è al più difficile quanto l'arresto: potrebbe essere facile.
@@ -258,7 +258,7 @@ Vuoi dimostrare che il problema $N$ è indecidibile. Che cosa costruisci?
 (x) Una traduzione dall'arresto a $N$. | Un giudice per $N$ ne darebbe uno per l'arresto.
 @ A translation from halting to $N$. | A judge for $N$ would give one for halting.
 :::
-::: domanda Che cosa riguarda Rice ¦ What Rice concerns
+::: domanda Proprietà semantiche e sintattiche ¦ Semantic and syntactic properties
 A quale domanda si applica il teorema di Rice?
 @ To which question does Rice's theorem apply?
 ( ) Il programma finisce con una riga vuota? | È una proprietà del testo, si guarda.
@@ -268,7 +268,7 @@ A quale domanda si applica il teorema di Rice?
 ( ) Il programma si ferma entro cento passi sull'ingresso $0$? | Si esegue per cento passi e si sa.
 @ Does the program halt within a hundred steps on the input $0$? | We run it for a hundred steps and we know.
 :::
-::: domanda La ricerca che si arrende ¦ The search that gives up
+::: domanda Ricerca limitata priva di esito ¦ Bounded search without result
 Un programma prova tutte le file fino a cento tessere e non trova soluzioni. Che cosa si può concludere?
 @ A program tries all the rows up to a hundred tiles and finds no solutions. What can be concluded?
 ( ) Che il gioco è senza soluzione. | Servirebbe sapere quando fermarsi, e nessuna regola generale lo dice.

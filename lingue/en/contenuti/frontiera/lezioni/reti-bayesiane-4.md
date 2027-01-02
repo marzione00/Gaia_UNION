@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Those who take the treatment recover less
+::: problema Simpson's paradox in a therapy
 A hospital tries a new treatment. Among those who receive it $54\%$ recover, among the others $70\%$. Should it be abandoned? Then you discover that doctors give it mostly to severe cases. In each group, severe and mild, those who take it recover more. What would happen by **giving** it to everyone?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Knowing how it ends
+::: previsione Filtering and smoothing
 Sixty throws. You guess, one by one, whether the die was loaded: first using only the throws up to that moment, then rereading the whole row. How many more do you guess by rereading?
 ( ) None: future throws do not change the past.
 (x) Seven: from $47$ to $54$ out of $60$.
@@ -88,7 +88,7 @@ $$P(R\mid\operatorname{do}(T=t))=\sum_gP(g)\,P(R\mid g,t).$$
 
 An experiment with random assignment makes the cut in reality: the coin decides who receives the treatment, and no arrow enters $T$ any more.
 
-::: approfondimento From Bergamo to space probes
+::: approfondimento Andrew Viterbi
 Andrew Viterbi was born in Bergamo in $1935$ and left Italy as a child, with his family, in $1939$, because of the racial laws. In $1967$ he was looking for a simple way of explaining to students the correction of errors in a disturbed signal: the row of hidden states was the true message. His method ended up in distant probes and then in every mobile phone. In the same years Leonard Baum and his colleagues were finding how to learn the tables from the visible sequences alone. With these two ideas computers recognised speech for thirty years, and genes are still looked for along DNA today.
 :::
 
@@ -104,7 +104,7 @@ and dividing by the sum over $j$ we obtain $a_t(j)$. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio Two sixes in a row
+::: esempio Updating in a hidden Markov model
 Loaded die: $6$ with probability $0.5$. Swap at every throw: $0.08$. At the beginning the two dice are on a par. Two $6$s come up. What is the suspicion after each?
 
 **After the first.** $\tfrac{0.5\cdot0.5}{0.5\cdot0.5+0.5\cdot\frac16}=0.75$.
@@ -114,7 +114,7 @@ Loaded die: $6$ with probability $0.5$. Swap at every throw: $0.08$. At the begi
 **After the second.** $\tfrac{0.71\cdot0.5}{0.71\cdot0.5+0.29\cdot\frac16}\approx 0.88$.
 :::
 
-::: esempio The treatment, seen and imposed
+::: esempio Observational and interventional probability
 Half the patients are severe. The treatment goes to $80\%$ of the severe and $20\%$ of the mild. Recoveries: mild $90\%$ with and $80\%$ without; severe $45\%$ with and $30\%$ without. Find the four numbers of the table.
 
 **Observing.** Among those treated $80\%$ are severe: $0.2\cdot0.9+0.8\cdot0.45=0.54$. Among the others $20\%$: $0.8\cdot0.8+0.2\cdot0.3=0.70$.
@@ -124,7 +124,7 @@ Half the patients are severe. The treatment goes to $80\%$ of the severe and $20
 **The reading.** Giving the treatment to everyone we gain twelve and a half points. The observation showed sixteen lost.
 :::
 
-::: esempio Turning on the sprinkler
+::: esempio Effect of an intervention on the sprinkler
 In the garden of the first lesson you find the sprinkler on: rain falls from $34\%$ to $18\%$, because usually it is turned on when the sky is clear. If you turn it on yourself, what is the probability of rain?
 
 **The cut.** The arrow from the clouds to the sprinkler disappears. Rain stays at $34\%$.
@@ -185,21 +185,21 @@ Three hundred throws have $2^{300}$ possible stories. The program takes them all
 
 ## Common mistakes {#errori}
 
-::: errore Acting on the basis of a correlation
+::: errore Intervention based on a correlation
 Patients with more visits recover less. Abolishing visits would be moving the needle of the barometer. Before acting we draw who influences whom.
 :::
 
-::: errore Believing that the map comes from the data
+::: errore Causal map inferred from data alone
 The same observed tables may arise from different causal maps, with different effects of the interventions. Some of the arrows come from experiments, from time, or from knowledge of the field.
 :::
 
-::: errore Joining the most probable states one by one
+::: errore Sequence of the most probable states
 The most probable states taken one by one may form an impossible story. For the whole story we use Viterbi.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Umbrellas [base]
+::: esercizio Weather inferred from umbrellas [base]
 You work in a room without windows. If it rains your colleague brings an umbrella on $90\%$ of days, otherwise on $20\%$. The weather stays the same from one day to the next with probability $0.7$. At the beginning rain is at $50\%$. You see them with an umbrella two days in a row. Find the probability of rain after each.
 >>> soluzione
 **The first day.** $\tfrac{0.45}{0.45+0.10}\approx 0.818$.
@@ -207,7 +207,7 @@ You work in a room without windows. If it rains your colleague brings an umbrell
 **The second.** Prediction $0.818\cdot0.7+0.182\cdot0.3\approx 0.627$; then $\tfrac{0.627\cdot0.9}{0.627\cdot0.9+0.373\cdot0.2}\approx 0.883$.
 :::
 
-::: esercizio Seeing or doing [base]
+::: esercizio Observation and intervention [base]
 For each sentence say whether it is observing or imposing: “among coffee drinkers heart attacks are more frequent”; “if we remove coffee from the canteen, heart attacks will fall”; “those who keep the light on at night see worse”; “by switching off the light sight improves”.
 >>> soluzione
 **Observing:** the first and the third. **Imposing:** the second and the fourth.
@@ -215,7 +215,7 @@ For each sentence say whether it is observing or imposing: “among coffee drink
 **The passage** from one to the other asks for a map. Coffee may accompany smoking, the light an eye defect that was already there.
 :::
 
-::: esercizio What to hold fixed [medio]
+::: esercizio Set of variables to control for [medio]
 $G\to T$, $G\to R$, $T\to M\to R$, $T\to Q\leftarrow R$. You want the effect of $T$ on $R$. Which variables do you put in $Z$? What happens by adding $M$, or $Q$?
 >>> soluzione
 **The choice.** Only $G$: it closes $T\leftarrow G\to R$, the only path entering $T$.
@@ -225,7 +225,7 @@ $G\to T$, $G\to R$, $T\to M\to R$, $T\to Q\leftarrow R$. You want the effect of 
 **With $Q$** we open a collision between $T$ and $R$: an artificial tie appears.
 :::
 
-::: esercizio How long a suspicion lasts [medio]
+::: esercizio Memory of a hidden state [medio]
 With swap $c$ at every throw and no visible sign, the suspicion $p$ becomes $p(1-c)+(1-p)c$. Show that the distance from $\tfrac12$ is multiplied by $1-2c$. With $c=0.08$, after how many throws does a suspicion of $0.9$ fall to $0.6$?
 >>> soluzione
 **The calculation.** $p(1-c)+(1-p)c-\tfrac12=p(1-2c)+c-\tfrac12=(1-2c)\big(p-\tfrac12\big)$.
@@ -233,7 +233,7 @@ With swap $c$ at every throw and no visible sign, the suspicion $p$ becomes $p(1
 **The throws.** From $0.4$ to $0.1$: $0.84^k\le\tfrac14$, $k\ge\tfrac{\ln4}{0.1744}\approx 7.95$. Eight throws.
 :::
 
-::: esercizio An impossible story [avanzato]
+::: esercizio Single states and most probable path [avanzato]
 The possible two-step stories have probability $P(a,b)=0.3$, $P(a,c)=0.3$, $P(b,d)=0.4$, the others zero. Find the most probable state at each step, and the most probable story. Then explain why the algorithm that looks for the maximum works like the one that sums.
 >>> soluzione
 **One by one.** At the first step $a$, with $0.6$; at the second $d$, with $0.4$. The story $(a,d)$ has probability zero.
@@ -245,21 +245,21 @@ The possible two-step stories have probability $P(a,b)=0.3$, $P(a,c)=0.3$, $P(b,
 
 ## Did you get it? {#domande}
 
-::: domanda Assigning at random
+::: domanda Function of random assignment
 Why does an experiment in which a coin decides who receives the treatment answer the question about the action?
 ( ) Because the two groups have the same size. | They could differ, and the experiment would still work.
 ( ) Because it eliminates chance. | It uses it: chance stays, and is measured with the standard error.
 (x) Because no cause of recovery can influence who receives the treatment. | The arrow from severity to treatment is cut in reality.
 :::
 
-::: domanda A six after twenty quiet throws
+::: domanda Updating after a rare event
 After twenty throws without a $6$ one comes up. Does the suspicion about the die become high?
 ( ) Yes: the loaded die often gives $6$. | The previous suspicion counts too, and it was tiny.
 (x) It rises, and stays moderate: a single clue against twenty. | If other $6$s arrive the suspicion grows quickly.
 ( ) No, it stays identical. | The clue almost triples it, starting from little.
 :::
 
-::: domanda To weight or not
+::: domanda Control for a post-treatment variable
 You know age, severity, and the blood pressure measured **after** the treatment. You want the effect of the treatment on recovery. Which do you hold fixed?
 (x) Age and severity. | They precede the treatment and may influence both who receives it and who recovers.
 ( ) All three: more information is better. | The pressure after the treatment is an effect of it, and would take away part of what we are looking for.

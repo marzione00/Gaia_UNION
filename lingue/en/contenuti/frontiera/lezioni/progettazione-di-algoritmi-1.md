@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One room, too many requests
+::: problema Selection of compatible activities
 A rehearsal room receives twenty requests for Saturday, each with a start and an end time. Many overlap. The manager wants to satisfy **as many groups as possible**. Trying all the combinations means examining over a million, and with forty requests a thousand billion. Is there a simple rule, to be applied looking at one request at a time, that always gives the maximum?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Ancient coins
+::: previsione Greedy coin choice
 In a country there are coins of $1$, $10$ and $25$. To give $30$ in change, how many coins does the greedy method use? And how many are enough?
 ( ) $3$, and they are the minimum.
 (x) $6$, and $3$ are enough.
@@ -73,7 +73,7 @@ The **exchange** technique is the standard way of proving a greedy method. We ta
 
 **To refute a greedy method** one case is enough. It pays to look for a small one, with two or three objects in which the attractive choice blocks two decent ones.
 
-::: approfondimento When greed is a virtue
+::: approfondimento Matroids
 In $1935$ Hassler Whitney noticed that the independent columns of a matrix and the sets of edges without cycles of a graph obey the same rules, in particular one: if an independent set is smaller than another, it can always be lengthened by taking something from the other. He called **matroid** any family with this property. Many years later Richard Rado and Jack Edmonds discovered that it is precisely the property that makes the greedy method right: on a matroid, taking each time the heaviest object that stays feasible gives the optimum **for any choice of the weights**, and if the property is missing there exist weights that deceive it. It is the common reason behind the minimum-cost tree of a graph and the heaviest basis of a space. Engagements in a room stay outside this theory, and are saved with a made-to-measure exchange.
 :::
 
@@ -85,7 +85,7 @@ In $1935$ Hassler Whitney noticed that the independent columns of a matrix and t
 
 ## Worked examples {#esempi}
 
-::: esempio How many rooms are needed
+::: esempio Minimum number of rooms
 Now all the requests must be accepted, and we want the smallest number of rooms. Engagements: $1$–$4$, $2$–$5$, $3$–$7$, $4$–$6$, $6$–$9$.
 
 **The floor.** At $3.5$ three are in progress: at least $3$ rooms are needed.
@@ -95,7 +95,7 @@ Now all the requests must be accepted, and we want the smallest number of rooms.
 **Why it is optimal.** Room $s$ is opened only when the other $s-1$ are occupied, that is when $s$ engagements are in progress together. Here the proof is a **limit from below** that is reached.
 :::
 
-::: esempio Deliveries with deadlines
+::: esempio Jobs with deadlines
 A craftsman has jobs of $3,2,1$ days with deadlines on days $6,3,4$. One at a time. He wants the largest delay to be as small as possible.
 
 **The rule.** First whoever is due first: $2$ days (due at $3$), $1$ (at $4$), $3$ (at $6$). Ends: $2,3,6$. No delay.
@@ -155,21 +155,21 @@ The rule of length is right almost always, and "almost always" is precisely the 
 
 ## Common mistakes {#errori}
 
-::: errore Trusting successful examples
+::: errore Correctness inferred from examples
 A wrong greedy method usually does well in easy cases. A proof is needed, or the systematic hunt for the counterexample by comparing it with brute force on small cases.
 :::
 
-::: errore Changing the problem and keeping the rule
+::: errore Unchanged rule for a weighted problem
 If every engagement brings a different profit and we want the greatest takings, "who ends first" stops working: it may prefer two rehearsals at ten euros to a concert at a thousand. The methods of the next lesson are needed.
 :::
 
-::: errore Forgetting to say who wins on a tie
+::: errore Unspecified ties
 At times the order among equals makes no difference, at times it decides. In the proof we check: here two engagements with the same end are interchangeable.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A day to fill [base]
+::: esercizio Maximum number of engagements in a day [base]
 Engagements: $A$ $9$–$11$, $B$ $10$–$12$, $C$ $11$–$13$, $D$ $12$–$15$, $E$ $13$–$14$, $F$ $14$–$16$. Apply the rule of the end.
 >>> soluzione
 **The order.** $A$ (11), $B$ (12), $C$ (13), $E$ (14), $D$ (15), $F$ (16).
@@ -177,7 +177,7 @@ Engagements: $A$ $9$–$11$, $B$ $10$–$12$, $C$ $11$–$13$, $D$ $12$–$15$, 
 **The choices.** $A$; $B$ overlaps; $C$; $E$; $D$ overlaps; $F$. Four engagements, from $9$ to $16$ without gaps.
 :::
 
-::: esercizio A treacherous coin system [base]
+::: esercizio Non-canonical coin system [base]
 With coins of $1$, $7$, $10$ how many does the greedy method use for $14$? What is the minimum? Find another amount under $30$ on which it is wrong.
 >>> soluzione
 **The greedy method.** $10+1+1+1+1$: five.
@@ -185,7 +185,7 @@ With coins of $1$, $7$, $10$ how many does the greedy method use for $14$? What 
 **The minimum.** $7+7$: two. Another case is $15=7+7+1$, three instead of six; also $16$, $24$, $25$, $26$.
 :::
 
-::: esercizio The queue at the counter [medio]
+::: esercizio Service order and total waiting time [medio]
 Four customers need $8,3,10,1$ minutes at a single counter. In what order should they be served so that the total wait, from arrival to the end of one's own service, is minimum? What is it worth? And in the given order? Prove the rule with an exchange.
 >>> soluzione
 **The rule.** First the shortest: $1,3,8,10$. Ends $1,4,12,22$: total $39$.
@@ -195,7 +195,7 @@ Four customers need $8,3,10,1$ minutes at a single counter. In what order should
 **The exchange.** If two neighbouring customers have times $x>y$ in this order, exchanging them the first ends $y$ minutes later and the second $x$ minutes earlier, and the others stay as they were. The total decreases by $x-y>0$. An order different from the increasing one always has such a pair. $\square$
 :::
 
-::: esercizio A knapsack of sand [medio]
+::: esercizio Fractional knapsack [medio]
 A knapsack carries $10$ kg. There are sacks of sand: gold $4$ kg for $400$, silver $6$ kg for $300$, copper $5$ kg for $200$ euros. One may also take a **part** of a sack. What is the best choice? And with whole objects of $6$ kg for $300$ and two of $5$ kg for $200$?
 >>> soluzione
 **Per kilo.** Gold $100$, silver $50$, copper $40$. We take all the gold, then silver as long as it fits: $4+6=10$ kg, $700$ euros.
@@ -205,7 +205,7 @@ A knapsack carries $10$ kg. There are sacks of sand: gold $4$ kg for $400$, silv
 **With whole objects.** The greedy method per kilo takes the $6$ kg one, $300$ euros, and then is stuck. The two of $5$ kg give $400$. When one can only take or leave, something else is needed.
 :::
 
-::: esercizio Why the euro works [avanzato]
+::: esercizio Optimality of the euro system [avanzato]
 Prove that with coins of $1$, $2$, $5$, $10$ the greedy method always uses the minimum number of coins. Hint: how many coins of $1$, $2$, $5$ can an **optimal** payment contain?
 >>> soluzione
 **The limits.** In an optimal payment there is at most one coin of $1$, because two are changed for a $2$. At most two of $2$: three make $6=5+1$, one fewer. Two of $2$ and one of $1$ together make $5$: forbidden. At most one of $5$.
@@ -217,21 +217,21 @@ Prove that with coins of $1$, $2$, $5$, $10$ the greedy method always uses the m
 
 ## Did you get it? {#domande}
 
-::: domanda What makes an algorithm greedy
+::: domanda Definition of a greedy algorithm
 Which description corresponds to a greedy method?
 (x) It makes the best choice of the moment and keeps it. | Without second thoughts: this is why it is fast.
 ( ) It divides the problem into two equal halves. | It is divide and conquer.
 ( ) It tries all the possibilities and keeps the best. | It is brute force.
 :::
 
-::: domanda How it is proved
+::: domanda Meaning of the exchange argument
 What does the exchange argument show?
 (x) That there is an optimal solution containing the first greedy choice. | Then we repeat on the remaining problem.
 ( ) That the greedy method finds all the optimal solutions. | It finds one, and others may exist.
 ( ) That every solution is optimal. | The two losing rules say the opposite.
 :::
 
-::: domanda A suspicious rule
+::: domanda Greedy rule to be checked
 Someone proposes: "choose the engagement that overlaps the fewest others". How do you judge it?
 ( ) It is wrong, because it is slow to calculate. | Speed is another matter.
 ( ) It is right, because it is the most cautious. | Caution is an intuition, and here it deceives.

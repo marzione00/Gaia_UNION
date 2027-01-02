@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La classifica che cambia di continuo
+::: problema Classifica aggiornata di continuo
 Un gioco in rete ha un milione di giocatori. Ogni secondo migliaia di punteggi cambiano, e ogni giocatore vuole sapere chi gli sta subito sopra e subito sotto. Un elenco ordinato risponde presto alle domande e soffre a ogni inserimento, perché sposta mezzo milione di elementi. Una tabella hash inserisce subito e ignora l'ordine. Si può avere tutto insieme?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sette chiavi in fila
+::: previsione Inserimento di chiavi ordinate
 Si inseriscono le chiavi $10,20,30,40,50,60,70$, in quest'ordine, in un albero di ricerca senza correzioni. Quanti piani ha alla fine?
 ( ) $3$, il minimo per sette nodi.
 ( ) $4$.
@@ -86,7 +86,7 @@ Con un milione di chiavi sono al più $28$ piani, contro i $20$ di un albero per
 
 I numeri sono ordini di grandezza, e $r$ è quante chiavi si restituiscono.
 
-::: approfondimento Le due iniziali e il colore di una stampante
+::: approfondimento Origine degli alberi AVL e rosso-neri
 Nel $1962$ Georgij Adelson-Velskij ed Evgenij Landis, matematici a Mosca, pubblicarono quattro pagine con la prima struttura che resta equilibrata da sola. Adelson-Velskij cercava anche un modo di far giocare a scacchi una macchina, e pochi anni dopo il programma del suo gruppo vinse una sfida per telegrafo contro uno americano. L'albero AVL è severo, e una cancellazione può costargli una rotazione a ogni piano. Nel $1978$ Leonidas Guibas e Robert Sedgewick descrissero una regola più tollerante, con nodi di due colori. Il rosso fu scelto, ha raccontato Sedgewick, perché era il più bello che uscisse dalla nuova stampante del laboratorio. Gli alberi **rosso-neri** sono oggi dietro le mappe ordinate di C++ e di Java, e nel nucleo di Linux tengono in fila i processi in attesa del loro turno.
 :::
 
@@ -104,7 +104,7 @@ Ponendo $M(h)=N(h)+1$ si ha $M(h)=M(h-1)+M(h-2)$, con $M(1)=2$, $M(2)=3$: sono i
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una doppia rotazione
+::: esempio Doppia rotazione in un albero AVL
 In un albero AVL vuoto entrano $30$, $10$, $20$. Che cosa succede? Perché una rotazione sola è inutile?
 
 **La forma.** $30$ in alto, $10$ a sinistra, $20$ a destra di $10$: un gomito. Il ramo sinistro di $30$ è alto $2$, il destro $0$.
@@ -114,7 +114,7 @@ In un albero AVL vuoto entrano $30$, $10$, $20$. Che cosa succede? Perché una r
 **Due.** Prima si alza $20$ sopra $10$: la linea $30,20,10$ è dritta. Poi si alza $20$ sopra $30$. Resta $20$ in cima, con $10$ e $30$ ai lati.
 :::
 
-::: esempio Chi è in posizione mille
+::: esempio Alberi con il rango degli elementi
 La classifica deve dire anche **a che posto** è un giocatore. Che cosa si aggiunge ai nodi? Quanto costa tenerlo aggiornato?
 
 **Il dato in più.** Ogni nodo ricorda quanti nodi ha il suo ramo, sé compreso.
@@ -184,21 +184,21 @@ Con chiavi in ordine l'albero senza correzioni ha duemila piani, quello con le r
 
 ## Gli errori tipici {#errori}
 
-::: errore Controllare soltanto i figli
+::: errore Verifica locale della proprietà di ricerca
 Un albero in cui ogni figlio sinistro è minore del genitore e ogni destro è maggiore può essere sbagliato: $50$, a sinistra $30$, a destra di $30$ il numero $60$. La regola vale per **tutto il ramo**. Il controllo giusto porta con sé un intervallo di valori ammessi.
 :::
 
-::: errore Fidarsi della media
+::: errore Altezza media con inserimenti ordinati
 «In media un albero a caso è basso» è vero per chiavi a caso. Date, numeri di fattura, nomi da un elenco arrivano in ordine. Il caso peggiore qui è il caso quotidiano.
 :::
 
-::: errore Usare un albero quando basta una tabella
+::: errore Albero usato al posto di una tabella hash
 Se servono soltanto «c'è?» e «aggiungi», la tabella hash costa meno. L'albero si paga, e si sceglie per l'ordine: successore, intervalli, posizioni.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Costruire e leggere [base]
+::: esercizio Costruzione e visita di un albero [base]
 Inserisci $50,30,70,20,40,60,80$ in un albero senza correzioni. Quanti piani ha? Quali nodi si leggono cercando $60$? E cercando $45$?
 >>> soluzione
 **La forma.** $50$ in cima; $30$ e $70$; $20,40,60,80$. Tre piani: perfetto.
@@ -206,7 +206,7 @@ Inserisci $50,30,70,20,40,60,80$ in un albero senza correzioni. Quanti piani ha?
 **Le ricerche.** $60$: $50,70,60$. $45$: $50,30,40$, poi il ramo destro di $40$ è vuoto e la chiave manca.
 :::
 
-::: esercizio Il successore [base]
+::: esercizio Successore di una chiave [base]
 Nell'albero precedente qual è la chiave subito dopo $40$? E dopo $50$? Dai una regola per trovarla senza leggere tutto.
 >>> soluzione
 **Dopo $50$.** $60$: si va a destra una volta, poi a sinistra finché si può.
@@ -214,7 +214,7 @@ Nell'albero precedente qual è la chiave subito dopo $40$? E dopo $50$? Dai una 
 **Dopo $40$.** $50$. Il ramo destro di $40$ è vuoto: il successore è l'ultimo nodo, scendendo dalla radice, in cui si è girato a **sinistra**.
 :::
 
-::: esercizio Rotazioni a mano [medio]
+::: esercizio Rotazioni con chiavi crescenti [medio]
 In un albero AVL si inseriscono $1,2,3,4,5,6$. Disegna la forma dopo ogni rotazione. Quante rotazioni in tutto?
 >>> soluzione
 **Arriva $3$.** $1$ è squilibrato: sale $2$, con $1$ e $3$ ai lati.
@@ -224,7 +224,7 @@ In un albero AVL si inseriscono $1,2,3,4,5,6$. Disegna la forma dopo ogni rotazi
 **Arriva $6$.** Il ramo destro di $2$ è alto $3$, il sinistro $1$. Sale $4$: a sinistra $2$ con $1$ e $3$, a destra $5$ con $6$. Il nodo $3$ ha cambiato genitore. Tre rotazioni in tutto.
 :::
 
-::: esercizio Un albero magro [medio]
+::: esercizio Numero minimo di nodi di un albero AVL [medio]
 Quanti nodi ha al minimo un albero AVL di altezza $5$? E di altezza $10$? Con mille chiavi, quale altezza massima è possibile? Usa $N(h)=F_{h+2}-1$.
 >>> soluzione
 **Altezza $5$.** $N$: $1,2,4,7,12$. Dodici nodi, contro i $31$ dell'albero pieno.
@@ -234,7 +234,7 @@ Quanti nodi ha al minimo un albero AVL di altezza $5$? E di altezza $10$? Con mi
 **Mille chiavi.** $F_{15}-1=609$, altezza $13$; $F_{16}-1=986$, altezza $14$; $F_{17}-1=1596$ è troppo. Al più $14$ piani, contro i $10$ di un albero perfetto.
 :::
 
-::: esercizio Quanto è alto un albero a caso [avanzato]
+::: esercizio Altezza media di un albero casuale [avanzato]
 Le chiavi $1,\dots,n$ entrano in ordine casuale in un albero senza correzioni. Dimostra che $j$ è un antenato di $i$ con probabilità $\tfrac1{|i-j|+1}$. Deduci che in media una ricerca legge meno di $2\ln n+3$ nodi. Quanto vale per un milione?
 >>> soluzione
 **Gli antenati.** Considera le chiavi da $i$ a $j$, estremi compresi: sono $|i-j|+1$. Finché nessuna è entrata, tutte seguirebbero la stessa discesa. La prima che entra le divide. Se è $j$, $i$ finirà sotto di lei. Se è $i$, sarà $i$ sopra $j$. Se è una intermedia, $i$ e $j$ vanno in rami diversi. Quindi $j$ è antenato di $i$ esattamente quando entra per prima, e ognuna ha la stessa probabilità di farlo. $\square$
@@ -250,21 +250,21 @@ Il limite chiesto è rispettato con abbondanza.
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa conserva una rotazione
+::: domanda Invarianti di una rotazione
 Dopo una rotazione che cosa è rimasto uguale?
 ( ) L'altezza di ogni ramo. | Si ruota proprio per cambiarla.
 ( ) La radice dell'albero. | Se si ruota in cima, la radice cambia.
 (x) L'ordine delle chiavi lette da sinistra a destra. | Cambiano soltanto i rapporti di parentela.
 :::
 
-::: domanda Trenta o trecento
+::: domanda Altezza e numero di chiavi
 Un albero AVL passa da un milione a un miliardo di chiavi. Quanto cresce il numero massimo di piani?
 ( ) Raddoppia. | Per raddoppiare servirebbero mille miliardi di chiavi.
 (x) Di circa $14$: da $28$ a $42$. | $1{,}44\cdot\log_2 1000\approx14{,}4$.
 ( ) Di mille volte. | L'altezza segue il logaritmo delle chiavi.
 :::
 
-::: domanda Quale struttura
+::: domanda Scelta della struttura per un'agenda
 Un'agenda elettronica deve aggiungere appuntamenti e mostrare quelli compresi fra due date. Che cosa conviene?
 (x) Un albero di ricerca bilanciato. | Si scende alla prima data e si prosegue in ordine.
 ( ) Una tabella hash con la data come chiave. | L'intervallo obbligherebbe a leggerla tutta.

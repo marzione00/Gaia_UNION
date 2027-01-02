@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una striscia arrotolata ¦ A rolled-up strip
+::: problema Varietà non lineari ¦ Non-linear manifolds
 Arrotola una striscia di carta con sopra una fila di punti. Chi guarda il rotolo di taglio vede una spirale. L'ordine lungo la striscia è un numero solo per punto, eppure nessuna ombra lo mostra: due punti su giri vicini cadono uno accanto all'altro, anche se sulla carta sono lontani.
 @ Roll up a strip of paper with a row of points on it. Whoever looks at the roll edge-on sees a spiral. The order along the strip is a single number per point, yet no shadow shows it: two points on neighbouring turns fall next to each other, even if on the paper they are far apart.
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A strip can be unrolled, a sphere cannot: for certain surfaces a faithful flat map is impossible.
 
 # esperimento
-::: previsione Quanti vicini per la formica ¦ How many neighbours for the ant
+::: previsione Scelta del numero di vicini ¦ Choice of the number of neighbours
 Ogni punto viene unito ai suoi vicini più prossimi. Con due vicini la rete è in pezzi staccati. Con quattro l'ordine lungo la striscia si ritrova perfettamente. Che cosa succede con dieci?
 @ Every point is joined to its nearest neighbours. With two neighbours the network is in separate pieces. With four the order along the strip is found perfectly. What happens with ten?
 ( ) Migliora ancora.
@@ -91,7 +91,7 @@ $$\parte{p}{p_{j|i}\propto e^{-\frac{\lVert x_i-x_j\rVert^2}{2\sigma_i^2}}},\qqu
 @ | the size of an island | no: every point has its own scale |
 | il numero di isole | da verificare con altri valori dei parametri |
 @ | the number of islands | to be checked with other values of the parameters |
-::: approfondimento Due articoli nello stesso numero ¦ Two articles in the same issue
+::: approfondimento Isomap e LLE ¦ Isomap and LLE
 Nel dicembre del $2000$ la rivista *Science* pubblicò nello stesso numero due modi di distendere una superficie: Isomap, di Joshua Tenenbaum, Vin de Silva e John Langford, e un metodo di Sam Roweis e Lawrence Saul che chiede a ogni punto di restare la stessa mescolanza dei suoi vicini. Nel $2008$ Laurens van der Maaten e Geoffrey Hinton presentarono t-SNE, le cui mappe a isole colorate sono oggi ovunque, soprattutto in biologia. Sono così convincenti che molti articoli hanno dovuto elencare le letture sbagliate. Con i parametri scelti male, isole nette spuntano anche da una nuvola sola.
 @ In December $2000$ the journal *Science* published in the same issue two ways of unrolling a surface: Isomap, by Joshua Tenenbaum, Vin de Silva and John Langford, and a method by Sam Roweis and Lawrence Saul that asks every point to remain the same mixture of its neighbours. In $2008$ Laurens van der Maaten and Geoffrey Hinton presented t-SNE, whose maps of coloured islands are everywhere today, above all in biology. They are so convincing that many articles have had to list the wrong readings. With badly chosen parameters, sharp islands spring up even from a single cloud.
 :::
@@ -108,7 +108,7 @@ Quindi $d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\
 @ **Why the sheet is not enough.** In $p$ dimensions we can place $p+1$ points all at the same distance. On the plane at most three: a fourth point at the same distance from the first three would have to be at the centre of their triangle, which is nearer than the side. A flat map of ten equidistant points must lie about some distance. $\square$
 
 # esempi
-::: esempio Tre paesi su una strada ¦ Three villages on a road
+::: esempio Posizioni dalle distanze ¦ Positions from the distances
 Le distanze fra tre paesi sono $2$, $3$ e $5$. Ricostruisci le posizioni con il metodo.
 @ The distances between three villages are $2$, $3$ and $5$. Rebuild the positions with the method.
 **I quadrati.** Righe $(0,4,25)$, $(4,0,9)$, $(25,9,0)$: medie $\tfrac{29}3$, $\tfrac{13}3$, $\tfrac{34}3$, media generale $\tfrac{76}9$.
@@ -118,7 +118,7 @@ Le distanze fra tre paesi sono $2$, $3$ e $5$. Ricostruisci le posizioni con il 
 **I segni.** $-\tfrac73$, $-\tfrac13$, $\tfrac83$ danno le distanze giuste: è la strada con i paesi in $0$, $2$, $5$, centrata in $\tfrac73$.
 @ **The signs.** $-\tfrac73$, $-\tfrac13$, $\tfrac83$ give the right distances: it is the road with the villages at $0$, $2$, $5$, centred at $\tfrac73$.
 :::
-::: esempio In linea retta o lungo l'arco ¦ In a straight line or along the arc
+::: esempio Distanza euclidea e distanza geodetica ¦ Euclidean and geodesic distance
 Cento punti su una semicirconferenza di raggio $1$. Quanto distano gli estremi in linea retta e lungo la rete dei vicini? Che cosa restituisce Isomap?
 @ A hundred points on a semicircle of radius $1$. How far apart are the ends in a straight line and along the network of neighbours? What does Isomap return?
 **Le distanze.** In linea retta $2$. Lungo la rete circa $\pi\approx 3{,}14$: la somma di $99$ corde cortissime.
@@ -128,7 +128,7 @@ Cento punti su una semicirconferenza di raggio $1$. Quanto distano gli estremi i
 **La lettura.** L'ombra più lunga avrebbe dato un segmento lungo $2$, con i punti fitti agli estremi.
 @ **The reading.** The longest shadow would have given a segment $2$ long, with the points crowded at the ends.
 :::
-::: esempio Un'isola grande e una piccola ¦ A large island and a small one
+::: esempio Grandezza delle isole in t-SNE ¦ Size of the islands in t-SNE
 Una mappa t-SNE mostra due isole della stessa grandezza. Nei dati la prima ha deviazione $1$, la seconda $10$. C'è un errore?
 @ A t-SNE map shows two islands of the same size. In the data the first has deviation $1$, the second $10$. Is there an error?
 **Il motivo.** La larghezza $\sigma_i$ si adatta a ogni punto perché abbia, per esempio, trenta vicini. Un gruppo fitto e uno rado finiscono con vicinanze uguali, quindi con isole uguali.
@@ -191,21 +191,21 @@ L'ultima colonna è la strada più lunga sulla rete. Quando compaiono le scorcia
 @ The last column is the longest way on the network. When the shortcuts appear it collapses, and the order is lost.
 
 # errori
-::: errore Misurare le distanze fra le isole ¦ Measuring the distances between the islands
+::: errore Distanze fra isole interpretate ¦ Distances between islands interpreted
 In una mappa t-SNE due isole vicine possono essere gruppi lontanissimi. Il metodo si occupa dei vicini, e sistema le isole dove c'è posto.
 @ In a t-SNE map two neighbouring islands may be very distant groups. The method takes care of neighbours, and settles the islands where there is room.
 :::
-::: errore Raggruppare sulla mappa ¦ Clustering on the map
+::: errore Raggruppamento eseguito sulla mappa ¦ Clustering performed on the map
 La mappa ha già deformato le densità. I gruppi si cercano nei dati, o nelle prime componenti, e la mappa serve a mostrarli.
 @ The map has already distorted the densities. Groups are looked for in the data, or in the first components, and the map serves to show them.
 :::
-::: errore Mostrare una mappa sola ¦ Showing a single map
+::: errore Singola mappa presentata ¦ Single map presented
 Il risultato dipende dal punto di partenza e dal numero di vicini. Se una forma sparisce cambiando questi numeri, era della mappa.
 @ The result depends on the starting point and on the number of neighbours. If a shape disappears when these numbers change, it belonged to the map.
 :::
 
 # esercizi
-::: esercizio Due punti ¦ Two points [base]
+::: esercizio Scalamento multidimensionale di due punti ¦ Multidimensional scaling of two points [base]
 Due punti distano $d$. Costruisci la tabella $B$ e ritrova le posizioni.
 @ Two points are $d$ apart. Build the table $B$ and find the positions.
 >>> soluzione
@@ -215,7 +215,7 @@ Due punti distano $d$. Costruisci la tabella $B$ e ritrova le posizioni.
 **Le posizioni.** $-\tfrac d2$ e $\tfrac d2$.
 @ **The positions.** $-\tfrac d2$ and $\tfrac d2$.
 :::
-::: esercizio La strada sulla rete ¦ The way on the network [base]
+::: esercizio Distanze geodetiche su un grafo ¦ Geodesic distances on a graph [base]
 Cinque punti sono uniti così: $A$–$B$ lungo $1$, $B$–$C$ lungo $2$, $C$–$D$ lungo $1$, $D$–$E$ lungo $2$. Trova la distanza fra $A$ ed $E$. Quanto diventa se si aggiunge un filo $A$–$D$ lungo $1{,}5$? Che cosa succede alla mappa?
 @ Five points are joined like this: $A$–$B$ of length $1$, $B$–$C$ of length $2$, $C$–$D$ of length $1$, $D$–$E$ of length $2$. Find the distance between $A$ and $E$. What does it become if we add a thread $A$–$D$ of length $1.5$? What happens to the map?
 >>> soluzione
@@ -225,7 +225,7 @@ Cinque punti sono uniti così: $A$–$B$ lungo $1$, $B$–$C$ lungo $2$, $C$–$
 **Con il filo.** $1{,}5+2=3{,}5$. La catena si chiude in un anello con una coda: su una retta l'ordine si perde.
 @ **With the thread.** $1.5+2=3.5$. The chain closes into a ring with a tail: on a line the order is lost.
 :::
-::: esercizio Il numero di vicini efficace ¦ The effective number of neighbours [medio]
+::: esercizio Perplessità ¦ Perplexity [medio]
 In t-SNE si fissa la *perplessità*, $2^H$, dove $H$ è l'entropia in bit delle $p_{j|i}$. Quanto vale se il punto $i$ guarda $k$ vicini allo stesso modo? E se dà $\tfrac12$ a uno e $\tfrac18$ a quattro altri?
 @ In t-SNE we fix the *perplexity*, $2^H$, where $H$ is the entropy in bits of the $p_{j|i}$. What is it if point $i$ looks at $k$ neighbours equally? And if it gives $\tfrac12$ to one and $\tfrac18$ to four others?
 >>> soluzione
@@ -235,7 +235,7 @@ In t-SNE si fissa la *perplessità*, $2^H$, dove $H$ è l'entropia in bit delle 
 **Disuguali.** $H=\tfrac12\cdot1+4\cdot\tfrac18\cdot3=2$: perplessità $4$, meno dei cinque guardati.
 @ **Unequal.** $H=\tfrac12\cdot1+4\cdot\tfrac18\cdot3=2$: perplexity $4$, fewer than the five looked at.
 :::
-::: esercizio Chi paga di più ¦ Who pays more [medio]
+::: esercizio Asimmetria della divergenza di Kullback-Leibler ¦ Asymmetry of the Kullback-Leibler divergence [medio]
 Nella somma $\sum p\ln\tfrac pq$ confronta due errori: due vicini, $p=0{,}1$, messi lontani, $q=0{,}001$; due lontani, $p=0{,}001$, messi vicini, $q=0{,}1$. Che cosa ne segue per le mappe?
 @ In the sum $\sum p\ln\tfrac pq$ compare two errors: two neighbours, $p=0.1$, placed far apart, $q=0.001$; two distant points, $p=0.001$, placed close, $q=0.1$. What follows for the maps?
 >>> soluzione
@@ -245,7 +245,7 @@ Nella somma $\sum p\ln\tfrac pq$ confronta due errori: due vicini, $p=0{,}1$, me
 **La conseguenza.** Separare i vicini costa cento volte di più. Il metodo cura la struttura locale, e su quella globale promette poco.
 @ **The consequence.** Separating neighbours costs a hundred times more. The method takes care of the local structure, and promises little about the global one.
 :::
-::: esercizio Un anello non si stende ¦ A ring cannot be flattened [avanzato]
+::: esercizio Distanze non euclidee su un anello ¦ Non-Euclidean distances on a ring [avanzato]
 Quattro punti su un anello hanno distanze lungo l'anello $1$ fra vicini e $2$ fra opposti. Costruisci $B$ e trova i suoi autovalori. Che cosa significa quello negativo?
 @ Four points on a ring have distances along the ring $1$ between neighbours and $2$ between opposites. Build $B$ and find its eigenvalues. What does the negative one mean?
 >>> soluzione
@@ -260,7 +260,7 @@ Quattro punti su un anello hanno distanze lungo l'anello $1$ fra vicini e $2$ fr
 :::
 
 # domande
-::: domanda Da dove cominciare ¦ Where to begin
+::: domanda Primo metodo per dati nuovi ¦ First method for new data
 Hai cento misure per ognuno di diecimila casi e vuoi farti un'idea. Qual è il primo disegno?
 @ You have a hundred measurements for each of ten thousand cases and want to get an idea. Which is the first drawing?
 (x) Le prime due o tre componenti principali. | Sono rette, si ripetono uguali, e le distanze si leggono. Le mappe curve vengono dopo.
@@ -270,7 +270,7 @@ Hai cento misure per ognuno di diecimila casi e vuoi farti un'idea. Qual è il p
 ( ) Cento istogrammi. | Utili per trovare errori nei dati, e muti sui legami fra le misure.
 @ A hundred histograms. | Useful for finding errors in the data, and silent on the ties between measurements.
 :::
-::: domanda Un punto nuovo ¦ A new point
+::: domanda Proiezione di un caso nuovo ¦ Projection of a new case
 Hai una mappa t-SNE di mille casi. Arriva il caso mille e uno. Dove va?
 @ You have a t-SNE map of a thousand cases. Case one thousand and one arrives. Where does it go?
 (x) Il metodo tace: ha trovato mille posizioni, senza una regola per le altre. | Si rifà la mappa, che può cambiare, oppure si usa un metodo che impara una funzione.
@@ -280,7 +280,7 @@ Hai una mappa t-SNE di mille casi. Arriva il caso mille e uno. Dove va?
 ( ) Nel posto dato dagli stessi pesi. | Pesi ne hanno le componenti principali. Qui ogni punto è stato spostato per conto suo.
 @ In the place given by the same weights. | Principal components have weights. Here every point was moved on its own.
 :::
-::: domanda Isole da una nuvola ¦ Islands from a cloud
+::: domanda Strutture apparenti in dati casuali ¦ Apparent structures in random data
 Prendi mille punti di una sola campana in cinquanta dimensioni e fai una mappa t-SNE con due vicini efficaci. Che cosa vedi, probabilmente?
 @ You take a thousand points of a single bell in fifty dimensions and make a t-SNE map with two effective neighbours. What do you probably see?
 ( ) Una nuvola tonda. | Succede con un numero di vicini ragionevole, qualche decina.

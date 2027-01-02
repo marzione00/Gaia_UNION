@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un numero al posto di due
+::: problema Riduzione di due misure a una
 Di cento petali hai lunghezza e larghezza. I due numeri vanno quasi sempre insieme: chi è lungo è anche largo. Puoi tenerne uno solo per fiore. Quale? La lunghezza butta via qualcosa, la larghezza pure. Forse conviene un numero **nuovo**, una mescolanza dei due.
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sparse o vicine
+::: previsione Varianza ed errore di proiezione
 Giri un asse intorno al centro della nuvola. A ogni angolo misuri due cose: quanto sono sparse le ombre dei punti sull'asse, e quanto i punti distano dall'asse. Quando le ombre sono più sparse, le distanze come sono?
 ( ) Anche loro massime.
 (x) Minime.
@@ -75,7 +75,7 @@ Con due misure si fa a mano. Se $S=\begin{pmatrix}a&b\\b&c\end{pmatrix}$, l'ombr
 
 **A che cosa serve il numero nuovo.** A ordinare i fiori per taglia, a disegnarli su una riga, a darli in pasto a un altro metodo con una colonna in meno. Serve anche a scoprire i casi strani: un fiore può avere una lunghezza normale e una larghezza normale, ed essere insolito nella combinazione. Lo rivela la **seconda** componente, che per quasi tutti i fiori vale poco e per lui vale molto. Con due misure il risparmio è modesto. Il guadagno vero arriva quando le misure sono decine e raccontano, in fondo, due o tre cose soltanto: è la situazione della prossima lezione, dove sessantaquattro quadretti si riducono a venti numeri.
 
-::: approfondimento Carte geografiche dei geni
+::: approfondimento Mappe genetiche di Cavalli-Sforza
 Karl Pearson descrisse la retta più vicina a una nuvola nel $1901$; Harold Hotelling, nel $1933$, le diede il nome che usiamo, studiando prove scolastiche. Nel $1978$ Paolo Menozzi, Alberto Piazza e Luca Cavalli-Sforza riassunsero le frequenze di decine di geni in Europa con poche componenti, e le disegnarono su una carta. La prima sfumava dal Medio Oriente verso nord-ovest, come l'arrivo dell'agricoltura. Trent'anni dopo si mostrò che onde simili compaiono anche in dati simulati senza alcuna migrazione: basta che popoli vicini si somiglino. La componente era vera. La storia che raccontava andava dimostrata con altre prove, e in parte lo è stata con il DNA antico.
 :::
 
@@ -91,7 +91,7 @@ con uguaglianza per $u=u_1$. Chiedendo $u$ perpendicolare a $u_1$ si ha $c_1=0$,
 
 ## Esempi svolti {#esempi}
 
-::: esempio I petali, a mano
+::: esempio Asse principale dalla matrice di covarianza
 La matrice delle covarianze è $\begin{pmatrix}0{,}6816&0{,}2887\\0{,}2887&0{,}1804\end{pmatrix}$. Trova gli autovalori, l'angolo e la quota di varianza del primo asse.
 
 **Gli autovalori.** Somma $0{,}8620$, prodotto $0{,}1230-0{,}0833\approx 0{,}0396$: $0{,}431\pm\sqrt{0{,}1858-0{,}0396}$, cioè $0{,}813$ e $0{,}049$.
@@ -101,7 +101,7 @@ La matrice delle covarianze è $\begin{pmatrix}0{,}6816&0{,}2887\\0{,}2887&0{,}1
 **La quota.** $\tfrac{0{,}813}{0{,}862}\approx 94\%$.
 :::
 
-::: esempio Un fiore, un numero
+::: esempio Punteggio di un fiore
 Le medie sono $4{,}906$ e $1{,}676$, l'asse $(0{,}910;\,0{,}415)$. Quale numero descrive il petalo $4{,}7\times1{,}4$? Che petalo si ricostruisce?
 
 **L'ombra.** $-0{,}206\cdot0{,}910-0{,}276\cdot0{,}415\approx-0{,}302$.
@@ -111,7 +111,7 @@ Le medie sono $4{,}906$ e $1{,}676$, l'asse $(0{,}910;\,0{,}415)$. Quale numero 
 **La lettura.** Un petalo un po' stretto torna con la larghezza tipica della sua taglia. Ciò che si perde è proprio la sua particolarità.
 :::
 
-::: esempio Quando l'ombra lunga inganna
+::: esempio Varianza massima e separazione fra classi
 Due classi hanno la stessa forma allungata, $10$ di deviazione in orizzontale e $0{,}5$ in verticale, e centri separati di $4$ in verticale. Che cosa mostra la prima componente?
 
 **Le varianze.** In orizzontale $100$. In verticale $0{,}25+2^2=4{,}25$.
@@ -155,21 +155,21 @@ La terza colonna è sempre uguale: ciò che un'ombra guadagna, le distanze lo pe
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare di centrare
+::: errore Dati non centrati
 Senza sottrarre la media, l'asse punta dall'origine verso il centro della nuvola, e descrive dove stanno i dati invece di come variano.
 :::
 
-::: errore Usarla come una regressione
+::: errore Componente principale usata come regressione
 Per prevedere la larghezza dalla lunghezza serve la regressione. La componente principale distribuisce l'errore su entrambe, e le sue previsioni sono peggiori.
 :::
 
-::: errore Dare un nome all'asse troppo in fretta
+::: errore Interpretazione prematura di un asse
 $0{,}91\,\ell+0{,}42\,w$ si può chiamare «taglia». Con tredici misure e segni misti il nome è un'interpretazione, e va presentato così.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Ombre semplici [base]
+::: esercizio Proiezioni su tre direzioni [base]
 Proietta $(3,4)$ sulle direzioni $(1,0)$, $(0{,}6;\,0{,}8)$ e $(0{,}8;\,-0{,}6)$. Trova ombra e distanza dall'asse in ogni caso, e controlla Pitagora.
 >>> soluzione
 **Le ombre.** $3$; $5$; $0$.
@@ -177,7 +177,7 @@ Proietta $(3,4)$ sulle direzioni $(1,0)$, $(0{,}6;\,0{,}8)$ e $(0{,}8;\,-0{,}6)$
 **Le distanze.** $4$; $0$; $5$. La somma dei quadrati è sempre $25$.
 :::
 
-::: esercizio Varianza a trenta gradi [base]
+::: esercizio Varianza in una direzione assegnata [base]
 Con $S=\begin{pmatrix}4&0\\0&1\end{pmatrix}$ trova la varianza dell'ombra a $0°$, $30°$, $90°$. Qual è la prima componente?
 >>> soluzione
 **I valori.** $4$; $4\cdot0{,}75+0{,}25=3{,}25$; $1$.
@@ -185,7 +185,7 @@ Con $S=\begin{pmatrix}4&0\\0&1\end{pmatrix}$ trova la varianza dell'ombra a $0°
 **La prima componente** è l'asse orizzontale, con l'$80\%$ della varianza.
 :::
 
-::: esercizio Una matrice completa [medio]
+::: esercizio Analisi completa di una covarianza [medio]
 $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Trova autovalori, assi, quota del primo, e la varianza dell'ombra a $45°$.
 >>> soluzione
 **Gli autovalori.** Somma $7$, prodotto $6$: $6$ e $1$.
@@ -195,7 +195,7 @@ $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$. Trova autovalori, assi, quota del prim
 **A $45°$.** $\tfrac{5+4+2}2=5{,}5$, sotto il massimo $6$.
 :::
 
-::: esercizio Tre rette [medio]
+::: esercizio Componente principale e rette di regressione [medio]
 Con varianze $a=0{,}682$, $c=0{,}180$ e covarianza $b=0{,}289$ trova le pendenze delle due regressioni e della componente principale. Mostra che la terza sta sempre fra le altre due, se $b>0$.
 >>> soluzione
 **Le regressioni.** $\tfrac ba\approx 0{,}42$; quella di $x$ su $y$, disegnata nello stesso piano, ha pendenza $\tfrac cb\approx 0{,}62$.
@@ -205,7 +205,7 @@ Con varianze $a=0{,}682$, $c=0{,}180$ e covarianza $b=0{,}289$ trova le pendenze
 **Sempre in mezzo.** Dalla prima riga di $Su=\lambda u$: $a+bm=\lambda$ con $m$ la pendenza, dalla seconda $b+cm=\lambda m$. Quindi $m=\tfrac{b+cm}{a+bm}$, che è una media pesata di $\tfrac ba$ e $\tfrac cb$ con pesi $a$ e $bm$.
 :::
 
-::: esercizio Il piano migliore [avanzato]
+::: esercizio Ottimalità del sottospazio principale [avanzato]
 Mostra che fra tutte le coppie di direzioni perpendicolari $u,v$ quella con la somma di varianze più grande è data dai primi due autovettori, e che la somma vale $\lambda_1+\lambda_2$.
 >>> soluzione
 **I pesi.** Con $w_k=(u\cdot u_k)^2+(v\cdot u_k)^2$ la somma delle varianze è $\sum_k\lambda_kw_k$.
@@ -217,21 +217,21 @@ Mostra che fra tutte le coppie di direzioni perpendicolari $u,v$ quella con la s
 
 ## Hai capito? {#domande}
 
-::: domanda Una nuvola rotonda
+::: domanda Autovalori uguali
 La nuvola è perfettamente rotonda: gli autovalori sono uguali. Qual è la prima componente?
 (x) Qualunque direzione: le ombre sono tutte ugualmente sparse. | Quando due autovalori sono quasi uguali, gli assi sono incerti.
 ( ) L'asse orizzontale, per convenzione. | Un programma ne restituisce uno, e un altro ne darebbe uno diverso.
 ( ) Nessuna direzione ha varianza. | Tutte ne hanno, e la stessa.
 :::
 
-::: domanda Millimetri per una sola misura
+::: domanda Cambio di unità di una sola variabile
 Scrivi la larghezza dei petali in millimetri e lasci la lunghezza in centimetri. Che cosa succede all'asse?
 ( ) Si allunga e resta nella stessa direzione. | Si allunga in una direzione sola, quindi gira.
 ( ) Resta uguale: i fiori sono gli stessi. | Sono cambiati i numeri, e il metodo vede quelli.
 (x) Gira quasi del tutto verso la larghezza. | La sua varianza è diventata cento volte più grande.
 :::
 
-::: domanda Il segno dell'asse
+::: domanda Ambiguità di segno di un asse
 Il tuo programma dà l'asse $(0{,}91;\,0{,}42)$, quello di un collega $(-0{,}91;\,-0{,}42)$. Chi ha ragione?
 (x) Entrambi: è la stessa retta, percorsa nei due versi. | I punteggi cambiano segno tutti insieme.
 ( ) Nessuno: serve un terzo programma. | Il verso è una convenzione.

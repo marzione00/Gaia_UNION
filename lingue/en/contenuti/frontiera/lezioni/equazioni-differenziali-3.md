@@ -191,7 +191,7 @@ The constants $c_1$ and $c_2$ are found on the complete solution, when the parti
 
 ## Exercises {#esercizi}
 
-::: esercizio Separable equations [base]
+::: esercizio Separation of variables [base]
 Solve $y'=2xy$ with $y(0)=3$ and $y'=\tfrac xy$ with $y(0)=2$.
 >>> soluzione
 **The first.** $\ln|y|=x^2+C$: $y=3e^{x^2}$.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'anno dei pianeti ¦ The year of the planets
+::: problema Terza legge di Keplero ¦ Kepler's third law
 Di otto pianeti conosci la distanza dal Sole e la durata dell'anno. Il grafico è una curva che sale sempre più in fretta. I minimi quadrati, fin qui, hanno adattato rette. Serve un metodo nuovo per ogni curva?
 @ Of eight planets you know the distance from the Sun and the length of the year. The chart is a curve that rises faster and faster. Least squares, so far, have fitted lines. Do we need a new method for every curve?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Adding colours brings us ever closer to the desired shade. Adding columns brings us ever closer to the data seen, chance included, and may take us further from the future ones.
 
 # esperimento
-::: previsione Lo stesso numero di dati, più vicini ¦ The same number of data, closer together
+::: previsione Precisione della pendenza e ampiezza di $x$ ¦ Precision of the slope and range of $x$
 Si misurano dieci valori di $y$ con $x$ fra $0$ e $10$, poi altri dieci con $x$ fra $2{,}5$ e $7{,}5$. Il rumore è uguale. Che cosa succede all'errore standard della pendenza?
 @ Ten values of $y$ are measured with $x$ between $0$ and $10$, then another ten with $x$ between $2.5$ and $7.5$. The noise is the same. What happens to the standard error of the slope?
 ( ) Resta uguale, perché $n$ è lo stesso.
@@ -89,7 +89,7 @@ sarebbe vicino a $1$, con una legge nota che porta il nome di Fisher. Con una co
 @ would be close to $1$, with a known law that bears the name of Fisher. With a single column $F=t^2$.
 **Il prezzo di una colonna.** $R^2$ sale sempre, anche con una colonna di numeri a caso. L'$R^2$ corretto, $1-(1-R^2)\tfrac{n-1}{n-p}$, fa pagare ogni colonna e scende quando il guadagno è inferiore al caso.
 @ **The price of a column.** $R^2$ always rises, even with a column of random numbers. The adjusted $R^2$, $1-(1-R^2)\tfrac{n-1}{n-p}$, charges for every column and falls when the gain is less than chance.
-::: approfondimento L'elefante di von Neumann ¦ Von Neumann's elephant
+::: approfondimento Elefante di von Neumann ¦ Von Neumann's elephant
 Nel $1953$ il giovane Freeman Dyson andò a Chicago a mostrare a Enrico Fermi dei calcoli che riproducevano bene i suoi esperimenti. Fermi chiese quanti parametri liberi avesse usato. Quattro, rispose Dyson. Fermi ricordò una battuta dell'amico John von Neumann: con quattro parametri era capace di disegnare un elefante, e con cinque gli faceva muovere la proboscide. Il colloquio finì lì, e Dyson raccontò di essergli stato grato per tutta la vita, perché quella teoria era davvero sbagliata. Un accordo vale poco se il modello era libero di piegarsi in ogni direzione.
 @ In $1953$ the young Freeman Dyson went to Chicago to show Enrico Fermi some calculations that reproduced his experiments well. Fermi asked how many free parameters he had used. Four, answered Dyson. Fermi recalled a quip of his friend John von Neumann: with four parameters he was able to draw an elephant, and with five he made it move its trunk. The conversation ended there, and Dyson said he was grateful to him for the rest of his life, because that theory was indeed wrong. An agreement is worth little if the model was free to bend in every direction.
 :::
@@ -106,7 +106,7 @@ Sulla diagonale $DD^{\mathsf T}$ ha somme di quadrati: ogni varianza cresce o re
 @ **The triangle.** The residuals are perpendicular to all the columns, hence to $\hat y$ and to the column of ones. Therefore $\hat y-\bar y$ and $e$ are perpendicular, and Pythagoras' theorem holds. $\square$
 
 # esempi
-::: esempio La terza legge, dai dati ¦ The third law, from the data
+::: esempio Regressione in scala logaritmica ¦ Regression on a logarithmic scale
 Per gli otto pianeti si adatta $\ln T=b_0+b_1\ln d$, con la distanza in unità astronomiche e il periodo in anni. Il programma qui sotto dà $b_1=1{,}4998$ con errore $0{,}0001$. Che legge è?
 @ For the eight planets we fit $\ln T=b_0+b_1\ln d$, with the distance in astronomical units and the period in years. The program below gives $b_1=1.4998$ with error $0.0001$. Which law is it?
 **L'esponente.** $T\propto d^{1{,}5}$, cioè $T^2\propto d^3$: la terza legge di Keplero.
@@ -116,7 +116,7 @@ Per gli otto pianeti si adatta $\ln T=b_0+b_1\ln d$, con la distanza in unità a
 **La lettura.** Il modello lineare trova l'esponente senza che nessuno glielo suggerisca. Il motivo di quell'esponente è un altro discorso, e lo diede Newton.
 @ **The reading.** The linear model finds the exponent without anyone suggesting it. The reason for that exponent is another matter, and Newton gave it.
 :::
-::: esempio Un'onda con tre colonne ¦ A wave with three columns
+::: esempio Regressione armonica ¦ Harmonic regression
 Dodici temperature medie mensili seguono un'onda con periodo di dodici mesi. Con le colonne $1$, $\sin\tfrac{2\pi t}{12}$, $\cos\tfrac{2\pi t}{12}$ i minimi quadrati danno i coefficienti $13$, $-5$, $-8$. Quanto vale l'escursione, e in quale mese cade il minimo?
 @ Twelve mean monthly temperatures follow a wave with a period of twelve months. With the columns $1$, $\sin\tfrac{2\pi t}{12}$, $\cos\tfrac{2\pi t}{12}$ least squares give the coefficients $13$, $-5$, $-8$. What is the range, and in which month does the minimum fall?
 **L'ampiezza.** $\sqrt{5^2+8^2}\approx 9{,}4$ gradi: la temperatura va da circa $3{,}6$ a $22{,}4$.
@@ -126,7 +126,7 @@ Dodici temperature medie mensili seguono un'onda con periodo di dodici mesi. Con
 **La lettura.** Ampiezza e ritardo sono incogniti e compaiono dentro il coseno, un problema curvo. Scritti come somma di seno e coseno diventano due coefficienti lineari.
 @ **The reading.** Amplitude and delay are unknown and appear inside the cosine, a curved problem. Written as a sum of sine and cosine they become two linear coefficients.
 :::
-::: esempio Una colonna in più ¦ One more column
+::: esempio Aggiunta di una variabile e $R^2$ corretto ¦ Additional variable and adjusted $R^2$
 Con venti osservazioni e due spiegazioni $R^2=0{,}50$. Aggiungendo una terza colonna $R^2=0{,}505$. Conviene?
 @ With twenty observations and two explanations $R^2=0.50$. Adding a third column $R^2=0.505$. Is it worth it?
 **Prima.** $1-0{,}5\cdot\tfrac{19}{17}\approx 0{,}44$.
@@ -161,21 +161,21 @@ L'ultima riga prevede l'anno di Cerere, un corpo fuori dall'elenco: il valore os
 @ The last line predicts the year of Ceres, a body outside the list: the observed value is $4.60$. A successful prediction on a new case is worth more than any $R^2$.
 
 # errori
-::: errore Pensare che «lineare» voglia dire «retta» ¦ Thinking that “linear” means “line”
+::: errore Linearità nei coefficienti ¦ Linearity in the coefficients
 $y=b_0+b_1x+b_2x^2$ è lineare nei coefficienti ed è una parabola. $y=\tfrac{a\,x}{c+x}$ è fuori dalla famiglia: $c$ sta al denominatore, e il minimo va cercato per passi.
 @ $y=b_0+b_1x+b_2x^2$ is linear in the coefficients and is a parabola. $y=\tfrac{a\,x}{c+x}$ is outside the family: $c$ is in the denominator, and the minimum must be sought step by step.
 :::
-::: errore Scegliere il modello con R² più alto ¦ Choosing the model with the highest R²
+::: errore Scelta del modello con $R^2$ massimo ¦ Choice of the model with maximum $R^2$
 Vince sempre quello con più colonne. Il confronto si fa sull'$R^2$ corretto, sull'$F$ delle colonne aggiunte, o meglio su dati lasciati da parte.
 @ The one with more columns always wins. The comparison is made on the adjusted $R^2$, on the $F$ of the added columns, or better on data left aside.
 :::
-::: errore Dimenticare che il logaritmo cambia gli scarti ¦ Forgetting that the logarithm changes the deviations
+::: errore Errori relativi nella scala logaritmica ¦ Relative errors on the logarithmic scale
 Adattando $\ln y$ si rendono minimi gli errori relativi: il $10\%$ in più pesa uguale su $5$ e su $5000$. Se gli errori di misura sono assoluti, i dati piccoli finiscono per contare troppo.
 @ By fitting $\ln y$ we minimise the relative errors: $10\%$ more weighs the same on $5$ and on $5000$. If the measurement errors are absolute, the small data end up counting too much.
 :::
 
 # esercizi
-::: esercizio Lineare o no ¦ Linear or not [base]
+::: esercizio Riconoscimento di modelli lineari ¦ Recognition of linear models [base]
 Quali modelli si adattano con i minimi quadrati lineari, anche dopo una trasformazione? (a) $y=a+\tfrac bx$; (b) $y=a\,e^{bx}$; (c) $y=a+b\ln x$; (d) $y=a+e^{bx}$.
 @ Which models can be fitted with linear least squares, even after a transformation? (a) $y=a+\tfrac bx$; (b) $y=a\,e^{bx}$; (c) $y=a+b\ln x$; (d) $y=a+e^{bx}$.
 >>> soluzione
@@ -185,7 +185,7 @@ Quali modelli si adattano con i minimi quadrati lineari, anche dopo una trasform
 **Il quarto.** La somma impedisce al logaritmo di separare i due pezzi: resta fuori.
 @ **The fourth.** The sum prevents the logarithm from separating the two pieces: it stays outside.
 :::
-::: esercizio Una crescita ¦ A growth [base]
+::: esercizio Modello di crescita esponenziale ¦ Exponential growth model [base]
 Per una coltura di batteri $\ln y=2{,}0+0{,}10\,x$, con $x$ in ore. Di quanto cresce ogni ora, in percentuale? In quanto tempo raddoppia?
 @ For a culture of bacteria $\ln y=2.0+0.10\,x$, with $x$ in hours. By how much does it grow every hour, as a percentage? How long does it take to double?
 >>> soluzione
@@ -195,7 +195,7 @@ Per una coltura di batteri $\ln y=2{,}0+0{,}10\,x$, con $x$ in ore. Di quanto cr
 **Il raddoppio.** $\tfrac{\ln2}{0{,}10}\approx 6{,}9$ ore.
 @ **The doubling.** $\tfrac{\ln2}{0.10}\approx 6.9$ hours.
 :::
-::: esercizio Dal triangolo ai numeri ¦ From the triangle to the numbers [medio]
+::: esercizio Scomposizione delle somme dei quadrati ¦ Decomposition of the sums of squares [medio]
 Per i cinque punti $(1,2),(2,4),(3,5),(4,4),(5,5)$ la retta è $2{,}2+0{,}6x$. Verifica la relazione fra le tre somme di quadrati, calcola $R^2$, $F$ e confronta $F$ con $t^2$.
 @ For the five points $(1,2),(2,4),(3,5),(4,4),(5,5)$ the line is $2.2+0.6x$. Check the relation between the three sums of squares, calculate $R^2$, $F$ and compare $F$ with $t^2$.
 >>> soluzione
@@ -208,7 +208,7 @@ Per i cinque punti $(1,2),(2,4),(3,5),(4,4),(5,5)$ la retta è $2{,}2+0{,}6x$. V
 **Il confronto.** $t=\tfrac{0{,}6}{0{,}283}\approx 2{,}12$, e $2{,}12^2\approx 4{,}5$.
 @ **The comparison.** $t=\tfrac{0.6}{0.283}\approx 2.12$, and $2.12^2\approx 4.5$.
 :::
-::: esercizio Quattro prove per due effetti ¦ Four trials for two effects [medio]
+::: esercizio Disegno fattoriale con quattro prove ¦ Factorial design with four trials [medio]
 Un cuoco vuole stimare l'effetto di sale e forno con quattro prove. Codifica $-1$ e $1$ i due livelli. Schema A: $(-1,-1),(-1,1),(1,-1),(1,1)$. Schema B: due prove con tutto a $-1$, una con il solo sale a $1$, una con il solo forno a $1$. Trova la varianza dell'effetto del sale nei due schemi, con $c_{jj}=\tfrac38$ nel secondo.
 @ A cook wants to estimate the effect of salt and oven with four trials. Code the two levels $-1$ and $1$. Design A: $(-1,-1),(-1,1),(1,-1),(1,1)$. Design B: two trials with everything at $-1$, one with only the salt at $1$, one with only the oven at $1$. Find the variance of the effect of salt in the two designs, with $c_{jj}=\tfrac38$ in the second.
 >>> soluzione
@@ -221,7 +221,7 @@ Un cuoco vuole stimare l'effetto di sale e forno con quattro prove. Codifica $-1
 **La lettura.** Cambiare una cosa alla volta sembra più ordinato e spreca informazione. Nello schema A ogni prova lavora per entrambi gli effetti.
 @ **The reading.** Changing one thing at a time seems tidier and wastes information. In design A every trial works for both effects.
 :::
-::: esercizio Dati di qualità diversa ¦ Data of different quality [avanzato]
+::: esercizio Minimi quadrati pesati ¦ Weighted least squares [avanzato]
 Ogni $y_i$ è la media di $m_i$ misure, quindi ha varianza $\tfrac{\sigma^2}{m_i}$. Mostra che moltiplicando la riga $i$ di $X$ e di $y$ per $\sqrt{m_i}$ si torna alle ipotesi del teorema, e scrivi la somma che si rende minima.
 @ Every $y_i$ is the mean of $m_i$ measurements, so it has variance $\tfrac{\sigma^2}{m_i}$. Show that by multiplying row $i$ of $X$ and of $y$ by $\sqrt{m_i}$ we return to the hypotheses of the theorem, and write the sum that is minimised.
 >>> soluzione
@@ -236,7 +236,7 @@ Ogni $y_i$ è la media di $m_i$ misure, quindi ha varianza $\tfrac{\sigma^2}{m_i
 :::
 
 # domande
-::: domanda Una colonna di numeri a caso ¦ A column of random numbers
+::: domanda Variabile priva di relazione con $y$ ¦ Variable unrelated to $y$
 Aggiungi al modello una colonna di numeri estratti a sorte. Che cosa fanno $R^2$ e l'errore di previsione su dati nuovi?
 @ You add to the model a column of numbers drawn at random. What do $R^2$ and the prediction error on new data do?
 ( ) Restano uguali entrambi, perché la colonna è inutile. | Uguali lo sarebbero soltanto se il suo coefficiente fosse esattamente zero.
@@ -246,7 +246,7 @@ Aggiungi al modello una colonna di numeri estratti a sorte. Che cosa fanno $R^2$
 ( ) $R^2$ scende, l'errore sale. | $R^2$ non può scendere aggiungendo una colonna.
 @ $R^2$ falls, the error rises. | $R^2$ cannot fall when a column is added.
 :::
-::: domanda Le ipotesi del teorema ¦ The hypotheses of the theorem
+::: domanda Ipotesi del teorema di Gauss-Markov ¦ Hypotheses of the Gauss-Markov theorem
 Che cosa serve perché i minimi quadrati siano i migliori fra gli stimatori lineari centrati?
 @ What is needed for least squares to be the best among the linear centred estimators?
 ( ) Che gli scarti siano normali. | Serve per i test con pochi dati, e il teorema ne fa a meno.
@@ -256,7 +256,7 @@ Che cosa serve perché i minimi quadrati siano i migliori fra gli stimatori line
 ( ) Che le colonne siano perpendicolari. | È comodo, e basta che siano indipendenti.
 @ That the columns are perpendicular. | It is convenient, and it is enough that they are independent.
 :::
-::: domanda Un esponente ¦ An exponent
+::: domanda Interpretazione di un esponente ¦ Interpretation of an exponent
 Per gli animali si trova $\ln(\text{consumo})=b_0+0{,}75\,\ln(\text{massa})$. Se la massa si moltiplica per $16$, il consumo si moltiplica per
 @ For animals we find $\ln(\text{consumption})=b_0+0.75\,\ln(\text{mass})$. If the mass is multiplied by $16$, the consumption is multiplied by
 ( ) $16$ | Accadrebbe con esponente $1$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema "cafÃ©"
+::: problema Encoding read with the wrong convention
 A message arrives in which every "café" is written "cafÃ©". The letters without accents are fine, those with an accent have become two strange signs. Was the message damaged on the way? Can it be repaired?
 :::
 
@@ -29,7 +29,7 @@ The comparison with library cards has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Seven characters, how many bytes
+::: previsione Length of a text in bytes
 The text "caffè ☕" has seven characters, counting the space. How many bytes does it take in UTF-8, the encoding used by almost all the web?
 ( ) $7$, one per character.
 ( ) $14$, two per character.
@@ -85,7 +85,7 @@ $$\text{image}=m\cdot n\cdot3\ \text{bytes}\qquad\text{sound}=\frac{f\cdot b\cdo
 
 How often a sound must be measured to lose nothing, and how JPEG and MP3 reduce these numbers tenfold, is the subject of [Parseval's identity and sampling](unit:serie-di-potenze-e-di-fourier-4) and of [Lossless coding](unit:entropia-e-informazione-3).
 
-::: approfondimento A paper placemat
+::: approfondimento Origin of UTF-8
 At the beginning of the Nineties Unicode already existed, and the proposed way of writing it created problems: it used bytes that in Unix systems had a special meaning, such as zero and the slash. In September 1992 Ken Thompson and Rob Pike discussed it over dinner in a New Jersey diner. Thompson drew the scheme of the bytes on a paper placemat, and within a few days their whole operating system was using it. The decisive idea is that in long characters every byte has the first bit on: an old program, looking for a slash or a space, runs no risk of finding a false one inside an ideogram. A new convention succeeded because it respected the previous ones.
 :::
 
@@ -99,7 +99,7 @@ At the beginning of the Nineties Unicode already existed, and the proposed way o
 
 ## Worked examples {#esempi}
 
-::: esempio A photograph and a disc
+::: esempio Size of uncompressed images and sounds
 How much does a photograph of $4000\times3000$ pixels take without compression? And a disc of $74$ minutes, with two channels, $44\,100$ measurements per second and $16$ bits per measurement?
 
 **The photograph.** $12$ million pixels times three bytes: $36$ MB. The phone saves about four: the rest is the work of compression.
@@ -107,7 +107,7 @@ How much does a photograph of $4000\times3000$ pixels take without compression? 
 **The disc.** $44\,100\cdot16\cdot2=1\,411\,200$ bits per second. For $4440$ seconds, divided by eight: $783$ million bytes.
 :::
 
-::: esempio A number read backwards
+::: esempio Byte order
 A file contains the bytes `2A 01 00 00`. Which integer are they in the two orders?
 
 **Little-endian.** The first byte weighs least: $42+1\cdot256=298$.
@@ -152,21 +152,21 @@ The repair works because the error was reversible: we put the bytes back as they
 
 ## Common mistakes {#errori}
 
-::: errore Believing that length and bytes coincide
+::: errore Length confused with number of bytes
 Cutting a text at the hundredth byte may break a character in half. Counting the characters, counting the bytes and measuring the width on the screen are three different questions, and certain smileys are made of several code points joined together.
 :::
 
-::: errore Writing a file without declaring the convention
+::: errore Undeclared encoding
 A program that opens a text "with the encoding of the system" works on the computer of whoever wrote it and goes wrong on another. It pays to name UTF-8 at every opening, and to declare it in web pages.
 :::
 
-::: errore Adding detail by enlarging
+::: errore Detail expected from enlargement
 Doubling the pixels of a photograph already taken multiplies the bytes by four and leaves the same information. The same holds for a recording converted to more bits per measurement: the fine measurements were missing from the start.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Deciphering four bytes [base]
+::: esercizio Decoding of four bytes [base]
 Which text is `43 69 C3 B2`? Capital letters start from "A" $=65$, small ones from "a" $=97$; "ò" is `U+00F2`.
 >>> soluzione
 **The first two.** `43` $=67$, "C". `69` $=105$, "i".
@@ -174,7 +174,7 @@ Which text is `43 69 C3 B2`? Capital letters start from "A" $=65$, small ones fr
 **The last two.** $110\,00011$ and $10\,110010$: the useful digits are $00011\,110010=11110010_2=242=$ `F2`, "ò". The text is "Ciò", Italian for "that".
 :::
 
-::: esercizio A screen without compression [base]
+::: esercizio Size of a screen image [base]
 How many bytes are needed for a screen of $1920\times1080$ pixels? And for one second of video at $60$ images?
 >>> soluzione
 **One screen.** $1920\cdot1080\cdot3=6\,220\,800$ bytes, about $6.2$ MB.
@@ -182,7 +182,7 @@ How many bytes are needed for a screen of $1920\times1080$ pixels? And for one s
 **One second.** $60$ times as much: about $373$ MB. A two-hour film would exceed $2.6$ TB, and for this reason every video we see is compressed.
 :::
 
-::: esercizio The euro sign [medio]
+::: esercizio UTF-8 encoding of a symbol [medio]
 The symbol "€" is `U+20AC`. Write its bytes in UTF-8.
 >>> soluzione
 **The form.** `20AC` $=8364$, between $2048$ and $65\,535$: three bytes, sixteen useful digits.
@@ -192,7 +192,7 @@ The symbol "€" is `U+20AC`. Write its bytes in UTF-8.
 **The bytes.** $1110\,0010$, $10\,000010$, $10\,101100$: `E2 82 AC`.
 :::
 
-::: esercizio How many characters in a message [medio]
+::: esercizio Characters in a $140$-byte message [medio]
 A service accepts messages of $140$ bytes. How many characters fit if the text is in English without accents? And if it is in Greek, with letters all between `U+0370` and `U+03FF`? And if they are only smileys from `U+1F600` up?
 >>> soluzione
 **In English.** One byte each: $140$.
@@ -202,7 +202,7 @@ A service accepts messages of $140$ bytes. How many characters fit if the text i
 **Smileys.** `1F600` $=128\,512$, above $65\,535$: four bytes, $35$ smileys.
 :::
 
-::: esercizio The writing longer than necessary [avanzato]
+::: esercizio Overlong encodings and security [avanzato]
 The slash "/" is number $47$, that is $101111_2$. Write it in the two-byte form. The standard forbids this writing: what trouble would it create for a check that rejects file names containing a slash?
 >>> soluzione
 **The two bytes.** Eleven useful digits, $00000\,101111$: $110\,00000$ and $10\,101111$, that is `C0 AF`.
@@ -214,21 +214,21 @@ The slash "/" is number $47$, that is $101111_2$. Write it in the two-byte form.
 
 ## Did you get it? {#domande}
 
-::: domanda Two signs in place of one
+::: domanda Diagnosis of an encoding error
 In place of every accented letter two strange signs appear. What has happened?
 ( ) The font lacks accented letters. | In that case one small box per letter would be seen.
 ( ) The file was corrupted while being copied. | Damage would strike at random, letters without accents included.
 (x) A UTF-8 text is read as if every byte were a character. | The two bytes of the accented letter are shown separately.
 :::
 
-::: domanda A byte that begins with $10$
+::: domanda Continuation bytes in UTF-8
 Reading a UTF-8 text from an arbitrary point we find a byte that begins with $10$. What do we deduce?
 (x) We are in the middle of a character. | The bytes that continue always begin this way.
 ( ) It is a letter of the Latin alphabet. | Those have the first bit off.
 ( ) A two-byte character begins. | The beginning of a two-byte character is $110$.
 :::
 
-::: domanda Reducing an image
+::: domanda Size of a reduced image
 An uncompressed image is reduced to half its width and half its height. How do the bytes change?
 ( ) They become half. | It would happen reducing one side only.
 ( ) They stay the same, because the colours are the same. | The bytes per pixel stay three, and the pixels decrease.

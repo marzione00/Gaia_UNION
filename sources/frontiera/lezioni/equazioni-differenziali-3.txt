@@ -199,7 +199,7 @@ Le costanti $c_1$ e $c_2$ si trovano sulla soluzione completa, quando la partico
 :::
 
 # esercizi
-::: esercizio Equazioni a variabili separabili ¦ Separable equations [base]
+::: esercizio Separazione delle variabili ¦ Separation of variables [base]
 Risolvi $y'=2xy$ con $y(0)=3$ e $y'=\tfrac xy$ con $y(0)=2$.
 @ Solve $y'=2xy$ with $y(0)=3$ and $y'=\tfrac xy$ with $y(0)=2$.
 >>> soluzione

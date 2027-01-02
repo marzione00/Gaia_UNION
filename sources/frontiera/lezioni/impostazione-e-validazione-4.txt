@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Troppo bello ¦ Too good
+::: problema Risultato incompatibile con la difficoltà ¦ Result incompatible with the difficulty
 Un gruppo misura mille sostanze nel sangue di cinquanta persone, metà malate. Tiene le venti che distinguono meglio i due gruppi, poi giudica la regola con cinque parti a rotazione: indovina il $93\%$. In un altro ospedale la stessa regola indovina una volta su due. Dov'è l'errore?
 @ A group measures a thousand substances in the blood of fifty people, half of them ill. It keeps the twenty that best distinguish the two groups, then judges the rule with five parts in rotation: it gets $93\%$ right. In another hospital the same rule is right one time in two. Where is the mistake?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Whoever copies does so on purpose. Here usually nobody notices, and the first signal is a surprising result.
 
 # esperimento
-::: previsione Mille colonne di rumore ¦ A thousand columns of noise
+::: previsione Selezione delle variabili su tutti i dati ¦ Variable selection on all the data
 Nel laboratorio le mille colonne sono numeri a caso e le etichette sono tirate a sorte: nessuna regola può fare meglio di una moneta. Si tengono le venti colonne che separano meglio i due gruppi, poi si fanno cinque parti a rotazione. Quale quota di risposte giuste risulta?
 @ In the laboratory the thousand columns are random numbers and the labels are drawn by lot: no rule can do better than a coin. We keep the twenty columns that best separate the two groups, then hold five parts in rotation. What share of right answers results?
 ( ) Circa il $50\%$, perché le parti a rotazione smascherano il caso.
@@ -88,7 +88,7 @@ Se cambia la sola quota di casi positivi, da $\pi$ a $\pi'$, e la legge di $x$ d
 :::
 Negli altri due casi servono dati nuovi del posto nuovo. Vale la pena di metterne da parte alcuni fin dall'inizio, raccolti altrove o più tardi.
 @ In the other two cases we need new data from the new place. It is worth setting some aside from the start, collected elsewhere or later.
-::: approfondimento La macchina che leggeva l'ospedale ¦ The machine that read the hospital
+::: approfondimento Correlazione spuria con l'ospedale di origine ¦ Spurious correlation with the hospital of origin
 Nel $2018$ John Zech e altri addestrarono una rete neurale a riconoscere la polmonite in più di centocinquantamila radiografie del torace, raccolte in tre istituzioni americane. Dentro gli ospedali di provenienza andava bene, altrove peggio. Cercando perché, scoprirono che la rete sapeva dire quasi senza errori in quale ospedale era stata fatta la lastra, da dettagli estranei ai polmoni, come le targhette metalliche appoggiate dai tecnici. Dove la polmonite era più frequente, riconoscere l'ospedale aiutava a indovinare. Nessuna divisione dei dati di un solo gruppo di ospedali avrebbe rivelato il trucco.
 @ In $2018$ John Zech and others trained a neural network to recognise pneumonia in more than a hundred and fifty thousand chest X-rays, collected in three American institutions. Within the hospitals of origin it did well, elsewhere worse. Looking for the reason, they discovered that the network could say almost without error in which hospital the image had been taken, from details foreign to the lungs, such as the metal tokens placed by the technicians. Where pneumonia was more frequent, recognising the hospital helped to guess. No division of the data of a single group of hospitals would have revealed the trick.
 :::
@@ -100,7 +100,7 @@ Nel $2018$ John Zech e altri addestrarono una rete neurale a riconoscere la polm
 @ **Why an early choice deceives.** With labels independent of the columns, any rule built without the answers of part $j$ guesses them with probability $\tfrac12$ each. If instead the columns are chosen also with the answers of part $j$, the rule depends on those answers and the argument fails: we keep precisely the columns in which part $j$ agrees with the others. $\square$
 
 # esempi
-::: esempio Foto doppie ¦ Duplicate photos
+::: esempio Duplicati fra addestramento e prova ¦ Duplicates between training and test
 In una raccolta il $20\%$ delle foto d'esame compare anche fra quelle da cui si è imparato, e lì la macchina risponde sempre bene. L'errore misurato è il $12\%$. Quanto vale sulle foto davvero nuove?
 @ In a collection $20\%$ of the exam photos also appear among those learned from, and there the machine always answers well. The measured error is $12\%$. What is it on the truly new photos?
 **Il conto.** Sia $e$ l'errore sulle nuove. Allora $0{,}8\,e+0{,}2\cdot0=0{,}12$.
@@ -110,7 +110,7 @@ In una raccolta il $20\%$ delle foto d'esame compare anche fra quelle da cui si 
 **La lettura.** Un quarto in più di quanto dichiarato. Confrontando due macchine, i doppioni premiano quella che memorizza meglio.
 @ **The reading.** A quarter more than declared. When comparing two machines, duplicates reward the one that memorises better.
 :::
-::: esempio Dal laboratorio alla strada ¦ From the laboratory to the street
+::: esempio Cambio della frequenza delle classi ¦ Change of class frequency
 Una regola è stata imparata con metà casi positivi e metà negativi. Nella vita i positivi sono $1$ su $100$. Per un caso la regola dichiara $p=0{,}90$. Qual è la probabilità giusta?
 @ A rule was learned with half positive and half negative cases. In life the positives are $1$ in $100$. For one case the rule declares $p=0.90$. What is the right probability?
 **Le quote dichiarate.** $\tfrac{0{,}90}{0{,}10}=9$.
@@ -122,7 +122,7 @@ Una regola è stata imparata con metà casi positivi e metà negativi. Nella vit
 **La lettura.** La regola ordina ancora bene i casi, dal meno al più sospetto. I numeri che dichiara vanno tradotti.
 @ **The reading.** The rule still orders the cases well, from the least to the most suspicious. The numbers it declares must be translated.
 :::
-::: esempio Una colonna sospetta ¦ A suspicious column
+::: esempio Variabile successiva all'evento ¦ Variable recorded after the event
 Per prevedere chi disdirà un abbonamento, una regola indovina il $99\%$ e usa quasi soltanto la colonna «numero di telefonate all'ufficio disdette». Che cosa non va?
 @ To predict who will cancel a subscription, a rule gets $99\%$ right and uses almost only the column “number of calls to the cancellations office”. What is wrong?
 **Il tempo.** Le telefonate avvengono quando la decisione è già presa.
@@ -170,21 +170,21 @@ Le due righe usano lo stesso classificatore e gli stessi numeri a caso. Cambia s
 @ The two lines use the same classifier and the same random numbers. Only the moment when the ten columns are chosen changes.
 
 # errori
-::: errore Portare alla stessa scala prima di dividere ¦ Rescaling before dividing
+::: errore Standardizzazione prima della suddivisione ¦ Standardisation before the split
 Media e deviazione calcolate su tutti i dati contengono anche quelli d'esame. L'effetto di solito è piccolo, e l'abitudine è cattiva: con la scelta delle colonne lo stesso gesto rovina tutto.
 @ Mean and deviation calculated on all the data also contain the exam ones. The effect is usually small, and the habit is bad: with the choice of columns the same gesture ruins everything.
 :::
-::: errore Festeggiare un risultato strano ¦ Celebrating a strange result
+::: errore Risultato eccezionale accettato senza verifica ¦ Exceptional result accepted without checking
 Un problema difficile risolto al $99\%$ da un pomeriggio di lavoro contiene quasi sempre una fuga. Prima di pubblicarlo si cerca la colonna che sa troppo.
 @ A difficult problem solved at $99\%$ by an afternoon's work almost always contains a leak. Before publishing it we look for the column that knows too much.
 :::
-::: errore Fidarsi di una regola per sempre ¦ Trusting a rule forever
+::: errore Modello mai riesaminato ¦ Model never re-examined
 Prezzi, malattie e modi di scrivere cambiano. Una regola in uso va misurata di nuovo a intervalli regolari, su casi recenti con risposta nota.
 @ Prices, diseases and ways of writing change. A rule in use must be measured again at regular intervals, on recent cases with a known answer.
 :::
 
 # esercizi
-::: esercizio Prima o dopo ¦ Before or after [base]
+::: esercizio Disponibilità delle variabili al momento della previsione ¦ Availability of the variables at prediction time [base]
 Per prevedere, all'arrivo in pronto soccorso, chi verrà ricoverato, quali colonne puoi usare? (a) età; (b) ora d'arrivo; (c) letto assegnato; (d) temperatura misurata all'ingresso; (e) durata totale della visita.
 @ To predict, on arrival at the emergency room, who will be admitted, which columns can you use? (a) age; (b) time of arrival; (c) bed assigned; (d) temperature measured on entry; (e) total duration of the visit.
 >>> soluzione
@@ -194,7 +194,7 @@ Per prevedere, all'arrivo in pronto soccorso, chi verrà ricoverato, quali colon
 **Tradiscono** (c), che si assegna a chi è ricoverato, ed (e), che si conosce solo alla fine.
 @ **The ones that betray** are (c), assigned to those admitted, and (e), known only at the end.
 :::
-::: esercizio Venti sostanze per caso ¦ Twenty substances by chance [base]
+::: esercizio Variabili significative per caso ¦ Variables significant by chance [base]
 Su mille colonne di puro rumore fai mille prove al livello $5\%$. Quante risultano significative in media? Se una vera scoperta ce ne fosse, dieci colonne utili tutte individuate, quale quota delle significative sarebbe falsa?
 @ On a thousand columns of pure noise you make a thousand tests at level $5\%$. How many turn out significant on average? If there were a real discovery, ten useful columns all identified, what share of the significant ones would be false?
 >>> soluzione
@@ -204,7 +204,7 @@ Su mille colonne di puro rumore fai mille prove al livello $5\%$. Quante risulta
 **Con dieci utili.** Le false sono $0{,}05\cdot990\approx 49{,}5$ su $59{,}5$: circa l'$83\%$.
 @ **With ten useful ones.** The false ones are $0.05\cdot990\approx 49.5$ out of $59.5$: about $83\%$.
 :::
-::: esercizio Tradurre una probabilità ¦ Translating a probability [medio]
+::: esercizio Correzione di una probabilità per frequenze diverse ¦ Correction of a probability for different frequencies [medio]
 Una regola imparata con il $30\%$ di positivi dichiara $p=0{,}60$. Nel nuovo posto i positivi sono il $10\%$. Quanto vale la probabilità corretta?
 @ A rule learned with $30\%$ of positives declares $p=0.60$. In the new place the positives are $10\%$. What is the corrected probability?
 >>> soluzione
@@ -217,7 +217,7 @@ Una regola imparata con il $30\%$ di positivi dichiara $p=0{,}60$. Nel nuovo pos
 **La probabilità.** $\tfrac{0{,}389}{1{,}389}=0{,}28$.
 @ **The probability.** $\tfrac{0.389}{1.389}=0.28$.
 :::
-::: esercizio Dieci foto per animale ¦ Ten photos per animal [medio]
+::: esercizio Suddivisione per soggetto ¦ Splitting by subject [medio]
 Hai mille foto di cento cani, dieci per cane, e vuoi riconoscere la razza. Dividendo a caso in cinque parti, qual è la probabilità che un cane d'esame abbia almeno una foto fra quelle da cui si impara? Come dividi?
 @ You have a thousand photos of a hundred dogs, ten per dog, and want to recognise the breed. Dividing at random into five parts, what is the probability that an exam dog has at least one photo among those learned from? How do you divide?
 >>> soluzione
@@ -227,7 +227,7 @@ Hai mille foto di cento cani, dieci per cane, e vuoi riconoscere la razza. Divid
 **Per cane.** Venti cani per parte, con tutte le loro foto insieme, e le razze distribuite in modo simile.
 @ **By dog.** Twenty dogs per part, with all their photos together, and the breeds spread in a similar way.
 :::
-::: esercizio Quanto pesa ciascun caso ¦ How much each case weighs [avanzato]
+::: esercizio Pesi di importanza ¦ Importance weights [avanzato]
 Le $x$ d'uso hanno densità $q(x)$ al posto di $p(x)$, e il legame $P(y\mid x)$ è lo stesso. Mostra che il rischio nel mondo d'uso è la media, sui dati vecchi, delle perdite moltiplicate per $w(x)=\tfrac{q(x)}{p(x)}$. Quando questa correzione funziona male?
 @ The $x$ of use have density $q(x)$ in place of $p(x)$, and the link $P(y\mid x)$ is the same. Show that the risk in the world of use is the mean, over the old data, of the losses multiplied by $w(x)=\tfrac{q(x)}{p(x)}$. When does this correction work badly?
 >>> soluzione
@@ -242,7 +242,7 @@ Le $x$ d'uso hanno densità $q(x)$ al posto di $p(x)$, e il legame $P(y\mid x)$ 
 :::
 
 # domande
-::: domanda Il momento giusto ¦ The right moment
+::: domanda Posizione della selezione nella procedura ¦ Position of the selection in the procedure
 Vuoi tenere le dieci colonne più legate alla risposta e poi giudicare con parti a rotazione. Quando scegli le colonne?
 @ You want to keep the ten columns most linked to the answer and then judge with parts in rotation. When do you choose the columns?
 ( ) Una volta sola, all'inizio, su tutti i dati. | Le parti che giudicano avrebbero già aiutato a scegliere.
@@ -252,7 +252,7 @@ Vuoi tenere le dieci colonne più legate alla risposta e poi giudicare con parti
 (x) A ogni giro, senza la parte esclusa. | Le dieci colonne possono cambiare da un giro all'altro, ed è normale.
 @ At every round, without the part left out. | The ten columns may change from one round to the next, and that is normal.
 :::
-::: domanda Una regola che invecchia ¦ A rule that ages
+::: domanda Degrado di un modello nel tempo ¦ Degradation of a model over time
 Una regola contro la posta indesiderata funziona bene per un anno, poi peggiora. I dati erano divisi in modo impeccabile. Qual è la spiegazione più probabile?
 @ A rule against unwanted mail works well for a year, then gets worse. The data were divided impeccably. What is the most likely explanation?
 (x) Il legame fra parole e intenzioni è cambiato, anche perché chi scrive si adatta alla regola. | Serve imparare di nuovo, da messaggi recenti.
@@ -262,7 +262,7 @@ Una regola contro la posta indesiderata funziona bene per un anno, poi peggiora.
 ( ) La sorte della divisione iniziale. | Peserebbe dal primo giorno.
 @ The luck of the initial division. | It would weigh from the first day.
 :::
-::: domanda Probabilità spostate ¦ Shifted probabilities
+::: domanda Tipo di cambio di distribuzione ¦ Type of distribution shift
 La frequenza dei positivi scende da metà a un decimo, e il resto è uguale. Che cosa resta valido della vecchia regola?
 @ The frequency of the positives falls from one half to one tenth, and the rest is the same. What remains valid of the old rule?
 (x) L'ordine dei casi, dal meno al più probabile. | La correzione moltiplica tutte le quote per lo stesso numero, e l'ordine resta.

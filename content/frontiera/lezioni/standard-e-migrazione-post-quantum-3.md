@@ -115,7 +115,7 @@ Un albero alto $h$ serve $2^h$ firme, ha una chiave pubblica di una sola impront
 
 Le lettere `s` e `f` indicano la variante corta e quella veloce. Per l'uso quotidiano si sceglie ML-DSA. SLH-DSA è la riserva, e la scelta naturale per ciò che deve durare.
 
-::: approfondimento Un tovagliolo di Berkeley
+::: approfondimento Origine della firma di Lamport
 Lamport ha raccontato che verso il $1975$, in un caffè di Berkeley, Whitfield Diffie gli espose un problema aperto: trovare una firma digitale. Lamport rispose subito, scrivendo la soluzione su un tovagliolo. Diffie la giudicò poco pratica, perché ogni chiave serviva una volta sola e occupava molto. Era vero, e per trent'anni vinse RSA, più compatto. Oggi l'idea del tovagliolo è lo standard che si sceglie quando si vuole dormire tranquilli: il suo solo presupposto è che le impronte non si invertano, e senza quello crollerebbero comunque tutte le altre firme.
 :::
 
@@ -214,7 +214,7 @@ Dopo due firme il falsario conosce, per ogni catena, il punto più arretrato dei
 Un sistema con contatore viene salvato, firma altre dieci volte, si guasta e viene ripristinato dal salvataggio. Il contatore è tornato indietro, e le prossime dieci firme riuseranno chiavi già spese. Per questo lo standard vieta di esportare quelle chiavi dagli apparecchi che le custodiscono.
 :::
 
-::: errore Cifratura con una firma
+::: errore Firma usata per cifrare
 Una funzione d'impronta basta per firmare, e si conosce un argomento per cui da sola non basta a scambiare chiavi con chi non si è mai incontrato. Per quel compito serve una struttura in più, come i [reticoli](unit:crittografia-su-reticoli-4).
 :::
 
@@ -236,7 +236,7 @@ Quante firme offre un albero alto $10$? Di quanti byte allunga ogni firma, con i
 **Il secondo.** Oltre un miliardo di firme, $960$ byte. Il cammino cresce come il logaritmo; la costruzione cresce con il numero delle foglie.
 :::
 
-::: esercizio Riuso fatale [medio]
+::: esercizio Riuso di una chiave monouso [medio]
 In base $8$ Bruno firma con le stesse catene $6\,1\,4$ e $2\,5\,4$, controllo compreso. Quali punti conosce il falsario? Mostra che può firmare $2\,1\,4$.
 >>> soluzione
 **I controlli.** $6\,1\,4$ ha somma $10$, cioè $1\,2$. $2\,5\,4$ ha somma $5+2+3=10$, di nuovo $1\,2$.
@@ -266,7 +266,7 @@ Per evitare il contatore si sceglie la foglia a sorte fra $2^h$. Con $h=20$, qua
 
 ## Hai capito? {#domande}
 
-::: domanda Compito delle cifre di controllo
+::: domanda Funzione delle cifre di controllo
 Che cosa impediscono le cifre di controllo?
 (x) Di aumentare le cifre del messaggio calcolando impronte in avanti. | Aumentare una cifra ne abbassa una di controllo.
 ( ) Gli errori di trasmissione della firma. | Li rivela già la verifica.

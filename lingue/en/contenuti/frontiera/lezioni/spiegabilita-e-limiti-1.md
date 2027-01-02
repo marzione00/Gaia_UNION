@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The answer nobody can justify
+::: problema Justification of an automatic refusal
 A bank refuses you a loan. You ask why. The clerk looks at the screen: it says “risk 0.71”. The program that produced that number has three hundred trees, or three million weights, and none of its authors could say why precisely to you. What can you demand to know?
 :::
 
@@ -37,7 +37,7 @@ A forest of sixty trees recognises the grape variety of a wine from three chemic
 Each bar says by how much the share of right answers falls when that measurement is shuffled among the wines. Which counts most? Then add other measurements and watch the bars of the first ones.
 :::
 
-::: previsione Two twins arrive
+::: previsione Redundant variables and importance
 With three measurements, shuffling the flavanoids costs $22$ points. We train a new forest adding total phenols and absorbance, which say almost the same thing. How much does shuffling the flavanoids cost now?
 ( ) Still about $22$: the chemistry of the wine is the same.
 (x) Less than $5$.
@@ -87,7 +87,7 @@ An importance, an average curve, a sentence summarise millions of operations in 
 
 **Or a model that can be read.** A sum of a few terms, a shallow tree, a table of points explain themselves. On tabular data they often lose very little accuracy. For decisions that change someone's life they are the first thing to try.
 
-::: approfondimento The asthma that protects
+::: approfondimento Asthma and apparent pneumonia risk
 In the nineteen nineties some researchers trained models to estimate the risk of death in pneumonia. One, made of readable rules, had learned an absurd one: whoever has asthma is at **lower** risk. It was true in the data. In that hospital asthma patients with pneumonia went straight to intensive care, and so died less. Used to decide whom to send home, the rule would have killed. The neural networks, more accurate, had almost certainly learned the same thing, and nobody could see it: they were discarded.
 :::
 
@@ -105,7 +105,7 @@ The importance is $I_j=2\beta_j^2\sigma_j^2$. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio What should I change
+::: esempio Counterfactual explanation of a loan
 A bank uses $z=0.5r-1.2d+0.3a-1$, with monthly income $r$ in thousands, debt instalment $d$ in thousands, years of work $a$, and grants the loan if $z\ge0$. Someone with $r=2$, $d=0.9$, $a=2$ gets a no. Which single changes reverse it?
 
 **The score.** $1-1.08+0.6-1=-0.48$.
@@ -115,7 +115,7 @@ A bank uses $z=0.5r-1.2d+0.3a-1$, with monthly income $r$ in thousands, debt ins
 **The reading.** “With four hundred euros less in instalments we would have said yes” is an explanation that can be used. “The risk is 0.71” is not.
 :::
 
-::: esempio An importance with its doubt
+::: esempio Uncertainty of an importance
 Shuffling the colour twenty times, the mean fall is $19.8$ points with deviation $3.3$; for proline $18.7$ with deviation $3.4$. Can we say that colour counts more?
 
 **The error of the means.** $\tfrac{3.3}{\sqrt{20}}\approx 0.74$ and $\tfrac{3.4}{\sqrt{20}}\approx 0.76$; on the difference $\sqrt{0.74^2+0.76^2}\approx 1.06$.
@@ -125,7 +125,7 @@ Shuffling the colour twenty times, the mean fall is $19.8$ points with deviation
 **The reading.** And this doubt takes only the shuffling into account. The test wines are $60$, and another forest would give yet other bars.
 :::
 
-::: esempio Snow in place of the wolf
+::: esempio Spurious correlation with the background
 A classifier tells wolves from dogs with $95\%$ right answers. Covering the animal and leaving the background, the right ones stay at $90\%$. Covering the background they fall to $55\%$. What has it learned?
 
 **The falls.** Animal $5$ points, background $40$, with $50\%$ as a random guess.
@@ -163,21 +163,21 @@ Two models with almost the same error. The first two columns are twins: the sing
 
 ## Common mistakes {#errori}
 
-::: errore Reading an importance as a cause
+::: errore Importance interpreted as a cause
 The model uses the number of umbrellas sold to forecast rain, and the importance is very high. Banning umbrellas leaves the weather as it is. An importance speaks about the model: causes are sought with an experiment, or by reasoning on the graph.
 :::
 
-::: errore Removing the measurements with a low bar, all together
+::: errore Simultaneous removal of redundant variables
 Three twins all have a low bar. Eliminating them as a block deletes the information that counts most. We remove one at a time, and redo the sums every time.
 :::
 
-::: errore Being content with a convincing explanation
+::: errore Plausible but unverified explanation
 A fluent sentence produced by a writing model may be made up: it explains what sounds good, and the true calculation may have been another. An explanation is verified by changing what it says counts, and seeing whether the answer changes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the falls [base]
+::: esercizio Permutation importance of two measurements [base]
 A model guesses $180$ cases out of $200$. Shuffling measurement A it guesses $150$, B $178$, C $110$. What are the importances in points? The model distinguishes two equal classes: what can be said of C?
 >>> soluzione
 **In points.** From $90\%$ to $75\%$, $89\%$, $55\%$: importances $15$, $1$, $35$.
@@ -185,7 +185,7 @@ A model guesses $180$ cases out of $200$. Shuffling measurement A it guesses $15
 **C.** Without it, the model almost guesses at random: the other measurements are useful mostly together with C.
 :::
 
-::: esercizio The smallest change [base]
+::: esercizio Minimal counterfactual [base]
 With the score of the example, a person has $r=1.6$, $d=0.2$, $a=1$. Do they get a yes? Which single change in income is enough? And why may “having five more years of work” be a useless explanation?
 >>> soluzione
 **The score.** $0.8-0.24+0.3-1=-0.14$: no.
@@ -195,7 +195,7 @@ With the score of the example, a person has $r=1.6$, $d=0.2$, $a=1$. Do they get
 **The years** pass on their own, and nobody can hurry them: a good explanation points to what the person can really change.
 :::
 
-::: esercizio Three twins and more [medio]
+::: esercizio Importance of copies of the same variable [medio]
 A measurement with variance $1$ is copied $k$ times, and the model gives every copy the coefficient $\tfrac1k$ to answer $y=x$. Using $I_j=2\beta_j^2\sigma_j^2$, what are the importance of one copy, their sum, and that of the group? For $k=5$?
 >>> soluzione
 **In general.** One copy $\tfrac2{k^2}$, the sum $\tfrac2k$, the group $2$.
@@ -203,7 +203,7 @@ A measurement with variance $1$ is copied $k$ times, and the model gives every c
 **With $k=5$.** $0.08$, $0.4$ and $2$: the single bars are worth a twenty-fifth of the true one.
 :::
 
-::: esercizio Impossible cases [medio]
+::: esercizio Permutation and impossible cases [medio]
 A model uses height and weight. Shuffling the weight, a person $1.90$ metres tall gets the weight of a child, $25$ kilos. Why is this a problem for importance? What remedies do you see?
 >>> soluzione
 **The problem.** The model has never seen such cases, and answers at random there. The fall also measures its ignorance about impossible people.
@@ -211,7 +211,7 @@ A model uses height and weight. Shuffling the weight, a person $1.90$ metres tal
 **The remedies.** Swapping the weights only among people of similar height. Shuffling height and weight together. Or retraining without one of the two, and comparing: it costs more and answers another question, whether that measurement is **necessary**.
 :::
 
-::: esercizio A flat curve [avanzato]
+::: esercizio Partial dependence with interaction [avanzato]
 Let $f(x_1,x_2)=3x_1x_2+x_1$, with $x_2=\pm1$ equally likely, independent of $x_1$ which has mean $0$ and variance $1$. Find the average curve of $x_1$ and that of $x_2$. Then compute, with the squared error and $y=f$, the importance of both. What do the importances see that the curves hide?
 >>> soluzione
 **The curves.** For $x_1$: $v$. For $x_2$: $3v\,\mathbb E[x_1]+\mathbb E[x_1]=0$, flat.
@@ -223,21 +223,21 @@ Let $f(x_1,x_2)=3x_1x_2+x_1$, with $x_2=\pm1$ equally likely, independent of $x_
 
 ## Did you get it? {#domande}
 
-::: domanda On which cases
+::: domanda Importance on the test data
 Why is importance measured on cases never used for training?
 ( ) Because shuffling spoils the training data. | We shuffle a copy, and the original stays as it was.
 (x) Because on cases already seen even a useless measurement may look precious. | A model may have used it to remember the single cases.
 ( ) Because those used are too many. | They are often more numerous, and the reason is another.
 :::
 
-::: domanda A bar that is not there
+::: domanda Meaning of a zero importance
 A measurement has zero importance. Which conclusion is safe?
 ( ) It is independent of the result. | It may even be its cause, covered by a twin.
 ( ) It is useless for predicting the result. | Another measurement might say the same thing in its place.
 (x) This model, given the other measurements, does without it. | The sentence concerns the model and its companions in the table.
 :::
 
-::: domanda Who is being addressed
+::: domanda Explanation suited to the recipient
 A person who has been refused a loan asks why. Which answer is most useful to them?
 (x) “With an instalment four hundred euros lower the answer would have been yes”. | It concerns them, and points to what can be done.
 ( ) The list of the weights of the model. | Complete and faithful, and almost nobody could use it.

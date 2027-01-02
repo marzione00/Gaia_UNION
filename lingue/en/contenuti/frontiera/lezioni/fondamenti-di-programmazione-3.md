@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema What day it was
+::: problema Decomposition of a calendar problem
 We want a program that, given a date of birth, says which day of the week it was and prints the whole month, with the days in columns. Whoever starts writing soon gets lost: leap years, months of different lengths, the first day to be shifted to the right. After a hundred lines something is wrong, and the mistake can be anywhere. How do we face a problem too large to be held in one's head all at once?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione An exchange inside a function
+::: previsione Swapping parameters in a function
 The function `swap(x, y)` runs `t = x`, `x = y`, `y = t` and nothing else. With `a = 1`, `b = 2`, what are `a` and `b` worth after `swap(a, b)`?
 ( ) $2$ and $1$.
 (x) $1$ and $2$, as before.
@@ -76,7 +76,7 @@ It is the reason why it pays to hide the **how**. Whoever uses `days_in_month` m
 
 **Where to cut.** Three signs say that a piece of code wants to become a function: it can be given a name that says **what** it does; it appears twice; to explain it one would write a comment.
 
-::: approfondimento What to hide
+::: approfondimento Information hiding
 In $1972$ David Parnas took a small program, which produced an index of titles, and divided it in two ways. The first followed the order of the operations: read, rotate, sort, print. It was what anybody would have drawn on the blackboard. The second assigned to every piece a **decision** to be kept secret: how the lines are stored, how they are sorted. Then he imagined the likely changes. In the first way a different decision about memory forced almost all the pieces to be touched; in the second, only one. Since then the rule is this: list the decisions that could change, and shut one inside every piece. It is also how a network is made, where every layer ignores the work of the others.
 :::
 
@@ -88,7 +88,7 @@ In $1972$ David Parnas took a small program, which produced an index of titles, 
 
 ## Worked examples {#esempi}
 
-::: esempio The day of the week
+::: esempio Computation of the day of the week
 Give the counters of the calendar and find the day of $20$ July $1969$. $1$ January $1900$ was a Monday.
 
 **The pieces.** `leap(y)`; `days_in_month(m, y)`, which uses it; `days_since_1900(d, m, y)`, which adds the whole years, the whole months and the days; `weekday(d, m, y)`, the remainder divided by $7$.
@@ -98,7 +98,7 @@ Give the counters of the calendar and find the day of $20$ July $1969$. $1$ Janu
 **The months and the days.** From January to June $181$ days, plus $19$ of July already past: $25\,402=7\cdot3628+6$ in all. Six days after a Monday is **Sunday**: on that Sunday two men walked on the Moon.
 :::
 
-::: esempio A week of lost work
+::: esempio Binary search for an error among versions
 A program worked on Monday and today it is wrong. In between there are $300$ changes, each of them kept. How many tests are needed to find the guilty one?
 
 **The count.** $2^8=256<300\le512=2^9$: nine. One test every five minutes, three quarters of an hour.
@@ -150,21 +150,21 @@ February $2027$ starts on a Monday and has $28$ days: it fills a perfect rectang
 
 ## Common mistakes {#errori}
 
-::: errore A function that does two things
+::: errore Function with two responsibilities
 A function that calculates the average and prints it forces whoever only wanted the number to print. Calculating and showing are two tasks: two functions.
 :::
 
-::: errore Modifying what was received
+::: errore Modification of the received data
 A function that for convenience sorts the list received changes it also for the caller, perhaps a hundred lines away. Either we work on a copy, or the contract declares it.
 :::
 
-::: errore The global name
+::: errore Dependence on a global variable
 A function that reads an outside name, for example `discount`, gives different answers for equal arguments, and to test it one must rebuild the world. What is needed is passed as a parameter.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two almost equal versions [base]
+::: esercizio Rebinding and in-place modification [base]
 `f(v)` runs `v = v + [1]`; `g(v)` runs `v += [1]`, which lengthens the list in place. With `a = [0]`, what does `a` contain after `f(a)`? And after `g(a)`?
 >>> soluzione
 **The first.** `v + [1]` is a new list, and the assignment moves the arrow of `v`. `a` stays $[0]$.
@@ -172,7 +172,7 @@ A function that reads an outside name, for example `discount`, gives different a
 **The second.** The object itself gets longer: `a` becomes $[0,1]$. A difference of one sign, and two different contracts.
 :::
 
-::: esercizio Pure or impure [base]
+::: esercizio Pure functions and functions with effects [base]
 Which of these functions are pure: the area of a circle given the radius; the number of seconds since midnight; the list received, sorted in a copy; a random number; the printing of a line?
 >>> soluzione
 **Pure.** The area and the sorted copy: they depend on the arguments and leave everything as it was.
@@ -180,7 +180,7 @@ Which of these functions are pure: the area of a circle given the radius; the nu
 **Impure.** The seconds depend on the clock, the random number on a hidden state, the printing changes the world. They are useful: it pays to keep them at the edges, and pass their values to pure functions.
 :::
 
-::: esercizio Dividing a receipt [medio]
+::: esercizio Decomposition of a receipt computation [medio]
 A program reads a list of products with price and quantity, applies "three for the price of two" to the marked products, adds the tax and prints the receipt. Propose the functions, with what they receive and return. Which are tested without printing anything?
 >>> soluzione
 **The pieces.** `paid(quantity, on_offer)` says how many pieces are paid for: $q-\lfloor q/3\rfloor$ if on offer. `line_total(product)` multiplies by the price. `total(products)` adds. `with_tax(amount, rate)`. `lines(products)` prepares the texts. Finally one line prints.
@@ -190,7 +190,7 @@ A program reads a list of products with price and quantity, applies "three for t
 **A change.** If tomorrow the offer becomes "five for three" a single function is touched.
 :::
 
-::: esercizio How many roads to test [medio]
+::: esercizio Number of paths to test [medio]
 A single block contains ten independent `if` choices, one after the other. How many different roads go through it? If instead it is divided into ten functions with one choice each, how many tests are enough to walk every road of every function? What remains to be checked?
 >>> soluzione
 **All together.** Every choice doubles: $2^{10}=1024$ roads.
@@ -200,7 +200,7 @@ A single block contains ten independent `if` choices, one after the other. How m
 **What remains.** That the pieces talk to each other well: a few tests of the whole program, on the cases that go through several functions. The gain is there if the choices are really independent; if one depends on another the cut is in the wrong place.
 :::
 
-::: esercizio Halving even when the mistake comes and goes [avanzato]
+::: esercizio Correctness of the search with intermittent errors [avanzato]
 The versions are $0,\dots,n$; number $0$ is right, number $n$ is wrong. Between the two the mistake may have appeared, disappeared and appeared again several times. Prove that the search by halves still finds a right version followed by a wrong one. What on the other hand may it miss?
 >>> soluzione
 **The invariant.** "Version $a$ is right and version $b$ is wrong", with $a<b$. It holds at the beginning.
@@ -212,21 +212,21 @@ The versions are $0,\dots,n$; number $0$ is right, number $n$ is wrong. Between 
 
 ## Did you get it? {#domande}
 
-::: domanda What comes out of a function
+::: domanda Returned value in the absence of `return`
 A function calculates `r` and ends without `return`. Can the caller use `r`?
 (x) No: the name disappeared with the call. | To hand over a value `return` is needed.
 ( ) Yes, if the function has been called only once. | The number of calls makes no difference.
 ( ) Yes, by writing the same name. | That name lives in the space of the call, which has disappeared.
 :::
 
-::: domanda A list changed from afar
+::: domanda Sharing of a reference
 A list turns out to be modified, and no nearby line touches it. What is the first hypothesis?
 ( ) The memory is faulty. | It is the last hypothesis, after all the others.
 (x) Another name points to the same object, and somebody modified it from there. | It happens when the list is passed to a function that alters it.
 ( ) Lists rearrange themselves. | A list changes only when a line orders it.
 :::
 
-::: domanda The best piece
+::: domanda Criterion of a good decomposition
 Which description indicates a well-cut piece?
 ( ) "It reads the data, corrects them and then sends the mail." | Three tasks: they will change for different reasons.
 (x) "Given month and year, it returns how many days the month has." | One task, one input, one output: it is tested with a table.

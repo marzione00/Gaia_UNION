@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Ogni colonna è un fotone. Dall'alto: la cifra e la base scelte da Ada, la polarizzazione spedita, la base e la lettura di Bruno. Le colonne verdi sono quelle in cui le basi coincidono.
 @ Every column is a photon. From the top: the digit and the basis chosen by Ada, the polarisation sent, Bruno's basis and reading. The green columns are those in which the bases coincide.
-::: previsione Cifre diverse prima della telefonata ¦ Different digits before the phone call
+::: previsione Cifre discordi prima del confronto delle basi ¦ Differing digits before the comparison of bases
 Mille fotoni, linea perfetta, nessuno in ascolto. Prima di confrontare le basi, in quante posizioni la lettura di Bruno è diversa dalla cifra di Ada?
 @ A thousand photons, perfect line, nobody listening. Before comparing the bases, in how many positions does Bruno's reading differ from Ada's digit?
 ( ) Nessuna: la linea è perfetta.
@@ -106,7 +106,7 @@ Chi intercetta un fotone deve quindi indovinare. Se aspetta la telefonata per co
 @ So whoever intercepts a photon must guess. If they wait for the phone call to learn the basis, the photon has already had to reach Bruno; if they keep it, Bruno notices it is missing and that position falls.
 **La firma sulla telefonata.** La linea pubblica può essere ascoltata da tutti, purché nessuno la **modifichi**. Un intruso che tagliasse la fibra e il telefono potrebbe recitare la parte di Bruno con Ada e quella di Ada con Bruno. Occorre un controllo di autenticità, e per quello una piccola chiave condivisa in anticipo. Una parte di ogni chiave nuova serve ad autenticare la telefonata seguente: il protocollo **allunga** un segreto, e per cominciare ne vuole uno breve.
 @ **The signature on the phone call.** The public line can be heard by everybody, provided nobody **alters** it. An intruder who cut both the fibre and the telephone could play Bruno's part with Ada and Ada's with Bruno. An authenticity check is needed, and for that a small key shared in advance. Part of every new key is used to authenticate the next phone call: the protocol **lengthens** a secret, and to begin it wants a short one.
-::: approfondimento Trentadue centimetri ¦ Thirty-two centimetres
+::: approfondimento Prima realizzazione sperimentale, 1989 ¦ First experimental realisation, 1989
 L'idea fu presentata a un convegno a Bangalore e per anni quasi nessuno la prese sul serio. Nell'autunno del $1989$ Bennett, Brassard e alcuni studenti costruirono il primo apparecchio: i fotoni attraversavano trentadue centimetri d'aria. Brassard raccontò più tardi che gli alimentatori emettevano un ronzio diverso secondo la polarizzazione preparata: la trasmissione era inviolabile, a patto che la spia fosse sorda. La battuta contiene una lezione seria. Le dimostrazioni riguardano gli stati, e gli apparecchi hanno altre voci.
 @ The idea was presented at a conference in Bangalore and for years almost nobody took it seriously. In the autumn of $1989$ Bennett, Brassard and some students built the first device: the photons crossed thirty-two centimetres of air. Brassard later recounted that the power supplies hummed differently according to the polarisation being prepared: the transmission was inviolable, as long as the spy was deaf. The joke contains a serious lesson. Proofs concern states, and devices have other voices.
 :::
@@ -120,7 +120,7 @@ L'idea fu presentata a un convegno a Bangalore e per anni quasi nessuno la prese
 @ **The basis is invisible.** In the $0,1$ basis $\ket\pm\!\bra\pm=\tfrac12\begin{pmatrix}1&\pm1\\\pm1&1\end{pmatrix}$. The average of the two matrices cancels the off-diagonal terms and leaves $\tfrac12I$, like the average of $\ket0\!\bra0$ and $\ket1\!\bra1$. $\square$
 
 # esempi
-::: esempio Otto fotoni ¦ Eight photons
+::: esempio Scambio di otto fotoni ¦ Exchange of eight photons
 Ada sceglie le cifre $0\,1\,1\,0\,1\,0\,0\,1$ e le basi $+\times\times++\times+\times$. Bruno misura con $+\,+\times\times+\times\times\,\times$. Qual è la chiave vagliata?
 @ Ada chooses the digits $0\,1\,1\,0\,1\,0\,0\,1$ and the bases $+\times\times++\times+\times$. Bruno measures with $+\,+\times\times+\times\times\,\times$. What is the sifted key?
 **Le posizioni.** Le basi coincidono nella prima, terza, quinta, sesta e ottava.
@@ -183,7 +183,7 @@ Quattro lettere sono trentadue bit. Con le sedici cifre spese nel controllo serv
 I fotoni portano cifre tirate a sorte, e nessuno sa in anticipo quali diventeranno la chiave. Il messaggio viaggia dopo, cifrato, su una linea qualunque. Se un intruso disturba lo scambio si butta una sequenza casuale, e nessun segreto è andato perso.
 @ The photons carry digits drawn by lot, and nobody knows in advance which will become the key. The message travels afterwards, encrypted, on any line. If an intruder disturbs the exchange a random sequence is thrown away, and no secret has been lost.
 :::
-::: errore Basi annunciate troppo presto ¦ Bases announced too early
+::: errore Annuncio prematuro delle basi ¦ Premature announcement of the bases
 Se Ada annuncia le basi prima che Bruno abbia misurato, chi sta sulla linea misura in quella giusta, legge ogni cifra e rispedisce un fotone identico. Nessun errore lo tradisce. L'ordine dei passi è la sicurezza.
 @ If Ada announces the bases before Bruno has measured, whoever is on the line measures in the right one, reads every digit and sends on an identical photon. No error gives them away. The order of the steps is the security.
 :::
@@ -223,7 +223,7 @@ Ada cifra due messaggi con la stessa chiave: $c_1=m_1\oplus k$ e $c_2=m_2\oplus 
 **La parola nota.** Sommando $m_1$ si legge $m_2$ per intero, e da $c_1$ si ricava $k$. Negli anni quaranta alcune chiavi sovietiche furono stampate due volte, e una parte di quei messaggi fu letta per questa via.
 @ **The known word.** Adding $m_1$ one reads $m_2$ in full, and from $c_1$ one obtains $k$. In the nineteen-forties some Soviet keys were printed twice, and part of those messages was read in this way.
 :::
-::: esercizio Cifre al secondo ¦ Digits per second [medio]
+::: esercizio Velocità di generazione della chiave ¦ Key generation rate [medio]
 Una sorgente emette $10^8$ fotoni al secondo, ne arriva e se ne rivela l'$1\%$, e un quarto delle posizioni tenute va nel controllo. Quante cifre di chiave si ottengono al secondo? Bastano per una telefonata da $10$ chilobit al secondo? E per un film da $5$ megabit al secondo?
 @ A source emits $10^8$ photons per second, $1\%$ of them arrive and are detected, and a quarter of the kept positions goes into the check. How many digits of key are obtained per second? Are they enough for a phone call at $10$ kilobits per second? And for a film at $5$ megabits per second?
 >>> soluzione
@@ -248,7 +248,7 @@ Ada e Bruno scelgono la base $+$ con probabilità $0{,}9$. Quale quota delle pos
 :::
 
 # domande
-::: domanda Contenuto della telefonata ¦ Content of the phone call
+::: domanda Contenuto della comunicazione pubblica ¦ Content of the public communication
 Ada e Bruno annunciano in pubblico tutte le basi. Perché chi ascolta non conosce la chiave?
 @ Ada and Bruno announce all the bases in public. Why does a listener not know the key?
 (x) La base dice quale domanda fare al fotone, e il fotone è già stato misurato da Bruno. | La risposta è rimasta fra Ada e Bruno.
@@ -268,7 +268,7 @@ Ada spedisce la cifra $0$ nella base $\times$. Bruno misura nella base $+$ e leg
 ( ) Che la base era giusta. | La lettura $0$ esce con entrambe le basi.
 @ That the basis was right. | The reading $0$ comes out with both bases.
 :::
-::: domanda Telefonata senza controllo di autenticità ¦ Phone call without an authenticity check
+::: domanda Canale pubblico non autenticato ¦ Unauthenticated public channel
 Un intruso controlla sia la fibra sia la linea pubblica, e può modificarle entrambe. Che cosa può fare?
 @ An intruder controls both the fibre and the public line, and can alter both. What can he do?
 ( ) Copiare i fotoni e rispedirli intatti. | La copia è vietata comunque.

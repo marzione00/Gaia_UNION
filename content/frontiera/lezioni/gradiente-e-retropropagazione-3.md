@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un passo ogni ora
+::: problema Costo del gradiente su tutti i dati
 Hai un milione di fotografie. Il gradiente dell'errore è una media su tutte: per calcolarlo la rete deve guardarle una per una, e ci mette un'ora. Poi fai **un** passo di discesa. Ne servono decine di migliaia. Che cosa cambieresti?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Aggiungere la memoria
+::: previsione Effetto dell'inerzia in una valle stretta
 In una valle $64$ volte più ripida di lato che lungo il fondo, con passo $0{,}02$, servono $223$ passi semplici perché l'altezza scenda sotto un millesimo e ci resti. Con lo stesso passo e un'inerzia che conserva l'$80\%$ della velocità, quanti ne servono?
 ( ) Circa $180$: si risparmia un quinto.
 (x) Meno di $50$.
@@ -86,7 +86,7 @@ Con $\kappa=64$ i due fattori sono $\tfrac{63}{65}\approx 0{,}969$ e $\tfrac79\a
 
 **Quando fermarsi.** Si segue l'errore su dati tenuti da parte. Finché scende si continua; quando risale, mentre quello sui dati visti scende ancora, la rete ha cominciato a ricordare a memoria. Un freno che accorcia i pesi a ogni passo ritarda quel momento.
 
-::: approfondimento Imparare da stime sbagliate
+::: approfondimento Robbins, Monro e l'approssimazione stocastica
 Nel $1951$ Herbert Robbins e Sutton Monro dimostrarono che si può trovare lo zero di una funzione conoscendone soltanto misure disturbate, purché i passi si accorcino né troppo né troppo poco: la loro somma deve essere infinita, quella dei loro quadrati finita. Come $\tfrac1k$, per esempio. L'inerzia è del $1964$, di Boris Poljak, che pensava proprio a una palla pesante. Adam è del $2014$, di Diederik Kingma e Jimmy Ba. Tre idee nate in tre epoche, e ogni addestramento di oggi le usa insieme.
 :::
 
@@ -102,7 +102,7 @@ Nel $1951$ Herbert Robbins e Sutton Monro dimostrarono che si può trovare lo ze
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto è affidabile un lotto
+::: esempio Errore standard del gradiente di un lotto
 Una componente del gradiente vero vale $0{,}5$. Fra un esempio e l'altro varia con deviazione $5$. Con lotti di $100$ e di $400$, con quale probabilità la stima ha il segno giusto?
 
 **Gli errori standard.** $\tfrac5{\sqrt{100}}=0{,}5$ e $\tfrac5{\sqrt{400}}=0{,}25$.
@@ -112,7 +112,7 @@ Una componente del gradiente vero vale $0{,}5$. Fra un esempio e l'altro varia c
 **La lettura.** Quattro volte il lavoro per dimezzare l'errore. Quattro passi con lotti piccoli costano lo stesso, e di solito portano più avanti.
 :::
 
-::: esempio Due passi con la memoria
+::: esempio Due passi con inerzia
 Il peso parte da $1$, il gradiente vale $2$ in entrambi i passi, $\eta=0{,}1$ e $\beta=0{,}9$. Dove si arriva? E senza memoria?
 
 **La velocità.** $v=2$, poi $0{,}9\cdot2+2=3{,}8$.
@@ -122,7 +122,7 @@ Il peso parte da $1$, il gradiente vale $2$ in entrambi i passi, $\eta=0{,}1$ e 
 **La lettura.** Se il gradiente resta uguale la velocità tende a $\tfrac2{1-0{,}9}=20$: il passo diventa dieci volte più lungo.
 :::
 
-::: esempio Il primo passo di Adam
+::: esempio Primo aggiornamento di Adam
 Due pesi hanno gradienti $100$ e $0{,}001$. Quanto si spostano al primo passo, con $\eta=0{,}01$?
 
 **Le medie corrette.** Al passo $1$ si ha $\hat m=g$ e $\hat q=g^2$, quindi il rapporto è $\tfrac{g}{|g|}=1$ per entrambi.
@@ -167,21 +167,21 @@ Ogni riga ha letto diecimila esempi. Con il lotto intero si fanno dieci passi e 
 
 ## Gli errori tipici {#errori}
 
-::: errore Dare la colpa alla rete quando il passo è sbagliato
+::: errore Passo eccessivo attribuito alla rete
 Una perdita che cresce o diventa infinita chiede un passo più corto. Una che scende lentissima ne chiede uno più lungo. Prima di cambiare la forma della rete si prova il passo, a salti di tre o dieci volte.
 :::
 
-::: errore Lotti tutti uguali fra loro
+::: errore Lotti non mescolati
 Se i dati sono ordinati per classe, un lotto contiene solo gatti e il seguente solo cani: la stima del gradiente è distorta a ogni passo. Prima di ogni giro si rimescolano gli esempi.
 :::
 
-::: errore Guardare soltanto la perdita sui dati visti
+::: errore Controllo limitato alla perdita di addestramento
 Quella scende quasi sempre. Il momento in cui conviene fermarsi si vede sull'altra curva, quella dei dati tenuti da parte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare i passi [base]
+::: esercizio Numero di passi per epoca [base]
 Hai $50\,000$ esempi e lotti di $128$. Quanti passi fa un giro, contando anche l'ultimo lotto incompleto? Quanti ne fanno dieci giri?
 >>> soluzione
 **Un giro.** $\tfrac{50\,000}{128}=390{,}625$: sono $390$ lotti pieni e uno di $80$ esempi, $391$ passi.
@@ -189,7 +189,7 @@ Hai $50\,000$ esempi e lotti di $128$. Quanti passi fa un giro, contando anche l
 **Dieci giri**: $3910$ passi.
 :::
 
-::: esercizio Il passo più lungo [base]
+::: esercizio Passo massimo stabile [base]
 $f(x,y)=\tfrac12(x^2+25y^2)$. Quale passo semplice fa esplodere la discesa? Qual è il migliore, e quale fattore dà?
 >>> soluzione
 **Il limite.** $\tfrac2{25}=0{,}08$.
@@ -197,7 +197,7 @@ $f(x,y)=\tfrac12(x^2+25y^2)$. Quale passo semplice fa esplodere la discesa? Qual
 **Il migliore.** $\tfrac2{1+25}\approx 0{,}077$, con fattore $\tfrac{24}{26}\approx 0{,}923$.
 :::
 
-::: esercizio Con l'inerzia migliore [medio]
+::: esercizio Parametri ottimali dell'inerzia [medio]
 Per la valle dell'esercizio precedente trova $\beta$ e il fattore dell'inerzia migliore. Quanti passi servono, circa, per ridurre la distanza di mille volte con i due metodi?
 >>> soluzione
 **Il fattore.** $\sqrt\kappa=5$, quindi $\tfrac{5-1}{5+1}=\tfrac23$, e $\beta=\tfrac49\approx 0{,}44$.
@@ -205,7 +205,7 @@ Per la valle dell'esercizio precedente trova $\beta$ e il fattore dell'inerzia m
 **I passi.** $\tfrac{\ln1000}{-\ln(24/26)}\approx 86$ contro $\tfrac{\ln1000}{-\ln(2/3)}\approx 17$.
 :::
 
-::: esercizio Spinte uguali e spinte alterne [medio]
+::: esercizio Velocità limite con inerzia [medio]
 Con memoria $\beta$, a quale velocità si arriva se il gradiente vale sempre $g$? E se alterna $g$, $-g$, $g$, $-g$? Calcola i due valori con $\beta=0{,}9$ e interpretali nella valle.
 >>> soluzione
 **Sempre uguale.** $v=\beta v+g$ dà $v=\tfrac g{1-\beta}=10g$.
@@ -215,7 +215,7 @@ Con memoria $\beta$, a quale velocità si arriva se il gradiente vale sempre $g$
 **Nella valle.** Lungo il fondo si va dieci volte più in fretta; fra le pareti gli urti si dimezzano.
 :::
 
-::: esercizio Quanto è larga la nuvola [avanzato]
+::: esercizio Dispersione stazionaria attorno al minimo [avanzato]
 Nella valle con curvature $1$ e $64$ il gradiente ha un disturbo di deviazione $2$ per componente. Con passo semplice $0{,}02$, quanto vale a regime l'altezza media $\tfrac12(x^2+64y^2)$? Che cosa succede dimezzando il passo?
 >>> soluzione
 **Le varianze.** $V=\tfrac{\eta s^2}{\lambda(2-\eta\lambda)}$: per $\lambda=1$ si ha $\tfrac{0{,}08}{1{,}98}\approx 0{,}0404$; per $\lambda=64$ si ha $\tfrac{0{,}08}{64\cdot0{,}72}\approx 0{,}00174$.
@@ -227,21 +227,21 @@ Nella valle con curvature $1$ e $64$ il gradiente ha un disturbo di deviazione $
 
 ## Hai capito? {#domande}
 
-::: domanda Lotti più grandi
+::: domanda Dimensione del lotto e passo
 Passi da lotti di $32$ a lotti di $128$ esempi. Che cosa succede all'errore di stima del gradiente?
 ( ) Sparisce, perché $128$ sono tanti. | Resta finché il lotto è più piccolo dei dati.
 (x) Si dimezza. | Quattro volte gli esempi, radice di quattro volte meno errore.
 ( ) Diventa un quarto. | Un quarto diventa la varianza; l'errore tipico ne è la radice.
 :::
 
-::: domanda La perdita esplode
+::: domanda Diagnosi di una perdita divergente
 Dopo pochi passi la perdita diventa enorme. Qual è la prima cosa da provare?
 ( ) Aspettare: il disturbo dei lotti si calmerà. | Un passo oltre il limite amplifica gli errori a ogni giro.
 ( ) Aggiungere strati. | La rete più grande avrebbe lo stesso problema di passo.
 (x) Accorciare il passo. | Se supera due diviso la curvatura massima, ogni rimbalzo è più alto del precedente.
 :::
 
-::: domanda Che cosa fa la memoria
+::: domanda Condizioni favorevoli all'inerzia
 In quale situazione l'inerzia porta il vantaggio più grande?
 ( ) Quando la valle è rotonda. | Lì il passo semplice va già dritto al minimo.
 ( ) Quando il gradiente è nullo. | Se il gradiente resta nullo la velocità si spegne da sola.

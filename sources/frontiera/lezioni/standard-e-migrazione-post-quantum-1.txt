@@ -116,7 +116,7 @@ Il quadrato è una buona notizia: la parte finale della migrazione riguarda poch
 = | ⟦Unione Europea¦European Union⟧ | 2035 | ⟦tutto il resto, per quanto possibile¦everything else, as far as feasible⟧ |
 Le date del NIST sono del $30$ dicembre $2026$, e ne anticipano altre fissate appena due mesi prima. Verificare firme vecchie e aprire dati già protetti resta permesso. Questi calendari cambiano: prima di usarli conviene controllare l'originale.
 @ The NIST dates are from $30$ December $2026$, and bring forward others fixed only two months earlier. Verifying old signatures and opening data already protected stays allowed. These calendars change: before using them it is best to check the original.
-::: approfondimento Una sostituzione lunga vent'anni ¦ A replacement twenty years long
+::: approfondimento Durata storica della sostituzione di un algoritmo ¦ Historical duration of an algorithm replacement
 Cambiare un algoritmo sembra questione di un aggiornamento. L'esperienza dice altro. La funzione d'impronta MD5 fu dichiarata debole nel $1996$, rotta nel $2004$, e nel $2012$ il programma spia Flame ne sfruttò un residuo, dimenticato nei certificati di un servizio, per fingersi un aggiornamento legittimo. SHA-1, rotta sulla carta nel $2005$, fu abbandonata dai programmi di navigazione nel $2017$. Gli algoritmi vivono nei distributori di biglietti, nei passaporti, nelle centraline, nei contratti firmati. Il ritardo viene da lì.
 @ Changing an algorithm seems a matter of one update. Experience says otherwise. The hash function MD5 was declared weak in $1996$, broken in $2004$, and in $2012$ the spy program Flame exploited a remnant of it, forgotten in the certificates of a service, to pass itself off as a legitimate update. SHA-1, broken on paper in $2005$, was abandoned by browsers in $2017$. Algorithms live in ticket machines, in passports, in control units, in signed contracts. The delay comes from there.
 :::
@@ -197,7 +197,7 @@ L'ordine delle righe è lo stesso in ogni colonna. La data della macchina cambia
 @ The order of the rows is the same in every column. The date of the machine changes the numbers, and leaves the list of things to do first intact.
 
 # errori
-::: errore Attesa della macchina ¦ Waiting for the machine
+::: errore Rinvio della migrazione ¦ Postponement of the migration
 «Cambieremo quando la macchina sarà vicina.» Con $s$ e $m$ di anni, il momento utile è già passato quando i giornali ne parlano. E chi possiede la prima macchina potrebbe tacere.
 @ "We will change when the machine is near." With $s$ and $m$ of several years, the useful moment has already passed when the newspapers talk about it. And whoever owns the first machine might keep silent.
 :::

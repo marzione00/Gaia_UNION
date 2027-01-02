@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Fifty euros that vanish
+::: problema Lost update
 There are $100$ euros in the account. At the same instant a deposit of $50$ arrives and a payment of $30$ leaves. Every operation reads the balance, does the sum, writes the new balance. At the end there are $70$ euros in the account instead of $120$. Neither operation made a mistake in its calculation. Where have the other fifty gone?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which interleavings are harmless
+::: previsione Interleavings equivalent to a serial execution
 The first transaction moves $50$ from account $x$ to account $y$. The second adds $10$ to $x$. The events are: the first reads and writes $x$, the second reads $x$, the first reads and writes $y$, the second writes $x$. Is the result worth an execution in a row?
 ( ) No, because they are mixed.
 (x) Yes, as if the first had gone entirely before the second.
@@ -76,7 +76,7 @@ Draw a node per transaction and an arrow $T_i\to T_j$ when an action of $T_i$ pr
 
 **How it is obtained.** A classic method uses locks. To read a datum a shared lock is asked for, to write it an exclusive one. The **two-phase** rule says: after giving back a lock no others are asked for. This is enough to exclude cycles. It can happen however that two transactions wait for each other: the system notices and rolls one back, which tries again. Another method, very widespread, keeps several **versions** of every row: whoever reads sees a photograph taken at the beginning, and whoever writes can go on.
 
-::: approfondimento A prize for operations nobody sees
+::: approfondimento Jim Gray and transactions
 In the Seventies Jim Gray, at IBM, asked himself what it meant **exactly** that a database works even when everything around goes wrong. With his colleagues he defined the transaction, the two-phase rule, the isolation levels, and showed with real programs that the price was bearable. Whoever withdraws money from a cash machine relies on those ideas. He received the Turing award in 1998. The debate has continued: when the data are in different cities, guaranteeing isolation costs at least a round trip, and for years many systems preferred to give it up in exchange for speed. Some have come back, after discovering how difficult it is to write a correct program without it.
 :::
 
@@ -90,7 +90,7 @@ In the Seventies Jim Gray, at IBM, asked himself what it meant **exactly** that 
 
 ## Worked examples {#esempi}
 
-::: esempio A transfer all or nothing
+::: esempio Atomic bank transfer
 $80$ euros are moved from Ada, who has $100$, to Bruno. Then we try to move another $80$. The account cannot go below zero.
 
 **The first time.** The two changes are in one transaction, which is committed.
@@ -129,7 +129,7 @@ Bruno | 180
 
 The second answer, read inside the transaction, shows the half-way state: Bruno already has the money and so does Ada. Nobody else would see it. After the rollback the balances are those of before.
 
-::: esempio Three transactions in court
+::: esempio Precedence graph
 $r_1(x)\;r_2(y)\;w_2(x)\;r_3(x)\;w_1(z)\;w_3(y)$. Is the interleaving lawful? In what order?
 
 **The conflicts on $x$.** $r_1$ before $w_2$: $1\to2$. $w_2$ before $r_3$: $2\to3$. $r_1$ and $r_3$ are two reads.
@@ -180,21 +180,21 @@ Of the seventy ways of mixing two transactions that touch the same two accounts,
 
 ## Common mistakes {#errori}
 
-::: errore Reading, thinking, writing outside a transaction
+::: errore Read and write outside a transaction
 The program reads the balance, shows it to a person, and a minute later writes the corrected value. In between anything may have happened. We write `SET balance = balance - 30`, which reads and writes together, or we check at the moment of writing that the value read is still the same.
 :::
 
-::: errore Keeping a transaction open while waiting
+::: errore Transaction open during a wait
 A transaction that waits for an answer from the network or from a user holds its locks, and behind it the queue forms. Prepare everything first, open, write, close.
 :::
 
-::: errore Believing that isolation is always complete
+::: errore Full isolation assumed
 To go faster many systems use, if nobody says otherwise, a more permissive level: for example they guarantee only that committed data are read. An update can still be lost. The level is chosen, and it must be chosen knowing what is at risk.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding the conflicts [base]
+::: esercizio Conflicts in an interleaving [base]
 In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ list the conflicts and say whether the interleaving is lawful. And in $r_1(x)\;w_2(x)\;w_2(y)\;r_1(y)$?
 >>> soluzione
 **The first.** On $x$: $1\to2$. On $y$: $1\to2$. No cycle: it is worth $1$ then $2$.
@@ -202,7 +202,7 @@ In $r_1(x)\;w_2(x)\;r_1(y)\;w_2(y)$ list the conflicts and say whether the inter
 **The second.** On $x$: $1\to2$. On $y$: $2\to1$. A cycle: transaction $1$ has seen half of the world before and half after.
 :::
 
-::: esercizio Which property is missing [base]
+::: esercizio Recognition of the violated property [base]
 For each trouble say which of the four properties is violated: after a blackout a confirmed order has disappeared; a total was calculated while a transfer was halfway; a booking took the seat without recording the payment; a grade off the scale got in.
 >>> soluzione
 **The first two.** The vanished order violates durability, the half-way total isolation.
@@ -210,7 +210,7 @@ For each trouble say which of the four properties is violated: after a blackout 
 **The others.** The incomplete booking violates atomicity, the grade off the scale consistency.
 :::
 
-::: esercizio Two locks [medio]
+::: esercizio Deadlock between two transactions [medio]
 The first transaction moves money from $x$ to $y$, the second from $y$ to $x$, both with two-phase locks. Describe an interleaving in which they block. Propose a rule that makes it impossible, and explain why it works.
 >>> soluzione
 **The deadlock.** The first takes $x$, the second takes $y$. The first asks for $y$ and waits; the second asks for $x$ and waits. For ever, if nobody steps in.
@@ -220,7 +220,7 @@ The first transaction moves money from $x$ to $y$, the second from $y$ to $x$, b
 **Why.** In a circle of waits each waits for a lock with a number larger than those it has. Along the circle the numbers would always grow and return to the starting point, impossible.
 :::
 
-::: esercizio The journal before the data [medio]
+::: esercizio Write-ahead log [medio]
 A database writes every change on a journal **before** touching the tables, and on commit writes "committed" and forces the journal to disk. On switching on again what is done with the committed transactions, and with the half-finished ones? Why is it enough to force the journal, without waiting for the tables?
 >>> soluzione
 **Committed.** All their changes are redone: some may still have been in memory.
@@ -230,7 +230,7 @@ A database writes every change on a journal **before** touching the tables, and 
 **Why it is enough.** The journal contains everything needed to rebuild the tables. And it is written **in order**, much faster than many scattered pages. One forced write can serve a hundred transactions together.
 :::
 
-::: esercizio Two doctors on call [avanzato]
+::: esercizio Write skew anomaly [avanzato]
 A hospital always wants at least one doctor on call. Ada and Bruno are, and ask at the same time to go off duty. Every transaction looks at an initial **photograph**, sees two doctors, concludes that it can be done, and removes its own name. They write different rows, hence the system with versions accepts both. Draw the graph of the conflicts, explain why the result is wrong, and propose a remedy.
 >>> soluzione
 **The actions.** Let $a$ and $b$ be the two rows. $T_1$ reads $a$ and $b$, writes $a$. $T_2$ reads $a$ and $b$, writes $b$. The reads see the initial values.
@@ -242,21 +242,21 @@ A hospital always wants at least one doctor on call. Ada and Bruno are, and ask 
 
 ## Did you get it? {#domande}
 
-::: domanda What isolation promises
+::: domanda Guarantee of isolation
 Two transactions start together, with full isolation. Which result is guaranteed?
 (x) That of one of the two orders in a row, without knowing which. | If the order matters, the program must decide it.
 ( ) The average of the two possible results. | One of the two happens in full.
 ( ) That of the first followed by the second. | It could also be the opposite order.
 :::
 
-::: domanda Two reads
+::: domanda Commutativity of two reads
 Why can two reads of the same datum be exchanged?
 (x) Because neither changes it, and each finds the same value. | A conflict requires at least one write.
 ( ) Because they happen in different transactions. | Two writes can be in different transactions too.
 ( ) Because reads are faster. | The effect counts, whatever the duration.
 :::
 
-::: domanda A rollback
+::: domanda Rollback of a transaction
 A transaction has modified three rows and at the fourth meets an error. What does whoever reads after `ROLLBACK` see?
 (x) The rows as they were before it began. | All or nothing.
 ( ) The modified rows, marked as provisional. | The undone changes disappear.

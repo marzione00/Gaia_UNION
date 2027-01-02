@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Finding without searching
+::: problema Locating a block in the cache
 A cache contains $768$ blocks taken here and there from a memory of billions of bytes. The processor asks for address $68$. Is the block that contains it there or not? And if it is, in which of the $768$ places? The answer must arrive in a nanosecond, for every read, four billion times per second.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two addresses that drive each other out
+::: previsione Conflict between two addresses
 A cache has four places of $16$ bytes, numbered from $0$ to $3$; block number $k$ goes to place $k\bmod4$. A program reads alternately addresses $0$, $64$, $0$, $64$, $0$, $64$. How many reads hit?
 ( ) $4$, all except the first two.
 ( ) $3$
@@ -81,7 +81,7 @@ Telling them apart serves to choose the remedy: larger blocks or reads in advanc
 
 **Writing.** When a datum in the cache is modified, the original becomes old. Almost all caches postpone: they mark the block as **modified** and take it back to memory only when it leaves. A thousand writes to the same block thus cost a single journey.
 
-::: approfondimento Two copies that must agree
+::: approfondimento Cache coherence
 A processor of today contains several computing cores, each with its own L1. If two of them hold a copy of the same block and one writes, the other has an old value in hand. A protocol prevents it. Before writing, a core announces the block to the others, which throw away their copy; at the next read they will have to ask for it again. Correctness is guaranteed, and the price is hidden. If two parallel programs modify two **different** variables that happen to live in the same $64$-byte block, the block bounces from one core to the other at every write, and adding cores slows everything down. The remedy is bizarre and simple: leaving some empty room between the two variables.
 :::
 
@@ -97,7 +97,7 @@ It seems obvious, and for other rules it is false: with "the oldest leaves" a la
 
 ## Worked examples {#esempi}
 
-::: esempio Ten reads
+::: esempio Ten reads in a direct-mapped cache
 A cache with four sets, one way, blocks of $16$ bytes. We read $0,4,8,12,16,64,0,68,4,128$. What happens?
 
 **The blocks.** The numbers are $0,0,0,0,1,4,0,4,0,8$, and the sets $0,0,0,0,1,0,0,0,0,0$.
@@ -109,7 +109,7 @@ A cache with four sets, one way, blocks of $16$ bytes. We read $0,4,8,12,16,64,0
 **The balance.** Three hits, seven misses: four first visits and three contentions. With two sets of two ways the contentions disappear, and the hits are six.
 :::
 
-::: esempio The unlucky step
+::: esempio Memory stride and conflicts
 The table of the previous lesson has rows of $4096$ numbers of $4$ bytes. Going down by columns in an L1 with $64$ sets, $12$ ways and $64$-byte blocks, how many sets are used?
 
 **The step.** Between one row and the next there are $16\,384$ bytes, that is $256$ blocks. $256$ is a multiple of $64$: all the blocks of the column fall in the **same** set.
@@ -163,21 +163,21 @@ The four numbers are, in order: hits, first visit, lack of space, contended plac
 
 ## Common mistakes {#errori}
 
-::: errore Choosing the set with the first bits
+::: errore Set chosen by the most significant bits
 If the set were given by the leftmost bits, a whole array would fall in a single set, because neighbouring addresses have the same first bits. With the middle bits neighbouring blocks are spread over different sets.
 :::
 
-::: errore Giving all misses the same cure
+::: errore Single remedy for every kind of miss
 Doubling the cache leaves the first visits intact, and doubling the ways is useless when space is lacking. Before changing anything the three kinds are counted, with a simulator or with the processor's counters.
 :::
 
-::: errore Using powers of two out of habit
+::: errore Power-of-two dimensions
 Tables $1024$ or $4096$ elements wide seem natural, and are precisely those that send every column to the same set. If columns matter, a slightly different width can change the times tenfold.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Dividing an address [base]
+::: esercizio Decomposition of an address [base]
 With $8$-bit addresses, blocks of $16$ bytes and four sets, find tag, set and place for $108$ and for $44$. Can they be in the cache together, with one way?
 >>> soluzione
 **The first.** $108=01\,10\,1100$: tag $1$, set $2$, place $12$.
@@ -187,7 +187,7 @@ With $8$-bit addresses, blocks of $16$ bytes and four sets, find tag, set and pl
 **Together.** Same set, different tags: with a single way they drive each other out.
 :::
 
-::: esercizio The measures of a cache [base]
+::: esercizio Parameters of a cache [base]
 A $32$ KiB cache has blocks of $64$ bytes and $8$ ways. How many blocks does it contain? How many sets does it have? With $48$-bit addresses, how many bits does the tag have?
 >>> soluzione
 **The blocks.** $32\,768/64=512$.
@@ -197,7 +197,7 @@ A $32$ KiB cache has blocks of $64$ bytes and $8$ ways. How many blocks does it 
 **The tag.** $48-6-6=36$ bits.
 :::
 
-::: esercizio More ways, more misses [medio]
+::: esercizio Associativity and number of misses [medio]
 We read $12,44,13,108,40,15$, with blocks of $16$ bytes and four places in all. Follow the accesses with four sets of one way, then with two sets of two ways and the LRU rule. Which of the two misses less?
 >>> soluzione
 **The blocks.** $0,2,0,6,2,0$.
@@ -207,7 +207,7 @@ We read $12,44,13,108,40,15$, with blocks of $16$ bytes and four places in all. 
 **Two sets.** They are all even, hence in set $0$. $0$ and $2$ enter; $0$ hits; $6$ sends out $2$; $2$ sends out $0$; $0$ misses. Five misses. More freedom usually helps, and here it does not.
 :::
 
-::: esercizio Three overlapping arrays [medio]
+::: esercizio Conflicts between three arrays [medio]
 The loop `c[i] = a[i] + b[i]` works on three arrays of $8$-byte numbers, each at the start of a block and at a distance of exactly $32$ KiB from the previous one. The cache has $32$ KiB, blocks of $64$ bytes, and two ways. How many misses are there for every eight elements? And with four ways?
 >>> soluzione
 **The set.** $32$ KiB is a multiple of $S\cdot B=16$ KiB: `a[i]`, `b[i]`, `c[i]` fall in the same set.
@@ -217,7 +217,7 @@ The loop `c[i] = a[i] + b[i]` works on three arrays of $8$-byte numbers, each at
 **Four ways.** The three blocks live together: three misses every eight elements, one per array.
 :::
 
-::: esercizio Measuring a cache from outside [avanzato]
+::: esercizio Estimate of the parameters from access times [avanzato]
 A program reads many times in a circle $n$ addresses $d$ bytes apart and measures the mean time. With which experiment is the size of a block discovered? And the number of ways, knowing that the cache has $S\cdot B\le4096$? Explain why they work.
 >>> soluzione
 **The block.** Read an area much larger than the cache, with step $d=8,16,32,\dots$ As long as $d<B$ several reads fall in the same block and the fraction of misses is $d/B$: the time grows with $d$. When $d\ge B$ every read misses and the time stops growing: the knee is at $d=B$.
@@ -229,21 +229,21 @@ A program reads many times in a circle $n$ addresses $d$ bytes apart and measure
 
 ## Did you get it? {#domande}
 
-::: domanda What the tag is for
+::: domanda Function of the tag
 In a set the place is occupied. What does the tag say?
 (x) Which of the many blocks that can be there is present. | Together with the set number it identifies the block.
 ( ) Whether the block has been modified. | Another bit says so, kept alongside.
 ( ) Which byte of the block is needed. | The last bits of the address say so.
 :::
 
-::: domanda A wrong cure
+::: domanda Associativity and compulsory misses
 In a program almost all the misses are first visits. We move to a cache four times larger. What changes?
 ( ) The misses become a quarter. | It happens when the reason is space.
 (x) Almost nothing. | A block never seen misses in any cache.
 ( ) The misses increase, because there are more sets. | The extra sets leave the first visits as they are.
 :::
 
-::: domanda Where a block goes
+::: domanda Set of a block
 A cache has $128$ sets. Which one does block number $1000$ go to?
 ( ) $7$ | It is the quotient, that is the tag.
 ( ) $1000$ | The sets are numbered from $0$ to $127$.

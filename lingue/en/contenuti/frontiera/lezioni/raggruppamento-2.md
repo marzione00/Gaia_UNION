@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The chicken and the egg
+::: problema Mutual dependence of centres and assignments
 If you knew the centres, assigning the points would be easy: each to the nearest. If you knew the groups, finding the centres would be easy: it is enough to take the means. Both are missing, and the possible divisions are too many to try. Where do we begin?
 :::
 
@@ -27,7 +27,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two hundred starts
+::: previsione Dependence on the starting point
 Three well-separated groups, seventy-eight points. We start from three points drawn at random, two hundred times. How many times do we reach the right division?
 ( ) Always: the groups are obvious.
 (x) A hundred and eighty times.
@@ -81,7 +81,7 @@ The algorithm is called **EM**, from *expectation* and *maximisation*. At every 
 | groups | of the same width | wide and narrow, large and small |
 | measure of success | inertia | likelihood |
 
-::: approfondimento The crabs of Naples
+::: approfondimento Weldon, Pearson and the Naples crabs
 In $1892$ the zoologist Walter Weldon measured a thousand crabs from the bay of Naples. One of the proportions had a lopsided histogram, and Weldon wondered whether they were two mixed races. Karl Pearson answered in $1894$ by separating two bells: he had to solve by hand an equation of the ninth degree. The algorithm of the means was written by Stuart Lloyd at Bell Labs in $1957$, to reduce a telephone signal to a few levels, and published only twenty-five years later. That of the bells received a name and a proof in $1977$, from Arthur Dempster, Nan Laird and Donald Rubin.
 :::
 
@@ -97,7 +97,7 @@ with equality when $\tfrac{\pi_kN_k}{q_k}$ is the same for all $k$, that is for 
 
 ## Worked examples {#esempi}
 
-::: esempio One round at a time
+::: esempio Execution of Lloyd's algorithm
 Data $1,2,3,10,11$, starting centres $1$ and $2$. Follow the algorithm and the inertia.
 
 **First round.** Groups $\{1\}$ and $\{2,3,10,11\}$, inertia $0+0+1+64+81=146$. Centres $1$ and $6.5$: inertia $65$.
@@ -107,7 +107,7 @@ Data $1,2,3,10,11$, starting centres $1$ and $2$. Follow the algorithm and the i
 **The reading.** $146$, $65$, $37.5$, $2.5$: it falls at every move, and at the third round nobody moves.
 :::
 
-::: esempio Standing still in the wrong place
+::: esempio Local minimum
 Data $0,1,10,11,20,21$ and three centres at $0$, $1$, $15.5$. Does the algorithm move?
 
 **The groups.** $\{0\}$, $\{1\}$, $\{10,11,20,21\}$, with mean $15.5$. Everything is already in place: inertia $2(5.5^2+4.5^2)=101$.
@@ -117,7 +117,7 @@ Data $0,1,10,11,20,21$ and three centres at $0$, $1$, $15.5$. Does the algorithm
 **The reading.** To get there a centre would have to cross the gap, and every small step would make things worse.
 :::
 
-::: esempio A hundred petals without a name
+::: esempio Mixture of two normals on the petals
 From the widths of a hundred mixed petals the mixture finds two bells: share $50.2\%$, mean $1.327$, width $0.196$; share $49.8\%$, mean $2.028$, width $0.271$. What do the labels, kept hidden, say?
 
 **The truth.** Fifty *versicolor* with mean $1.326$ and deviation $0.196$; fifty *virginica* with $2.026$ and $0.272$.
@@ -162,21 +162,21 @@ The likelihood rises at every round, quickly at first and then very slowly. It i
 
 ## Common mistakes {#errori}
 
-::: errore Starting only once
+::: errore Single initialisation
 A result that stands still looks final. Without other starts there is no clue that a better one exists. Many programs do ten on their own: it must be checked.
 :::
 
-::: errore Letting a bell close on a single point
+::: errore Degeneracy of a component
 If a bell ends up on a single datum, by narrowing it makes the likelihood as large as we like. We impose a minimum width, or discard that start.
 :::
 
-::: errore Reading the membership as certainty about the group
+::: errore Membership read as certainty
 $q=0.99$ means: if the groups are these two, the datum almost certainly comes from the first. That there are just two groups remains an assumption of the model.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two rounds by hand [base]
+::: esercizio Two iterations on five data [base]
 Data $2,4,6,20,24$, starting centres $2$ and $4$. Follow the algorithm to the end.
 >>> soluzione
 **First round.** $\{2\}$ and $\{4,6,20,24\}$: centres $2$ and $13.5$.
@@ -184,7 +184,7 @@ Data $2,4,6,20,24$, starting centres $2$ and $4$. Follow the algorithm to the en
 **Second round.** The $4$ and the $6$ are nearer to the first: centres $4$ and $22$. **Third round.** No change; inertia $8+8=16$.
 :::
 
-::: esercizio Whom it belongs to [base]
+::: esercizio Membership probability [base]
 Two bells of width $1$ and equal weight, with means $0$ and $4$. Find the membership in the first of $x=1$, $x=2$, $x=3$.
 >>> soluzione
 **At one.** The ratio between the heights is $e^{-\frac12}/e^{-\frac92}=e^4\approx 54.6$: membership $\tfrac{54.6}{55.6}\approx 0.982$.
@@ -192,7 +192,7 @@ Two bells of width $1$ and equal weight, with means $0$ and $4$. Find the member
 **The others.** At $2$, halfway, $0.5$. At $3$, by symmetry, $0.018$.
 :::
 
-::: esercizio The moving step [medio]
+::: esercizio Update step of the means [medio]
 Data $0$, $2$, $4$ with memberships in the first bell $1$, $\tfrac12$, $0$. Find the new weights, means and variances of the two bells.
 >>> soluzione
 **The first.** Sum of the shares $1.5$: weight $\tfrac12$, mean $\tfrac{0+1}{1.5}\approx 0.667$, variance $\tfrac{0.444+0.889}{1.5}\approx 0.889$.
@@ -200,7 +200,7 @@ Data $0$, $2$, $4$ with memberships in the first bell $1$, $\tfrac12$, $0$. Find
 **The second**, by symmetry: weight $\tfrac12$, mean $3.333$, variance $0.889$.
 :::
 
-::: esercizio Sowing far apart [medio]
+::: esercizio $k$-means++ initialisation [medio]
 Points $0$, $1$, $10$, $11$. The first centre is $0$. With sowing proportional to the squared distance, what is the probability that the second is $10$ or $11$? And choosing at random among the other three?
 >>> soluzione
 **The squares.** $1$, $100$, $121$: probability $\tfrac{221}{222}\approx 99.5\%$.
@@ -208,7 +208,7 @@ Points $0$, $1$, $10$, $11$. The first centre is $0$. With sowing proportional t
 **At random.** $\tfrac23$. With many groups the difference grows, because many lucky choices in a row are needed.
 :::
 
-::: esercizio From the bells to the means [avanzato]
+::: esercizio $k$-means as the limit of the mixture [avanzato]
 Two bells have weights $\pi_1,\pi_2$ and the same width $s$. Write the membership of $x$ in the first as a logistic function, and show that for $s\to0$ it becomes $1$ if $x$ is nearer to $\mu_1$. What role do the weights have, in the limit?
 >>> soluzione
 **The logistic.** $q=\sigma(z)$ with $z=\ln\tfrac{\pi_1}{\pi_2}+\tfrac{(x-\mu_2)^2-(x-\mu_1)^2}{2s^2}$.
@@ -220,21 +220,21 @@ Two bells have weights $\pi_1,\pi_2$ and the same width $s$. Write the membershi
 
 ## Did you get it? {#domande}
 
-::: domanda An inertia that rises
+::: domanda Increase of the inertia and correctness
 Your program prints the inertia after every move: $120$, $95$, $97$, $90$. What do you think?
 ( ) It is fine: in the end it fell. | Every single move has a guarantee, and one has violated it.
 ( ) The method is escaping from a local minimum. | The two moves never leave local minima.
 (x) There is an error in the program. | Neither of the two moves can raise the inertia. It is a free check.
 :::
 
-::: domanda Two starts, two results
+::: domanda Different solutions with similar inertia
 Two starts give inertias $100$ and $103$ with very different groups. What do you conclude?
 ( ) That the method has a programming fault. | Stopping at different minima is part of its nature.
 ( ) That the one with $100$ is the truth. | It is the best for the inertia, by a whisker.
 (x) That the data do not pin the groups down well. | Two almost equivalent and different answers are a warning about the structure.
 :::
 
-::: domanda Groups of different width
+::: domanda Clusters of different width
 A large wide group stands next to a small narrow one. Which method tells them apart better?
 ( ) Neither: we need to know the names. | The petals show the opposite.
 (x) The mixture of bells. | Every bell has its own width and its own weight.

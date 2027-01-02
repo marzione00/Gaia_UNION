@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The smallest language
+::: problema Minimal language of functions alone
 Take a programming language and start removing things. Away with loops, which are made with [recursive functions](unit:ricorsione-1). Away with lists, away with true and false values, away even with numbers. A single thing remains: **functions** that receive a function and return another. With this alone, can we still compute $2+1$? And everything else?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 We write $\lambda x.\,t$ for the function that receives $x$ and returns $t$, and $f\;a$ for the function $f$ applied to $a$. $\text{TRUE}=\lambda a.\lambda b.\,a$ chooses the first, $\text{FALSE}=\lambda a.\lambda b.\,b$ the second.
 
-::: previsione A negation
+::: previsione Negation as a term
 $\text{NOT}=\lambda p.\;p\;\text{FALSE}\;\text{TRUE}$. What does $\text{NOT}\;\text{TRUE}$ become?
 (x) FALSE.
 ( ) TRUE.
@@ -88,7 +88,7 @@ $$\text{SUCC}=\lambda n\,f\,x.\,f\,(n\,f\,x),\qquad\text{PLUS}=\lambda m\,n\,f\,
 
 **Why it computes everything.** To imitate a Turing machine four ingredients are needed. The state and the symbols are choices among a few possibilities, like TRUE and FALSE. The tape is a pair: the part to the left of the head and the part to the right, each made of pairs inside pairs. The table is a cascade of "if". The fourth ingredient is repeating as long as needed, without knowing how many times, and it is given by a surprising term that we shall meet in the [next lesson](unit:lambda-calcolo-tipi-e-correttezza-2).
 
-::: approfondimento From 1936 to spreadsheets
+::: approfondimento Alonzo Church and functional programming
 Alonzo Church invented the lambda calculus in Princeton in the nineteen-thirties, to give logic a foundation, and in $1936$ he used it to show that some questions have no algorithm, a few months before Turing. Turing then proved that the two definitions of "computable" coincide. At the end of the nineteen-fifties John McCarthy took its notation for the language Lisp. Today nameless functions are almost everywhere: in Python they are written `lambda x: x + 1`, and since the end of $2020$ the most widespread spreadsheet too has a `LAMBDA` function, with which a cell can define a new function and even call itself.
 :::
 
@@ -104,7 +104,7 @@ Let $\bar n$ be the term of the number $n$. By definition $\bar n\;f\;y$ reduces
 
 ## Worked examples {#esempi}
 
-::: esempio Two times three, without multiplying
+::: esempio Product of Church numerals
 **The start.** $\text{TIMES}\;2\;3\longrightarrow\lambda f.\,2\,(3\,f)$ in two steps.
 
 **Two at work.** $2\,g\longrightarrow\lambda x.\,g\,(g\,x)$, with $g=3\,f$, "repeat $f$ three times".
@@ -112,7 +112,7 @@ Let $\bar n$ be the term of the number $n$. By definition $\bar n\;f\;y$ reduces
 **The end.** Three times and then another three: $\lambda f\,x.\,f(f(f(f(f(f\,x)))))$, six. The laboratory gets there in seven reductions.
 :::
 
-::: esempio "If" for free
+::: esempio Conditional and zero test
 **The definition.** "If $p$ then $a$ else $b$" is simply $p\;a\;b$: the condition itself does the choosing.
 
 **"And".** $\text{AND}=\lambda p\,q.\;p\;q\;\text{FALSE}$: if $p$ is true the answer is $q$, otherwise false.
@@ -122,7 +122,7 @@ Let $\bar n$ be the term of the number $n$. By definition $\bar n\;f\;y$ reduces
 **A check step by step.** Let $k=\lambda z.\,\text{FALSE}$. Then $\text{ISZERO}\;2\longrightarrow2\;k\;\text{TRUE}$, which in two steps becomes $k\,(k\;\text{TRUE})$. The outermost $k$ throws its argument away, whatever it is, and answers FALSE. With zero in place of two we have $0\;k\;\text{TRUE}\longrightarrow\text{TRUE}$, because zero ignores the action and returns the starting point.
 :::
 
-::: esempio A list is the way of going through it
+::: esempio Lists encoded as functions
 **The idea.** As a number repeats an action, a list $[a,b,c]$ can be the function that combines its elements, from the last to the first:
 
 $$[a,b,c]=\lambda k\,v.\;k\;a\;(k\;b\;(k\;c\;v)).$$
@@ -171,21 +171,21 @@ Taking one away is much harder than adding it, because a repetition already made
 
 ## Common mistakes {#errori}
 
-::: errore Reading application from the right
+::: errore Application associated to the right
 $f\;x\;y$ means $(f\;x)\;y$: first $f$ receives $x$, then the result receives $y$. The term $f\;(x\;y)$ is another one, and there $x$ is applied to $y$.
 :::
 
-::: errore Forgetting the brackets around the function
+::: errore Omitted parentheses around an abstraction
 $\lambda x.\,x\;y$ is a function whose body is $x\;y$. $(\lambda x.\,x)\;y$ is an application, and reduces to $y$.
 :::
 
-::: errore Expecting zero and false to be different
+::: errore Coincidence of zero and false
 $\lambda f\,x.\,x$ and $\lambda a\,b.\,b$ are the same term with other names. In the pure lambda calculus the meaning lies in the use made of it. To prevent a number and a truth value from being added we need [types](unit:lambda-calcolo-tipi-e-correttezza-3).
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reducing by hand [base]
+::: esercizio Manual reductions [base]
 Reduce to the end: (a) $(\lambda x.\,x\;x)\;(\lambda y.\,y)$; (b) $(\lambda x\,y.\,y\;x)\;a\;b$; (c) $\text{FALSE}\;a\;b$.
 >>> soluzione
 **(a)** $(\lambda y.\,y)\;(\lambda y.\,y)\longrightarrow\lambda y.\,y$.
@@ -195,7 +195,7 @@ Reduce to the end: (a) $(\lambda x.\,x\;x)\;(\lambda y.\,y)$; (b) $(\lambda x\,y
 **(c)** $(\lambda a\,b.\,b)\;a\;b\longrightarrow b$.
 :::
 
-::: esercizio "Or" [base]
+::: esercizio Disjunction as a term [base]
 Write $\text{OR}$ using only $p$, $q$ and TRUE, and check the four cases.
 >>> soluzione
 **The term.** $\text{OR}=\lambda p\,q.\;p\;\text{TRUE}\;q$: if $p$ is true the answer is true, otherwise it is $q$.
@@ -203,7 +203,7 @@ Write $\text{OR}$ using only $p$, $q$ and TRUE, and check the four cases.
 **The cases.** With $p$ true we get TRUE, whatever $q$ is. With $p$ false we get $q$, that is TRUE or FALSE. It is the table of "or".
 :::
 
-::: esercizio Two applied to three [medio]
+::: esercizio Application of one numeral to another [medio]
 What number is $2\;3$, two applied to three? And in general $\bar n\;\bar m$?
 >>> soluzione
 **The calculation.** $2\;3\longrightarrow\lambda x.\,3\,(3\,x)$. Applied to $f$: $3\,(3\,f)$, that is "repeat three times the action of repeating $f$ three times": nine.
@@ -211,7 +211,7 @@ What number is $2\;3$, two applied to three? And in general $\bar n\;\bar m$?
 **In general.** $\bar n\;\bar m$ applies $n$ times "multiply by $m$": it is $m^n$. This is why $\text{POWER}=\lambda m\,n.\,n\;m$.
 :::
 
-::: esercizio A pair [medio]
+::: esercizio Projections of a pair [medio]
 $\text{PAIR}=\lambda a\,b\,s.\;s\;a\;b$. Find two terms FIRST and SECOND such that $\text{FIRST}\;(\text{PAIR}\;a\;b)\longrightarrow a$ and the same for the second.
 >>> soluzione
 **The idea.** $\text{PAIR}\;a\;b\longrightarrow\lambda s.\;s\;a\;b$ waits for someone to choose. Those who can choose are TRUE and FALSE.
@@ -221,7 +221,7 @@ $\text{PAIR}=\lambda a\,b\,s.\;s\;a\;b$. Find two terms FIRST and SECOND such th
 **The check.** $(\lambda s.\,s\;a\;b)\;\text{TRUE}\longrightarrow\text{TRUE}\;a\;b\longrightarrow a$.
 :::
 
-::: esercizio Taking one away [avanzato]
+::: esercizio Predecessor function [avanzato]
 Let $\Phi$ be the function that takes the pair $(a,b)$ to $(b,b+1)$. Prove that $\Phi^{\,n}(0,0)=(n-1,n)$ for $n\ge1$, and derive the predecessor from it. What happens for $n=0$? How is $m$ subtracted?
 >>> soluzione
 **By induction.** $\Phi(0,0)=(0,1)$. If $\Phi^{\,n}(0,0)=(n-1,n)$, then $\Phi^{\,n+1}(0,0)=\Phi(n-1,n)=(n,n+1)$.
@@ -233,21 +233,21 @@ Let $\Phi$ be the function that takes the pair $(a,b)$ to $(b,b+1)$. Prove that 
 
 ## Did you get it? {#domande}
 
-::: domanda What the number three is
+::: domanda Church numeral as iteration
 In the lambda calculus the term $3$ is
 ( ) a special symbol of the language. | The language has only variables, functions and applications.
 ( ) a list of three elements. | Lists have to be built, and here they are absent.
 (x) a function that applies three times what it receives. | $\lambda f\,x.\,f(f(f\,x))$.
 :::
 
-::: domanda A substitution
+::: domanda Reduction step
 What does $(\lambda x.\,x\;(x\;b))\;a$ reduce to in one step?
 (x) $a\;(a\;b)$ | The argument takes the place of every $x$.
 ( ) $a\;a\;b$ | Without brackets it means $(a\;a)\;b$, a different term.
 ( ) $a\;(x\;b)$ | Every $x$ of the body must be replaced, in one go.
 :::
 
-::: domanda Two arguments
+::: domanda Partial application
 $\text{PLUS}\;2$, with only one argument, is
 (x) the function that adds two. | It waits for the second number and then adds.
 ( ) the number two. | It still waits for a number: it is a function from numbers to numbers.

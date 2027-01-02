@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Lampi di due specie
+::: problema Due classi di lampi gamma
 Negli anni novanta un satellite registrava ogni giorno un lampo di raggi gamma da un punto diverso del cielo. Nessuno sapeva che cosa fossero. Disponendo le durate su una riga comparvero due mucchi: i lampi brevi, sotto i due secondi, e i lunghi. Qualcuno li aveva divisi prima di sapere **che cosa** stava dividendo.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una nuvola sola
+::: previsione Divisione di un gruppo unico
 Una nuvola di ottanta punti è nata da un solo centro. Chiedi al metodo tre gruppi. Che cosa risponde?
 ( ) Un messaggio d'errore: i gruppi mancano.
 ( ) Un gruppo grande e due vuoti.
@@ -81,7 +81,7 @@ Rendere compatti i gruppi equivale ad allontanare fra loro i centri.
 | si cerca | una regola | una struttura |
 | si controlla | su casi nuovi | con l'accordo fra prove, e con chi conosce il campo |
 
-::: approfondimento Da dove venivano i lampi
+::: approfondimento Origine dei lampi gamma
 Nel $1993$ Chryssa Kouveliotou e i suoi colleghi mostrarono, su qualche centinaio di lampi, che le durate formano due famiglie divise intorno ai due secondi. Il gruppo venne prima della spiegazione. Pochi anni dopo i lampi lunghi furono associati al collasso di stelle massicce. Per i brevi si aspettò il $17$ agosto $2017$: un segnale di onde gravitazionali rivelò due stelle di neutroni che si fondevano, e meno di due secondi dopo arrivò un lampo breve. Un raggruppamento è un'ipotesi: vale quando qualcuno, con altre misure, la conferma.
 :::
 
@@ -99,7 +99,7 @@ perché $\sum_i(x_i-\bar x)=0$ cancella il doppio prodotto. Il minimo è in $c=\
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro numeri, due gruppi
+::: esempio Inerzia minima per quattro dati
 Dividi $1$, $2$, $9$, $10$ in due gruppi con l'inerzia più bassa. Quanto vale la dispersione totale, e quanta ne spiegano i gruppi?
 
 **I gruppi.** $\{1,2\}$ e $\{9,10\}$, centri $1{,}5$ e $9{,}5$: inerzia $4\cdot0{,}25=1$.
@@ -109,7 +109,7 @@ Dividi $1$, $2$, $9$, $10$ in due gruppi con l'inerzia più bassa. Quanto vale l
 **La lettura.** $65=1+64$: i gruppi raccontano il $98\%$ della dispersione.
 :::
 
-::: esempio Metri o centimetri
+::: esempio Effetto delle unità di misura
 Quattro persone: $(1{,}60\,\text{m};\,50\,\text{kg})$, $(1{,}90;\,52)$, $(1{,}61;\,70)$, $(1{,}89;\,71)$. Quali sono i due gruppi? E se l'altezza è in centimetri?
 
 **In metri.** Le altezze differiscono di $0{,}3$, i pesi di $20$: decide il peso. Gruppi: i primi due, gli ultimi due.
@@ -119,7 +119,7 @@ Quattro persone: $(1{,}60\,\text{m};\,50\,\text{kg})$, $(1{,}90;\,52)$, $(1{,}61
 **La lettura.** I gruppi dipendono da una scelta di unità. Per questo si dividono le misure per il loro scarto quadratico, o si dice con chiarezza perché una conta di più.
 :::
 
-::: esempio Sedici colori
+::: esempio Quantizzazione dei colori
 Una fotografia usa tre byte per punto. Raggruppi i colori in $16$ e scrivi, per ogni punto, il numero del suo gruppo. Quanto si risparmia, con un milione di punti?
 
 **Prima.** $24$ milioni di bit.
@@ -166,21 +166,21 @@ Sette punti si dividono in due gruppi in $63$ modi, e si possono provare tutti. 
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere ai gruppi perché sono usciti
+::: errore Gruppi accettati senza verifica
 Il metodo ne restituisce sempre $k$. Prima di dare loro un nome si controlla se ricompaiono con altri dati, e se differiscono in misure che il metodo non ha visto.
 :::
 
-::: errore Mescolare misure senza scala
+::: errore Variabili non standardizzate
 Reddito in euro ed età in anni: i gruppi saranno fasce di reddito. Ogni misura entra con il peso che le danno le sue unità.
 :::
 
-::: errore Trattare i codici come numeri
+::: errore Codici categorici trattati come numeri
 Se «rosso» è $1$, «verde» $2$ e «blu» $3$, la media fra rosso e blu è verde. Per le categorie servono distanze pensate apposta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Centro e inerzia [base]
+::: esercizio Centro e inerzia di due gruppi [base]
 Trova centro e inerzia del gruppo $\{2,4,9\}$ e del gruppo $\{(0,0),(4,0),(2,3)\}$.
 >>> soluzione
 **Il primo.** Centro $5$; inerzia $9+1+16=26$.
@@ -188,7 +188,7 @@ Trova centro e inerzia del gruppo $\{2,4,9\}$ e del gruppo $\{(0,0),(4,0),(2,3)\
 **Il secondo.** Centro $(2,1)$; distanze al quadrato $5$, $5$, $4$: inerzia $14$.
 :::
 
-::: esercizio Chi va dove [base]
+::: esercizio Assegnazione al centro più vicino [base]
 Con centri $(1,1)$ e $(5,3)$ assegna $(2,3)$, $(3,2)$, $(4,1)$. Trova l'equazione del confine.
 >>> soluzione
 **Le distanze al quadrato.** $(2,3)$: $5$ e $9$, al primo. $(3,2)$: $5$ e $5$, sul confine. $(4,1)$: $9$ e $5$, al secondo.
@@ -196,7 +196,7 @@ Con centri $(1,1)$ e $(5,3)$ assegna $(2,3)$, $(3,2)$, $(4,1)$. Trova l'equazion
 **Il confine.** $2(4,2)\cdot x=34-2$, cioè $2x+y=8$.
 :::
 
-::: esercizio Senza passare dal centro [medio]
+::: esercizio Inerzia dalle distanze a coppie [medio]
 Mostra che l'inerzia di un gruppo di $m$ punti è $\tfrac1m\sum_{i<j}\lVert x_i-x_j\rVert^2$. Verificalo su $\{2,4,9\}$. A che cosa serve?
 >>> soluzione
 **Il conto.** $\sum_{i,j}\lVert x_i-x_j\rVert^2=2m\sum_i\lVert x_i-\bar x\rVert^2$, perché sviluppando intorno a $\bar x$ i doppi prodotti si annullano. Le coppie ordinate sono il doppio di quelle con $i<j$.
@@ -206,7 +206,7 @@ Mostra che l'inerzia di un gruppo di $m$ punti è $\tfrac1m\sum_{i<j}\lVert x_i-
 **L'uso.** Bastano le distanze fra i dati: si può raggruppare con un kernel, senza coordinate.
 :::
 
-::: esercizio Quante divisioni [medio]
+::: esercizio Numero di divisioni in due gruppi [medio]
 In quanti modi $n$ punti si dividono in due gruppi non vuoti? Quanti sono per $n=10$ e per $n=40$? A un miliardo di prove al secondo, quanto tempo serve nel secondo caso?
 >>> soluzione
 **Il conto.** Ogni punto sceglie un lato, i due lati si possono scambiare, il lato vuoto si toglie: $2^{n-1}-1$.
@@ -214,7 +214,7 @@ In quanti modi $n$ punti si dividono in due gruppi non vuoti? Quanti sono per $n
 **I numeri.** $511$; $2^{39}-1\approx5{,}5\cdot10^{11}$, circa nove minuti. Con $n=70$ servirebbero quasi ventimila anni.
 :::
 
-::: esercizio Su una retta basta una soglia [avanzato]
+::: esercizio Gruppi contigui in una dimensione [avanzato]
 I dati sono numeri. Mostra che la divisione migliore in due gruppi è sempre «quelli sotto una soglia, quelli sopra». Quante prove bastano? Trova la divisione migliore di $1,2,3,8,20$.
 >>> soluzione
 **Il motivo.** Nella divisione migliore ogni punto sta con il centro più vicino, altrimenti spostandolo l'inerzia calerebbe. Con due centri su una retta il confine è il loro punto medio.
@@ -226,21 +226,21 @@ I dati sono numeri. Mostra che la divisione migliore in due gruppi è sempre «q
 
 ## Hai capito? {#domande}
 
-::: domanda Una prova truccata
+::: domanda Test sulla variabile usata per raggruppare
 Dividi i clienti in due gruppi con le $k$ medie sulla spesa, poi con un test chiedi se la spesa media differisce fra i gruppi. Il test dice di sì, con probabilità $10^{-30}$. Che cosa hai imparato?
 (x) Nulla: i gruppi sono stati scelti perché la spesa differisse. | Si controlla con una misura che il raggruppamento non ha usato.
 ( ) Che i due gruppi esistono davvero. | Succederebbe anche dividendo in due una nuvola qualunque.
 ( ) Che servono più gruppi. | La prova tace anche su questo.
 :::
 
-::: domanda Due mezzelune
+::: domanda Gruppi non convessi
 Due gruppi hanno la forma di due mezzelune incastrate. Che cosa fanno le $2$ medie?
 ( ) Le separano: sono due gruppi evidenti. | Per l'occhio. Il metodo conosce soltanto la distanza da due centri.
 (x) Tagliano la figura con una retta, mescolando le due forme. | I confini sono sempre dritti e le regioni convesse.
 ( ) Restituiscono un gruppo solo. | Con $k=2$ ne restituiscono due.
 :::
 
-::: domanda Il centro impossibile
+::: domanda Centro privo di un dato corrispondente
 Raggruppando famiglie, un centro ha $1{,}7$ figli. C'è un errore?
 (x) No: il centro è una media, e riassume il gruppo senza farne parte. | Se serve un caso vero si sceglie il membro più centrale.
 ( ) Sì, va arrotondato a ogni passo. | Così si perderebbe la garanzia che l'inerzia cali.

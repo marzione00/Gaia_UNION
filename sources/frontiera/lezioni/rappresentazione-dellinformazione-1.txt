@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quattro byte senza etichetta ¦ Four bytes without a label
+::: problema Interpretazione di una sequenza di bit ¦ Interpretation of a bit sequence
 Da un vecchio disco si recuperano trentadue cifre, `01000111 01000001 01001001 01000001`. Nessuno ricorda che cosa fossero. Un programma dice che sono il numero $1\,195\,460\,929$. Un altro che sono un colore grigio. Un terzo legge la parola «GAIA». Chi ha ragione?
 @ From an old disk thirty-two digits are recovered, `01000111 01000001 01001001 01000001`. Nobody remembers what they were. One program says they are the number $1\,195\,460\,929$. Another that they are a shade of grey. A third reads the word "GAIA". Who is right?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ On an odometer wheels can be added when needed. In a machine the number of boxes is fixed in advance: eight, sixteen, thirty-two, sixty-four.
 
 # esperimento
-::: previsione Quanti interruttori per mille cose ¦ How many switches for a thousand things
+::: previsione Numero di bit per mille casi ¦ Number of bits for a thousand cases
 Con $8$ interruttori si formano $256$ combinazioni diverse. Quanti ne servono per dare una combinazione diversa a ciascuno di $1000$ oggetti?
 @ With $8$ switches $256$ different combinations can be formed. How many are needed to give a different combination to each of $1000$ objects?
 ( ) $32$, il quadruplo.
@@ -87,7 +87,7 @@ Per passare dalla base dieci alla base due si divide per due più volte e si ten
 @ | gigabyte, GB | $10^9$ | $1\,\text{GiB}=2^{30}\approx1.07\cdot10^9$ |
 | terabyte, TB | $10^{12}$ | $1\,\text{TiB}=2^{40}\approx1{,}10\cdot10^{12}$ |
 @ | terabyte, TB | $10^{12}$ | $1\,\text{TiB}=2^{40}\approx1.10\cdot10^{12}$ |
-::: approfondimento Contare cambiando una casella alla volta ¦ Counting while changing one box at a time
+::: approfondimento Codice di Gray ¦ Gray code
 Passando da $7$ a $8$ cambiano quattro bit, $0111$ e $1000$. Se un sensore legge le caselle un istante troppo presto può trovarne alcune già cambiate e altre no, e credere di essere a $15$ o a $0$. Frank Gray, ai laboratori Bell, brevettò un altro ordine in cui due file vicine differiscono in **una sola** casella: $000$, $001$, $011$, $010$, $110$, $111$, $101$, $100$. Si ottiene da $n$ con un'operazione sola, l'«o» esclusivo fra $n$ e $n$ spostato di un posto a destra. I dischi che misurano l'angolo di un albero motore portano questo codice inciso a settori, e una lettura presa sul confine sbaglia al più di un passo.
 @ Going from $7$ to $8$ four bits change, $0111$ and $1000$. If a sensor reads the boxes an instant too early it may find some already changed and others not yet, and believe it is at $15$ or at $0$. Frank Gray, at Bell Laboratories, patented another order in which two neighbouring rows differ in **a single** box: $000$, $001$, $011$, $010$, $110$, $111$, $101$, $100$. It is obtained from $n$ with a single operation, the exclusive "or" between $n$ and $n$ moved one place to the right. The disks that measure the angle of a motor shaft carry this code engraved in sectors, and a reading taken on the border is wrong by at most one step.
 :::
@@ -103,7 +103,7 @@ Passando da $7$ a $8$ cambiano quattro bit, $0111$ e $1000$. Se un sensore legge
 @ **Why the divisions work.** The number $x=\sum b_i2^i$ is $b_0+2(b_1+2b_2+\dots)$. The remainder of the division by two is $b_0$, and the quotient is the number written with the remaining digits. Repeating, the digits come out from right to left, and we stop because the quotient decreases at every step. $\square$
 
 # esempi
-::: esempio L'anno 2026 in tre scritture ¦ The year 2026 in three ways of writing
+::: esempio Conversione in base due e sedici ¦ Conversion to base two and sixteen
 Scrivi $2026$ in base due e in base sedici.
 @ Write $2026$ in base two and in base sixteen.
 **I pesi che ci stanno.** $2026=1024+1002$, poi $1002=512+490$, $490=256+234$, $234=128+106$, $106=64+42$, $42=32+8+2$.
@@ -113,7 +113,7 @@ Scrivi $2026$ in base due e in base sedici.
 **In base sedici.** Si raccoglie a quattro partendo da destra: $0111\;1110\;1010$, cioè `0x7EA`. La prova: $7\cdot256+14\cdot16+10=1792+224+10=2026$.
 @ **In base sixteen.** Gather in fours starting from the right: $0111\;1110\;1010$, that is `0x7EA`. The check: $7\cdot256+14\cdot16+10=1792+224+10=2026$.
 :::
-::: esempio Il disco che si restringe ¦ The shrinking disk
+::: esempio Prefissi decimali e prefissi binari ¦ Decimal prefixes and binary prefixes
 Un disco è venduto per $1$ TB. Collegato al computer, mostra $931$ GB. Dove sono finiti gli altri?
 @ A disk is sold as $1$ TB. Connected to the computer, it shows $931$ GB. Where have the others gone?
 **Due unità con lo stesso nome.** Il produttore conta $10^{12}$ byte. Alcuni sistemi operativi dividono per $2^{30}$ e scrivono «GB», dove andrebbe scritto GiB.
@@ -150,21 +150,21 @@ Le ultime righe riservano una sorpresa. Un contatore a sedici bit fa scattare a 
 @ The last lines hold a surprise. A sixteen-bit counter sometimes makes sixteen boxes click together, and yet on average fewer than two change per step: the first always changes, the second one time in two, the third one in four, and $1+\tfrac12+\tfrac14+\dots$ stays below two.
 
 # errori
-::: errore Chiedere ai bit che cosa sono ¦ Asking the bits what they are
+::: errore Significato attribuito ai soli bit ¦ Meaning attributed to the bits alone
 La fila $01000001$ è $65$, è la lettera «A», è un grigio scuro. Guardandola da sola la domanda «che cosa significa?» è priva di risposta. Il tipo di una variabile, l'estensione di un file, i primi byte di un'immagine servono a trasmettere la convenzione insieme ai dati.
 @ The row $01000001$ is $65$, is the letter "A", is a dark grey. Looking at it alone the question "what does it mean?" has no answer. The type of a variable, the extension of a file, the first bytes of an image serve to pass on the convention together with the data.
 :::
-::: errore Confondere il numero con la sua scrittura ¦ Confusing the number with its writing
+::: errore Numero confuso con la sua scrittura ¦ Number confused with its notation
 $10$ in base due vale due, in base dieci vale dieci, in base sedici vale sedici. Il numero è uno solo e le scritture sono molte: $182$, $10110110_2$ e $\text{B6}_{16}$ sono la stessa quantità di sassi. Un numero in base due è pari o dispari, primo o composto, esattamente come prima.
 @ $10$ in base two is worth two, in base ten it is worth ten, in base sixteen it is worth sixteen. The number is one and the writings are many: $182$, $10110110_2$ and $\text{B6}_{16}$ are the same quantity of pebbles. A number in base two is even or odd, prime or composite, exactly as before.
 :::
-::: errore Scambiare bit e byte ¦ Mixing up bits and bytes
+::: errore Scambio fra bit e byte ¦ Exchange of bits and bytes
 Le linee di trasmissione si misurano in bit al secondo, i file in byte. Una connessione da $100$ Mbit/s porta al massimo $12{,}5$ MB al secondo, otto volte meno di quanto suggerisce il numero. La lettera piccola «b» indica i bit, la grande «B» i byte.
 @ Transmission lines are measured in bits per second, files in bytes. A connection of $100$ Mbit/s carries at most $12.5$ MB per second, eight times less than the number suggests. The small letter "b" stands for bits, the capital "B" for bytes.
 :::
 
 # esercizi
-::: esercizio Avanti e indietro ¦ There and back [base]
+::: esercizio Conversioni fra tre basi ¦ Conversions between three bases [base]
 Scrivi $01011001$ in base dieci e in base sedici. Poi scrivi $200$ in base due e in base sedici.
 @ Write $01011001$ in base ten and in base sixteen. Then write $200$ in base two and in base sixteen.
 >>> soluzione
@@ -174,7 +174,7 @@ Scrivi $01011001$ in base dieci e in base sedici. Poi scrivi $200$ in base due e
 **Il secondo numero.** $200=128+64+8$, quindi $11001000$, `0xC8`.
 @ **The second number.** $200=128+64+8$, hence $11001000$, `0xC8`.
 :::
-::: esercizio Quanti bit bastano ¦ How many bits are enough [base]
+::: esercizio Numero minimo di bit ¦ Minimum number of bits [base]
 Quanti bit servono per distinguere le $21$ lettere dell'alfabeto italiano? E i $366$ giorni di un anno bisestile? E gli $8$ miliardi di abitanti della Terra?
 @ How many bits are needed to tell apart the $21$ letters of the Italian alphabet? And the $366$ days of a leap year? And the $8$ billion inhabitants of the Earth?
 >>> soluzione
@@ -187,7 +187,7 @@ Quanti bit servono per distinguere le $21$ lettere dell'alfabeto italiano? E i $
 **Gli abitanti.** $2^{32}\approx4{,}29$ miliardi è poco, $2^{33}\approx8{,}59$ miliardi basta: trentatré bit.
 @ **The inhabitants.** $2^{32}\approx4.29$ billion is too few, $2^{33}\approx8.59$ billion is enough: thirty-three bits.
 :::
-::: esercizio Permessi in tre cifre ¦ Permissions in three digits [medio]
+::: esercizio Permessi dei file in notazione ottale ¦ File permissions in octal notation [medio]
 Nei sistemi Unix ogni file porta nove bit: leggere, scrivere, eseguire, per il proprietario, per il gruppo e per tutti gli altri. I tre gruppi di tre bit si scrivono con una cifra ciascuno, da $0$ a $7$. Che cosa concede il permesso $754$? Quale numero lascia leggere tutti e scrivere soltanto il proprietario?
 @ In Unix systems every file carries nine bits: read, write, execute, for the owner, for the group and for everybody else. The three groups of three bits are written with one digit each, from $0$ to $7$. What does permission $754$ allow? Which number lets everyone read and only the owner write?
 >>> soluzione
@@ -200,7 +200,7 @@ Nei sistemi Unix ogni file porta nove bit: leggere, scrivere, eseguire, per il p
 **Il secondo.** Proprietario $110=6$, gruppo $100=4$, altri $100=4$: $644$.
 @ **The second.** Owner $110=6$, group $100=4$, others $100=4$: $644$.
 :::
-::: esercizio Cinque pesi per trentuno chili ¦ Five weights for thirty-one kilos [medio]
+::: esercizio Pesate con pesi in base due ¦ Weighing with base-two weights [medio]
 Una bilancia a due piatti ha cinque pesi, tutti da mettere sullo stesso piatto. Quali conviene scegliere per pesare ogni numero intero di chili da $1$ fino al massimo possibile? Perché quattro pesi non basterebbero per arrivare a $31$?
 @ A two-pan balance has five weights, all to be placed on the same pan. Which should be chosen to weigh every whole number of kilos from $1$ up to the largest possible? Why would four weights not be enough to reach $31$?
 >>> soluzione
@@ -210,7 +210,7 @@ Una bilancia a due piatti ha cinque pesi, tutti da mettere sullo stesso piatto. 
 **Con quattro.** I modi di scegliere sono $2^4=16$, compreso quello vuoto: al più $15$ valori diversi da zero, qualunque siano i pesi.
 @ **With four.** The ways of choosing are $2^4=16$, including the empty one: at most $15$ values different from zero, whatever the weights.
 :::
-::: esercizio Il costo di un contatore ¦ The cost of a counter [avanzato]
+::: esercizio Costo ammortizzato di un contatore ¦ Amortised cost of a counter [avanzato]
 Un contatore di $n$ bit parte da zero e avanza fino a $2^n-1$. Dimostra che i cambi di casella sono in tutto $2^{n+1}-n-2$, e deduci che la media per passo è minore di $2$.
 @ An $n$-bit counter starts from zero and moves on up to $2^n-1$. Prove that the box changes are $2^{n+1}-n-2$ in all, and deduce that the average per step is less than $2$.
 >>> soluzione
@@ -225,7 +225,7 @@ Un contatore di $n$ bit parte da zero e avanza fino a $2^n-1$. Dimostra che i ca
 :::
 
 # domande
-::: domanda Una casella in più ¦ One more box
+::: domanda Effetto di un bit aggiuntivo ¦ Effect of an additional bit
 A una fila di bit si aggiunge un bit. Che cosa succede alla quantità di valori che può assumere?
 @ One bit is added to a row of bits. What happens to the number of values it can take?
 (x) Raddoppia. | Ogni fila di prima si presenta in due versioni, con il bit nuovo spento o acceso.
@@ -235,7 +235,7 @@ A una fila di bit si aggiunge un bit. Che cosa succede alla quantità di valori 
 ( ) Aumenta di due. | Sarebbe vero soltanto partendo da un bit, dove $2$ diventa $4$.
 @ It increases by two. | It would be true only starting from one bit, where $2$ becomes $4$.
 :::
-::: domanda Leggere l'esadecimale ¦ Reading hexadecimal
+::: domanda Allineamento letto dall'ultima cifra ¦ Alignment read from the last digit
 Un indirizzo di memoria finisce con la cifra esadecimale $0$. Che cosa si sa del numero?
 @ A memory address ends with the hexadecimal digit $0$. What is known about the number?
 ( ) È pari, e nient'altro. | Essere pari richiede soltanto che l'ultimo dei quattro bit sia zero.
@@ -245,7 +245,7 @@ Un indirizzo di memoria finisce con la cifra esadecimale $0$. Che cosa si sa del
 (x) È multiplo di $16$. | Gli ultimi quattro bit sono spenti, e tutti gli altri pesi sono multipli di $16$.
 @ It is a multiple of $16$. | The last four bits are off, and all the other weights are multiples of $16$.
 :::
-::: domanda Due programmi, due risposte ¦ Two programs, two answers
+::: domanda Convenzioni di lettura diverse ¦ Different reading conventions
 Due programmi leggono gli stessi byte e mostrano risultati diversi, entrambi senza segnalare errori. Che cosa si può concludere?
 @ Two programs read the same bytes and show different results, neither reporting an error. What can be concluded?
 ( ) Uno dei due ha rovinato il disco. | Leggere lascia i byte come sono.

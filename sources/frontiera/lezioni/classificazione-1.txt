@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Di che iris si tratta ¦ Which iris is it
+::: problema Classificazione di un'iris dai petali ¦ Classification of an iris from its petals
 Hai i petali di cento iris: cinquanta *versicolor* e cinquanta *virginica*, ciascuno con lunghezza e larghezza. Trovi un fiore nuovo, con un petalo lungo $5{,}0$ cm e largo $1{,}7$. A quale specie lo assegni?
 @ You have the petals of a hundred irises: fifty *versicolor* and fifty *virginica*, each with length and width. You find a new flower, with a petal $5.0$ cm long and $1.7$ wide. To which species do you assign it?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ In a street the neighbours are really near. With a hundred measurements for each case, even the nearest one is far away.
 
 # esperimento
-::: previsione Un vicino o quarantacinque ¦ One neighbour or forty-five
+::: previsione Scelta del numero di vicini ¦ Choice of the number of neighbours
 Sui cento petali, giudicando ogni fiore con gli altri novantanove, quale scelta di $k$ sbaglia di più?
 @ On the hundred petals, judging every flower with the other ninety-nine, which choice of $k$ makes the most mistakes?
 ( ) $k=1$, perché ascolta un vicino solo.
@@ -83,7 +83,7 @@ Quando gli esempi diventano infiniti, il rischio della regola con un vicino solo
 @ **Distance is a choice.** Before measuring we bring every column to the same scale, dividing it by its deviation. Useless columns add random distance and confuse the neighbours: here, unlike in regression, no coefficient can switch them off.
 **La solitudine in molte dimensioni.** Per trovare l'$1\%$ degli esempi, sparsi in un cubo, serve un cubetto con lato pari all'$1\%$ del lato in una dimensione, al $10\%$ in due, al $63\%$ in dieci, al $95\%$ in cento. Un vicinato che occupa quasi tutto lo spazio ha smesso di essere un vicinato.
 @ **Loneliness in many dimensions.** To find $1\%$ of the examples, scattered in a cube, we need a small cube whose side is $1\%$ of the side in one dimension, $10\%$ in two, $63\%$ in ten, $95\%$ in a hundred. A neighbourhood that occupies almost the whole space has stopped being a neighbourhood.
-::: approfondimento Il fiore più usato del mondo ¦ The most used flower in the world
+::: approfondimento Dati di Anderson e Fisher ¦ Anderson's and Fisher's data
 Le misure degli iris furono raccolte dal botanico Edgar Anderson, in parte nella penisola di Gaspé, in Canada. Nel $1936$ Ronald Fisher le usò per mostrare come combinare più misure in una sola che separi i gruppi. Da allora quasi ogni corso e ogni programma le ha usate come primo esempio. Anderson studiava una domanda da botanico: la *versicolor* poteva essere nata dall'incrocio della *virginica* con un'altra specie, e i suoi petali di grandezza intermedia ne erano un indizio.
 @ The measurements of the irises were collected by the botanist Edgar Anderson, partly on the Gaspé Peninsula, in Canada. In $1936$ Ronald Fisher used them to show how to combine several measurements into one that separates the groups. Since then almost every course and every program has used them as a first example. Anderson was studying a botanist's question: *versicolor* might have been born from the cross of *virginica* with another species, and its petals of intermediate size were a clue.
 :::
@@ -97,7 +97,7 @@ Prendendo la media su $x$: $R_1=2E[r]-2E[r^2]$. Poiché $E[r^2]\ge E[r]^2$, si h
 @ Taking the mean over $x$: $R_1=2E[r]-2E[r^2]$. Since $E[r^2]\ge E[r]^2$, we have $R_1\le 2R^*(1-R^*)$. Moreover $2r(1-r)\ge r$, because $r\le\tfrac12$, so $R_1\ge R^*$. $\square$
 
 # esempi
-::: esempio Cinque vicini votano ¦ Five neighbours vote
+::: esempio Voto di cinque vicini ¦ Vote of five neighbours
 Il fiore nuovo ha petalo $(5{,}0;\,1{,}7)$. L'esempio più vicino è una *versicolor* con le stesse misure. Seguono quattro esempi a pari distanza: una *versicolor* $(5{,}1;\,1{,}6)$ e tre *virginica*, due con $(4{,}9;\,1{,}8)$ e una con $(5{,}1;\,1{,}8)$. Che cosa cambia ascoltando un vicino o cinque?
 @ The new flower has petal $(5.0,\,1.7)$. The nearest example is a *versicolor* with the same measurements. Then come four examples at equal distance: a *versicolor* $(5.1,\,1.6)$ and three *virginica*, two with $(4.9,\,1.8)$ and one with $(5.1,\,1.8)$. What changes listening to one neighbour or five?
 **Un vicino.** La distanza dal primo è zero: *versicolor*.
@@ -107,7 +107,7 @@ Il fiore nuovo ha petalo $(5{,}0;\,1{,}7)$. L'esempio più vicino è una *versic
 **La lettura.** Quel primo fiore è una *versicolor* con petali da *virginica*. Un vicino solo si fida di un'eccezione.
 @ **The reading.** That first flower is a *versicolor* with the petals of a *virginica*. A single neighbour trusts an exception.
 :::
-::: esempio Le unità decidono ¦ The units decide
+::: esempio Dipendenza dalle unità di misura ¦ Dependence on the units of measurement
 Tre case: A ha $100$ m² e $2$ bagni, B ne ha $103$ e $2$, C ne ha $101$ e $5$. Qual è la più simile ad A?
 @ Three houses: A has $100$ m² and $2$ bathrooms, B has $103$ and $2$, C has $101$ and $5$. Which is the most similar to A?
 **Così come sono.** $AB=3$ e $AC=\sqrt{1+9}\approx 3{,}2$: quasi pari.
@@ -117,7 +117,7 @@ Tre case: A ha $100$ m² e $2$ bagni, B ne ha $103$ e $2$, C ne ha $101$ e $5$. 
 **La lettura.** Tre metri quadrati sono un'inezia, tre bagni in più sono un'altra casa. Solo la seconda misura lo sa.
 @ **The reading.** Three square metres are a trifle, three more bathrooms are another house. Only the second measure knows it.
 :::
-::: esempio Il pavimento, calcolato ¦ The floor, calculated
+::: esempio Errore di Bayes di due classi normali ¦ Bayes error of two normal classes
 Due gruppi ugualmente numerosi hanno una misura normale con deviazione $1$ e medie $0$ e $1{,}8$. Qual è la regola migliore, e quanto sbaglia?
 @ Two groups of equal size have a normal measurement with deviation $1$ and means $0$ and $1.8$. What is the best rule, and how much does it err?
 **Il confine.** Le due densità sono uguali a metà strada: $x=0{,}9$.
@@ -161,21 +161,21 @@ Anche con la verità in mano si sbaglia quasi una volta su cinque. Un vicino sol
 @ Even with the truth in hand we err almost one time in five. A single neighbour pays more, and stays below twice the floor. With many neighbours we reach it, give or take the luck of the two thousand cases.
 
 # errori
-::: errore Mescolare unità diverse ¦ Mixing different units
+::: errore Variabili con unità non omogenee ¦ Variables with inhomogeneous units
 Una colonna in grammi e una in chilogrammi pesano in modo diverso nella distanza, e la colonna con i numeri più grandi decide da sola. Prima di misurare si divide ogni colonna per la sua deviazione, calcolata sui soli dati da cui si impara.
 @ A column in grams and one in kilograms weigh differently in the distance, and the column with the larger numbers decides alone. Before measuring we divide every column by its deviation, calculated only on the data we learn from.
 :::
-::: errore Leggere l'errore sui dati visti ¦ Reading the error on the data seen
+::: errore Errore sui dati visti con un vicino ¦ Error on seen data with one neighbour
 Con $k=1$ è sempre zero, perché ogni esempio trova se stesso. Si giudica escludendo il punto, o con dati messi da parte.
 @ With $k=1$ it is always zero, because every example finds itself. We judge excluding the point, or with data set aside.
 :::
-::: errore Credere che ogni errore si possa togliere ¦ Believing that every error can be removed
+::: errore Errore irriducibile ignorato ¦ Irreducible error ignored
 Se due casi con le stesse misure appartengono a classi diverse, una delle due risposte sarà sbagliata. Si può misurare altro, oppure accettare il pavimento.
 @ If two cases with the same measurements belong to different classes, one of the two answers will be wrong. We can measure something else, or accept the floor.
 :::
 
 # esercizi
-::: esercizio Contare i voti ¦ Counting the votes [base]
+::: esercizio Classificazione al variare di $k$ ¦ Classification as $k$ varies [base]
 Le distanze dal caso nuovo e le classi sono: $0{,}2$ A; $0{,}5$ B; $0{,}6$ B; $0{,}9$ A; $1{,}1$ A. Che cosa risponde la regola con $k=1$, $3$, $5$? Quanto valgono le quote di A?
 @ The distances from the new case and the classes are: $0.2$ A; $0.5$ B; $0.6$ B; $0.9$ A; $1.1$ A. What does the rule answer with $k=1$, $3$, $5$? What are the shares of A?
 >>> soluzione
@@ -185,7 +185,7 @@ Le distanze dal caso nuovo e le classi sono: $0{,}2$ A; $0{,}5$ B; $0{,}6$ B; $0
 **Tre.** B, con quota di A pari a $\tfrac13$. **Cinque.** A, con quota $\tfrac35$.
 @ **Three.** B, with a share of A equal to $\tfrac13$. **Five.** A, with share $\tfrac35$.
 :::
-::: esercizio Da quota a rischio ¦ From share to risk [base]
+::: esercizio Rischio della regola di Bayes ¦ Risk of the Bayes rule [base]
 In una zona del piano $P(\text{virginica}\mid x)=0{,}85$. Che cosa risponde la regola migliore, e con che probabilità sbaglia? E una regola con un vicino solo e infiniti esempi?
 @ In one zone of the plane $P(\text{virginica}\mid x)=0.85$. What does the best rule answer, and with what probability is it wrong? And a rule with a single neighbour and infinitely many examples?
 >>> soluzione
@@ -195,7 +195,7 @@ In una zona del piano $P(\text{virginica}\mid x)=0{,}85$. Che cosa risponde la r
 **Un vicino.** $2\cdot0{,}85\cdot0{,}15=0{,}255$, meno del doppio di $0{,}15$.
 @ **One neighbour.** $2\cdot0.85\cdot0.15=0.255$, less than twice $0.15$.
 :::
-::: esercizio Il lato del vicinato ¦ The side of the neighbourhood [medio]
+::: esercizio Maledizione della dimensionalità ¦ Curse of dimensionality [medio]
 Gli esempi riempiono in modo uniforme un cubo di lato $1$ in $d$ dimensioni. Che lato ha il cubetto che ne contiene un decimo, per $d=1,2,5,20$?
 @ The examples fill uniformly a cube of side $1$ in $d$ dimensions. What is the side of the small cube that contains a tenth of them, for $d=1,2,5,20$?
 >>> soluzione
@@ -205,7 +205,7 @@ Gli esempi riempiono in modo uniforme un cubo di lato $1$ in $d$ dimensioni. Che
 **I valori.** $0{,}10$, $0{,}32$, $0{,}63$, $0{,}89$.
 @ **The values.** $0.10$, $0.32$, $0.63$, $0.89$.
 :::
-::: esercizio Quando i costi sono diversi ¦ When the costs differ [medio]
+::: esercizio Regola ottima con costi diversi ¦ Optimal rule with unequal costs [medio]
 Scambiare un fungo velenoso per buono costa $100$, buttarne uno buono costa $1$. In un punto $P(\text{velenoso})=p$. Per quali $p$ conviene buttarlo?
 @ Taking a poisonous mushroom for a good one costs $100$, throwing away a good one costs $1$. At one point $P(\text{poisonous})=p$. For which $p$ does it pay to throw it away?
 >>> soluzione
@@ -215,7 +215,7 @@ Scambiare un fungo velenoso per buono costa $100$, buttarne uno buono costa $1$.
 **Il confronto.** Si butta se $1-p<100p$, cioè $p>\tfrac1{101}\approx 0{,}0099$. La classe più probabile può essere la risposta sbagliata da dare.
 @ **The comparison.** We throw it away if $1-p<100p$, that is $p>\tfrac1{101}\approx 0.0099$. The most likely class may be the wrong answer to give.
 :::
-::: esercizio Tanti vicini, tanti esempi ¦ Many neighbours, many examples [avanzato]
+::: esercizio Consistenza dei vicini più prossimi ¦ Consistency of the nearest neighbours [avanzato]
 Spiega perché, per avvicinarsi al pavimento con infiniti esempi, servono insieme $k\to\infty$ e $\tfrac kn\to0$. Che cosa va storto se ne manca una?
 @ Explain why, to approach the floor with infinitely many examples, we need both $k\to\infty$ and $\tfrac kn\to0$. What goes wrong if one is missing?
 >>> soluzione
@@ -230,7 +230,7 @@ Spiega perché, per avvicinarsi al pavimento con infiniti esempi, servono insiem
 :::
 
 # domande
-::: domanda Isole nel confine ¦ Islands in the border
+::: domanda Frontiera irregolare con un vicino ¦ Irregular boundary with one neighbour
 Con $k=1$ il piano mostra piccole isole di un colore dentro la zona dell'altro. Che cosa sono?
 @ With $k=1$ the plane shows small islands of one colour inside the zone of the other. What are they?
 ( ) Zone in cui quella classe è davvero più probabile. | Un solo esempio non basta a dirlo.
@@ -240,7 +240,7 @@ Con $k=1$ il piano mostra piccole isole di un colore dentro la zona dell'altro. 
 ( ) Errori di calcolo nelle distanze. | Le distanze sono esatte: è la regola a seguire anche le eccezioni.
 @ Calculation errors in the distances. | The distances are exact: it is the rule that follows the exceptions too.
 :::
-::: domanda Una colonna inutile ¦ A useless column
+::: domanda Effetto di una variabile irrilevante ¦ Effect of an irrelevant variable
 Aggiungi una colonna di numeri a caso alle due misure dei petali, alla stessa scala. Che cosa succede ai vicini?
 @ You add a column of random numbers to the two measurements of the petals, on the same scale. What happens to the neighbours?
 ( ) Migliorano, perché le misure sono di più. | Contano le misure che parlano della specie.
@@ -250,7 +250,7 @@ Aggiungi una colonna di numeri a caso alle due misure dei petali, alla stessa sc
 (x) Cambiano: due fiori quasi uguali possono risultare lontani, e gli errori crescono. | La distanza somma tutte le colonne, utili o no.
 @ They change: two almost equal flowers may turn out to be far apart, and the errors grow. | The distance adds up all the columns, useful or not.
 :::
-::: domanda Sotto il pavimento ¦ Below the floor
+::: domanda Errore inferiore al limite di Bayes ¦ Error below the Bayes limit
 In un problema $R^*=0{,}12$. Una regola ottiene il $9\%$ di errori su cento casi mai visti. Come lo spieghi?
 @ In a problem $R^*=0.12$. A rule obtains $9\%$ of errors on a hundred cases never seen. How do you explain it?
 ( ) C'è di certo una fuga di informazione. | Con cento casi basta la sorte, perché l'errore standard è circa il $3\%$.

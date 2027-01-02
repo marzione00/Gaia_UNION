@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Che cosa vuol dire calcolare
+::: problema Definizione di calcolo
 Nel $1900$ David Hilbert chiese ai matematici un procedimento per decidere se certe equazioni hanno soluzioni. Trovarlo vorrebbe dire scriverlo. E dimostrare che **manca**? Bisognerebbe parlare di tutti i procedimenti possibili, compresi quelli che nessuno ha ancora inventato. Per farlo serve una definizione di «procedimento» così semplice da poterci ragionare sopra e così larga da non lasciare fuori nulla. Qual è il minimo indispensabile per calcolare?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Aggiungere uno
+::: previsione Incremento di un numero binario
 La macchina deve aggiungere $1$ a un numero scritto in binario. La testina parte sulla prima cifra a sinistra. Quanti stati servono, oltre a quello in cui si ferma?
 ( ) Uno per ogni cifra del numero.
 (x) Due: uno per andare in fondo, uno per riportare.
@@ -77,7 +77,7 @@ Una **computazione** è una successione di configurazioni, ognuna ricavata dalla
 4. Per ogni stato chiediti che cosa succede con **ogni** simbolo, compresa la casella vuota.
 :::
 
-::: approfondimento Una dimostrazione cercata per sbaglio di mestiere
+::: approfondimento Alan Turing e la nozione di algoritmo
 Turing arrivò al problema seguendo un corso a Cambridge, in cui il docente domandò se esistesse un procedimento «meccanico» per decidere ogni affermazione matematica. Prese la parola alla lettera e immaginò una macchina. L'articolo uscì alla fine del $1936$. Pochi mesi prima, a Princeton, Alonzo Church aveva risposto alla stessa domanda con un sistema fatto di sole funzioni, che incontreremo nel [lambda calcolo](unit:lambda-calcolo-tipi-e-correttezza-1). I due metodi erano lontanissimi, e Turing dimostrò che calcolano esattamente le stesse cose. Quando il primo calcolatore elettronico con il programma in memoria si accese, dodici anni dopo, la sua teoria era già scritta.
 :::
 
@@ -97,7 +97,7 @@ Partendo dalla scrittura binaria di $n$, la macchina a due stati si ferma con la
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una computazione per intero
+::: esempio Configurazioni di una computazione
 Scrivere le configurazioni su $101$, con $s$ per «scorri» e $r$ per «riporto».
 
 **In fondo.** $s101$, $1s01$, $10s1$, $101s\sqcup$.
@@ -149,21 +149,21 @@ Quando la tabella tace, la macchina si ferma dov'è: se lo stato è diverso da �
 
 ## Gli errori tipici {#errori}
 
-::: errore Mettere nello stato ciò che cresce
+::: errore Quantità illimitata codificata negli stati
 Uno stato «ho visto $5$ lettere $a$», uno per $6$, uno per $7$: servirebbero infiniti stati. La tabella è finita, scritta prima di conoscere l'ingresso. I conti senza limite stanno sul nastro.
 :::
 
-::: errore Dimenticare la casella vuota
+::: errore Simbolo vuoto trascurato
 La fine della parola si riconosce soltanto così. Una riga mancante per $\sqcup$ ferma la macchina a metà lavoro, o la manda per sempre a destra.
 :::
 
-::: errore Pensare che il nastro infinito sia un trucco
+::: errore Nastro illimitato inteso come infinito attuale
 A ogni istante le caselle scritte sono finite. Conta che se ne possa sempre aggiungere una: un calcolatore vero si ferma per mancanza di memoria, e la domanda «si può calcolare?» riguarda il metodo, prima del magazzino.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre passi a mano [base]
+::: esercizio Traccia dell'incremento [base]
 Sulla parola $011$ scrivi tutte le configurazioni della macchina che aggiunge uno. Quanti passi fa?
 >>> soluzione
 **In fondo.** $s011$, $0s11$, $01s1$, $011s\sqcup$.
@@ -173,7 +173,7 @@ Sulla parola $011$ scrivi tutte le configurazioni della macchina che aggiunge un
 **I passi.** $n+k+2=3+2+2=7$.
 :::
 
-::: esercizio Pari o dispari [base]
+::: esercizio Macchina per la parità [base]
 Scrivi la tabella di una macchina che accetta le parole di soli $1$ di lunghezza pari. La scrittura serve?
 >>> soluzione
 **Gli stati.** $P$, pari finora, iniziale; $D$, dispari.
@@ -183,7 +183,7 @@ Scrivi la tabella di una macchina che accetta le parole di soli $1$ di lunghezza
 **Senza scrivere.** La macchina riscrive ciò che legge e va sempre a destra: è un automa finito. Ogni automa finito è una macchina di Turing di questo tipo.
 :::
 
-::: esercizio Togliere uno [medio]
+::: esercizio Decremento di un numero binario [medio]
 Modifica la macchina dell'incremento perché tolga $1$ a un numero positivo in binario. Che cosa resta scritto partendo da $1000$?
 >>> soluzione
 **Le righe nuove.** Dopo «scorri», lo stato «presta»: $\delta(p,0)=(p,1,\leftarrow)$, $\delta(p,1)=(\text{fine},0,\cdot)$.
@@ -193,7 +193,7 @@ Modifica la macchina dell'incremento perché tolga $1$ a un numero positivo in b
 **Il risultato.** $0111$: vale $7$, con uno zero di troppo davanti. Per toglierlo serve una fase in più.
 :::
 
-::: esercizio Raddoppiare i trattini [medio]
+::: esercizio Raddoppio di un numero unario [medio]
 Descrivi a parole, fase per fase, una macchina che trasforma $n$ trattini in $2n$ trattini. Quanti stati ti servono all'incirca, e come cresce il numero di passi?
 >>> soluzione
 **L'idea.** Per ogni trattino originale se ne aggiunge uno in fondo, con un segno diverso per distinguerli.
@@ -203,7 +203,7 @@ Descrivi a parole, fase per fase, una macchina che trasforma $n$ trattini in $2n
 **Il costo.** Quattro o cinque stati. Ogni giro percorre circa $2n$ caselle, e i giri sono $n$: passi dell'ordine di $n^2$.
 :::
 
-::: esercizio Quante macchine diverse [avanzato]
+::: esercizio Numero di tabelle possibili [avanzato]
 Conta le tabelle possibili con $n$ stati, più uno di arresto, e due simboli ($\sqcup$ e $1$), quando a ogni passo la testina si sposta per forza a destra o a sinistra. Quante sono per $n=1,2,3$? Che cosa ne segue sul loro insieme, al variare di $n$?
 >>> soluzione
 **Le caselle.** Ogni coppia (stato, simbolo letto) chiede una risposta: $2n$ caselle.
@@ -217,21 +217,21 @@ Conta le tabelle possibili con $n$ stati, più uno di arresto, e due simboli ($\
 
 ## Hai capito? {#domande}
 
-::: domanda Da che cosa dipende una mossa
+::: domanda Dati che determinano una mossa
 Che cosa guarda una macchina di Turing per decidere la prossima mossa?
 ( ) Tutto il nastro. | Vede una casella sola per volta.
 (x) Lo stato e il simbolo sotto la testina. | Sono le due voci con cui si entra nella tabella.
 ( ) Lo stato e tutto ciò che ha letto finora. | Il passato conta soltanto per i segni che ha lasciato.
 :::
 
-::: domanda Che cosa cambia rispetto a un automa finito
+::: domanda Differenza rispetto a un automa finito
 Qual è la capacità in più che permette di riconoscere $a^nb^n$?
 (x) Scrivere sul nastro e tornare a rileggere. | I segni fanno da memoria senza limite.
 ( ) Avere più stati. | Il loro numero resta fissato, come negli automi.
 ( ) Leggere più in fretta. | La velocità non cambia che cosa si può riconoscere.
 :::
 
-::: domanda I tre esiti
+::: domanda Esiti possibili di una computazione
 Una macchina legge una parola. Quali sono gli esiti possibili?
 (x) Sì, no, oppure lavorare per sempre. | Il terzo caso è quello che renderà difficili tante domande.
 ( ) Sì, no, oppure un errore per memoria esaurita. | Il nastro si può sempre allungare.

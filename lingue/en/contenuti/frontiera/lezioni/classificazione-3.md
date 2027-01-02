@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An alarm that is too cautious
+::: problema Trade-off between false alarms and misses
 A screening gives every person a score: the higher it is, the more likely the disease. With a low threshold you find almost all the ill and call back hundreds of healthy people. With a high one you call back few healthy people and let many ill ones go. Which is the right threshold?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A missed case costs twenty
+::: previsione Threshold with asymmetric costs
 In the laboratory there are a hundred ill people and four hundred healthy ones. If a missed case costs as much as a false alarm, the best threshold is $1.63$. What happens if it costs twenty times as much?
 ( ) It rises, to be surer of every alarm.
 ( ) It stays the same: the score is the same.
@@ -82,7 +82,7 @@ With equal costs the threshold is $\tfrac12$. If missing costs nine times as muc
 
 **A single number?** The area summarises all the thresholds, even those nobody would use. The harmonic mean of precision and recall, $F_1=\tfrac{2VP}{2VP+FP+FN}$, ignores the true negatives and gives the same weight to the two shares. Both are useful for a quick comparison. To decide we go back to the costs.
 
-::: approfondimento A curve born to listen for aircraft
+::: approfondimento Origin of the ROC curve
 During the Second World War whoever sat in front of a radar had to decide whether a blob on the screen was an aircraft or a disturbance. In the fifties engineers formalised the problem as the detection of a signal in noise, and the curve took the name of *receiver operating characteristic*. Psychologists used it at once to separate two things that were being confused: how well a person hears a faint sound, and how inclined they are to say “I heard it”. The first is the curve, the second is the point chosen on it.
 :::
 
@@ -96,7 +96,7 @@ During the Second World War whoever sat in front of a radar had to decide whethe
 
 ## Worked examples {#esempi}
 
-::: esempio Reading the four boxes
+::: esempio Measures from the confusion matrix
 With threshold $1$, among a hundred ill people and four hundred healthy ones, the laboratory's screening gives $77$ true positives, $62$ false positives, $23$ false negatives, $338$ true negatives. What are the three shares?
 
 **Recall.** $\tfrac{77}{100}=77\%$. **False alarms.** $\tfrac{62}{400}=15.5\%$.
@@ -106,7 +106,7 @@ With threshold $1$, among a hundred ill people and four hundred healthy ones, th
 **The reading.** The right answers are $83\%$. Telling everyone “healthy” would give $80\%$ without finding a single ill person.
 :::
 
-::: esempio The same screening, elsewhere
+::: esempio Precision and prevalence
 With those same shares, $77\%$ and $15.5\%$, the screening is used where the ill are $1$ in $200$. What is the precision?
 
 **Out of a thousand people.** Five ill, of whom $3.85$ are found. Of the $995$ healthy ones, $154$ are alarmed.
@@ -116,7 +116,7 @@ With those same shares, $77\%$ and $15.5\%$, the screening is used where the ill
 **The reading.** The screening is the same. An alarm, here, almost always asks only for a second test.
 :::
 
-::: esempio The area by counting pairs
+::: esempio Area under the curve as a count of pairs
 Three positives have scores $0.9$, $0.6$, $0.4$. Four negatives have $0.7$, $0.4$, $0.3$, $0.1$. What is the area?
 
 **The wins.** $0.9$ beats four, $0.6$ beats three, $0.4$ beats two and ties with one.
@@ -153,21 +153,21 @@ For every cost the program tries all the possible thresholds: between one score 
 
 ## Common mistakes {#errori}
 
-::: errore Judging by the share of right answers
+::: errore Accuracy with unbalanced classes
 If the positives are $1\%$, always saying “negative” is right $99\%$ of the time. With groups this different that share must be read next to recall and precision.
 :::
 
-::: errore Confusing recall and precision
+::: errore Recall confused with precision
 “It finds $95\%$ of the ill” and “$95\%$ of those who receive the alarm are ill” are different sentences. The first has the ill in the denominator, the second the alarms.
 :::
 
-::: errore Leaving the threshold at one half
+::: errore Default threshold
 Many programs declare positive whoever exceeds $0.5$. It is the right choice only if the two errors cost the same and the probabilities are reliable.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the boxes to the shares [base]
+::: esercizio Computation of recall and precision [base]
 $VP=40$, $FN=10$, $FP=30$, $VN=120$. Calculate recall, false alarms, precision and $F_1$.
 >>> soluzione
 **The first ones.** Recall $\tfrac{40}{50}=0.80$; false alarms $\tfrac{30}{150}=0.20$.
@@ -175,7 +175,7 @@ $VP=40$, $FN=10$, $FP=30$, $VN=120$. Calculate recall, false alarms, precision a
 **The others.** Precision $\tfrac{40}{70}\approx 0.57$; $F_1=\tfrac{80}{120}\approx 0.67$.
 :::
 
-::: esercizio Thresholds from costs [base]
+::: esercizio Optimal thresholds from the costs [base]
 Find the threshold on the probability when (a) the two errors cost the same; (b) missing costs $4$ times a false alarm; (c) a false alarm costs $9$ times missing.
 >>> soluzione
 **(a)** $0.5$. **(b)** $\tfrac1{1+4}=0.2$.
@@ -183,7 +183,7 @@ Find the threshold on the probability when (a) the two errors cost the same; (b)
 **(c)** $\tfrac9{9+1}=0.9$. It is the case of someone blocking a payment: we want near certainty.
 :::
 
-::: esercizio Two curves that cross [medio]
+::: esercizio Choice between crossing curves [medio]
 Screening A passes through $(0.05,\,0.60)$ and $(0.30,\,0.80)$, screening B through $(0.05,\,0.40)$ and $(0.30,\,0.95)$. The positives are $20\%$. Which do you choose if missing costs as much as a false alarm? And if it costs $10$ times as much?
 >>> soluzione
 **The cost per case.** $c_M\cdot0.2(1-R)+0.8F$.
@@ -193,7 +193,7 @@ Screening A passes through $(0.05,\,0.60)$ and $(0.30,\,0.80)$, screening B thro
 **Ten to one.** A: $0.84$ and $0.64$. B: $1.24$ and $0.34$. B wins at the second point. The better screening depends on the use.
 :::
 
-::: esercizio Any score at all [medio]
+::: esercizio Invariance under monotone transformations [medio]
 In place of the score $s$ we use $s^3$, or $\sigma(s)$, or $-s$. What happens to the curve and to the area?
 >>> soluzione
 **The first two** are increasing: the order of the cases stays, and with it the curve and the area. Only the values of the thresholds change.
@@ -201,7 +201,7 @@ In place of the score $s$ we use $s^3$, or $\sigma(s)$, or $-s$. What happens to
 **The third** reverses the order: the area becomes $1$ minus the previous one. An area of $0.2$ points to a good score read the wrong way round.
 :::
 
-::: esercizio Two bells and their area [avanzato]
+::: esercizio Area under the curve for two normals [avanzato]
 The scores of the negatives are $N(0,1)$, those of the positives $N(d,1)$. Show that the area is $\Phi\big(\tfrac d{\sqrt2}\big)$ and calculate it for $d=1.8$. Which $d$ is needed to reach $0.95$?
 >>> soluzione
 **The difference.** Positive minus negative is normal with mean $d$ and variance $2$, so it is positive with probability $\Phi\big(\tfrac d{\sqrt2}\big)$.
@@ -213,21 +213,21 @@ The scores of the negatives are $N(0,1)$, those of the positives $N(d,1)$. Show 
 
 ## Did you get it? {#domande}
 
-::: domanda What changes with the frequency
+::: domanda Measures dependent on prevalence
 The same screening, with the same threshold, moves from a hospital to a test for everyone, where the ill are much rarer. Which share changes most?
 ( ) Recall. | It is calculated among the ill alone, and is not affected by how many are healthy.
 ( ) The share of false alarms among the healthy. | It concerns the healthy alone: it stays the same.
 (x) Precision. | With few ill people, almost all the alarms come from the healthy.
 :::
 
-::: domanda An area of one half
+::: domanda Meaning of an area of one half
 A score has area $0.5$. What does it mean?
 ( ) It gets half the cases right, so it is fine for half the people. | The area concerns pairs of cases, and one half is what chance gives.
 (x) It puts a positive ahead of a negative one time in two, like a coin. | A different score may work; this one does not order.
 ( ) The threshold is wrong. | The area looks at all the thresholds together.
 :::
 
-::: domanda Lowering the threshold
+::: domanda Effects of a lower threshold
 Lowering the threshold, what can we say with certainty?
 (x) Recall and false alarms rise, or stay the same. | Whoever was already declared positive stays so, and others are added.
 ( ) Precision falls. | Usually yes, and it may rise if almost all the newly declared are ill.

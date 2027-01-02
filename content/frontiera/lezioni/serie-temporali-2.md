@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Centoventi giorni di temperatura
+::: problema Incertezza di una media con dati dipendenti
 Per quattro mesi si registra ogni giorno di quanto la temperatura si scosta dalla media del periodo. Con centoventi dati l'errore standard della media dovrebbe essere piccolo, $\tfrac s{\sqrt{120}}$. Ma dopo un giorno caldo ne viene quasi sempre un altro caldo. Quei centoventi numeri contengono davvero centoventi informazioni?
 :::
 
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanto valgono centoventi dati
+::: previsione Numero effettivo di osservazioni
 Ogni giorno conserva l'$80\%$ dello scostamento del giorno prima, più una scossa nuova. Per stimare la media, i centoventi giorni valgono quanto
 ( ) $120$ dati indipendenti
 ( ) $96$, l'$80\%$
@@ -81,7 +81,7 @@ $$n_{\text{eff}}=n\,\frac{1-\varphi}{1+\varphi}.$$
 | scende lentissimo, quasi in linea retta | vaga, o ha una tendenza | passare alle differenze |
 | picchi ogni $12$ | stagione rimasta | toglierla |
 
-::: approfondimento Un pendolo e dei ragazzi con le cerbottane
+::: approfondimento Yule e le macchie solari
 Le macchie solari aumentano e diminuiscono ogni undici anni circa, senza mai ripetersi esattamente. Fino al $1927$ si cercavano onde perfette nascoste nel rumore. George Udny Yule propose un'altra immagine. Pensate a un pendolo in una stanza, disse, e a dei ragazzi che gli tirano piselli da ogni parte: continua a oscillare con il proprio ritmo, e ogni colpo ne cambia per sempre l'ampiezza e il momento. Il disturbo fa parte del moto, invece di essere sovrapposto. Per descriverlo scrisse ogni valore in funzione dei due precedenti più una scossa. Erano nate le autoregressioni.
 :::
 
@@ -99,7 +99,7 @@ Per $n$ grande e $\rho_h=\varphi^h$ la parentesi tende a $1+\tfrac{2\varphi}{1-\
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un'autocorrelazione a mano
+::: esempio Calcolo di un correlogramma
 Per la serie $1,3,5,3,1,3,5,3$ calcolare $r_1$, $r_2$ e $r_4$.
 
 **Gli scarti.** La media è $3$: $-2,0,2,0,-2,0,2,0$. Somma dei quadrati $16$.
@@ -111,7 +111,7 @@ Per la serie $1,3,5,3,1,3,5,3$ calcolare $r_1$, $r_2$ e $r_4$.
 **Ritardo quattro.** $4+0+4+0=8$: $r_4=0{,}5$. Con un ciclo perfetto ci si aspetterebbe $1$; mancano quattro prodotti su otto, perché la somma perde i termini oltre il bordo.
 :::
 
-::: esempio La media con la sua vera incertezza
+::: esempio Errore standard corretto per la memoria
 I centoventi scostamenti hanno media $0{,}4$ gradi, deviazione $1{,}7$ e $\varphi=0{,}8$. Il periodo è stato più caldo del solito?
 
 **Ingenuo.** Errore $\tfrac{1{,}7}{\sqrt{120}}\approx 0{,}155$: $0{,}4$ dista $2{,}6$ errori, e il risultato sembra netto.
@@ -121,7 +121,7 @@ I centoventi scostamenti hanno media $0{,}4$ gradi, deviazione $1{,}7$ e $\varph
 **La lettura.** Un paio di settimane calde bastano a spostare la media di così poco.
 :::
 
-::: esempio Quanto è incerta una memoria
+::: esempio Incertezza del coefficiente autoregressivo
 In cento scostamenti $\sum x_tx_{t-1}=36$ e $\sum x_{t-1}^2=48$. Stimare $\varphi$ con il suo errore, circa $\sqrt{\tfrac{1-\varphi^2}n}$, e il tempo in cui un'eco si dimezza.
 
 **La stima.** $\hat\varphi=\tfrac{36}{48}=0{,}75$, con errore $\sqrt{\tfrac{0{,}4375}{100}}\approx 0{,}066$: fra $0{,}62$ e $0{,}88$.
@@ -161,21 +161,21 @@ La correzione riporta la riuscita vicino a quella promessa. Resta un po' sotto, 
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare le righe del foglio
+::: errore Numerosità apparente di misure fitte
 Misurando la temperatura ogni secondo si hanno $86\,400$ dati al giorno e pochissime informazioni in più che misurandola ogni ora. Conta quanto tempo è passato, rispetto alla durata della memoria.
 :::
 
-::: errore Fidarsi dei residui di una regressione nel tempo
+::: errore Regressione con residui autocorrelati
 Se i residui hanno memoria positiva, gli errori standard della regressione sono troppo piccoli. Il controllo è rapido: si calcola $r_1$ dei residui.
 :::
 
-::: errore Interpretare ogni barra fuori dalla fascia
+::: errore Ritardi significativi per caso
 Con venti ritardi e puro rumore, una barra supera la fascia in media. È il problema dei [molti test](unit:test-di-ipotesi-4): si guarda la forma d'insieme.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dati equivalenti [base]
+::: esercizio Osservazioni indipendenti equivalenti [base]
 Una serie di $400$ valori ha $\varphi=0{,}6$. Quanti dati indipendenti vale per stimare la media? E con $\varphi=-0{,}6$? Come si spiega il secondo risultato?
 >>> soluzione
 **Memoria positiva.** $400\cdot\tfrac{0{,}4}{1{,}6}=100$.
@@ -185,7 +185,7 @@ Una serie di $400$ valori ha $\varphi=0{,}6$. Quanti dati indipendenti vale per 
 **Il motivo.** Ogni valore alto è seguito da uno basso che lo compensa, e la media si stabilizza più in fretta.
 :::
 
-::: esercizio Domani e dopodomani [base]
+::: esercizio Previsioni a uno e due passi [base]
 Lo scostamento della temperatura ha $\varphi=0{,}7$. Oggi è $+6$ gradi. Quale scostamento ci si aspetta domani, fra tre giorni e fra dieci?
 >>> soluzione
 **I valori.** $4{,}2$; $6\cdot 0{,}343\approx 2{,}1$; $6\cdot 0{,}028\approx 0{,}17$.
@@ -193,7 +193,7 @@ Lo scostamento della temperatura ha $\varphi=0{,}7$. Oggi è $+6$ gradi. Quale s
 **La lettura.** Fra dieci giorni la temperatura di oggi ha smesso di essere un'informazione.
 :::
 
-::: esercizio Il tempo di dimezzamento [medio]
+::: esercizio Tempo di dimezzamento di una scossa [medio]
 Dopo quanti passi l'eco di una scossa si dimezza? Trova la formula e calcolala per $\varphi=0{,}5;\ 0{,}8;\ 0{,}95;\ 0{,}99$.
 >>> soluzione
 **La formula.** $\varphi^h=\tfrac12$ dà $h=\tfrac{\ln\frac12}{\ln\varphi}$.
@@ -203,7 +203,7 @@ Dopo quanti passi l'eco di una scossa si dimezza? Trova la formula e calcolala p
 **La lettura.** Fra $0{,}95$ e $0{,}99$ i numeri sembrano vicini, e la memoria è cinque volte più lunga.
 :::
 
-::: esercizio Riconoscere una passeggiata [medio]
+::: esercizio Diagnosi di una passeggiata casuale [medio]
 Di una serie $x_t$ il correlogramma scende lentissimo. Quello delle differenze $x_t-x_{t-1}$ è tutto entro la fascia. Che modello suggeriscono? Quale previsione dà per domani? E se le differenze avessero media $0{,}2$?
 >>> soluzione
 **Il modello.** Una passeggiata a caso: le variazioni sono rumore.
@@ -213,7 +213,7 @@ Di una serie $x_t$ il correlogramma scende lentissimo. Quello delle differenze $
 **Con media $0{,}2$.** Una passeggiata con deriva: oggi più $0{,}2$, e più $0{,}2h$ fra $h$ giorni.
 :::
 
-::: esercizio Una memoria di un passo solo [avanzato]
+::: esercizio Modello a media mobile di ordine uno [avanzato]
 Sia $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calcola varianza e autocorrelazioni. Qual è il massimo di $r_1$? Come si distingue nel correlogramma da un'autoregressione?
 >>> soluzione
 **La varianza.** $(1+\theta^2)\sigma^2$.
@@ -227,21 +227,21 @@ Sia $x_t=\varepsilon_t+\theta\,\varepsilon_{t-1}$. Calcola varianza e autocorrel
 
 ## Hai capito? {#domande}
 
-::: domanda Dati sempre più fitti
+::: domanda Frequenza di campionamento e informazione
 Si passa da una misura al giorno a una all'ora, per lo stesso mese. Che cosa succede all'incertezza sulla media del mese?
 ( ) Aumenta. | Informazione in più, anche poca, può soltanto aiutare.
 ( ) Si divide per $\sqrt{24}$. | Varrebbe per dati indipendenti.
 (x) Diminuisce poco: le misure vicine ripetono quasi la stessa informazione. | La memoria fra un'ora e l'altra è fortissima.
 :::
 
-::: domanda Che cosa è stazionario
+::: domanda Riconoscimento della stazionarietà
 Quale di queste serie è stazionaria?
 (x) L'errore giornaliero di un orologio che viene rimesso a punto ogni sera. | Oscilla sempre allo stesso modo attorno allo stesso valore.
 ( ) La posizione di un ubriaco lungo una strada. | È una passeggiata: la varianza cresce con il tempo.
 ( ) La popolazione di un Paese. | Ha una tendenza.
 :::
 
-::: domanda Una somiglianza a dodici passi
+::: domanda Autocorrelazione stagionale
 Il correlogramma di una serie mensile ha un picco di $0{,}7$ a ritardo $12$ e valori vicini a zero a ritardo $6$. Che cosa indica?
 ( ) Una memoria che dura dodici mesi. | Durerebbe anche a sei, e il valore a sei è quasi nullo.
 ( ) Un errore di calcolo: le autocorrelazioni devono diminuire. | Diminuiscono nell'autoregressione; con una stagione tornano a salire.

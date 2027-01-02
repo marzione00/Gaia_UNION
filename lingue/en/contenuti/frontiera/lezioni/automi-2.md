@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The third symbol from the end
+::: problema Condition on the third symbol from the end
 We want to accept the words of $0$ and $1$ in which the **third symbol from the end** is $1$, such as $0100$ and $11101$. The automaton reads from left to right and finds out that the word has ended only when it has ended. How can it know, while reading a certain symbol, that it will be the third from the end?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 The remark on the occupied states suggests how to do without non-determinism. We need an ordinary automaton whose state is the **set** of occupied states. With four states to start from the possible sets are $2^4=16$.
 
-::: previsione The price of certainty
+::: previsione Number of states after determinisation
 The automaton in the lab has four states and accepts the words with $1$ in the third place from the end. How many states will the corresponding deterministic automaton have, counting only those that can be reached?
 ( ) Four, because the problem is the same.
 ( ) Five, with one state for the errors.
@@ -111,7 +111,7 @@ Non-determinism makes automata shorter and easier to design, and leaves unchange
 
 ## Worked examples {#esempi}
 
-::: esempio A complete construction
+::: esempio Application of the subset construction
 The automaton $N$ accepts the words that end in $01$. It has the states $a$ (initial), $b$, $c$ (final) and the arrows: from $a$ with $0$ to $a$ and $b$; from $a$ with $1$ to $a$; from $b$ with $1$ to $c$. Make it deterministic.
 
 **The initial state.** $\{a\}$.
@@ -133,7 +133,7 @@ The automaton $N$ accepts the words that end in $01$. It has the states $a$ (ini
 **The interpretation.** Three states out of eight possible. They say, in order: the last symbols have not yet begun the ending we are looking for; the last symbol is $0$; the last two are $01$.
 :::
 
-::: esempio An arrow without reading
+::: esempio Transition on the empty word
 Build an automaton that accepts the words made of a certain number of $0$s followed by a certain number of $1$s, possibly none: $\varepsilon$, $0$, $011$, $111$.
 
 **With $\varepsilon$.** Two states: $p$ reads as many $0$s as we like; an $\varepsilon$ arrow leads from $p$ to $q$; $q$, final, reads as many $1$s as we like.
@@ -145,7 +145,7 @@ Build an automaton that accepts the words made of a certain number of $0$s follo
 **The result.** Three states: “still $0$s”, “the $1$s have begun”, “a $0$ after a $1$, word beyond recovery”.
 :::
 
-::: esempio Simulating without building
+::: esempio Simulation without determinisation
 To use a non-deterministic automaton there is no need to build all the subsets: it is enough to update, symbol after symbol, the set of active states.
 
 ```python All the roads together
@@ -178,21 +178,21 @@ print(len(words), "words checked:", right)
 
 ## Common mistakes {#errori}
 
-::: errore Mistaking non-determinism for chance
+::: errore Non-determinism confused with randomness
 A non-deterministic automaton draws no lots. The roads all exist, and the word is accepted when there is one that succeeds. To say “it accepts with a certain probability” describes a different model, the probabilistic automaton.
 :::
 
-::: errore Stopping at the first failed road
+::: errore Rejection after a single failed path
 To conclude that a word is rejected we have to check that **all** the roads fail. To conclude that it is accepted one is enough. The two conclusions require different checks, and a single failed path leaves the question open.
 :::
 
-::: errore Forgetting the empty arrows
+::: errore Omitted closure under empty transitions
 In the subset construction, after each reading the states reachable with $\varepsilon$ arrows must be added, and the same holds for the initial state. Those who forget it often obtain an automaton that rejects the empty word when it should accept it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Writing the quintuple [base]
+::: esercizio Quintuple of the parity automaton [base]
 Write the quintuple of the parity automaton of the previous lesson, which accepts the words with an even number of $1$s, and compute $\hat\delta(p,0110)$ by applying the recursive definition. Call the states $p$ (even) and $d$ (odd).
 >>> soluzione
 **The quintuple.** $Q=\{p,d\}$, $\Sigma=\{0,1\}$, $q_0=p$, $F=\{p\}$, with $\delta(p,0)=p$, $\delta(p,1)=d$, $\delta(d,0)=d$, $\delta(d,1)=p$.
@@ -202,7 +202,7 @@ Write the quintuple of the parity automaton of the previous lesson, which accept
 **The conclusion.** $p\in F$, so the word is accepted.
 :::
 
-::: esercizio A short construction [base]
+::: esercizio Determinisation of a two-state automaton [base]
 The non-deterministic automaton $N$ has the states $p$ (initial) and $q$ (final), with $\delta(p,0)=\{p\}$, $\delta(p,1)=\{p,q\}$ and no arrow from $q$. Which words does it accept? Make it deterministic.
 >>> soluzione
 **The language.** We arrive in $q$ by reading a $1$, and from $q$ it is impossible to go on. The accepted words are those that end in $1$.
@@ -212,7 +212,7 @@ The non-deterministic automaton $N$ has the states $p$ (initial) and $q$ (final)
 **The result.** Two states, with $\{p,q\}$ final. It is the automaton of the odd numbers in binary.
 :::
 
-::: esercizio Eight states are necessary [medio]
+::: esercizio Necessity of eight states [medio]
 Prove that a **deterministic** automaton recognising the words with $1$ in the third place from the end has at least eight states.
 >>> soluzione
 **The idea.** There are eight words of length $3$. We show that they lead to eight different states.
@@ -224,7 +224,7 @@ Prove that a **deterministic** automaton recognising the words with $1$ in the t
 **The contradiction.** One of the two lengthened words must be accepted and the other rejected. If $u$ and $v$ led to the same state, after the same zeros we would again arrive in the same state, and the answer would be the same. The states are therefore all different: at least eight.
 :::
 
-::: esercizio At least one of the two [medio]
+::: esercizio Automaton for the union of two languages [medio]
 Let $N_1$ and $N_2$ be two automata recognising $L_1$ and $L_2$, with $m$ and $n$ states. Build a non-deterministic automaton for the words that lie in at least one of the two languages. How many states does it have? Compare with the product of automata of the previous lesson.
 >>> soluzione
 **The construction.** We add a new initial state, with two $\varepsilon$ arrows towards the two old initial states. The final states remain those of both.
@@ -234,7 +234,7 @@ Let $N_1$ and $N_2$ be two automata recognising $L_1$ and $L_2$, with $m$ and $n
 **The count.** The states are $m+n+1$. The product requires up to $m\cdot n$. In exchange the product stays deterministic and also deals with the condition “both”.
 :::
 
-::: esercizio The complement [avanzato]
+::: esercizio Complement and non-determinism [avanzato]
 To recognise the words that a **deterministic** automaton rejects it is enough to swap final and non-final states. Explain why, and show with the automaton of exercise 2 that the same operation fails on a non-deterministic automaton.
 >>> soluzione
 **In the deterministic case.** Every word leads to a single state. If that state was final, after the swap it becomes non-final, and vice versa: every answer is reversed.
@@ -248,21 +248,21 @@ To recognise the words that a **deterministic** automaton rejects it is enough t
 
 ## Did you get it? {#domande}
 
-::: domanda Reading the definition
+::: domanda Meaning of an empty transition set
 In a non-deterministic automaton $\delta(q,a)=\varnothing$. What does it mean?
 ( ) The automaton goes back to the initial state. | No rule provides for this: the empty set says that there are no states to arrive in.
 (x) The roads that are in $q$ and read $a$ break off. | The other roads, if there are any, continue. The word can still be accepted.
 ( ) The word is rejected. | It would be if this were the only road. Other roads can arrive in a final state.
 :::
 
-::: domanda Power and brevity
+::: domanda Power and succinctness of non-determinism
 What does non-determinism add to finite automata?
 ( ) The possibility of recognising more languages. | The subset construction proves that the languages recognised are the same.
 (x) Shorter descriptions, sometimes exponentially so. | For the symbol in position $k$ from the end $k+1$ states are enough; every deterministic automaton requires at least $2^k$.
 ( ) A faster reading of the word. | The word is read one symbol at a time in any case, and the simulation updates several states at each step.
 :::
 
-::: domanda How many subsets
+::: domanda Upper bound on the states
 A non-deterministic automaton has $10$ states. What can be said of the smallest deterministic automaton that recognises the same language?
 ( ) It has exactly $1024$ states. | $1024$ is the maximum. Often many subsets are unreachable or equivalent to one another.
 ( ) It has at least $10$ states. | It might have fewer: a non-deterministic automaton can contain superfluous states.

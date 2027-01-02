@@ -100,7 +100,7 @@ Once trained, a circuit with $L$ uploads is a series with $2L+1$ coefficients. $
 
 ## Worked examples {#esempi}
 
-::: esempio A single upload
+::: esempio Model with one upload
 Compute $\langle Z\rangle$ for $R_y(b)\,R_x(x)\,R_y(a)\ket0$.
 
 **The arrow.** It starts from $(0,0,1)$. After $R_y(a)$ it is $(\sin a,0,\cos a)$. The turn around $x$ takes it to $(\sin a,-\cos a\sin x,\cos a\cos x)$.

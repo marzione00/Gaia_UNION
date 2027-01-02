@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Sette invece di otto ¦ Seven instead of eight
+::: problema Algoritmo di Strassen ¦ Strassen's algorithm
 Per moltiplicare due matrici $2\times2$ servono, seguendo la definizione, $8$ prodotti di numeri. Nel $1969$ Volker Strassen mostrò come farlo con $7$, aggiungendo diverse somme. Sembra una curiosità: un prodotto in meno e più lavoro di contorno. Eppure usato **ricorsivamente** batte il metodo della scuola di quanto si vuole, con matrici abbastanza grandi. Da dove viene un guadagno così grande da un risparmio così piccolo?
 @ To multiply two $2\times2$ matrices, following the definition, $8$ products of numbers are needed. In $1969$ Volker Strassen showed how to do it with $7$, adding several sums. It looks like a curiosity: one product fewer and more work around it. And yet used **recursively** it beats the school method by as much as one likes, with matrices large enough. Where does such a large gain come from, out of such a small saving?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Real managers receive different tasks. The theorem asks for pieces all equal, a fraction $\tfrac1b$ of the problem.
 
 # esperimento
-::: previsione Quattro metà ¦ Four halves
+::: previsione Costo di quattro sottoproblemi dimezzati ¦ Cost of four halved subproblems
 Un algoritmo su $n$ dati fa $n$ passi e poi risolve **quattro** problemi di dimensione $\tfrac n2$. Come cresce il costo?
 @ An algorithm on $n$ data makes $n$ steps and then solves **four** problems of size $\tfrac n2$. How does the cost grow?
 ( ) Come $n$.
@@ -92,7 +92,7 @@ Si confrontano due esponenti: $p$, il lavoro della cima, e $c$, il numero delle 
 @ **A quick check.** When the leaves win, multiplying $n$ by $b$ multiplies the cost by $a$: with Strassen's seven calls every doubling of the side costs seven times as much. When the root wins the cost is multiplied by $b^p$. It is the fingerprint of doubling, read on the recurrence even before writing the program.
 **Che cosa resta fuori.** Pezzi di grandezze diverse, come nell'ordinamento rapido, e lavori che stanno fra una potenza e l'altra, come $n\log n$. In quei casi si torna all'albero e si sommano i piani a mano: il teorema è una scorciatoia di quel conto.
 @ **What stays out.** Pieces of different sizes, as in quicksort, and works that lie between one power and another, like $n\log n$. In those cases we go back to the tree and add the levels by hand: the theorem is a shortcut for that calculation.
-::: approfondimento Voleva dimostrare il contrario ¦ He wanted to prove the opposite
+::: approfondimento Volker Strassen e il limite presunto ¦ Volker Strassen and the presumed bound
 Strassen, che si occupava di probabilità, cercava di dimostrare che otto prodotti sono necessari. Per capire il problema lo ridusse al caso più povero, numeri che valgono soltanto $0$ e $1$, e cercò a mano tutte le combinazioni. Ne trovò una con sette. L'articolo che pubblicò è di tre pagine. Da allora l'esponente è sceso più volte: sotto $2{,}5$ nel $1981$, sotto $2{,}38$ nel $1990$, e poi di qualche millesimo per volta, con metodi che diventano convenienti per matrici più grandi di qualunque matrice esistente. Il limite dal basso conosciuto è $2$, perché almeno si deve leggere tutto. Fra $2$ e $2{,}37$ nessuno sa dove stia la verità. Nel $2022$ un programma che impara giocando ha trovato ricette nuove per matrici piccole, e ha rimesso in moto la ricerca.
 @ Strassen, who worked on probability, was trying to prove that eight products are necessary. To understand the problem he reduced it to the poorest case, numbers worth only $0$ and $1$, and looked by hand for all the combinations. He found one with seven. The article he published is three pages long. Since then the exponent has gone down several times: under $2.5$ in $1981$, under $2.38$ in $1990$, and then by a few thousandths at a time, with methods that become convenient for matrices larger than any existing matrix. The known limit from below is $2$, because at least everything must be read. Between $2$ and $2.37$ nobody knows where the truth lies. In $2022$ a program that learns by playing found new recipes for small matrices, and set the research in motion again.
 :::
@@ -111,7 +111,7 @@ Se $n$ cade fra due potenze di $b$, $T(n)$ sta fra i valori alle due potenze, ch
 @ If $n$ falls between two powers of $b$, $T(n)$ lies between the values at the two powers, which differ by a fixed factor: the growth is the same.
 
 # esempi
-::: esempio Quanto si guadagna con sette ¦ How much is gained with seven
+::: esempio Guadagno per matrici di ordine $1024$ ¦ Gain for matrices of order $1024$
 Due matrici $1024\times1024$. Quanti prodotti di numeri con il metodo della scuola? E con Strassen fino in fondo? E se ci si ferma a blocchi da $64$?
 @ Two $1024\times1024$ matrices. How many products of numbers with the school method? And with Strassen all the way down? And if we stop at blocks of $64$?
 **Scuola.** $1024^3=2^{30}\approx1{,}07\cdot10^9$, cioè $8^{10}$.
@@ -121,7 +121,7 @@ Due matrici $1024\times1024$. Quanti prodotti di numeri con il metodo della scuo
 **A metà strada.** Quattro divisioni portano a $7^4=2401$ blocchi da $64$, ciascuno $64^3=262\,144$ prodotti: $6{,}3\cdot10^8$. In pratica si fa così: sotto una certa misura le diciotto somme di Strassen costano più del prodotto risparmiato.
 @ **Half-way.** Four divisions lead to $7^4=2401$ blocks of $64$, each $64^3=262\,144$ products: $6.3\cdot10^8$. In practice it is done this way: below a certain size Strassen's eighteen sums cost more than the product saved.
 :::
-::: esempio Scegliere fra tre progetti ¦ Choosing between three designs
+::: esempio Confronto fra tre ricorrenze ¦ Comparison of three recurrences
 Tre modi di risolvere lo stesso problema. $A$: cinque problemi grandi metà, lavoro $n$. $B$: due problemi grandi $n-1$, lavoro costante. $C$: nove problemi grandi un terzo, lavoro $n^2$. Quale scegli?
 @ Three ways of solving the same problem. $A$: five problems half as large, work $n$. $B$: two problems of size $n-1$, constant work. $C$: nine problems a third as large, work $n^2$. Which do you choose?
 **A.** $c=\log_25\approx2{,}32>1$: $\Theta(n^{2{,}32})$.
@@ -187,21 +187,21 @@ Ogni riga si avvicina a un numero fisso: è il fattore che $\Theta$ nasconde, e 
 @ Every line approaches a fixed number: it is the factor that $\Theta$ hides, and the predicted growth is right.
 
 # errori
-::: errore Credere che dividere basti ¦ Believing that dividing is enough
+::: errore Divisione creduta sempre vantaggiosa ¦ Division believed always advantageous
 Dividere un problema in quattro metà con lavoro lineare dà $n^2$, come il metodo ingenuo. Si guadagna quando i pezzi sono **meno** di quelli che servirebbero, o quando combinare costa poco.
 @ Dividing a problem into four halves with linear work gives $n^2$, like the naive method. We gain when the pieces are **fewer** than those that would be needed, or when combining costs little.
 :::
-::: errore Applicare il teorema a pezzi che calano di uno ¦ Applying the theorem to pieces that shrink by one
+::: errore Teorema applicato a una riduzione unitaria ¦ Theorem applied to a unit reduction
 $T(n)=2T(n-1)+1$ ha $n$ piani, contro i $\log n$ di una divisione. Il teorema chiede $\tfrac nb$ con $b>1$ fisso.
 @ $T(n)=2T(n-1)+1$ has $n$ levels, against the $\log n$ of a division. The theorem asks for $\tfrac nb$ with fixed $b>1$.
 :::
-::: errore Dimenticare il lavoro nascosto ¦ Forgetting the hidden work
+::: errore Costo della copia trascurato ¦ Neglected copying cost
 Copiare i pezzi a ogni chiamata aggiunge $n$ al lavoro: una ricerca per metà che copia mezzo elenco diventa $T(\tfrac n2)+n=\Theta(n)$, e il logaritmo è perso.
 @ Copying the pieces at every call adds $n$ to the work: a search by halves that copies half the list becomes $T(\tfrac n2)+n=\Theta(n)$, and the logarithm is lost.
 :::
 
 # esercizi
-::: esercizio Tre ricorrenze ¦ Three recurrences [base]
+::: esercizio Applicazione del teorema principale ¦ Application of the master theorem [base]
 Applica il teorema a $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\tfrac n3)+1$.
 @ Apply the theorem to $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\tfrac n3)+1$.
 >>> soluzione
@@ -214,7 +214,7 @@ Applica il teorema a $T(n)=4T(\tfrac n2)+n^2$, $T(n)=T(\tfrac n2)+n$, $T(n)=3T(\
 **La terza.** $c=1>0$: $\Theta(n)$. Contano le $n$ foglie.
 @ **The third.** $c=1>0$: $\Theta(n)$. The $n$ leaves count.
 :::
-::: esercizio Sommare i piani ¦ Adding the levels [base]
+::: esercizio Somma dei livelli di una ricorrenza ¦ Sum of the levels of a recurrence [base]
 Per $T(n)=3T(\tfrac n2)+n$ con $T(1)=1$ scrivi il lavoro di ogni piano con $n=8$ e il totale. Quale frazione è delle foglie?
 @ For $T(n)=3T(\tfrac n2)+n$ with $T(1)=1$ write the work of every level with $n=8$ and the total. What fraction belongs to the leaves?
 >>> soluzione
@@ -224,7 +224,7 @@ Per $T(n)=3T(\tfrac n2)+n$ con $T(1)=1$ scrivi il lavoro di ogni piano con $n=8$
 **La frazione.** $\tfrac{27}{65}\approx42\%$, e tende a $1-\tfrac1r=\tfrac13$ quando $n$ cresce, con $r=\tfrac32$. Il resto sta nei piani appena sopra: per la crescita contano lo stesso.
 @ **The fraction.** $\tfrac{27}{65}\approx42\%$, and tends to $1-\tfrac1r=\tfrac13$ as $n$ grows, with $r=\tfrac32$. The rest lies in the levels just above: for the growth they count the same.
 :::
-::: esercizio Un caso fuori dal teorema ¦ A case outside the theorem [medio]
+::: esercizio Ricorrenza con fattore logaritmico ¦ Recurrence with a logarithmic factor [medio]
 $T(n)=2T(\tfrac n2)+n\log_2n$, con $T(1)=1$. Perché il teorema non si applica? Somma i piani per $n=2^m$ e trova la crescita.
 @ $T(n)=2T(\tfrac n2)+n\log_2n$, with $T(1)=1$. Why does the theorem not apply? Add the levels for $n=2^m$ and find the growth.
 >>> soluzione
@@ -237,7 +237,7 @@ $T(n)=2T(\tfrac n2)+n\log_2n$, con $T(1)=1$. Perché il teorema non si applica? 
 **La somma.** $n\bigl(m+(m-1)+\dots+1\bigr)+n=n\tfrac{m(m+1)}2+n$, quindi $\Theta(n\log^2n)$.
 @ **The sum.** $n\bigl(m+(m-1)+\dots+1\bigr)+n=n\tfrac{m(m+1)}2+n$, hence $\Theta(n\log^2n)$.
 :::
-::: esercizio Un record da battere ¦ A record to beat [medio]
+::: esercizio Prodotto a blocchi di ordine tre ¦ Block product of order three [medio]
 Si cerca un metodo per matrici che divida in blocchi $3\times3$ con lavoro extra $n^2$. Con quanti prodotti di blocchi, al più, batterebbe Strassen? Il metodo ingenuo quanti ne usa?
 @ We look for a method for matrices that divides into $3\times3$ blocks with extra work $n^2$. With how many block products, at most, would it beat Strassen? How many does the naive method use?
 >>> soluzione
@@ -250,7 +250,7 @@ Si cerca un metodo per matrici che divida in blocchi $3\times3$ con lavoro extra
 **Una curiosità.** Il migliore conosciuto ne usa $23$, dal $1976$. Nessuno sa se si possa scendere, e $19$ è il limite dimostrato dal basso.
 @ **A curiosity.** The best known uses $23$, since $1976$. Nobody knows whether one can go lower, and $19$ is the proved limit from below.
 :::
-::: esercizio Una mediana senza fortuna ¦ A median without luck [avanzato]
+::: esercizio Selezione deterministica in tempo lineare ¦ Deterministic linear-time selection [avanzato]
 Per scegliere un perno sicuro si divide la fila in gruppi di $5$, si trova la mediana di ciascuno, e si prende la mediana di quelle mediane, chiamando lo stesso metodo. Mostra che almeno $\tfrac3{10}$ degli elementi, circa, stanno da ogni parte del perno. Deduci $T(n)\le T(\tfrac n5)+T(\tfrac{7n}{10})+dn$ e dimostra che $T(n)=O(n)$. Che cosa succede con gruppi di $3$?
 @ To choose a safe pivot we divide the row into groups of $5$, find the median of each, and take the median of those medians, calling the same method. Show that at least about $\tfrac3{10}$ of the elements lie on each side of the pivot. Deduce $T(n)\le T(\tfrac n5)+T(\tfrac{7n}{10})+dn$ and prove that $T(n)=O(n)$. What happens with groups of $3$?
 >>> soluzione
@@ -265,7 +265,7 @@ Per scegliere un perno sicuro si divide la fila in gruppi di $5$, si trova la me
 :::
 
 # domande
-::: domanda Chi vince ¦ Who wins
+::: domanda Termine dominante di una ricorrenza ¦ Dominant term of a recurrence
 In $T(n)=5T(\tfrac n2)+n^2$, quale parte dell'albero decide la crescita?
 @ In $T(n)=5T(\tfrac n2)+n^2$, which part of the tree decides the growth?
 ( ) Tutti i piani allo stesso modo. | Succederebbe con $a=4$.
@@ -275,7 +275,7 @@ In $T(n)=5T(\tfrac n2)+n^2$, quale parte dell'albero decide la crescita?
 ( ) La radice: $n^2$ è il lavoro più grande di un singolo nodo. | I nodi in basso sono piccoli e moltissimi.
 @ The root: $n^2$ is the largest work of a single node. | The nodes at the bottom are small and very many.
 :::
-::: domanda Un prodotto in meno ¦ One product fewer
+::: domanda Numero di sottoproblemi ed esponente ¦ Number of subproblems and exponent
 Perché passare da $8$ a $7$ prodotti cambia l'esponente?
 @ Why does going from $8$ to $7$ products change the exponent?
 ( ) Perché le somme di Strassen sono gratis. | Costano $n^2$ per piano, e restano sotto le foglie.
@@ -285,7 +285,7 @@ Perché passare da $8$ a $7$ prodotti cambia l'esponente?
 ( ) Perché il lavoro cala di un ottavo. | Un ottavo in meno una volta sola lascerebbe $n^3$.
 @ Because the work decreases by an eighth. | An eighth less once only would leave $n^3$.
 :::
-::: domanda Il pareggio ¦ The tie
+::: domanda Condizione per il fattore logaritmico ¦ Condition for the logarithmic factor
 Quando compare un logaritmo nella soluzione?
 @ When does a logarithm appear in the solution?
 ( ) Ogni volta che si divide in due. | $T(\tfrac n2)+n$ dà $\Theta(n)$, senza logaritmo.

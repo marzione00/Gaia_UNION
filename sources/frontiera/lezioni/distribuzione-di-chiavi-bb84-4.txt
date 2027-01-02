@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Impulsi con un fotone di troppo ¦ Pulses with one photon too many
+::: problema Impulsi con più di un fotone ¦ Pulses with more than one photon
 Il [protocollo BB84](unit:distribuzione-di-chiavi-bb84-1) chiede un fotone alla volta. Le sorgenti commerciali usano un laser attenuato fino a mezzo fotone per impulso, in media. In media, appunto: molti impulsi sono vuoti, alcuni portano un fotone, qualcuno ne porta due, **uguali**. Eva può tenersene uno e lasciare passare l'altro. Aspetta la telefonata, misura il suo nella base giusta, senza lasciare un solo errore. La sicurezza dimostrata nelle lezioni precedenti è svanita?
 @ The [BB84 protocol](unit:distribuzione-di-chiavi-bb84-1) requires one photon at a time. Commercial sources use a laser attenuated down to half a photon per pulse, on average. On average, precisely: many pulses are empty, some carry one photon, a few carry two, **equal**. Eve can keep one and let the other pass. She waits for the phone call, measures hers in the right basis, without leaving a single error. Has the security proved in the previous lessons vanished?
 :::
@@ -112,7 +112,7 @@ Lo dimostrarono nel $2017$ Stefano Pirandola e colleghi. A cinquecento chilometr
 @ Stefano Pirandola and colleagues proved it in $2017$. At five hundred kilometres, with a billion pulses per second, the ceiling is one digit every seven seconds.
 **Oltre il limite.** Serve qualcosa a metà strada. I [ripetitori](unit:teletrasporto-e-codifica-superdensa-4) lo faranno, un giorno. Dal $2018$ esiste uno schema più semplice, a **campi gemelli**: Ada e Bruno spediscono entrambi luce verso una stazione centrale, che la fa interferire e annuncia l'esito senza conoscere le cifre. Ogni fotone percorre metà della strada, e la resa cala come $\sqrt\eta$. Così si sono superati gli $800$ chilometri di fibra nel $2022$ e i $1000$ nel $2023$, con rivelatori quasi a zero assoluto e rese di laboratorio.
 @ **Beyond the limit.** Something halfway is needed. [Repeaters](unit:teletrasporto-e-codifica-superdensa-4) will do it, one day. Since $2018$ there has been a simpler scheme, with **twin fields**: Ada and Bruno both send light to a central station, which makes it interfere and announces the outcome without knowing the digits. Every photon travels half of the way, and the yield falls like $\sqrt\eta$. In this way $800$ kilometres of fibre were exceeded in $2022$ and $1000$ in $2023$, with detectors almost at absolute zero and laboratory yields.
-::: approfondimento Apparecchi da credere sulla parola ¦ Devices to be taken at their word
+::: approfondimento Sicurezza indipendente dai dispositivi ¦ Device-independent security
 Una dimostrazione riguarda un modello. Nel $2010$ il gruppo di Vadim Makarov abbagliò con una luce intensa i rivelatori di due sistemi in commercio, e li fece scattare a comando: la chiave passava intera nelle sue mani, senza errori. La falla fu chiusa, e ne restò una domanda: come fidarsi di una scatola? Esiste una risposta estrema, in cui la sicurezza si legge dalla violazione della [disuguaglianza CHSH](unit:sistemi-composti-ed-entanglement-4) e gli apparecchi possono essere stati costruiti da Eva. All'inizio del $2026$ un gruppo cinese l'ha realizzata con singoli atomi legati da fibre, fino a cento chilometri in condizioni ideali di conteggio. Per l'uso quotidiano, le agenzie di sicurezza francese, tedesca, olandese e svedese raccomandavano nel $2024$ di dare la precedenza alla [crittografia post-quantum](unit:crittografia-su-reticoli-1), che gira sulle reti esistenti: la distribuzione quantistica richiede linee dedicate, stazioni intermedie fidate, e un modo di autenticare la telefonata.
 @ A proof concerns a model. In $2010$ Vadim Makarov's group dazzled with bright light the detectors of two systems on the market, and made them click on command: the whole key passed into their hands, without errors. The flaw was closed, and a question remained: how can one trust a box? There is an extreme answer, in which security is read from the violation of the [CHSH inequality](unit:sistemi-composti-ed-entanglement-4) and the devices may have been built by Eve. At the beginning of $2026$ a Chinese group realised it with single atoms linked by fibres, up to a hundred kilometres in ideal counting conditions. For everyday use, the French, German, Dutch and Swedish security agencies recommended in $2024$ giving precedence to [post-quantum cryptography](unit:crittografia-su-reticoli-1), which runs on existing networks: quantum distribution requires dedicated lines, trusted intermediate stations, and a way of authenticating the phone call.
 :::
@@ -219,7 +219,7 @@ Ottanta chilometri di fibra, rivelatori al $20\%$, $\mu=0{,}5$, un miliardo di i
 **Le rivelazioni.** $10^9\cdot0{,}5\cdot0{,}0251\cdot0{,}2=2{,}5\cdot10^6$ al secondo, e metà restano dopo il confronto delle basi: $1{,}26\cdot10^6$.
 @ **The detections.** $10^9\cdot0.5\cdot0.0251\cdot0.2=2.5\cdot10^6$ per second, and half are left after the comparison of the bases: $1.26\cdot10^6$.
 :::
-::: esercizio Distanza massima per il buio ¦ Maximum distance because of the dark [medio]
+::: esercizio Distanza massima e conteggi di buio ¦ Maximum distance and dark counts [medio]
 Un rivelatore scatta al buio una volta su un milione di impulsi, e quello scatto è giusto metà delle volte. Con $\mu=0{,}5$ e rivelatori al $20\%$, a quale distanza il buio da solo porta gli errori all'$11\%$?
 @ A detector clicks in the dark once in a million pulses, and that click is right half of the time. With $\mu=0.5$ and detectors at $20\%$, at which distance does the dark alone take the errors to $11\%$?
 >>> soluzione
@@ -260,7 +260,7 @@ A $500$ chilometri, con un miliardo di impulsi al secondo e rivelatori perfetti,
 :::
 
 # domande
-::: domanda Silenzio dell'attacco ¦ Silence of the attack
+::: domanda Invisibilità dell'attacco ¦ Invisibility of the attack
 Perché l'attacco sugli impulsi doppi non lascia errori?
 @ Why does the attack on double pulses leave no errors?
 ( ) Eva misura nella base giusta prima di rispedire. | Al momento della spedizione la base è segreta.
@@ -270,7 +270,7 @@ Perché l'attacco sugli impulsi doppi non lascia errori?
 ( ) Gli errori ci sono, troppo piccoli per vederli. | Sono esattamente zero.
 @ There are errors, too small to be seen. | They are exactly zero.
 :::
-::: domanda Forza delle esche ¦ Strength of the decoys
+::: domanda Efficacia delle esche ¦ Effectiveness of the decoys
 Che cosa impedisce a Eva di trattare le esche in modo diverso dai segnali?
 @ What prevents Eve from treating the decoys differently from the signals?
 ( ) Le esche sono sempre vuote. | Sarebbero inutili per contare i fotoni soli.
