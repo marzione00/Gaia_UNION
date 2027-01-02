@@ -69,7 +69,7 @@ Il divieto riguarda gli stati **sconosciuti**. Conviene separare tre situazioni.
 
 - **Uno stato di cui si ha la ricetta** si prepara quante volte si vuole. Le mille esecuzioni di un circuito sono mille preparazioni.
 - **I bit ordinari** si copiano, perché $\ket0$ e $\ket1$ sono perpendicolari. La fotocopiatrice della vita quotidiana è salva.
-- **Uno stato sconosciuto si può spostare**, da un qubit a un altro, purché l'originale vada distrutto. Lo farà il teletrasporto.
+- **Uno stato sconosciuto si può spostare**, da un qubit a un altro, purché l'originale vada distrutto. Lo farà il [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2).
 
 **Contare le prove.** Senza copie, una probabilità si conosce soltanto ripetendo preparazione e misura.
 
@@ -264,6 +264,6 @@ Per stimare una probabilità hai usato $10\,000$ prove. Quante ne servono per di
 
 **Prima di questa lezione**: [Distinguibilità di stati e limite di Helstrom](unit:misura-e-regola-di-born-3); [Proporzioni, differenze, ricampionamento](unit:intervalli-di-confidenza-3).
 
-**Dopo questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1).
+**Dopo questa lezione**: [Grandezze e valori misurati](unit:osservabili-e-autovalori-1); [Teletrasporto di uno stato](unit:teletrasporto-e-codifica-superdensa-2), dove lo stato si sposta senza copie; [Protocollo BB84](unit:distribuzione-di-chiavi-bb84-1), che ne fa una protezione.
 
 **Per approfondire**: W. K. Wootters, W. H. Zurek, «A single quantum cannot be cloned», 1982; S. Wiesner, «Conjugate coding», 1983; N. D. Mermin, *Quantum Computer Science: An Introduction*, capitoli 1 e 6.

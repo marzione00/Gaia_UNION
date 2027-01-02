@@ -1,0 +1,302 @@
+unit: standard-e-migrazione-post-quantum-2
+titolo: Livelli di sicurezza e costo degli attacchi ¦ Security levels and cost of the attacks
+sottotitolo: Come si misura una protezione che nessuno ha mai infranto, contro macchine ordinarie e quantistiche ¦ How to measure a protection that nobody has ever broken, against ordinary and quantum machines
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Confronto fra serrature diverse ¦ Comparison between different locks
+ML-KEM esiste in tre taglie, $512$, $768$ e $1024$. AES in tre, $128$, $192$ e $256$. RSA ne ha una da $2048$, che vale quanto AES con $112$. I numeri misurano cose diverse: incognite, bit di chiave, cifre di un prodotto. Un amministratore deve sceglierne uno per ciascun sistema, e deve giustificarlo. Con quale metro si confrontano?
+@ ML-KEM exists in three sizes, $512$, $768$ and $1024$. AES in three, $128$, $192$ and $256$. RSA has one of $2048$, which is worth as much as AES with $112$. The numbers measure different things: unknowns, bits of key, digits of a product. An administrator must choose one for each system, and must justify it. With which yardstick are they compared?
+:::
+Serve una sola grandezza: il **lavoro** dell'attacco migliore che si conosca. E poiché esistono due tipi di macchine, servono due conti, di cui il secondo nasconde una sorpresa. Una macchina quantistica che debba finire in tempo utile perde gran parte del suo vantaggio.
+@ A single quantity is needed: the **work** of the best attack known. And since there are two kinds of machines, two computations are needed, of which the second hides a surprise. A quantum machine that must finish in useful time loses most of its advantage.
+
+# idea
+::: idea Casseforti classificate per confronto ¦ Safes classified by comparison
+Le casseforti si vendono con una classe di resistenza. Nessun fabbricante scrive «inviolabile»: scrive che un ladro esperto, con attrezzi di un certo tipo, impiegherebbe almeno un certo tempo. La classe si assegna confrontando la cassaforte nuova con una **campione**, che tutti conoscono e che generazioni di scassinatori hanno provato ad aprire. Se l'attacco migliore costa almeno quanto quello sulla campione, le due stanno nella stessa classe.
+@ Safes are sold with a resistance class. No manufacturer writes "inviolable": they write that an expert thief, with tools of a certain type, would take at least a certain time. The class is assigned by comparing the new safe with a **reference** one, which everybody knows and which generations of burglars have tried to open. If the best attack costs at least as much as the one on the reference, the two are in the same class.
+:::
+In crittografia le campioni sono AES e le funzioni d'impronta. Hanno decenni di attacchi falliti alle spalle, e contro di esse resta soltanto la forza bruta.
+@ In cryptography the references are AES and the hash functions. They have decades of failed attacks behind them, and against them only brute force is left.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Le casseforti si collaudano aprendole davvero. Qui nessuno ha mai completato l'attacco: il costo si calcola su esemplari piccoli e si prolunga la curva.
+@ Safes are tested by really opening them. Here nobody has ever completed the attack: the cost is computed on small specimens and the curve is extended.
+- Una cassaforte invecchia da sola, lentamente. Un cifrario può perdere la classe in un pomeriggio, se qualcuno trova un'idea.
+@ A safe ages by itself, slowly. A cipher can lose its class in an afternoon, if someone finds an idea.
+
+# esperimento
+Per tre categorie di sicurezza il laboratorio mostra il lavoro di un attacco ordinario ad AES, quello di un attacco quantistico allo stesso AES, e quello ordinario contro la taglia corrispondente di ML-KEM. Il primo cursore dice quante porte la macchina quantistica può eseguire **in fila**, prima della scadenza.
+@ For three security categories the laboratory shows the work of an ordinary attack on AES, that of a quantum attack on the same AES, and the ordinary one against the corresponding size of ML-KEM. The first slider tells how many gates the quantum machine can perform **in a row**, before the deadline.
+::: previsione Durata di un attacco quantistico ad AES-128 ¦ Duration of a quantum attack on AES-128
+Con $2^{64}$ porte in fila per macchina, un attacco quantistico ad AES-128 chiede $2^{93}$ porte in tutto, contro le $2^{143}$ di uno ordinario. Sembra un crollo. Se una porta dura un microsecondo, quanto deve lavorare ogni macchina?
+@ With $2^{64}$ gates in a row per machine, a quantum attack on AES-128 requires $2^{93}$ gates in all, against the $2^{143}$ of an ordinary one. It looks like a collapse. If a gate lasts a microsecond, how long must each machine work?
+( ) Circa un mese.
+@ About a month.
+( ) Circa dieci anni.
+@ About ten years.
+( ) Circa mille anni.
+@ About a thousand years.
+(x) Circa seicentomila anni.
+@ About six hundred thousand years.
+>>> esito
+$2^{64}$ microsecondi sono $585\,000$ anni, e di macchine ne servono $2^{29}$, mezzo miliardo. Chi vuole finire in dieci anni ha spazio per $2^{48}$ porte in fila, e il conto delle macchine sale a $2^{61}$.
+@ $2^{64}$ microseconds are $585\,000$ years, and $2^{29}$ machines are needed, half a billion. Whoever wants to finish in ten years has room for $2^{48}$ gates in a row, and the count of the machines rises to $2^{61}$.
+:::
+::: laboratorio migrazione
+{"vista":"livelli","scelte":[{"nome":"⟦porte da un microsecondo¦one-microsecond gates⟧","profondita":64,"nanosecondi":1000},{"nome":"⟦porte da un nanosecondo¦one-nanosecond gates⟧","profondita":58,"nanosecondi":1}]}
+---
+Abbassa le porte in fila finché ogni macchina lavora circa dieci anni. Quante macchine servono? Che cosa succede alla barra gialla della categoria $1$ quando le porte in fila superano $2^{78}$? Infine confronta le barre grigie con quelle azzurre.
+@ Lower the gates in a row until each machine works about ten years. How many machines are needed? What happens to the yellow bar of category $1$ when the gates in a row exceed $2^{78}$? Finally compare the grey bars with the blue ones.
+:::
+Oltre $2^{78}$ porte in fila una macchina sola basta a finire la ricerca, e altro tempo non abbassa più il costo. Le barre grigie superano di poco le azzurre: ML-KEM è stato dimensionato per questo.
+@ Beyond $2^{78}$ gates in a row a single machine is enough to finish the search, and more time no longer lowers the cost. The grey bars slightly exceed the blue ones: ML-KEM was sized for this.
+
+# formalismo
+::: definizione Bit di sicurezza ¦ Bits of security
+Un sistema ha $\lambda$ **bit di sicurezza** contro un tipo di macchina se il miglior attacco noto richiede circa $2^\lambda$ operazioni elementari di quella macchina.
+@ A system has $\lambda$ **bits of security** against a type of machine if the best known attack requires about $2^\lambda$ elementary operations of that machine.
+:::
+La definizione contiene la parola «noto»: un numero di bit è una fotografia, con una data.
+@ The definition contains the word "known": a number of bits is a photograph, with a date.
+Per un attacco ordinario il lavoro si divide fra molte macchine senza perdite, e contare le operazioni basta. Per la ricerca quantistica vale una [regola diversa](unit:algoritmo-di-grover-4): $p$ macchine accelerano di $\sqrt p$ soltanto. Chi ha fretta paga di più. Il NIST ne tiene conto con un limite alla profondità.
+@ For an ordinary attack the work is divided among many machines without losses, and counting the operations is enough. For quantum search a [different rule](unit:algoritmo-di-grover-4) holds: $p$ machines speed up by $\sqrt p$ only. Whoever is in a hurry pays more. NIST takes this into account with a limit on the depth.
+::: definizione Profondità massima ¦ Maximum depth
+La **profondità massima** $D$ è il numero di porte che una macchina quantistica può eseguire una dopo l'altra prima della scadenza. Il NIST considera tre valori: $2^{40}$, circa un anno di lavoro delle macchine immaginate oggi; $2^{64}$, ciò che un calcolatore ordinario esegue in fila in un decennio; $2^{96}$, il limite estremo di atomi che si scambiano segnali alla velocità della luce per un millennio.
+@ The **maximum depth** $D$ is the number of gates that a quantum machine can perform one after the other before the deadline. NIST considers three values: $2^{40}$, about a year of work of the machines imagined today; $2^{64}$, what an ordinary computer performs in a row in a decade; $2^{96}$, the extreme limit of atoms exchanging signals at the speed of light for a millennium.
+:::
+::: legge Costo di una ricerca con scadenza ¦ Cost of a search with a deadline
+Se la ricerca intera su una macchina sola richiederebbe $G$ porte e profondità $D_0$, con una profondità massima $D<D_0$ il lavoro totale diventa
+@ If the whole search on a single machine would require $G$ gates and depth $D_0$, with a maximum depth $D<D_0$ the total work becomes
+= $$\frac{G\,D_0}D.$$
+Il prodotto fra lavoro e durata resta costante.
+@ The product of work and duration stays constant.
+:::
+::: lettura Lavoro e profondità per AES-128 ¦ Work and depth for AES-128
+{{fig:lavoroeprofondita}}
+---
+$$\parte{o}{2^{143}}\qquad\text{⟦contro¦against⟧}\qquad\parte{g}{\frac{2^{157}}D},\quad\parte{u}{D\le2^{78}}$$
+[o] $2^{143}$ : porte di un attacco ordinario, comunque diviso fra le macchine
+@ gates of an ordinary attack, however it is divided among the machines
+[g] $2^{157}/D$ : porte di un attacco con Grover: cala soltanto se ogni macchina può lavorare più a lungo
+@ gates of an attack with Grover: it falls only if every machine can work longer
+[u] $2^{78}$ : da qui in poi una macchina finisce da sola
+@ from here on one machine finishes by itself
+:::
+::: definizione Categorie di sicurezza del NIST ¦ NIST security categories
+Un sistema appartiene a una **categoria** se ogni attacco noto costa almeno quanto quello sul campione corrispondente, sia per le macchine ordinarie sia per quelle quantistiche.
+@ A system belongs to a **category** if every known attack costs at least as much as the one on the corresponding reference, both for ordinary machines and for quantum ones.
+= | ⟦Categoria¦Category⟧ | ⟦Campione¦Reference⟧ | ⟦Porte ordinarie¦Ordinary gates⟧ | ⟦Porte quantistiche¦Quantum gates⟧ | ⟦Sistemi¦Systems⟧ |
+= |---|---|---|---|---|
+= | 1 | AES-128 | $2^{143}$ | $2^{157}/D$ | ML-KEM-512, SLH-DSA-128 |
+= | 2 | SHA-256 | $2^{146}$ |  | ML-DSA-44 |
+= | 3 | AES-192 | $2^{207}$ | $2^{221}/D$ | ML-KEM-768, ML-DSA-65 |
+= | 5 | AES-256 | $2^{272}$ | $2^{285}/D$ | ML-KEM-1024, ML-DSA-87 |
+:::
+I numeri quantistici sono quelli di un'analisi del $2020$; il bando originale del NIST, del $2016$, ne dava di più alti, $2^{170}$, $2^{233}$ e $2^{298}$. Si usano qui i più favorevoli a chi attacca. La seconda categoria ha come campione la ricerca di due messaggi con la stessa impronta, per la quale le macchine quantistiche non offrono un vantaggio pratico noto.
+@ The quantum numbers are those of an analysis of $2020$; the original NIST call, of $2016$, gave higher ones, $2^{170}$, $2^{233}$ and $2^{298}$. Here the ones most favourable to the attacker are used. The second category has as reference the search for two messages with the same hash, for which quantum machines offer no known practical advantage.
+**Il conto per i reticoli.** Gli attacchi a ML-KEM cercano un [vettore corto](unit:crittografia-su-reticoli-1) in un reticolo con centinaia di dimensioni. Chi lo ha progettato stima $2^{151}$, $2^{215}$ e $2^{287}$ porte ordinarie per le tre taglie, e un guadagno quantistico modesto. Sono stime: gli stessi autori indicano un'incertezza di alcune decine di bit, in su e in giù, e per questo la scelta prudente è salire di una categoria.
+@ **The computation for lattices.** Attacks on ML-KEM look for a [short vector](unit:crittografia-su-reticoli-1) in a lattice with hundreds of dimensions. Its designers estimate $2^{151}$, $2^{215}$ and $2^{287}$ ordinary gates for the three sizes, and a modest quantum gain. They are estimates: the authors themselves indicate an uncertainty of a few tens of bits, up and down, and this is why the prudent choice is to go up by one category.
+::: metodo Scelta di un livello ¦ Choice of a level
+1. Si stabilisce per quanti anni la protezione deve reggere.
+@ 1. Establish for how many years the protection must hold.
+2. Per i cifrari a chiave segreta basta AES-128; AES-256 costa poco di più, e toglie ogni discussione.
+@ 2. For secret-key ciphers AES-128 is enough; AES-256 costs little more, and ends every discussion.
+3. Per i sistemi giovani, come quelli su reticoli, si sceglie una categoria più del necessario: di solito la $3$, la $5$ per i segreti di Stato.
+@ 3. For young systems, like the lattice ones, one chooses a category more than necessary: usually $3$, and $5$ for State secrets.
+4. Tutti gli anelli della catena devono avere categoria simile: vale quella del più debole.
+@ 4. All the links of the chain must have a similar category: what counts is the weakest one's.
+:::
+::: approfondimento Una porta quantistica costa cara ¦ A quantum gate is expensive
+Contare allo stesso modo porte ordinarie e quantistiche è un regalo a chi attacca. Un processore ordinario esegue miliardi di porte al secondo per ciascuna delle sue unità, con una spesa di energia minuscola per ciascuna. Una porta Toffoli protetta da un [codice correttore](unit:correzione-degli-errori-4) occupa migliaia di qubit per qualche microsecondo, dentro un impianto che li raffredda e li sorveglia. Il divario è di molti ordini di grandezza, e si traduce in decine di bit che le tabelle lasciano fuori. Il silenzio è voluto: se un giorno le porte quantistiche diventassero economiche, i livelli resterebbero validi.
+@ Counting ordinary and quantum gates in the same way is a gift to the attacker. An ordinary processor performs billions of gates per second for each of its units, at a tiny expense of energy for each. A Toffoli gate protected by a [correcting code](unit:correzione-degli-errori-4) occupies thousands of qubits for a few microseconds, inside a plant that cools and watches over them. The gap is many orders of magnitude, and translates into tens of bits that the tables leave out. The silence is deliberate: if one day quantum gates became cheap, the levels would remain valid.
+:::
+
+# dimostrazione
+**Il prodotto costante.** Una ricerca fra $N$ chiavi dura $T_0=\tfrac\pi4\sqrt N$ giri. Si dividono le chiavi fra $p$ macchine: ciascuna cerca fra $\tfrac Np$ chiavi e impiega $T=\tfrac{T_0}{\sqrt p}$ giri. Per rispettare una scadenza di $T$ giri servono dunque $p=\bigl(\tfrac{T_0}T\bigr)^2$ macchine, e i giri in tutto sono $pT=\tfrac{T_0^2}T$. Se un giro costa $g$ porte e ha profondità $d$, allora $G=gT_0$, $D_0=dT_0$, $D=dT$, e il lavoro totale è
+@ **The constant product.** A search among $N$ keys lasts $T_0=\tfrac\pi4\sqrt N$ rounds. Divide the keys among $p$ machines: each searches among $\tfrac Np$ keys and takes $T=\tfrac{T_0}{\sqrt p}$ rounds. To respect a deadline of $T$ rounds one therefore needs $p=\bigl(\tfrac{T_0}T\bigr)^2$ machines, and the rounds in all are $pT=\tfrac{T_0^2}T$. If a round costs $g$ gates and has depth $d$, then $G=gT_0$, $D_0=dT_0$, $D=dT$, and the total work is
+= $$g\,\frac{T_0^2}T=\frac{(gT_0)(dT_0)}{dT}=\frac{G\,D_0}D.\qquad\square$$
+**Dividere è il meglio.** Il [teorema di ottimalità](unit:algoritmo-di-grover-4) dice che una macchina con $T$ giri ha probabilità di successo al più proporzionale a $\tfrac{T^2}N$. Con $p$ macchine la probabilità è al più $p$ volte tanto: per arrivare vicino a uno serve $pT^2\approx N$, qualunque collaborazione si immagini. $\square$
+@ **Dividing is the best.** The [optimality theorem](unit:algoritmo-di-grover-4) says that a machine with $T$ rounds has a probability of success at most proportional to $\tfrac{T^2}N$. With $p$ machines the probability is at most $p$ times as much: to get near one, $pT^2\approx N$ is needed, whatever collaboration one imagines. $\square$
+
+# esempi
+::: esempio AES-128 con scadenza di dieci anni ¦ AES-128 with a ten-year deadline
+Porte da un microsecondo, dieci anni di tempo. Quante macchine quantistiche servono, e quante porte in tutto?
+@ One-microsecond gates, ten years of time. How many quantum machines are needed, and how many gates in all?
+**La profondità.** Dieci anni sono $3{,}16\cdot10^{14}$ microsecondi: $D=2^{48{,}2}$.
+@ **The depth.** Ten years are $3.16\cdot10^{14}$ microseconds: $D=2^{48.2}$.
+**Il lavoro.** $2^{157-48{,}2}=2^{108{,}8}$ porte.
+@ **The work.** $2^{157-48.2}=2^{108.8}$ gates.
+**Le macchine.** $2^{157-2\cdot48{,}16}=2^{60{,}7}$, circa $1{,}8$ miliardi di miliardi, ciascuna con migliaia di qubit logici.
+@ **The machines.** $2^{157-2\cdot48.16}=2^{60.7}$, about $1.8$ billion billion, each with thousands of logical qubits.
+:::
+::: esempio Stessa scadenza con porte mille volte più veloci ¦ Same deadline with gates a thousand times faster
+Se una porta durasse un nanosecondo, come cambierebbe il conto?
+@ If a gate lasted a nanosecond, how would the computation change?
+**La profondità.** Mille volte di più, circa $2^{10}$: $D=2^{58{,}1}$.
+@ **The depth.** A thousand times more, about $2^{10}$: $D=2^{58.1}$.
+**Le macchine.** $2^{157-2\cdot58{,}13}=2^{40{,}7}$: quasi duemila miliardi. La velocità entra al quadrato, e il numero resta fuori portata.
+@ **The machines.** $2^{157-2\cdot58.13}=2^{40.7}$: almost two thousand billion. The speed enters squared, and the number stays out of reach.
+:::
+::: esempio Anello più debole ¦ The weakest link
+Un servizio usa ML-KEM-1024 per scambiare la chiave, AES-128 per cifrare e firma con ECDSA a $256$ bit. Qual è il suo livello?
+@ A service uses ML-KEM-1024 to exchange the key, AES-128 to encrypt and signs with $256$-bit ECDSA. What is its level?
+**Contro macchine ordinarie.** $128$ bit, per AES e per la firma: la categoria $5$ dello scambio è sprecata.
+@ **Against ordinary machines.** $128$ bits, for AES and for the signature: the category $5$ of the exchange is wasted.
+**Contro quelle quantistiche.** La riservatezza ha categoria $1$. L'autenticità cade con [Shor](unit:algoritmo-di-shor-4), da quando la macchina esisterà.
+@ **Against quantum ones.** Confidentiality has category $1$. Authenticity falls to [Shor](unit:algoritmo-di-shor-4), from when the machine exists.
+:::
+```python Macchine e porte per ogni scadenza ¦ Machines and gates for every deadline
+from math import log2
+
+ANNO = 365.25 * 86400
+⟦campioni¦references⟧ = (("AES-128", 143, 157), ("AES-192", 207, 221), ("AES-256", 272, 285))
+
+def ⟦attacco¦attack⟧(⟦prodotto¦product⟧, D):
+    """⟦Porte in tutto e macchine, in potenze di due, per una profondità 2^D.¦Gates in all and machines, in powers of two, for a depth 2^D.⟧"""
+    D = min(D, ⟦prodotto¦product⟧ / 2)                       # ⟦oltre, una macchina finisce da sola¦beyond this, one machine finishes by itself⟧
+    return ⟦prodotto¦product⟧ - D, ⟦prodotto¦product⟧ - 2 * D
+
+for ⟦nome_porta¦gate_name⟧, ⟦porta¦gate⟧ in (("1 us", 1e-6), ("1 ns", 1e-9)):
+    print(f"⟦una porta dura¦a gate lasts⟧ {⟦nome_porta¦gate_name⟧}")
+    for ⟦anni¦years⟧ in (1, 10, 100):
+        D = log2(⟦anni¦years⟧ * ANNO / ⟦porta¦gate⟧)
+        ⟦riga¦row⟧ = []
+        for ⟦nome¦name⟧, ⟦ordinario¦ordinary⟧, ⟦prodotto¦product⟧ in ⟦campioni¦references⟧:
+            ⟦porte¦gates⟧, ⟦macchine¦machines⟧ = ⟦attacco¦attack⟧(⟦prodotto¦product⟧, D)
+            ⟦riga¦row⟧.append(f"{⟦nome¦name⟧}: 2^{⟦porte¦gates⟧:.0f} ⟦porte¦gates⟧, 2^{⟦macchine¦machines⟧:.0f} ⟦macchine¦machines⟧")
+        print(f"  {⟦anni¦years⟧:3} ⟦anni¦years⟧   " + "    ".join(⟦riga¦row⟧))
+>>> uscita
+⟦una porta dura 1 us¦a gate lasts 1 us⟧
+⟦    1 anni   AES-128: 2^112 porte, 2^67 macchine    AES-192: 2^176 porte, 2^131 macchine    AES-256: 2^240 porte, 2^195 macchine¦    1 years   AES-128: 2^112 gates, 2^67 machines    AES-192: 2^176 gates, 2^131 machines    AES-256: 2^240 gates, 2^195 machines⟧
+⟦   10 anni   AES-128: 2^109 porte, 2^61 macchine    AES-192: 2^173 porte, 2^125 macchine    AES-256: 2^237 porte, 2^189 macchine¦   10 years   AES-128: 2^109 gates, 2^61 machines    AES-192: 2^173 gates, 2^125 machines    AES-256: 2^237 gates, 2^189 machines⟧
+⟦  100 anni   AES-128: 2^106 porte, 2^54 macchine    AES-192: 2^170 porte, 2^118 macchine    AES-256: 2^234 porte, 2^182 macchine¦  100 years   AES-128: 2^106 gates, 2^54 machines    AES-192: 2^170 gates, 2^118 machines    AES-256: 2^234 gates, 2^182 machines⟧
+⟦una porta dura 1 ns¦a gate lasts 1 ns⟧
+⟦    1 anni   AES-128: 2^102 porte, 2^47 macchine    AES-192: 2^166 porte, 2^111 macchine    AES-256: 2^230 porte, 2^175 macchine¦    1 years   AES-128: 2^102 gates, 2^47 machines    AES-192: 2^166 gates, 2^111 machines    AES-256: 2^230 gates, 2^175 machines⟧
+⟦   10 anni   AES-128: 2^99 porte, 2^41 macchine    AES-192: 2^163 porte, 2^105 macchine    AES-256: 2^227 porte, 2^169 macchine¦   10 years   AES-128: 2^99 gates, 2^41 machines    AES-192: 2^163 gates, 2^105 machines    AES-256: 2^227 gates, 2^169 machines⟧
+⟦  100 anni   AES-128: 2^96 porte, 2^34 macchine    AES-192: 2^160 porte, 2^98 macchine    AES-256: 2^224 porte, 2^162 macchine¦  100 years   AES-128: 2^96 gates, 2^34 machines    AES-192: 2^160 gates, 2^98 machines    AES-256: 2^224 gates, 2^162 machines⟧
+```
+Ogni decuplicare del tempo toglie al conto delle macchine un fattore cento. Anche con un secolo e porte da un nanosecondo ne restano decine di miliardi, per la chiave più corta.
+@ Every tenfold increase of the time removes a factor of a hundred from the count of the machines. Even with a century and one-nanosecond gates tens of billions of them are left, for the shortest key.
+
+# errori
+::: errore Dimezzamento dei bit ¦ Halving of the bits
+«Con Grover AES-128 vale $64$ bit.» Il dimezzamento conta i giri di una macchina sola senza scadenza: $2^{64}$ giri in fila, ciascuno di migliaia di porte. Nessuno può aspettarli, e dividerli costa.
+@ "With Grover AES-128 is worth $64$ bits." The halving counts the rounds of a single machine without a deadline: $2^{64}$ rounds in a row, each of thousands of gates. Nobody can wait for them, and dividing them costs.
+:::
+::: errore Bit sommati fra anelli diversi ¦ Bits added across different links
+Cifrare con un sistema da $128$ bit una chiave protetta da un altro da $192$ lascia $128$. Le protezioni in fila valgono la più debole, e il livello del sistema più forte serve soltanto a consumare batteria.
+@ Encrypting with a $128$-bit system a key protected by another of $192$ leaves $128$. Protections in a row are worth the weakest one, and the level of the strongest system only serves to use up battery.
+:::
+::: errore Precisione all'unità ¦ Precision to the unit
+Dire che un sistema ha $151$ bit contro i $143$ del campione suggerisce una bilancia. Per i reticoli la stima dipende da come si conta la memoria, che l'attacco occupa in quantità enormi. La differenza di otto bit sta dentro l'incertezza.
+@ Saying that a system has $151$ bits against the $143$ of the reference suggests a pair of scales. For lattices the estimate depends on how one counts the memory, which the attack occupies in enormous quantities. The difference of eight bits lies within the uncertainty.
+:::
+
+# esercizi
+::: esercizio Lavoro alle tre profondità ¦ Work at the three depths [base]
+Calcola le porte quantistiche per AES-192 alle profondità $2^{40}$, $2^{64}$ e $2^{96}$. In quale caso il costo è minore di quello ordinario per AES-128?
+@ Compute the quantum gates for AES-192 at the depths $2^{40}$, $2^{64}$ and $2^{96}$. In which case is the cost smaller than the ordinary one for AES-128?
+>>> soluzione
+**I valori.** $2^{181}$, $2^{157}$ e $2^{125}$.
+@ **The values.** $2^{181}$, $2^{157}$ and $2^{125}$.
+---
+**Il confronto.** Soltanto a $2^{96}$ si scende sotto $2^{143}$: un millennio di lavoro di una macchina al limite della fisica.
+@ **The comparison.** Only at $2^{96}$ does one go below $2^{143}$: a millennium of work of a machine at the limit of physics.
+:::
+::: esercizio Profondità del pareggio ¦ Break-even depth [base]
+A quale profondità l'attacco quantistico ad AES-128 costa quanto quello ordinario, contando alla pari i due tipi di porte? E se una porta quantistica costa quanto $2^{20}$ porte ordinarie?
+@ At which depth does the quantum attack on AES-128 cost as much as the ordinary one, counting the two kinds of gates equally? And if a quantum gate costs as much as $2^{20}$ ordinary gates?
+>>> soluzione
+**Alla pari.** $157-D=143$: $D=2^{14}$, sedicimila porte in fila.
+@ **Equally.** $157-D=143$: $D=2^{14}$, sixteen thousand gates in a row.
+---
+**Con il divario.** $157-D+20=143$: $D=2^{34}$, diciassette miliardi. Al di sotto conviene la macchina ordinaria.
+@ **With the gap.** $157-D+20=143$: $D=2^{34}$, seventeen billion. Below that the ordinary machine is better.
+:::
+::: esercizio Crescita dei calcolatori ordinari ¦ Growth of ordinary computers [medio]
+Supponiamo che oggi un grande centro di calcolo esegua $2^{95}$ porte in un anno. Se la potenza a parità di spesa raddoppiasse ogni due anni e mezzo, quando $2^{143}$ porte diventerebbero il lavoro di un anno?
+@ Suppose that today a large computing centre performs $2^{95}$ gates in a year. If the power at equal expense doubled every two and a half years, when would $2^{143}$ gates become the work of a year?
+>>> soluzione
+**I raddoppi.** $143-95=48$.
+@ **The doublings.** $143-95=48$.
+---
+**Il tempo.** $48\cdot2{,}5=120$ anni, supponendo che il ritmo regga. I limiti fisici del consumo di energia lo fermerebbero molto prima.
+@ **The time.** $48\cdot2.5=120$ years, supposing the pace holds. The physical limits of energy consumption would stop it much earlier.
+:::
+::: esercizio Attacco che cede venti bit ¦ Attack that gains twenty bits [medio]
+Un'idea nuova riduce di $2^{20}$ volte il costo degli attacchi ai reticoli. Con le stime $2^{151}$, $2^{215}$, $2^{287}$, quali taglie di ML-KEM perdono la propria categoria? Quali restano comunque sopra la categoria $1$?
+@ A new idea reduces by $2^{20}$ times the cost of the attacks on lattices. With the estimates $2^{151}$, $2^{215}$, $2^{287}$, which sizes of ML-KEM lose their category? Which stay above category $1$ anyway?
+>>> soluzione
+**I costi nuovi.** $2^{131}$, $2^{195}$, $2^{267}$, contro i campioni $2^{143}$, $2^{207}$, $2^{272}$: tutte e tre scendono sotto la propria.
+@ **The new costs.** $2^{131}$, $2^{195}$, $2^{267}$, against the references $2^{143}$, $2^{207}$, $2^{272}$: all three fall below their own.
+---
+**La categoria 1.** ML-KEM-768 e 1024 restano ben oltre $2^{143}$. Chi aveva scelto una taglia in più continua a dormire.
+@ **Category 1.** ML-KEM-768 and 1024 stay well beyond $2^{143}$. Whoever had chosen one size more goes on sleeping.
+:::
+::: esercizio Molti bersagli insieme ¦ Many targets together [avanzato]
+Una spia possiede $2^{40}$ messaggi cifrati con AES-128, tutti con la stessa prima riga nota e chiavi diverse, e le basta aprirne uno. Quanto lavoro ordinario serve? Come si neutralizza questo vantaggio senza allungare la chiave?
+@ A spy owns $2^{40}$ messages encrypted with AES-128, all with the same known first line and different keys, and opening one is enough for her. How much ordinary work is needed? How is this advantage neutralised without lengthening the key?
+>>> soluzione
+**L'attacco.** Per ogni chiave provata si cifra la riga nota e si cerca il risultato nell'elenco dei $2^{40}$. Ogni prova vale per tutti i bersagli: bastano in media $\tfrac{2^{128}}{2^{40}}=2^{88}$ chiavi.
+@ **The attack.** For every key tried the known line is encrypted and the result is looked up in the list of the $2^{40}$. Every attempt holds for all the targets: on average $\tfrac{2^{128}}{2^{40}}=2^{88}$ keys are enough.
+---
+**Il rimedio.** Un numero diverso e casuale in testa a ogni messaggio: la riga cifrata cambia da uno all'altro, e ogni prova vale per un bersaglio solo.
+@ **The remedy.** A different random number at the head of every message: the encrypted line changes from one to the other, and every attempt holds for a single target.
+---
+**In alternativa.** AES-256 porta il conto a $2^{216}$. La misura della sicurezza deve contare anche quanti bersagli ha davanti chi attacca. $\square$
+@ **Alternatively.** AES-256 takes the count to $2^{216}$. The measure of security must also count how many targets the attacker has in front. $\square$
+:::
+
+# domande
+::: domanda Significato di una categoria ¦ Meaning of a category
+ML-KEM-768 appartiene alla categoria $3$. Che cosa si afferma?
+@ ML-KEM-768 belongs to category $3$. What is being claimed?
+( ) Che nessuno potrà mai romperlo. | La categoria riguarda gli attacchi noti.
+@ That nobody will ever be able to break it. | The category concerns the known attacks.
+(x) Che i migliori attacchi noti costano almeno quanto provare le chiavi di AES-192. | È un confronto con un campione.
+@ That the best known attacks cost at least as much as trying the keys of AES-192. | It is a comparison with a reference.
+( ) Che la sua chiave segreta ha $192$ bit. | È lunga $2400$ byte.
+@ That its secret key has $192$ bits. | It is $2400$ bytes long.
+:::
+::: domanda Effetto di una scadenza ¦ Effect of a deadline
+Chi attacca AES-128 con macchine quantistiche dimezza il tempo a disposizione. Che cosa succede al numero delle macchine e al lavoro totale?
+@ Whoever attacks AES-128 with quantum machines halves the available time. What happens to the number of machines and to the total work?
+(x) Le macchine quadruplicano, il lavoro raddoppia. | $p$ macchine accelerano di $\sqrt p$.
+@ The machines quadruple, the work doubles. | $p$ machines speed up by $\sqrt p$.
+( ) Le macchine raddoppiano, il lavoro quadruplica. | I due ruoli sono scambiati.
+@ The machines double, the work quadruples. | The two roles are swapped.
+( ) Le macchine raddoppiano, il lavoro resta uguale. | Vale per le macchine ordinarie.
+@ The machines double, the work stays the same. | It holds for ordinary machines.
+:::
+::: domanda Scelta per un archivio ventennale ¦ Choice for a twenty-year archive
+Un archivio deve restare segreto per vent'anni. Quale scelta è la più ragionevole?
+@ An archive must stay secret for twenty years. Which choice is the most reasonable?
+( ) ML-KEM-512 con AES-256. | Il sistema più giovane è anche al livello più basso.
+@ ML-KEM-512 with AES-256. | The youngest system is also at the lowest level.
+( ) RSA a $15\,360$ bit con AES-256. | Cade con Shor, qualunque sia la lunghezza ragionevole.
+@ RSA at $15\,360$ bits with AES-256. | It falls to Shor, whatever the reasonable length.
+(x) ML-KEM-1024 con AES-256. | Un margine in più dove le stime sono meno sicure.
+@ ML-KEM-1024 with AES-256. | An extra margin where the estimates are less certain.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La sicurezza si misura con il lavoro del miglior attacco noto, in potenze di due.
+@ Security is measured by the work of the best known attack, in powers of two.
+- Le categorie del NIST confrontano ogni sistema con AES o con una funzione d'impronta.
+@ The NIST categories compare every system with AES or with a hash function.
+- In una ricerca quantistica con scadenza il prodotto fra lavoro e durata è costante: chi ha fretta paga.
+@ In a quantum search with a deadline the product of work and duration is constant: whoever is in a hurry pays.
+- AES-128 resta fuori portata, e AES-256 costa poco di più.
+@ AES-128 stays out of reach, and AES-256 costs little more.
+- Per i sistemi giovani si sale di una categoria, perché le stime hanno decine di bit di incertezza.
+@ For young systems one goes up by a category, because the estimates have tens of bits of uncertainty.
+:::
+**Prima di questa lezione**: [Minaccia quantistica e tempi di migrazione](unit:standard-e-migrazione-post-quantum-1); [Ottimalità e punto di pareggio](unit:algoritmo-di-grover-4).
+@ **Before this lesson**: [Quantum threat and migration times](unit:standard-e-migrazione-post-quantum-1); [Optimality and break-even point](unit:algoritmo-di-grover-4).
+**Dopo questa lezione**: [Firme basate su impronte](unit:standard-e-migrazione-post-quantum-3).
+@ **After this lesson**: [Hash-based signatures](unit:standard-e-migrazione-post-quantum-3).
+**Per approfondire**: NIST, *Submission Requirements and Evaluation Criteria for the Post-Quantum Cryptography Standardization Process*, 2016; S. Jaques, M. Naehrig, M. Roetteler, F. Virdia, «Implementing Grover oracles for quantum key search on AES and LowMC», *Eurocrypt*, 2020.
+@ **Further reading**: NIST, *Submission Requirements and Evaluation Criteria for the Post-Quantum Cryptography Standardization Process*, 2016; S. Jaques, M. Naehrig, M. Roetteler, F. Virdia, “Implementing Grover oracles for quantum key search on AES and LowMC”, *Eurocrypt*, 2020.

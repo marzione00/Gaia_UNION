@@ -1,0 +1,317 @@
+unit: teletrasporto-e-codifica-superdensa-4
+titolo: Scambio di entanglement e ripetitori ¦ Entanglement swapping and repeaters
+sottotitolo: Due qubit che non si sono mai incontrati diventano una coppia, e una linea di mille chilometri diventa possibile ¦ Two qubits that have never met become a pair, and a line of a thousand kilometres becomes possible
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Perdite in una fibra di mille chilometri ¦ Losses in a fibre of a thousand kilometres
+Una buona fibra ottica perde un fotone su due ogni quindici chilometri. Dopo cento chilometri ne arriva uno su cento, dopo mille uno su cento miliardi di miliardi. Una sorgente che tentasse senza sosta, aspettando ogni volta la risposta, consegnerebbe la sua prima coppia in sedici miliardi di anni, più dell'età dell'universo. Le reti ordinarie hanno la stessa fibra e funzionano. Dov'è la differenza?
+@ A good optical fibre loses one photon in two every fifteen kilometres. After a hundred kilometres one in a hundred arrives, after a thousand one in a hundred billion billion. A source that tried without pause, waiting for the answer each time, would deliver its first pair in sixteen billion years, more than the age of the universe. Ordinary networks have the same fibre and work. Where is the difference?
+:::
+Ogni ottanta chilometri una rete ordinaria ha un **amplificatore**, che legge il segnale stanco e ne fa molte copie fresche. Su uno stato quantistico quell'apparecchio è [proibito](unit:misura-e-regola-di-born-4): copiare è la sola cosa che non si può fare. Serve un ripetitore di altra natura, che allunghi il legame senza toccare ciò che vi passerà.
+@ Every eighty kilometres an ordinary network has an **amplifier**, which reads the tired signal and makes many fresh copies of it. On a quantum state that device is [forbidden](unit:misura-e-regola-di-born-4): copying is the one thing that cannot be done. A repeater of another nature is needed, one that lengthens the bond without touching what will pass through it.
+
+# idea
+::: idea Otto dadi sul tavolo ¦ Eight dice on the table
+Si devono ottenere otto sei. Un giocatore lancia ogni volta tutti e otto i dadi, e aspetta che escano insieme: in media gli servono $1\,680\,000$ lanci. Un secondo giocatore lascia sul tavolo i dadi che già mostrano sei e rilancia soltanto gli altri. Finisce in circa quindici lanci.
+@ One must obtain eight sixes. One player throws all eight dice every time, and waits for them to come up together: on average he needs $1\,680\,000$ throws. A second player leaves on the table the dice that already show a six and rethrows only the others. He finishes in about fifteen throws.
+:::
+Un fotone che deve attraversare otto tratti di fila è il primo giocatore. Dividere la linea in otto tratti, con una **memoria** a ogni stazione che conserva i successi, è il secondo. Alla fine gli otto legami brevi si uniscono in uno lungo.
+@ A photon that must cross eight stretches in a row is the first player. Dividing the line into eight stretches, with a **memory** at each station that keeps the successes, is the second. At the end the eight short bonds are joined into a long one.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Un dado sul tavolo resta un sei per sempre. Un qubit in memoria [si deteriora](unit:matrici-densita-e-canali-4), e ha un tempo entro cui va usato.
+@ A die on the table stays a six for ever. A qubit in a memory [deteriorates](unit:matrici-densita-e-canali-4), and has a time within which it must be used.
+- Otto sei si contano e basta. Otto coppie vanno **unite**, e a ogni unione si sommano i loro difetti.
+@ Eight sixes are just counted. Eight pairs must be **joined**, and at each joining their defects add up.
+
+# esperimento
+In alto la linea fra Ada e Bruno, con le sue stazioni. Sotto, l'attesa media per una coppia al variare della distanza: la scala verticale va a salti di mille volte. La curva grigia è un tratto solo.
+@ At the top the line between Ada and Bruno, with its stations. Below, the mean wait for a pair as the distance varies: the vertical scale goes in jumps of thousands of times. The grey curve is a single stretch.
+::: previsione Mille chilometri in otto tratti ¦ A thousand kilometres in eight stretches
+Con un tratto solo servono $5\cdot10^{17}$ secondi per una coppia. La stessa fibra viene divisa in otto tratti uguali, con memorie perfette. Quanto si aspetta, in media?
+@ With a single stretch $5\cdot10^{17}$ seconds are needed for a pair. The same fibre is divided into eight equal stretches, with perfect memories. How long does one wait, on average?
+( ) Un ottavo: due miliardi di anni.
+@ One eighth: two billion years.
+( ) Circa un anno.
+@ About a year.
+( ) Circa un'ora.
+@ About an hour.
+(x) Circa mezzo secondo.
+@ About half a second.
+>>> esito
+Mezzo secondo, un miliardo di miliardi di volte meno. La fibra è la stessa e i fotoni pure: è cambiato il modo di contare i fallimenti. Prima un solo fotone doveva superare otto ostacoli di seguito, ora ogni ostacolo viene superato per conto proprio.
+@ Half a second, a billion billion times less. The fibre is the same and so are the photons: what has changed is the way of counting the failures. Before, a single photon had to get past eight obstacles in a row, now each obstacle is passed on its own.
+:::
+::: laboratorio trasporto
+{"vista":"catena","km":1000,"tratti":8,"F":0.98,"scelte":[{"nome":"⟦Milano – Napoli, 750 km¦Milan – Naples, 750 km⟧","km":750},{"nome":"⟦mille chilometri¦a thousand kilometres⟧","km":1000},{"nome":"⟦fra due città, 200 km¦between two cities, 200 km⟧","km":200}]}
+---
+Su mille chilometri parti da un tratto e raddoppia: quando l'attesa scende sotto un secondo? E la fedeltà finale? Cerca un numero di tratti che tenga insieme tutte e due le cose, prima con fedeltà $0{,}98$ per tratto, poi con $0{,}995$.
+@ Over a thousand kilometres start from one stretch and double: when does the wait fall below one second? And the final fidelity? Look for a number of stretches that keeps both things together, first with fidelity $0.98$ per stretch, then with $0.995$.
+:::
+Con $32$ tratti la coppia arriva in due millesimi di secondo, e la sua fedeltà è scesa a $0{,}57$: quasi inutile. La velocità si compra con la qualità.
+@ With $32$ stretches the pair arrives in two thousandths of a second, and its fidelity has fallen to $0.57$: almost useless. Speed is bought with quality.
+
+# formalismo
+**Unire due legami.** Ada tiene il qubit $3$, legato al qubit $2$ di una stazione intermedia. La stazione possiede anche il qubit $1$, legato allo $0$ di Bruno. Se la stazione [teletrasporta](unit:teletrasporto-e-codifica-superdensa-2) a Bruno il suo qubit $2$, usando la coppia $1,0$, trasferisce anche il legame con Ada.
+@ **Joining two bonds.** Ada holds qubit $3$, tied to qubit $2$ of an intermediate station. The station also owns qubit $1$, tied to Bruno's $0$. If the station [teleports](unit:teletrasporto-e-codifica-superdensa-2) its qubit $2$ to Bruno, using the pair $1,0$, it also transfers the bond with Ada.
+::: legge Scambio di entanglement ¦ Entanglement swapping
+Due coppie di Bell $\ket{\Phi^+}_{32}\ket{\Phi^+}_{10}$, con una misura di Bell sui qubit $2$ e $1$, lasciano i qubit $3$ e $0$ in uno stato di Bell. Le due cifre lette dicono quale. Dopo la correzione $Z^{m_2}X^{m_1}$ sul qubit $0$ lo stato è $\ket{\Phi^+}_{30}$.
+@ Two Bell pairs $\ket{\Phi^+}_{32}\ket{\Phi^+}_{10}$, with a Bell measurement on qubits $2$ and $1$, leave qubits $3$ and $0$ in a Bell state. The two digits read tell which one. After the correction $Z^{m_2}X^{m_1}$ on qubit $0$ the state is $\ket{\Phi^+}_{30}$.
+:::
+::: lettura Due legami brevi, uno lungo ¦ Two short bonds, one long
+{{fig:unionealcentro}}
+---
+$$\parte{m}{\bra{m_2m_1}H_2C_{21}}\;\parte{a}{\ket{\Phi^+}_{32}\ket{\Phi^+}_{10}}=\tfrac12\;X^{m_1}Z^{m_2}\,\parte{b}{\ket{\Phi^+}_{30}}$$
+[a] ⟦le due coppie¦the two pairs⟧ : Ada con la stazione, la stazione con Bruno
+@ Ada with the station, the station with Bruno
+[m] ⟦la misura di Bell¦the Bell measurement⟧ : sui due qubit della stazione, che si sacrificano
+@ on the two qubits of the station, which are sacrificed
+[b] $\ket{\Phi^+}_{30}$ : Ada con Bruno, che non si sono mai scambiati nulla
+@ Ada with Bruno, who have never exchanged anything
+:::
+I qubit $3$ e $0$ potevano essere nati da sorgenti diverse, in città diverse. Il legame si crea misurando **altri** due qubit.
+@ Qubits $3$ and $0$ may have been born from different sources, in different cities. The bond is created by measuring **two other** qubits.
+::: definizione Attenuazione di una fibra ¦ Attenuation of a fibre
+Un fotone supera $L$ chilometri di fibra con probabilità
+@ A photon gets through $L$ kilometres of fibre with probability
+= $$T=10^{-\alpha L/10},$$
+dove $\alpha$ è l'attenuazione in decibel per chilometro: circa $0{,}2$ per le fibre migliori, alla lunghezza d'onda delle telecomunicazioni.
+@ where $\alpha$ is the attenuation in decibels per kilometre: about $0.2$ for the best fibres, at the telecommunication wavelength.
+:::
+Dividere $L$ in $n$ tratti porta ogni tratto a $T^{1/n}$. L'esponente, che era il guaio, si divide per $n$.
+@ Dividing $L$ into $n$ stretches takes each stretch to $T^{1/n}$. The exponent, which was the trouble, is divided by $n$.
+::: metodo Linea con ripetitori quantistici ¦ Line with quantum repeaters
+1. Si divide la linea in $n$ tratti, con una stazione a ogni giunzione e due memorie per stazione.
+@ 1. Divide the line into $n$ stretches, with a station at each junction and two memories per station.
+2. Ogni tratto tenta di creare la propria coppia, e riprova finché riesce. Chi ha finito conserva.
+@ 2. Every stretch tries to create its own pair, and tries again until it succeeds. Whoever has finished stores it.
+3. Quando i tratti sono pronti, le stazioni fanno le misure di Bell e mandano le cifre a Bruno.
+@ 3. When the stretches are ready, the stations make the Bell measurements and send the digits to Bruno.
+4. Bruno somma tutte le cifre modulo $2$ e applica una sola correzione.
+@ 4. Bruno adds all the digits modulo $2$ and applies a single correction.
+5. Se la fedeltà è scesa troppo, si [distilla](unit:teletrasporto-e-codifica-superdensa-3) prima di unire ancora.
+@ 5. If the fidelity has fallen too much, one [distils](unit:teletrasporto-e-codifica-superdensa-3) before joining further.
+:::
+::: legge Tentativi di n tratti con memoria ¦ Attempts of n stretches with memory
+Se ogni tratto riesce con probabilità $p$ a ogni giro, il numero medio di giri finché tutti e $n$ sono pronti è, per $p$ piccola,
+@ If every stretch succeeds with probability $p$ at each round, the mean number of rounds until all $n$ are ready is, for small $p$,
+= $$\frac1p\Bigl(1+\tfrac12+\tfrac13+\dots+\tfrac1n\Bigr).$$
+Senza memorie sarebbe $\tfrac1{p^n}$.
+@ Without memories it would be $\tfrac1{p^n}$.
+:::
+Un giro dura quanto la luce impiega a percorrere il tratto, perché bisogna sapere se il fotone è arrivato: $\tfrac{L/n}{200\,000}$ secondi, con $L$ in chilometri.
+@ A round lasts as long as light takes to travel the stretch, because one must know whether the photon has arrived: $\tfrac{L/n}{200\,000}$ seconds, with $L$ in kilometres.
+::: legge Fedeltà di una catena ¦ Fidelity of a chain
+Unendo $n$ [coppie di Werner](unit:teletrasporto-e-codifica-superdensa-3) di fedeltà $F$ con misure perfette si ottiene una coppia di Werner di fedeltà
+@ Joining $n$ [Werner pairs](unit:teletrasporto-e-codifica-superdensa-3) of fidelity $F$ with perfect measurements one obtains a Werner pair of fidelity
+= $$F_n=\frac14+\frac34\Bigl(\frac{4F-1}3\Bigr)^n.$$
+:::
+Ecco mille chilometri, con fedeltà $0{,}98$ per tratto e memorie perfette:
+@ Here are a thousand kilometres, with fidelity $0.98$ per stretch and perfect memories:
+= | ⟦Tratti¦Stretches⟧ | ⟦Fotoni che passano un tratto¦Photons passing a stretch⟧ | ⟦Attesa media¦Mean wait⟧ | ⟦Fedeltà finale¦Final fidelity⟧ |
+= |---|---|---|---|
+= | $1$ | $10^{-20}$ | $16$ ⟦miliardi di anni¦billion years⟧ | $⟦0{,}980¦0.980⟧$ |
+= | $2$ | $10^{-10}$ | $434$ ⟦giorni¦days⟧ | $⟦0{,}961¦0.961⟧$ |
+= | $4$ | $10^{-5}$ | $4$ ⟦minuti¦minutes⟧ | $⟦0{,}923¦0.923⟧$ |
+= | $8$ | $⟦0{,}3\%¦0.3\%⟧$ | $⟦0{,}54¦0.54⟧$ ⟦secondi¦seconds⟧ | $⟦0{,}854¦0.854⟧$ |
+= | $16$ | $⟦5{,}6\%¦5.6\%⟧$ | $18$ ⟦millisecondi¦milliseconds⟧ | $⟦0{,}737¦0.737⟧$ |
+= | $32$ | $24\%$ | $⟦2{,}4¦2.4⟧$ ⟦millisecondi¦milliseconds⟧ | $⟦0{,}566¦0.566⟧$ |
+::: approfondimento Stato delle costruzioni ¦ State of the constructions
+Lo scambio di entanglement fu osservato nel $1998$. Una linea completa, con memorie abbastanza longeve e misure abbastanza precise da battere la fibra diretta su lunghe distanze, alla fine del $2026$ manca ancora. Ne esistono i pezzi: nel $2021$ a Delft tre nodi con difetti del diamante sono stati collegati in una piccola rete, e nel $2024$ tre gruppi, in Cina, negli Stati Uniti e nei Paesi Bassi, hanno intrecciato memorie distanti attraverso le fibre già posate sotto le città. Un'altra via evita la fibra. Nel $2017$ il satellite Micius ha distribuito coppie fra due stazioni lontane $1200$ chilometri: nel vuoto la luce si allarga e non viene assorbita, e le perdite crescono con il quadrato della distanza invece che esponenzialmente.
+@ Entanglement swapping was observed in $1998$. A complete line, with memories long-lived enough and measurements precise enough to beat direct fibre over long distances, was still missing at the end of $2026$. Its pieces exist: in $2021$ in Delft three nodes made with defects of diamond were connected in a small network, and in $2024$ three groups, in China, in the United States and in the Netherlands, entangled distant memories through fibres already laid under cities. Another route avoids fibre. In $2017$ the Micius satellite distributed pairs between two stations $1200$ kilometres apart: in vacuum light spreads out without being absorbed, and the losses grow with the square of the distance instead of exponentially.
+:::
+
+# dimostrazione
+**Lo scambio.** Scriviamo la prima coppia come $\tfrac1{\sqrt2}(\ket0_3\ket0_2+\ket1_3\ket1_2)$. Per l'[identità del teletrasporto](unit:teletrasporto-e-codifica-superdensa-2), letture $m_2m_1$ sui qubit $2$ e $1$ trasformano lo stato $\ket\psi_2$ in $\tfrac12X^{m_1}Z^{m_2}\ket\psi_0$. La trasformazione è lineare, quindi agisce su ciascuno dei due termini:
+@ **The swapping.** Write the first pair as $\tfrac1{\sqrt2}(\ket0_3\ket0_2+\ket1_3\ket1_2)$. By the [teleportation identity](unit:teletrasporto-e-codifica-superdensa-2), readings $m_2m_1$ on qubits $2$ and $1$ turn the state $\ket\psi_2$ into $\tfrac12X^{m_1}Z^{m_2}\ket\psi_0$. The transformation is linear, so it acts on each of the two terms:
+= $$\tfrac12X^{m_1}Z^{m_2}\,\tfrac1{\sqrt2}\bigl(\ket0_3\ket0_0+\ket1_3\ket1_0\bigr)=\tfrac12X^{m_1}Z^{m_2}\ket{\Phi^+}_{30}.\qquad\square$$
+**I giri.** La probabilità che un tratto sia pronto entro $k$ giri è $1-(1-p)^k$, quella che lo siano tutti è $(1-(1-p)^k)^n$. Il numero medio di giri è la somma, per $k\ge0$, della probabilità di essere ancora in attesa. Per $p$ piccola la si vede a tappe: con $n$ tratti in gara il primo finisce in media dopo $\tfrac1{np}$ giri, il secondo dopo altri $\tfrac1{(n-1)p}$, e così via fino all'ultimo, che da solo ne chiede $\tfrac1p$. La somma è quella scritta. $\square$
+@ **The rounds.** The probability that a stretch is ready within $k$ rounds is $1-(1-p)^k$, that all of them are is $(1-(1-p)^k)^n$. The mean number of rounds is the sum, for $k\ge0$, of the probability of still being waiting. For small $p$ it can be seen in stages: with $n$ stretches racing the first finishes on average after $\tfrac1{np}$ rounds, the second after another $\tfrac1{(n-1)p}$, and so on to the last, which alone requires $\tfrac1p$. The sum is the one written. $\square$
+**La fedeltà.** Una coppia di Werner è una coppia perfetta che ha attraversato un [canale che perde lo stato](unit:matrici-densita-e-canali-3): le tre direzioni della sfera si accorciano del fattore $\lambda=\tfrac{4F-1}3$. Unire due coppie mette in fila i due canali, e i fattori si moltiplicano. Dopo $n$ tratti $\lambda_n=\lambda^n$, e $F_n=\tfrac{1+3\lambda_n}4$. $\square$
+@ **The fidelity.** A Werner pair is a perfect pair that has gone through a [channel that loses the state](unit:matrici-densita-e-canali-3): the three directions of the sphere shrink by the factor $\lambda=\tfrac{4F-1}3$. Joining two pairs puts the two channels in a row, and the factors multiply. After $n$ stretches $\lambda_n=\lambda^n$, and $F_n=\tfrac{1+3\lambda_n}4$. $\square$
+
+# esempi
+::: esempio Linea di duecento chilometri ¦ Line of two hundred kilometres
+Confronta l'attesa con un tratto solo e con due tratti da cento chilometri.
+@ Compare the wait with a single stretch and with two stretches of a hundred kilometres.
+**Un tratto.** $T=10^{-4}$: diecimila giri da un millisecondo, $10$ secondi.
+@ **One stretch.** $T=10^{-4}$: ten thousand rounds of one millisecond, $10$ seconds.
+**Due tratti.** $p=10^{-2}$, circa $\tfrac{1{,}5}{0{,}01}=150$ giri da mezzo millisecondo: $0{,}075$ secondi.
+@ **Two stretches.** $p=10^{-2}$, about $\tfrac{1.5}{0.01}=150$ rounds of half a millisecond: $0.075$ seconds.
+**La lettura.** Una sola stazione guadagna un fattore $130$. A cinquanta chilometri il guadagno sarebbe quasi nullo: i ripetitori servono dove la fibra perde molto.
+@ **The reading.** A single station gains a factor of $130$. At fifty kilometres the gain would be almost nothing: repeaters are useful where the fibre loses a lot.
+:::
+::: esempio Lunghezza massima di una catena ¦ Maximum length of a chain
+Ogni tratto ha $F=0{,}98$. Quanti se ne possono unire prima che la coppia finale smetta di essere intrecciata?
+@ Every stretch has $F=0.98$. How many can be joined before the final pair stops being entangled?
+**Il fattore.** $\lambda=\tfrac{4\cdot0{,}98-1}3=0{,}9733$.
+@ **The factor.** $\lambda=\tfrac{4\cdot0.98-1}3=0.9733$.
+**La condizione.** $F_n>\tfrac12$ equivale a $\lambda^n>\tfrac13$, cioè $n<\tfrac{\ln3}{-\ln0{,}9733}=40{,}6$: quaranta tratti.
+@ **The condition.** $F_n>\tfrac12$ is equivalent to $\lambda^n>\tfrac13$, that is $n<\tfrac{\ln3}{-\ln0.9733}=40.6$: forty stretches.
+:::
+::: esempio Somma delle cifre ¦ Sum of the digits
+Quattro tratti, tre stazioni. Le letture $m_2m_1$ sono $10$, $11$ e $01$. Quale correzione applica Bruno?
+@ Four stretches, three stations. The readings $m_2m_1$ are $10$, $11$ and $01$. Which correction does Bruno apply?
+**La somma.** Cifra per cifra, modulo $2$: $1\oplus1\oplus0=0$ per i segni, $0\oplus1\oplus1=0$ per gli scambi.
+@ **The sum.** Digit by digit, modulo $2$: $1\oplus1\oplus0=0$ for the signs, $0\oplus1\oplus1=0$ for the swaps.
+**La correzione.** Nessuna. Le stazioni possono misurare in qualunque ordine, anche tutte insieme: $X$ e $Z$ si riordinano a meno di un segno.
+@ **The correction.** None. The stations can measure in any order, even all together: $X$ and $Z$ are reordered up to a sign.
+:::
+```python Attesa media, contata e calcolata ¦ Mean wait, counted and computed
+import random
+from math import comb, log
+
+def ⟦giri¦rounds⟧(p, n):
+    """⟦Formula esatta: il massimo di n attese indipendenti.¦Exact formula: the maximum of n independent waits.⟧"""
+    return sum((-1) ** (k + 1) * comb(n, k) / (1 - (1 - p) ** k) for k in range(1, n + 1))
+
+def ⟦attesa¦wait⟧(p, rng):
+    return 1 + int(log(1 - rng.random()) / log(1 - p))
+
+rng = random.Random(4)
+L = 1000
+print("⟦tratti      p       giri contati  calcolati   secondi     F finale¦stretch     p       rounds counted computed   seconds     final F⟧")
+for n in (4, 8, 16, 32):
+    p = 10 ** (-0.02 * L / n)
+    ⟦contati¦counted⟧ = sum(max(⟦attesa¦wait⟧(p, rng) for _ in range(n)) for _ in range(20_000)) / 20_000
+    ⟦esatti¦exact⟧ = ⟦giri¦rounds⟧(p, n)
+    F = 0.25 + 0.75 * ((4 * 0.98 - 1) / 3) ** n
+    print(f"{n:4}   {p:.2e}   {⟦contati¦counted⟧:11.1f}  {⟦esatti¦exact⟧:10.1f}   {⟦esatti¦exact⟧ * L / n / 2e5:8.4f}   {F:8.3f}")
+>>> uscita
+⟦tratti      p       giri contati  calcolati   secondi     F finale¦stretch     p       rounds counted computed   seconds     final F⟧
+   4   1.00e-05      208957.5    208332.8   260.4160      0.923
+   8   3.16e-03         859.0       858.6     0.5366      0.854
+  16   5.62e-02          58.9        58.9     0.0184      0.737
+  32   2.37e-01          15.5        15.5     0.0024      0.566
+```
+Il conteggio su ventimila prove segue la formula entro l'uno per cento circa.
+@ The count over twenty thousand trials follows the formula within about one per cent.
+
+# errori
+::: errore Amplificatore di fotoni ¦ Photon amplifier
+Un amplificatore laser produce fotoni uguali a quello in ingresso e ne aggiunge alcuni spontanei, a caso: è il modo in cui la natura rispetta il divieto di copiare. Gli stati ne escono rovinati sempre quanto basta.
+@ A laser amplifier produces photons equal to the incoming one and adds some spontaneous ones, at random: it is how nature respects the prohibition on copying. The states always come out ruined just enough.
+:::
+::: errore Stazioni senza memoria ¦ Stations without memory
+Dividere la fibra e pretendere che tutti i tratti riescano **nello stesso istante** riporta a $p^n$, cioè alla fibra intera. Il guadagno sta tutto nelle memorie.
+@ Dividing the fibre and demanding that all the stretches succeed **at the same instant** leads back to $p^n$, that is to the whole fibre. The gain lies entirely in the memories.
+:::
+::: errore Stazione che ascolta ¦ Station that eavesdrops
+La stazione misura un legame e legge due cifre a caso. Dello stato che poi verrà teletrasportato da Ada a Bruno non passa nulla per le sue mani. Una stazione disonesta può guastare le coppie, e Ada e Bruno se ne accorgono controllandone alcune.
+@ The station measures a bond and reads two random digits. Nothing of the state that will later be teleported from Ada to Bruno passes through its hands. A dishonest station can spoil the pairs, and Ada and Bruno notice by checking some of them.
+:::
+
+# esercizi
+::: esercizio Fotoni all'arrivo ¦ Photons on arrival [base]
+Con $\alpha=0{,}2$ decibel per chilometro, quale frazione dei fotoni supera $50$, $100$ e $300$ chilometri? Dopo quanti chilometri ne resta la metà?
+@ With $\alpha=0.2$ decibels per kilometre, which fraction of the photons gets through $50$, $100$ and $300$ kilometres? After how many kilometres is half of them left?
+>>> soluzione
+**Le frazioni.** $10^{-1}$, $10^{-2}$, $10^{-6}$.
+@ **The fractions.** $10^{-1}$, $10^{-2}$, $10^{-6}$.
+---
+**La metà.** $10^{-0{,}02L}=\tfrac12$ dà $L=\tfrac{\log_{10}2}{0{,}02}=15{,}05$ chilometri.
+@ **The half.** $10^{-0.02L}=\tfrac12$ gives $L=\tfrac{\log_{10}2}{0.02}=15.05$ kilometres.
+:::
+::: esercizio Due tratti con probabilità un decimo ¦ Two stretches with probability one tenth [base]
+Due tratti riescono ciascuno con probabilità $0{,}1$ a giro. Quanti giri servono in media con le memorie, e quanti senza?
+@ Two stretches each succeed with probability $0.1$ per round. How many rounds are needed on average with memories, and how many without?
+>>> soluzione
+**Senza memorie.** Devono riuscire insieme: $\tfrac1{0{,}01}=100$ giri.
+@ **Without memories.** They must succeed together: $\tfrac1{0.01}=100$ rounds.
+---
+**Con le memorie.** La formula approssimata dà $\tfrac{1{,}5}{0{,}1}=15$. Quella esatta, $\tfrac2{0{,}1}-\tfrac1{1-0{,}81}=20-5{,}26=14{,}7$.
+@ **With memories.** The approximate formula gives $\tfrac{1.5}{0.1}=15$. The exact one, $\tfrac2{0.1}-\tfrac1{1-0.81}=20-5.26=14.7$.
+:::
+::: esercizio Catena di quattro tratti ¦ Chain of four stretches [medio]
+Quattro coppie di Werner con $F=0{,}95$ vengono unite. Qual è la fedeltà finale? Qual è la fedeltà media di un teletrasporto fatto con quella coppia?
+@ Four Werner pairs with $F=0.95$ are joined. What is the final fidelity? What is the mean fidelity of a teleportation made with that pair?
+>>> soluzione
+**Il fattore.** $\lambda=\tfrac{2{,}8}3=0{,}9333$, e $\lambda^4=0{,}7588$.
+@ **The factor.** $\lambda=\tfrac{2.8}3=0.9333$, and $\lambda^4=0.7588$.
+---
+**La coppia.** $F_4=\tfrac{1+3\cdot0{,}7588}4=0{,}819$.
+@ **The pair.** $F_4=\tfrac{1+3\cdot0.7588}4=0.819$.
+---
+**Il teletrasporto.** $\tfrac{2\cdot0{,}819+1}3=0{,}879$.
+@ **The teleportation.** $\tfrac{2\cdot0.819+1}3=0.879$.
+:::
+::: esercizio Durata richiesta a una memoria ¦ Duration required of a memory [medio]
+Otto tratti da $125$ chilometri: in media servono $859$ giri da $0{,}625$ millisecondi. Quanto deve durare una memoria perché il primo tratto pronto aspetti l'ultimo? Il primo è pronto in media dopo $\tfrac1{8p}$ giri, con $p=0{,}00316$.
+@ Eight stretches of $125$ kilometres: on average $859$ rounds of $0.625$ milliseconds are needed. How long must a memory last for the first ready stretch to wait for the last? The first is ready on average after $\tfrac1{8p}$ rounds, with $p=0.00316$.
+>>> soluzione
+**Il primo.** $\tfrac1{8\cdot0{,}00316}\approx40$ giri.
+@ **The first.** $\tfrac1{8\cdot0.00316}\approx40$ rounds.
+---
+**L'attesa.** $859-40\approx819$ giri, circa $0{,}51$ secondi.
+@ **The wait.** $859-40\approx819$ rounds, about $0.51$ seconds.
+---
+**La lettura.** Serve un tempo di coerenza di molti secondi, per perdere poco in mezzo secondo. Gli ioni e certi atomi lo raggiungono, i qubit superconduttori restano lontani.
+@ **The reading.** A coherence time of many seconds is needed, in order to lose little in half a second. Ions and certain atoms reach it, superconducting qubits remain far away.
+:::
+::: esercizio Numero migliore di tratti ¦ Best number of stretches [avanzato]
+Mostra che l'attesa su una linea di lunghezza fissa diminuisce sempre, all'aumentare di $n$, finché $T^{1/n}$ è piccola. Poi trova quanti tratti conviene usare se la fedeltà finale deve restare almeno $0{,}90$ e ogni tratto ha $F=0{,}995$.
+@ Show that the wait on a line of fixed length always decreases, as $n$ grows, as long as $T^{1/n}$ is small. Then find how many stretches it is best to use if the final fidelity must stay at least $0.90$ and every stretch has $F=0.995$.
+>>> soluzione
+**L'attesa.** Vale circa $\tfrac{L}{nv}\,T^{-1/n}\,H_n$, con $H_n=1+\tfrac12+\dots+\tfrac1n$. Il primo fattore cala come $\tfrac1n$, il secondo cala, il terzo cresce come $\ln n$: vincono i primi due.
+@ **The wait.** It is about $\tfrac{L}{nv}\,T^{-1/n}\,H_n$, with $H_n=1+\tfrac12+\dots+\tfrac1n$. The first factor falls like $\tfrac1n$, the second falls, the third grows like $\ln n$: the first two win.
+---
+**Il vincolo.** $\lambda=0{,}99333$. Serve $\tfrac{1+3\lambda^n}4\ge0{,}90$, cioè $\lambda^n\ge0{,}86667$ e $n\le\tfrac{\ln0{,}86667}{\ln0{,}99333}=21{,}4$.
+@ **The constraint.** $\lambda=0.99333$. We need $\tfrac{1+3\lambda^n}4\ge0.90$, that is $\lambda^n\ge0.86667$ and $n\le\tfrac{\ln0.86667}{\ln0.99333}=21.4$.
+---
+**La scelta.** Ventuno tratti: tanti quanti la qualità ne permette. Il numero delle stazioni lo decide la fedeltà, e il tempo segue. $\square$
+@ **The choice.** Twenty-one stretches: as many as quality allows. The number of stations is decided by the fidelity, and time follows. $\square$
+:::
+
+# domande
+::: domanda Ragione del guadagno ¦ Reason for the gain
+Perché una linea divisa in tratti con memorie è tanto più veloce di una fibra intera?
+@ Why is a line divided into stretches with memories so much faster than a whole fibre?
+( ) La luce percorre tratti più corti in meno tempo. | È vero, e spiega soltanto un fattore $n$.
+@ Light travels shorter stretches in less time. | It is true, and explains only a factor $n$.
+(x) Ogni tratto riprova per conto suo, e un fallimento altrove lascia intatto ciò che è già riuscito. | Le probabilità smettono di moltiplicarsi.
+@ Every stretch tries again on its own, and a failure elsewhere leaves intact what has already succeeded. | The probabilities stop multiplying.
+( ) Le stazioni rinforzano i fotoni indeboliti. | Un fotone c'è o manca: indebolito vuol dire meno probabile.
+@ The stations strengthen the weakened photons. | A photon is there or is missing: weakened means less probable.
+:::
+::: domanda Compito della misura centrale ¦ Task of the central measurement
+Una stazione misura i suoi due qubit uno alla volta nella base $0,1$, invece di fare una misura di Bell. Che cosa resta ad Ada e Bruno?
+@ A station measures its two qubits one at a time in the $0,1$ basis, instead of making a Bell measurement. What is left to Ada and Bruno?
+( ) Una coppia di Bell, da correggere. | Serviva una domanda sui due qubit insieme.
+@ A Bell pair, to be corrected. | A question about the two qubits together was needed.
+( ) Una coppia di fedeltà $0{,}75$. | Le cifre note non formano alcun legame quantistico.
+@ A pair of fidelity $0.75$. | The known digits form no quantum bond.
+(x) Due qubit con cifre note e nessun legame. | Ogni lettura scioglie la sua coppia.
+@ Two qubits with known digits and no bond. | Each reading dissolves its pair.
+:::
+::: domanda Limite al numero delle stazioni ¦ Limit to the number of stations
+Su una linea di mille chilometri, che cosa impedisce di mettere una stazione ogni chilometro?
+@ On a line of a thousand kilometres, what prevents putting a station every kilometre?
+( ) Il teorema di non clonazione. | Vieta le copie, e qui nessuno copia.
+@ The no-cloning theorem. | It forbids copies, and here nobody copies.
+(x) I difetti di mille unioni: la fedeltà finale scenderebbe a $\tfrac14$. | Con $F=0{,}98$ il legame sparisce dopo quaranta tratti.
+@ The defects of a thousand joinings: the final fidelity would fall to $\tfrac14$. | With $F=0.98$ the bond vanishes after forty stretches.
+( ) L'attesa ricomincerebbe a crescere. | Continua a diminuire, finché i tratti perdono qualcosa.
+@ The wait would start growing again. | It keeps decreasing, as long as the stretches lose something.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Una misura di Bell su due metà di coppie diverse lega le altre due metà, per quanto lontane.
+@ A Bell measurement on two halves of different pairs ties the other two halves, however far apart.
+- La fibra perde i fotoni in modo esponenziale: $10^{-20}$ su mille chilometri.
+@ Fibre loses photons exponentially: $10^{-20}$ over a thousand kilometres.
+- Tratti brevi e memorie trasformano un prodotto di probabilità in un'attesa del più lento.
+@ Short stretches and memories turn a product of probabilities into a wait for the slowest.
+- Ogni unione moltiplica i difetti: $F_n=\tfrac14+\tfrac34\lambda^n$.
+@ Every joining multiplies the defects: $F_n=\tfrac14+\tfrac34\lambda^n$.
+- Il numero dei tratti è un compromesso fra velocità e fedeltà, e la distillazione lo sposta.
+@ The number of stretches is a compromise between speed and fidelity, and distillation shifts it.
+:::
+**Prima di questa lezione**: [Fedeltà e distillazione](unit:teletrasporto-e-codifica-superdensa-3); [Canali quantistici](unit:matrici-densita-e-canali-3).
+@ **Before this lesson**: [Fidelity and distillation](unit:teletrasporto-e-codifica-superdensa-3); [Quantum channels](unit:matrici-densita-e-canali-3).
+**Dopo questa lezione**: [Protocollo BB84](unit:distribuzione-di-chiavi-bb84-1).
+@ **After this lesson**: [The BB84 protocol](unit:distribuzione-di-chiavi-bb84-1).
+**Per approfondire**: H.-J. Briegel, W. Dür, J. I. Cirac, P. Zoller, «Quantum repeaters: the role of imperfect local operations in quantum communication», *Physical Review Letters*, 1998; S. Wehner, D. Elkouss, R. Hanson, «Quantum internet: a vision for the road ahead», *Science*, 2018; J. Yin e altri, «Satellite-based entanglement distribution over 1200 kilometers», *Science*, 2017.
+@ **Further reading**: H.-J. Briegel, W. Dür, J. I. Cirac, P. Zoller, “Quantum repeaters: the role of imperfect local operations in quantum communication”, *Physical Review Letters*, 1998; S. Wehner, D. Elkouss, R. Hanson, “Quantum internet: a vision for the road ahead”, *Science*, 2018; J. Yin and others, “Satellite-based entanglement distribution over 1200 kilometers”, *Science*, 2017.

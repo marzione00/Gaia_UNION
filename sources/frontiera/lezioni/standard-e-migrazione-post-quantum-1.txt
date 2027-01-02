@@ -1,0 +1,321 @@
+unit: standard-e-migrazione-post-quantum-1
+titolo: Minaccia quantistica e tempi di migrazione ¦ Quantum threat and migration times
+sottotitolo: Quali dati sono già esposti, quali protezioni reggono, e perché il calendario si decide prima della macchina ¦ Which data are already exposed, which protections hold, and why the calendar is decided before the machine
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Registrazioni conservate per il futuro ¦ Recordings kept for the future
+Una macchina capace di eseguire l'[algoritmo di Shor](unit:algoritmo-di-shor-4) sulle chiavi in uso ancora manca. Nessuno, però, ne ha bisogno oggi per attaccare i messaggi di oggi. Chi controlla un cavo può copiare il traffico cifrato, conservarlo per anni a poche decine di euro per terabyte, e aspettare. Quali dati, fra quelli spediti questa mattina, saranno ancora importanti quando la macchina arriverà?
+@ A machine able to run [Shor's algorithm](unit:algoritmo-di-shor-4) on the keys in use is still missing. Nobody, however, needs it today to attack today's messages. Whoever controls a cable can copy the encrypted traffic, store it for years at a few tens of euros per terabyte, and wait. Which data, among those sent this morning, will still be important when the machine arrives?
+:::
+La domanda rovescia il modo abituale di pensare a un pericolo. Di solito ci si difende quando la minaccia compare. Qui la minaccia futura agisce sul presente, e la data che conta è quella in cui si **smette** di usare le serrature vecchie.
+@ The question overturns the usual way of thinking about a danger. Usually one defends oneself when the threat appears. Here the future threat acts on the present, and the date that counts is the one on which one **stops** using the old locks.
+
+# idea
+::: idea Inchiostro che svanirà in un anno ignoto ¦ Ink that will fade in an unknown year
+Un archivio conserva milioni di lettere, ciascuna coperta da una striscia d'inchiostro nero. L'inchiostro è ottimo, e si sa che un giorno diventerà trasparente, tutto insieme. L'anno è ignoto. Le lettere sono già in mano a chi vorrebbe leggerle, che può solo attendere. Una lettera che perde interesse fra sei mesi è al sicuro. Una che deve restare segreta trent'anni è una scommessa. E ogni giorno se ne aggiungono altre, finché qualcuno non cambia inchiostro.
+@ An archive keeps millions of letters, each covered by a strip of black ink. The ink is excellent, and it is known that one day it will become transparent, all at once. The year is unknown. The letters are already in the hands of those who would like to read them, who can only wait. A letter that loses interest in six months is safe. One that must stay secret for thirty years is a wager. And every day others are added, until someone changes the ink.
+:::
+Cambiare inchiostro protegge le lettere future. Per quelle già consegnate non c'è rimedio.
+@ Changing the ink protects future letters. For those already delivered there is no remedy.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'inchiostro svanisce per tutte insieme. Una macchina quantistica decifrerebbe una chiave alla volta, con ore o giorni di lavoro ciascuna, e comincerebbe dalle più preziose.
+@ The ink fades for all of them together. A quantum machine would break one key at a time, with hours or days of work each, and would start from the most valuable.
+- Le lettere d'archivio sono soltanto da leggere. In rete si **firma** anche, e una firma falsificata danneggia il futuro: il passato resta com'era.
+@ Archive letters are only to be read. On the network one also **signs**, and a forged signature damages the future: the past stays as it was.
+
+# esperimento
+Due strisce su una linea del tempo: gli anni in cui i sistemi vecchi vengono sostituiti, e quelli in cui l'ultimo dato spedito con essi deve restare segreto. La curva verde è una **supposizione** su quando la macchina esisterà, e la si sposta con l'ultimo cursore.
+@ Two strips on a timeline: the years in which the old systems are replaced, and those in which the last datum sent with them must stay secret. The green curve is a **supposition** about when the machine will exist, and it is moved with the last slider.
+::: previsione Migrazione finita prima della macchina ¦ Migration finished before the machine
+Supponiamo che la macchina arrivi nel $2040$, e che tutti i sistemi siano cambiati entro il $2035$. I dati vanno tenuti segreti per dieci anni. Quali sono al sicuro?
+@ Suppose the machine arrives in $2040$, and that all the systems have been changed by $2035$. The data must be kept secret for ten years. Which are safe?
+( ) Tutti: si è finito cinque anni prima.
+@ All of them: the work ended five years earlier.
+( ) Nessuno di quelli spediti con i sistemi vecchi.
+@ None of those sent with the old systems.
+(x) Quelli spediti fino al $2030$, e quelli spediti con i sistemi nuovi.
+@ Those sent up to $2030$, and those sent with the new systems.
+( ) Soltanto quelli spediti dopo il $2035$.
+@ Only those sent after $2035$.
+>>> esito
+Un dato spedito nel $2033$ con la serratura vecchia scade nel $2043$, e dal $2040$ è leggibile. Il confine cade dieci anni prima della macchina, nel $2030$. Arrivare in anticipo sulla macchina è insufficiente: bisogna anticipare la macchina **e** la durata del segreto.
+@ A datum sent in $2033$ with the old lock expires in $2043$, and from $2040$ it is readable. The border falls ten years before the machine, in $2030$. Being ahead of the machine is insufficient: one must be ahead of the machine **and** of the duration of the secret.
+:::
+::: laboratorio migrazione
+{"vista":"orologi","migra":8,"mediana":2040,"scelte":[{"nome":"⟦contratti, 10 anni¦contracts, 10 years⟧","segreto":10},{"nome":"⟦cartelle cliniche, 30 anni¦medical records, 30 years⟧","segreto":30},{"nome":"⟦numeri di carte, 3 anni¦card numbers, 3 years⟧","segreto":3}]}
+---
+Per i contratti accorcia la migrazione da otto a quattro anni: quanto cala la parte esposta? Poi prova con le cartelle cliniche. E se la macchina tardasse fino al $2050$, quale dei tre casi cambierebbe di più?
+@ For the contracts shorten the migration from eight to four years: how much does the exposed part fall? Then try with the medical records. And if the machine were delayed until $2050$, which of the three cases would change most?
+:::
+I numeri di carte sono quasi al riparo in ogni scenario. Le cartelle cliniche sono già in ritardo, e per loro ogni mese di anticipo vale.
+@ Card numbers are almost sheltered in every scenario. Medical records are already late, and for them every month gained counts.
+
+# formalismo
+**Che cosa cade e che cosa regge.** Una macchina adatta a minacciare la crittografia avrebbe [migliaia di qubit logici](unit:algoritmo-di-shor-4) e miliardi di porte. Con quella:
+@ **What falls and what holds.** A machine fit to threaten cryptography would have [thousands of logical qubits](unit:algoritmo-di-shor-4) and billions of gates. With it:
+= | ⟦Compito¦Task⟧ | ⟦In uso¦In use⟧ | ⟦Effetto¦Effect⟧ | ⟦Rimedio¦Remedy⟧ |
+= |---|---|---|---|
+= | ⟦scambiare chiavi¦exchanging keys⟧ | RSA, X25519, ECDH | ⟦cade, anche per i dati registrati prima¦falls, also for data recorded earlier⟧ | ML-KEM |
+= | ⟦firmare¦signing⟧ | RSA, ECDSA, Ed25519 | ⟦cade, da quel giorno in poi¦falls, from that day on⟧ | ML-DSA, SLH-DSA |
+= | ⟦cifrare i dati¦encrypting data⟧ | AES | ⟦regge¦holds⟧ | ⟦nessuno¦none⟧ |
+= | ⟦calcolare impronte¦computing fingerprints⟧ | SHA-2, SHA-3 | ⟦regge¦holds⟧ | ⟦nessuno¦none⟧ |
+La colonna centrale segue da due fatti. Shor trova periodi, e i primi due compiti ne nascondono uno. Contro gli altri resta soltanto la [ricerca di Grover](unit:standard-e-migrazione-post-quantum-2), che in pratica guadagna poco.
+@ The central column follows from two facts. Shor finds periods, and the first two tasks hide one. Against the others only [Grover's search](unit:standard-e-migrazione-post-quantum-2) is left, which in practice gains little.
+::: definizione Attacco retroattivo ¦ Retroactive attack
+Si dice **retroattivo** un attacco in cui il messaggio cifrato viene registrato oggi e decifrato quando la tecnica sarà disponibile. Colpisce la riservatezza. L'autenticità invece si verifica sul momento: una firma falsa fabbricata nel $2040$ non altera una verifica fatta nel $2030$.
+@ An attack is called **retroactive** when the ciphertext is recorded today and decrypted when the technique becomes available. It hits confidentiality. Authenticity instead is verified on the spot: a false signature made in $2040$ does not alter a check made in $2030$.
+:::
+Ne segue un ordine dei lavori: prima gli scambi di chiavi, poi le firme. Fanno eccezione le firme destinate a durare, come quelle sul programma di avvio di un'automobile o di un satellite, che nessuno potrà più cambiare.
+@ An order of work follows: first the key exchanges, then the signatures. Exceptions are the signatures meant to last, like those on the start-up program of a car or a satellite, which nobody will be able to change later.
+::: lettura Tre durate su una linea ¦ Three durations on a line
+{{fig:treduratesuunalinea}}
+---
+$$\parte{m}{m}+\parte{s}{s}>\parte{q}{q}\quad\Longrightarrow\quad\parte{e}{\text{⟦una parte è esposta¦a part is exposed⟧}}$$
+[m] $m$ : gli anni per cambiare tutti i sistemi
+@ the years needed to change all the systems
+[s] $s$ : gli anni in cui un dato deve restare segreto
+@ the years in which a datum must stay secret
+[q] $q$ : gli anni che mancano alla macchina, la sola grandezza che nessuno controlla
+@ the years left before the machine, the only quantity that nobody controls
+[e] ⟦esposto¦exposed⟧ : il periodo in cui l'ultimo dato è leggibile e conta ancora
+@ the period in which the last datum is readable and still counts
+:::
+È la [condizione temporale](unit:algoritmo-di-shor-4) già incontrata con Shor, dovuta a Michele Mosca. Dice se c'è un problema. Per decidere le priorità serve sapere **quanto** è grande.
+@ It is the [time condition](unit:algoritmo-di-shor-4) already met with Shor, due to Michele Mosca. It tells whether there is a problem. To decide the priorities one needs to know **how large** it is.
+::: legge Quota dei dati esposti ¦ Share of exposed data
+Se l'uso dei sistemi vecchi cala in linea retta fino a zero in $m$ anni, e $0\le q-s\le m$, la parte esposta di tutti i dati spediti con quei sistemi è
+@ If the use of the old systems falls in a straight line to zero in $m$ years, and $0\le q-s\le m$, the exposed part of all the data sent with those systems is
+= $$E=\Bigl(\frac{m+s-q}m\Bigr)^2.$$
+Vale $0$ se $q-s>m$, e $1$ se $s>q$.
+@ It is $0$ if $q-s>m$, and $1$ if $s>q$.
+:::
+Il quadrato è una buona notizia: la parte finale della migrazione riguarda pochi sistemi. Cominciare dai dati più longevi migliora ancora.
+@ The square is good news: the final part of the migration concerns few systems. Starting from the longest-lived data improves things further.
+::: metodo Ordine delle priorità ¦ Order of the priorities
+1. Si fa l'inventario: dove si usano RSA e curve ellittiche, in quali programmi, apparecchi, contratti.
+@ 1. Make the inventory: where RSA and elliptic curves are used, in which programs, devices, contracts.
+2. Per ogni uso si stima $s$, quanto a lungo il dato conta, e $m$, quanto serve per cambiarlo.
+@ 2. For every use estimate $s$, how long the datum matters, and $m$, how long it takes to change it.
+3. Si ordinano gli usi per $s+m$ decrescente. Gli scambi di chiavi precedono le firme ordinarie.
+@ 3. Sort the uses by decreasing $s+m$. Key exchanges come before ordinary signatures.
+4. Si cambia in modo da poter cambiare ancora: l'algoritmo in un punto solo, sostituibile.
+@ 4. Change in such a way that one can change again: the algorithm in a single place, replaceable.
+:::
+**I calendari ufficiali.** Chi amministra le reti di uno Stato precede la macchina, e fissa una data. Alla fine del $2026$ il quadro era questo.
+@ **The official calendars.** Whoever administers a State's networks gets ahead of the machine, and fixes a date. At the end of $2026$ the picture was this.
+= | ⟦Chi¦Who⟧ | ⟦Quando¦When⟧ | ⟦Che cosa¦What⟧ |
+= |---|---|---|
+= | NIST, ⟦Stati Uniti¦United States⟧ | ⟦fine 2027¦end of 2027⟧ | ⟦vietate le curve ellittiche sotto i 384 bit¦elliptic curves under 384 bits disallowed⟧ |
+= | NIST | ⟦fine 2028¦end of 2028⟧ | ⟦sconsigliate RSA e le curve più grandi¦RSA and larger curves deprecated⟧ |
+= | NIST | ⟦fine 2032¦end of 2032⟧ | ⟦previsto il divieto generale degli algoritmi vulnerabili¦general prohibition of the vulnerable algorithms planned⟧ |
+= | ⟦Unione Europea¦European Union⟧ | ⟦fine 2026¦end of 2026⟧ | ⟦ogni Stato membro ha cominciato¦every Member State has started⟧ |
+= | ⟦Unione Europea¦European Union⟧ | ⟦fine 2030¦end of 2030⟧ | ⟦infrastrutture critiche e usi ad alto rischio¦critical infrastructure and high-risk uses⟧ |
+= | ⟦Unione Europea¦European Union⟧ | 2035 | ⟦tutto il resto, per quanto possibile¦everything else, as far as feasible⟧ |
+Le date del NIST sono del $30$ dicembre $2026$, e ne anticipano altre fissate appena due mesi prima. Verificare firme vecchie e aprire dati già protetti resta permesso. Questi calendari cambiano: prima di usarli conviene controllare l'originale.
+@ The NIST dates are from $30$ December $2026$, and bring forward others fixed only two months earlier. Verifying old signatures and opening data already protected stays allowed. These calendars change: before using them it is best to check the original.
+::: approfondimento Una sostituzione lunga vent'anni ¦ A replacement twenty years long
+Cambiare un algoritmo sembra questione di un aggiornamento. L'esperienza dice altro. La funzione d'impronta MD5 fu dichiarata debole nel $1996$, rotta nel $2004$, e nel $2012$ il programma spia Flame ne sfruttò un residuo, dimenticato nei certificati di un servizio, per fingersi un aggiornamento legittimo. SHA-1, rotta sulla carta nel $2005$, fu abbandonata dai programmi di navigazione nel $2017$. Gli algoritmi vivono nei distributori di biglietti, nei passaporti, nelle centraline, nei contratti firmati. Il ritardo viene da lì.
+@ Changing an algorithm seems a matter of one update. Experience says otherwise. The hash function MD5 was declared weak in $1996$, broken in $2004$, and in $2012$ the spy program Flame exploited a remnant of it, forgotten in the certificates of a service, to pass itself off as a legitimate update. SHA-1, broken on paper in $2005$, was abandoned by browsers in $2017$. Algorithms live in ticket machines, in passports, in control units, in signed contracts. The delay comes from there.
+:::
+
+# dimostrazione
+**La formula della quota.** Contiamo gli anni da oggi. All'anno $t$ la parte di traffico ancora affidata ai sistemi vecchi è $1-\tfrac tm$, per $0\le t\le m$. In tutto, l'area di un triangolo: $\tfrac m2$. Un dato spedito all'anno $t$ scade in $t+s$, ed è esposto se $t+s>q$, cioè $t>q-s$. I dati esposti formano il triangolo finale, di base $m-(q-s)$ e altezza $\tfrac{m-(q-s)}m$. Il rapporto fra le aree di due triangoli simili è il quadrato del rapporto fra le basi:
+@ **The formula of the share.** Count the years from today. In year $t$ the part of the traffic still entrusted to the old systems is $1-\tfrac tm$, for $0\le t\le m$. In all, the area of a triangle: $\tfrac m2$. A datum sent in year $t$ expires in $t+s$, and is exposed if $t+s>q$, that is $t>q-s$. The exposed data form the final triangle, with base $m-(q-s)$ and height $\tfrac{m-(q-s)}m$. The ratio between the areas of two similar triangles is the square of the ratio between the bases:
+= $$E=\Bigl(\frac{m-(q-s)}m\Bigr)^2.\qquad\square$$
+**Con una data incerta.** Se della macchina si conosce soltanto la probabilità $P(x)$ che esista entro l'anno $x$, un dato spedito in $t$ viene letto in tempo con probabilità $P(t+s)$. La quota media si ottiene pesando questa probabilità con il traffico:
+@ **With an uncertain date.** If of the machine one knows only the probability $P(x)$ that it exists by year $x$, a datum sent in $t$ is read in time with probability $P(t+s)$. The mean share is obtained by weighing this probability with the traffic:
+= $$E=\frac2m\int_0^m\Bigl(1-\frac tm\Bigr)P(t+s)\,dt.$$
+È ciò che calcola il laboratorio, con una curva a S per $P$. $\square$
+@ It is what the laboratory computes, with an S-shaped curve for $P$. $\square$
+
+# esempi
+::: esempio Contratti da tenere riservati dieci anni ¦ Contracts to be kept confidential for ten years
+Otto anni per migrare, dieci di segreto, macchina fra tredici anni. Quale quota è esposta? E se la migrazione durasse quattro anni?
+@ Eight years to migrate, ten of secrecy, machine in thirteen years. Which share is exposed? And if the migration lasted four years?
+**Con otto anni.** $E=\bigl(\tfrac{8+10-13}8\bigr)^2=0{,}39$.
+@ **With eight years.** $E=\bigl(\tfrac{8+10-13}8\bigr)^2=0.39$.
+**Con quattro.** $E=\bigl(\tfrac{4+10-13}4\bigr)^2=0{,}06$.
+@ **With four.** $E=\bigl(\tfrac{4+10-13}4\bigr)^2=0.06$.
+**La lettura.** Dimezzare il tempo riduce la quota di sei volte, e i dati in gioco sono anche la metà: dodici volte meno in quantità.
+@ **The reading.** Halving the time reduces the share by six times, and the data at stake are also half: twelve times less in quantity.
+:::
+::: esempio Cartelle cliniche ¦ Medical records
+Segreto per trent'anni, macchina fra tredici. Che cosa si può ancora fare?
+@ Secrecy for thirty years, machine in thirteen. What can still be done?
+**La quota.** $s>q$: $E=1$. Ogni cartella spedita oggi con la serratura vecchia, se qualcuno la registra, verrà letta quando conta ancora.
+@ **The share.** $s>q$: $E=1$. Every record sent today with the old lock, if someone records it, will be read while it still counts.
+**La conseguenza.** La quota è fissa, la quantità no: ogni giorno di ritardo aggiunge cartelle. Si cambia lo scambio di chiavi subito, su quel servizio prima degli altri.
+@ **The consequence.** The share is fixed, the quantity is open: every day of delay adds records. The key exchange is changed at once, on that service before the others.
+:::
+::: esempio Firma sul programma di un'automobile ¦ Signature on a car's program
+Un'auto venduta oggi accetta aggiornamenti firmati con una chiave scritta in un componente immutabile, e resterà in strada quindici anni. L'attacco retroattivo non la riguarda. È al sicuro?
+@ A car sold today accepts updates signed with a key written in an immutable component, and will stay on the road for fifteen years. The retroactive attack does not concern it. Is it safe?
+**Il rischio.** Se la macchina arriva fra tredici anni, per due anni chi la possiede può firmare aggiornamenti falsi.
+@ **The risk.** If the machine arrives in thirteen years, for two years whoever owns it can sign false updates.
+**La lettura.** Una firma che vive a lungo si comporta come un segreto che vive a lungo. Queste si cambiano fra le prime, di solito con [firme basate su impronte](unit:standard-e-migrazione-post-quantum-3).
+@ **The reading.** A signature that lives long behaves like a secret that lives long. These are changed among the first, usually with [hash-based signatures](unit:standard-e-migrazione-post-quantum-3).
+:::
+```python Priorità di cinque archivi ¦ Priorities of five archives
+from math import exp
+
+OGGI = 2027
+
+def ⟦esiste_entro¦exists_by⟧(⟦anno¦year⟧, ⟦mediana¦median⟧, ⟦larghezza¦width⟧=3.0):
+    """⟦Supposizione: probabilità che la macchina esista entro l'anno dato.¦Supposition: probability that the machine exists by the given year.⟧"""
+    return 1 / (1 + exp(-(⟦anno¦year⟧ - ⟦mediana¦median⟧) / ⟦larghezza¦width⟧))
+
+def ⟦esposta¦exposed⟧(m, s, ⟦mediana¦median⟧, ⟦passi¦steps⟧=1000):
+    ⟦tutti¦total⟧ = ⟦letti¦read⟧ = 0.0
+    for k in range(⟦passi¦steps⟧):
+        t = (k + 0.5) / ⟦passi¦steps⟧
+        ⟦tutti¦total⟧ += 1 - t
+        ⟦letti¦read⟧ += (1 - t) * ⟦esiste_entro¦exists_by⟧(OGGI + t * m + s, ⟦mediana¦median⟧)
+    return ⟦letti¦read⟧ / ⟦tutti¦total⟧
+
+⟦archivi¦archives⟧ = (
+    ("⟦sessioni di navigazione¦browsing sessions⟧", 2, 0),
+    ("⟦numeri di carte¦card numbers⟧", 4, 3),
+    ("⟦contratti¦contracts⟧", 8, 10),
+    ("⟦progetti industriali¦industrial designs⟧", 6, 15),
+    ("⟦cartelle cliniche¦medical records⟧", 8, 30),
+)
+print(f"{'⟦dati¦data⟧':26} m + s   " + "   ".join(f"⟦macchina verso il¦machine around⟧ {a}" for a in (2035, 2040, 2050)))
+for ⟦nome¦name⟧, m, s in sorted(⟦archivi¦archives⟧, key=lambda a: -(a[1] + a[2])):
+    print(f"{⟦nome¦name⟧:26} {m + s:4}    " + "   ".join(f"{⟦esposta¦exposed⟧(m, s, a):22.0%}" for a in (2035, 2040, 2050)))
+>>> uscita
+⟦dati                       m + s   macchina verso il 2035   macchina verso il 2040   macchina verso il 2050¦data                       m + s   machine around 2035   machine around 2040   machine around 2050⟧
+⟦cartelle cliniche            38                      100%                     100%                      96%¦medical records              38                      100%                     100%                      96%⟧
+⟦progetti industriali         21                       95%                      78%                      13%¦industrial designs           21                       95%                      78%                      13%⟧
+⟦contratti                    18                       81%                      47%                       4%¦contracts                    18                       81%                      47%                       4%⟧
+⟦numeri di carte               7                       23%                       6%                       0%¦card numbers                  7                       23%                       6%                       0%⟧
+⟦sessioni di navigazione       2                        8%                       2%                       0%¦browsing sessions             2                        8%                       2%                       0%⟧
+```
+L'ordine delle righe è lo stesso in ogni colonna. La data della macchina cambia i numeri, e lascia intatta la lista delle cose da fare per prime.
+@ The order of the rows is the same in every column. The date of the machine changes the numbers, and leaves the list of things to do first intact.
+
+# errori
+::: errore Attesa della macchina ¦ Waiting for the machine
+«Cambieremo quando la macchina sarà vicina.» Con $s$ e $m$ di anni, il momento utile è già passato quando i giornali ne parlano. E chi possiede la prima macchina potrebbe tacere.
+@ "We will change when the machine is near." With $s$ and $m$ of several years, the useful moment has already passed when the newspapers talk about it. And whoever owns the first machine might keep silent.
+:::
+::: errore Raddoppio delle chiavi RSA ¦ Doubling the RSA keys
+Una chiave più lunga costa moltissimo a un attacco ordinario. Per Shor il lavoro cresce con il cubo della lunghezza: raddoppiarla lo moltiplica per otto, e rallenta otto volte anche chi la usa.
+@ A longer key costs an ordinary attack a great deal. For Shor the work grows with the cube of the length: doubling it multiplies the work by eight, and also slows down by eight times whoever uses it.
+:::
+::: errore Previsioni sulla data prese per certe ¦ Forecasts of the date taken as certain
+Le stime degli esperti sulla data vanno da pochi anni a molti decenni, e le [risorse necessarie](unit:algoritmo-di-shor-4) sono scese di venti volte in sei anni senza costruire nulla. Una decisione solida regge in tutte le colonne della tabella, e fa a meno della data giusta.
+@ The experts' estimates of the date range from a few years to many decades, and the [resources needed](unit:algoritmo-di-shor-4) have fallen twenty times in six years without building anything. A solid decision holds in all the columns of the table, and does without the right date.
+:::
+
+# esercizi
+::: esercizio Calcolo di una quota ¦ Computation of a share [base]
+Migrazione in sei anni, segreto di otto, macchina fra undici. Quale quota dei dati è esposta? Fino a quale anno, da oggi, i dati spediti con i sistemi vecchi restano al sicuro?
+@ Migration in six years, secrecy of eight, machine in eleven. Which share of the data is exposed? Up to which year, from today, do the data sent with the old systems stay safe?
+>>> soluzione
+**La quota.** $\bigl(\tfrac{6+8-11}6\bigr)^2=0{,}25$.
+@ **The share.** $\bigl(\tfrac{6+8-11}6\bigr)^2=0.25$.
+---
+**Il confine.** $q-s=3$: i dati spediti nei primi tre anni scadono prima della macchina.
+@ **The border.** $q-s=3$: the data sent in the first three years expire before the machine.
+:::
+::: esercizio Classificazione di quattro usi ¦ Classification of four uses [base]
+Per ciascun uso di' se l'attacco retroattivo lo riguarda: posta di uno studio legale; firma su un pagamento con carta; disco di un portatile cifrato con AES-256; collegamento fra due ambasciate.
+@ For each use say whether the retroactive attack concerns it: mail of a law firm; signature on a card payment; laptop disk encrypted with AES-256; link between two embassies.
+>>> soluzione
+**Riguardati.** La posta e il collegamento fra le ambasciate: dati riservati, lunghi da proteggere, con chiavi scambiate in rete.
+@ **Concerned.** The mail and the link between the embassies: confidential data, to be protected for long, with keys exchanged over the network.
+---
+**Esclusi.** La firma sul pagamento si verifica subito. Il disco usa soltanto AES, che regge, purché la sua chiave non sia stata trasmessa con RSA.
+@ **Excluded.** The signature on the payment is verified at once. The disk uses only AES, which holds, provided its key has not been transmitted with RSA.
+:::
+::: esercizio Tempo massimo per migrare ¦ Maximum time to migrate [medio]
+Una banca vuole che al più l'$1\%$ dei suoi dati resti esposto, con $s=7$ e $q=12$. In quanti anni deve finire la migrazione?
+@ A bank wants at most $1\%$ of its data to stay exposed, with $s=7$ and $q=12$. In how many years must it finish the migration?
+>>> soluzione
+**La condizione.** $\tfrac{m+7-12}m\le0{,}1$, cioè $m-5\le0{,}1\,m$.
+@ **The condition.** $\tfrac{m+7-12}m\le0.1$, that is $m-5\le0.1\,m$.
+---
+**Il tempo.** $m\le5{,}56$ anni: circa mezzo anno oltre il limite che darebbe esposizione nulla, $q-s=5$.
+@ **The time.** $m\le5.56$ years: about half a year beyond the limit that would give zero exposure, $q-s=5$.
+:::
+::: esercizio Due archivi e una squadra sola ¦ Two archives and a single team [medio]
+Un'azienda deve migrare due archivi, e ne può trattare uno per volta: tre anni ciascuno. Il primo ha $s=2$, il secondo $s=12$, e si suppone $q=10$. In quale ordine conviene procedere? Per semplicità ogni archivio usa la serratura vecchia fino al termine del suo turno.
+@ A company must migrate two archives, and can handle one at a time: three years each. The first has $s=2$, the second $s=12$, and $q=10$ is assumed. In which order is it best to proceed? For simplicity every archive uses the old lock until the end of its turn.
+>>> soluzione
+**Il primo archivio.** I suoi dati sono esposti se spediti dopo l'anno $q-s=8$. Anche migrando per secondo finisce al sesto anno: nessun rischio.
+@ **The first archive.** Its data are exposed if sent after year $q-s=8$. Even migrating second it finishes in the sixth year: no risk.
+---
+**Il secondo.** Tutti i suoi dati sono esposti, qualunque sia l'anno: conta soltanto quanti se ne aggiungono. Per primo ne espone tre anni, per secondo sei.
+@ **The second.** All its data are exposed, whatever the year: only how many are added counts. Going first it exposes three years of them, going second six.
+---
+**L'ordine.** Prima il secondo archivio: il danno si dimezza senza costare nulla al primo.
+@ **The order.** The second archive first: the damage halves without costing the first anything.
+:::
+::: esercizio Traffico che cala lentamente ¦ Traffic falling slowly [avanzato]
+L'uso dei sistemi vecchi cala in modo esponenziale, $e^{-t/\tau}$, senza finire mai del tutto. Trova la quota esposta in funzione di $q-s$ e di $\tau$. Confronta con il caso lineare per $q-s=3$, con $\tau=4$ e $m=8$, che hanno lo stesso traffico totale.
+@ The use of the old systems falls exponentially, $e^{-t/\tau}$, without ever ending completely. Find the exposed share as a function of $q-s$ and $\tau$. Compare with the linear case for $q-s=3$, with $\tau=4$ and $m=8$, which have the same total traffic.
+>>> soluzione
+**La quota.** $\tfrac{\int_{q-s}^\infty e^{-t/\tau}dt}{\int_0^\infty e^{-t/\tau}dt}=e^{-(q-s)/\tau}$.
+@ **The share.** $\tfrac{\int_{q-s}^\infty e^{-t/\tau}dt}{\int_0^\infty e^{-t/\tau}dt}=e^{-(q-s)/\tau}$.
+---
+**I totali.** $\tau=4$ e $\tfrac m2=4$: uguali.
+@ **The totals.** $\tau=4$ and $\tfrac m2=4$: equal.
+---
+**Il confronto.** $e^{-0{,}75}=0{,}47$ contro $\bigl(\tfrac58\bigr)^2=0{,}39$. La coda di sistemi dimenticati pesa: una data finale imposta a tutti vale più di un buon avvio. $\square$
+@ **The comparison.** $e^{-0.75}=0.47$ against $\bigl(\tfrac58\bigr)^2=0.39$. The tail of forgotten systems weighs: a final date imposed on everyone is worth more than a good start. $\square$
+:::
+
+# domande
+::: domanda Firme e messaggi ¦ Signatures and messages
+Perché di solito si cambiano prima gli scambi di chiavi e poi le firme?
+@ Why are key exchanges usually changed first and signatures later?
+( ) Gli scambi di chiavi sono più lenti. | La velocità è indifferente a questa scelta.
+@ Key exchanges are slower. | Speed is irrelevant to this choice.
+( ) Le firme resistono all'algoritmo di Shor. | RSA ed ECDSA cadono entrambe.
+@ Signatures resist Shor's algorithm. | RSA and ECDSA both fall.
+(x) Un messaggio registrato oggi si potrà leggere domani, una firma si verifica sul momento. | Falsificarla anni dopo non cambia la verifica già fatta.
+@ A message recorded today can be read tomorrow, a signature is verified on the spot. | Forging it years later does not change the check already made.
+:::
+::: domanda Archivio cifrato con AES ¦ Archive encrypted with AES
+Un archivio è cifrato con AES-256, e la sua chiave è stata consegnata anni fa con RSA-2048. Chi ha registrato tutto, che cosa potrà fare con la macchina?
+@ An archive is encrypted with AES-256, and its key was delivered years ago with RSA-2048. Whoever recorded everything, what will they be able to do with the machine?
+(x) Ricavare la chiave dalla consegna con RSA, e aprire l'archivio. | Basta fattorizzare un numero.
+@ Obtain the key from the RSA delivery, and open the archive. | Factoring one number is enough.
+( ) Nulla: AES-256 regge. | La catena cede nell'anello più debole.
+@ Nothing: AES-256 holds. | The chain breaks at its weakest link.
+( ) Provare tutte le chiavi con Grover. | Serve molto meno.
+@ Try all the keys with Grover. | Much less is needed.
+:::
+::: domanda Uso della stima sulla data ¦ Use of the estimate of the date
+Due esperti prevedono la macchina nel $2035$ e nel $2055$. Come cambia l'ordine delle priorità di un'azienda?
+@ Two experts forecast the machine in $2035$ and in $2055$. How does the order of a company's priorities change?
+( ) Si rovescia. | La data si sottrae in modo uguale a tutti gli archivi.
+@ It is reversed. | The date is subtracted equally from all the archives.
+(x) Resta lo stesso: dipende da $s+m$. | La data cambia l'urgenza complessiva.
+@ It stays the same: it depends on $s+m$. | The date changes the overall urgency.
+( ) Con il $2055$ si può aspettare vent'anni. | Per segreti di trent'anni si è comunque in ritardo.
+@ With $2055$ one can wait twenty years. | For secrets of thirty years one is late in any case.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Il traffico cifrato registrato oggi si potrà leggere quando la macchina esisterà.
+@ The encrypted traffic recorded today can be read when the machine exists.
+- Cadono gli scambi di chiavi e le firme basati su RSA e curve ellittiche; AES e le funzioni d'impronta reggono.
+@ Key exchanges and signatures based on RSA and elliptic curves fall; AES and hash functions hold.
+- Con $m+s>q$ una parte dei dati è esposta, e la quota è $\bigl(\tfrac{m+s-q}m\bigr)^2$.
+@ With $m+s>q$ a part of the data is exposed, and the share is $\bigl(\tfrac{m+s-q}m\bigr)^2$.
+- Le priorità si ordinano secondo $s+m$, e valgono qualunque sia la data della macchina.
+@ The priorities are ordered by $s+m$, and hold whatever the date of the machine.
+- I calendari ufficiali fissano le scadenze fra il $2027$ e il $2035$, e vengono rivisti.
+@ The official calendars set the deadlines between $2027$ and $2035$, and are revised.
+:::
+**Prima di questa lezione**: [Stima delle risorse per RSA](unit:algoritmo-di-shor-4); [Reticoli a moduli e ML-KEM](unit:crittografia-su-reticoli-4).
+@ **Before this lesson**: [Resource estimates for RSA](unit:algoritmo-di-shor-4); [Module lattices and ML-KEM](unit:crittografia-su-reticoli-4).
+**Dopo questa lezione**: [Livelli di sicurezza e costo degli attacchi](unit:standard-e-migrazione-post-quantum-2).
+@ **After this lesson**: [Security levels and cost of the attacks](unit:standard-e-migrazione-post-quantum-2).
+**Per approfondire**: M. Mosca, «Cybersecurity in an era with quantum computers: will we be ready?», *IEEE Security & Privacy*, 2018; NIST, «Accelerating Cryptographic Algorithm Transition», 30 dicembre 2026; NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography*, 2025.
+@ **Further reading**: M. Mosca, “Cybersecurity in an era with quantum computers: will we be ready?”, *IEEE Security & Privacy*, 2018; NIST, “Accelerating Cryptographic Algorithm Transition”, 30 December 2026; NIS Cooperation Group, *A Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography*, 2025.

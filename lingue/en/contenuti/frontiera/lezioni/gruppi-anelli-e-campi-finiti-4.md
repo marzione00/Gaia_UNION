@@ -91,7 +91,7 @@ A cyclic group and a generator $g$ are public. Ada secretly chooses $a$ and send
 The scheme only requires a group in which powers are easy and logarithms hard. The groups used today are often formed by the points of a curve over a finite field, where numbers of $256$ bits give the security that with remainders would require three thousand.
 
 ::: approfondimento A secret without a face
-The exchange has a weak point that mathematics alone leaves open: Ada is certain to have a common secret with **someone**, without knowing with whom. An intruder in the middle of the line can make two exchanges, one with Ada pretending to be Bruno and one with Bruno pretending to be Ada, and read everything as it passes. This is why the messages $A$ and $B$ must be signed, and signatures need an initial trust: in browsers it is given by certificates, guaranteed by authorities known in advance. Then there is the future. Peter Shor's algorithm, on a large and reliable quantum computer, would find logarithms and factors in a short time. Such a machine is still missing, and the standards institutes have already chosen different methods, founded on problems of geometry in lattices of many dimensions. Cryptography is a science in which the lock is changed before someone builds the key.
+The exchange has a weak point that mathematics alone leaves open: Ada is certain to have a common secret with **someone**, without knowing with whom. An intruder in the middle of the line can make two exchanges, one with Ada pretending to be Bruno and one with Bruno pretending to be Ada, and read everything as it passes. This is why the messages $A$ and $B$ must be signed, and signatures need an initial trust: in browsers it is given by certificates, guaranteed by authorities known in advance. Then there is the future. Peter Shor's algorithm, on a large and reliable quantum computer, would find logarithms and factors in a short time. Such a machine is still missing, and the standards institutes have already chosen different methods, founded on problems of geometry in [lattices of many dimensions](unit:crittografia-su-reticoli-1). Cryptography is a science in which the lock is changed before someone builds the key.
 :::
 
 ## The proofs {#dimostrazione}
@@ -272,6 +272,6 @@ A message of $3$ symbols is sent as values of a polynomial of degree at most $2$
 
 **Before this lesson**: [Construction of a finite field](unit:gruppi-anelli-e-campi-finiti-3), [Polynomials, signals and codes](unit:spazi-basi-e-dimensione-4).
 
-**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4), [Graphs and Eulerian paths](unit:grafi-e-alberi-1).
+**After this lesson**: [Passwords, models, transmission channels](unit:entropia-e-informazione-4), [Graphs and Eulerian paths](unit:grafi-e-alberi-1); [Module lattices and ML-KEM](unit:crittografia-su-reticoli-4), where rings of polynomials protect a key.
 
 **Further reading**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *The Code Book*.

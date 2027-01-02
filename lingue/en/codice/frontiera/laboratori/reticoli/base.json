@@ -1,0 +1,17 @@
+{
+ "Basi di un reticolo e punto più vicino": "Bases of a lattice and nearest point",
+ "Riduzione": "Reduction",
+ "lunghezze dei due vettori": "lengths of the two vectors",
+ "{0} e {1}": "{0} and {1}",
+ "quanto la base è storta": "how skewed the basis is",
+ "distanza del punto trovato": "distance of the point found",
+ "distanza del punto più vicino": "distance of the nearest point",
+ "dato uno": null,
+ "dato {0}": null,
+ "L’arrotondamento è finito fuori dal disegno: con questa base un errore piccolo diventa enorme.": "The rounding has ended up outside the drawing: with this basis a small error becomes enormous.",
+ "L’arrotondamento ha sbagliato punto: la base è troppo storta. Riducila con i comandi in fondo.": "The rounding has got the wrong point: the basis is too skewed. Reduce it with the controls at the bottom.",
+ "I vettori sono corti e quasi perpendicolari: arrotondare porta al punto più vicino.": "The vectors are short and almost perpendicular: rounding leads to the nearest point.",
+ "Qui va bene anche questa base. Tocca altri punti: con una base storta prima o poi sbaglia.": "Here this basis works too. Touch other points: with a skewed basis sooner or later it fails.",
+ "tre": null,
+ "due": null
+}

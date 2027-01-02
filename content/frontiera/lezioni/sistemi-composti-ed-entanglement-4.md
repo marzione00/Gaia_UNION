@@ -266,6 +266,6 @@ Che cosa aggiunge l'esperimento con tre qubit rispetto al gioco con due?
 
 **Prima di questa lezione**: [Correlazioni a distanza e disuguaglianza di Bell](unit:sistemi-composti-ed-entanglement-3); [Commutatori e indeterminazione](unit:osservabili-e-autovalori-3).
 
-**Dopo questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1), per costruire i circuiti che intrecciano; [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4), dove il gioco si fa su una macchina con i suoi guasti; [Ipotesi nulla e valore p](unit:test-di-ipotesi-1).
+**Dopo questa lezione**: [La porta CNOT](unit:porte-a-piu-qubit-1), per costruire i circuiti che intrecciano; [Esperimento di Bell con guasti e incertezze](unit:programmazione-in-qiskit-e-q-4), dove il gioco si fa su una macchina con i suoi guasti; [Ipotesi nulla e valore p](unit:test-di-ipotesi-1); [Impulsi deboli, perdite e stati esca](unit:distribuzione-di-chiavi-bb84-4), dove la violazione della disuguaglianza garantisce una chiave.
 
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 6; N. D. Mermin, «Quantum mysteries revisited», 1990; J. F. Clauser e altri, «Proposed Experiment to Test Local Hidden-Variable Theories», 1969; B. Hensen e altri, «Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres», 2015.

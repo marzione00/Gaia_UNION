@@ -221,8 +221,8 @@ Quale circuito porta $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ in $\ket{00}$? Che cosa
 **Gli altri.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
 @ **The others.** $\tfrac{\ket{00}-\ket{11}}{\sqrt2}\to\ket{10}$, $\tfrac{\ket{01}+\ket{10}}{\sqrt2}\to\ket{01}$, $\tfrac{\ket{01}-\ket{10}}{\sqrt2}\to\ket{11}$.
 ---
-**L'uso.** Seguito dalla misura consueta, è una misura nella base di Bell. Due bit distinguono i quattro stati: è il cuore del teletrasporto e della codifica superdensa.
-@ **The use.** Followed by the usual measurement, it is a measurement in the Bell basis. Two bits tell the four states apart: this is the heart of teleportation and of superdense coding.
+**L'uso.** Seguito dalla misura consueta, è una misura nella base di Bell. Due bit distinguono i quattro stati: è il cuore del [teletrasporto](unit:teletrasporto-e-codifica-superdensa-2) e della [codifica superdensa](unit:teletrasporto-e-codifica-superdensa-1).
+@ **The use.** Followed by the usual measurement, it is a measurement in the Bell basis. Two bits tell the four states apart: this is the heart of [teleportation](unit:teletrasporto-e-codifica-superdensa-2) and of [superdense coding](unit:teletrasporto-e-codifica-superdensa-1).
 :::
 ::: esercizio Mandare due bit con un qubit ¦ Sending two bits with one qubit [medio]
 Ada e Bruno condividono $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ada applica al suo qubit una fra $I$, $Z$, $X$, $ZX$. Quale stato produce ciascuna? Se poi manda il suo qubit a Bruno, quanti bit gli comunica?
@@ -298,7 +298,7 @@ Sul foglio c'è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Che cosa può prevedere Ada
 :::
 **Prima di questa lezione**: [La porta di misura](unit:misura-e-regola-di-born-1); [Fattorizzazione e decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3).
 @ **Before this lesson**: [The measurement gate](unit:misura-e-regola-di-born-1); [Factorisation and the Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3).
-**Dopo questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2).
-@ **After this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2).
+**Dopo questa lezione**: [Stati separabili e stati intrecciati](unit:sistemi-composti-ed-entanglement-2); [Codifica superdensa](unit:teletrasporto-e-codifica-superdensa-1), il primo uso dei quattro stati di Bell.
+@ **After this lesson**: [Separable and entangled states](unit:sistemi-composti-ed-entanglement-2); [Superdense coding](unit:teletrasporto-e-codifica-superdensa-1), the first use of the four Bell states.
 **Per approfondire**: N. D. Mermin, *Quantum Computer Science: An Introduction*, capitolo 1; A. Einstein, B. Podolsky, N. Rosen, «Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?», 1935; E. Schrödinger, «Discussion of Probability Relations between Separated Systems», 1935.
 @ **Further reading**: N. D. Mermin, *Quantum Computer Science: An Introduction*, chapter 1; A. Einstein, B. Podolsky, N. Rosen, “Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?”, 1935; E. Schrödinger, “Discussion of Probability Relations between Separated Systems”, 1935.

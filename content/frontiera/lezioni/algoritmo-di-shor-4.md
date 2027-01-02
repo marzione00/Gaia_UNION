@@ -86,7 +86,7 @@ Se i dati devono restare segreti per $s$ anni, cambiare i sistemi richiede $m$ a
 :::
 
 ::: approfondimento Le serrature nuove
-I cifrari a chiave segreta reggono, perché contro di loro resta soltanto [la ricerca](unit:algoritmo-di-grover-4). Quelli a chiave pubblica vanno sostituiti con problemi in cui nessuno ha trovato un periodo nascosto, come certi reticoli di punti in molte dimensioni. Nell'agosto del 2024 il NIST ha pubblicato i primi tre standard, uno per scambiare chiavi e due per firmare. Nell'ottobre del 2026 ha fissato il calendario: RSA e curve ellittiche sconsigliate dopo il 2030, vietate nei suoi standard dopo il 2035. I nuovi sistemi girano sui calcolatori di oggi, senza nessuna macchina quantistica.
+I cifrari a chiave segreta reggono, perché contro di loro resta soltanto [la ricerca](unit:algoritmo-di-grover-4). Quelli a chiave pubblica vanno sostituiti con problemi in cui nessuno ha trovato un periodo nascosto, come certi [reticoli di punti](unit:crittografia-su-reticoli-1) in molte dimensioni. Nell'agosto del 2024 il NIST ha pubblicato i primi tre standard, uno per scambiare chiavi e due per firmare. Il 30 dicembre del 2026 ha anticipato il calendario: le curve ellittiche più comuni vietate nei suoi standard dopo il 2027, RSA sconsigliato dopo il 2028, ogni sistema vulnerabile da abbandonare entro il 2032. Una [lezione più avanti](unit:standard-e-migrazione-post-quantum-1) spiega come si fanno questi conti. I nuovi sistemi girano sui calcolatori di oggi, senza nessuna macchina quantistica.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
@@ -264,6 +264,6 @@ Una chiave su curva ellittica da $256$ bit e una RSA da $3072$ sono considerate 
 
 **Prima di questa lezione**: [Frazioni continue ed estrazione del periodo](unit:algoritmo-di-shor-3); [Teorema di Gottesman-Knill e costo della porta T](unit:universalita-e-compilazione-4).
 
-**Dopo questa lezione**: [La classe BQP](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi; [Codici di superficie](unit:correzione-degli-errori-4), per la macchina che corregge i propri guasti.
+**Dopo questa lezione**: [La classe BQP](unit:spazio-casualita-e-bqp-4), per il posto della fattorizzazione nella mappa delle classi; [Codici di superficie](unit:correzione-degli-errori-4), per la macchina che corregge i propri guasti; [Reticoli e basi](unit:crittografia-su-reticoli-1), per le serrature che prendono il posto di RSA.
 
 **Per approfondire**: C. Gidney, M. Ekerå, «How to factor 2048 bit RSA integers in 8 hours using 20 million noisy qubits», 2021; C. Gidney, «How to factor 2048 bit RSA integers with less than a million noisy qubits», 2025; R. Babbush e altri, «Securing elliptic curve cryptocurrencies against quantum vulnerabilities», 2026; J. A. Smolin, G. Smith, A. Vargo, «Oversimplifying quantum factoring», 2013; NIST, *Transition to Post-Quantum Cryptography Standards*, IR 8547, 2026.

@@ -1,0 +1,311 @@
+unit: teletrasporto-e-codifica-superdensa-2
+titolo: Teletrasporto di uno stato ¦ Teleportation of a state
+sottotitolo: Uno stato sconosciuto passa da Ada a Bruno con una coppia intrecciata e due cifre dette al telefono ¦ An unknown state passes from Ada to Bruno with an entangled pair and two digits said over the phone
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Consegna di uno stato ignoto ¦ Delivery of an unknown state
+Ada possiede un qubit in uno stato che nessuno le ha descritto. Vuole consegnarlo a Bruno, e fra loro c'è soltanto un telefono. Misurarlo lo distrugge, e restituisce una cifra sola. Copiarlo è [vietato](unit:misura-e-regola-di-born-4). Descriverlo è impossibile, perché Ada stessa ignora che cosa ha in mano. Che cosa può dire al telefono?
+@ Ada holds a qubit in a state that nobody has described to her. She wants to deliver it to Bruno, and between them there is only a telephone. Measuring it destroys it, and returns a single digit. Copying it is [forbidden](unit:misura-e-regola-di-born-4). Describing it is impossible, because Ada herself does not know what she holds. What can she say over the phone?
+:::
+Due cifre, se lei e Bruno avevano messo da parte una coppia intrecciata. E la parte strana è un'altra: le due cifre sono tirate a sorte, e dello stato tacciono tutto. Sei fisici, fra cui Charles Bennett e William Wootters, pubblicarono la ricetta nel $1993$ e le diedero il nome con cui è rimasta famosa.
+@ Two digits, if she and Bruno had set aside an entangled pair. And the strange part is another: the two digits are drawn by lot, and are silent about the state. Six physicists, among them Charles Bennett and William Wootters, published the recipe in $1993$ and gave it the name by which it has remained famous.
+
+# idea
+::: idea Un numero nascosto da un numero a caso ¦ A number hidden by a random number
+Ada e Bruno hanno ricevuto due buste con la stessa cifra dentro, estratta a sorte: diciamo $7$. Ada vuole comunicare a Bruno la cifra $5$, e telefona la somma senza i riporti: $5+7$ dà $2$. Chi ascolta sente «due», e potrebbe essere la somma di qualunque cifra con una busta adatta. Bruno apre la sua busta, toglie $7$ e ritrova $5$. Le buste ora vanno buttate.
+@ Ada and Bruno have received two envelopes with the same digit inside, drawn by lot: say $7$. Ada wants to tell Bruno the digit $5$, and phones the sum without carries: $5+7$ gives $2$. Whoever listens hears "two", and it could be the sum of any digit with a suitable envelope. Bruno opens his envelope, subtracts $7$ and recovers $5$. The envelopes must now be thrown away.
+:::
+Il teletrasporto ha la stessa forma: una risorsa segreta condivisa, un annuncio pubblico che sembra rumore, una correzione. La coppia di Bell fa da busta, e si consuma.
+@ Teleportation has the same form: a shared secret resource, a public announcement that looks like noise, a correction. The Bell pair acts as the envelope, and is used up.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Ada conosce il $5$ e ne conserva una copia. Del suo stato ignora tutto prima, lo perde durante, e continua a ignorarlo dopo.
+@ Ada knows the $5$ and keeps a copy of it. Of her state she knows nothing before, she loses it during, and she still knows nothing after.
+- Per una cifra basta una somma. Uno stato ha un valore e un segno, e servono **due** annunci: uno corregge le cifre, l'altro i segni.
+@ For a digit one sum is enough. A state has a value and a sign, and **two** announcements are needed: one corrects the digits, the other the signs.
+
+# esperimento
+Il qubit $2$ porta lo stato da spedire. I qubit $1$ e $0$ sono la coppia: il primo di Ada, il secondo di Bruno. Ogni sezione della sfera mostra ciò che un qubit, guardato da solo, ha da dire. La freccia grigia è lo stato di partenza.
+@ Qubit $2$ carries the state to be sent. Qubits $1$ and $0$ are the pair: the first is Ada's, the second Bruno's. Each section of the sphere shows what a qubit, looked at alone, has to say. The grey arrow is the starting state.
+::: previsione Il qubit di Bruno prima della telefonata ¦ Bruno's qubit before the phone call
+Ada ha appena misurato i suoi due qubit, e Bruno ancora non lo sa. Bruno misura subito il suo, nella base che preferisce. Che cosa ottiene?
+@ Ada has just measured her two qubits, and Bruno does not know it yet. Bruno measures his own at once, in the basis he prefers. What does he get?
+( ) Lo stato di Ada, già completo.
+@ Ada's state, already complete.
+( ) Lo stato di Ada tre volte su quattro.
+@ Ada's state three times out of four.
+(x) Una moneta equa, in qualunque base.
+@ A fair coin, in any basis.
+( ) Sempre $0$, finché Ada non telefona.
+@ Always $0$, until Ada phones.
+>>> esito
+Una moneta. Il suo qubit è in uno fra quattro stati, $\ket\psi$, $X\ket\psi$, $Z\ket\psi$, $XZ\ket\psi$, e Bruno ignora quale. La media dei quattro è $\tfrac12I$ per ogni $\ket\psi$. L'informazione arriva con la telefonata.
+@ A coin. His qubit is in one of four states, $\ket\psi$, $X\ket\psi$, $Z\ket\psi$, $XZ\ket\psi$, and Bruno does not know which. The average of the four is $\tfrac12I$ for every $\ket\psi$. The information arrives with the phone call.
+:::
+::: laboratorio trasporto
+{"vista":"trasferimento","stato":60,"scelte":[{"nome":"11","esito":[1,1]},{"nome":"00","esito":[0,0]},{"nome":"01","esito":[0,1]},{"nome":"10","esito":[1,0]}]}
+---
+Percorri i tempi con le letture $11$. In quale istante la freccia azzurra lascia il qubit $2$, e in quale ricompare sul qubit $0$? Poi confronta le quattro letture possibili al tempo $4$: dove punta la freccia di Bruno in ciascun caso?
+@ Go through the times with the readings $11$. At which instant does the blue arrow leave qubit $2$, and at which does it reappear on qubit $0$? Then compare the four possible readings at time $4$: where does Bruno's arrow point in each case?
+:::
+Fra il tempo $2$ e il tempo $3$ le tre frecce sono spente o accorciate: lo stato vive nell'insieme dei tre qubit, e nessuno lo possiede. Alla misura ricompare da Bruno, intero, riflesso in uno fra quattro modi.
+@ Between time $2$ and time $3$ the three arrows are switched off or shortened: the state lives in the set of the three qubits, and nobody owns it. At the measurement it reappears at Bruno's, whole, reflected in one of four ways.
+
+# formalismo
+Lo stato da spedire è $\ket\psi=\alpha\ket0+\beta\ket1$, sul qubit $2$. La coppia $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ occupa i qubit $1$ e $0$.
+@ The state to be sent is $\ket\psi=\alpha\ket0+\beta\ket1$, on qubit $2$. The pair $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ occupies qubits $1$ and $0$.
+::: metodo Protocollo di teletrasporto ¦ Teleportation protocol
+1. Ada applica $C_{21}$, con il suo stato come controllo, poi $H_2$.
+@ 1. Ada applies $C_{21}$, with her state as control, then $H_2$.
+2. Ada misura i qubit $2$ e $1$, e comunica a Bruno le cifre $m_2$ e $m_1$.
+@ 2. Ada measures qubits $2$ and $1$, and tells Bruno the digits $m_2$ and $m_1$.
+3. Bruno applica $X$ se $m_1=1$, poi $Z$ se $m_2=1$. Il qubit $0$ è ora in $\ket\psi$.
+@ 3. Bruno applies $X$ if $m_1=1$, then $Z$ if $m_2=1$. Qubit $0$ is now in $\ket\psi$.
+:::
+I primi due passi sono la [misura di Bell](unit:teletrasporto-e-codifica-superdensa-1) di Ada. Chiedono ai qubit $2$ e $1$ quale legame li unisca, e quella domanda non riguarda $\alpha$ e $\beta$.
+@ The first two steps are Ada's [Bell measurement](unit:teletrasporto-e-codifica-superdensa-1). They ask qubits $2$ and $1$ which bond unites them, and that question does not concern $\alpha$ and $\beta$.
+::: legge Identità del teletrasporto ¦ Teleportation identity
+Dopo $C_{21}$ e $H_2$ lo stato dei tre qubit è
+@ After $C_{21}$ and $H_2$ the state of the three qubits is
+= $$\tfrac12\Bigl(\ket{00}\ket\psi+\ket{01}X\ket\psi+\ket{10}Z\ket\psi+\ket{11}XZ\ket\psi\Bigr).$$
+Le quattro letture hanno probabilità $\tfrac14$ ciascuna, qualunque sia $\ket\psi$.
+@ The four readings have probability $\tfrac14$ each, whatever $\ket\psi$ is.
+:::
+::: lettura Circuito del teletrasporto ¦ Teleportation circuit
+{{fig:duecifrealtelefono}}
+---
+$$\parte{t}{Z^{m_2}X^{m_1}}\;\parte{a}{\bra{m_2m_1}H_2C_{21}}\;\ket\psi_2\,\parte{c}{\ket{\Phi^+}_{10}}=\tfrac12\ket\psi_0$$
+[c] $\ket{\Phi^+}$ : la coppia, divisa fra i qubit $1$ e $0$ prima di cominciare
+@ the pair, divided between qubits $1$ and $0$ before starting
+[a] ⟦la misura di Ada¦Ada's measurement⟧ : due cifre a caso, che viaggiano sui fili doppi
+@ two random digits, which travel on the double wires
+[t] $Z^{m_2}X^{m_1}$ : la correzione di Bruno, scelta da quelle cifre
+@ Bruno's correction, chosen by those digits
+:::
+Il fattore $\tfrac12$ è l'ampiezza di ogni lettura: al quadrato dà $\tfrac14$.
+@ The factor $\tfrac12$ is the amplitude of each reading: squared it gives $\tfrac14$.
+**Che cosa viaggia.** Nessuna particella passa da Ada a Bruno, e nessuna descrizione dello stato. Il qubit di Bruno era già lì. Si trasferisce la condizione in cui il qubit di Ada si trovava: da quel momento ogni misura su quello di Bruno dà ciò che avrebbe dato su quello di Ada, compresi i [legami con altri qubit](unit:sistemi-composti-ed-entanglement-2).
+@ **What travels.** No particle passes from Ada to Bruno, and no description of the state. Bruno's qubit was already there. What is transferred is the condition Ada's qubit was in: from that moment every measurement on Bruno's gives what it would have given on Ada's, including the [bonds with other qubits](unit:sistemi-composti-ed-entanglement-2).
+::: legge Costo del teletrasporto ¦ Cost of teleportation
+Trasferire un qubit consuma una coppia di Bell e due bit. Con meno di due bit è impossibile.
+@ Transferring a qubit uses up one Bell pair and two bits. With fewer than two bits it is impossible.
+:::
+Messa accanto alla codifica superdensa, la regola mostra due scambi rovesciati l'uno nell'altro:
+@ Placed beside superdense coding, the rule shows two exchanges that are each other's reverse:
+= | | ⟦Si consuma¦Used up⟧ | ⟦Si spedisce¦Sent⟧ | ⟦Si ottiene¦Obtained⟧ |
+= |---|---|---|---|
+= | ⟦Codifica superdensa¦Superdense coding⟧ | ⟦una coppia¦one pair⟧ | ⟦un qubit¦one qubit⟧ | ⟦due bit¦two bits⟧ |
+= | ⟦Teletrasporto¦Teleportation⟧ | ⟦una coppia¦one pair⟧ | ⟦due bit¦two bits⟧ | ⟦un qubit¦one qubit⟧ |
+Perfino le porte sono le stesse: là Ada sceglie $X$ e $Z$ e Bruno fa la misura di Bell, qui Ada fa la misura di Bell e Bruno sceglie $X$ e $Z$.
+@ Even the gates are the same: there Ada chooses $X$ and $Z$ and Bruno makes the Bell measurement, here Ada makes the Bell measurement and Bruno chooses $X$ and $Z$.
+**A che cosa serve.** Un fotone che porta uno stato prezioso si perde facilmente in una fibra. Una coppia di Bell persa si rimpiazza con un'altra, perché sono tutte uguali. Si accumulano quindi coppie buone fra due luoghi, e solo allora si trasferisce lo stato, con una telefonata che nessuno può perdere. Lo stesso meccanismo sposta stati fra parti lontane di una sola macchina, e applica porte difficili a qubit [protetti da un codice](unit:correzione-degli-errori-3).
+@ **What it is for.** A photon carrying a precious state is easily lost in a fibre. A lost Bell pair is replaced with another, because they are all equal. So one accumulates good pairs between two places, and only then transfers the state, with a phone call that nobody can lose. The same mechanism moves states between distant parts of a single machine, and applies hard gates to qubits [protected by a code](unit:correzione-degli-errori-3).
+::: approfondimento Dal laboratorio al satellite ¦ From the laboratory to the satellite
+I primi esperimenti con fotoni sono del $1997$: il gruppo di Anton Zeilinger a Innsbruck, e a Roma quello di Francesco De Martini, con una variante in cui lo stato sta sullo stesso fotone della coppia. Nel $2004$ due gruppi lo fecero con ioni intrappolati, a comando, ogni volta. Nel $2017$ un gruppo cinese trasferì stati di fotoni da una stazione in Tibet, a più di cinquemila metri di quota, al satellite Micius, fino a $1400$ chilometri di distanza. La fedeltà media era circa $0{,}80$: la prossima lezione spiega perché quel numero va confrontato con $\tfrac23$.
+@ The first experiments with photons date from $1997$: Anton Zeilinger's group in Innsbruck, and in Rome that of Francesco De Martini, with a variant in which the state sits on the same photon as the pair. In $2004$ two groups did it with trapped ions, on demand, every time. In $2017$ a Chinese group transferred states of photons from a station in Tibet, more than five thousand metres up, to the Micius satellite, up to $1400$ kilometres away. The mean fidelity was about $0.80$: the next lesson explains why that number must be compared with $\tfrac23$.
+:::
+
+# dimostrazione
+**L'identità.** Lo stato di partenza è $\tfrac1{\sqrt2}\bigl(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{100}+\beta\ket{111}\bigr)$. La porta $C_{21}$ rovescia la cifra centrale dove la prima è $1$:
+@ **The identity.** The starting state is $\tfrac1{\sqrt2}\bigl(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{100}+\beta\ket{111}\bigr)$. The gate $C_{21}$ flips the middle digit where the first is $1$:
+= $$\tfrac1{\sqrt2}\bigl(\alpha\ket{000}+\alpha\ket{011}+\beta\ket{110}+\beta\ket{101}\bigr).$$
+La porta $H_2$ sostituisce la prima cifra con $\tfrac{\ket0+\ket1}{\sqrt2}$ nei termini con $\alpha$ e con $\tfrac{\ket0-\ket1}{\sqrt2}$ in quelli con $\beta$. Raccogliendo le prime due cifre:
+@ The gate $H_2$ replaces the first digit with $\tfrac{\ket0+\ket1}{\sqrt2}$ in the terms with $\alpha$ and with $\tfrac{\ket0-\ket1}{\sqrt2}$ in those with $\beta$. Collecting the first two digits:
+= $$\tfrac12\bigl[\ket{00}(\alpha\ket0+\beta\ket1)+\ket{01}(\alpha\ket1+\beta\ket0)+\ket{10}(\alpha\ket0-\beta\ket1)+\ket{11}(\alpha\ket1-\beta\ket0)\bigr].$$
+Le quattro parentesi sono $\ket\psi$, $X\ket\psi$, $Z\ket\psi$ e $XZ\ket\psi$. Sono vettori di lunghezza $1$, quindi ogni lettura ha probabilità $\tfrac14$. Bruno applica $X^{m_1}$, poi $Z^{m_2}$: poiché $X^2=Z^2=I$, resta $\ket\psi$. $\square$
+@ The four brackets are $\ket\psi$, $X\ket\psi$, $Z\ket\psi$ and $XZ\ket\psi$. They are vectors of length $1$, so every reading has probability $\tfrac14$. Bruno applies $X^{m_1}$, then $Z^{m_2}$: since $X^2=Z^2=I$, what remains is $\ket\psi$. $\square$
+**Il clone è escluso.** Dopo la misura i qubit di Ada sono in $\ket{m_2m_1}$: di $\alpha$ e $\beta$ non resta traccia. In nessun istante esistono due copie. $\square$
+@ **The clone is excluded.** After the measurement Ada's qubits are in $\ket{m_2m_1}$: no trace of $\alpha$ and $\beta$ remains. At no instant do two copies exist. $\square$
+**Due bit sono necessari.** Supponiamo che ne bastino $c$. Bruno allora può **indovinare** quelle $c$ cifre prima di riceverle, e con probabilità $2^{-c}$ ottiene subito il qubit giusto. Ora Ada teletrasporti il qubit di una codifica superdensa con messaggio di due bit: Bruno, senza avere ricevuto nulla, conoscerebbe il messaggio con probabilità almeno $2^{-c}$. Ma chi non ha ricevuto nulla indovina fra quattro messaggi con probabilità $\tfrac14$ esatta, altrimenti la notizia viaggerebbe istantaneamente. Quindi $2^{-c}\le\tfrac14$, cioè $c\ge2$. $\square$
+@ **Two bits are necessary.** Suppose $c$ are enough. Bruno can then **guess** those $c$ digits before receiving them, and with probability $2^{-c}$ he obtains the right qubit at once. Now let Ada teleport the qubit of a superdense coding with a two-bit message: Bruno, without having received anything, would know the message with probability at least $2^{-c}$. Yet whoever has received nothing guesses among four messages with probability exactly $\tfrac14$, otherwise the news would travel instantaneously. So $2^{-c}\le\tfrac14$, that is $c\ge2$. $\square$
+
+# esempi
+::: esempio Correzione dopo le letture 10 ¦ Correction after the readings 10
+Lo stato è $0{,}6\ket0+0{,}8\ket1$, e Ada legge $m_2=1$, $m_1=0$. Che cosa ha in mano Bruno, e che cosa fa?
+@ The state is $0.6\ket0+0.8\ket1$, and Ada reads $m_2=1$, $m_1=0$. What does Bruno hold, and what does he do?
+**Lo stato di Bruno.** Il termine con $\ket{10}$ è $Z\ket\psi=0{,}6\ket0-0{,}8\ket1$.
+@ **Bruno's state.** The term with $\ket{10}$ is $Z\ket\psi=0.6\ket0-0.8\ket1$.
+**La correzione.** $m_1=0$: nessuna $X$. $m_2=1$: una $Z$, che restituisce $0{,}6\ket0+0{,}8\ket1$.
+@ **The correction.** $m_1=0$: no $X$. $m_2=1$: one $Z$, which gives back $0.6\ket0+0.8\ket1$.
+:::
+::: esempio Bruno che dimentica di correggere ¦ Bruno forgetting to correct
+Bruno tiene il suo qubit com'è, qualunque cosa dica Ada. Quanto somiglia in media allo stato spedito?
+@ Bruno keeps his qubit as it is, whatever Ada says. How similar is it on average to the sent state?
+**I quattro casi.** Le probabilità di riconoscere $\ket\psi$ in $\ket\psi$, $X\ket\psi$, $Z\ket\psi$, $XZ\ket\psi$ sono $1$, $x^2$, $z^2$, $y^2$, con $(x,y,z)$ il punto di $\ket\psi$ sulla sfera.
+@ **The four cases.** The probabilities of recognising $\ket\psi$ in $\ket\psi$, $X\ket\psi$, $Z\ket\psi$, $XZ\ket\psi$ are $1$, $x^2$, $z^2$, $y^2$, with $(x,y,z)$ the point of $\ket\psi$ on the sphere.
+**La media.** $\tfrac14(1+x^2+y^2+z^2)=\tfrac12$, per ogni stato: quanto un qubit preso a caso. Senza telefonata il teletrasporto vale nulla.
+@ **The mean.** $\tfrac14(1+x^2+y^2+z^2)=\tfrac12$, for every state: as much as a qubit taken at random. Without the phone call teleportation is worth nothing.
+:::
+::: esempio Teletrasporto di mezza coppia ¦ Teleportation of half a pair
+Il qubit $2$ di Ada è a sua volta legato a un quarto qubit, di Carla: insieme formano $\ket{\Phi^+}$. Che cosa succede se Ada lo teletrasporta a Bruno?
+@ Ada's qubit $2$ is in turn tied to a fourth qubit, Carla's: together they form $\ket{\Phi^+}$. What happens if Ada teleports it to Bruno?
+**Il calcolo.** L'identità vale separatamente per ogni stato del qubit di Carla, e resta vera per la loro somma.
+@ **The computation.** The identity holds separately for every state of Carla's qubit, and stays true for their sum.
+**La lettura.** Alla fine Carla e Bruno possiedono una coppia di Bell, e i loro qubit potrebbero essere nati a mille chilometri di distanza. Nella [quarta lezione](unit:teletrasporto-e-codifica-superdensa-4) questo diventa un modo di costruire linee lunghe.
+@ **The reading.** At the end Carla and Bruno own a Bell pair, and their qubits may have been born a thousand kilometres apart. In the [fourth lesson](unit:teletrasporto-e-codifica-superdensa-4) this becomes a way of building long lines.
+:::
+```qiskit Sei stati a caso e le loro correzioni ¦ Six random states and their corrections
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import Statevector, partial_trace, random_statevector, state_fidelity
+
+⟦coppia¦pair⟧ = QuantumCircuit(2)
+⟦coppia¦pair⟧.h(1)
+⟦coppia¦pair⟧.cx(1, 0)
+ada = QuantumCircuit(3)
+ada.cx(2, 1)
+ada.h(2)
+
+print("⟦letture  prima della correzione   dopo¦readings  before the correction   after⟧")
+for k in range(6):
+    psi = random_statevector(2, seed=k)
+    s = psi.tensor(Statevector(⟦coppia¦pair⟧)).evolve(ada)     # ⟦psi sul qubit 2, la coppia su 1 e 0¦psi on qubit 2, the pair on 1 and 0⟧
+    s.seed(k)
+    ⟦cifre¦digits⟧, s = s.measure([1, 2])                      # ⟦a sinistra m2, a destra m1¦m2 on the left, m1 on the right⟧
+    ⟦prima¦before⟧ = state_fidelity(psi, partial_trace(s, [1, 2]))
+    bruno = QuantumCircuit(3)
+    if ⟦cifre¦digits⟧[1] == "1":
+        bruno.x(0)
+    if ⟦cifre¦digits⟧[0] == "1":
+        bruno.z(0)
+    ⟦dopo¦after⟧ = state_fidelity(psi, partial_trace(s.evolve(bruno), [1, 2]))
+    print(f"   {⟦cifre¦digits⟧}          {⟦prima¦before⟧:.3f}            {⟦dopo¦after⟧:.3f}")
+>>> uscita
+⟦letture  prima della correzione   dopo¦readings  before the correction   after⟧
+   10          0.765            1.000
+   10          0.679            1.000
+   01          0.080            1.000
+   00          1.000            1.000
+   11          0.006            1.000
+   11          0.256            1.000
+```
+Prima della correzione la somiglianza dipende dalla lettura e dallo stato. Dopo, è sempre $1$.
+@ Before the correction the similarity depends on the reading and on the state. After, it is always $1$.
+
+# errori
+::: errore Velocità superiore a quella della luce ¦ Speed greater than that of light
+La misura di Ada cambia all'istante la descrizione del qubit di Bruno. Finché mancano le due cifre quel qubit risponde come una moneta, in ogni base. Il trasferimento si compie quando arriva la telefonata, che va alla velocità della luce o meno.
+@ Ada's measurement instantly changes the description of Bruno's qubit. As long as the two digits are missing that qubit answers like a coin, in every basis. The transfer is completed when the phone call arrives, which goes at the speed of light or less.
+:::
+::: errore Le due cifre come descrizione dello stato ¦ The two digits as a description of the state
+Le cifre $m_2m_1$ sono quattro casi ugualmente probabili per ogni $\ket\psi$. Un ascoltatore che le sente non impara nulla. Dicono a Bruno quale specchio togliere, e tacciono su ciò che lo specchio riflette.
+@ The digits $m_2m_1$ are four equally probable cases for every $\ket\psi$. A listener who hears them learns nothing. They tell Bruno which mirror to remove, and are silent on what the mirror reflects.
+:::
+::: errore Trasporto di materia ¦ Transport of matter
+Nei racconti di fantascienza qualcosa si smonta qui e si rimonta là. Il protocollo richiede che la materia sia già arrivata: il qubit di Bruno esiste da prima, e riceve uno stato. Per un oggetto grande servirebbe una coppia di Bell per ogni qubit che lo descrive.
+@ In science-fiction stories something is taken apart here and reassembled there. The protocol requires that the matter has already arrived: Bruno's qubit exists beforehand, and receives a state. For a large object one Bell pair would be needed for every qubit that describes it.
+:::
+
+# esercizi
+::: esercizio Stato con un'ampiezza immaginaria ¦ State with an imaginary amplitude [base]
+Ada spedisce $\ket\psi=\tfrac{\ket0+i\ket1}{\sqrt2}$ e legge $m_2m_1=01$. Scrivi lo stato di Bruno prima e dopo la correzione.
+@ Ada sends $\ket\psi=\tfrac{\ket0+i\ket1}{\sqrt2}$ and reads $m_2m_1=01$. Write Bruno's state before and after the correction.
+>>> soluzione
+**Prima.** $X\ket\psi=\tfrac{\ket1+i\ket0}{\sqrt2}$, che a meno della fase $i$ è $\tfrac{\ket0-i\ket1}{\sqrt2}$: il punto opposto della sfera.
+@ **Before.** $X\ket\psi=\tfrac{\ket1+i\ket0}{\sqrt2}$, which up to the phase $i$ is $\tfrac{\ket0-i\ket1}{\sqrt2}$: the opposite point of the sphere.
+---
+**Dopo.** Una $X$, nessuna $Z$: torna $\tfrac{\ket0+i\ket1}{\sqrt2}$.
+@ **After.** One $X$, no $Z$: $\tfrac{\ket0+i\ket1}{\sqrt2}$ is back.
+:::
+::: esercizio Teletrasporto sulla Luna ¦ Teleportation to the Moon [base]
+Ada è sulla Terra, Bruno sulla Luna, a $384\,000$ chilometri. La coppia è già divisa. Quanto tempo passa al minimo fra la misura di Ada e la comparsa di $\ket\psi$ nelle mani di Bruno? E per $100$ qubit, quante cifre dice Ada?
+@ Ada is on Earth, Bruno on the Moon, $384\,000$ kilometres away. The pair is already divided. How much time passes at least between Ada's measurement and the appearance of $\ket\psi$ in Bruno's hands? And for $100$ qubits, how many digits does Ada say?
+>>> soluzione
+**Il tempo.** $\tfrac{3{,}84\cdot10^8}{3{,}00\cdot10^8}=1{,}28$ secondi: il viaggio delle due cifre via radio.
+@ **The time.** $\tfrac{3.84\cdot10^8}{3.00\cdot10^8}=1.28$ seconds: the journey of the two digits by radio.
+---
+**Le cifre.** Due per qubit: $200$ bit, e cento coppie di Bell consumate.
+@ **The digits.** Two per qubit: $200$ bits, and a hundred Bell pairs used up.
+:::
+::: esercizio Coppia di Bell sbagliata ¦ Wrong Bell pair [medio]
+La sorgente distribuisce $\ket{\Psi^-}=\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ al posto di $\ket{\Phi^+}$, e Bruno lo sa. Come cambia la sua correzione?
+@ The source distributes $\ket{\Psi^-}=\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ instead of $\ket{\Phi^+}$, and Bruno knows it. How does his correction change?
+>>> soluzione
+**La coppia.** Agendo sul solo qubit di Bruno, $XZ$ porta $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ in $\tfrac{\ket{01}-\ket{10}}{\sqrt2}$: infatti $XZ\ket0=\ket1$ e $XZ\ket1=-\ket0$.
+@ **The pair.** Acting on Bruno's qubit alone, $XZ$ takes $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ to $\tfrac{\ket{01}-\ket{10}}{\sqrt2}$: indeed $XZ\ket0=\ket1$ and $XZ\ket1=-\ket0$.
+---
+**L'effetto.** Quelle due porte agiscono sul qubit $0$, e Ada può misurare prima o dopo di esse. Bruno trova quindi lo stato del protocollo consueto con una $XZ$ in più.
+@ **The effect.** Those two gates act on qubit $0$, and Ada can measure before or after them. So Bruno finds the state of the usual protocol with one extra $XZ$.
+---
+**La correzione.** Aggiunge $1$ a entrambe le cifre, modulo $2$: applica $X$ se $m_1=0$ e $Z$ se $m_2=0$. Resta al più un segno davanti a tutto lo stato, che nessuna misura vede.
+@ **The correction.** He adds $1$ to both digits, modulo $2$: he applies $X$ if $m_1=0$ and $Z$ if $m_2=0$. At most a sign in front of the whole state is left, which no measurement sees.
+:::
+::: esercizio Una cifra persa al telefono ¦ One digit lost on the phone [medio]
+La linea cade e Bruno riceve soltanto $m_1$. Corregge con $X$ quando serve, e di $m_2$ ignora tutto. Quali stati arrivano indenni? Qual è la fedeltà media su tutta la sfera?
+@ The line drops and Bruno receives only $m_1$. He corrects with $X$ when needed, and knows nothing of $m_2$. Which states arrive unharmed? What is the mean fidelity over the whole sphere?
+>>> soluzione
+**Lo stato.** Con probabilità un mezzo Bruno ha $\ket\psi$, altrimenti $Z\ket\psi$: la sua freccia $(x,y,z)$ diventa $(0,0,z)$.
+@ **The state.** With probability one half Bruno has $\ket\psi$, otherwise $Z\ket\psi$: his arrow $(x,y,z)$ becomes $(0,0,z)$.
+---
+**Gli stati indenni.** $\ket0$ e $\ket1$. La cifra $m_2$ serviva ai segni, e quei due stati ne sono privi.
+@ **The unharmed states.** $\ket0$ and $\ket1$. The digit $m_2$ served the signs, and those two states have none.
+---
+**La media.** La fedeltà è $\tfrac{1+z^2}2$. Su una sfera la media di $z^2$ è $\tfrac13$, quindi si ottiene $\tfrac23$: proprio quanto farebbe Ada misurando lo stato e raccontando la cifra letta.
+@ **The mean.** The fidelity is $\tfrac{1+z^2}2$. On a sphere the mean of $z^2$ is $\tfrac13$, so one gets $\tfrac23$: exactly as much as Ada would do by measuring the state and telling the digit read.
+:::
+::: esercizio Porta applicata prima dello stato ¦ Gate applied before the state [avanzato]
+Prima del teletrasporto Bruno applica una porta $U$ alla sua metà della coppia. Che cosa ha in mano dopo la misura di Ada? Per $U=H$ trova la correzione che gli lascia $H\ket\psi$. Per quali porte $U$ la correzione si fa ancora con $X$ e $Z$?
+@ Before the teleportation Bruno applies a gate $U$ to his half of the pair. What does he hold after Ada's measurement? For $U=H$ find the correction that leaves him with $H\ket\psi$. For which gates $U$ is the correction still made with $X$ and $Z$?
+>>> soluzione
+**Lo stato.** La porta $U$ e la misura di Ada toccano qubit diversi, e l'ordine è indifferente: Bruno ha $U\,X^{m_1}Z^{m_2}\ket\psi$.
+@ **The state.** The gate $U$ and Ada's measurement touch different qubits, and the order is immaterial: Bruno has $U\,X^{m_1}Z^{m_2}\ket\psi$.
+---
+**Il caso di $H$.** Poiché $HX=ZH$ e $HZ=XH$, lo stato è $Z^{m_1}X^{m_2}H\ket\psi$. Bruno applica $Z^{m_1}$ e poi $X^{m_2}$: le due cifre si scambiano il compito.
+@ **The case of $H$.** Since $HX=ZH$ and $HZ=XH$, the state is $Z^{m_1}X^{m_2}H\ket\psi$. Bruno applies $Z^{m_1}$ and then $X^{m_2}$: the two digits swap jobs.
+---
+**In generale.** Serve che $UXU^\dagger$ e $UZU^\dagger$ siano ancora prodotti di $X$ e $Z$: sono le [porte di Clifford](unit:universalita-e-compilazione-1). Per $T$ si trova $TXT^\dagger\propto SX$, e la correzione chiede una $S$. È il modo in cui i [codici correttori](unit:correzione-degli-errori-3) applicano $T$: prima si prepara la coppia, con calma, poi si teletrasporta attraverso di essa. $\square$
+@ **In general.** $UXU^\dagger$ and $UZU^\dagger$ must still be products of $X$ and $Z$: these are the [Clifford gates](unit:universalita-e-compilazione-1). For $T$ one finds $TXT^\dagger\propto SX$, and the correction requires an $S$. It is the way [correcting codes](unit:correzione-degli-errori-3) apply $T$: first the pair is prepared, at leisure, then one teleports through it. $\square$
+:::
+
+# domande
+::: domanda Destino dell'originale ¦ Fate of the original
+Al termine del teletrasporto, in che stato si trova il qubit $2$ di Ada?
+@ At the end of the teleportation, in which state is Ada's qubit $2$?
+( ) Intrecciato con il qubit di Bruno. | La misura ha sciolto ogni legame.
+@ Entangled with Bruno's qubit. | The measurement has dissolved every bond.
+( ) In $\ket\psi$, come all'inizio. | Sarebbe un clone, e il teorema lo vieta.
+@ In $\ket\psi$, as at the start. | It would be a clone, and the theorem forbids it.
+(x) In $\ket0$ o $\ket1$, secondo la cifra letta. | La misura ha cancellato $\alpha$ e $\beta$ dal lato di Ada.
+@ In $\ket0$ or $\ket1$, according to the digit read. | The measurement has erased $\alpha$ and $\beta$ from Ada's side.
+:::
+::: domanda Risorse per tre qubit ¦ Resources for three qubits
+Ada vuole teletrasportare tre qubit intrecciati fra loro. Di che cosa ha bisogno?
+@ Ada wants to teleport three qubits entangled with one another. What does she need?
+(x) Tre coppie di Bell e sei bit. | Si teletrasportano uno alla volta, e i legami si conservano.
+@ Three Bell pairs and six bits. | They are teleported one at a time, and the bonds are preserved.
+( ) Una coppia di Bell e sei bit. | Ogni qubit consuma la propria coppia.
+@ One Bell pair and six bits. | Every qubit uses up its own pair.
+( ) Tre coppie di Bell e otto bit, uno per ampiezza. | Le ampiezze restano ignote: si telefonano due cifre per qubit.
+@ Three Bell pairs and eight bits, one per amplitude. | The amplitudes stay unknown: two digits per qubit are phoned.
+:::
+::: domanda Informazione nelle cifre di Ada ¦ Information in Ada's digits
+Una spia registra tutte le telefonate di Ada a Bruno. Che cosa sa degli stati trasferiti?
+@ A spy records all of Ada's phone calls to Bruno. What does she know about the transferred states?
+( ) I segni, perché $m_2$ riguarda $Z$. | $m_2$ dice quale correzione fare, e tace sul segno di partenza.
+@ The signs, because $m_2$ concerns $Z$. | $m_2$ tells which correction to make, and is silent on the starting sign.
+( ) Il valore più probabile di ogni qubit. | Le cifre sono indipendenti da $\alpha$ e $\beta$.
+@ The most probable value of each qubit. | The digits are independent of $\alpha$ and $\beta$.
+(x) Nulla: le quattro coppie di cifre hanno probabilità $\tfrac14$ per qualunque stato. | L'annuncio è rumore per chi manca della coppia.
+@ Nothing: the four pairs of digits have probability $\tfrac14$ for any state. | The announcement is noise for whoever lacks the pair.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con una coppia di Bell e due cifre uno stato ignoto passa da un qubit a un altro, lontano.
+@ With a Bell pair and two digits an unknown state passes from one qubit to another, far away.
+- La misura di Bell di Ada dà quattro letture ugualmente probabili, e lascia a Bruno $\ket\psi$, $X\ket\psi$, $Z\ket\psi$ o $XZ\ket\psi$.
+@ Ada's Bell measurement gives four equally probable readings, and leaves Bruno with $\ket\psi$, $X\ket\psi$, $Z\ket\psi$ or $XZ\ket\psi$.
+- Bruno applica $X^{m_1}$ e poi $Z^{m_2}$. Senza le cifre ha in mano una moneta.
+@ Bruno applies $X^{m_1}$ and then $Z^{m_2}$. Without the digits he holds a coin.
+- L'originale viene distrutto e la coppia consumata: nessuna copia, nessun messaggio istantaneo.
+@ The original is destroyed and the pair used up: no copy, no instantaneous message.
+- È la codifica superdensa letta al contrario: due bit in cambio di un qubit.
+@ It is superdense coding read in reverse: two bits in exchange for one qubit.
+:::
+**Prima di questa lezione**: [Codifica superdensa](unit:teletrasporto-e-codifica-superdensa-1); [Teorema di non clonazione](unit:misura-e-regola-di-born-4).
+@ **Before this lesson**: [Superdense coding](unit:teletrasporto-e-codifica-superdensa-1); [The no-cloning theorem](unit:misura-e-regola-di-born-4).
+**Dopo questa lezione**: [Fedeltà e distillazione](unit:teletrasporto-e-codifica-superdensa-3).
+@ **After this lesson**: [Fidelity and distillation](unit:teletrasporto-e-codifica-superdensa-3).
+**Per approfondire**: C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres, W. K. Wootters, «Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels», *Physical Review Letters*, 1993; D. Bouwmeester e altri, «Experimental quantum teleportation», *Nature*, 1997; J.-G. Ren e altri, «Ground-to-satellite quantum teleportation», *Nature*, 2017.
+@ **Further reading**: C. H. Bennett, G. Brassard, C. Crépeau, R. Jozsa, A. Peres, W. K. Wootters, “Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels”, *Physical Review Letters*, 1993; D. Bouwmeester and others, “Experimental quantum teleportation”, *Nature*, 1997; J.-G. Ren and others, “Ground-to-satellite quantum teleportation”, *Nature*, 2017.

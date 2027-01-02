@@ -91,7 +91,7 @@ Sono pubblici un gruppo ciclico e un generatore $g$. Ada sceglie in segreto $a$ 
 Lo schema chiede soltanto un gruppo in cui le potenze siano facili e i logaritmi difficili. I gruppi usati oggi sono spesso formati dai punti di una curva su un campo finito, dove numeri di $256$ bit danno la sicurezza che con i resti ne richiederebbe tremila.
 
 ::: approfondimento Un segreto senza volto
-Lo scambio ha un punto debole che la matematica da sola lascia aperto: Ada è certa di avere un segreto comune con **qualcuno**, senza sapere con chi. Un intruso in mezzo alla linea può fare due scambi, uno con Ada fingendosi Bruno e uno con Bruno fingendosi Ada, e leggere tutto mentre passa. Per questo i messaggi $A$ e $B$ vanno firmati, e le firme hanno bisogno di una fiducia iniziale: nei browser la danno i certificati, garantiti da autorità note in anticipo. C'è poi il futuro. L'algoritmo di Peter Shor, su un calcolatore quantistico grande e affidabile, troverebbe logaritmi e fattori in tempi brevi. Una macchina così ancora manca, e gli istituti di standardizzazione hanno già scelto metodi diversi, fondati su problemi di geometria in reticoli di molte dimensioni. La crittografia è una scienza in cui si cambia la serratura prima che qualcuno costruisca la chiave.
+Lo scambio ha un punto debole che la matematica da sola lascia aperto: Ada è certa di avere un segreto comune con **qualcuno**, senza sapere con chi. Un intruso in mezzo alla linea può fare due scambi, uno con Ada fingendosi Bruno e uno con Bruno fingendosi Ada, e leggere tutto mentre passa. Per questo i messaggi $A$ e $B$ vanno firmati, e le firme hanno bisogno di una fiducia iniziale: nei browser la danno i certificati, garantiti da autorità note in anticipo. C'è poi il futuro. L'algoritmo di Peter Shor, su un calcolatore quantistico grande e affidabile, troverebbe logaritmi e fattori in tempi brevi. Una macchina così ancora manca, e gli istituti di standardizzazione hanno già scelto metodi diversi, fondati su problemi di geometria in [reticoli di molte dimensioni](unit:crittografia-su-reticoli-1). La crittografia è una scienza in cui si cambia la serratura prima che qualcuno costruisca la chiave.
 :::
 
 ## Le dimostrazioni {#dimostrazione}
@@ -272,6 +272,6 @@ Un messaggio di $3$ simboli è inviato come valori di un polinomio di grado al p
 
 **Prima di questa lezione**: [Costruzione di un campo finito](unit:gruppi-anelli-e-campi-finiti-3), [Polinomi, segnali e codici](unit:spazi-basi-e-dimensione-4).
 
-**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4), [Grafi e cammini euleriani](unit:grafi-e-alberi-1).
+**Dopo questa lezione**: [Password, modelli, canali di trasmissione](unit:entropia-e-informazione-4), [Grafi e cammini euleriani](unit:grafi-e-alberi-1); [Reticoli a moduli e ML-KEM](unit:crittografia-su-reticoli-4), dove gli anelli di polinomi proteggono una chiave.
 
 **Per approfondire**: D. MacKay, *Information Theory, Inference, and Learning Algorithms*; S. Singh, *Codici e segreti*.

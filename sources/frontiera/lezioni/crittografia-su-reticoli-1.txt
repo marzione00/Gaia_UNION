@@ -1,0 +1,323 @@
+unit: crittografia-su-reticoli-1
+titolo: Reticoli e basi ¦ Lattices and bases
+sottotitolo: Gli stessi punti descritti da frecce corte o da frecce lunghe, e un problema che diventa intrattabile con le dimensioni ¦ The same points described by short arrows or by long ones, and a problem that becomes intractable with the dimensions
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Ricerca di un problema senza periodo ¦ Search for a problem without a period
+I lucchetti di oggi si reggono su due problemi, scomporre numeri grandi e trovare logaritmi discreti. Entrambi nascondono un [periodo](unit:algoritmo-di-shor-1), e un calcolatore quantistico trova i periodi. Per sostituirli serve un problema difficile **senza** periodi nascosti, in cui esista però una scorciatoia segreta per chi deve decifrare. Dove cercarlo?
+@ Today's locks rest on two problems, factoring large numbers and finding discrete logarithms. Both hide a [period](unit:algoritmo-di-shor-1), and a quantum computer finds periods. To replace them one needs a hard problem **without** hidden periods, in which there is nevertheless a secret shortcut for whoever must decrypt. Where should one look for it?
+:::
+In un luogo dall'aspetto innocuo: una distesa ordinata di punti, come gli alberi di un frutteto. Dato un punto qualunque del terreno, qual è l'albero più vicino? In due dimensioni basta guardare. In cinquecento nessuno sa farlo in tempo utile, a meno di possedere la descrizione giusta del frutteto.
+@ In a place that looks harmless: an orderly expanse of points, like the trees of an orchard. Given any point of the ground, which is the nearest tree? In two dimensions it is enough to look. In five hundred nobody can do it in useful time, unless they own the right description of the orchard.
+
+# idea
+::: idea Due modi di girare la stessa città ¦ Two ways of getting around the same city
+Una città ha gli incroci disposti in modo regolare. Un tassista conosce due vie brevi, una verso est e una verso nord, e raggiunge ogni incrocio ripetendole. Un turista conosce soltanto due linee di autobus, lunghissime e quasi parallele: anche combinando quelle si arriva dappertutto, a forza di andate e ritorni. Ora si chiede a entrambi di portarsi il più vicino possibile a un certo portone. Il tassista arrotonda il numero delle sue vie e si ferma lì davanti. Il turista arrotonda il numero delle corse, e si ritrova dall'altra parte della città.
+@ A city has its crossings arranged regularly. A taxi driver knows two short streets, one towards the east and one towards the north, and reaches every crossing by repeating them. A tourist knows only two bus lines, very long and almost parallel: by combining those too one gets everywhere, with much going back and forth. Now both are asked to get as close as possible to a certain front door. The taxi driver rounds the number of his streets and stops right in front. The tourist rounds the number of bus rides, and finds himself on the other side of the city.
+:::
+Gli incroci sono gli stessi. Cambia la descrizione: quella del tassista è la chiave segreta, quella del turista si può pubblicare.
+@ The crossings are the same. What changes is the description: the taxi driver's is the secret key, the tourist's can be published.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Su una mappa il turista guarderebbe il disegno e troverebbe le vie brevi da solo. In due dimensioni è vero, ed esiste un metodo per farlo. Con centinaia di dimensioni manca la mappa, e il metodo si inceppa.
+@ On a map the tourist would look at the drawing and find the short streets by himself. In two dimensions this is true, and there is a method for doing it. With hundreds of dimensions there is no map, and the method jams.
+- Una città ha un centro e dei confini. Un reticolo continua all'infinito, uguale in ogni punto.
+@ A city has a centre and borders. A lattice goes on for ever, the same at every point.
+
+# esperimento
+I puntini sono il reticolo. Le due frecce sono la base in uso, e l'area verde la sua maglia. La croce è il bersaglio: toccando il piano la si sposta. Il pallino pieno è il punto trovato arrotondando le coordinate nella base, il cerchio quello davvero più vicino.
+@ The dots are the lattice. The two arrows are the basis in use, and the green area its cell. The cross is the target: touching the plane moves it. The full dot is the point found by rounding the coordinates in the basis, the circle the one that is really nearest.
+::: previsione Area della maglia ¦ Area of the cell
+Un reticolo è descritto da due frecce lunghe $67$ e $79$ unità: $(31,59)$ e $(37,70)$. Un'altra base dello stesso reticolo è $(3,-1)$ e $(1,4)$. Quanto è grande la maglia, cioè il parallelogramma, della prima base?
+@ A lattice is described by two arrows $67$ and $79$ units long: $(31,59)$ and $(37,70)$. Another basis of the same lattice is $(3,-1)$ and $(1,4)$. How large is the cell, that is the parallelogram, of the first basis?
+( ) Circa $5300$, il prodotto delle lunghezze.
+@ About $5300$, the product of the lengths.
+( ) Circa $2600$, la metà.
+@ About $2600$, half of it.
+(x) $13$, come quella della seconda.
+@ $13$, like that of the second.
+( ) Dipende dal punto di partenza.
+@ It depends on the starting point.
+>>> esito
+$13$: $|31\cdot70-59\cdot37|=|2170-2183|$. L'area della maglia è lo spazio che spetta a ogni punto, e i punti sono gli stessi. Due frecce tanto lunghe racchiudono così poco perché sono quasi allineate.
+@ $13$: $|31\cdot70-59\cdot37|=|2170-2183|$. The area of the cell is the space that belongs to each point, and the points are the same. Two arrows so long enclose so little because they are almost aligned.
+:::
+::: laboratorio reticoli
+{"vista":"base","bersaglio":[6.4,3.2],"scelte":[{"nome":"⟦lunga¦long⟧","u":[9,5],"v":[5,4]},{"nome":"⟦corta¦short⟧","u":[4,1],"v":[1,3]},{"nome":"⟦molto lunga¦very long⟧","u":[13,8],"v":[9,7],"bersaglio":[2.5,2.4]}]}
+---
+Con la base lunga tocca il piano in dieci punti diversi: quante volte il pallino pieno cade nel cerchio? Poi usa i comandi in fondo per ridurre la base, e ripeti. Come cambiano i due vettori a ogni passo?
+@ With the long basis touch the plane at ten different points: how often does the full dot fall in the circle? Then use the controls at the bottom to reduce the basis, and repeat. How do the two vectors change at each step?
+:::
+La base lunga indovina una minoranza delle volte. Dopo la riduzione i due vettori sono corti e quasi perpendicolari, e l'arrotondamento sbaglia soltanto vicino ai bordi delle maglie.
+@ The long basis guesses right a minority of the time. After the reduction the two vectors are short and almost perpendicular, and the rounding errs only near the edges of the cells.
+
+# formalismo
+::: definizione Reticolo e base ¦ Lattice and basis
+Dati $n$ vettori indipendenti $\vect b_1,\dots,\vect b_n$, il **reticolo** che generano è l'insieme di tutte le loro combinazioni a coefficienti **interi**:
+@ Given $n$ independent vectors $\vect b_1,\dots,\vect b_n$, the **lattice** they generate is the set of all their combinations with **integer** coefficients:
+= $$\mathcal L=\{x_1\vect b_1+\dots+x_n\vect b_n:\ x_i\in\mathbb Z\}.$$
+I vettori si dicono **base** del reticolo.
+@ The vectors are called a **basis** of the lattice.
+:::
+In uno [spazio vettoriale](unit:spazi-basi-e-dimensione-2) i coefficienti sono numeri qualunque e i punti riempiono tutto. Chiederli interi lascia dei vuoti, e con i vuoti nasce la domanda su chi sia il più vicino.
+@ In a [vector space](unit:spazi-basi-e-dimensione-2) the coefficients are any numbers and the points fill everything. Requiring them to be integers leaves gaps, and with the gaps comes the question of which is the nearest.
+::: legge Basi dello stesso reticolo ¦ Bases of the same lattice
+Due basi generano lo stesso reticolo quando si passa dall'una all'altra con una matrice di numeri interi e determinante $\pm1$. Il volume della maglia, $|\det(\vect b_1,\dots,\vect b_n)|$, è lo stesso per tutte.
+@ Two bases generate the same lattice when one passes from one to the other with a matrix of integers and determinant $\pm1$. The volume of the cell, $|\det(\vect b_1,\dots,\vect b_n)|$, is the same for all.
+:::
+::: lettura Due descrizioni degli stessi punti ¦ Two descriptions of the same points
+{{fig:duebasiunreticolo}}
+---
+$$\parte{l}{\begin{pmatrix}10&5\\7&4\end{pmatrix}}=\begin{pmatrix}3&1\\2&1\end{pmatrix}\parte{b}{\begin{pmatrix}3&1\\1&2\end{pmatrix}}$$
+[b] ⟦base corta¦short basis⟧ : vettori brevi e ben separati, maglia di area $5$
+@ short, well separated vectors, cell of area $5$
+[l] ⟦base lunga¦long basis⟧ : combinazioni intere dei primi, con la stessa area
+@ integer combinations of the first, with the same area
+:::
+Ogni riga è un vettore. La matrice di passaggio ha determinante $3\cdot1-1\cdot2=1$.
+@ Every row is a vector. The change matrix has determinant $3\cdot1-1\cdot2=1$.
+::: definizione Problemi del vettore più corto e più vicino ¦ Shortest and closest vector problems
+Dato un reticolo attraverso una sua base qualunque:
+@ Given a lattice through any one of its bases:
+- **vettore più corto**: trovare il punto del reticolo più vicino all'origine, diverso dall'origine;
+@ **shortest vector**: find the lattice point nearest to the origin, different from the origin;
+- **vettore più vicino**: dato un punto $\vect t$ dello spazio, trovare il punto del reticolo a distanza minima.
+@ **closest vector**: given a point $\vect t$ of space, find the lattice point at minimum distance.
+:::
+::: metodo Arrotondamento di Babai ¦ Babai's rounding
+1. Si scrive il bersaglio nella base: $\vect t=c_1\vect b_1+\dots+c_n\vect b_n$, con $c_i$ reali.
+@ 1. Write the target in the basis: $\vect t=c_1\vect b_1+\dots+c_n\vect b_n$, with real $c_i$.
+2. Si arrotonda ogni $c_i$ all'intero più vicino, $x_i$.
+@ 2. Round every $c_i$ to the nearest integer, $x_i$.
+3. La risposta è $x_1\vect b_1+\dots+x_n\vect b_n$.
+@ 3. The answer is $x_1\vect b_1+\dots+x_n\vect b_n$.
+:::
+L'errore è una combinazione dei vettori di base con coefficienti fra $-\tfrac12$ e $\tfrac12$: al più metà della somma delle loro lunghezze. Con vettori corti è piccolo, con vettori lunghi è enorme. Le coordinate si calcolano comunque in un istante: la differenza sta tutta nella **qualità** della base.
+@ The error is a combination of the basis vectors with coefficients between $-\tfrac12$ and $\tfrac12$: at most half the sum of their lengths. With short vectors it is small, with long ones it is enormous. The coordinates are computed in an instant either way: the difference lies entirely in the **quality** of the basis.
+::: metodo Riduzione di Lagrange e Gauss ¦ Lagrange and Gauss reduction
+1. Si ordinano i due vettori in modo che $\vect u$ sia il più corto.
+@ 1. Order the two vectors so that $\vect u$ is the shorter.
+2. Si calcola $m$, l'intero più vicino a $\tfrac{\vect u\cdot\vect v}{\vect u\cdot\vect u}$. Se è $0$ si è finito.
+@ 2. Compute $m$, the integer nearest to $\tfrac{\vect u\cdot\vect v}{\vect u\cdot\vect u}$. If it is $0$ one has finished.
+3. Si sostituisce $\vect v$ con $\vect v-m\vect u$, e si ricomincia.
+@ 3. Replace $\vect v$ with $\vect v-m\vect u$, and start again.
+:::
+È l'[algoritmo di Euclide](unit:aritmetica-modulare-2) con le frecce al posto dei numeri. In due dimensioni trova sempre il vettore più corto, e in pochi passi.
+@ It is [Euclid's algorithm](unit:aritmetica-modulare-2) with arrows instead of numbers. In two dimensions it always finds the shortest vector, and in few steps.
+**Che cosa cambia in alto.** Nel $1982$ Arjen Lenstra, Hendrik Lenstra e László Lovász trovarono un metodo veloce per ogni dimensione $n$, e ne porta le iniziali: LLL. Il prezzo è la qualità. Il vettore che restituisce è garantito entro un fattore che cresce **esponenzialmente** con $n$. Per scendere verso il più corto vero i migliori metodi noti impiegano un tempo proporzionale a circa $2^{0{,}292\,n}$, e a $2^{0{,}257\,n}$ con una macchina quantistica.
+@ **What changes higher up.** In $1982$ Arjen Lenstra, Hendrik Lenstra and László Lovász found a fast method for every dimension $n$, which bears their initials: LLL. The price is quality. The vector it returns is guaranteed within a factor that grows **exponentially** with $n$. To get down towards the truly shortest one the best known methods take a time proportional to about $2^{0.292\,n}$, and to $2^{0.257\,n}$ with a quantum machine.
+::: legge Difficoltà nota dei reticoli ¦ Known hardness of lattices
+Per reticoli generici nessun algoritmo noto, ordinario o quantistico, trova vettori molto corti in tempo polinomiale nella dimensione. Il vantaggio quantistico noto accorcia l'esponente di circa un ottavo.
+@ For generic lattices no known algorithm, ordinary or quantum, finds very short vectors in time polynomial in the dimension. The known quantum advantage shortens the exponent by about one eighth.
+:::
+Il verbo è «conoscere»: come per la [scomposizione dei numeri](unit:algoritmo-di-shor-1), la difficoltà è un fatto osservato in quarant'anni di tentativi, e manca una dimostrazione.
+@ The verb is "to know": as with the [factoring of numbers](unit:algoritmo-di-shor-1), the hardness is a fact observed over forty years of attempts, and a proof is missing.
+::: approfondimento Il caso medio e il caso peggiore ¦ The average case and the worst case
+Un cifrario sceglie le sue chiavi a sorte, e la sorte potrebbe dare esemplari facili: certi numeri grandi si scompongono in un attimo. Nel $1996$ Miklós Ajtai dimostrò per i reticoli un teorema senza uguali in crittografia. Chi sapesse risolvere una certa famiglia di esemplari **presi a caso** saprebbe risolvere i reticoli **peggiori**, tutti. Scegliere a sorte è quindi sicuro quanto scegliere il caso più difficile, purché i peggiori siano davvero difficili.
+@ A cipher chooses its keys by lot, and the lot might yield easy specimens: certain large numbers are factored in a moment. In $1996$ Miklós Ajtai proved for lattices a theorem without equal in cryptography. Whoever could solve a certain family of specimens **taken at random** could solve the **worst** lattices, all of them. Choosing by lot is therefore as safe as choosing the hardest case, provided the worst ones are really hard.
+:::
+
+# dimostrazione
+**Il volume è comune.** Siano $B$ e $B'$ due basi dello stesso reticolo, con i vettori per righe. Ogni riga di $B'$ è combinazione intera delle righe di $B$: $B'=UB$ con $U$ intera. Per lo stesso motivo $B=VB'$ con $V$ intera. Quindi $VU=I$ e $\det V\det U=1$: due interi con prodotto $1$ valgono entrambi $1$ o entrambi $-1$. Allora $|\det B'|=|\det B|$. $\square$
+@ **The volume is common.** Let $B$ and $B'$ be two bases of the same lattice, with the vectors as rows. Every row of $B'$ is an integer combination of the rows of $B$: $B'=UB$ with $U$ integer. For the same reason $B=VB'$ with $V$ integer. So $VU=I$ and $\det V\det U=1$: two integers with product $1$ are both $1$ or both $-1$. Then $|\det B'|=|\det B|$. $\square$
+**La riduzione trova il più corto.** Alla fine $|\vect u|\le|\vect v|$ e $|\vect u\cdot\vect v|\le\tfrac12|\vect u|^2$. Un punto qualunque del reticolo è $a\vect u+b\vect v$, con $a$ e $b$ interi, e
+@ **The reduction finds the shortest.** At the end $|\vect u|\le|\vect v|$ and $|\vect u\cdot\vect v|\le\tfrac12|\vect u|^2$. Any point of the lattice is $a\vect u+b\vect v$, with $a$ and $b$ integers, and
+= $$|a\vect u+b\vect v|^2\ge a^2|\vect u|^2-|ab|\,|\vect u|^2+b^2|\vect v|^2\ge(a^2-|ab|+b^2)\,|\vect u|^2.$$
+L'intero $a^2-|ab|+b^2$ è zero soltanto per $a=b=0$, altrimenti è almeno $1$. Nessun punto diverso dall'origine è più vicino di $\vect u$. $\square$
+@ The integer $a^2-|ab|+b^2$ is zero only for $a=b=0$, otherwise it is at least $1$. No point other than the origin is nearer than $\vect u$. $\square$
+
+# esempi
+::: esempio Riduzione di una base molto storta ¦ Reduction of a very skewed basis
+Riduci $(31,59)$ e $(37,70)$.
+@ Reduce $(31,59)$ and $(37,70)$.
+**Primo passo.** $\tfrac{31\cdot37+59\cdot70}{31^2+59^2}=\tfrac{5277}{4442}\approx1{,}19$, quindi $m=1$: $(37,70)-(31,59)=(6,11)$.
+@ **First step.** $\tfrac{31\cdot37+59\cdot70}{31^2+59^2}=\tfrac{5277}{4442}\approx1.19$, so $m=1$: $(37,70)-(31,59)=(6,11)$.
+**Poi.** $(31,59)-5\,(6,11)=(1,4)$, e $(6,11)-3\,(1,4)=(3,-1)$.
+@ **Then.** $(31,59)-5\,(6,11)=(1,4)$, and $(6,11)-3\,(1,4)=(3,-1)$.
+**La fine.** $(3,-1)\cdot(1,4)=-1$, e $m=0$. Le lunghezze sono $3{,}16$ e $4{,}12$, da $66{,}6$ e $79{,}2$.
+@ **The end.** $(3,-1)\cdot(1,4)=-1$, and $m=0$. The lengths are $3.16$ and $4.12$, down from $66.6$ and $79.2$.
+:::
+::: esempio Arrotondamento con due basi ¦ Rounding with two bases
+Il bersaglio è $(6{,}4,\,3{,}2)$. Trova il punto del reticolo con la base $(4,1),(1,3)$ e con la base $(9,5),(5,4)$.
+@ The target is $(6.4,\,3.2)$. Find the lattice point with the basis $(4,1),(1,3)$ and with the basis $(9,5),(5,4)$.
+**Con la corta.** Le coordinate sono $1{,}45$ e $0{,}58$: arrotondate a $1$ e $1$ danno $(5,4)$, a distanza $1{,}61$.
+@ **With the short one.** The coordinates are $1.45$ and $0.58$: rounded to $1$ and $1$ they give $(5,4)$, at distance $1.61$.
+**Con la lunga.** Le coordinate sono $0{,}87$ e $-0{,}29$: arrotondate a $1$ e $0$ danno $(9,5)$, a distanza $3{,}16$.
+@ **With the long one.** The coordinates are $0.87$ and $-0.29$: rounded to $1$ and $0$ they give $(9,5)$, at distance $3.16$.
+**La lettura.** Gli arrotondamenti sono simili. Un terzo di un vettore lungo pesa molto più di mezzo vettore corto.
+@ **The reading.** The roundings are similar. A third of a long vector weighs much more than half a short one.
+:::
+::: esempio Serratura fatta con due basi ¦ Lock made with two bases
+Bruno possiede una base corta e pubblica una base lunga dello stesso reticolo. Ada sceglie un punto del reticolo, che è il messaggio, gli aggiunge uno spostamento piccolo e spedisce il risultato. Chi può leggerlo?
+@ Bruno owns a short basis and publishes a long basis of the same lattice. Ada chooses a lattice point, which is the message, adds a small shift to it and sends the result. Who can read it?
+**Bruno.** Arrotonda con la base corta, toglie lo spostamento e ritrova il punto.
+@ **Bruno.** He rounds with the short basis, removes the shift and recovers the point.
+**Un intruso.** Arrotonda con la base lunga e finisce altrove. Dovrebbe prima ridurla.
+@ **An intruder.** He rounds with the long basis and ends up elsewhere. He would first have to reduce it.
+**La storia.** È lo schema proposto nel $1997$ da Goldreich, Goldwasser e Halevi. Fu forzato due anni dopo, perché lo spostamento scelto lasciava trapelare notizie sul messaggio. L'idea è rimasta; le [equazioni con errore](unit:crittografia-su-reticoli-2) la realizzano meglio.
+@ **The history.** It is the scheme proposed in $1997$ by Goldreich, Goldwasser and Halevi. It was broken two years later, because the chosen shift let news about the message leak out. The idea has remained; [equations with errors](unit:crittografia-su-reticoli-2) realise it better.
+:::
+```python La base segreta contro quella pubblica ¦ The secret basis against the public one
+import numpy as np
+
+rng = np.random.default_rng(3)
+
+def ⟦mescola¦mix⟧(R, ⟦passi¦steps⟧):
+    """⟦Somma multipli interi di un vettore a un altro: il reticolo resta lo stesso.¦Adds integer multiples of one vector to another: the lattice stays the same.⟧"""
+    B = R.copy()
+    for _ in range(⟦passi¦steps⟧):
+        i, j = rng.choice(len(B), 2, replace=False)
+        B[i] += rng.integers(-2, 3) * B[j]
+    return B
+
+def ⟦ritrova¦recovers⟧(B, t, ⟦punto¦point⟧):
+    ⟦coordinate¦coordinates⟧ = np.linalg.solve(B.T.astype(float), t)
+    return np.array_equal(np.rint(⟦coordinate¦coordinates⟧).astype(int) @ B, ⟦punto¦point⟧)
+
+print("⟦dimensione   vettori corti  lunghi   ritrovati: corta   lunga¦dimension    short vectors   long    recovered: short   long⟧")
+for n in (2, 5, 10, 20, 40):
+    ⟦corta¦short⟧ = 10 * np.eye(n, dtype=int) + rng.integers(-1, 2, (n, n))
+    ⟦lunga¦long_⟧ = ⟦mescola¦mix⟧(⟦corta¦short⟧, 4 * n)
+    ⟦conta¦count⟧ = np.zeros(2)
+    for _ in range(300):
+        ⟦punto¦point⟧ = rng.integers(-50, 51, n) @ ⟦corta¦short⟧
+        t = ⟦punto¦point⟧ + rng.uniform(-2.5, 2.5, n)                # ⟦uno spostamento piccolo¦a small shift⟧
+        ⟦conta¦count⟧ += ⟦ritrova¦recovers⟧(⟦corta¦short⟧, t, ⟦punto¦point⟧), ⟦ritrova¦recovers⟧(⟦lunga¦long_⟧, t, ⟦punto¦point⟧)
+    ⟦lunghezza¦length⟧ = [np.linalg.norm(B, axis=1).mean() for B in (⟦corta¦short⟧, ⟦lunga¦long_⟧)]
+    print(f"{n:6} {⟦lunghezza¦length⟧[0]:15.1f} {⟦lunghezza¦length⟧[1]:9.1f} {⟦conta¦count⟧[0] / 3:15.0f}% {⟦conta¦count⟧[1] / 3:7.0f}%")
+>>> uscita
+⟦dimensione   vettori corti  lunghi   ritrovati: corta   lunga¦dimension    short vectors   long    recovered: short   long⟧
+     2            10.1     145.3             100%      14%
+     5            10.6      68.1             100%       6%
+    10            10.4     295.5             100%       0%
+    20            10.8     240.3             100%       0%
+    40            11.3     454.4              98%       0%
+```
+Già a dieci dimensioni la base lunga non ritrova mai il punto. A quaranta quella corta ci riesce ancora quasi sempre.
+@ Already in ten dimensions the long basis never recovers the point. In forty the short one still almost always does.
+
+# errori
+::: errore Intuizione presa dal piano ¦ Intuition taken from the plane
+Sul foglio il punto più vicino si vede, e il problema sembra infantile. In $n$ dimensioni ogni punto ha un numero di vicini plausibili che cresce esponenzialmente con $n$: con coefficienti fra $-2$ e $2$ sono $5^n$, e per $n=500$ il numero ha $350$ cifre.
+@ On paper the nearest point can be seen, and the problem seems childish. In $n$ dimensions every point has a number of plausible neighbours that grows exponentially with $n$: with coefficients between $-2$ and $2$ they are $5^n$, and for $n=500$ the number has $350$ digits.
+:::
+::: errore Base storta come reticolo diverso ¦ Skewed basis as a different lattice
+Due basi che sembrano estranee possono generare gli stessi punti. Per verificarlo si scrivono i vettori dell'una nell'altra: i coefficienti devono essere interi, e i volumi uguali.
+@ Two bases that look unrelated can generate the same points. To check it, write the vectors of one in the other: the coefficients must be integers, and the volumes equal.
+:::
+::: errore Difficoltà scambiata per impossibilità ¦ Hardness mistaken for impossibility
+Nessuno ha dimostrato che i reticoli resistano. Nell'aprile del $2024$ circolò per otto giorni un algoritmo quantistico che li avrebbe attaccati, finché due lettori trovarono un errore al nono passo. L'episodio finì bene e ricordò a tutti di tenere pronta un'alternativa.
+@ Nobody has proved that lattices resist. In April $2024$ a quantum algorithm that would have attacked them circulated for eight days, until two readers found a mistake at the ninth step. The episode ended well and reminded everyone to keep an alternative ready.
+:::
+
+# esercizi
+::: esercizio Confronto fra due basi ¦ Comparison between two bases [base]
+Le basi $(4,1),(1,3)$ e $(9,5),(5,4)$ generano lo stesso reticolo? E $(4,1),(2,6)$?
+@ Do the bases $(4,1),(1,3)$ and $(9,5),(5,4)$ generate the same lattice? And $(4,1),(2,6)$?
+>>> soluzione
+**La seconda.** $(9,5)=2(4,1)+(1,3)$ e $(5,4)=(4,1)+(1,3)$: coefficienti interi, e determinanti $36-25=11$ e $12-1=11$. Stesso reticolo.
+@ **The second.** $(9,5)=2(4,1)+(1,3)$ and $(5,4)=(4,1)+(1,3)$: integer coefficients, and determinants $36-25=11$ and $12-1=11$. Same lattice.
+---
+**La terza.** L'area è $24-2=22$: il doppio. È un reticolo più rado, che contiene metà dei punti.
+@ **The third.** The area is $24-2=22$: twice as much. It is a sparser lattice, containing half of the points.
+:::
+::: esercizio Riduzione a mano ¦ Reduction by hand [base]
+Riduci $(12,5)$ e $(7,4)$. Che forma ha il reticolo?
+@ Reduce $(12,5)$ and $(7,4)$. What shape does the lattice have?
+>>> soluzione
+**I passi.** $\tfrac{84+20}{65}=1{,}6$, $m=2$: $(12,5)-2(7,4)=(-2,-3)$. Poi $\tfrac{-14-12}{13}=-2$: $(7,4)+2(-2,-3)=(3,-2)$.
+@ **The steps.** $\tfrac{84+20}{65}=1.6$, $m=2$: $(12,5)-2(7,4)=(-2,-3)$. Then $\tfrac{-14-12}{13}=-2$: $(7,4)+2(-2,-3)=(3,-2)$.
+---
+**La forma.** $(-2,-3)\cdot(3,-2)=0$, con lunghezze uguali, $\sqrt{13}$: un reticolo quadrato, girato. La base di partenza lo nascondeva bene.
+@ **The shape.** $(-2,-3)\cdot(3,-2)=0$, with equal lengths, $\sqrt{13}$: a square lattice, turned. The starting basis hid it well.
+:::
+::: esercizio Spostamento tollerato ¦ Tolerated shift [medio]
+Un punto del reticolo viene spostato di un vettore di lunghezza $r$, in una direzione qualunque. Fino a quale $r$ l'arrotondamento lo ritrova di sicuro, con la base $(4,1),(1,3)$? E con la base $(9,5),(5,4)$?
+@ A lattice point is shifted by a vector of length $r$, in any direction. Up to which $r$ does the rounding surely recover it, with the basis $(4,1),(1,3)$? And with the basis $(9,5),(5,4)$?
+>>> soluzione
+**Il criterio.** Entrambe le coordinate dello spostamento devono restare sotto $\tfrac12$ in valore assoluto.
+@ **The criterion.** Both coordinates of the shift must stay below $\tfrac12$ in absolute value.
+---
+**La corta.** Le coordinate di $(a,b)$ sono $\tfrac{3a-b}{11}$ e $\tfrac{-a+4b}{11}$, al più $\tfrac{\sqrt{10}\,r}{11}$ e $\tfrac{\sqrt{17}\,r}{11}$: la seconda comanda, $r<\tfrac{11}{2\sqrt{17}}=1{,}33$.
+@ **The short one.** The coordinates of $(a,b)$ are $\tfrac{3a-b}{11}$ and $\tfrac{-a+4b}{11}$, at most $\tfrac{\sqrt{10}\,r}{11}$ and $\tfrac{\sqrt{17}\,r}{11}$: the second decides, $r<\tfrac{11}{2\sqrt{17}}=1.33$.
+---
+**La lunga.** $\tfrac{4a-5b}{11}$ e $\tfrac{-5a+9b}{11}$, al più $\tfrac{\sqrt{106}\,r}{11}$: $r<\tfrac{11}{2\sqrt{106}}=0{,}53$. Uno spostamento di lunghezza $1$ separa chi ha la base buona da chi ha la cattiva.
+@ **The long one.** $\tfrac{4a-5b}{11}$ and $\tfrac{-5a+9b}{11}$, at most $\tfrac{\sqrt{106}\,r}{11}$: $r<\tfrac{11}{2\sqrt{106}}=0.53$. A shift of length $1$ separates whoever has the good basis from whoever has the bad one.
+:::
+::: esercizio Crescita del lavoro ¦ Growth of the work [medio]
+Il metodo migliore noto richiede un tempo proporzionale a $2^{0{,}292\,n}$. Di quanto cresce passando da $n=400$ a $n=500$? E con l'esponente quantistico $0{,}257$? Quale dimensione compensa il vantaggio quantistico a $n=400$?
+@ The best known method requires a time proportional to $2^{0.292\,n}$. By how much does it grow going from $n=400$ to $n=500$? And with the quantum exponent $0.257$? Which dimension compensates for the quantum advantage at $n=400$?
+>>> soluzione
+**La crescita.** $2^{29{,}2}\approx6\cdot10^8$ volte, e $2^{25{,}7}\approx5\cdot10^7$ con la macchina quantistica.
+@ **The growth.** $2^{29.2}\approx6\cdot10^8$ times, and $2^{25.7}\approx5\cdot10^7$ with the quantum machine.
+---
+**Il compenso.** $0{,}257\,n=0{,}292\cdot400=116{,}8$ dà $n=454$. Basta allungare la chiave di un settimo. Contro l'[algoritmo di Shor](unit:algoritmo-di-shor-4) nessun allungamento ragionevole compensava.
+@ **The compensation.** $0.257\,n=0.292\cdot400=116.8$ gives $n=454$. It is enough to lengthen the key by a seventh. Against [Shor's algorithm](unit:algoritmo-di-shor-4) no reasonable lengthening compensated.
+:::
+::: esercizio Numero dei vettori corti ¦ Number of short vectors [avanzato]
+Nel piano, quanti vettori del reticolo possono avere la stessa lunghezza minima? Trova il massimo e un reticolo che lo raggiunge.
+@ In the plane, how many lattice vectors can share the same minimum length? Find the maximum and a lattice that reaches it.
+>>> soluzione
+**L'angolo.** Siano $\vect a$ e $\vect b$ due vettori minimi diversi, di lunghezza $\lambda$. Anche $\vect a-\vect b$ sta nel reticolo, quindi è lungo almeno $\lambda$: $2\lambda^2-2\vect a\cdot\vect b\ge\lambda^2$, cioè il coseno dell'angolo è al più $\tfrac12$.
+@ **The angle.** Let $\vect a$ and $\vect b$ be two different minimal vectors, of length $\lambda$. Also $\vect a-\vect b$ lies in the lattice, so it is at least $\lambda$ long: $2\lambda^2-2\vect a\cdot\vect b\ge\lambda^2$, that is the cosine of the angle is at most $\tfrac12$.
+---
+**Il massimo.** Gli angoli sono almeno $60°$: ce ne stanno sei.
+@ **The maximum.** The angles are at least $60°$: six of them fit.
+---
+**L'esempio.** Il reticolo esagonale, con base $(1,0)$ e $(\tfrac12,\tfrac{\sqrt3}2)$. In $24$ dimensioni il numero corrispondente è $196\,560$: la ricchezza di vicini cresce in fretta, e con essa la fatica di scegliere. $\square$
+@ **The example.** The hexagonal lattice, with basis $(1,0)$ and $(\tfrac12,\tfrac{\sqrt3}2)$. In $24$ dimensions the corresponding number is $196\,560$: the wealth of neighbours grows quickly, and with it the effort of choosing. $\square$
+:::
+
+# domande
+::: domanda Ruolo delle due basi ¦ Role of the two bases
+Perché si può pubblicare una base lunga senza rivelare quella corta?
+@ Why can a long basis be published without revealing the short one?
+(x) Ricavare la corta dalla lunga, in molte dimensioni, richiede un tempo enorme. | Nel verso opposto bastano alcune somme.
+@ Deriving the short one from the long one, in many dimensions, takes an enormous time. | In the opposite direction a few additions are enough.
+( ) La base lunga genera un altro reticolo. | I punti sono gli stessi, altrimenti la serratura non funzionerebbe.
+@ The long basis generates another lattice. | The points are the same, otherwise the lock would not work.
+( ) La base lunga è cifrata. | È scritta in chiaro.
+@ The long basis is encrypted. | It is written in the clear.
+:::
+::: domanda Area e lunghezza ¦ Area and length
+Una base nel piano ha vettori lunghi $100$ e $120$, e maglia di area $30$. Che cosa se ne deduce?
+@ A basis in the plane has vectors $100$ and $120$ long, and a cell of area $30$. What follows?
+( ) Il reticolo ha punti distanti almeno $100$. | I vettori di base possono essere molto più lunghi della distanza fra i punti.
+@ The lattice has points at least $100$ apart. | The basis vectors can be much longer than the distance between the points.
+( ) C'è un errore: l'area dovrebbe essere circa $12\,000$. | Lo sarebbe con vettori perpendicolari.
+@ There is a mistake: the area should be about $12\,000$. | It would be with perpendicular vectors.
+(x) I due vettori sono quasi paralleli, e ne esistono di molto più corti. | Ogni punto occupa solo $30$ unità di area.
+@ The two vectors are almost parallel, and much shorter ones exist. | Every point occupies only $30$ units of area.
+:::
+::: domanda Effetto di una macchina quantistica ¦ Effect of a quantum machine
+Che cosa guadagna oggi un calcolatore quantistico sui reticoli generici?
+@ What does a quantum computer gain today on generic lattices?
+( ) Un tempo polinomiale, come per i numeri grandi. | Manca un periodo da trovare.
+@ A polynomial time, as for large numbers. | There is no period to find.
+( ) Nulla del tutto. | Un vantaggio c'è, ed è modesto.
+@ Nothing at all. | There is an advantage, and it is modest.
+(x) Un esponente un poco più piccolo, che si compensa con dimensioni un poco più grandi. | Da $0{,}292$ a circa $0{,}257$.
+@ A slightly smaller exponent, compensated by slightly larger dimensions. | From $0.292$ to about $0.257$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un reticolo è l'insieme delle combinazioni intere di alcuni vettori.
+@ A lattice is the set of integer combinations of some vectors.
+- Ha infinite basi, tutte con lo stesso volume; le corte e quasi perpendicolari sono le buone.
+@ It has infinitely many bases, all with the same volume; the short and almost perpendicular ones are the good ones.
+- Con una base buona si trova il punto vicino arrotondando, con una cattiva si sbaglia.
+@ With a good basis the near point is found by rounding, with a bad one the rounding fails.
+- In due dimensioni la riduzione è rapida; in centinaia i metodi noti sono esponenziali, anche quantistici.
+@ In two dimensions reduction is fast; in hundreds the known methods are exponential, quantum ones too.
+- La base corta è una chiave segreta, la lunga una chiave pubblica.
+@ The short basis is a secret key, the long one a public key.
+:::
+**Prima di questa lezione**: [Spazi vettoriali, basi, dimensione](unit:spazi-basi-e-dimensione-2); [Congruenze e inversi](unit:aritmetica-modulare-2); [Stima delle risorse per RSA](unit:algoritmo-di-shor-4).
+@ **Before this lesson**: [Vector spaces, bases, dimension](unit:spazi-basi-e-dimensione-2); [Congruences and inverses](unit:aritmetica-modulare-2); [Resource estimates for RSA](unit:algoritmo-di-shor-4).
+**Dopo questa lezione**: [Apprendimento con errori](unit:crittografia-su-reticoli-2).
+@ **After this lesson**: [Learning with errors](unit:crittografia-su-reticoli-2).
+**Per approfondire**: J. Hoffstein, J. Pipher, J. H. Silverman, *An Introduction to Mathematical Cryptography*, Springer, 2014, capitolo 7; D. Micciancio, O. Regev, «Lattice-based cryptography», in *Post-Quantum Cryptography*, Springer, 2009; A. K. Lenstra, H. W. Lenstra, L. Lovász, «Factoring polynomials with rational coefficients», *Mathematische Annalen*, 1982.
+@ **Further reading**: J. Hoffstein, J. Pipher, J. H. Silverman, *An Introduction to Mathematical Cryptography*, Springer, 2014, chapter 7; D. Micciancio, O. Regev, “Lattice-based cryptography”, in *Post-Quantum Cryptography*, Springer, 2009; A. K. Lenstra, H. W. Lenstra, L. Lovász, “Factoring polynomials with rational coefficients”, *Mathematische Annalen*, 1982.

@@ -1,0 +1,23 @@
+{
+ "Fedeltà del teletrasporto e distillazione": "Teleportation fidelity and distillation",
+ "La coppia sbaglia soltanto i segni: 0 e 1 arrivano indenni, le sovrapposizioni si rovinano.": "The pair errs only on signs: 0 and 1 arrive unharmed, superpositions are damaged.",
+ "La coppia sbaglia soltanto gli scambi: |+⟩ e |−⟩ arrivano indenni, 0 e 1 si confondono.": "The pair errs only on swaps: |+⟩ and |−⟩ arrive unharmed, 0 and 1 get confused.",
+ "fedeltà della coppia": "fidelity of the pair",
+ "stato spedito, gradi dalla verticale": "state sent, degrees from the vertical",
+ "giri di distillazione": "rounds of distillation",
+ "questo stato": "this state",
+ "in media": "on average",
+ "fedeltà media del teletrasporto": "mean fidelity of teleportation",
+ "fedeltà per questo stato": "fidelity for this state",
+ "fedeltà della coppia distillata": "fidelity of the distilled pair",
+ "coppie di partenza per ognuna": "starting pairs for each one",
+ "tacca sinistra": null,
+ "limite-q vera": null,
+ "senza coppia: 67%": "without a pair: 67%",
+ "grigia: spedito": "grey: sent",
+ "tacca sinistra nome-due": null,
+ "gialla: arrivato": "yellow: arrived",
+ "Questa coppia è inutile: misurare lo stato e raccontare la lettura al telefono dà lo stesso risultato.": "This pair is useless: measuring the state and telling the reading over the phone gives the same result.",
+ "Ogni giro sacrifica almeno metà delle coppie, e quelle che restano sono migliori: ora la fedeltà è {0}.": "Every round sacrifices at least half of the pairs, and those left are better: now the fidelity is {0}.",
+ "Ogni stato arriva accorciato verso il centro, nella stessa misura in tutte le direzioni.": "Every state arrives shortened towards the centre, by the same amount in all directions."
+}

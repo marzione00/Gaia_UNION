@@ -41,6 +41,7 @@ import { REGOLE as CIRCUITALI } from './aiuti-circuiti.mjs';
 import { REGOLE as ALGORITMICHE } from './aiuti-algoritmi-quantistici.mjs';
 import { REGOLE as RUMOROSE } from './aiuti-rumore.mjs';
 import { REGOLE as APPLICATE } from './aiuti-applicazioni.mjs';
+import { REGOLE as COMUNICATE } from './aiuti-comunicazione.mjs';
 import { REGOLE as TEORICHE } from './aiuti-teorica.mjs';
 
 const cartella = new URL('../../content/frontiera/lezioni/', import.meta.url),
@@ -235,7 +236,8 @@ test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno s
         ...CIRCUITALI,
         ...ALGORITMICHE,
         ...RUMOROSE,
-        ...APPLICATE
+        ...APPLICATE,
+        ...COMUNICATE
     };
     let quanti = 0;
     for (const [id, { banco = [] }] of Object.entries(LABORATORI)) {
@@ -248,5 +250,5 @@ test('il banco di ogni laboratorio trova nelle lezioni un esempio per ciascuno s
         });
         if (id !== 'pendenze') assert.equal(new Set(viste).size, viste.length, `${id}: strumenti ripetuti`);
     }
-    assert.equal(quanti, 267);
+    assert.equal(quanti, 283);
 });

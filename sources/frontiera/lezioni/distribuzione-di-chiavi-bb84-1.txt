@@ -1,0 +1,300 @@
+unit: distribuzione-di-chiavi-bb84-1
+titolo: Protocollo BB84 ¦ The BB84 protocol
+sottotitolo: Due persone lontane costruiscono una chiave segreta con fotoni preparati in due basi e una telefonata pubblica ¦ Two distant people build a secret key with photons prepared in two bases and a public phone call
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Consegna di una chiave segreta ¦ Delivery of a secret key
+Un messaggio si nasconde perfettamente sommandogli una sequenza di cifre casuali, lunga quanto lui e usata una volta sola. Chi la possiede la toglie e legge, chi ne è privo vede rumore. Il metodo è noto da un secolo, e ha un solo difetto: bisogna consegnare la sequenza. Un corriere può essere corrotto, una linea può essere ascoltata, e chi ha copiato la chiave non lascia tracce. Come si consegna un segreto a chi è lontano?
+@ A message can be hidden perfectly by adding to it a sequence of random digits, as long as the message and used only once. Whoever holds it takes it away and reads, whoever lacks it sees noise. The method has been known for a century, and has a single defect: the sequence must be delivered. A courier can be bribed, a line can be tapped, and whoever has copied the key leaves no trace. How do you deliver a secret to someone far away?
+:::
+Gli [scambi di chiavi](unit:gruppi-anelli-e-campi-finiti-4) in uso affidano il segreto a un problema di calcolo difficile, e una [macchina quantistica](unit:algoritmo-di-shor-4) abbastanza grande lo risolverà. Charles Bennett e Gilles Brassard proposero nel $1984$ un'altra garanzia: una linea in cui ascoltare **guasta** ciò che passa. Il nome unisce le loro iniziali e l'anno.
+@ The [key exchanges](unit:gruppi-anelli-e-campi-finiti-4) in use entrust the secret to a hard computational problem, and a large enough [quantum machine](unit:algoritmo-di-shor-4) will solve it. In $1984$ Charles Bennett and Gilles Brassard proposed another guarantee: a line on which listening **spoils** what passes. The name joins their initials and the year.
+
+# idea
+::: idea Una scatola con due sportelli ¦ A box with two doors
+Una scatola ha due sportelli, uno davanti e uno di lato. Ada scrive una cifra dietro uno dei due, scelto a sorte, e la spedisce. Chi apre lo sportello giusto legge la cifra. Chi apre l'altro trova una cifra a caso, e aprendolo cancella quella vera. Dall'esterno le scatole sono tutte uguali. Bruno apre uno sportello a sorte per ciascuna; poi telefona ad Ada e le dice soltanto **quale** ha aperto. Tengono le scatole in cui le scelte coincidono, e buttano le altre.
+@ A box has two doors, one at the front and one on the side. Ada writes a digit behind one of the two, chosen by lot, and sends it. Whoever opens the right door reads the digit. Whoever opens the other finds a random digit, and by opening it erases the true one. From outside the boxes are all alike. Bruno opens one door of each by lot; then he phones Ada and tells her only **which** he opened. They keep the boxes in which the choices coincide, and throw away the others.
+:::
+Alla telefonata le scatole sono già aperte. Chi la ascolta viene a sapere quale sportello andava aperto quando è troppo tardi per farlo.
+@ At the time of the phone call the boxes are already open. Whoever listens to it learns which door should have been opened when it is too late to do so.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Una scatola si può passare ai raggi X. Per un fotone la [non clonazione](unit:misura-e-regola-di-born-4) garantisce che nessun apparecchio, presente o futuro, legga la cifra senza sapere la base.
+@ A box can be X-rayed. For a photon [no-cloning](unit:misura-e-regola-di-born-4) guarantees that no device, present or future, reads the digit without knowing the basis.
+- Nella scatola la seconda cifra è nascosta da qualche parte. In un fotone polarizzato lungo una base la cifra dell'altra base **manca**.
+@ In the box the second digit is hidden somewhere. In a photon polarised along one basis the digit of the other basis is **missing**.
+
+# esperimento
+Ogni colonna è un fotone. Dall'alto: la cifra e la base scelte da Ada, la polarizzazione spedita, la base e la lettura di Bruno. Le colonne verdi sono quelle in cui le basi coincidono.
+@ Every column is a photon. From the top: the digit and the basis chosen by Ada, the polarisation sent, Bruno's basis and reading. The green columns are those in which the bases coincide.
+::: previsione Cifre diverse prima della telefonata ¦ Different digits before the phone call
+Mille fotoni, linea perfetta, nessuno in ascolto. Prima di confrontare le basi, in quante posizioni la lettura di Bruno è diversa dalla cifra di Ada?
+@ A thousand photons, perfect line, nobody listening. Before comparing the bases, in how many positions does Bruno's reading differ from Ada's digit?
+( ) Nessuna: la linea è perfetta.
+@ None: the line is perfect.
+(x) Circa $250$.
+@ About $250$.
+( ) Circa $500$.
+@ About $500$.
+( ) Circa $750$.
+@ About $750$.
+>>> esito
+Circa $250$. Metà delle volte le basi coincidono, e le cifre sono uguali. Nell'altra metà Bruno legge una moneta, che cade dalla parte giusta una volta su due. Tre quarti di cifre giuste mescolate a un quarto di sbagliate, senza sapere quali: ecco perché serve la telefonata.
+@ About $250$. Half of the time the bases coincide, and the digits are equal. In the other half Bruno reads a coin, which falls on the right side one time in two. Three quarters of right digits mixed with a quarter of wrong ones, without knowing which: that is why the phone call is needed.
+:::
+::: laboratorio chiavi
+{"vista":"scambio","scelte":[{"nome":"⟦nessuno in ascolto¦nobody listening⟧","eva":0},{"nome":"⟦Eva ferma un fotone su due¦Eve stops one photon in two⟧","eva":0.5},{"nome":"⟦Eva li ferma tutti¦Eve stops them all⟧","eva":1}]}
+---
+Togli la spunta alle basi annunciate e prova a dire quali letture di Bruno sono affidabili. Poi rimettila: quante colonne restano, su sedici? Cambia fotoni qualche volta. Infine lascia entrare Eva, e cerca le colonne arancioni.
+@ Untick the announced bases and try to say which of Bruno's readings are reliable. Then tick it again: how many columns are left, out of sixteen? Change photons a few times. Finally let Eve in, and look for the orange columns.
+:::
+Le colonne verdi sono in media otto. Con Eva compaiono colonne arancioni, in cui la base è la stessa e la cifra è diversa: di loro si occupa la [prossima lezione](unit:distribuzione-di-chiavi-bb84-2).
+@ The green columns are eight on average. With Eve orange columns appear, in which the basis is the same and the digit is different: the [next lesson](unit:distribuzione-di-chiavi-bb84-2) deals with them.
+
+# formalismo
+::: definizione Cifrario a uso unico ¦ One-time pad
+Dati un messaggio $m$ e una chiave $k$, due sequenze di bit della stessa lunghezza, il testo cifrato è $c=m\oplus k$, somma modulo $2$ posizione per posizione. Chi ha la chiave calcola $c\oplus k=m$. La chiave è scelta a sorte fra tutte le sequenze possibili, e si usa una volta sola.
+@ Given a message $m$ and a key $k$, two sequences of bits of the same length, the ciphertext is $c=m\oplus k$, the sum modulo $2$ position by position. Whoever has the key computes $c\oplus k=m$. The key is chosen by lot among all possible sequences, and is used only once.
+:::
+Claude Shannon dimostrò nel $1949$ che questo cifrario è perfetto: chi vede $c$ sa del messaggio quanto sapeva prima. Dimostrò anche che una sicurezza simile **richiede** una chiave lunga quanto il messaggio. Il problema di comunicare in segreto si riduce per intero a quello di distribuire chiavi.
+@ Claude Shannon proved in $1949$ that this cipher is perfect: whoever sees $c$ knows about the message as much as they knew before. He also proved that such security **requires** a key as long as the message. The problem of communicating in secret reduces entirely to that of distributing keys.
+::: definizione Basi coniugate ¦ Conjugate bases
+Due basi di un qubit sono **coniugate** quando ogni stato dell'una, misurato nell'altra, dà le due risposte con probabilità $\tfrac12$. BB84 usa
+@ Two bases of a qubit are **conjugate** when every state of one, measured in the other, gives the two answers with probability $\tfrac12$. BB84 uses
+= | ⟦Cifra¦Digit⟧ | ⟦Base $+$¦Basis $+$⟧ | ⟦Base $\times$¦Basis $\times$⟧ |
+= |---|---|---|
+= | $0$ | $\ket0$, ⟦polarizzazione a¦polarisation at⟧ $0°$ | $\ket+$, ⟦polarizzazione a¦polarisation at⟧ $45°$ |
+= | $1$ | $\ket1$, ⟦polarizzazione a¦polarisation at⟧ $90°$ | $\ket-$, ⟦polarizzazione a¦polarisation at⟧ $135°$ |
+:::
+::: lettura Quattro stati, due basi ¦ Four states, two bases
+{{fig:duebasiquattrofotoni}}
+---
+$$|\braket{0}{1}|^2=0,\qquad\parte{s}{|\braket{0}{+}|^2=\tfrac12}$$
+[p] ⟦base¦basis⟧ $+$ : orizzontale vale $0$, verticale vale $1$
+@ horizontal is $0$, vertical is $1$
+[x] ⟦base¦basis⟧ $\times$ : le due diagonali
+@ the two diagonals
+[g] ⟦stessa base¦same basis⟧ : stati ortogonali, e Bruno legge la cifra di Ada con certezza
+@ orthogonal states, and Bruno reads Ada's digit with certainty
+[s] ⟦base diversa¦different basis⟧ : la lettura è casuale, e lo stato di partenza va perso
+@ the reading is random, and the starting state is lost
+:::
+::: metodo Protocollo BB84 ¦ BB84 protocol
+1. Per ogni fotone Ada sceglie a sorte una cifra e una base, e spedisce lo stato corrispondente.
+@ 1. For every photon Ada chooses by lot a digit and a basis, and sends the corresponding state.
+2. Bruno sceglie a sorte una base e misura. Annota base e lettura.
+@ 2. Bruno chooses a basis by lot and measures. He notes basis and reading.
+3. A fotoni arrivati, su una linea pubblica, i due annunciano le **basi**. Tengono le posizioni in cui coincidono: la **chiave vagliata**.
+@ 3. When the photons have arrived, on a public line, the two announce the **bases**. They keep the positions in which they coincide: the **sifted key**.
+4. Scelgono a sorte alcune di quelle posizioni, ne confrontano le cifre e poi le buttano. Se gli errori sono troppi, ricominciano da capo.
+@ 4. They choose some of those positions by lot, compare their digits and then throw them away. If the errors are too many, they start again.
+5. [Correggono gli errori rimasti e accorciano la chiave](unit:distribuzione-di-chiavi-bb84-3) fino a cancellare ciò che un intruso può saperne.
+@ 5. They [correct the remaining errors and shorten the key](unit:distribuzione-di-chiavi-bb84-3) until what an intruder may know of it is erased.
+:::
+La cifra annunciata in pubblico è una sola, quella della base. L'altra resta fra Ada e Bruno.
+@ Only one digit is announced in public, that of the basis. The other stays between Ada and Bruno.
+::: legge Invisibilità della base ¦ Invisibility of the basis
+Un fotone che porta una cifra casuale ha la stessa matrice densità in entrambe le basi:
+@ A photon carrying a random digit has the same density matrix in both bases:
+= $$\tfrac12\ket0\!\bra0+\tfrac12\ket1\!\bra1=\tfrac12\ket+\!\bra++\tfrac12\ket-\!\bra-=\tfrac12I.$$
+Nessuna misura su di esso può rivelare quale base Ada abbia scelto.
+@ No measurement on it can reveal which basis Ada has chosen.
+:::
+Chi intercetta un fotone deve quindi indovinare. Se aspetta la telefonata per conoscere la base, il fotone è già dovuto arrivare a Bruno; se lo trattiene, Bruno ne nota la mancanza e quella posizione cade.
+@ So whoever intercepts a photon must guess. If they wait for the phone call to learn the basis, the photon has already had to reach Bruno; if they keep it, Bruno notices it is missing and that position falls.
+**La firma sulla telefonata.** La linea pubblica può essere ascoltata da tutti, purché nessuno la **modifichi**. Un intruso che tagliasse la fibra e il telefono potrebbe recitare la parte di Bruno con Ada e quella di Ada con Bruno. Occorre un controllo di autenticità, e per quello una piccola chiave condivisa in anticipo. Una parte di ogni chiave nuova serve ad autenticare la telefonata seguente: il protocollo **allunga** un segreto, e per cominciare ne vuole uno breve.
+@ **The signature on the phone call.** The public line can be heard by everybody, provided nobody **alters** it. An intruder who cut both the fibre and the telephone could play Bruno's part with Ada and Ada's with Bruno. An authenticity check is needed, and for that a small key shared in advance. Part of every new key is used to authenticate the next phone call: the protocol **lengthens** a secret, and to begin it wants a short one.
+::: approfondimento Trentadue centimetri ¦ Thirty-two centimetres
+L'idea fu presentata a un convegno a Bangalore e per anni quasi nessuno la prese sul serio. Nell'autunno del $1989$ Bennett, Brassard e alcuni studenti costruirono il primo apparecchio: i fotoni attraversavano trentadue centimetri d'aria. Brassard raccontò più tardi che gli alimentatori emettevano un ronzio diverso secondo la polarizzazione preparata: la trasmissione era inviolabile, a patto che la spia fosse sorda. La battuta contiene una lezione seria. Le dimostrazioni riguardano gli stati, e gli apparecchi hanno altre voci.
+@ The idea was presented at a conference in Bangalore and for years almost nobody took it seriously. In the autumn of $1989$ Bennett, Brassard and some students built the first device: the photons crossed thirty-two centimetres of air. Brassard later recounted that the power supplies hummed differently according to the polarisation being prepared: the transmission was inviolable, as long as the spy was deaf. The joke contains a serious lesson. Proofs concern states, and devices have other voices.
+:::
+
+# dimostrazione
+**Il cifrario a uso unico è perfetto.** Fissiamo il testo cifrato $c$. Per ogni messaggio $m$ esiste una e una sola chiave che lo trasforma in $c$, cioè $k=m\oplus c$, e ha probabilità $2^{-n}$. Quindi $P(c\mid m)=2^{-n}$ per ogni $m$. Per il [teorema di Bayes](unit:probabilita-e-teorema-di-bayes-1) $P(m\mid c)=P(m)$: vedere $c$ lascia le probabilità dei messaggi com'erano. $\square$
+@ **The one-time pad is perfect.** Fix the ciphertext $c$. For every message $m$ there is one and only one key that turns it into $c$, namely $k=m\oplus c$, and it has probability $2^{-n}$. So $P(c\mid m)=2^{-n}$ for every $m$. By [Bayes' theorem](unit:probabilita-e-teorema-di-bayes-1) $P(m\mid c)=P(m)$: seeing $c$ leaves the probabilities of the messages as they were. $\square$
+**La chiave deve essere lunga quanto il messaggio.** Con meno chiavi che messaggi, da un dato $c$ si potrebbe tornare soltanto ad alcuni $m$: gli altri avrebbero $P(m\mid c)=0$, e chi intercetta avrebbe imparato qualcosa. $\square$
+@ **The key must be as long as the message.** With fewer keys than messages, from a given $c$ one could go back only to some $m$: the others would have $P(m\mid c)=0$, and the interceptor would have learnt something. $\square$
+**La base è invisibile.** Nella base $0,1$ si ha $\ket\pm\!\bra\pm=\tfrac12\begin{pmatrix}1&\pm1\\\pm1&1\end{pmatrix}$. La media delle due matrici cancella i termini fuori dalla diagonale e lascia $\tfrac12I$, come la media di $\ket0\!\bra0$ e $\ket1\!\bra1$. $\square$
+@ **The basis is invisible.** In the $0,1$ basis $\ket\pm\!\bra\pm=\tfrac12\begin{pmatrix}1&\pm1\\\pm1&1\end{pmatrix}$. The average of the two matrices cancels the off-diagonal terms and leaves $\tfrac12I$, like the average of $\ket0\!\bra0$ and $\ket1\!\bra1$. $\square$
+
+# esempi
+::: esempio Otto fotoni ¦ Eight photons
+Ada sceglie le cifre $0\,1\,1\,0\,1\,0\,0\,1$ e le basi $+\times\times++\times+\times$. Bruno misura con $+\,+\times\times+\times\times\,\times$. Qual è la chiave vagliata?
+@ Ada chooses the digits $0\,1\,1\,0\,1\,0\,0\,1$ and the bases $+\times\times++\times+\times$. Bruno measures with $+\,+\times\times+\times\times\,\times$. What is the sifted key?
+**Le posizioni.** Le basi coincidono nella prima, terza, quinta, sesta e ottava.
+@ **The positions.** The bases coincide in the first, third, fifth, sixth and eighth.
+**La chiave.** Le cifre di Ada in quei posti: $0\,1\,1\,0\,1$. Bruno ha letto le stesse.
+@ **The key.** Ada's digits in those places: $0\,1\,1\,0\,1$. Bruno has read the same.
+:::
+::: esempio Uso della chiave ¦ Use of the key
+Con la chiave $01101$ cifra $10011$ e poi decifra.
+@ With the key $01101$ encrypt $10011$ and then decrypt.
+**Ada.** $10011\oplus01101=11110$.
+@ **Ada.** $10011\oplus01101=11110$.
+**Bruno.** $11110\oplus01101=10011$.
+@ **Bruno.** $11110\oplus01101=10011$.
+**La lettura.** Ogni cifra del messaggio consuma una cifra di chiave, e quasi due fotoni arrivati e misurati.
+@ **The reading.** Every digit of the message uses up one digit of key, and about two photons that have arrived and been measured.
+:::
+::: esempio Fotoni per una chiave di 256 cifre ¦ Photons for a key of 256 digits
+Su una linea arriva un fotone su dieci. Ada e Bruno sacrificano al controllo un quinto delle posizioni tenute. Quanti fotoni deve spedire Ada, in media?
+@ On a line one photon in ten arrives. Ada and Bruno sacrifice to the check one fifth of the kept positions. How many photons must Ada send, on average?
+**Le quote.** Arrivano $\tfrac1{10}$, le basi coincidono in $\tfrac12$, dopo il controllo resta $\tfrac45$: in tutto $0{,}04$.
+@ **The shares.** $\tfrac1{10}$ arrive, the bases coincide in $\tfrac12$, after the check $\tfrac45$ is left: in all $0.04$.
+**Il numero.** $\tfrac{256}{0{,}04}=6400$, senza contare l'accorciamento finale.
+@ **The number.** $\tfrac{256}{0.04}=6400$, not counting the final shortening.
+:::
+```python Una parola cifrata con fotoni simulati ¦ A word encrypted with simulated photons
+import random
+
+rng = random.Random(84)
+⟦moneta¦coin⟧ = lambda: rng.getrandbits(1)
+⟦vagliata_a¦sifted_a⟧, ⟦vagliata_b¦sifted_b⟧, ⟦spediti¦sent⟧ = [], [], 0
+while len(⟦vagliata_a¦sifted_a⟧) < 48:
+    ⟦spediti¦sent⟧ += 1
+    ⟦cifra¦digit⟧, ⟦base_a¦basis_a⟧, ⟦base_b¦basis_b⟧ = ⟦moneta¦coin⟧(), ⟦moneta¦coin⟧(), ⟦moneta¦coin⟧()
+    ⟦letta¦read⟧ = ⟦cifra¦digit⟧ if ⟦base_a¦basis_a⟧ == ⟦base_b¦basis_b⟧ else ⟦moneta¦coin⟧()
+    if ⟦base_a¦basis_a⟧ == ⟦base_b¦basis_b⟧:                       # ⟦la telefonata¦the phone call⟧
+        ⟦vagliata_a¦sifted_a⟧.append(⟦cifra¦digit⟧)
+        ⟦vagliata_b¦sifted_b⟧.append(⟦letta¦read⟧)
+⟦errori¦errors⟧ = sum(a != b for a, b in zip(⟦vagliata_a¦sifted_a⟧[:16], ⟦vagliata_b¦sifted_b⟧[:16]))
+print("⟦fotoni¦photons⟧:", ⟦spediti¦sent⟧, " ⟦errori su 16 cifre confrontate¦errors over 16 compared digits⟧:", ⟦errori¦errors⟧)
+
+def ⟦byte¦to_bytes⟧(bit):
+    return bytes(int("".join(map(str, bit[k : k + 8])), 2) for k in range(0, len(bit), 8))
+
+⟦chiave_a¦key_a⟧, ⟦chiave_b¦key_b⟧ = ⟦byte¦to_bytes⟧(⟦vagliata_a¦sifted_a⟧[16:]), ⟦byte¦to_bytes⟧(⟦vagliata_b¦sifted_b⟧[16:])
+⟦cifrato¦cipher⟧ = bytes(x ^ k for x, k in zip(b"GAIA", ⟦chiave_a¦key_a⟧))
+print("⟦chiave¦key⟧ :", ⟦chiave_a¦key_a⟧.hex(), "\n⟦spedito¦sent⟧:", ⟦cifrato¦cipher⟧.hex())
+print("⟦Bruno legge¦Bruno reads⟧:", bytes(x ^ k for x, k in zip(⟦cifrato¦cipher⟧, ⟦chiave_b¦key_b⟧)).decode())
+>>> uscita
+⟦fotoni: 100  errori su 16 cifre confrontate: 0¦photons: 100  errors over 16 compared digits: 0⟧
+⟦chiave : 365b302e ¦key : 365b302e ⟧
+⟦spedito: 711a796f¦sent: 711a796f⟧
+⟦Bruno legge: GAIA¦Bruno reads: GAIA⟧
+```
+Quattro lettere sono trentadue bit. Con le sedici cifre spese nel controllo servono circa cento fotoni, su una linea senza perdite.
+@ Four letters are thirty-two bits. With the sixteen digits spent on the check about a hundred photons are needed, on a line without losses.
+
+# errori
+::: errore Messaggio trasportato dai fotoni ¦ Message carried by the photons
+I fotoni portano cifre tirate a sorte, e nessuno sa in anticipo quali diventeranno la chiave. Il messaggio viaggia dopo, cifrato, su una linea qualunque. Se un intruso disturba lo scambio si butta una sequenza casuale, e nessun segreto è andato perso.
+@ The photons carry digits drawn by lot, and nobody knows in advance which will become the key. The message travels afterwards, encrypted, on any line. If an intruder disturbs the exchange a random sequence is thrown away, and no secret has been lost.
+:::
+::: errore Basi annunciate troppo presto ¦ Bases announced too early
+Se Ada annuncia le basi prima che Bruno abbia misurato, chi sta sulla linea misura in quella giusta, legge ogni cifra e rispedisce un fotone identico. Nessun errore lo tradisce. L'ordine dei passi è la sicurezza.
+@ If Ada announces the bases before Bruno has measured, whoever is on the line measures in the right one, reads every digit and sends on an identical photon. No error gives them away. The order of the steps is the security.
+:::
+::: errore Cifre scelte con un metodo prevedibile ¦ Digits chosen by a predictable method
+Un generatore pseudocasuale produce sequenze che chi conosce il seme sa ricostruire. Cifre e basi vanno tirate a sorte davvero, per esempio misurando un altro qubit.
+@ A pseudorandom generator produces sequences that whoever knows the seed can rebuild. Digits and bases must be truly drawn by lot, for example by measuring another qubit.
+:::
+
+# esercizi
+::: esercizio Chiave vagliata di dieci fotoni ¦ Sifted key of ten photons [base]
+Ada: cifre $1\,0\,0\,1\,1\,0\,1\,0\,1\,1$, basi $\times++\times++\times\times+\times$. Bruno: basi $\times\times+++\times\times++\times$. Scrivi la chiave. Che cosa si può dire delle altre letture di Bruno?
+@ Ada: digits $1\,0\,0\,1\,1\,0\,1\,0\,1\,1$, bases $\times++\times++\times\times+\times$. Bruno: bases $\times\times+++\times\times++\times$. Write the key. What can be said of Bruno's other readings?
+>>> soluzione
+**Le posizioni.** Coincidono la prima, la terza, la quinta, la settima, la nona e la decima: $1\,0\,1\,1\,1\,1$.
+@ **The positions.** The first, third, fifth, seventh, ninth and tenth coincide: $1\,0\,1\,1\,1\,1$.
+---
+**Le altre.** Sono quattro monete, indipendenti dalle cifre di Ada: in media due giuste per caso.
+@ **The others.** They are four coins, independent of Ada's digits: on average two right by chance.
+:::
+::: esercizio Cifratura e decifratura ¦ Encryption and decryption [base]
+Con la chiave dell'esercizio precedente cifra il messaggio $010010$. Che cosa legge chi intercetta e prova la chiave $000000$?
+@ With the key of the previous exercise encrypt the message $010010$. What does an interceptor read who tries the key $000000$?
+>>> soluzione
+**Il testo cifrato.** $010010\oplus101111=111101$.
+@ **The ciphertext.** $010010\oplus101111=111101$.
+---
+**Il tentativo.** Legge $111101$, e nulla gli dice se sia giusto: ogni messaggio di sei cifre è ottenibile con qualche chiave, tutte ugualmente probabili.
+@ **The attempt.** He reads $111101$, and nothing tells him whether it is right: every message of six digits can be obtained with some key, all equally probable.
+:::
+::: esercizio Chiave usata due volte ¦ Key used twice [medio]
+Ada cifra due messaggi con la stessa chiave: $c_1=m_1\oplus k$ e $c_2=m_2\oplus k$. Che cosa ottiene chi somma i due testi cifrati? Se sa che $m_1$ è la parola «SI», che cosa ricava?
+@ Ada encrypts two messages with the same key: $c_1=m_1\oplus k$ and $c_2=m_2\oplus k$. What does someone get who adds the two ciphertexts? If they know that $m_1$ is the word "SI", what do they obtain?
+>>> soluzione
+**La somma.** $c_1\oplus c_2=m_1\oplus m_2$: la chiave è sparita.
+@ **The sum.** $c_1\oplus c_2=m_1\oplus m_2$: the key has vanished.
+---
+**La parola nota.** Sommando $m_1$ si legge $m_2$ per intero, e da $c_1$ si ricava $k$. Negli anni quaranta alcune chiavi sovietiche furono stampate due volte, e una parte di quei messaggi fu letta per questa via.
+@ **The known word.** Adding $m_1$ one reads $m_2$ in full, and from $c_1$ one obtains $k$. In the nineteen-forties some Soviet keys were printed twice, and part of those messages was read in this way.
+:::
+::: esercizio Cifre al secondo ¦ Digits per second [medio]
+Una sorgente emette $10^8$ fotoni al secondo, ne arriva e se ne rivela l'$1\%$, e un quarto delle posizioni tenute va nel controllo. Quante cifre di chiave si ottengono al secondo? Bastano per una telefonata da $10$ chilobit al secondo? E per un film da $5$ megabit al secondo?
+@ A source emits $10^8$ photons per second, $1\%$ of them arrive and are detected, and a quarter of the kept positions goes into the check. How many digits of key are obtained per second? Are they enough for a phone call at $10$ kilobits per second? And for a film at $5$ megabits per second?
+>>> soluzione
+**Le cifre.** $10^8\cdot0{,}01\cdot\tfrac12\cdot\tfrac34=3{,}75\cdot10^5$ al secondo.
+@ **The digits.** $10^8\cdot0.01\cdot\tfrac12\cdot\tfrac34=3.75\cdot10^5$ per second.
+---
+**Gli usi.** La telefonata sì, il film no: ne servirebbe tredici volte tanto. Per questo spesso la chiave quantistica alimenta un cifrario ordinario, cambiandogli di frequente una chiave di $256$ bit, e la sicurezza torna a dipendere da quel cifrario.
+@ **The uses.** The phone call yes, the film no: thirteen times as much would be needed. This is why the quantum key often feeds an ordinary cipher, frequently changing its key of $256$ bits, and the security goes back to depending on that cipher.
+:::
+::: esercizio Basi scelte con frequenze diverse ¦ Bases chosen with different frequencies [avanzato]
+Ada e Bruno scelgono la base $+$ con probabilità $0{,}9$. Quale quota delle posizioni si tiene? Un intruso misura sempre nella base $+$: quale quota di errori lascia in tutto, fra le posizioni tenute? Come va modificato il controllo?
+@ Ada and Bruno choose the basis $+$ with probability $0.9$. Which share of the positions is kept? An intruder always measures in the basis $+$: which share of errors does he leave overall, among the kept positions? How must the check be modified?
+>>> soluzione
+**La quota.** $0{,}81+0{,}01=0{,}82$, invece di $0{,}5$.
+@ **The share.** $0.81+0.01=0.82$, instead of $0.5$.
+---
+**Gli errori.** L'intruso disturba soltanto la base $\times$, e lì sbaglia una volta su due: $\tfrac{0{,}01\cdot0{,}5}{0{,}82}=0{,}6\%$. Sembra rumore innocuo, mentre lui ha letto quasi tutto.
+@ **The errors.** The intruder disturbs only the basis $\times$, and there he errs one time in two: $\tfrac{0.01\cdot0.5}{0.82}=0.6\%$. It looks like harmless noise, while he has read almost everything.
+---
+**Il rimedio.** Gli errori si contano **separatamente** nelle due basi: nella $\times$ saltano fuori al $50\%$. Con questa cautela la scelta sbilanciata è sicura, e quasi raddoppia la resa. $\square$
+@ **The remedy.** The errors are counted **separately** in the two bases: in $\times$ they show up at $50\%$. With this precaution the unbalanced choice is safe, and almost doubles the yield. $\square$
+:::
+
+# domande
+::: domanda Contenuto della telefonata ¦ Content of the phone call
+Ada e Bruno annunciano in pubblico tutte le basi. Perché chi ascolta non conosce la chiave?
+@ Ada and Bruno announce all the bases in public. Why does a listener not know the key?
+(x) La base dice quale domanda fare al fotone, e il fotone è già stato misurato da Bruno. | La risposta è rimasta fra Ada e Bruno.
+@ The basis tells which question to ask the photon, and the photon has already been measured by Bruno. | The answer has stayed between Ada and Bruno.
+( ) Le basi annunciate sono false. | Sono vere, altrimenti la chiave verrebbe diversa.
+@ The announced bases are false. | They are true, otherwise the key would come out different.
+( ) Le basi sono cifrate. | Viaggiano in chiaro.
+@ The bases are encrypted. | They travel in the clear.
+:::
+::: domanda Fotone misurato nell'altra base ¦ Photon measured in the other basis
+Ada spedisce la cifra $0$ nella base $\times$. Bruno misura nella base $+$ e legge $0$. Che cosa ha imparato?
+@ Ada sends the digit $0$ in the basis $\times$. Bruno measures in the basis $+$ and reads $0$. What has he learnt?
+(x) Nulla, finché Ada non annuncia la sua base; e allora scarterà la posizione. | La sua lettura è una moneta.
+@ Nothing, until Ada announces her basis; and then he will discard the position. | His reading is a coin.
+( ) La cifra di Ada. | La coincidenza è casuale: avrebbe letto $1$ metà delle volte.
+@ Ada's digit. | The coincidence is accidental: he would have read $1$ half of the time.
+( ) Che la base era giusta. | La lettura $0$ esce con entrambe le basi.
+@ That the basis was right. | The reading $0$ comes out with both bases.
+:::
+::: domanda Telefonata senza controllo di autenticità ¦ Phone call without an authenticity check
+Un intruso controlla sia la fibra sia la linea pubblica, e può modificarle entrambe. Che cosa può fare?
+@ An intruder controls both the fibre and the public line, and can alter both. What can he do?
+( ) Copiare i fotoni e rispedirli intatti. | La copia è vietata comunque.
+@ Copy the photons and send them on intact. | Copying is forbidden in any case.
+( ) Nulla: la meccanica quantistica protegge anche la telefonata. | Protegge i fotoni. La telefonata è una comunicazione ordinaria.
+@ Nothing: quantum mechanics protects the phone call too. | It protects the photons. The phone call is ordinary communication.
+(x) Due scambi separati, uno con Ada e uno con Bruno, senza errori in nessuno dei due. | Ada e Bruno credono di parlarsi: serve una chiave iniziale per riconoscersi.
+@ Two separate exchanges, one with Ada and one with Bruno, without errors in either. | Ada and Bruno believe they are talking to each other: an initial key is needed to recognise each other.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un cifrario perfetto richiede una chiave casuale, lunga quanto il messaggio e usata una volta.
+@ A perfect cipher requires a random key, as long as the message and used once.
+- BB84 la costruisce spedendo cifre casuali in due basi coniugate, $+$ e $\times$.
+@ BB84 builds it by sending random digits in two conjugate bases, $+$ and $\times$.
+- Le basi si annunciano dopo le misure; restano le posizioni in cui coincidono, circa la metà.
+@ The bases are announced after the measurements; the positions in which they coincide are kept, about half.
+- Un fotone in viaggio ha matrice densità $\tfrac12I$, e nasconde la propria base.
+@ A photon in flight has density matrix $\tfrac12I$, and hides its own basis.
+- La telefonata può essere pubblica, e deve essere autentica: serve un breve segreto iniziale.
+@ The phone call can be public, and must be authentic: a short initial secret is needed.
+:::
+**Prima di questa lezione**: [Teorema di non clonazione](unit:misura-e-regola-di-born-4); [Codici di Reed-Solomon e scambio di chiavi](unit:gruppi-anelli-e-campi-finiti-4).
+@ **Before this lesson**: [The no-cloning theorem](unit:misura-e-regola-di-born-4); [Reed-Solomon codes and key exchange](unit:gruppi-anelli-e-campi-finiti-4).
+**Dopo questa lezione**: [Intercettazione e tasso di errore](unit:distribuzione-di-chiavi-bb84-2).
+@ **After this lesson**: [Interception and error rate](unit:distribuzione-di-chiavi-bb84-2).
+**Per approfondire**: C. H. Bennett, G. Brassard, «Quantum cryptography: public key distribution and coin tossing», *Proceedings of the IEEE International Conference on Computers, Systems and Signal Processing*, Bangalore, 1984; G. Brassard, «Brief history of quantum cryptography: a personal perspective», 2005; C. E. Shannon, «Communication theory of secrecy systems», *Bell System Technical Journal*, 1949.
+@ **Further reading**: C. H. Bennett, G. Brassard, “Quantum cryptography: public key distribution and coin tossing”, *Proceedings of the IEEE International Conference on Computers, Systems and Signal Processing*, Bangalore, 1984; G. Brassard, “Brief history of quantum cryptography: a personal perspective”, 2005; C. E. Shannon, “Communication theory of secrecy systems”, *Bell System Technical Journal*, 1949.
