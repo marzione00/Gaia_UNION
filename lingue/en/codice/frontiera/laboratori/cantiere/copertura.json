@@ -1,5 +1,4 @@
 {
- "Che cosa scoprono le prove": "What the tests catch",
  "def prezzo(eta, gruppo):": "def price(age, group):",
  "    if eta < 6:": "    if age < 6:",
  "        return 0": null,
@@ -35,5 +34,6 @@
  "preso": null,
  "qui": null,
  "sfuggito": "escaped",
- "scoperto": "caught"
+ "scoperto": "caught",
+ "Copertura e mutanti di un insieme di prove": "Coverage and mutants of a set of tests"
 }

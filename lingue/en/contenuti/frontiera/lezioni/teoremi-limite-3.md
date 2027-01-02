@@ -53,7 +53,7 @@ With $n=20$ we expect a single event, and the columns are very few, huddled agai
 For large $n$, the interval $\bar x\pm z\,\dfrac{s}{\sqrt n}$, with $s$ the standard deviation of the sample, contains $\mu$ in a share of samples close to $2\Phi(z)-1$. With $z=1.96$ the share is $95\%$. For a proportion $s=\sqrt{\hat p(1-\hat p)}$.
 :::
 
-::: legge How many observations
+::: legge Sample size
 To have an error $\varepsilon$ at the chosen level we need about $n=\left(\dfrac{z\,\sigma}{\varepsilon}\right)^2$ observations.
 :::
 

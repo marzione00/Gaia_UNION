@@ -57,7 +57,7 @@ $$\parte{t}{T\to T+1}:\;O\text{ ⟦caselle¦cells⟧}\qquad\qquad\parte{o}{O\to 
 [o] $O+1$ : un'**operazione** in più è una colonna, e le parti si scambiano
 @ one more **operation** is a column, and the roles are swapped
 :::
-::: legge Il conto dei file riaperti ¦ The count of reopened files
+::: legge Costo di un'estensione ¦ Cost of an extension
 | Si aggiunge | una classe per tipo | una funzione per operazione |
 @ | One adds | one class per type | one function per operation |
 |---|---|---|

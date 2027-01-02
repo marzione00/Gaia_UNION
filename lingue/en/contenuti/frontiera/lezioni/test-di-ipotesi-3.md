@@ -49,7 +49,7 @@ Almost half of the total distance, $91.5$ out of $190.4$, comes from a single bo
 
 ## The formalism {#formalismo}
 
-::: definizione The chi-square test
+::: definizione Chi-square test
 In a table with $r$ rows and $c$ columns, let $O$ be the count seen in a box and $E=\tfrac{\text{row total}\,\times\,\text{column total}}{\text{total}}$ the one expected if rows and columns are independent. The statistic is $\chi^2=\sum\tfrac{(O-E)^2}E$. With expected counts large enough, at least $5$ almost everywhere, it follows the chi-square law with $(r-1)(c-1)$ degrees of freedom.
 :::
 

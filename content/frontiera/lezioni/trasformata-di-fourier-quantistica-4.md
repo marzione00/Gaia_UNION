@@ -69,7 +69,7 @@ $$\parte{x}{\mathrm{QFT}\ket x}\;\xrightarrow{\ \parte{b}{P\bigl(2\pi\tfrac{b\,2
 [s] $\mathrm{QFT}\ket{x+b}$ : le lancette di $11$
 :::
 
-::: legge L'addizionatore di Draper
+::: legge Addizionatore di Draper
 Per aggiungere un numero noto $b$ a un registro di $n$ qubit bastano la $\mathrm{QFT}$, $n$ porte $P$ e la $\mathrm{QFT}$ inversa, senza qubit di servizio. Se $b$ è in un secondo registro, le porte $P$ diventano controllate dai suoi qubit.
 :::
 
@@ -77,7 +77,7 @@ Per aggiungere un numero noto $b$ a un registro di $n$ qubit bastano la $\mathrm
 
 **Trovare uno spostamento.** Due scatole $f$ e $g$ hanno gli stessi valori spostati: $g(x)=f(x+s)$. Per certe funzioni $f$, piatte in frequenza, lo spostamento compare come fase su tutte le frequenze insieme, e una sola domanda a $g$ lo rivela. È il meccanismo di Bernstein e Vazirani con i numeri interi al posto delle stringhe di bit.
 
-::: legge Che cosa resta illeggibile
+::: legge Limiti della lettura
 Una lettura dopo la trasformata dà una frequenza $y$ con probabilità $|\hat a_y|^2$. Le ampiezze $\hat a_y$, le loro fasi e l'elenco completo delle frequenze restano nello stato. Per stimare una sola probabilità con errore $\varepsilon$ servono circa $\tfrac1{\varepsilon^2}$ preparazioni.
 :::
 

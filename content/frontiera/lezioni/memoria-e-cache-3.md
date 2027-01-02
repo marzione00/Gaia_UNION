@@ -57,7 +57,7 @@ Sia $B$ il numero di elementi in un blocco e sia $n$ abbastanza grande che una c
 | l'ultimo indice della matrice | avanza di un posto | $1/B$ |
 | un altro indice | salta una riga | $1$ |
 
-::: legge I tre ordini del prodotto
+::: legge Mancati nel prodotto di matrici
 Per $c_{ij}\leftarrow c_{ij}+a_{ik}b_{kj}$, sui $n^3$ giri i mancati sono circa:
 
 - con $k$ all'interno, $n^3\big(1+\tfrac1B\big)$: $c$ ferma, $a$ in fila, $b$ a salti;
@@ -77,7 +77,7 @@ $$\parte{r}{\tfrac{n^2}{B}}\qquad\parte{c}{n^2}\qquad\parte{q}{\tfrac{n^2}{B}\;\
 [q] $q$ : a quadretti di lato $q$: come per righe, e in più si resta **vicini in entrambe le direzioni**, che serve quando un'altra matrice è letta per colonne
 :::
 
-::: legge Lavorare a quadretti
+::: legge Algoritmo a blocchi
 Si dividono le matrici in quadretti $q\times q$ e si esegue il prodotto quadretto per quadretto, con sei cicli. Se tre quadretti stanno insieme nella cache, $3q^2\le Z$ elementi, i mancati sono al più $\dfrac{3n^3}{qB}$.
 :::
 

@@ -15,7 +15,7 @@ import { pulsante, scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, fila, finestraDi, impila, pallino } from '../punti.js';
 
-export const titolo = 'Intervalli: ripescare dal campione';
+export const titolo = 'Ricampionamento: distribuzione di una statistica';
 export const predefiniti = { valori: [3, 5, 6, 7, 7, 9, 12, 14, 21, 38], statistica: 'mediana', quante: 1000 };
 
 const STATISTICHE = {

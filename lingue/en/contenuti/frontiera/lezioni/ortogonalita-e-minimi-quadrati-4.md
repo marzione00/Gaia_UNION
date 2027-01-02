@@ -51,7 +51,7 @@ Moving the central point the line rises or falls as a whole, and the slope stays
 
 Let $\bar x$ and $\bar y$ be the means of the data, and measure everything from them.
 
-::: legge The regression line
+::: legge Regression line
 The least squares line is $y=\bar y+m(x-\bar x)$, with $m=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$.
 :::
 
@@ -72,7 +72,7 @@ Let $S_{\text{tot}}=\sum(y_i-\bar y)^2$ and $S_{\text{res}}=\sum r_i^2$. The **c
 
 $R^2$ close to $1$ says that the line reproduces the observed values well. It is silent about three things: whether the relation really is a line, whether $x$ is the cause of $y$, whether the prediction holds far from the data.
 
-::: legge How uncertain the slope is
+::: legge Variance of the slope
 If the values $y_i$ have independent errors with the same variance $\sigma^2$, the variance of the slope is $\dfrac{\sigma^2}{\sum(x_i-\bar x)^2}$.
 :::
 

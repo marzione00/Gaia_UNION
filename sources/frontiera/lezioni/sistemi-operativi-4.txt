@@ -52,7 +52,7 @@ La risposta del sistema arriva in `rax`: quanti byte sono stati scritti davvero.
 @ The system's answer arrives in `rax`: how many bytes were really written. A careful program always checks it, because the disk may be full and the channel closed.
 
 # formalismo
-::: definizione Quattro chiamate per far nascere un programma ¦ Four calls to give birth to a program
+::: definizione Chiamate di sistema per i processi ¦ System calls for processes
 - `fork` crea una copia del processo. Al genitore restituisce il numero del figlio, al figlio restituisce $0$: è così che ciascuno sa chi è.
 @ `fork` creates a copy of the process. To the parent it returns the child's number, to the child it returns $0$: this is how each knows who it is.
 - `exec` sostituisce il programma dentro il processo: stessa casa, arredamento nuovo. Se riesce, il programma di prima è finito.
@@ -83,9 +83,9 @@ Fra `fork` ed `exec` la copia può preparare l'ambiente: per esempio aprire un f
 @ **Files.** For the system a file is a row of bytes with a **card**, called an *inode*: owner, permissions, length, dates, and the list of the disk blocks that contain it. The name is missing from the card. The names are in the **directories**, which are special files with rows "name, card number". To find `/home/ada/report.txt` the main directory is read, `home` is looked for in it, that one is read, and so on.
 La scheda contiene pochi indirizzi di blocchi, abbastanza per i file piccoli. Per quelli grandi contiene l'indirizzo di un blocco pieno di indirizzi, e poi di un blocco di blocchi di indirizzi. È la stessa idea delle tabelle di pagine: un albero che cresce soltanto dove serve.
 @ The card contains few block addresses, enough for small files. For large ones it contains the address of a block full of addresses, and then of a block of blocks of addresses. It is the same idea as page tables: a tree that grows only where needed.
-::: legge Sostituire un file senza rischi ¦ Replacing a file without risk
-Per salvare una nuova versione di un file: si scrive il contenuto in un file provvisorio nella stessa cartella; si chiede al sistema di portarlo davvero sul disco, con `fsync`; si **rinomina** il provvisorio con il nome definitivo. Il sistema garantisce che la rinomina avvenga tutta o per niente.
-@ To save a new version of a file: write the content into a temporary file in the same directory; ask the system to take it really to disk, with `fsync`; **rename** the temporary one with the final name. The system guarantees that the renaming happens completely or not at all.
+::: legge Sostituzione atomica di un file ¦ Atomic replacement of a file
+Per salvare una nuova versione di un file: si scrive il contenuto in un file provvisorio nella stessa cartella; si chiede al sistema di portarlo davvero sul disco, con `fsync`; si **rinomina** il provvisorio con il nome definitivo. Il sistema garantisce che la rinomina avvenga tutta o per niente. Un'operazione di questo tipo si dice **atomica**.
+@ To save a new version of a file: write the content into a temporary file in the same directory; ask the system to take it really to disk, with `fsync`; **rename** the temporary one with the final name. The system guarantees that the renaming happens completely or not at all. An operation of this kind is called **atomic**.
 :::
 ::: approfondimento Contenitori ¦ Containers
 Un processo vede il mondo attraverso le chiamate di sistema: l'elenco dei file, dei processi, delle schede di rete. Se il nucleo risponde a quel processo con elenchi **diversi**, il processo crede di trovarsi su un'altra macchina. Su Linux questi elenchi separati si chiamano spazi dei nomi, e insieme ai limiti di memoria e di processore formano un contenitore. Dentro, il primo processo ha il numero $1$, la cartella principale è una cartella qualunque del vero disco, e la rete ha un indirizzo suo. Un contenitore parte in una frazione di secondo, perché è un processo come gli altri. Una **macchina virtuale** va più a fondo: finge un intero computer, su cui si avvia un nucleo suo. Isola di più e pesa di più. La gran parte dei servizi in rete gira oggi in contenitori, spesso dentro macchine virtuali.

@@ -1,5 +1,4 @@
 {
- "Verifica: falsi allarmi ed effetti mancati": "Testing: false alarms and missed effects",
  "effetto, in deviazioni standard": "effect, in standard deviations",
  "falsi allarmi ammessi": "allowed false alarms",
  "Conta un verso solo": "Count one direction only",
@@ -15,5 +14,6 @@
  "effetto presente": "effect present",
  "Se l’effetto c’è, questo esperimento lo dichiara nel {0} dei casi. Se manca, dà comunque un allarme nel {1}.": "If the effect is there, this experiment declares it in {0} of the cases. If it is absent, it still gives an alarm in {1}.",
  "osservazioni": "observations",
- "!potenza": "power"
+ "!potenza": "power",
+ "Errori di prima e seconda specie, potenza": "Type I and type II errors, power"
 }

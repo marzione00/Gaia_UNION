@@ -54,7 +54,7 @@ $$\parte{t}{T\to T+1}:\;O\text{ cells}\qquad\qquad\parte{o}{O\to O+1}:\;T\text{ 
 [o] $O+1$ : one more **operation** is a column, and the roles are swapped
 :::
 
-::: legge The count of reopened files
+::: legge Cost of an extension
 | One adds | one class per type | one function per operation |
 |---|---|---|
 | a type | $1$ new, $0$ reopened | $0$ new, $O$ reopened |

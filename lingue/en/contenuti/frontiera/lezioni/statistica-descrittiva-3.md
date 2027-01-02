@@ -64,7 +64,7 @@ $$\hat f_j=\frac{n_j}{n\,h}\qquad\parte{s}{\frac{12}{40\cdot 10}=0.030}\qquad\pa
 [g] $h=25$ : the column from $75$ to $100$, with nineteen waits; the valley has ended up inside a class
 :::
 
-::: legge How wide the classes
+::: legge Class width
 The rule of Freedman and Diaconis proposes $h=\dfrac{2\,(Q_3-Q_1)}{\sqrt[3]{n}}$. It is a starting point: on data with several humps it tends to give classes that are too wide.
 :::
 

@@ -53,7 +53,7 @@ The two lines always meet, because one has twice the slope of the other. The pos
 
 ## The formalism {#formalismo}
 
-::: legge The limit of Bennett, Bernstein, Brassard and Vazirani
+::: legge Bound of Bennett, Bernstein, Brassard and Vazirani
 A quantum method that decides whether a box on $N$ cases has a solution, erring at most once in three, asks at least $\tfrac{\sqrt N}6$ questions. No algorithm can therefore improve unstructured search by more than a constant factor.
 :::
 

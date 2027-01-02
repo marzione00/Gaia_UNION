@@ -1,5 +1,4 @@
 {
- "Fase: più livelli in uno stato": "Phase: several levels in one state",
  "qubit di controllo": "control qubits",
  "soluzioni fra i casi": "solutions among the cases",
  "Prepara e leggi": "Prepare and read",
@@ -16,5 +15,6 @@
  "tacca sinistra": null,
  "limite-q vera": null,
  "uno": null,
- "zero": null
+ "zero": null,
+ "Stima di fase su una sovrapposizione di stati propri": "Phase estimation on a superposition of eigenstates"
 }

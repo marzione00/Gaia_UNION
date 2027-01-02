@@ -75,7 +75,7 @@ $$\parte{s}{\pi}\Big(\parte{g}{\sigma_{n>1}\big(\gamma_{\text{nome}}}(\parte{f}{
 
 **Il vuoto.** `NULL` significa «valore ignoto». Un confronto con l'ignoto dà un terzo risultato, né vero né falso, e `WHERE` tiene soltanto ciò che è **vero**. Per cercare i vuoti si scrive `IS NULL`. Le funzioni di riassunto, `COUNT(colonna)`, `SUM`, `AVG`, li saltano; `COUNT(*)` conta le righe comunque.
 
-::: legge Tre valori di verità
+::: legge Logica a tre valori
 Con $V$ vero, $F$ falso e $?$ ignoto: $V\land{?}={?}$, $\;F\land{?}=F$, $\;V\lor{?}=V$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. Il risultato è certo soltanto quando sarebbe lo stesso con qualunque valore al posto del vuoto.
 :::
 

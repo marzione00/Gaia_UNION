@@ -67,7 +67,7 @@ $$\begin{aligned}\ket0\ket0&\;\parte{h}{\xrightarrow{\,H^{\otimes n}}}\;\frac1{\
 [f] $f(x)$ : every input carries its own value, with probability $2^{-n}$
 :::
 
-::: legge Computing in parallel is useless by itself
+::: legge Limit of quantum parallelism
 If the two registers are measured right after $U_f$, the result has the same distribution as choosing $x$ at random and computing $f(x)$ once.
 :::
 
@@ -83,7 +83,7 @@ If $f$ is constant it equals $\pm1$, if $f$ is $0$ half the time and $1$ the oth
 
 **Comparing two states.** Another relation that can be read quickly is similarity. A **Fredkin** gate swaps two qubits when the control is at $1$. With the control between two $H$ it becomes a comparison.
 
-::: legge The swap test
+::: legge Swap test
 Two qubits are in $\ket a$ and $\ket b$, a control in $\ket0$. We apply $H$ to the control, the controlled swap, $H$ to the control. The reading of the control gives $0$ with probability
 
 $$P(0)=\frac{1+|\braket ab|^2}2.$$
@@ -101,7 +101,7 @@ With $n$ qubits the final reading gives $n$ bits. A state has $2^n$ amplitudes, 
 
 **Reading everything amounts to choosing at random.** The state is $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$, and the terms are different configurations, because they have different inputs. Born's rule assigns to each $\bigl|\tfrac1{\sqrt{2^n}}\bigr|^2=2^{-n}$. So a pair $(x,f(x))$ comes out with $x$ uniform. $\square$
 
-**The swap test.** After the first $H$ and the controlled swap the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. The second $H$ on the control puts in $\ket0$ the part $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. Its squared length is
+**Swap test.** After the first $H$ and the controlled swap the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. The second $H$ on the control puts in $\ket0$ the part $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. Its squared length is
 
 $$\tfrac14\bigl(1+1+2\operatorname{Re}\braket ab\braket ba\bigr)=\tfrac12\bigl(1+|\braket ab|^2\bigr),$$
 

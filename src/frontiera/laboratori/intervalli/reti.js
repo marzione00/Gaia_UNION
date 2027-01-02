@@ -5,7 +5,7 @@ import { media, reti, tDi, zDi } from '../../statistica.js';
 import { pulsante, scelta, sv } from '../comune.js';
 import { assi, fila, percento } from '../punti.js';
 
-export const titolo = 'Intervalli: cento reti per un numero';
+export const titolo = 'Copertura: cento intervalli per una media';
 export const predefiniti = { n: 10, livello: 0.95, moltiplicatore: 'student', forma: 'campana' };
 
 const LIVELLI = [0.5, 0.68, 0.8, 0.9, 0.95, 0.99];

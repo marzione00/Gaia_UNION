@@ -55,7 +55,7 @@ Two sets have the **same cardinality**, $|A|=|B|$, if there is a bijective funct
 
 For finite sets we recover the number of elements. A set is infinite, in this language, when it has the same cardinality as a proper part of itself: the full hotel that finds room is the very definition of infinite. A reassuring theorem, by Cantor, Bernstein and Schröder, says that from $|A|\le|B|$ and $|B|\le|A|$ follows $|A|=|B|$; finding two injective functions is often easier than finding a bijective one.
 
-::: definizione Countable
+::: definizione Countable set
 A set is **countable** if it is finite or has the cardinality of $\mathbb N$, denoted $\aleph_0$ ("aleph zero"). In practice: if its elements can be put in a line $a_0,a_1,a_2,\dots$ in which each one appears, sooner or later.
 :::
 

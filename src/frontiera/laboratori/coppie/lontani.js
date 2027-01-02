@@ -6,7 +6,7 @@ import { pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento } from '../punti.js';
 
-export const titolo = 'Coppie: due strumenti lontani';
+export const titolo = 'Correlazioni di una coppia di Bell';
 export const predefiniti = { stato: COPPIA, alfa: 0, beta: 60, quante: 1000 };
 const ESITI = ['+ +', '+ −', '− +', '− −'];
 

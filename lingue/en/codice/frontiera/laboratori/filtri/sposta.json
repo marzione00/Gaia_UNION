@@ -1,5 +1,4 @@
 {
- "Filtri: una cifra spostata": "Filters: a shifted digit",
  "campione numero": "sample number",
  "spostata a destra di": "shifted right by",
  "spostata in basso di": "shifted down by",
@@ -19,5 +18,6 @@
  "tre": null,
  "cinque": null,
  "spento": null,
- "{0}, sicurezza {1}": "{0}, {1} sure"
+ "{0}, sicurezza {1}": "{0}, {1} sure",
+ "Strato denso e filtri davanti a uno spostamento": "Dense layer and filters under a shift"
 }

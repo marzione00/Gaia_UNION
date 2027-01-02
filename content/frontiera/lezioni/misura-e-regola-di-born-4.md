@@ -51,7 +51,7 @@ Mancano sempre $01$ e $10$. La macchina produce due qubit d'accordo fra loro, e 
 
 ## Il formalismo {#formalismo}
 
-::: legge Nessuna copia
+::: legge Teorema di non clonazione
 Nessuna porta unitaria $U$ soddisfa $U\ket\psi\ket0=\ket\psi\ket\psi$ per ogni stato $\ket\psi$. Se due stati si possono copiare con la stessa macchina, sono uguali oppure perpendicolari. È il **teorema di non clonazione**.
 :::
 
@@ -73,7 +73,7 @@ Il divieto riguarda gli stati **sconosciuti**. Conviene separare tre situazioni.
 
 **Contare le prove.** Senza copie, una probabilità si conosce soltanto ripetendo preparazione e misura.
 
-::: metodo Quante prove servono
+::: metodo Numero di prove necessario
 1. **Per stimare una probabilità** $p$ con errore tipico $\varepsilon$ servono $n=\tfrac{p(1-p)}{\varepsilon^2}$ prove. Nel dubbio si mette $p=\tfrac12$, il caso peggiore: $n=\tfrac1{4\varepsilon^2}$.
 2. **Per vedere almeno una volta** un esito di probabilità $p$, con rischio $\delta$ di non vederlo, servono $n=\tfrac{\ln\delta}{\ln(1-p)}$ prove.
 3. **Se la risposta si può verificare**, come un divisore di un numero, basta il secondo conto. Altrimenti si vota a maggioranza.

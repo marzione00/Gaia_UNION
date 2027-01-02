@@ -1,84 +1,84 @@
 /** I laboratori di Numerantia, la galassia della matematica. */
 export const MATEMATICA = {
     successioni: {
-        nome: 'Successioni e somme',
+        nome: 'Successioni e serie',
         galassia: 'matematica',
         stazione: 'successioni-e-serie-numeriche',
         testo: 'Stringi una fascia attorno a un limite e trova l’indice da cui nessun termine ne esce più.',
         banco: [
-            ['Termini di una successione', 'successioni-e-serie-numeriche-2'],
-            ['Somme di una serie', 'successioni-e-serie-numeriche-1']
+            ['Convergenza di una successione', 'successioni-e-serie-numeriche-2'],
+            ['Somme parziali di una serie', 'successioni-e-serie-numeriche-1']
         ],
         apri: () => import('../successioni.js')
     },
     funzioni: {
-        nome: 'Funzioni da vicino',
+        nome: 'Funzioni di una variabile',
         galassia: 'matematica',
         stazione: 'limiti-e-continuita',
         testo: 'La stessa curva con sei strumenti: limiti, secanti, derivata, polinomi di Taylor, aree e aree senza fine.',
         banco: [
-            ['Limite', 'limiti-e-continuita-1'],
-            ['Secante e tangente', 'derivate-e-studio-di-funzione-1'],
-            ['Studio con la derivata', 'derivate-e-studio-di-funzione-3'],
+            ['Limite di una funzione', 'limiti-e-continuita-1'],
+            ['Derivata come limite', 'derivate-e-studio-di-funzione-1'],
+            ['Segno della derivata', 'derivate-e-studio-di-funzione-3'],
             ['Polinomi di Taylor', 'formula-di-taylor-1'],
-            ['Area a strisce', 'integrali-propri-e-impropri-1'],
-            ['Area senza fine', 'integrali-propri-e-impropri-4']
+            ['Integrale definito', 'integrali-propri-e-impropri-1'],
+            ['Integrale improprio', 'integrali-propri-e-impropri-4']
         ],
         apri: () => import('../funzioni.js')
     },
     fourier: {
-        nome: 'Armoniche',
+        nome: 'Serie di Fourier',
         galassia: 'matematica',
         stazione: 'serie-di-potenze-e-di-fourier',
         testo: 'Ricostruisci un’onda sommando seni e coseni e guarda quanta energia raccoglie ogni armonica.',
         apri: () => import('../fourier.js')
     },
     pendenze: {
-        nome: 'Campi di pendenze',
+        nome: 'Equazioni differenziali',
         galassia: 'matematica',
         stazione: 'equazioni-differenziali',
         testo: 'Scegli un punto di partenza e segui la soluzione fra le pendenze, poi smorza o spingi un oscillatore.',
         banco: [
             ['Campo di pendenze', 'equazioni-differenziali-1'],
             ['Oscillatore smorzato', 'equazioni-differenziali-3'],
-            ['Oscillatore spinto', 'equazioni-differenziali-4']
+            ['Oscillatore forzato', 'equazioni-differenziali-4']
         ],
         apri: () => import('../pendenze.js')
     },
     livelli: {
-        nome: 'Mappe di livello',
+        nome: 'Funzioni di due variabili',
         galassia: 'matematica',
         stazione: 'funzioni-di-piu-variabili',
         testo: 'Un terreno visto dall’alto: segui il gradiente, scendi in una valle, cerca il punto più alto lungo una strada.',
         banco: [
-            ['Gradiente e profilo', 'funzioni-di-piu-variabili-1'],
-            ['Discesa a passi', 'ottimizzazione-libera-e-vincolata-1'],
-            ['Massimi su un vincolo', 'ottimizzazione-libera-e-vincolata-3']
+            ['Gradiente e curve di livello', 'funzioni-di-piu-variabili-1'],
+            ['Discesa del gradiente', 'ottimizzazione-libera-e-vincolata-1'],
+            ['Estremi vincolati', 'ottimizzazione-libera-e-vincolata-3']
         ],
         apri: () => import('../livelli.js')
     },
     doppi: {
-        nome: 'Volumi e regioni',
+        nome: 'Integrali doppi',
         galassia: 'matematica',
         stazione: 'integrali-multipli',
         testo: 'Riempi un volume di colonne, affettalo in due direzioni e guarda come un cambio di coordinate allarga le celle.',
         banco: [
-            ['Colonne', 'integrali-multipli-1'],
-            ['Fette', 'integrali-multipli-2'],
-            ['Cambio di coordinate', 'integrali-multipli-3']
+            ['Approssimazione con colonne', 'integrali-multipli-1'],
+            ['Integrazione per fette', 'integrali-multipli-2'],
+            ['Cambio di variabili', 'integrali-multipli-3']
         ],
         apri: () => import('../doppi.js')
     },
     campi: {
-        nome: 'Curve e campi',
+        nome: 'Curve, superfici, campi vettoriali',
         galassia: 'matematica',
         stazione: 'curve-superfici-e-campi',
         testo: 'Percorri una curva, misura il lavoro di un campo, cerca vortici e sorgenti, piega un foglio nello spazio.',
         banco: [
-            ['Moto su una curva', 'curve-superfici-e-campi-1'],
-            ['Superfici', 'curve-superfici-e-campi-2'],
-            ['Lavoro', 'curve-superfici-e-campi-3'],
-            ['Vortici e sorgenti', 'curve-superfici-e-campi-4']
+            ['Velocità e curvatura', 'curve-superfici-e-campi-1'],
+            ['Superfici parametriche', 'curve-superfici-e-campi-2'],
+            ['Lavoro di un campo', 'curve-superfici-e-campi-3'],
+            ['Divergenza e rotore', 'curve-superfici-e-campi-4']
         ],
         apri: () => import('../campi.js')
     },
@@ -111,7 +111,7 @@ export const MATEMATICA = {
         apri: () => import('../autovettori.js')
     },
     bayes: {
-        nome: 'Un segnale e la sua causa',
+        nome: 'Teorema di Bayes',
         galassia: 'matematica',
         stazione: 'probabilita-e-teorema-di-bayes',
         testo: 'Mille casi, un segnale imperfetto: guarda quanti di quelli segnalati hanno davvero la causa cercata.',
@@ -125,14 +125,14 @@ export const MATEMATICA = {
         apri: () => import('../leggi.js')
     },
     congiunte: {
-        nome: 'Due variabili insieme',
+        nome: 'Variabili congiunte',
         galassia: 'matematica',
         stazione: 'variabili-congiunte',
         testo: 'Condiziona una tabella di probabilità toccando una riga o una colonna e osserva se qualcosa cambia.',
         apri: () => import('../congiunte.js')
     },
     campioni: {
-        nome: 'Medie di molti',
+        nome: 'Teoremi limite',
         galassia: 'matematica',
         stazione: 'teoremi-limite',
         testo: 'Segui la media di molte estrazioni mentre si assesta e scopri la forma che prendono mille medie.',
@@ -151,55 +151,55 @@ export const MATEMATICA = {
         stazione: 'logica',
         testo: 'Accendi e spegni le lettere di una formula, confronta due frasi, controlla se una conclusione segue dalle premesse.',
         banco: [
-            ['Una formula', 'logica-4'],
-            ['Due formule a confronto', 'logica-3'],
-            ['Premesse e conclusione', 'logica-1']
+            ['Tavola di una formula', 'logica-4'],
+            ['Equivalenza di due formule', 'logica-3'],
+            ['Conseguenza logica', 'logica-1']
         ],
         apri: () => import('../verita.js')
     },
     relazioni: {
-        nome: 'Relazioni',
+        nome: 'Relazioni e funzioni',
         galassia: 'matematica',
         stazione: 'insiemi-e-relazioni',
         testo: 'Caselle da accendere e frecce da seguire: quantificatori, proprietà, classi, funzioni.',
         banco: [
-            ['Per ogni, esiste', 'logica-2'],
-            ['Proprietà', 'insiemi-e-relazioni-2'],
-            ['Funzioni', 'insiemi-e-relazioni-3']
+            ['Quantificatori', 'logica-2'],
+            ['Proprietà di una relazione', 'insiemi-e-relazioni-2'],
+            ['Funzioni iniettive e suriettive', 'insiemi-e-relazioni-3']
         ],
         apri: () => import('../relazioni.js')
     },
     ricorrenze: {
-        nome: 'Un passo dopo l’altro',
+        nome: 'Induzione e ricorrenze',
         galassia: 'matematica',
         stazione: 'induzione-e-ricorrenze',
         testo: 'Somme che crescono a strati e successioni in cui ogni termine nasce dai due che lo precedono.',
         banco: [
-            ['Somme a strati', 'induzione-e-ricorrenze-1'],
-            ['Ricorrenze', 'induzione-e-ricorrenze-3']
+            ['Passo induttivo in figura', 'induzione-e-ricorrenze-1'],
+            ['Ricorrenze lineari', 'induzione-e-ricorrenze-3']
         ],
         apri: () => import('../ricorrenze.js')
     },
     contare: {
-        nome: 'Contare senza elencare',
+        nome: 'Calcolo combinatorio',
         galassia: 'matematica',
         stazione: 'combinatoria',
         testo: 'Il triangolo di Tartaglia come mappa di percorsi, e tre insiemi che si sovrappongono.',
         banco: [
-            ['Percorsi', 'combinatoria-1'],
-            ['Insiemi che si sovrappongono', 'combinatoria-3']
+            ['Triangolo di Tartaglia', 'combinatoria-1'],
+            ['Inclusione ed esclusione', 'combinatoria-3']
         ],
         apri: () => import('../contare.js')
     },
     orologio: {
-        nome: 'Orologi',
+        nome: 'Aritmetica modulare',
         galassia: 'matematica',
         stazione: 'aritmetica-modulare',
         testo: 'Somma e moltiplica su un quadrante, segui le potenze di un numero, riempi un rettangolo di quadrati.',
         banco: [
-            ['Una mossa ripetuta', 'aritmetica-modulare-1'],
-            ['Euclide con i quadrati', 'aritmetica-modulare-2'],
-            ['Potenze', 'aritmetica-modulare-3']
+            ['Somme e prodotti modulari', 'aritmetica-modulare-1'],
+            ['Algoritmo di Euclide', 'aritmetica-modulare-2'],
+            ['Potenze modulari', 'aritmetica-modulare-3']
         ],
         apri: () => import('../orologio.js')
     },
@@ -209,8 +209,8 @@ export const MATEMATICA = {
         stazione: 'gruppi-anelli-e-campi-finiti',
         testo: 'Gira e ribalta un poligono, leggi la tabella di una struttura, raccogli gli elementi in classi.',
         banco: [
-            ['Simmetrie', 'gruppi-anelli-e-campi-finiti-1'],
-            ['Tabella', 'gruppi-anelli-e-campi-finiti-2']
+            ['Simmetrie di un poligono', 'gruppi-anelli-e-campi-finiti-1'],
+            ['Tabella di un gruppo', 'gruppi-anelli-e-campi-finiti-2']
         ],
         apri: () => import('../gruppi.js')
     },
@@ -220,11 +220,11 @@ export const MATEMATICA = {
         stazione: 'grafi-e-alberi',
         testo: 'Cinque algoritmi sullo stesso disegno, un passo alla volta: visite, cammini, alberi, colori, percorsi.',
         banco: [
-            ['Senza staccare la matita', 'grafi-e-alberi-1'],
+            ['Cammino euleriano', 'grafi-e-alberi-1'],
             ['Albero di costo minimo', 'grafi-e-alberi-2'],
-            ['Visite', 'grafi-e-alberi-3', 'visita'],
-            ['Colori', 'grafi-e-alberi-3', 'colori'],
-            ['Cammino più breve', 'grafi-e-alberi-4']
+            ['Visite di un grafo', 'grafi-e-alberi-3', 'visita'],
+            ['Colorazione dei nodi', 'grafi-e-alberi-3', 'colori'],
+            ['Cammini minimi', 'grafi-e-alberi-4']
         ],
         apri: () => import('../grafi.js')
     }

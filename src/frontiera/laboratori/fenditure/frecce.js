@@ -6,7 +6,7 @@ import { freccia, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Strade: una freccia per ogni strada';
+export const titolo = 'Somma delle ampiezze lungo più cammini';
 export const predefiniti = { strade: 2, fase: 60 };
 const O = [128, 176],
     R = 104;

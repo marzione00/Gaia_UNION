@@ -49,7 +49,7 @@ Five halvings are needed, because $18/2^5\approx0.56$, whatever the capacity. Th
 
 ## The formalism {#formalismo}
 
-::: legge Increase slowly, halve
+::: legge Additive increase, multiplicative decrease
 Let $w$ be the sender's window, in packets. At every round trip without losses $w\leftarrow w+1$. At every loss $w\leftarrow\tfrac w2$. The rate is $\tfrac wR$ packets per second, where $R$ is the round-trip time.
 :::
 
@@ -66,7 +66,7 @@ $$\parte{t}{(x,y)\to(x{+}1,\,y{+}1)}\qquad\parte{c}{x+y=30}\;\Rightarrow\;\parte
 [q] $(15,15)$ : where the two transfers end up meeting the limit
 :::
 
-::: legge Rate and losses
+::: legge Mean rate and losses
 If a fraction $p$ of the packets is lost, with $p$ small, the mean steady rate is about $\dfrac1R\sqrt{\dfrac3{2p}}$ packets per second.
 :::
 

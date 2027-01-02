@@ -130,7 +130,7 @@ export function crea(
         esempi = true
     } = {}
 ) {
-    const L = cornice(radice, 'Autovettori: la direzione che resta', 'lab-autovettori');
+    const L = cornice(radice, 'Autovettori: ricerca nel piano', 'lab-autovettori');
     let scia = [],
         A = matrice.map(r => r.slice()),
         t = angolo * gradi,

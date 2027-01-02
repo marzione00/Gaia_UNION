@@ -54,7 +54,7 @@ Con quattro quadri: la più vecchia $10$, la meno usata di recente $8$, chi vede
 # formalismo
 Quando un processo tocca una pagina assente il sistema: cerca un quadro libero; se manca, sceglie una pagina da far uscire e, se è stata modificata, la scrive sul disco; carica la pagina richiesta; aggiorna le tabelle; fa ripetere l'istruzione che si era fermata. Nel frattempo il processore lavora per altri.
 @ When a process touches an absent page the system: looks for a free frame; if there is none, chooses a page to send out and, if it has been modified, writes it to disk; loads the requested page; updates the tables; has the instruction that had stopped repeated. In the meantime the processor works for others.
-::: definizione Quattro regole di uscita ¦ Four rules for leaving
+::: definizione Regole di sostituzione ¦ Replacement policies
 - **La più vecchia** (FIFO): esce chi è entrato da più tempo.
 @ **The oldest** (FIFO): whoever entered longest ago leaves.
 - **La meno usata di recente** (LRU): esce chi è stato richiesto più indietro nel tempo.
@@ -79,7 +79,7 @@ $$\parte{l}{\text{⟦lancetta¦hand⟧}}:\;\parte{p}{3}\to\parte{p}{7}\to\parte{
 [p] $3,7,9,4,6$ : se al giro seguente la $3$ è ancora senza segno, toccherà a lei
 @ if at the next round $3$ is still without a mark, its turn will come
 :::
-::: legge Quanto pesa una mancata ¦ How much a fault weighs
+::: legge Tempo effettivo di accesso ¦ Effective access time
 Se la memoria risponde in $t$, una pagina dal disco costa $D$ e una frazione $p$ degli accessi manca, il tempo medio è $t+p\,D$. Con $t=100$ ns e $D=100\,000$ ns, per restare entro il $10\%$ serve $p\le10^{-4}$: una mancata ogni diecimila accessi.
 @ If memory answers in $t$, a page from disk costs $D$ and a fraction $p$ of the accesses misses, the mean time is $t+p\,D$. With $t=100$ ns and $D=100\,000$ ns, to stay within $10\%$ $p\le10^{-4}$ is needed: one fault every ten thousand accesses.
 :::

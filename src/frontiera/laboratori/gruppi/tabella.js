@@ -4,7 +4,7 @@ import { assiomi, generato, inversoIn, laterali, potenze, struttura } from '../.
 import { casella, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'La tabella di una struttura';
+export const titolo = 'Tabella di una struttura: sottogruppi e classi';
 /** I nomi delle strutture sono quelli di `struttura()` in discreta/gruppi.js. */
 export const predefiniti = { struttura: 'Z6+', scelto: 2, classi: false };
 

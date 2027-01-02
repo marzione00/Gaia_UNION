@@ -74,13 +74,13 @@ $$\parte{a}{A}\cap\big(\parte{b}{B}\cup\parte{c}{C}\big)=(A\cap B)\cup(A\cap C)$
 [c] $C$ : il cerchio in basso: terza cifra. L'uguaglianza dice che i due membri coprono le zone $110$, $101$ e $111$
 :::
 
-::: legge Regole di calcolo
+::: legge Algebra degli insiemi
 Unione e intersezione si comportano come $\lor$ e $\land$: sono commutative e associative, ciascuna si distribuisce sull'altra, e valgono le leggi di De Morgan, $(A\cup B)^c=A^c\cap B^c$ e $(A\cap B)^c=A^c\cup B^c$.
 :::
 
 Da insiemi dati se ne costruiscono di più grandi in due modi. L'**insieme delle parti** $\mathcal P(A)$ raccoglie tutti i sottoinsiemi di $A$: per $A=\{1,2\}$ è $\{\varnothing,\{1\},\{2\},\{1,2\}\}$. Il **prodotto cartesiano** $A\times B$ raccoglie tutte le coppie ordinate $(a,b)$ con $a\in A$ e $b\in B$. In una coppia l'ordine conta: $(1,2)\neq(2,1)$, mentre $\{1,2\}=\{2,1\}$. Il piano cartesiano è $\mathbb R\times\mathbb R$, e da qui viene il nome.
 
-::: legge Quanti elementi
+::: legge Cardinalità degli insiemi finiti
 Se $A$ ha $m$ elementi e $B$ ne ha $n$, allora $|A\times B|=m\cdot n$ e $|\mathcal P(A)|=2^m$. Se $A$ e $B$ sono **disgiunti**, cioè $A\cap B=\varnothing$, vale $|A\cup B|=m+n$.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Un volume fatto di colonne": "A volume made of columns",
  "fianco buio": null,
  "fianco": null,
  "colonne per lato": "columns per side",
@@ -12,5 +11,6 @@
  "volume esatto": "exact volume",
  "La griglia {0} × {1} dà {2}: dista dal volume esatto meno di mezzo centesimo della sua misura.": "The {0} × {1} grid gives {2}: it differs from the exact volume by less than half a hundredth of its size.",
  "La griglia {0} × {1} dà {2}, il volume esatto è {3}.": "The {0} × {1} grid gives {2}, the exact volume is {3}.",
- "La griglia {0} × {1} dà {2}, esattamente il volume.": "The {0} × {1} grid gives {2}, exactly the volume."
+ "La griglia {0} × {1} dà {2}, esattamente il volume.": "The {0} × {1} grid gives {2}, exactly the volume.",
+ "Integrale doppio: approssimazione con colonne": "Double integral: approximation by columns"
 }

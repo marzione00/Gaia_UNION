@@ -62,7 +62,7 @@ $$s_i=\frac{\parte{b}{b_i}-\parte{a}{a_i}}{\max(a_i,b_i)}$$
 
 $s_i$ lies between $-1$ and $1$. Near $1$ the point is well placed, near $0$ it is on a border, below zero it would be better elsewhere. We choose the $k$ with the highest mean silhouette. With a single group the silhouette does not exist, so this method always advises at least two groups.
 
-::: definizione The gap from chance
+::: definizione Gap statistic
 We scatter many clouds of $n$ uniform points in the same rectangle as the data, and for each we calculate the best inertia. The gap is
 
 $$G_k=\overline{\ln W_k^{\,\text{chance}}}-\ln W_k.$$

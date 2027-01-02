@@ -51,7 +51,7 @@ Ogni istruzione cambia un registro o due, e lascia tutti gli altri come stavano.
 
 Usiamo i processori della famiglia **x86-64**, quelli di quasi tutti i portatili e dei server, e la notazione detta Intel. I telefoni usano la famiglia ARM: altri nomi, stesse idee.
 
-::: definizione Lo stato della macchina
+::: definizione Stato della macchina
 Lo stato è formato da sedici **registri** di $64$ bit, chiamati `rax`, `rbx`, `rcx`, `rdx`, `rsi`, `rdi`, `rbp`, `rsp` e da `r8` a `r15`; dal registro `rip`, che contiene l'indirizzo della prossima istruzione; da alcuni bit detti **segnalatori**; e dalla **memoria**, una fila di byte numerati. Un'**istruzione** è una funzione che trasforma uno stato in un altro.
 :::
 

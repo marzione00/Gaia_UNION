@@ -1,5 +1,4 @@
 {
- "Ricerca: ribaltarsi attorno alla media": "Search: flipping about the mean",
  "Mezzi passi": "Half steps",
  "passi completi": "complete steps",
  "media delle ampiezze": "average of the amplitudes",
@@ -16,5 +15,6 @@
  "tacca destra nome-due": null,
  "tacca sinistra": null,
  "uno": null,
- "zero": null
+ "zero": null,
+ "Algoritmo di Grover: inversione rispetto alla media": "Grover’s algorithm: inversion about the mean"
 }

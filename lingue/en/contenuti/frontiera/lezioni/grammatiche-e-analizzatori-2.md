@@ -53,7 +53,7 @@ A grammar is **ambiguous** if at least one word of its language has two differen
 
 Counting trees is more practical if we fix an order. A derivation is **leftmost** if at every step it expands the leftmost variable.
 
-::: legge One tree, one leftmost derivation
+::: legge Trees and leftmost derivations
 The parse trees of a word and its leftmost derivations correspond one to one. So a grammar is ambiguous if and only if a word has two leftmost derivations.
 :::
 
@@ -71,7 +71,7 @@ To remove the ambiguity of expressions we first decide what we want. Two reading
 - **precedence**: the product binds tighter than the sum, so it lies lower in the tree;
 - **associativity**: among operations of the same strength we group from the left.
 
-::: metodo Rules in layers
+::: metodo Layering of the rules
 1. One variable for every level of strength: $E$ for sums, $T$ for products, $F$ for indivisible pieces.
 2. Every level is built with pieces of the stronger level: $E\to E+T\mid E-T\mid T$, $T\to T\cdot F\mid F$.
 3. The variable that calls itself lies **to the left** of the operation, and so we group from the left. It would go on the right for powers.
@@ -86,9 +86,9 @@ In $1960$ the report on ALGOL allowed one to write: if it rains, if it is cold, 
 
 ## The proofs {#dimostrazione}
 
-**One tree, one leftmost derivation.** Given a tree, the leftmost derivation is forced: the variable to expand is fixed, and the rule to use is read below it. Conversely a leftmost derivation builds a tree, adding at every step the children to the expanded variable. Two different trees differ for the first time, in reading order, below a certain variable: there the two derivations use different rules, so they are different. $\square$
+**Trees and leftmost derivations.** Given a tree, the leftmost derivation is forced: the variable to expand is fixed, and the rule to use is read below it. Conversely a leftmost derivation builds a tree, adding at every step the children to the expanded variable. Two different trees differ for the first time, in reading order, below a certain variable: there the two derivations use different rules, so they are different. $\square$
 
-::: legge The rules in layers have a single tree
+::: legge Uniqueness of the derivation tree
 The grammar $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ gives every word at most one tree.
 :::
 

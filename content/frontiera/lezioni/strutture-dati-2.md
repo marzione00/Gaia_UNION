@@ -67,7 +67,7 @@ $$\parte{l}{C_{\text{liste}}\approx1+\frac{\alpha}{2}}\qquad\parte{v}{C_{\text{v
 [v] $\tfrac1{1-\alpha}$ : con i vicini, vicino al pieno il costo esplode: a $\alpha=0{,}9$ vale $5{,}5$
 :::
 
-::: legge Costo costante, in media
+::: legge Costo medio delle operazioni
 Se $h$ sparge le chiavi come se fossero estratte a caso e si tiene $\alpha$ sotto una soglia fissa, trovare, inserire e togliere costano in media un numero di confronti che **non dipende da $n$**.
 :::
 

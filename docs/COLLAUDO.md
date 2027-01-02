@@ -28,11 +28,11 @@ Chiedono Python 3 e Playwright (`python3 -m pip install playwright`, poi `python
 | `inglese` | L'edizione inglese: viste, avvisi, cambio di lingua |
 | `console` | Una prova scritta, svolta, consegnata e corretta; il risultato in PDF |
 | `atlas` | La mappa della galassia, la ricerca, le schede, il tocco, ciò che resta dopo una ricarica |
-| `frontiera` | Galassie, laboratori e tutte le lezioni, nelle due lingue |
+| `frontiera` | Galassie, laboratori, rimandi alle altre opere e tutte le lezioni, nelle due lingue |
 
 Le attese si scrivono con `attendi()` di `tools/collaudo/comune.py`: `wait_for_function` di Playwright valuta testo dentro la pagina, e la politica di sicurezza lo ferma.
 
-A parte, `tools/collaudo/webkit.py` prova il motore di Safari con WebKitGTK e `tools/collaudo/libro.py` apre tutti i capitoli.
+A parte, `tools/artes/apri.py` apre ogni indirizzo dei rimandi alle Artes, `tools/collaudo/webkit.py` prova il motore di Safari con WebKitGTK e `tools/collaudo/libro.py` apre tutti i capitoli.
 
 ## Il confronto fra due versioni
 
@@ -45,26 +45,24 @@ Quando si riordina il codice, il sito deve restare com'era. `npm run confronta -
 - L'accessibilità è controllata punto per punto (nomi dei comandi, contrasto, tastiera); una certificazione formale manca.
 - Testi e quesiti aspettano una rilettura umana completa.
 
-## Risultati della 3.20.0
+## Risultati della 3.22.0
 
-Eseguiti fra il 28 e il 29 dicembre 2026 con Node.js 22, prima della richiesta di unione.
+Eseguiti il 29 dicembre 2026 con Node.js 22, prima della richiesta di unione.
 
 | Controllo | Risultato |
 |---|---:|
-| `npm run lint` | 936 moduli collegati bene, ogni file nominato esiste |
-| `npm test` | 1409 test |
-| `npm run check` | 6130 controlli, nessun errore |
+| `npm run lint` | 955 moduli collegati bene, ogni file nominato esiste |
+| `npm test` | 1435 test |
+| `npm run check` | 6168 controlli, nessun errore |
 | `npm run test:applicazione` | 283 controlli |
-| `npm run test:http` | 6996 indirizzi su 10338 file |
+| `npm run test:http` | 7026 indirizzi su 10368 file |
 | `npm run collaudo`, leggera | 87 verifiche |
 | … ingresso | 94 verifiche |
 | … coerenza | 44 verifiche |
 | … inglese | 48 verifiche |
 | … console | 122 verifiche |
 | … atlas | 24 verifiche |
-| … frontiera, parti `sito` e `ammasso` | 48 verifiche |
-| … frontiera, parte `lezioni`, tutte le 380 lezioni nelle due lingue | 1157 verifiche |
-| … frontiera, parte `giri`, tutti i laboratori, nella prova di GitHub | passata |
+| … frontiera, parti `sito` e `ammasso` | 50 verifiche |
+| … frontiera, parte `lezioni`, tutte le 392 lezioni nelle due lingue | 1193 verifiche |
+| … frontiera, parte `giri`, tutti gli 88 laboratori | 3926 verifiche |
 | `python3 tools/collaudo/webkit.py` | 13 verifiche |
-
-Il libro e il codice dei laboratori sono quelli della 3.19.0, già provati per intero.

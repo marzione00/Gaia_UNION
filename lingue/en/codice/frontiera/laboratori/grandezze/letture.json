@@ -1,5 +1,4 @@
 {
- "Grandezze: due valori, una media": "Quantities: two values, one mean",
  "direzione dello stato": "direction of the state",
  "asse dello strumento": "axis of the instrument",
  "copie misurate": "measured copies",
@@ -18,5 +17,6 @@
  "Escono soltanto due numeri. La media descrive il mucchio, e nessuna lettura la mostra.": "Only two numbers come out. The mean describes the pile, and no reading shows it.",
  "uno": null,
  "zero": null,
- "!media": "mean"
+ "!media": "mean",
+ "Osservabile di un qubit: letture e valore medio": "Observable of a qubit: readings and mean value"
 }

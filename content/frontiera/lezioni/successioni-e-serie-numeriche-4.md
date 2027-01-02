@@ -49,7 +49,7 @@ Ogni divisione per dieci costa circa ventidue termini, sempre gli stessi: $\tfra
 
 ## Il formalismo {#formalismo}
 
-::: legge Tre somme da avere sotto mano
+::: legge Somme notevoli
 $1+2+\dots+n=\dfrac{n(n+1)}2$; $\quad1+q+\dots+q^{n-1}=\dfrac{1-q^n}{1-q}$; $\quad1+\tfrac12+\dots+\tfrac1n\approx\ln n+0{,}577$.
 :::
 

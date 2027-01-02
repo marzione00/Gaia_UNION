@@ -51,13 +51,13 @@ $D$ è diversa da ogni riga, eppure l'elenco conteneva **tutti** i programmi. L'
 
 ## Il formalismo {#formalismo}
 
-::: definizione Il problema dell'arresto
+::: definizione Problema dell'arresto
 Dati un programma $P$ e un ingresso $x$, dire se $P$ si ferma su $x$. Come linguaggio: $H=\{\langle P,x\rangle: P\text{ si ferma su }x\}$.
 :::
 
 «Programma» vuol dire [macchina di Turing](unit:macchine-di-turing-1), oppure un testo in un linguaggio di programmazione con memoria senza limite: è lo stesso.
 
-::: legge Il giudice è impossibile (Turing, 1936)
+::: legge Indecidibilità dell'arresto (Turing, 1936)
 Nessun programma decide $H$: ogni presunto giudice, su almeno un caso, sbaglia oppure non risponde.
 :::
 

@@ -3,7 +3,7 @@ import { conflitti, leggiStoria, simula } from '../../sistemi.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Transazioni che si incrociano';
+export const titolo = 'Transazioni: serializzabilità';
 export const predefiniti = {
     storia: 'r1(x) r2(x) w1(x) w2(x)',
     dati: { x: 100 },

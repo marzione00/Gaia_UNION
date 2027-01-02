@@ -70,7 +70,7 @@ $$\text{qubit }k:\quad\parte{h}{H}\ \text{poi}\ \ \parte{p}{P\bigl(\tfrac\pi2\bi
 [s] $\mathrm{SWAP}$ : $\lfloor n/2\rfloor$ scambi: rimettono i qubit nell'ordine giusto
 :::
 
-::: legge Quanto costa la trasformata
+::: legge Costo della trasformata
 Su $n$ qubit bastano $n$ porte $H$, $\tfrac{n(n-1)}2$ rotazioni controllate e $\lfloor\tfrac n2\rfloor$ scambi. In tutto $\tfrac{n(n+1)}2$ porte, senza contare gli scambi.
 :::
 
@@ -78,7 +78,7 @@ La trasformata inversa è lo stesso circuito letto da destra a sinistra, con gli
 
 **Tagliare le rotazioni piccole.** A distanza $d$ l'angolo è $\tfrac\pi{2^d}$: per $d=20$ sono tre milionesimi di radiante, molto meno dell'errore con cui una macchina esegue qualunque porta. Tenendo soltanto le distanze minori di $c$ restano circa $nc$ porte. L'errore complessivo si controlla: togliere una porta $P(\varphi)$ sposta lo stato al più di $\varphi$, e gli spostamenti al più si sommano.
 
-::: legge La trasformata approssimata
+::: legge Trasformata approssimata
 Tenendo le rotazioni a distanza minore di $c$, lo stato finale dista da quello esatto al più $\tfrac{2\pi n}{2^c}$. Per un errore fissato $\varepsilon$ basta $c\approx\log_2\tfrac{2\pi n}\varepsilon$, e le porte sono dell'ordine di $n\log n$ invece di $n^2$.
 :::
 

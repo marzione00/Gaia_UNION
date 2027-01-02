@@ -61,7 +61,7 @@ $$\parte{v}{\text{vietata}}\qquad\quad\parte{s}{\text{stallo}}\qquad\quad\parte{
 [b] ⟶ : una strada che **aggira** la zona arriva in fondo
 :::
 
-::: legge Quattro condizioni e un rimedio
+::: legge Condizioni necessarie per lo stallo
 Uno stallo richiede quattro cose insieme: risorse che si usano uno alla volta; qualcuno che ne tiene una **mentre** ne aspetta un'altra; nessun modo di strapparla; un **giro chiuso** di attese. Ne basta una in meno, e lo stallo è impossibile.
 
 Il rimedio più usato toglie la quarta: si numerano le serrature, e tutti le prendono in **ordine crescente**.

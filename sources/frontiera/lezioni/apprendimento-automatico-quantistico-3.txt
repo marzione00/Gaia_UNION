@@ -1,0 +1,277 @@
+unit: apprendimento-automatico-quantistico-3
+titolo: Ricarica dei dati e serie di Fourier ¦ Data re-uploading and Fourier series
+sottotitolo: Quali funzioni sa rappresentare un circuito con parametri: le frequenze vengono dalla codifica, i pesi dall'addestramento ¦ Which functions a circuit with parameters can represent: the frequencies come from the encoding, the weights from training
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Funzioni rappresentabili da un circuito ¦ Functions representable by a circuit
+Un circuito riceve un numero $x$, contiene alcuni angoli da regolare e restituisce la media di $Z$. Si vuole che riproduca una curva assegnata, come farebbe una rete di neuroni. Si aggiungono angoli, si allunga l'addestramento, e l'errore si ferma sempre allo stesso valore. Che cosa manca al circuito, se i parametri abbondano?
+@ A circuit receives a number $x$, contains some angles to be tuned and returns the mean of $Z$. One wants it to reproduce a given curve, as a neural network would do. Angles are added, training is lengthened, and the error always stops at the same value. What is the circuit missing, if there are plenty of parameters?
+:::
+Mancano le frequenze. Un circuito in cui il dato entra **una** volta produce una sola onda, qualunque sia il resto. Se il dato entra $L$ volte, la risposta è una [serie di Fourier](unit:serie-di-potenze-e-di-fourier-3) troncata alla frequenza $L$. Il risultato, del $2021$, ha trasformato una domanda vaga sulla «potenza» di questi modelli in una domanda precisa sulle onde.
+@ It is missing the frequencies. A circuit into which the datum enters **once** produces a single wave, whatever the rest. If the datum enters $L$ times, the response is a [Fourier series](unit:serie-di-potenze-e-di-fourier-3) truncated at frequency $L$. The result, from $2021$, turned a vague question about the "power" of these models into a precise question about waves.
+
+# idea
+::: idea Organo con poche canne ¦ An organ with few pipes
+Un organo ha tre canne, e ciascuna suona una nota sola. L'organista può decidere il volume di ogni canna, e in anni di studio impara a farlo benissimo. Se il brano chiede una nota più acuta della terza canna, nessuno studio la farà uscire: occorre aggiungere una canna. Il costruttore decide **quali note** esistono, l'organista **quanto** suonano.
+@ An organ has three pipes, and each plays a single note. The organist can decide the volume of every pipe, and in years of study learns to do so very well. If the piece asks for a note higher than that of the third pipe, no amount of study will bring it out: a pipe must be added. The builder decides **which notes** exist, the organist **how loud** they are.
+:::
+Le canne sono le frequenze, fissate dalle porte che caricano il dato. I volumi sono i coefficienti, regolati dagli angoli con l'addestramento.
+@ The pipes are the frequencies, fixed by the gates that load the datum. The volumes are the coefficients, tuned by the angles through training.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- L'organista regola ogni canna per conto suo. In un circuito gli stessi angoli agiscono su tutti i coefficienti insieme, e alcune combinazioni restano fuori portata.
+@ The organist sets each pipe independently. In a circuit the same angles act on all the coefficients together, and some combinations stay out of reach.
+- Il suono si ascolta direttamente. Il valore del circuito è una media, e una curva precisa costa molte esecuzioni per ogni punto.
+@ Sound is heard directly. The value of the circuit is a mean, and a precise curve costs many runs per point.
+
+# esperimento
+Nel laboratorio un qubit riceve il dato $x$ una o più volte, con due giri regolabili fra una volta e l'altra, e viene addestrato a imitare una curva. Sotto, le colonne confrontano il peso di ogni frequenza nella curva voluta e in quella del circuito.
+@ In the laboratory a qubit receives the datum $x$ one or more times, with two adjustable turns between one time and the next, and is trained to imitate a curve. Below, the columns compare the weight of every frequency in the wanted curve and in that of the circuit.
+::: previsione Addestramento prolungato ¦ Prolonged training
+La curva voluta contiene le frequenze $1$ e $2$. Il circuito riceve il dato una volta sola, e dopo $300$ giri di addestramento l'errore tipico è $0{,}283$. Quanto vale dopo $3000$?
+@ The wanted curve contains the frequencies $1$ and $2$. The circuit receives the datum only once, and after $300$ rounds of training the typical error is $0.283$. What is it after $3000$?
+( ) Circa $0{,}03$, dieci volte meno.
+@ About $0.03$, ten times less.
+( ) Circa $0{,}09$.
+@ About $0.09$.
+(x) $0{,}283$.
+@ $0.283$.
+( ) Aumenta: il circuito si addestra troppo.
+@ It increases: the circuit is overtrained.
+>>> esito
+Resta $0{,}283$. La frequenza $2$ ha ampiezza $0{,}4$, il circuito non può produrla, e un'onda ignorata di ampiezza $0{,}4$ lascia un errore quadratico medio di radice $\tfrac{0{,}4}{\sqrt2}\approx0{,}283$. Con una ricarica in più l'errore scende a zero.
+@ It stays $0.283$. Frequency $2$ has amplitude $0.4$, the circuit cannot produce it, and an ignored wave of amplitude $0.4$ leaves a root mean square error of $\tfrac{0.4}{\sqrt2}\approx0.283$. With one more upload the error falls to zero.
+:::
+::: laboratorio codifiche
+{"vista":"serie","bersaglio":"doppia","strati":1,"giri":300,"scelte":[{"nome":"⟦frequenze 1 e 2¦frequencies 1 and 2⟧","bersaglio":"doppia"},{"nome":"⟦gradino¦step⟧","bersaglio":"gradino"},{"nome":"⟦frequenze 1 e 3¦frequencies 1 and 3⟧","bersaglio":"tripla"}]}
+---
+Aggiungi una ricarica e guarda le colonne. Poi scegli il gradino: di quante ricariche avrebbe bisogno per un errore sotto $0{,}05$? Torna indietro nei giri di addestramento e osserva quali frequenze si formano per prime.
+@ Add an upload and look at the columns. Then choose the step: how many uploads would it need for an error below $0.05$? Go back in the training rounds and observe which frequencies form first.
+:::
+Il gradino contiene tutte le frequenze dispari, sempre più deboli: ogni ricarica dispari ne aggiunge una, e il guadagno rallenta. È il comportamento già visto con le [serie di Fourier di funzioni con salti](unit:serie-di-potenze-e-di-fourier-3).
+@ The step contains all the odd frequencies, weaker and weaker: every odd upload adds one, and the gain slows down. It is the behaviour already seen with the [Fourier series of functions with jumps](unit:serie-di-potenze-e-di-fourier-3).
+
+# formalismo
+::: definizione Circuito con ricarica dei dati ¦ Circuit with data re-uploading
+Un **circuito con ricarica dei dati** alterna $L$ volte una porta $S(x)=e^{-ixG}$, che carica il dato, e una porta $W(\theta_l)$, che contiene i parametri. Il modello è la media di una grandezza $M$:
+@ A **circuit with data re-uploading** alternates $L$ times a gate $S(x)=e^{-ixG}$, which loads the datum, and a gate $W(\theta_l)$, which contains the parameters. The model is the mean of a quantity $M$:
+= $$f_\theta(x)=\bra{0}U^\dagger(x)\,M\,U(x)\ket{0},\qquad U(x)=W(\theta_L)\,S(x)\cdots W(\theta_1)\,S(x)\,W(\theta_0).$$
+:::
+::: legge Spettro di un circuito con ricarica ¦ Spectrum of a circuit with re-uploading
+Se $S(x)=R_x(x)$ su un qubit e il dato entra $L$ volte, per qualunque scelta dei parametri
+@ If $S(x)=R_x(x)$ on one qubit and the datum enters $L$ times, for any choice of the parameters
+= $$f_\theta(x)=a_0+\sum_{k=1}^{L}\bigl(a_k\cos kx+b_k\sin kx\bigr).$$
+Le frequenze dipendono soltanto dalle porte che caricano il dato, i coefficienti da tutto il resto.
+@ The frequencies depend only on the gates that load the datum, the coefficients on everything else.
+:::
+::: lettura Ricariche alternate a giri regolabili ¦ Uploads alternating with adjustable turns
+{{fig:ricarichealternate}}
+---
+$$f_\theta(x)=a_0+\sum_{\parte{s}{k=1}}^{\parte{s}{L}}\bigl(\parte{w}{a_k}\cos\parte{s}{k}x+\parte{w}{b_k}\sin\parte{s}{k}x\bigr)$$
+[s] $k=1,\dots,L$ : una frequenza nuova per ogni ricarica: decide quali onde esistono
+@ a new frequency for every upload: it decides which waves exist
+[w] $a_k,\ b_k$ : i coefficienti, che l'addestramento modifica attraverso i giri $W$
+@ the coefficients, which training changes through the turns $W$
+:::
+**Quanto è completa la famiglia.** Con giri qualunque fra una ricarica e l'altra, un solo qubit realizza **ogni** serie reale di grado $L$ che resti fra $-1$ e $1$. È un teorema dell'elaborazione quantistica dei segnali, e chiude la questione per una variabile: il circuito equivale a scegliere $2L+1$ coefficienti.
+@ **How complete the family is.** With arbitrary turns between one upload and the next, a single qubit realises **every** real series of degree $L$ that stays between $-1$ and $1$. It is a theorem of quantum signal processing, and it closes the question for one variable: the circuit is equivalent to choosing $2L+1$ coefficients.
+::: legge Errore minimo per frequenze mancanti ¦ Minimum error due to missing frequencies
+Sia $g(x)=a_0+\sum_kA_k\cos(kx+\delta_k)$ la funzione voluta. Un circuito con $L$ ricariche ha uno scarto quadratico medio almeno pari a
+@ Let $g(x)=a_0+\sum_kA_k\cos(kx+\delta_k)$ be the wanted function. A circuit with $L$ uploads has a root mean square error of at least
+= $$\sqrt{\tfrac12\sum_{k>L}A_k^2}.$$
+:::
+**Aumentare le frequenze senza aggiungere strati.** Se le ricariche usano scale diverse, $S_l(x)=R_x(w_lx)$, le frequenze possibili sono le somme $\sum_ls_lw_l$ con $s_l\in\{-1,0,1\}$. Con $w_l=1,3,9,\dots$ si arriva a $\tfrac{3^L-1}2$: quattro ricariche danno quaranta frequenze. I parametri però restano pochi, e la maggior parte delle combinazioni di coefficienti diventa irraggiungibile.
+@ **Increasing the frequencies without adding layers.** If the uploads use different scales, $S_l(x)=R_x(w_lx)$, the possible frequencies are the sums $\sum_ls_lw_l$ with $s_l\in\{-1,0,1\}$. With $w_l=1,3,9,\dots$ one reaches $\tfrac{3^L-1}2$: four uploads give forty frequencies. The parameters stay few, however, and most combinations of coefficients become unreachable.
+**Quante ricariche.** È la stessa scelta del grado in una [regressione polinomiale](unit:impostazione-e-validazione-2). Poche frequenze lasciano un errore sistematico. Troppe permettono oscillazioni fra un dato e l'altro. Con $m$ punti equidistanti si distinguono soltanto le frequenze sotto $\tfrac m2$, per il [teorema del campionamento](unit:serie-di-potenze-e-di-fourier-4).
+@ **How many uploads.** It is the same choice as the degree in a [polynomial regression](unit:impostazione-e-validazione-2). Few frequencies leave a systematic error. Too many allow oscillations between one datum and the next. With $m$ equally spaced points only the frequencies below $\tfrac m2$ can be told apart, by the [sampling theorem](unit:serie-di-potenze-e-di-fourier-4).
+::: approfondimento Surrogati ordinari di un modello quantistico ¦ Ordinary surrogates of a quantum model
+Una volta addestrato, un circuito con $L$ ricariche è una serie con $2L+1$ coefficienti. Bastano $2L+1$ misure per ricavarli, e da quel momento ogni previsione si calcola con seni e coseni, senza macchina quantistica. Nel $2023$ Franz Schreiber, Jens Eisert e Johannes Jakob Meyer hanno chiamato questa copia un **surrogato**, e hanno mostrato che si ottiene in modo efficiente per molti modelli in uso. Con molte variabili le frequenze diventano $(2L+1)^d$ e il conto si complica: lì sorteggiare alcune frequenze spesso basta. Il messaggio è di metodo: prima di parlare di vantaggio conviene chiedersi se la funzione imparata abbia una forma semplice.
+@ Once trained, a circuit with $L$ uploads is a series with $2L+1$ coefficients. $2L+1$ measurements are enough to derive them, and from that moment every prediction is computed with sines and cosines, without a quantum machine. In $2023$ Franz Schreiber, Jens Eisert and Johannes Jakob Meyer called this copy a **surrogate**, and showed that it is obtained efficiently for many models in use. With many variables the frequencies become $(2L+1)^d$ and the calculation gets harder: there, drawing some frequencies at random is often enough. The message is one of method: before speaking of advantage it is worth asking whether the learned function has a simple form.
+:::
+
+# dimostrazione
+**Lo spettro.** $R_x(x)=H\,R_z(x)\,H$, e le due $H$ si assorbono nei giri $W$. $R_z(x)$ è diagonale, con elementi $e^{-ix/2}$ ed $e^{ix/2}$. Un elemento di $U(x)$ è una somma sui cammini, cioè sulle scelte di una riga per ogni strato: ogni cammino porta il prodotto di $L$ di quei fattori, cioè $e^{ixq/2}$ con $q\in\{-L,-L+2,\dots,L\}$, per un numero che dipende soltanto da $W$. Nella media compaiono i prodotti di un elemento di $U$ e del coniugato di un altro, quindi esponenziali $e^{ix(q-q')/2}$. La differenza $\tfrac{q-q'}2$ è un intero fra $-L$ e $L$. Il risultato è reale, e gli esponenziali si raccolgono in seni e coseni. $\square$
+@ **The spectrum.** $R_x(x)=H\,R_z(x)\,H$, and the two $H$s are absorbed in the turns $W$. $R_z(x)$ is diagonal, with elements $e^{-ix/2}$ and $e^{ix/2}$. An element of $U(x)$ is a sum over paths, that is over the choices of a row for every layer: every path carries the product of $L$ of those factors, that is $e^{ixq/2}$ with $q\in\{-L,-L+2,\dots,L\}$, times a number that depends only on $W$. In the mean the products of an element of $U$ and the conjugate of another appear, hence exponentials $e^{ix(q-q')/2}$. The difference $\tfrac{q-q'}2$ is an integer between $-L$ and $L$. The result is real, and the exponentials are collected into sines and cosines. $\square$
+**L'errore minimo.** La differenza $g-f_\theta$ ha, per $k>L$, gli stessi termini di $g$, perché $f_\theta$ ne è priva. Per l'[identità di Parseval](unit:serie-di-potenze-e-di-fourier-4) la media del quadrato è la somma dei contributi di ogni frequenza, tutti non negativi, e quello di un'onda di ampiezza $A_k$ è $\tfrac{A_k^2}2$. Bastano quelli con $k>L$. $\square$
+@ **The minimum error.** The difference $g-f_\theta$ has, for $k>L$, the same terms as $g$, because $f_\theta$ has none. By [Parseval's identity](unit:serie-di-potenze-e-di-fourier-4) the mean of the square is the sum of the contributions of every frequency, all non-negative, and that of a wave of amplitude $A_k$ is $\tfrac{A_k^2}2$. Those with $k>L$ are enough. $\square$
+**Le scale $1,3,9$.** Con scale $w_l$ i fattori diventano $e^{\pm ixw_l/2}$, e la differenza fra due cammini è $\sum_ls_lw_l$ con $s_l\in\{-1,0,1\}$. Con le potenze di $3$ ogni intero fra $0$ e $\tfrac{3^L-1}2$ si scrive così in un solo modo: è la scrittura in base tre con le cifre $-1,0,1$. $\square$
+@ **The scales $1,3,9$.** With scales $w_l$ the factors become $e^{\pm ixw_l/2}$, and the difference between two paths is $\sum_ls_lw_l$ with $s_l\in\{-1,0,1\}$. With the powers of $3$ every integer between $0$ and $\tfrac{3^L-1}2$ is written this way in a single manner: it is writing in base three with the digits $-1,0,1$. $\square$
+
+# esempi
+::: esempio Una sola ricarica ¦ A single upload
+Calcola $\langle Z\rangle$ per $R_y(b)\,R_x(x)\,R_y(a)\ket0$.
+@ Compute $\langle Z\rangle$ for $R_y(b)\,R_x(x)\,R_y(a)\ket0$.
+**La freccia.** Parte da $(0,0,1)$. Dopo $R_y(a)$ è $(\sin a,0,\cos a)$. Il giro attorno a $x$ la porta in $(\sin a,-\cos a\sin x,\cos a\cos x)$.
+@ **The arrow.** It starts from $(0,0,1)$. After $R_y(a)$ it is $(\sin a,0,\cos a)$. The turn around $x$ takes it to $(\sin a,-\cos a\sin x,\cos a\cos x)$.
+**L'ultimo giro.** La terza componente diventa $\cos a\cos b\cos x-\sin a\sin b$: una costante e un'onda di frequenza $1$, con coefficienti che dipendono da $a$ e $b$.
+@ **The last turn.** The third component becomes $\cos a\cos b\cos x-\sin a\sin b$: a constant and a wave of frequency $1$, with coefficients that depend on $a$ and $b$.
+:::
+::: esempio Ricariche necessarie per una curva ¦ Uploads needed for a curve
+Una curva ha ampiezze $0{,}3$ alla frequenza $1$ e $0{,}5$ alla frequenza $3$. Qual è l'errore minimo con una, due e tre ricariche?
+@ A curve has amplitudes $0.3$ at frequency $1$ and $0.5$ at frequency $3$. What is the minimum error with one, two and three uploads?
+**Una e due.** Manca la frequenza $3$: $\tfrac{0{,}5}{\sqrt2}\approx0{,}354$ in tutti e due i casi.
+@ **One and two.** Frequency $3$ is missing: $\tfrac{0.5}{\sqrt2}\approx0.354$ in both cases.
+**Tre.** Tutte le frequenze sono disponibili: l'errore può scendere a zero. Se l'addestramento si ferma prima, la causa è la ricerca dei parametri, e conviene ripartire da un altro punto.
+@ **Three.** All the frequencies are available: the error can fall to zero. If training stops earlier, the cause is the search for the parameters, and it pays to start again from another point.
+:::
+::: esempio Frequenze con scale diverse ¦ Frequencies with different scales
+Due ricariche usano le scale $1$ e $3$. Quali frequenze compaiono? Quante ne danno due ricariche con scala $1$?
+@ Two uploads use the scales $1$ and $3$. Which frequencies appear? How many do two uploads with scale $1$ give?
+**Scale diverse.** $s_1+3s_2$ con $s_l\in\{-1,0,1\}$ dà $0,1,2,3,4$ e i loro opposti.
+@ **Different scales.** $s_1+3s_2$ with $s_l\in\{-1,0,1\}$ gives $0,1,2,3,4$ and their opposites.
+**Scale uguali.** $0,1,2$. Il confronto è fra nove coefficienti e cinque, con lo stesso numero di porte e di angoli.
+@ **Equal scales.** $0,1,2$. The comparison is between nine coefficients and five, with the same number of gates and angles.
+:::
+```qiskit Spettro di circuiti con parametri a caso ¦ Spectrum of circuits with random parameters
+import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import SparsePauliOp, Statevector
+
+rng = np.random.default_rng(1)
+⟦punti¦points⟧ = 2 * np.pi * np.arange(16) / 16
+
+def ⟦modello¦model⟧(⟦angoli¦angles⟧, x, ⟦scale¦scales⟧):
+    qc = QuantumCircuit(1)
+    qc.ry(⟦angoli¦angles⟧[0], 0)
+    qc.rz(⟦angoli¦angles⟧[1], 0)
+    for l, w in enumerate(⟦scale¦scales⟧, 1):
+        qc.rx(w * x, 0)
+        qc.ry(⟦angoli¦angles⟧[2 * l], 0)
+        qc.rz(⟦angoli¦angles⟧[2 * l + 1], 0)
+    return Statevector(qc).expectation_value(SparsePauliOp("Z")).real
+
+print("⟦scale        ampiezza massima alla frequenza¦scales       largest amplitude at frequency  ⟧" + "  ".join(f"{k:5}" for k in range(1, 7)))
+for ⟦scale¦scales⟧ in ((1,), (1, 1), (1, 1, 1), (1, 3)):
+    ⟦forza¦strength⟧ = np.zeros(9)
+    for _ in range(50):
+        a = rng.uniform(-np.pi, np.pi, 2 * len(⟦scale¦scales⟧) + 2)
+        y = [⟦modello¦model⟧(a, x, ⟦scale¦scales⟧) for x in ⟦punti¦points⟧]
+        ⟦forza¦strength⟧ = np.maximum(⟦forza¦strength⟧, 2 * abs(np.fft.rfft(y)) / 16)
+    print(f"{str(⟦scale¦scales⟧):44}" + "  ".join(f"{v:5.2f}" for v in ⟦forza¦strength⟧[1:7]))
+>>> uscita
+⟦scale        ampiezza massima alla frequenza    1      2      3      4      5      6¦scales       largest amplitude at frequency      1      2      3      4      5      6⟧
+(1,)                                         1.00   0.00   0.00   0.00   0.00   0.00
+(1, 1)                                       0.99   0.86   0.00   0.00   0.00   0.00
+(1, 1, 1)                                    0.86   0.85   0.53   0.00   0.00   0.00
+(1, 3)                                       0.98   0.80   0.89   0.73   0.00   0.00
+```
+Cinquanta scelte di parametri per riga, e le frequenze oltre il limite restano esattamente a zero. Con scale $1$ e $3$ la quarta appare già con due ricariche.
+@ Fifty choices of parameters per row, and the frequencies beyond the limit stay exactly at zero. With scales $1$ and $3$ the fourth already appears with two uploads.
+
+# errori
+::: errore Aggiunta di angoli al posto di ricariche ¦ Extra angles in place of uploads
+Moltiplicare i giri fra due ricariche dà più parametri e le stesse frequenze: sullo stesso qubit molti giri di fila equivalgono a uno solo.
+@ Multiplying the turns between two uploads gives more parameters and the same frequencies: on the same qubit many turns in a row are equivalent to a single one.
+:::
+::: errore Dati fuori dal periodo ¦ Data outside the period
+Una serie di Fourier è periodica. Con dati fra $0$ e $10$ e scala $1$ la curva imparata si ripete dopo $6{,}28$, che lo si voglia o no. I dati vanno riportati in un intervallo più corto del periodo.
+@ A Fourier series is periodic. With data between $0$ and $10$ and scale $1$ the learned curve repeats after $6.28$, whether one likes it or not. The data must be brought into an interval shorter than the period.
+:::
+::: errore Eccesso di frequenze ¦ Excess of frequencies
+Con dieci dati e scale $1,3,9,27$ il circuito passa per tutti i punti e oscilla fra l'uno e l'altro. La [validazione](unit:impostazione-e-validazione-3) sceglie il numero delle ricariche.
+@ With ten data and scales $1,3,9,27$ the circuit passes through all the points and oscillates between them. [Validation](unit:impostazione-e-validazione-3) chooses the number of uploads.
+:::
+
+# esercizi
+::: esercizio Frequenze e coefficienti ¦ Frequencies and coefficients [base]
+Un circuito su un qubit riceve $x$ tre volte con scala $1$. Quali frequenze può produrre? Quanti coefficienti reali ha la sua serie?
+@ A circuit on one qubit receives $x$ three times with scale $1$. Which frequencies can it produce? How many real coefficients does its series have?
+>>> soluzione
+**Le frequenze.** $0,1,2,3$.
+@ **The frequencies.** $0,1,2,3$.
+---
+**I coefficienti.** Uno per la costante e due per ogni frequenza: sette.
+@ **The coefficients.** One for the constant and two for every frequency: seven.
+:::
+::: esercizio Progetto della codifica ¦ Design of the encoding [base]
+Si vuole imparare $g(x)=0{,}3+0{,}5\cos4x$. Quante ricariche servono con scala $1$? E con scala $4$?
+@ One wants to learn $g(x)=0.3+0.5\cos4x$. How many uploads are needed with scale $1$? And with scale $4$?
+>>> soluzione
+**Scala uno.** Quattro, per arrivare alla frequenza $4$.
+@ **Scale one.** Four, to reach frequency $4$.
+---
+**Scala quattro.** Una: $\cos a\cos b\cos4x-\sin a\sin b$ con $\cos a\cos b=0{,}5$ e $\sin a\sin b=-0{,}3$. Sommando e sottraendo, $\cos(a-b)=0{,}2$ e $\cos(a+b)=0{,}8$: gli angoli esistono.
+@ **Scale four.** One: $\cos a\cos b\cos4x-\sin a\sin b$ with $\cos a\cos b=0.5$ and $\sin a\sin b=-0.3$. Adding and subtracting, $\cos(a-b)=0.2$ and $\cos(a+b)=0.8$: the angles exist.
+:::
+::: esercizio Limite per un'onda quadra ¦ Bound for a square wave [medio]
+Un'onda quadra fra $-1$ e $1$ ha ampiezze $\tfrac4{\pi k}$ sulle frequenze dispari. Qual è l'errore minimo con $L=1$ e con $L=3$? La media del suo quadrato è $1$.
+@ A square wave between $-1$ and $1$ has amplitudes $\tfrac4{\pi k}$ on the odd frequencies. What is the minimum error with $L=1$ and with $L=3$? The mean of its square is $1$.
+>>> soluzione
+**Una ricarica.** La frequenza $1$ porta $\tfrac12\bigl(\tfrac4\pi\bigr)^2=0{,}811$. Resta $1-0{,}811=0{,}189$, con radice $0{,}435$.
+@ **One upload.** Frequency $1$ carries $\tfrac12\bigl(\tfrac4\pi\bigr)^2=0.811$. What remains is $1-0.811=0.189$, with root $0.435$.
+---
+**Tre ricariche.** Si aggiunge $\tfrac{0{,}811}9=0{,}090$. Resta $0{,}099$, con radice $0{,}315$. Il vincolo $|f|\le1$ rende l'errore reale un poco più grande.
+@ **Three uploads.** $\tfrac{0.811}9=0.090$ is added. What remains is $0.099$, with root $0.315$. The constraint $|f|\le1$ makes the real error slightly larger.
+:::
+::: esercizio Punti necessari per l'addestramento ¦ Points needed for training [medio]
+Un circuito ha $L=5$ ricariche. Quanti punti equidistanti sul periodo servono almeno per fissare la funzione? Con otto punti, quale frequenza si confonde con la $5$?
+@ A circuit has $L=5$ uploads. How many equally spaced points on the period are needed at least to fix the function? With eight points, which frequency is confused with $5$?
+>>> soluzione
+**I punti.** I coefficienti sono undici: servono almeno undici punti.
+@ **The points.** The coefficients are eleven: at least eleven points are needed.
+---
+**La confusione.** Nei punti $x_j=\tfrac{2\pi j}8$ si ha $\cos5x_j=\cos(2\pi j-3x_j)=\cos3x_j$: la $5$ appare identica alla $3$.
+@ **The confusion.** At the points $x_j=\tfrac{2\pi j}8$ we have $\cos5x_j=\cos(2\pi j-3x_j)=\cos3x_j$: $5$ appears identical to $3$.
+:::
+::: esercizio Ricarica in parallelo ¦ Parallel upload [avanzato]
+Il dato entra una volta sola, su $n$ qubit insieme: $S(x)=\bigotimes_qR_x(x)$, fra due circuiti qualunque $W_0$ e $W_1$. Mostra che le frequenze arrivano a $n$. Che cosa accade se $W_0$ e $W_1$ sono privi di porte a due qubit e si misura $Z$ su un qubit?
+@ The datum enters only once, on $n$ qubits together: $S(x)=\bigotimes_qR_x(x)$, between two arbitrary circuits $W_0$ and $W_1$. Show that the frequencies reach $n$. What happens if $W_0$ and $W_1$ have no two-qubit gates and $Z$ is measured on one qubit?
+>>> soluzione
+**Lo spettro.** A meno di $H$ assorbite nei circuiti, $S(x)$ è diagonale con elementi $e^{-ix(n-2w)/2}$, dove $w$ conta gli uno della configurazione. Le differenze fra due esponenti sono $x(w-w')$, con $w-w'$ fra $-n$ e $n$.
+@ **The spectrum.** Up to $H$s absorbed in the circuits, $S(x)$ is diagonal with elements $e^{-ix(n-2w)/2}$, where $w$ counts the ones of the configuration. The differences between two exponents are $x(w-w')$, with $w-w'$ between $-n$ and $n$.
+---
+**Senza intreccio.** Lo stato è un prodotto e la media di $Z$ su un qubit dipende da quel qubit soltanto: una ricarica, frequenza $1$. Le frequenze più alte nascono dall'intreccio, o da una grandezza che guarda più qubit insieme. $\square$
+@ **Without entanglement.** The state is a product and the mean of $Z$ on one qubit depends on that qubit alone: one upload, frequency $1$. The higher frequencies arise from entanglement, or from a quantity that looks at several qubits together. $\square$
+:::
+
+# domande
+::: domanda Errore residuo dopo l'addestramento ¦ Residual error after training
+Un circuito con due ricariche si ferma a un errore di $0{,}21$, qualunque sia il punto di partenza e la durata dell'addestramento. Quale modifica ha senso provare?
+@ A circuit with two uploads stops at an error of $0.21$, whatever the starting point and the duration of the training. Which change makes sense to try?
+( ) Ridurre il passo dell'addestramento. | Aiuta se la discesa oscilla; qui il minimo è già raggiunto.
+@ Reducing the training step. | It helps if the descent oscillates; here the minimum has already been reached.
+( ) Aggiungere dieci giri regolabili dopo l'ultima ricarica. | Equivalgono a uno: le frequenze restano due.
+@ Adding ten adjustable turns after the last upload. | They are equivalent to one: the frequencies stay two.
+(x) Aggiungere una ricarica, o cambiare la scala di una. | Così entrano frequenze nuove.
+@ Adding an upload, or changing the scale of one. | This way new frequencies enter.
+:::
+::: domanda Avversario ordinario di un modello a una variabile ¦ Ordinary opponent of a one-variable model
+Un circuito con sei ricariche, addestrato su mille dati con una sola misura $x$, predice bene. Quale metodo ordinario è l'avversario naturale?
+@ A circuit with six uploads, trained on a thousand data with a single measurement $x$, predicts well. Which ordinary method is the natural opponent?
+( ) Nessuno: le funzioni di un circuito quantistico sono di altra natura. | Sono serie di Fourier troncate.
+@ None: the functions of a quantum circuit are of another nature. | They are truncated Fourier series.
+(x) I minimi quadrati con seni e coseni fino alla frequenza sei. | È la stessa famiglia di funzioni, con soluzione immediata.
+@ Least squares with sines and cosines up to frequency six. | It is the same family of functions, with an immediate solution.
+( ) La scelta della risposta più frequente. | È un termine di paragone troppo debole.
+@ The choice of the most frequent answer. | It is too weak a term of comparison.
+:::
+::: domanda Ruolo dei parametri ¦ Role of the parameters
+In un circuito con ricarica, che cosa cambia modificando soltanto gli angoli $\theta$?
+@ In a circuit with re-uploading, what changes when only the angles $\theta$ are modified?
+( ) L'elenco delle frequenze disponibili. | Lo fissano le porte che caricano il dato.
+@ The list of available frequencies. | It is fixed by the gates that load the datum.
+( ) Il periodo della funzione. | Dipende dalla scala della codifica.
+@ The period of the function. | It depends on the scale of the encoding.
+(x) Il peso di ogni frequenza. | Sono i coefficienti $a_k$ e $b_k$.
+@ The weight of every frequency. | They are the coefficients $a_k$ and $b_k$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Un circuito che riceve il dato $L$ volte calcola una serie di Fourier di grado $L$.
+@ A circuit that receives the datum $L$ times computes a Fourier series of degree $L$.
+- Le frequenze vengono dalla codifica, i coefficienti dall'addestramento.
+@ The frequencies come from the encoding, the coefficients from training.
+- Le frequenze mancanti lasciano un errore che nessun addestramento toglie.
+@ Missing frequencies leave an error that no training removes.
+- Con poche variabili il modello ha una copia ordinaria, fatta di seni e coseni.
+@ With few variables the model has an ordinary copy, made of sines and cosines.
+:::
+**Prima di questa lezione**: [Codifica dei dati](unit:apprendimento-automatico-quantistico-1); [Ansatz e regola dello spostamento](unit:metodi-variazionali-vqe-e-qaoa-2); [Serie di Fourier](unit:serie-di-potenze-e-di-fourier-3).
+@ **Before this lesson**: [Data encoding](unit:apprendimento-automatico-quantistico-1); [Ansatz and parameter-shift rule](unit:metodi-variazionali-vqe-e-qaoa-2); [Fourier series](unit:serie-di-potenze-e-di-fourier-3).
+**Dopo questa lezione**: [Concentrazione e vantaggio quantistico](unit:apprendimento-automatico-quantistico-4).
+@ **After this lesson**: [Concentration and quantum advantage](unit:apprendimento-automatico-quantistico-4).
+**Per approfondire**: A. Pérez-Salinas e altri, «Data re-uploading for a universal quantum classifier», *Quantum*, 2020; M. Schuld, R. Sweke, J. J. Meyer, «Effect of data encoding on the expressive power of variational quantum-machine-learning models», *Physical Review A*, 2021; F. J. Schreiber, J. Eisert, J. J. Meyer, «Classical surrogates for quantum learning models», *Physical Review Letters*, 2023; D. Motlagh, N. Wiebe, «Generalized quantum signal processing», *PRX Quantum*, 2024.
+@ **Further reading**: A. Pérez-Salinas and others, “Data re-uploading for a universal quantum classifier”, *Quantum*, 2020; M. Schuld, R. Sweke, J. J. Meyer, “Effect of data encoding on the expressive power of variational quantum-machine-learning models”, *Physical Review A*, 2021; F. J. Schreiber, J. Eisert, J. J. Meyer, “Classical surrogates for quantum learning models”, *Physical Review Letters*, 2023; D. Motlagh, N. Wiebe, “Generalized quantum signal processing”, *PRX Quantum*, 2024.

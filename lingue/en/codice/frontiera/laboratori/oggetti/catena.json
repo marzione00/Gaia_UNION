@@ -1,5 +1,4 @@
 {
- "Tutti insieme o uno per volta": "All together or one at a time",
  "Elementi lavorati": "Items processed",
  "Un elemento per volta": "One item at a time",
  "trasforma: {0}": "map: {0}",
@@ -21,5 +20,6 @@
  "ora": null,
  "fermata": null,
  "via": null,
- "!risultato": "result"
+ "!risultato": "result",
+ "Composizione di trasformazioni: ordini di esecuzione": "Composition of transformations: orders of execution"
 }

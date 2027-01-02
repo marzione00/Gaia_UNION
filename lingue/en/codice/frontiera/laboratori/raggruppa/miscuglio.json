@@ -1,5 +1,4 @@
 {
- "Raggruppamento: un miscuglio di campane": "Clustering: a mixture of bells",
  "Giri": "Rounds",
  "un dato da": "a datum of",
  "campana {0}": "bell {0}",
@@ -10,5 +9,6 @@
  "dato {0}": null,
  "Si parte da campane messe a caso. Ogni dato si divide fra loro, secondo quanto ognuna lo rende probabile.": "We start from bells placed at random. Every datum is divided among them, according to how probable each makes it.",
  "Dopo {0} giri nulla cambia più: le due campane e i dati vanno d’accordo.": "After {0} rounds nothing changes any more: the two bells and the data agree.",
- "Giro {0}: le campane si sono spostate dove pesano i loro dati, e la verosimiglianza è salita a {1}.": "Round {0}: the bells have moved to where their data weigh, and the likelihood has risen to {1}."
+ "Giro {0}: le campane si sono spostate dove pesano i loro dati, e la verosimiglianza è salita a {1}.": "Round {0}: the bells have moved to where their data weigh, and the likelihood has risen to {1}.",
+ "Modelli a miscuglio: appartenenze e parametri": "Mixture models: memberships and parameters"
 }

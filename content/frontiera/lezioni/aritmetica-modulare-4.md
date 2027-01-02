@@ -49,7 +49,7 @@ Il peso deve essere invertibile: modulo $10$ vanno bene $1,3,7,9$, modulo $11$ t
 
 ## Il formalismo {#formalismo}
 
-::: legge Che cosa vede un codice di controllo
+::: legge Errori rilevati da un codice di controllo
 Sia $\sum w_ix_i\equiv c\pmod n$. Un errore $x_i\to x_i'$ si vede sempre se $w_i(x_i-x_i')\not\equiv0$ per ogni coppia di cifre diverse. Uno scambio di $x_i$ e $x_j$ si vede se $(w_i-w_j)(x_i-x_j)\not\equiv0$.
 :::
 
@@ -63,7 +63,7 @@ Il vecchio ISBN pagava la sua forza con una stranezza: il resto poteva valere $1
 
 **Chiavi pubbliche.** Nel 1977 Ron Rivest, Adi Shamir e Leonard Adleman trovarono un modo di cifrare in cui la chiave per chiudere è diversa da quella per aprire, e la prima si può pubblicare.
 
-::: legge Il sistema RSA
+::: legge Sistema crittografico RSA
 Si scelgono due primi $p,q$ e si pone $n=pq$, $\varphi=(p-1)(q-1)$. Si sceglie $e$ primo con $\varphi$, e si calcola $d\equiv e^{-1}\pmod\varphi$. La coppia $(n,e)$ è pubblica, $d$ è segreto. Per $0\le m<n$: si cifra con $c\equiv m^e$, si decifra con $m\equiv c^d\pmod n$.
 :::
 

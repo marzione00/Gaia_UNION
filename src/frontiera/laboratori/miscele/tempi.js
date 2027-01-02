@@ -6,7 +6,7 @@ import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Miscele: quanto dura un qubit';
+export const titolo = 'Rilassamento, decoerenza, eco di spin';
 export const predefiniti = { energia: 60, segno: 200, sparse: 0.1, tempo: 10, eco: false };
 const FINE = 60,
     CAMPANA = scarti(15),

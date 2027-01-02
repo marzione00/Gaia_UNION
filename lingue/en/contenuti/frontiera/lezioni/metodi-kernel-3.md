@@ -65,7 +65,7 @@ $$\min_{w,b}\ \sum_i\max\big(0,\,1-y_if(x_i)\big)+\frac1{2C}\lVert w\rVert^2.$$
 
 The loss is called **hinge**, from the shape of its graph. The logistic with a brake has the same structure, with $\ln(1+e^{-yf})$ in place of the hinge. A large $C$ corresponds to a light brake.
 
-::: legge Three kinds of points
+::: legge Coefficients and position of the points
 In the solution $w=\sum\alpha_iy_ix_i$ we have $0\le\alpha_i\le C$, and
 
 - $\alpha_i=0$: the point lies off the road, on the right side;

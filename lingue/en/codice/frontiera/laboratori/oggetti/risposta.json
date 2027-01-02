@@ -1,5 +1,4 @@
 {
- "Chi risponde alla chiamata": "Who answers the call",
  "Figura": "Shape",
  "Cerchio": "Circle",
  "Rettangolo": "Rectangle",
@@ -23,5 +22,6 @@
  " La chiamata che contiene riparte dalla classe dell’oggetto.": " The call inside it starts again from the class of the object.",
  "sua": null,
  "qui": null,
- "risponde": null
+ "risponde": null,
+ "Selezione del metodo ed ereditarietà": "Method lookup and inheritance"
 }

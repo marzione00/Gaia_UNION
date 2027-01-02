@@ -173,7 +173,7 @@ export function crea(
         strumenti = ['ampiezze', 'bloch', 'misure']
     } = {}
 ) {
-    const L = cornice(radice, 'Circuiti quantistici: posa, esegui, misura', 'lab-circuiti');
+    const L = cornice(radice, 'Circuiti quantistici: costruzione ed esecuzione', 'lab-circuiti');
     let C = porte !== null ? daTesto(qubit || 1, porte) : daTesto(qubit || CIRCUITI[esempio][1], CIRCUITI[esempio][2]),
         S,
         scelto = 0,

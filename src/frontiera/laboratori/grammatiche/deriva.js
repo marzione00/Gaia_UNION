@@ -4,7 +4,7 @@ import { el, pulsante } from '../comune.js';
 import { toccato } from '../piano.js';
 import { disegnaAlbero } from './disegno.js';
 
-export const titolo = 'Una regola alla volta';
+export const titolo = 'Derivazione di una parola';
 export const predefiniti = { regole: ['S -> ( S ) S | ε'], meta: '(())()' };
 
 export function apri(q) {

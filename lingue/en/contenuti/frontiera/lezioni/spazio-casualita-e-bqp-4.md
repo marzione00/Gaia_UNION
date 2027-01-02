@@ -62,11 +62,11 @@ $$\text{amplitude of }0=\frac{\parte{p}{6}-\parte{m}{2}}{4}=1\qquad\qquad\text{a
 [m] $2,\;4$ : the paths of negative weight, arrows down
 :::
 
-::: definizione BQP
+::: definizione Class BQP
 The class of the problems that a quantum circuit with a **polynomial** number of gates, chosen from a fixed list, solves being wrong on every input with probability at most $\tfrac13$. The circuit must be described by a fast ordinary algorithm.
 :::
 
-::: legge The place of BQP
+::: legge Inclusions of BQP
 $$P\subseteq BPP\subseteq BQP\subseteq PSPACE.$$
 :::
 

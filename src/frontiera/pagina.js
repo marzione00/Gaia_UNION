@@ -2,6 +2,7 @@
  * leggera. Chi la usa possiede l'indirizzo: chiama `mostra(dove)` e `nascondi()`, e riceve `vai(dove)` a ogni scelta e
  * `esci()` quando si torna al sito; `dove` è un luogo di ammasso.js. Con `scena` (3.4.0) l'ammasso e le mappe delle
  * galassie sono in 3D e qui restano la barra e il pannello ai loro lati; senza, la mappa è un disegno nella pagina. */
+import { caricaArtes, posto } from '../artes.js';
 import { escapeHtml } from '../book/markdown.js';
 import { html } from '../ui/html.js';
 import { indirizzo, luogo, PASSI_LEZIONE } from './ammasso.js';
@@ -40,9 +41,10 @@ export class Frontiera {
         isSolved = () => false,
         onSolved = null,
         livello = () => null,
-        onLivello = null
+        onLivello = null,
+        chiesto = null
     }) {
-        Object.assign(this, { ammasso, vai, esci, scena, uscita, top, isRead });
+        Object.assign(this, { ammasso, vai, esci, scena, uscita, top, isRead, chiesto });
         this.aperta = false;
         this.lab = null;
         this.stato = '';
@@ -74,6 +76,7 @@ export class Frontiera {
             requestAnimationFrame(() => document.fonts?.ready?.then?.(mostra));
         });
         (document.head || document.body)?.append?.(css, ...altri);
+        caricaArtes(p => fetchText(p).then(JSON.parse));
         this.lettore = new LettoreLezioni({
             index: ammasso.lezioni,
             fetchText,
@@ -93,6 +96,7 @@ export class Frontiera {
             },
             after: id =>
                 this.accanto(id) +
+                posto('luogo', ammasso.lezione(id)?.stazione) +
                 '<p class="fr-segnala"><a href="https://github.com/marzione00/Gaia_UNION/issues" target="_blank" rel="noopener" data-azione="segnala">Segnala un errore in questo punto</a></p>'
         });
         this.root = Object.assign(document.createElement('div'), { className: 'libro fr-strato', hidden: true });
@@ -122,10 +126,15 @@ export class Frontiera {
         }
         return l;
     }
+    /** Il luogo a cui si sta andando. `qui` cambia al disegno successivo: due Esc ravvicinati, su una macchina lenta, partono
+     * dal luogo già chiesto e salgono di due livelli. */
+    get meta() {
+        const d = this.chiesto?.();
+        return d ? this.dove(d) : this.qui || {};
+    }
     /** Un livello più su: dalla stazione alla galassia, dalla galassia all'ammasso, dall'ammasso al sito. Dà `false` in cima. */
-    sali() {
-        const d = this.qui || {};
-        if (d.lezione || d.lab) this.vai(this.ritorno());
+    sali(d = this.meta) {
+        if (d.lezione || d.lab) this.vai(this.ritorno(d));
         else if (d.stazione) this.vai({ galassia: d.galassia });
         else if (d.galassia || (d.vista && this.scena)) this.vai({});
         else {
@@ -136,9 +145,8 @@ export class Frontiera {
     }
     /** Dove riporta la chiusura di una lezione o di un laboratorio. Una lezione torna all'elenco se si veniva da lì, altrimenti
      * alla sua stazione, anche quando ci si è arrivati da un'altra lezione; un laboratorio torna al posto da cui si è partiti. */
-    ritorno() {
-        const d = this.qui || {},
-            p = this.prima,
+    ritorno(d = this.qui || {}) {
+        const p = this.prima,
             s = this.ammasso.stazione(
                 d.lezione ? this.ammasso.lezione(d.lezione)?.stazione : LABORATORI[d.lab]?.stazione
             );
@@ -414,7 +422,7 @@ export class Frontiera {
                                   si aprono quando la stazione entra in servizio.
                               </p>
                           `
-                }${lab}
+                }${lab}${posto(s.lezioni.length ? 'luogo' : 'attesa', s.id)}
             `;
         const mie = A.stazioni.filter(x => x.galassia === g.id),
             pronte = mie.filter(x => x.lezioni.length),
@@ -428,6 +436,7 @@ export class Frontiera {
                     })
                     .join('');
         const attesa = mie.filter(x => !x.lezioni.length),
+            arti = posto('galassia', g.id),
             pronta = x => html`
                 <li>
                     <button type="button" data-va="stazione:${x.id}">
@@ -446,15 +455,17 @@ export class Frontiera {
                           <p class="fr-conto">${contoStazioni(pronte.length, mie.length)}</p>
                           ${perSettore(pronte, pronta)}
                       `
-                    : ''
+                    : arti
             }${lab}${
                 attesa.length
                     ? `<details class="fr-allestimento"${pronte.length ? '' : ' open'}><summary>In allestimento: ${attesa.length}</summary>${perSettore(
                           attesa,
-                          x => `<li class="spenta">${escapeHtml(x.titolo)}</li>`
+                          x =>
+                              `<li class="spenta"><button type="button" data-va="stazione:${x.id}">${escapeHtml(x.titolo)}</button></li>`
                       )}</details>`
                     : ''
             }
+            ${pronte.length ? arti : ''}
             <p class="fr-origine">
                 ${escapeHtml(g.figura[0].toUpperCase() + g.figura.slice(1))}. Il nome viene ${escapeHtml(g.origine)}.
             </p>
@@ -647,6 +658,7 @@ export class Frontiera {
                     <ul class="fr-griglia">
                         ${laboratori.join('')}
                     </ul>
+                    ${posto('opere')}
                 </div>
             </div>
         `;

@@ -40,7 +40,7 @@ function retta(
         retta: iniziale = [2, 0]
     }
 ) {
-    const L = cornice(radice, 'Minimi quadrati: la retta più vicina ai punti', 'lab-minimi');
+    const L = cornice(radice, 'Minimi quadrati: retta di regressione', 'lab-minimi');
     let P = punti.map(p => p.slice()),
         [q, m] = iniziale,
         quadrati = true;
@@ -216,7 +216,7 @@ function retta(
 }
 
 function proiezione(radice, { a = [3, 1], b = [1, 3], t: t0 = 0 }) {
-    const L = cornice(radice, 'Proiezione: il punto più vicino su una retta', 'lab-minimi');
+    const L = cornice(radice, 'Proiezione ortogonale su una retta', 'lab-minimi');
     let t = t0;
     const A = a.slice(),
         B = b.slice();

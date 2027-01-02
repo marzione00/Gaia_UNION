@@ -71,7 +71,7 @@ Sia $Z$ l'insieme dei nodi conosciuti. Un cammino fra $X$ e $Y$, seguito senza b
 - ogni scontro ha il nodo di mezzo, o un suo discendente, **dentro** $Z$.
 :::
 
-::: legge Separati sulla mappa, indipendenti nei fatti
+::: legge Separazione e indipendenza
 Se tutti i cammini fra $X$ e $Y$ sono chiusi da $Z$, allora $X$ e $Y$ sono indipendenti dato $Z$, qualunque siano i numeri delle tabelle.
 :::
 

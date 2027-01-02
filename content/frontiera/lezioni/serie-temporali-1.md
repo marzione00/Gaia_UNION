@@ -51,7 +51,7 @@ La stagione vale $+45$ d'inverno, $+11$ in primavera, $-43$ d'estate, $-13$ in a
 
 Siano $y_1,\dots,y_n$ i valori in ordine e $s$ il **periodo**, il numero di osservazioni in un ciclo: $4$ per i trimestri, $12$ per i mesi, $7$ per i giorni della settimana.
 
-::: definizione Scomposizione
+::: definizione Modelli di scomposizione
 **Additiva**: $y_t=T_t+S_t+R_t$. La tendenza $T_t$ è la **media mobile** centrata su un periodo. La stagione $S_t$ è la media degli scarti $y_t-T_t$ nello stesso posto del ciclo, corretta perché i suoi $s$ valori abbiano somma zero. Il resto è ciò che avanza.
 :::
 

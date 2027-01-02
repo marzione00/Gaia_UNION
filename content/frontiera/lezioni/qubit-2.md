@@ -101,7 +101,7 @@ I suoi autovettori sono $\ket{0}$ e $\ket{1}$, con autovalori $1$ ed $e^{i\varph
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge Ogni stato è un punto
+::: legge Rappresentazione sulla sfera di Bloch
 La fase globale è inosservabile. A meno di essa ogni stato di un qubit si scrive $\cos\tfrac{\theta}{2}\ket{0}+e^{i\varphi}\sin\tfrac{\theta}{2}\ket{1}$, con $0\le\theta\le\pi$ e $0\le\varphi<2\pi$. Gli angoli sono unici, tranne $\varphi$ ai due poli.
 :::
 

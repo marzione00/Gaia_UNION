@@ -54,7 +54,7 @@ $$\parte{t}{T\to T+1}:\;O\text{ caselle}\qquad\qquad\parte{o}{O\to O+1}:\;T\text
 [o] $O+1$ : un'**operazione** in più è una colonna, e le parti si scambiano
 :::
 
-::: legge Il conto dei file riaperti
+::: legge Costo di un'estensione
 | Si aggiunge | una classe per tipo | una funzione per operazione |
 |---|---|---|
 | un tipo | $1$ nuovo, $0$ riaperti | $0$ nuovi, $O$ riaperti |

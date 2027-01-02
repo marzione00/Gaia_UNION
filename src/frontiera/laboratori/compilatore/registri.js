@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { scritto } from './scritto.js';
 
-export const titolo = 'Pochi registri per molti nomi';
+export const titolo = 'Assegnazione dei registri: colorazione del grafo';
 export const predefiniti = {
     codice: ['c = a + b', 'd = c * a', 'e = d - b', 'f = e + c', 'g = f * d'],
     escono: ['g'],

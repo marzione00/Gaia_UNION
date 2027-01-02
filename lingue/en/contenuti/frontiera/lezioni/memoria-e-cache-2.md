@@ -71,7 +71,7 @@ If $E=1$ every block has a forced place, and the cache is called **direct-mapped
 
 When a set is full somebody must leave. The most common rule sends away the block **least recently used**, LRU.
 
-::: legge Three reasons to miss
+::: legge Classification of misses
 - **First visit.** The block enters for the first time: no cache can avoid it.
 - **Lack of space.** The block would miss even in a fully associative cache of the same size.
 - **Contended place.** In a fully associative cache it would still be there: a companion of the same set drove it out.

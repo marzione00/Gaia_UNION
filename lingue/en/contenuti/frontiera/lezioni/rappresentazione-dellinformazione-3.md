@@ -51,7 +51,7 @@ The same box is worth more or less depending on the band. At the two ends the ru
 
 A **floating-point** number has three groups of boxes: a sign bit $s$, an exponent of $k$ bits, which read without a sign is worth $e$, and a fraction of $m$ bits, which read without a sign is worth $f$. The **bias** is $c=2^{k-1}-1$, and serves to have negative exponents without another sign.
 
-::: definizione The value, in three cases
+::: definizione Value of a floating-point number
 - Mixed exponent, $0<e<2^k-1$: the number is $(-1)^s\,\Big(1+\dfrac f{2^m}\Big)\,2^{e-c}$. The one before the point is implied.
 - Exponent all off, $e=0$: the number is $(-1)^s\,\dfrac f{2^m}\,2^{1-c}$. They are the **subnormals**, and zero is among them.
 - Exponent all on, $e=2^k-1$: with $f=0$ it is $\pm\infty$; with $f\neq0$ it is **NaN**, "not a number", the result of operations such as $0/0$.
@@ -78,7 +78,7 @@ The formats in common use follow the IEEE 754 standard, of 1985.
 | single precision | $1,8,23$ | $127$ | $3.4\cdot10^{38}$ | about $7$ |
 | double precision | $1,11,52$ | $1023$ | $1.8\cdot10^{308}$ | about $16$ |
 
-::: legge From number to boxes, in four moves
+::: legge Conversion procedure
 - **Sign.** Note it down and work with $|x|$.
 - **Band.** Divide or multiply by two until the number is between $1$ and $2$, counting the steps: it is the true exponent $E$, and $e=E+c$ is written.
 - **Point.** Remove the one, multiply by $2^m$ and round to the nearest integer; in case of a tie, to the even integer. It is $f$.

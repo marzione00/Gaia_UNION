@@ -78,7 +78,7 @@ Sia $Z$ l'insieme dei nodi conosciuti. Un cammino fra $X$ e $Y$, seguito senza b
 - ogni scontro ha il nodo di mezzo, o un suo discendente, **dentro** $Z$.
 @ - every collision has its middle node, or a descendant of it, **inside** $Z$.
 :::
-::: legge Separati sulla mappa, indipendenti nei fatti ¦ Separated on the map, independent in fact
+::: legge Separazione e indipendenza ¦ Separation and independence
 Se tutti i cammini fra $X$ e $Y$ sono chiusi da $Z$, allora $X$ e $Y$ sono indipendenti dato $Z$, qualunque siano i numeri delle tabelle.
 @ If all the paths between $X$ and $Y$ are closed by $Z$, then $X$ and $Y$ are independent given $Z$, whatever the numbers in the tables.
 :::

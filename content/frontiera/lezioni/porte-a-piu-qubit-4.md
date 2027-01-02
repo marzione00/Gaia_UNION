@@ -67,7 +67,7 @@ $$\begin{aligned}\ket0\ket0&\;\parte{h}{\xrightarrow{\,H^{\otimes n}}}\;\frac1{\
 [f] $f(x)$ : ogni ingresso porta con sé il proprio valore, con probabilità $2^{-n}$
 :::
 
-::: legge Il calcolo in parallelo da solo è inutile
+::: legge Limite del parallelismo quantistico
 Se subito dopo $U_f$ si misurano i due registri, il risultato ha la stessa distribuzione di chi sceglie $x$ a caso e calcola $f(x)$ una volta.
 :::
 
@@ -83,7 +83,7 @@ Se $f$ è costante vale $\pm1$, se $f$ è $0$ metà delle volte e $1$ l'altra me
 
 **Confrontare due stati.** Un'altra relazione che si legge in fretta è la somiglianza. Una porta **Fredkin** scambia due qubit quando il controllo è a $1$. Con il controllo fra due $H$ diventa un confronto.
 
-::: legge La prova dello scambio
+::: legge Prova dello scambio
 Due qubit sono in $\ket a$ e $\ket b$, un controllo in $\ket0$. Si applicano $H$ al controllo, lo scambio controllato, $H$ al controllo. La lettura del controllo dà $0$ con probabilità
 
 $$P(0)=\frac{1+|\braket ab|^2}2.$$
@@ -101,7 +101,7 @@ Con $n$ qubit la lettura finale dà $n$ bit. Uno stato ha $2^n$ ampiezze, e da $
 
 **Leggere tutto equivale a scegliere a caso.** Lo stato è $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$, e i termini sono configurazioni diverse, perché hanno ingressi diversi. La regola di Born assegna a ciascuna $\bigl|\tfrac1{\sqrt{2^n}}\bigr|^2=2^{-n}$. Esce dunque una coppia $(x,f(x))$ con $x$ uniforme. $\square$
 
-**La prova dello scambio.** Dopo la prima $H$ e lo scambio controllato lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. La seconda $H$ sul controllo mette in $\ket0$ la parte $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. La sua lunghezza al quadrato è
+**Prova dello scambio.** Dopo la prima $H$ e lo scambio controllato lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. La seconda $H$ sul controllo mette in $\ket0$ la parte $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. La sua lunghezza al quadrato è
 
 $$\tfrac14\bigl(1+1+2\operatorname{Re}\braket ab\braket ba\bigr)=\tfrac12\bigl(1+|\braket ab|^2\bigr),$$
 

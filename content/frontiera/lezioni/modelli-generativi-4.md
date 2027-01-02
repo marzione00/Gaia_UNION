@@ -73,7 +73,7 @@ $$z=\frac{v-n/2}{\sqrt{n/4}}.$$
 
 In un testo umano $z$ resta quasi sempre fra $-2$ e $2$. Il segno resiste a qualche correzione e sparisce se il testo viene riscritto da capo.
 
-::: legge Riconoscere senza chiave è un'inferenza
+::: legge Riconoscimento in assenza di impronta
 Senza un'impronta, dire «questo lo ha scritto una macchina» è una diagnosi, con falsi allarmi e casi mancati. Quanto valga un risultato positivo dipende anche da quanto sono frequenti i testi generati fra quelli esaminati.
 :::
 

@@ -6,7 +6,7 @@ import { pianoUguale } from '../livelli/mappa.js';
 import { altezza, Piano } from '../piano.js';
 import { frecce, vettore } from './frecce.js';
 
-export const titolo = 'Il lavoro di un campo';
+export const titolo = 'Lavoro di un campo lungo una curva';
 export const predefiniti = {
     campo: ['-y', 'x'],
     curva: ['cos(t)', 'sin(t)'],

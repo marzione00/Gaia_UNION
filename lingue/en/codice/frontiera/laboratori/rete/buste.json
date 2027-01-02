@@ -1,5 +1,4 @@
 {
- "Buste dentro buste": "Envelopes inside envelopes",
  "porte, numero di sequenza": "ports, sequence number",
  "indirizzi da capo a capo": "end-to-end addresses",
  "indirizzi di questo tratto": "addresses of this hop",
@@ -23,5 +22,6 @@
  "!segmento": "segment",
  "!pacchetto": "packet",
  "!trama": "frame",
- "1 byte": "1 byte"
+ "1 byte": "1 byte",
+ "Incapsulamento: intestazioni dei quattro strati": "Encapsulation: headers of the four layers"
 }

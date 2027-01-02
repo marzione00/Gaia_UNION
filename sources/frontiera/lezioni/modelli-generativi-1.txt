@@ -17,8 +17,8 @@ Le griglie possibili sono $17^{64}$, circa $10^{78}$. Le cifre ne occupano un an
 Devi far disegnare una cifra a un amico al telefono, e puoi dirgli soltanto **due numeri**. Vi accordate prima, provando con centinaia di cifre: tu impari quali due numeri dire, lui che cosa disegnare quando li sente. Con due numeri soli siete costretti a dirvi l'essenziale: «alta o bassa, aperta o chiusa». Quando l'accordo funziona, lui può farne a meno di te: gli basta scegliere due numeri a caso e disegnare.
 @ You must get a friend to draw a digit over the phone, and you may tell them only **two numbers**. You agree beforehand, practising on hundreds of digits: you learn which two numbers to say, they learn what to draw when they hear them. With only two numbers you are forced to say the essential: “tall or short, open or closed”. When the agreement works, they can do without you: it is enough to choose two numbers at random and draw.
 :::
-La tua parte si chiama **codificatore**, la sua **disegnatore**. I due numeri sono il **codice**.
-@ Your part is called the **encoder**, theirs the **decoder**. The two numbers are the **code**.
+La tua parte si chiama **codificatore**, la sua **disegnatore**. I due numeri sono il **codice**, e il piano dei codici si chiama anche **spazio latente**.
+@ Your part is called the **encoder**, theirs the **decoder**. The two numbers are the **code**, and the plane of the codes is also called the **latent space**.
 L'analogia ha due limiti.
 @ The analogy has two limits.
 - Due persone userebbero parole. Qui il significato dei due numeri nasce dall'addestramento, e quasi mai corrisponde a una qualità con un nome.
@@ -74,7 +74,7 @@ Nessuna etichetta: la risposta giusta è l'ingresso stesso. Se $c$ e $g$ sono li
 = $$\lVert x-g(z)\rVert^2+\beta\,\sum_j\tfrac12\big(\mu_j^2+\sigma_j^2-1-\ln\sigma_j^2\big),\qquad z=\mu+\sigma\,\epsilon.$$
 La multa è la divergenza fra due campane. Il primo termine vuole codici ben separati, il secondo li stringe attorno all'origine: ne esce un piano senza buchi, in cui punti vicini danno disegni simili. Per inventare si estrae $z$ dalla campana standard e si calcola $g(z)$.
 @ The fine is the divergence between two bells. The first term wants well-separated codes, the second squeezes them around the origin: what comes out is a plane without holes, in which nearby points give similar drawings. To invent we draw $z$ from the standard bell and calculate $g(z)$.
-::: legge Due modi di avere un modello dei dati ¦ Two ways of having a model of the data
+::: legge Modelli discriminativi e modelli generativi ¦ Discriminative models and generative models
 Un modello che **distingue** impara $P(y\mid x)$: data l'immagine, la classe. Un modello che **genera** impara $P(x)$, oppure $P(x\mid y)$: quali immagini esistono, e con quale frequenza. Con il secondo e la regola di Bayes si ottiene anche il primo.
 @ A model that **discriminates** learns $P(y\mid x)$: given the image, the class. A model that **generates** learns $P(x)$, or $P(x\mid y)$: which images exist, and how often. With the second and Bayes' rule we obtain the first as well.
 :::

@@ -63,7 +63,7 @@ We repeat until the variable asked about remains. The clues are fixed before sta
 
 **The cost** is decided by the largest table met. In a tree-shaped network, eliminating from the leaves, the tables stay small and the work grows like the number of nodes. In a heavily interwoven network no order avoids enormous tables: the problem in general is NP-hard.
 
-::: definizione Three ways of drawing
+::: definizione Sampling methods
 **Rejecting.** We simulate whole cases, from parents to children, and keep those that agree with the clues.
 
 **Weighting.** The clues are fixed instead of drawn, and every case counts for the product of the probabilities the clues would have had.

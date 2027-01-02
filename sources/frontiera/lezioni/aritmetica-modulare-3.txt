@@ -52,7 +52,7 @@ Con $n$ primo il numero di passi divide sempre $n-1$: modulo $7$ si trova $6$ pe
 @ With $n$ prime the number of steps always divides $n-1$: modulo $7$ we find $6$ for base $3$ and $3$ for base $2$, modulo $23$ almost always $22$ or $11$. With $n=20$ base $3$ returns after $4$ steps, and base $6$ never: $6,16,16,16,\dots$ Looking at the points it is hard to predict the next one, and this apparent disorder is precious to those who want to hide a message.
 
 # formalismo
-::: legge Potenza per quadrati ¦ Power by squaring
+::: legge Elevamento a potenza per quadrati ¦ Exponentiation by squaring
 Se $e=\sum_je_j2^j$ è la scrittura binaria dell'esponente, $a^e=\prod_{e_j=1}a^{2^j}$. Servono $\lfloor\log_2e\rfloor$ quadrati e, al più, altrettanti prodotti.
 @ If $e=\sum_je_j2^j$ is the binary notation of the exponent, $a^e=\prod_{e_j=1}a^{2^j}$. $\lfloor\log_2e\rfloor$ squares are needed and, at most, as many products.
 :::

@@ -59,7 +59,7 @@ I dati $(a_0,\dots,a_{k-1})$ sono i coefficienti di $f(x)=a_0+a_1x+\dots+a_{k-1}
 
 La **distanza** fra due parole è il numero di posti in cui differiscono, come nel codice di Hamming, e un codice di distanza minima $d$ ripara $\lfloor(d-1)/2\rfloor$ errori.
 
-::: legge Che cosa ripara un polinomio
+::: legge Distanza minima e correzione
 Il codice ha distanza minima $d=n-k+1$, la più grande possibile per quei valori di $n$ e $k$. Ricostruisce fino a $n-k$ simboli **cancellati**, cioè perduti in posti noti, oppure corregge fino a $\left\lfloor\tfrac{n-k}2\right\rfloor$ simboli **sbagliati** in posti ignoti.
 :::
 

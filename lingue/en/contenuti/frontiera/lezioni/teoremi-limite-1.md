@@ -55,7 +55,7 @@ Let $X_1,X_2,\dots$ be independent observations, all with the same distribution,
 $E(\bar X_n)=\mu$ and the standard deviation of $\bar X_n$ is $\dfrac{\sigma}{\sqrt n}$.
 :::
 
-::: legge The two theorems, in words
+::: legge Statements of the two theorems
 **Law of large numbers**: as $n$ grows the probability that $\bar X_n$ is further from $\mu$ than a fixed amount, however small, tends to zero. **Central limit theorem**: if $\sigma$ is finite, for large $n$ $\bar X_n$ is approximately normal with mean $\mu$ and standard deviation $\tfrac{\sigma}{\sqrt n}$, whatever the starting distribution.
 :::
 

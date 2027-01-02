@@ -16,7 +16,7 @@ const FATTORIALE = [
     'jg ciclo          # ancora, se rdi > 1'
 ];
 const strumento = {
-    titolo: 'Un’istruzione alla volta',
+    titolo: 'Processore: esecuzione delle istruzioni',
     predefiniti: { codice: FATTORIALE, registri: {}, passo: 0 },
     apri(q) {
         let corsa = null,

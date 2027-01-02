@@ -70,7 +70,7 @@ $$\begin{aligned}\ket0\ket0&\;\parte{h}{\xrightarrow{\,H^{\otimes n}}}\;\frac1{\
 [f] $f(x)$ : ogni ingresso porta con sé il proprio valore, con probabilità $2^{-n}$
 @ every input carries its own value, with probability $2^{-n}$
 :::
-::: legge Il calcolo in parallelo da solo è inutile ¦ Computing in parallel is useless by itself
+::: legge Limite del parallelismo quantistico ¦ Limit of quantum parallelism
 Se subito dopo $U_f$ si misurano i due registri, il risultato ha la stessa distribuzione di chi sceglie $x$ a caso e calcola $f(x)$ una volta.
 @ If the two registers are measured right after $U_f$, the result has the same distribution as choosing $x$ at random and computing $f(x)$ once.
 :::
@@ -84,7 +84,7 @@ Se $f$ è costante vale $\pm1$, se $f$ è $0$ metà delle volte e $1$ l'altra me
 @ If $f$ is constant it equals $\pm1$, if $f$ is $0$ half the time and $1$ the other half it equals zero. One run tells the two cases apart with certainty, and no value of $f$ has been read. It is [the first of the algorithms](unit:deutsch-jozsa-e-bernstein-vazirani-2) of the next sector.
 **Confrontare due stati.** Un'altra relazione che si legge in fretta è la somiglianza. Una porta **Fredkin** scambia due qubit quando il controllo è a $1$. Con il controllo fra due $H$ diventa un confronto.
 @ **Comparing two states.** Another relation that can be read quickly is similarity. A **Fredkin** gate swaps two qubits when the control is at $1$. With the control between two $H$ it becomes a comparison.
-::: legge La prova dello scambio ¦ The swap test
+::: legge Prova dello scambio ¦ Swap test
 Due qubit sono in $\ket a$ e $\ket b$, un controllo in $\ket0$. Si applicano $H$ al controllo, lo scambio controllato, $H$ al controllo. La lettura del controllo dà $0$ con probabilità
 @ Two qubits are in $\ket a$ and $\ket b$, a control in $\ket0$. We apply $H$ to the control, the controlled swap, $H$ to the control. The reading of the control gives $0$ with probability
 = $$P(0)=\frac{1+|\braket ab|^2}2.$$
@@ -101,8 +101,8 @@ Con $n$ qubit la lettura finale dà $n$ bit. Uno stato ha $2^n$ ampiezze, e da $
 # dimostrazione
 **Leggere tutto equivale a scegliere a caso.** Lo stato è $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$, e i termini sono configurazioni diverse, perché hanno ingressi diversi. La regola di Born assegna a ciascuna $\bigl|\tfrac1{\sqrt{2^n}}\bigr|^2=2^{-n}$. Esce dunque una coppia $(x,f(x))$ con $x$ uniforme. $\square$
 @ **Reading everything amounts to choosing at random.** The state is $\tfrac1{\sqrt{2^n}}\sum_x\ket x\ket{f(x)}$, and the terms are different configurations, because they have different inputs. Born's rule assigns to each $\bigl|\tfrac1{\sqrt{2^n}}\bigr|^2=2^{-n}$. So a pair $(x,f(x))$ comes out with $x$ uniform. $\square$
-**La prova dello scambio.** Dopo la prima $H$ e lo scambio controllato lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. La seconda $H$ sul controllo mette in $\ket0$ la parte $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. La sua lunghezza al quadrato è
-@ **The swap test.** After the first $H$ and the controlled swap the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. The second $H$ on the control puts in $\ket0$ the part $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. Its squared length is
+**Prova dello scambio.** Dopo la prima $H$ e lo scambio controllato lo stato è $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. La seconda $H$ sul controllo mette in $\ket0$ la parte $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. La sua lunghezza al quadrato è
+@ **Swap test.** After the first $H$ and the controlled swap the state is $\tfrac1{\sqrt2}\bigl(\ket0\ket a\ket b+\ket1\ket b\ket a\bigr)$. The second $H$ on the control puts in $\ket0$ the part $\tfrac12\bigl(\ket a\ket b+\ket b\ket a\bigr)$. Its squared length is
 = $$\tfrac14\bigl(1+1+2\operatorname{Re}\braket ab\braket ba\bigr)=\tfrac12\bigl(1+|\braket ab|^2\bigr),$$
 perché $\braket ab\braket ba=|\braket ab|^2$. $\square$
 @ because $\braket ab\braket ba=|\braket ab|^2$. $\square$

@@ -71,7 +71,7 @@ It is the elimination of one variable at a time, in the order of time: with $K$ 
 
 **Seeing and doing.** Observing $X=x$ means choosing, among all the cases, those in which it happened. Imposing $X=x$ means changing the mechanism that decides $X$: we write $\operatorname{do}(X=x)$.
 
-::: legge Cutting the arrows
+::: legge Effect of an intervention
 If the arrows are causal, the effect of $\operatorname{do}(X=x)$ is calculated by removing the arrows that **enter** $X$, fixing $X=x$, and leaving all the other tables the same.
 :::
 

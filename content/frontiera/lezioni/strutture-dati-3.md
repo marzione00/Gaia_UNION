@@ -69,7 +69,7 @@ $$\parte{a}{A}<\parte{x}{x}<\parte{b}{B}<\parte{y}{y}<\parte{c}{C}$$
 
 Se il ramo troppo lungo è quello di mezzo, $B$, una rotazione sola lo lascia com'era. Prima si ruota dentro il figlio, poi sul nodo: due rotazioni. Dopo un inserimento basta correggere un solo punto, il più basso squilibrato.
 
-::: legge Un albero AVL è basso
+::: legge Altezza di un albero AVL
 Un albero AVL con $n$ chiavi ha altezza
 
 $$h<1{,}4405\,\log_2(n+2).$$

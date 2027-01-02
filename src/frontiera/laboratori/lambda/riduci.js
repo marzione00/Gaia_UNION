@@ -3,7 +3,7 @@ import { eFunzione, eNome, grandezza, leggiTermine, numeroDi, riduci, scriviTerm
 import { el, scelta } from '../comune.js';
 import { disegnaTermine } from './disegno.js';
 
-export const titolo = 'Una sostituzione alla volta';
+export const titolo = 'Riduzione di un termine';
 export const predefiniti = { termine: '(\\x. x x) (\\y. y)', strategia: 'fuori', passo: 0 };
 const STRATEGIE = [
     ['fuori', 'prima la più esterna'],

@@ -7,7 +7,7 @@ import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Strade: trovare un oggetto senza toccarlo';
+export const titolo = 'Misura senza interazione';
 export const predefiniti = { giri: 6, presente: true };
 const [CX, CY, R] = [46, 236, 168],
     PROVE = 1000;

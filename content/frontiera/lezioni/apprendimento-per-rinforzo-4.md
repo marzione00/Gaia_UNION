@@ -53,7 +53,7 @@ La curva ha cali vistosi: verso il gruppo $40$ l'agente gioca peggio che al $30$
 
 **La strategia come funzione.** Una rete, o quattro pesi, riceve lo stato e dà una **probabilità** a ogni mossa: $\pi_\theta(a\mid s)$. Il caso serve a provare varianti, e rende il risultato una funzione liscia dei pesi.
 
-::: legge La spinta delle mosse riuscite
+::: legge Gradiente della strategia
 Per far crescere il raccolto medio $J(\theta)$ si seguono
 
 $$\nabla J(\theta)=\mathbb E\Big[\sum_t\nabla\ln\pi_\theta(a_t\mid s_t)\,(G_t-b)\Big],$$

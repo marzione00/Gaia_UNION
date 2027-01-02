@@ -74,7 +74,7 @@ $$(\lambda \parte{x}{x}.\;\parte{x}{x}\;\parte{x}{x})\;\parte{a}{A}\;\longrighta
 
 È l'**unica** regola di calcolo. Tutto il resto sono nomi per termini utili.
 
-::: definizione I numeri di Church
+::: definizione Numeri di Church
 Il numero $n$ è la funzione che applica $n$ volte:
 
 $$0=\lambda f\,x.\,x,\qquad1=\lambda f\,x.\,f\,x,\qquad2=\lambda f\,x.\,f\,(f\,x),\qquad n=\lambda f\,x.\,f^{\,n}(x).$$
@@ -82,7 +82,7 @@ $$0=\lambda f\,x.\,x,\qquad1=\lambda f\,x.\,f\,x,\qquad2=\lambda f\,x.\,f\,(f\,x
 
 Il primo argomento, $f$, è l'azione; il secondo, $x$, è il punto di partenza. Lo zero ignora l'azione e restituisce la partenza intatta. Il successivo di $n$ fa ciò che fa $n$, e poi agisce ancora una volta. Per sommare si parte dal punto a cui è arrivato l'altro numero.
 
-::: legge Aritmetica senza numeri
+::: legge Operazioni aritmetiche
 $$\text{SUCC}=\lambda n\,f\,x.\,f\,(n\,f\,x),\qquad\text{PIU}=\lambda m\,n\,f\,x.\,m\,f\,(n\,f\,x),\qquad\text{PER}=\lambda m\,n\,f.\,m\,(n\,f).$$
 :::
 

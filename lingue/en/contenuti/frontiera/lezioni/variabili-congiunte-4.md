@@ -53,7 +53,7 @@ In the total the success rate is $0.78$ for A and $0.8257$ for B, and the correl
 $Z$ is a **confounder** for the link between $X$ and $Y$ if it influences both $X$ and $Y$. Within each value of $Z$ the link can be different from, or opposite to, that in the total.
 :::
 
-::: legge Comparison under equal conditions
+::: legge Adjustment for a confounder
 If $Z$ is the only confounder, the effect of setting $X=x$ is calculated by weighting every group with its frequency in the whole population: $\sum_z P(Y=1\mid X=x,Z=z)\,P(Z=z)$.
 :::
 

@@ -63,7 +63,7 @@ A small distance guarantees almost equal results: the probability of any reading
 A set of gates is **universal** if, for every gate $U$ and every $\varepsilon>0$, a circuit made with those gates has distance from $U$ smaller than $\varepsilon$.
 :::
 
-::: legge Two letters for one qubit, three for all
+::: legge Universality of $H$, $T$ and CNOT
 $\{H,T\}$ is universal for one-qubit gates. $\{H,T,\mathrm{CNOT}\}$ is universal for gates on any number of qubits.
 :::
 

@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'La casella si calcola';
+export const titolo = 'Tabella hash: inserimento e collisioni';
 export const predefiniti = { chiavi: [42, 17, 63, 28, 91, 35], posti: 7, modo: 'liste', passo: undefined };
 
 export function apri(q) {

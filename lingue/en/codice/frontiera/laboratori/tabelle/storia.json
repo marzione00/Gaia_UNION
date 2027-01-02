@@ -1,5 +1,4 @@
 {
- "Transazioni che si incrociano": "Transactions that interleave",
  "Azioni eseguite": "Actions executed",
  "valori ora": "values now",
  "una alla volta": "one at a time",
@@ -16,5 +15,6 @@
  "legge": "reads",
  "scrive": "writes",
  "!dati": "data",
- "Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega. I valori tornano per caso, perché le somme si possono scambiare.": "Each should come before the other: no order explains them. The values come right by chance, because additions can be exchanged."
+ "Ciascuna dovrebbe venire prima dell’altra: nessun ordine le spiega. I valori tornano per caso, perché le somme si possono scambiare.": "Each should come before the other: no order explains them. The values come right by chance, because additions can be exchanged.",
+ "Transazioni: serializzabilità": "Transactions: serialisability"
 }

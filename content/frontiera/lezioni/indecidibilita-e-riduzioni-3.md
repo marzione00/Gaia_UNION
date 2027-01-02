@@ -63,7 +63,7 @@ $$\parte{w}{w}\;\xrightarrow{\;\parte{f}{f}\;}\;f(w)\;\xrightarrow{\;\parte{b}{\
 [b] $B$ : chi sa rispondere su $B$ risponde anche su $A$: tutta la scatola è un giudice di $A$
 :::
 
-::: legge Come viaggia l'impossibilità
+::: legge Trasferimento dell'indecidibilità
 Se $A\le_mB$ e $B$ è decidibile, anche $A$ lo è. Quindi, se $A\le_mB$ e $A$ è **indecidibile**, lo è anche $B$. Lo stesso vale mettendo «riconoscibile» al posto di «decidibile».
 :::
 
@@ -89,7 +89,7 @@ Emil Post trovò le idee principali di questa teoria negli anni Venti, prima di 
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Come viaggia l'impossibilità.** Se $G$ decide $B$ e $f$ riduce $A$ a $B$, il programma «calcola $f(w)$, poi rispondi come $G$» decide $A$: si ferma, perché si fermano entrambe le parti, e la risposta è quella giusta per la definizione di riduzione. $\square$
+**Trasferimento dell'indecidibilità.** Se $G$ decide $B$ e $f$ riduce $A$ a $B$, il programma «calcola $f(w)$, poi rispondi come $G$» decide $A$: si ferma, perché si fermano entrambe le parti, e la risposta è quella giusta per la definizione di riduzione. $\square$
 
 **Il teorema di Rice.** Sia $V$ il programma che gira per sempre su ogni ingresso. Supponiamo che $V$ sia **senza** la proprietà $\mathcal P$ (altrimenti si ragiona con la proprietà contraria), e sia $S$ un programma che la possiede. Riduciamo $H$ a $\mathcal P$. Data una coppia $\langle P,x\rangle$ scriviamo il programma $Q$:
 
@@ -100,7 +100,7 @@ $$\begin{gathered}Q(y):\;\text{esegui }P\text{ su }x\text{, senza mostrare nulla
 
 Quindi $\langle P,x\rangle\in H$ se e solo se $Q$ ha la proprietà. Il testo di $Q$ si scrive subito, senza eseguire $P$: è una riduzione. $\square$
 
-::: legge Nessun programma riconosce le grammatiche ambigue
+::: legge Indecidibilità dell'ambiguità
 Il problema delle tessere si riduce a «questa [grammatica è ambigua](unit:grammatiche-e-analizzatori-2)?».
 :::
 

@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { finestraDi, pallino, TINTE } from '../punti.js';
 
-export const titolo = 'Componenti principali: distendere una striscia';
+export const titolo = 'Riduzione non lineare: distanze lungo la superficie';
 export const predefiniti = { vicini: 4, massimo: 12, quanti: 90 };
 
 export function apri(q) {

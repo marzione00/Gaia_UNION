@@ -68,7 +68,7 @@ $$S(b)=-\frac1n\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big].$$
 
 It is maximum likelihood, with the sign changed. It is also called **cross-entropy**.
 
-::: legge The shape of the climb
+::: legge Convexity of the loss
 The gradient is $\nabla S=\tfrac1nX^{\mathsf T}(p-y)$, and the matrix of second derivatives is $\tfrac1nX^{\mathsf T}WX$ with $W$ diagonal with elements $p_i(1-p_i)$. So $S$ is convex: a single bottom, and going down we find it.
 :::
 

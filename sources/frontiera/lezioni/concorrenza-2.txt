@@ -65,7 +65,7 @@ $$\parte{v}{\text{⟦vietata¦forbidden⟧}}\qquad\quad\parte{s}{\text{⟦stallo
 [b] ⟶ : una strada che **aggira** la zona arriva in fondo
 @ a path that goes **around** the zone reaches the end
 :::
-::: legge Quattro condizioni e un rimedio ¦ Four conditions and a remedy
+::: legge Condizioni necessarie per lo stallo ¦ Necessary conditions for deadlock
 Uno stallo richiede quattro cose insieme: risorse che si usano uno alla volta; qualcuno che ne tiene una **mentre** ne aspetta un'altra; nessun modo di strapparla; un **giro chiuso** di attese. Ne basta una in meno, e lo stallo è impossibile.
 @ A deadlock requires four things together: resources used by one at a time; someone who holds one **while** waiting for another; no way of snatching it away; a **closed loop** of waits. One fewer is enough, and deadlock is impossible.
 Il rimedio più usato toglie la quarta: si numerano le serrature, e tutti le prendono in **ordine crescente**.

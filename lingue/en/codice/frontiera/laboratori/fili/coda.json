@@ -1,5 +1,4 @@
 {
- "Quanti posti in coda?": "How many places in the queue?",
  "Posti in coda": "Places in the queue",
  "finito al tempo": "finished at time",
  "attese di chi produce": "producer waits",
@@ -17,5 +16,6 @@
  "Con {0} {1} si finisce al tempo {2}. Le linee sottili sono le attese: dove si può guadagnare ancora?": "With {0} {1} we finish at time {2}. The thin lines are the waits: where is there still something to gain?",
  "dispari": null,
  "posto": "place",
- "posti": "places"
+ "posti": "places",
+ "Produttore e consumatore: coda limitata": "Producer and consumer: bounded queue"
 }

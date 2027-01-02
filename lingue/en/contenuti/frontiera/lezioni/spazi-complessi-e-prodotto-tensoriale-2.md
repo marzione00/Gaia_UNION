@@ -78,8 +78,8 @@ $$\begin{pmatrix}\parte{a}{a}&\parte{a}{b}\\\parte{a}{c}&\parte{a}{d}\end{pmatri
 [b] $B$ : the one acting on the second: it works inside each block
 :::
 
-::: legge Actions that ignore each other
-When the sizes allow the products, $(A\otimes B)(C\otimes D)=(AC)\otimes(BD)$. In particular $(A\otimes B)(\vect{a}\otimes\vect{b})=(A\vect{a})\otimes(B\vect{b})$. Moreover $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$, and $\langle\vect{a}\otimes\vect{b},\,\vect{c}\otimes\vect{d}\rangle=\langle\vect{a},\vect{c}\rangle\langle\vect{b},\vect{d}\rangle$.
+::: legge Mixed-product rule
+When the sizes allow the products, $(A\otimes B)(C\otimes D)=(AC)\otimes(BD)$. In particular $(A\otimes B)(\vect{a}\otimes\vect{b})=(A\vect{a})\otimes(B\vect{b})$. Moreover $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$, and $\langle\vect{a}\otimes\vect{b},\,\vect{c}\otimes\vect{d}\rangle=\langle\vect{a},\vect{c}\rangle\langle\vect{b},\vect{d}\rangle$. The first equality is the **mixed-product rule**.
 :::
 
 It follows that the tensor product of two unitary matrices is unitary, that of two Hermitian ones is Hermitian, and the eigenvalues of $A\otimes B$ are all the products $\lambda_i\mu_j$.

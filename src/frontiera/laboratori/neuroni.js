@@ -1,4 +1,4 @@
-/** Laboratorio «Neuroni» (3.15.0): una rete piccola che impara un confine, le derivate che tornano indietro nel suo conto, i
+/** Laboratorio «Reti neurali» (3.15.0): una rete piccola che impara un confine, le derivate che tornano indietro nel suo conto, i
  * modi di scendere una valle stretta, il segnale che attraversa molti strati. */
 import * as confine from './neuroni/confine.js';
 import * as discesa from './neuroni/discesa.js';

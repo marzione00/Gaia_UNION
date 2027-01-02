@@ -61,7 +61,7 @@ Nel disegno $k=3$: tre gruppi di cinque punti, ognuno legato al proprio centro d
 
 Fissati i centri, ogni punto va al più vicino. Fissati i gruppi, il centro migliore è la loro **media**: è il numero che rende minima la somma dei quadrati, come nei minimi quadrati. Le due condizioni insieme danno il metodo della prossima lezione.
 
-::: legge Dentro e fra i gruppi
+::: legge Scomposizione della dispersione totale
 La dispersione totale si divide in due parti:
 
 $$\sum_i\lVert x_i-\bar x\rVert^2=\sum_i\lVert x_i-c_{g(i)}\rVert^2+\sum_mn_m\lVert c_m-\bar x\rVert^2.$$

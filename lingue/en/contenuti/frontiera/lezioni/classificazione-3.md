@@ -70,11 +70,11 @@ Recall and false alarms are calculated inside a single group, so they stay the s
 
 **The curve of all the trades.** Lowering the threshold from $+\infty$ to $-\infty$, the point (false alarms, recall) climbs from $(0,0)$ to $(1,1)$. The path is called the **ROC** curve. A useless score gives the diagonal. A perfect one passes through the corner $(0,1)$.
 
-::: legge The area under the curve is a probability
+::: legge Probabilistic interpretation of the area
 The area under the ROC curve is the probability that a positive taken at random has a higher score than a negative taken at random, counting ties as one half.
 :::
 
-::: legge The cheapest threshold
+::: legge Minimum-cost threshold
 Let $p$ be the probability that a case is positive, $c_M$ the cost of a missed case, $c_A$ that of a false alarm. It pays to raise the alarm when $p>\tfrac{c_A}{c_A+c_M}$.
 :::
 

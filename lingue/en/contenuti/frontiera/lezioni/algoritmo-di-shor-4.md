@@ -55,7 +55,7 @@ The ordinary curve is a rough estimate, obtained from the growth of the method a
 
 Craig Gidney and Martin Ekerå counted in 2019 the resources for a number of $b$ bits, with an optimised circuit. The formulas count **logical** qubits, that is already corrected ones, and Toffoli gates.
 
-::: legge The resources for an RSA key
+::: legge Resources for an RSA key
 For $b$ bits about $3b$ logical qubits and about $0.3\,b^3$ Toffoli gates are enough. The best ordinary method, the number field sieve, requires work proportional to $\exp\bigl(1.92\,(\ln n)^{1/3}(\ln\ln n)^{2/3}\bigr)$.
 :::
 
@@ -81,7 +81,7 @@ They are estimates on machines that do not exist, with precise assumptions on th
 
 **The discrete logarithm.** Digital signatures and key exchanges often use another problem: given $g$ and $y=g^x$, find $x$. This too is a period. The function $f(s,t)=g^sy^{-t}$ stays the same when $x$ is added to $s$ and $1$ to $t$: the step is a pair of numbers, and two transformed registers reveal it. On **elliptic curves** keys are shorter, $256$ bits, and precisely for this reason they fall to a smaller machine than the one needed for RSA.
 
-::: legge When it is time to move
+::: legge Time condition for migration
 If data must stay secret for $s$ years, changing the systems takes $m$ years, and the machine arrives in $q$ years, then with $s+m>q$ it is already late: part of the messages recorded today will be read while still important.
 :::
 

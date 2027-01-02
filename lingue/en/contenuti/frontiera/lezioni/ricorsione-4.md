@@ -88,7 +88,7 @@ A second scheme concerns searches that proceed by trial. In **backtracking** a s
 
 Recursive structures are reasoned about with **structural induction**: we prove the statement for the simplest cases, then show that, if it holds for the components, it holds for the whole.
 
-::: legge Numbers and operations
+::: legge Number of operations in an expression
 An expression with $n$ numbers contains exactly $n-1$ operations, whatever the arrangement of the brackets.
 :::
 
@@ -96,7 +96,7 @@ An expression with $n$ numbers contains exactly $n-1$ operations, whatever the a
 
 *Step.* A compound expression is an operation between two simpler expressions, with $a$ and $b$ numbers. By the induction hypothesis the two contain $a-1$ and $b-1$ operations. The whole expression contains $a+b$ numbers and $(a-1)+(b-1)+1=(a+b)-1$ operations. $\square$
 
-::: legge Nodes and height
+::: legge Number of nodes and height
 A binary tree of height $h$, counted in levels of nodes, has at most $2^h-1$ nodes.
 :::
 
@@ -322,6 +322,6 @@ In the queens problem, why does the program open only $2057$ calls instead of th
 
 **Elsewhere in the cluster**: a parser builds the tree of an expression starting from the text, and the station *Grammars and parsers* explains how. The first step of that work, recognising numbers and symbols, is entrusted to [finite automata](unit:automi-1).
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: R. Sedgewick and K. Wayne, *Algorithms*; B. Mandelbrot, *The Fractal Geometry of Nature*, for the Koch curve and figures that repeat.

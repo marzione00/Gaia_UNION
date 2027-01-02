@@ -51,7 +51,7 @@ Con molte strade basta una fase piccola per annullare tutto. Otto strade si spen
 
 ## Il formalismo {#formalismo}
 
-::: legge Tre regole per le strade
+::: legge Regole di composizione delle ampiezze
 **Prima.** Lungo una strada fatta di tappe, le ampiezze delle tappe si **moltiplicano**.
 
 **Seconda.** Se più strade portano allo stesso finale, e nulla registra quale è stata percorsa, le loro ampiezze si **sommano**, e la probabilità è il quadrato del modulo della somma.

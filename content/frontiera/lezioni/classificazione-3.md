@@ -70,11 +70,11 @@ Richiamo e falsi allarmi si calcolano dentro un gruppo solo, quindi restano ugua
 
 **La curva di tutti gli scambi.** Abbassando la soglia da $+\infty$ a $-\infty$, il punto (falsi allarmi, richiamo) sale da $(0,0)$ a $(1,1)$. Il tracciato si chiama curva **ROC**. Un punteggio inutile dà la diagonale. Uno perfetto passa per l'angolo $(0,1)$.
 
-::: legge L'area sotto la curva è una probabilità
+::: legge Interpretazione probabilistica dell'area
 L'area sotto la curva ROC è la probabilità che un positivo preso a caso abbia un punteggio più alto di un negativo preso a caso, contando mezzo i pareggi.
 :::
 
-::: legge La soglia che costa meno
+::: legge Soglia di costo minimo
 Sia $p$ la probabilità che un caso sia positivo, $c_M$ il costo di un caso mancato, $c_A$ quello di un falso allarme. Conviene dare l'allarme quando $p>\tfrac{c_A}{c_A+c_M}$.
 :::
 

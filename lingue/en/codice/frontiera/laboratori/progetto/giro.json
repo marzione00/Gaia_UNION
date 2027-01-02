@@ -1,5 +1,4 @@
 {
- "Un giro che passa da tutte": "A tour through all of them",
  "sempre alla più vicina": "always to the nearest",
  "lungo l’albero minimo": "along the minimum tree",
  "Incroci sciolti": "Crossings undone",
@@ -13,5 +12,6 @@
  "Due tratti sono stati sostituiti con altri due più corti.": "Two stretches have been replaced by two shorter ones.",
  "Il primo tentativo. Vai avanti per scambiare due tratti alla volta; tocca il piano per spostare la città più vicina.": "The first attempt. Move forward to exchange two stretches at a time; touch the plane to move the nearest city.",
  "nuovo": null,
- "partenza": null
+ "partenza": null,
+ "Commesso viaggiatore: soluzioni approssimate": "Travelling salesman: approximate solutions"
 }

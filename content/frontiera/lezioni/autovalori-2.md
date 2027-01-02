@@ -107,13 +107,13 @@ $$1\le\text{molteplicità geometrica}\le\text{molteplicità algebrica}.$$
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge Gli autovalori sono le radici del polinomio caratteristico
+::: legge Radici del polinomio caratteristico
 Un numero $\lambda$ è autovalore di $A$ se e solo se $\det(A-\lambda I)=0$.
 :::
 
 **Dimostrazione.** Il numero $\lambda$ è autovalore quando esiste $\vect{v}\neq\vect{0}$ con $(A-\lambda I)\vect{v}=\vect{0}$. Poniamo $N=A-\lambda I$. Se $N$ fosse invertibile, moltiplicando per $N^{-1}$ si avrebbe $\vect{v}=N^{-1}\vect{0}=\vect{0}$, contro l'ipotesi. Quindi $N$ manca di inversa, e una matrice quadrata senza inversa ha determinante nullo. Viceversa, se $\det N=0$ le colonne di $N$ sono linearmente dipendenti: esiste una loro combinazione, con coefficienti $v_1,\dots,v_n$ in parte diversi da zero, che dà il vettore nullo. Quella combinazione è proprio $N\vect{v}=\vect{0}$ con $\vect{v}\neq\vect{0}$. $\square$
 
-::: legge Autovalori distinti, autovettori indipendenti
+::: legge Indipendenza degli autovettori
 Autovettori $\vect{v}_1,\dots,\vect{v}_k$ relativi ad autovalori tutti diversi fra loro sono linearmente indipendenti.
 :::
 

@@ -63,7 +63,7 @@ Sia $B$ il numero di elementi in un blocco e sia $n$ abbastanza grande che una c
 @ | the last index of the matrix | advances by one place | $1/B$ |
 | un altro indice | salta una riga | $1$ |
 @ | another index | jumps a row | $1$ |
-::: legge I tre ordini del prodotto ¦ The three orders of the product
+::: legge Mancati nel prodotto di matrici ¦ Misses in matrix multiplication
 Per $c_{ij}\leftarrow c_{ij}+a_{ik}b_{kj}$, sui $n^3$ giri i mancati sono circa:
 @ For $c_{ij}\leftarrow c_{ij}+a_{ik}b_{kj}$, over the $n^3$ rounds the misses are about:
 - con $k$ all'interno, $n^3\big(1+\tfrac1B\big)$: $c$ ferma, $a$ in fila, $b$ a salti;
@@ -86,7 +86,7 @@ $$\parte{r}{\tfrac{n^2}{B}}\qquad\parte{c}{n^2}\qquad\parte{q}{\tfrac{n^2}{B}\;\
 [q] $q$ : a quadretti di lato $q$: come per righe, e in più si resta **vicini in entrambe le direzioni**, che serve quando un'altra matrice è letta per colonne
 @ by tiles of side $q$: as by rows, and moreover we stay **close in both directions**, which helps when another matrix is read by columns
 :::
-::: legge Lavorare a quadretti ¦ Working by tiles
+::: legge Algoritmo a blocchi ¦ Blocked algorithm
 Si dividono le matrici in quadretti $q\times q$ e si esegue il prodotto quadretto per quadretto, con sei cicli. Se tre quadretti stanno insieme nella cache, $3q^2\le Z$ elementi, i mancati sono al più $\dfrac{3n^3}{qB}$.
 @ Divide the matrices into $q\times q$ tiles and carry out the product tile by tile, with six loops. If three tiles fit together in the cache, $3q^2\le Z$ elements, the misses are at most $\dfrac{3n^3}{qB}$.
 :::

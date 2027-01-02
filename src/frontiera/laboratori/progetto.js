@@ -1,4 +1,4 @@
-/** Laboratorio «Progetto» (3.10.0): scelte golose, tabelle di sottoproblemi, cammini con pesi negativi, flussi, un giro. */
+/** Laboratorio «Progettazione di algoritmi» (3.10.0): scelte golose, tabelle di sottoproblemi, cammini con pesi negativi, flussi, un giro. */
 import * as cammini from './progetto/cammini.js';
 import * as flusso from './progetto/flusso.js';
 import * as giro from './progetto/giro.js';

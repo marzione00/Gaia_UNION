@@ -75,7 +75,7 @@ $$\parte{s}{\pi}\Big(\parte{g}{\sigma_{n>1}\big(\gamma_{\text{name}}}(\parte{f}{
 
 **The blank.** `NULL` means "unknown value". A comparison with the unknown gives a third result, neither true nor false, and `WHERE` keeps only what is **true**. To look for blanks we write `IS NULL`. The summary functions, `COUNT(column)`, `SUM`, `AVG`, skip them; `COUNT(*)` counts the rows anyway.
 
-::: legge Three truth values
+::: legge Three-valued logic
 With $T$ true, $F$ false and $?$ unknown: $T\land{?}={?}$, $\;F\land{?}=F$, $\;T\lor{?}=T$, $\;F\lor{?}={?}$, $\;\lnot{?}={?}$. The result is certain only when it would be the same with any value in place of the blank.
 :::
 

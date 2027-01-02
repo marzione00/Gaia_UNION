@@ -86,7 +86,7 @@ Si usano casi **mai visti** nell'addestramento. Su quelli visti un modello che h
 = $$\bar f_j(v)=\frac1n\sum_{i=1}^nf\big(x_{i1},\dots,v,\dots,x_{ip}\big).$$
 La curva che ne esce dice se il rischio sale, scende o ha una soglia.
 @ The resulting curve says whether the risk rises, falls or has a threshold.
-::: legge Una spiegazione è un altro modello ¦ An explanation is another model
+::: legge Fedeltà e destinatario di una spiegazione ¦ Faithfulness and audience of an explanation
 Un'importanza, una curva media, una frase riassumono milioni di operazioni in poche parole. Qualcosa va perso sempre. Di ogni spiegazione conviene chiedere: quanto è **fedele** al modello, e per **chi** è stata fatta?
 @ An importance, an average curve, a sentence summarise millions of operations in a few words. Something is always lost. Of every explanation it is worth asking: how **faithful** is it to the model, and for **whom** was it made?
 :::

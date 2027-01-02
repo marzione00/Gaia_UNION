@@ -94,7 +94,7 @@ La lettura per colonne ha un vantaggio quando le equazioni sono molte. Un sistem
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge Zero, una o infinite
+::: legge Numero delle soluzioni
 Un sistema lineare che ha due soluzioni diverse ne ha infinite.
 :::
 
@@ -104,7 +104,7 @@ $$A\vect{x}_t=A\vect{p}+t(A\vect{q}-A\vect{p})=\vect{b}+t(\vect{b}-\vect{b})=\ve
 
 Ogni $\vect{x}_t$ è una soluzione. Poiché $\vect{q}-\vect{p}\neq\vect{0}$, valori diversi di $t$ danno punti diversi, e le soluzioni sono infinite. $\square$
 
-::: legge Le combinazioni conservano le soluzioni
+::: legge Invarianza delle soluzioni per combinazione
 Sostituendo in un sistema l'equazione $E_i$ con $E_i+kE_j$, dove $j\neq i$ e $k$ è un numero qualsiasi, le soluzioni restano le stesse.
 :::
 

@@ -6,7 +6,7 @@ import { scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, percento } from '../punti.js';
 
-export const titolo = 'Strade: due fenditure, un arrivo alla volta';
+export const titolo = 'Doppia fenditura: arrivi e frange';
 export const predefiniti = {
     aperte: 'entrambe',
     distanza: APPARATO.distanza,

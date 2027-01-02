@@ -1,5 +1,4 @@
 {
- "Officina: una porta controllata in tre pezzi": "Workshop: a controlled gate in three pieces",
  "RY": null,
  "SX": null,
  "un giro di 60° attorno a y": "a turn of 60° about y",
@@ -31,5 +30,6 @@
  "qui": null,
  "dopo": null,
  "!a 1": "at 1",
- "!a 0": "at 0"
+ "!a 0": "at 0",
+ "Decomposizione di una porta controllata": "Decomposition of a controlled gate"
 }

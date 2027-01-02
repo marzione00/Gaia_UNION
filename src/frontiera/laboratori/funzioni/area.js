@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { scelta } from '../comune.js';
 import { altezza, Piano } from '../piano.js';
 
-export const titolo = 'Area: le strisce che si assottigliano';
+export const titolo = 'Integrale definito: somme di rettangoli';
 export const predefiniti = { f: 'x^2', x: [0, 1], n: 4, regola: 'sinistra' };
 
 const QUANTE = [1, 2, 4, 6, 8, 12, 16, 32, 64, 128],

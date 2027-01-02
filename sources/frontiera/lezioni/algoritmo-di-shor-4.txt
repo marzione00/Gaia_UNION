@@ -58,7 +58,7 @@ La curva ordinaria è una stima grossolana, ricavata dalla crescita del metodo e
 # formalismo
 Craig Gidney e Martin Ekerå hanno contato nel 2019 le risorse per un numero di $b$ bit, con un circuito ottimizzato. Le formule contano qubit **logici**, cioè già corretti, e porte Toffoli.
 @ Craig Gidney and Martin Ekerå counted in 2019 the resources for a number of $b$ bits, with an optimised circuit. The formulas count **logical** qubits, that is already corrected ones, and Toffoli gates.
-::: legge Le risorse per una chiave RSA ¦ The resources for an RSA key
+::: legge Risorse per una chiave RSA ¦ Resources for an RSA key
 Per $b$ bit bastano circa $3b$ qubit logici e circa $0{,}3\,b^3$ porte Toffoli. Il miglior metodo ordinario, il crivello del campo numerico, richiede un lavoro proporzionale a $\exp\bigl(1{,}92\,(\ln n)^{1/3}(\ln\ln n)^{2/3}\bigr)$.
 @ For $b$ bits about $3b$ logical qubits and about $0.3\,b^3$ Toffoli gates are enough. The best ordinary method, the number field sieve, requires work proportional to $\exp\bigl(1.92\,(\ln n)^{1/3}(\ln\ln n)^{2/3}\bigr)$.
 :::
@@ -84,7 +84,7 @@ Sono stime su macchine che non esistono, con ipotesi precise sulla qualità dei 
 @ They are estimates on machines that do not exist, with precise assumptions on the quality of the qubits. In six years the number of real qubits for RSA has fallen twenty times, without anyone building anything: algorithms and codes have improved. Whoever reads this table some time from now should look for a more recent row.
 **Il logaritmo discreto.** Le firme digitali e gli scambi di chiavi usano spesso un altro problema: dati $g$ e $y=g^x$, trovare $x$. Anche questo è un periodo. La funzione $f(s,t)=g^sy^{-t}$ resta uguale quando si aggiunge $x$ a $s$ e $1$ a $t$: il passo è una coppia di numeri, e due registri trasformati lo rivelano. Sulle **curve ellittiche** le chiavi sono più corte, $256$ bit, e proprio per questo cadono con una macchina più piccola di quella che serve per RSA.
 @ **The discrete logarithm.** Digital signatures and key exchanges often use another problem: given $g$ and $y=g^x$, find $x$. This too is a period. The function $f(s,t)=g^sy^{-t}$ stays the same when $x$ is added to $s$ and $1$ to $t$: the step is a pair of numbers, and two transformed registers reveal it. On **elliptic curves** keys are shorter, $256$ bits, and precisely for this reason they fall to a smaller machine than the one needed for RSA.
-::: legge Quando bisogna muoversi ¦ When it is time to move
+::: legge Condizione temporale per la migrazione ¦ Time condition for migration
 Se i dati devono restare segreti per $s$ anni, cambiare i sistemi richiede $m$ anni, e la macchina arriva fra $q$ anni, allora con $s+m>q$ è già tardi: una parte dei messaggi registrati oggi verrà letta quando è ancora importante.
 @ If data must stay secret for $s$ years, changing the systems takes $m$ years, and the machine arrives in $q$ years, then with $s+m>q$ it is already late: part of the messages recorded today will be read while still important.
 :::

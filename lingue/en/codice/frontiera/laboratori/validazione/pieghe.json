@@ -1,5 +1,4 @@
 {
- "Validazione: un esame per ogni parte": "Validation: an exam for every part",
  "parte lasciata fuori": "part left out",
  "{0} di {1}": "{0} of {1}",
  "numero delle parti": "number of parts",
@@ -24,5 +23,6 @@
  "Resta fuori la parte {0}, in giallo: la curva è stata adattata senza di lei.": "Part {0} is left out, in yellow: the curve was fitted without it.",
  "!manopola": "knob",
  "!uno": null,
- "!due": null
+ "!due": null,
+ "Validazione incrociata: scelta di un parametro": "Cross-validation: choice of a parameter"
 }

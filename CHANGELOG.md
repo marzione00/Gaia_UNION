@@ -1,3 +1,34 @@
+# 3.23.0: i rimandi alle Artes
+
+- GAIA conosce le altre opere dell'autore. Ogni stazione dell'informatica, dei dati, del quantum e della cybersecurity, trentadue delle quaranta di matematica e trentasei unità della prima galassia indicano la pagina da cui l'argomento continua: 345 rimandi a 232 pagine di dieci siti, nella lingua di chi legge.
+- Il riquadro «Continua nelle Artes» sta alla fine di ogni lezione e di ogni capitolo collegato, e nel pannello della stazione. Un'opera scritta in una lingua sola lo dichiara.
+- Le stazioni in allestimento, comprese le venti di Vallarcana, si aprono anche dal pannello e dicono dove studiare nel frattempo.
+- In fondo a «Elenco e laboratori» ci sono tutte le opere, ciascuna con la sua descrizione. La pagina delle fonti le nomina.
+- I collegamenti delle lezioni ad Ars Programmandi aprono il laboratorio del linguaggio usato, e dall'edizione inglese portano alle pagine inglesi. Prima portavano tutti all'ingresso italiano.
+- La prima lezione su Qiskit indicava Ars Programmandi per provare i circuiti, che lì non si possono eseguire. Ora indica il laboratorio di Ars Computandi Quantica.
+- Gli indirizzi nascono da un indice delle pagine letto nei repository delle opere, e un programma li apre tutti in un browser e controlla che compaia la lezione annunciata.
+
+# 3.22.0: applicazioni quantistiche
+
+- Quantumbra completa il suo quinto settore, «Applicazioni»: tre stazioni nuove, su simulazione quantistica, metodi variazionali e apprendimento automatico quantistico. Sono dodici lezioni in italiano e in inglese, con 60 esercizi svolti a passi e 36 domande che spiegano ogni risposta.
+- Tre laboratori nuovi, con dodici strumenti. «Simulazione quantistica» segue i livelli di energia di una catena di spin, la fa evolvere con la formula di Trotter, scompone una stringa di Pauli in porte, confronta la memoria di un calcolatore ordinario con le porte di uno quantistico.
+- «Metodi variazionali» cerca l'energia di una molecola di idrogeno con un angolo solo, scende lungo un gradiente misurato, divide un grafo con il QAOA, ricava il valore a rumore zero prolungando una curva. Gli integrali della molecola si calcolano nella pagina e coincidono con quelli pubblicati.
+- «Apprendimento quantistico» codifica i dati negli angoli di un qubit, separa due classi con un kernel quantistico e con uno ordinario, insegna una curva a un circuito che riceve il dato più volte, mostra le somiglianze che svaniscono con molti qubit.
+- Le ultime lezioni di ogni stazione mettono a confronto annunci e verifiche fino al 2026: quali risultati sono stati rifatti con calcolatori ordinari, quanto costa simulare il cofattore dell'azoto, dove un vantaggio è dimostrato e dove manca.
+- In queste lezioni anche problemi, esempi, errori ed esercizi portano il nome dell'argomento.
+- Le lezioni su osservabili, stima di fase, piattaforme, correzione degli errori, programmi, kernel, reti profonde, serie di Fourier e problemi intrattabili portano ora a quelle nuove.
+- Ogni numero scritto nelle lezioni si ricalcola a ogni prova, ogni programma stampato è stato eseguito, ogni domanda di comprensione è stata risolta una seconda volta senza vedere la risposta. Date e misure citate sono state controllate sulle fonti.
+- Una prova nuova controlla che nelle formule il segno di prodotto fra stati abbia sempre i suoi due argomenti.
+
+# 3.21.0: titoli accademici per definizioni, leggi e strumenti
+
+- Dopo le lezioni, anche i riquadri di definizioni, leggi e metodi portano il nome dell'argomento: 419 su 778 sono cambiati, in italiano e in inglese. «Quanto si può guadagnare» diventa «Legge di Amdahl», «Ignoranza alla pari» diventa «Uguaglianza delle entropie», «Il ponte con le successioni» diventa «Caratterizzazione per successioni».
+- I laboratori hanno il nome della materia che trattano, 56 su 85, e i loro strumenti il nome della tecnica: «Strade» diventa «Interferenza», «Indizi e credenze» diventa «Reti bayesiane», «La spinta» diventa «Oscillazioni di Rabi».
+- «Idea in parole», problemi, esempi, errori comuni ed esercizi restano come erano, con parole di tutti i giorni.
+- Trenta lezioni dicono ora il nome tecnico che mancava: fra gli altri legge di Amdahl, somma di sottoinsieme, ereditarietà, copertura di un intervallo, test di permutazione, proprietà di Markov locale, ipotesi distribuzionale, effetto Zenone quantistico, limite di Hamming quantistico, stato GHZ.
+- Una prova nuova controlla che questi titoli siano brevi, diversi fra loro, senza domande e senza articolo iniziale, nelle due lingue.
+- Correzione: due tocchi ravvicinati di Esc nella frontiera salgono di due livelli anche su una macchina lenta. Prima il secondo andava perso se la pagina non si era ancora ridisegnata. Lo ha trovato la prova automatica, che ora aspetta che la pagina cambi invece di contare i secondi.
+
 # 3.20.0: titoli accademici
 
 - Le lezioni della frontiera hanno titoli che nominano l'argomento come i libri universitari: 342 su 380 sono cambiati, in italiano e in inglese. «Chi comanda chi» diventa «Rinculo di fase», «Quanto dura un qubit» diventa «Rilassamento e decoerenza», «La direzione che resta» diventa «Autovettori e autovalori».

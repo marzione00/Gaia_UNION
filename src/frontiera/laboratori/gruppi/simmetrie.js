@@ -3,7 +3,7 @@ import { struttura } from '../../discreta.js';
 import { el, freccia, pulsante, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Girare e ribaltare';
+export const titolo = 'Simmetrie di un poligono regolare';
 export const predefiniti = { lati: 4, mosse: ['r'] };
 
 const R = 84,

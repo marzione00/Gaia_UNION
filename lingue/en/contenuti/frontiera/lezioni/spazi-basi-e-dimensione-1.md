@@ -63,7 +63,7 @@ The vectors $\vect{v}_1,\dots,\vect{v}_k$ are **linearly independent** if the on
 
 The definition treats all the vectors in the same way, without asking which one is superfluous. The link with the idea of a superfluous ingredient is a small law, proved further on.
 
-::: legge Dependent means that one is superfluous
+::: legge Characterisation of dependence
 The vectors $\vect{v}_1,\dots,\vect{v}_k$, with $k\ge 2$, are dependent exactly when at least one of them is a linear combination of the others.
 :::
 

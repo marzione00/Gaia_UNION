@@ -1,6 +1,6 @@
-/** Circuiti scritti come programmi (3.17.0): il piccolo Python del laboratorio «Programma» con un oggetto in più, il
- * circuito di Qiskit; lo stesso circuito in Q# e in OpenQASM; quante esecuzioni servono; un esperimento con le sue barre
- * d'errore. */
+/** Circuiti scritti come programmi (3.17.0): il piccolo Python del laboratorio «Esecuzione di un programma» con un
+ * oggetto in più, il circuito di Qiskit; lo stesso circuito in Q# e in OpenQASM; quante esecuzioni servono; un
+ * esperimento con le sue barre d'errore. */
 import { eseguiPassi, insegna, Oggetto, Sbaglio } from '../algoritmi.js';
 import { elementi } from '../algoritmi/valori.js';
 import { angoloPython, circuito, CON_ANGOLO, MASSIMO } from '../circuiti.js';

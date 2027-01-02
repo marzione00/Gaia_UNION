@@ -17,8 +17,8 @@ Sì. Un foglio di brutta dimenticato non disturba un calcolatore ordinario. In u
 Cucini in casa d'altri. Prendi pentole e coltelli, prepari il piatto, e alla fine rimetti ogni cosa pulita al suo posto. In casa rimane una sola differenza: il piatto sulla tavola. Chi entra dopo non può capire dalle pentole che cosa hai cucinato.
 @ You cook in someone else's house. You take pans and knives, prepare the dish, and at the end put everything back clean in its place. A single difference remains in the house: the dish on the table. Whoever comes in later cannot tell from the pans what you cooked.
 :::
-I qubit di servizio sono le pentole: arrivano a $\ket0$ e devono tornare a $\ket0$. Il risultato è il piatto, e sta su un qubit a parte. «Pulire» vuol dire disfare il calcolo, porta per porta, dall'ultima alla prima.
-@ The service qubits are the pans: they arrive at $\ket0$ and must return to $\ket0$. The result is the dish, and it sits on a qubit of its own. “Cleaning” means undoing the calculation, gate by gate, from the last to the first.
+I qubit di servizio sono le pentole: arrivano a $\ket0$ e devono tornare a $\ket0$. Il risultato è il piatto, e sta su un qubit a parte. «Pulire» vuol dire disfare il calcolo, porta per porta, dall'ultima alla prima. L'operazione si chiama **annullamento** del calcolo.
+@ The service qubits are the pans: they arrive at $\ket0$ and must return to $\ket0$. The result is the dish, and it sits on a qubit of its own. “Cleaning” means undoing the calculation, gate by gate, from the last to the first. The operation is called **uncomputation**.
 L'analogia ha due limiti.
 @ The analogy has two limits.
 - Una pentola sporca si lava con l'acqua, cioè cancellando. Cancellare è proibito ai circuiti reversibili: bisogna ripercorrere la strada.
@@ -59,7 +59,7 @@ Lo scarto fa danno in proporzione a ciò che ricorda. Uno scarto che vale sempre
 = $$\ket{a}\ket{b}\ket{y}\to\ket a\ket b\ket{y\oplus ab}.$$
 Con il bersaglio a $0$ calcola AND. Con il bersaglio a $1$ calcola NAND, e da NAND si costruisce [ogni circuito classico](unit:logica-digitale-1). Quindi un circuito reversibile sa calcolare tutto ciò che calcola una macchina ordinaria, a patto di avere qubit di servizio.
 @ With the target at $0$ it computes AND. With the target at $1$ it computes NAND, and from NAND [every classical circuit](unit:logica-digitale-1) is built. So a reversible circuit can compute everything an ordinary machine computes, provided it has service qubits.
-::: definizione La forma standard di una funzione ¦ The standard form of a function
+::: definizione Forma standard di una funzione ¦ Standard form of a function
 Una funzione $f$ da $n$ bit a $m$ bit si realizza con una porta $U_f$ su due registri, ingresso e uscita:
 @ A function $f$ from $n$ bits to $m$ bits is realised by a gate $U_f$ on two registers, input and output:
 = $$U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}.$$

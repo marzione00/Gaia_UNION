@@ -87,7 +87,7 @@ $$\parte{u}{p=\sigma\big(c\,(a_1+a_2+a_3-2{,}5)\big)}$$
 [u] ⟦uscita¦output⟧ : supera $\tfrac12$ soltanto dentro il triangolo; il numero $c$ decide quanto è netto il bordo
 @ it exceeds $\tfrac12$ only inside the triangle; the number $c$ decides how sharp the edge is
 :::
-::: legge Senza curva, uno strato solo ¦ Without a curve, a single layer
+::: legge Necessità di un'attivazione non lineare ¦ Necessity of a nonlinear activation
 Se $\varphi$ è l'identità, una rete con quanti strati si vuole calcola $Mx+c$, con una matrice sola. Il confine fra due classi resta una retta.
 @ If $\varphi$ is the identity, a network with as many layers as you like computes $Mx+c$, with a single matrix. The boundary between two classes stays a line.
 :::
@@ -103,8 +103,8 @@ Nel $1943$ Warren McCulloch e Walter Pitts descrissero un neurone come un piccol
 :::
 
 # dimostrazione
-**Senza curva, uno strato solo.** Con $\varphi$ identità, due strati danno
-@ **Without a curve, a single layer.** With $\varphi$ the identity, two layers give
+**Necessità di un'attivazione non lineare.** Con $\varphi$ identità, due strati danno
+@ **Necessity of a nonlinear activation.** With $\varphi$ the identity, two layers give
 = $$W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2),$$
 che ha la forma di uno strato con matrice $W_2W_1$. Si ripete per ogni strato in più. $\square$
 @ which has the form of one layer with matrix $W_2W_1$. We repeat it for every further layer. $\square$

@@ -3,7 +3,7 @@
 import { unione } from '../../software.js';
 import { el, pulsante } from '../comune.js';
 
-export const titolo = 'Unire due versioni';
+export const titolo = 'Unione a tre di due versioni';
 export const predefiniti = {
     base: ['farina 300', 'acqua 200', 'sale 5', 'lievito 3', 'forno 220'],
     a: ['farina 300', 'acqua 210', 'sale 5', 'lievito 3', 'forno 220'],

@@ -51,11 +51,11 @@ The maximum is reached by dividing the angle into equal parts. With $n$ filters 
 
 ## The formalism {#formalismo}
 
-::: definizione A question is a basis
+::: definizione Measurement as the choice of a basis
 A complete measurement on a system with $N$ basis states is described by $N$ vectors $\ket{b_1},\dots,\ket{b_N}$ of length $1$ and pairwise perpendicular. Each vector is a possible answer.
 :::
 
-::: legge The Born rule
+::: legge Born rule
 If the system is in the state $\ket\psi$, the answer $k$ comes out with probability
 
 $$p_k=|\braket{b_k}{\psi}|^2,$$
@@ -75,7 +75,7 @@ $$\parte{v}{\ket\psi}=\parte{b}{\braket{b_0}{\psi}}\,\ket{b_0}+\parte{c}{\braket
 
 With the basis $\ket0,\ket1$ we recover the measurement gate of the previous lesson. With another basis a different instrument is needed, or the same instrument and a gate before it.
 
-::: metodo Measuring in any basis
+::: metodo Measurement in an arbitrary basis
 1. Find the unitary gate $U$ that sends $\ket{b_k}$ to $\ket k$. Its rows are the vectors $\bra{b_k}$.
 2. Apply $U$ to the state.
 3. Measure with the measurement gate: $k$ comes out with probability $|\braket{b_k}{\psi}|^2$.

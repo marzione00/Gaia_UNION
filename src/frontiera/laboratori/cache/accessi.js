@@ -3,7 +3,7 @@ import { bilancio, campi, segui } from '../../sistemi.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Accesso per accesso';
+export const titolo = 'Memoria cache: sequenza di accessi';
 export const predefiniti = {
     indirizzi: [0, 4, 8, 12, 16, 64, 0, 68, 4, 128],
     blocco: 16,

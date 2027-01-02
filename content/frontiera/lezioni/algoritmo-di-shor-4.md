@@ -55,7 +55,7 @@ La curva ordinaria è una stima grossolana, ricavata dalla crescita del metodo e
 
 Craig Gidney e Martin Ekerå hanno contato nel 2019 le risorse per un numero di $b$ bit, con un circuito ottimizzato. Le formule contano qubit **logici**, cioè già corretti, e porte Toffoli.
 
-::: legge Le risorse per una chiave RSA
+::: legge Risorse per una chiave RSA
 Per $b$ bit bastano circa $3b$ qubit logici e circa $0{,}3\,b^3$ porte Toffoli. Il miglior metodo ordinario, il crivello del campo numerico, richiede un lavoro proporzionale a $\exp\bigl(1{,}92\,(\ln n)^{1/3}(\ln\ln n)^{2/3}\bigr)$.
 :::
 
@@ -81,7 +81,7 @@ Sono stime su macchine che non esistono, con ipotesi precise sulla qualità dei 
 
 **Il logaritmo discreto.** Le firme digitali e gli scambi di chiavi usano spesso un altro problema: dati $g$ e $y=g^x$, trovare $x$. Anche questo è un periodo. La funzione $f(s,t)=g^sy^{-t}$ resta uguale quando si aggiunge $x$ a $s$ e $1$ a $t$: il passo è una coppia di numeri, e due registri trasformati lo rivelano. Sulle **curve ellittiche** le chiavi sono più corte, $256$ bit, e proprio per questo cadono con una macchina più piccola di quella che serve per RSA.
 
-::: legge Quando bisogna muoversi
+::: legge Condizione temporale per la migrazione
 Se i dati devono restare segreti per $s$ anni, cambiare i sistemi richiede $m$ anni, e la macchina arriva fra $q$ anni, allora con $s+m>q$ è già tardi: una parte dei messaggi registrati oggi verrà letta quando è ancora importante.
 :::
 

@@ -3,7 +3,7 @@ import { bitIp, instrada, numeroIp, reteDi, testoIp } from '../../sistemi.js';
 import { el, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'La riga più precisa vince';
+export const titolo = 'Instradamento: prefisso più lungo';
 export const predefiniti = {
     ip: '10.1.37.5',
     tabella: [

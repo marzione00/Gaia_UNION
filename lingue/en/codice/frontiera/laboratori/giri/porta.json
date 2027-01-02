@@ -1,5 +1,4 @@
 {
- "Giri: la stessa porta più volte": "Turns: the same gate several times",
  "SX": null,
  "Porta": "Gate",
  "Applica la porta": "Apply the gate",
@@ -15,5 +14,6 @@
  "Dopo {0} lo stato è quello opposto alla partenza.": "After {0} the state is opposite to the start.",
  "La traccia mostra la strada dell’ultima porta.": "The trail shows the path of the last gate.",
  "nessuna": "none",
- "freccia-q totale": null
+ "freccia-q totale": null,
+ "Ripetizione di una porta: traiettoria sulla sfera": "Repetition of a gate: trajectory on the sphere"
 }

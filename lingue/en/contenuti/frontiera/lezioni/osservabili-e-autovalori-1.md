@@ -82,7 +82,7 @@ $$\langle A\rangle=\sum_kp_k\,a_k,\qquad \Delta A=\sqrt{\sum_kp_k\,(a_k-\langle 
 
 The mean says where the centre is, the deviation how far the readings stray from it. They are the usual definitions of statistics; what is quantum is the origin of the probabilities.
 
-::: legge With two opposite values
+::: legge Mean of a two-valued quantity
 If the values are $+1$ and $-1$ and the state forms an angle $\theta$ with the axis on the sphere,
 
 $$\langle A\rangle=\cos\theta,\qquad \Delta A=\sin\theta.$$

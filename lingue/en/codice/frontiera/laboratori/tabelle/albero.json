@@ -1,5 +1,4 @@
 {
- "Un indice che resta basso": "An index that stays low",
  "Chiavi inserite": "Keys inserted",
  "chiavi per nodo": "keys per node",
  "chiave da cercare": "key to search for",
@@ -12,5 +11,6 @@
  "qui": null,
  "trovata": null,
  "nuova": null,
- "!piani": "levels"
+ "!piani": "levels",
+ "Indice ad albero B+": "B+ tree index"
 }

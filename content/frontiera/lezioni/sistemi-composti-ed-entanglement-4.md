@@ -49,7 +49,7 @@ Con gli angoli $0°$ e $90°$ per Ada, $45°$ e $-45°$ per Bruno, ogni domanda 
 
 ## Il formalismo {#formalismo}
 
-::: legge Il limite degli accordi
+::: legge Limite classico
 Se le risposte dipendono solo dalla propria domanda e da ciò che si è deciso prima, la quota di vittorie è al più $\tfrac34$.
 :::
 
@@ -77,7 +77,7 @@ $$S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1)=8P-4.$$
 
 La terza riga è vietata da entrambe le teorie, e nessuno sa dire con una frase sola perché la natura si fermi a $2\sqrt2$.
 
-**Tre luci, nessuna statistica.** Con tre qubit la contraddizione diventa totale. L'idea è di Daniel Greenberger, Michael Horne e Anton Zeilinger, $1989$; la versione con le luci è di Mermin. Tre strumenti lontani, ciascuno con un interruttore su $1$ o su $2$ e una luce rossa o verde. La sorgente manda a ognuno un qubit dello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$. L'interruttore $1$ misura $X$, il $2$ misura $Y$; rosso è la risposta $-1$. Si osservano **sempre** due regole.
+**Tre luci, nessuna statistica.** Con tre qubit la contraddizione diventa totale. L'idea è di Daniel Greenberger, Michael Horne e Anton Zeilinger, $1989$; la versione con le luci è di Mermin. Tre strumenti lontani, ciascuno con un interruttore su $1$ o su $2$ e una luce rossa o verde. La sorgente manda a ognuno un qubit dello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$, detto **GHZ** dalle iniziali dei tre. L'interruttore $1$ misura $X$, il $2$ misura $Y$; rosso è la risposta $-1$. Si osservano **sempre** due regole.
 
 - Con un interruttore su $1$ e due su $2$ le luci rosse sono in numero **dispari**.
 - Con tutti e tre su $1$ le luci rosse sono in numero **pari**.

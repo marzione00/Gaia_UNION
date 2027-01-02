@@ -49,7 +49,7 @@ The third is what a compiler writes in place of a loop that adds $1+2+\dots+n$. 
 
 ## The formalism {#formalismo}
 
-::: legge The most frequent transformations
+::: legge Compiler transformations
 - **Variables in registers.** The values used often stay in registers, and memory is touched when needed.
 - **Cheaper operations.** $31x$ becomes $32x-x$, a shift and a subtraction; the remainder by $8$ becomes `and` with $7$; division by a constant becomes a multiplication.
 - **Work out of the loop.** What gives the same value at every round is calculated once, before.
@@ -239,6 +239,6 @@ Why does a program not write on the screen by itself, with a series of `mov`?
 
 **Before this lesson**: [The stack and calling conventions](unit:istruzioni-e-assembly-3).
 
-**After this lesson**: [The principle of locality](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+**After this lesson**: [The principle of locality](unit:memoria-e-cache-1). To try other programs: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=assembly).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapters 4 and 5; H. Warren, *Hacker's Delight*.

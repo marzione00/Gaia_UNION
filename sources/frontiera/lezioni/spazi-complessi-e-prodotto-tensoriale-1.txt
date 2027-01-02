@@ -88,9 +88,9 @@ Lo spazio di un sistema composto contiene tutti questi prodotti e anche le loro 
 @ | three two-state systems | $6$ | $8$ |
 | cinquanta sistemi a due stati | $100$ | più di un milione di miliardi |
 @ | fifty two-state systems | $100$ | more than a million billion |
-::: legge Quando la tabella si spiega con due liste ¦ When the table is explained by two lists
-Un vettore $(c_{11},c_{12},c_{21},c_{22})$ è un prodotto $\vect{a}\otimes\vect{b}$ esattamente quando $c_{11}c_{22}=c_{12}c_{21}$.
-@ A vector $(c_{11},c_{12},c_{21},c_{22})$ is a product $\vect{a}\otimes\vect{b}$ exactly when $c_{11}c_{22}=c_{12}c_{21}$.
+::: legge Criterio di separabilità ¦ Separability criterion
+Un vettore $(c_{11},c_{12},c_{21},c_{22})$ è un prodotto $\vect{a}\otimes\vect{b}$ esattamente quando $c_{11}c_{22}=c_{12}c_{21}$. Un vettore di questo tipo si dice **separabile**.
+@ A vector $(c_{11},c_{12},c_{21},c_{22})$ is a product $\vect{a}\otimes\vect{b}$ exactly when $c_{11}c_{22}=c_{12}c_{21}$. A vector of this kind is called **separable**.
 :::
 La condizione è un determinante nullo: la tabella $2\times 2$ dei $c_{ij}$ ha rango al massimo $1$.
 @ The condition is a zero determinant: the $2\times 2$ table of the $c_{ij}$ has rank at most $1$.

@@ -65,7 +65,7 @@ $$\parte{g}{\Bigl\lfloor\frac{k-1}2\Bigr\rfloor}\;\longleftarrow\;\parte{k}{k}\;
 
 The tree always has $\lfloor\log_2n\rfloor+1$ levels: the shape is fixed by $n$. Adding means putting at the end and letting it rise; removing the minimum, putting the last on top and letting it sink. Both cost at most about $\log_2n$ exchanges.
 
-::: definizione Sets that merge
+::: definizione Union-find structure
 A **union-find** structure keeps a division of $n$ objects into groups. `find(x)` says the representative of the group of $x$; `union(x, y)` merges two groups. Every group is a tree in which each points to its parent and the root is the representative.
 :::
 
@@ -77,7 +77,7 @@ Two devices keep it low. The root of the **smaller** group is hung under that of
 In the first case the links arrive in a row: how long is the road from $A$ to the root? In the other two, when two groups of four are merged, how tall does the tree become? The last link, between $H$ and $D$, is useless: what does it change all the same in the third case?
 :::
 
-::: legge The trees of the groups are low
+::: legge Height of the trees of the groups
 Always hanging the smaller group under the larger, a node lies at a distance of at most $\log_2n$ from the root.
 :::
 

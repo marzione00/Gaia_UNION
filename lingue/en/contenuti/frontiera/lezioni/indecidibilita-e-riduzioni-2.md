@@ -51,7 +51,7 @@ Whatever is in the table, $D$ stays out. The language drawn by the green row the
 
 Let us fix a list of all the machines, $M_1,M_2,\dots$, and call $\langle M_i\rangle$ the text of number $i$.
 
-::: definizione The diagonal language
+::: definizione Diagonal language
 It is $L_d=\{\langle M_i\rangle: M_i\text{ does not accept }\langle M_i\rangle\}$. It contains the machines that do not accept their own text.
 :::
 
@@ -65,7 +65,7 @@ $$\parte{c}{D(j)}=1-\parte{r}{T}(\parte{g}{j,j})\quad\Rightarrow\quad\parte{c}{D
 [c] $D$ : the opposite of the diagonal: it disagrees with row $i$ at place $i$
 :::
 
-::: legge Three floors
+::: legge Classification of languages
 - $L_d$ is **unrecognisable**: no machine accepts exactly its words.
 - $H$, the halting problem, is **recognisable** and undecidable.
 - $\overline H$, "$P$ runs for ever on $x$", is unrecognisable.

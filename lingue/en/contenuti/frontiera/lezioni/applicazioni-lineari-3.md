@@ -68,7 +68,7 @@ In practice we follow four steps.
 
 When $V=W=\mathbb{R}^n$ and a single basis is used, with its vectors as columns in $P$, the link with the usual matrix $A$ is a formula.
 
-::: legge The same transformation in another basis
+::: legge Similarity of matrices
 If $A$ is the matrix of $T$ in the usual coordinates, the one in the basis of the columns of $P$ is $M=P^{-1}AP$. Conversely $A=PMP^{-1}$.
 :::
 

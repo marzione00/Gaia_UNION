@@ -3,7 +3,7 @@ import { visita } from '../../discreta.js';
 import { scelta } from '../comune.js';
 import { partenza } from './esecuzione.js';
 
-export const titolo = 'Visitare un grafo';
+export const titolo = 'Visite di un grafo: ampiezza e profondità';
 export const predefiniti = { da: 'A', modo: 'ampiezza' };
 export const parte = true;
 

@@ -3,7 +3,7 @@ import { quantifica } from '../../discreta.js';
 import { caselle } from './caselle.js';
 import { insiemi } from './due.js';
 
-export const titolo = 'Per ogni, esiste';
+export const titolo = 'Quantificatori: ordine e significato';
 export const predefiniti = { righe: ['100', '010', '001'], x: ['x₁', 'x₂', 'x₃'], y: ['y₁', 'y₂', 'y₃'] };
 
 export function apri(q) {

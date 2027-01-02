@@ -51,7 +51,7 @@ In the corridor the last stretch is a standing tile, which leaves $n-1$, or a $2
 
 The debt. Let $D_n$ be the debt after $n$ instalments, $i$ the monthly rate, $R$ the instalment.
 
-::: legge The constant instalment
+::: legge Repayment in constant instalments
 $D_n=(1+i)D_{n-1}-R$, hence $D_n=\dfrac Ri+\left(D_0-\dfrac Ri\right)(1+i)^n$. Imposing $D_N=0$: $\;R=\dfrac{D_0\,i}{1-(1+i)^{-N}}$.
 :::
 

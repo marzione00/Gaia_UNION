@@ -1,5 +1,4 @@
 {
- "Esecuzioni: un circuito, tre linguaggi": "Runs: one circuit, three languages",
  "H 1; CNOT 1 0; Sdg 0; CP(pi/4) 1 0": null,
  "Qiskit": null,
  "OpenQASM 3": null,
@@ -11,5 +10,6 @@
  "In {0} il programma comincia preparando {1} qubit a 0.": "In {0} the program begins by preparing {1} qubits at 0.",
  " controllata": " with a control",
  "qui": null,
- "dopo": null
+ "dopo": null,
+ "Circuito tradotto in Qiskit, Q# e OpenQASM": "Circuit translated into Qiskit, Q# and OpenQASM"
 }

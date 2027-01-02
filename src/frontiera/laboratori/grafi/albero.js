@@ -1,7 +1,7 @@
 /** Collegare tutto spendendo il meno possibile: gli archi dal meno costoso, saltando quelli che chiudono un giro. */
 import { kruskal } from '../../discreta.js';
 
-export const titolo = 'Collegare tutto al minor costo';
+export const titolo = 'Albero di costo minimo: algoritmo di Kruskal';
 export const predefiniti = {};
 
 export const calcola = G => kruskal(G);

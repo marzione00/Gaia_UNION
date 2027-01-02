@@ -1,5 +1,4 @@
 {
- "Oracolo: un numero segreto": "Oracle: a secret number",
  "la tua domanda x": "your question x",
  "Chiedi": "Ask",
  "Una domanda quantistica": "One quantum question",
@@ -17,5 +16,6 @@
  "Ogni risposta dice se i bit accesi in comune fra x e il segreto sono pari o dispari.": "Each answer says whether the bits that x and the secret both have on are even or odd in number.",
  "tacca nome-due": null,
  "tacca sinistra": null,
- "tacca sinistra cifre-q": null
+ "tacca sinistra cifre-q": null,
+ "Algoritmo di Bernstein-Vazirani": "Bernstein-Vazirani algorithm"
 }

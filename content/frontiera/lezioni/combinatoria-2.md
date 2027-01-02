@@ -55,7 +55,7 @@ Il **fattoriale** $n!=n(n-1)\cdots2\cdot1$ conta gli ordinamenti di $n$ oggetti 
 $\dbinom nk=\dfrac{n!}{k!\,(n-k)!}$, che si legge «$n$ su $k$», è il numero di sottoinsiemi di $k$ elementi di un insieme con $n$ elementi. Vale $0$ se $k>n$.
 :::
 
-::: legge Scegliere $k$ cose fra $n$
+::: legge Disposizioni e combinazioni
 - **Ordine sì, ripetizione sì** (disposizioni con ripetizione): $n^k$.
 - **Ordine sì, ripetizione no** (disposizioni semplici): $n(n-1)\cdots(n-k+1)=\dfrac{n!}{(n-k)!}$.
 - **Ordine no, ripetizione no** (combinazioni): $\dbinom nk$.

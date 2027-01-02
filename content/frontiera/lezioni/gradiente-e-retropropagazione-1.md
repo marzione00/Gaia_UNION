@@ -83,7 +83,7 @@ $$\parte{u}{p=\sigma\big(c\,(a_1+a_2+a_3-2{,}5)\big)}$$
 [u] uscita : supera $\tfrac12$ soltanto dentro il triangolo; il numero $c$ decide quanto è netto il bordo
 :::
 
-::: legge Senza curva, uno strato solo
+::: legge Necessità di un'attivazione non lineare
 Se $\varphi$ è l'identità, una rete con quanti strati si vuole calcola $Mx+c$, con una matrice sola. Il confine fra due classi resta una retta.
 :::
 
@@ -99,7 +99,7 @@ Nel $1943$ Warren McCulloch e Walter Pitts descrissero un neurone come un piccol
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Senza curva, uno strato solo.** Con $\varphi$ identità, due strati danno
+**Necessità di un'attivazione non lineare.** Con $\varphi$ identità, due strati danno
 
 $$W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2),$$
 

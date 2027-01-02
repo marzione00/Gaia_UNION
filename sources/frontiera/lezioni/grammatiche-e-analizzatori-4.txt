@@ -50,7 +50,7 @@ Un tratto lungo si compone di due tratti più corti già risolti. È la [program
 @ A long stretch is made of two shorter stretches already solved. It is [dynamic programming](unit:progettazione-di-algoritmi-2) applied to grammars.
 
 # formalismo
-::: definizione Macchina con la pila ¦ Pushdown machine
+::: definizione Automa a pila ¦ Pushdown automaton
 Un automa con stati $Q$ e una pila di simboli. Una mossa dipende dallo stato, dal simbolo letto (o da nessuno, $\varepsilon$) e dalla cima della pila; cambia stato e sostituisce la cima con una fila di simboli, anche vuota. Accetta se una sequenza di mosse finisce la parola in uno stato finale.
 @ An automaton with states $Q$ and a stack of symbols. A move depends on the state, on the symbol read (or on none, $\varepsilon$) and on the top of the stack; it changes state and replaces the top with a row of symbols, even an empty one. It accepts if a sequence of moves finishes the word in a final state.
 :::
@@ -65,7 +65,7 @@ $$(\,q,\;\parte{l}{b},\;\parte{c}{A}\,)\;\to\;\parte{r}{(\,r,\;\varepsilon\,)}$$
 [r] $(r,\varepsilon)$ : nuovo stato, e niente al posto di $A$: la pila si accorcia
 @ new state, and nothing in place of $A$: the stack gets shorter
 :::
-::: legge Grammatiche e pile dicono la stessa cosa ¦ Grammars and stacks say the same thing
+::: legge Equivalenza fra grammatiche e automi a pila ¦ Equivalence of grammars and pushdown automata
 Un linguaggio ha una grammatica libera dal contesto se e solo se una macchina con la pila, anche non deterministica, lo riconosce.
 @ A language has a context-free grammar if and only if a pushdown machine, possibly non-deterministic, recognises it.
 :::
@@ -73,7 +73,7 @@ Un verso lo conosci già: la macchina mette sulla pila i simboli attesi e li svi
 @ One direction you already know: the machine puts on the stack the expected symbols and expands them, as the parser did, **guessing** the rule instead of reading it in a table.
 **Riconoscere con qualunque grammatica.** Ogni grammatica si può riscrivere in **forma di Chomsky**, dove le regole sono soltanto $A\to BC$ e $A\to a$. Allora vale:
 @ **Recognising with any grammar.** Every grammar can be rewritten in **Chomsky form**, where the rules are only $A\to BC$ and $A\to a$. Then this holds:
-::: metodo Il triangolo di Cocke, Younger e Kasami ¦ The triangle of Cocke, Younger and Kasami
+::: metodo Algoritmo di Cocke, Younger e Kasami ¦ Cocke-Younger-Kasami algorithm
 1. Per ogni simbolo della parola, le variabili $A$ con una regola $A\to a$.
 @ For every symbol of the word, the variables $A$ with a rule $A\to a$.
 2. Per ogni tratto più lungo, dai corti ai lunghi, e per ogni modo di tagliarlo in due: se $B$ ricava il pezzo sinistro, $C$ il destro, e c'è $A\to BC$, allora $A$ ricava il tratto.
@@ -100,7 +100,7 @@ Una richiesta a un sito passa spesso da due programmi: un guardiano che la contr
 :::
 
 # dimostrazione
-::: legge Il lemma di iterazione per le grammatiche ¦ The pumping lemma for grammars
+::: legge Lemma di iterazione per linguaggi liberi dal contesto ¦ Pumping lemma for context-free languages
 Se $L$ è libero dal contesto esiste un numero $p$ tale che ogni $w\in L$ lunga almeno $p$ si divide in $w=uvxyz$ con: $vy\ne\varepsilon$, $\lvert vxy\rvert\le p$, e $uv^kxy^kz\in L$ per ogni $k\ge0$.
 @ If $L$ is context-free there is a number $p$ such that every $w\in L$ at least $p$ long is divided into $w=uvxyz$ with: $vy\ne\varepsilon$, $\lvert vxy\rvert\le p$, and $uv^kxy^kz\in L$ for every $k\ge0$.
 :::

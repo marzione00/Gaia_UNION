@@ -70,8 +70,8 @@ $$\parte{a}{r_1(x)}\;\;\parte{b}{r_2(x)}\;\;\parte{a}{w_1(x)}\;\;\parte{b}{w_2(x
 [x] $T_1\to T_2\to T_1$ : $r_2$ viene prima di $w_1$, quindi $T_2$ prima di $T_1$; $r_1$ prima di $w_2$, quindi $T_1$ prima di $T_2$: un giro chiuso
 :::
 
-::: legge Quando un intreccio è lecito
-Si disegni un nodo per transazione e una freccia $T_i\to T_j$ quando un'azione di $T_i$ precede un'azione di $T_j$ con cui è in conflitto. L'intreccio equivale a un'esecuzione in fila, scambiando azioni senza conflitto, **se e solo se** il grafo è privo di cicli. L'ordine in fila è un ordinamento del grafo.
+::: legge Serializzabilità per conflitti
+Si disegni un nodo per transazione e una freccia $T_i\to T_j$ quando un'azione di $T_i$ precede un'azione di $T_j$ con cui è in conflitto. L'intreccio equivale a un'esecuzione in fila, scambiando azioni senza conflitto, **se e solo se** il grafo è privo di cicli. L'ordine in fila è un ordinamento del grafo. Un intreccio con questa proprietà si dice **serializzabile per conflitti**.
 :::
 
 **Come si ottiene.** Un metodo classico usa i lucchetti. Per leggere un dato si chiede un lucchetto condiviso, per scriverlo uno esclusivo. La regola in **due fasi** dice: dopo aver restituito un lucchetto non se ne chiedono altri. Basta questo a escludere i cicli. Può capitare però che due transazioni si aspettino a vicenda: il sistema se ne accorge e ne annulla una, che riprova. Un altro metodo, molto diffuso, conserva più **versioni** di ogni riga: chi legge vede una fotografia scattata all'inizio, e chi scrive può proseguire.

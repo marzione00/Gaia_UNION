@@ -65,7 +65,7 @@ $$\int_a^bf(x)\,dx=\lim_{n\to\infty}\parte{s}{\sum_{k=1}^n}\parte{f}{f(x_k)}\,\p
 [s] $\sum$ : all are added: the elongated letter S, $\int$, is a memory of this sum
 :::
 
-::: legge Which functions can be integrated
+::: legge Classes of integrable functions
 Every continuous function on $[a,b]$ is integrable. So is every monotonic function, and every bounded function with a finite number of jumps.
 :::
 

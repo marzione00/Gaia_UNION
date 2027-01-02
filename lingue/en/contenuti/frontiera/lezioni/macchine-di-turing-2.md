@@ -53,7 +53,7 @@ A language $L$ is **recognisable** if a machine accepts exactly its words; on th
 
 Every problem with a yes or no answer is a language: the set of the questions, written as words, to which the answer is yes.
 
-::: legge Two sentries make a judge
+::: legge Recognisability of the complement
 $L$ is decidable if and only if $L$ and its complement $\overline L$ are both recognisable.
 :::
 
@@ -66,13 +66,13 @@ $$\parte{t}{t}\ \text{steps with two tapes}\;\longrightarrow\;\parte{s}{O(t)}\cd
 [s] $O(t)$ : to imitate one, the single-tape machine travels over the whole written part looking for the two marked heads
 :::
 
-::: legge More tapes, same problems
+::: legge Simulation of several tapes
 Every machine with $k$ tapes has a single-tape one that accepts the same words. If the first takes $t$ steps, the second takes at most of the order of $t^2$.
 :::
 
 A **non-deterministic** machine has, for every pair (state, symbol), a list of possible moves, and accepts if **at least one** succession of choices reaches yes. Its computations form a tree.
 
-::: legge Trying all the roads
+::: legge Simulation of nondeterminism
 Every non-deterministic machine has a deterministic one that accepts the same words. If the first accepts within $t$ steps, with at most $b$ choices per step, about $b^t$ times as many are enough for the second.
 :::
 
@@ -91,11 +91,11 @@ In $1957$ Hao Wang, a logician at Oxford, rewrote the Turing machine as a progra
 
 ## The proofs {#dimostrazione}
 
-**Two sentries make a judge.** If $L$ is decidable, the machine that decides it recognises $L$; swapping yes and no it recognises $\overline L$. Conversely let $M_1$ and $M_2$ be the two machines that recognise $L$ and $\overline L$. Given a word $w$, we run one step of $M_1$, one of $M_2$, one of $M_1$, and so on, keeping the two configurations on two tapes. $w$ is in $L$ or in $\overline L$, so one of the two accepts after a finite number of steps. If it is $M_1$ we answer yes, if it is $M_2$ no. The new machine always halts. $\square$
+**Recognisability of the complement.** If $L$ is decidable, the machine that decides it recognises $L$; swapping yes and no it recognises $\overline L$. Conversely let $M_1$ and $M_2$ be the two machines that recognise $L$ and $\overline L$. Given a word $w$, we run one step of $M_1$, one of $M_2$, one of $M_1$, and so on, keeping the two configurations on two tapes. $w$ is in $L$ or in $\overline L$, so one of the two accepts after a finite number of steps. If it is $M_1$ we answer yes, if it is $M_2$ no. The new machine always halts. $\square$
 
 **Two tapes inside one.** On the single tape the two contents are written one after the other, separated by a mark $\#$. The square under each head carries a marked version of the symbol, for example $\dot a$. To imitate one step the machine travels over the whole written part and gathers in its **state** the two marked symbols: they are finite in number, so they fit. Then it passes again, rewrites the two symbols and moves the marks. If a head needs a square beyond its $\#$, everything to the right is shifted by one. After $t$ steps every tape contains at most $n+t$ symbols: an imitated step costs $O(n+t)$, and all together $O(t\,(n+t))$, which for $t\ge n$ is $O(t^2)$. $\square$
 
-**Trying all the roads.** The tree of the choices is visited **by levels**: all the successions of one choice, then of two, then of three. Going deep would be a mistake, because a branch can be infinite and hide for ever a yes that lies beside it. The branches at most $t$ long are at most $1+b+\dots+b^t$, and redoing them from the start costs at most $t$ steps each time. $\square$
+**Simulation of nondeterminism.** The tree of the choices is visited **by levels**: all the successions of one choice, then of two, then of three. Going deep would be a mistake, because a branch can be infinite and hide for ever a yes that lies beside it. The branches at most $t$ long are at most $1+b+\dots+b^t$, and redoing them from the start costs at most $t$ steps each time. $\square$
 
 ## Worked examples {#esempi}
 

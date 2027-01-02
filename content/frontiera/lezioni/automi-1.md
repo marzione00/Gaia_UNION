@@ -112,7 +112,7 @@ La parola $10010$ vale $18$ in base dieci. Segui i resti a ogni passo, poi prova
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge Lo stato è il resto
+::: legge Correttezza dell’automa dei resti
 Dopo aver letto una parola binaria, l'automa a tre stati si trova nello stato $r$ se e solo se il numero letto ha resto $r$ nella divisione per $3$.
 :::
 
@@ -298,6 +298,6 @@ L'automa della parità legge $0000$. Qual è la risposta?
 
 **Dopo questa lezione**: [Definizione formale e non determinismo](unit:automi-2), con la definizione completa e gli automi che esplorano più strade insieme.
 
-**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Per provare il codice**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python).
 
 **Per approfondire**: M. Sipser, *Introduction to the Theory of Computation*, il primo capitolo.

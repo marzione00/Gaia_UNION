@@ -65,7 +65,7 @@ $$\parte{u}{P_A}=\Bigl|\parte{a}{\tfrac12}+\parte{b}{\tfrac12}\,e^{i\parte{f}{\v
 [u] $P_A,\,P_B$ : the two exits, which together always make $1$
 :::
 
-::: metodo Predicting an interferometer
+::: metodo Calculation of the outputs of an interferometer
 1. List the paths from the source to each exit.
 2. For each path multiply the amplitudes of the mirrors and the accumulated phase.
 3. Ask yourself whether anything records the path. If not, add the amplitudes and square. If so, add the squares.
@@ -74,7 +74,7 @@ $$\parte{u}{P_A}=\Bigl|\parte{a}{\tfrac12}+\parte{b}{\tfrac12}\,e^{i\parte{f}{\v
 
 **A partial trace.** Let us put on the lower path a filter that rotates the polarization of the photon by an angle $\vartheta$. Whoever measured the polarization at the exit could guess the path, the better the closer $\vartheta$ is to $90°$. The complete state is $\tfrac1{\sqrt2}\bigl(\ket0\ket{m_0}+e^{i\varphi}\ket1\ket{m_1}\bigr)$, where $\ket{m_0}$ and $\ket{m_1}$ are the two marks left by the paths.
 
-::: legge The price of knowing
+::: legge Relation between visibility and distinguishability
 Let $V$ be the **sharpness**, that is the size of the oscillation: $P_A=\tfrac{1+V\cos\varphi}2$. Let $K$ be the **knowledge of the path**: whoever looks at the mark in the best way guesses the path with probability $\tfrac{1+K}2$. Then
 
 $$V=|\braket{m_0}{m_1}|,\qquad V^2+K^2=1.$$

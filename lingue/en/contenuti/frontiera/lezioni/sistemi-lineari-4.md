@@ -51,7 +51,7 @@ Multiplying by $50$ again we find $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$. A
 
 ## The formalism {#formalismo}
 
-::: definizione The node law
+::: definizione Node law
 In a network at steady state, at every node the sum of the incoming flows equals the sum of the outgoing flows. With $n$ nodes and $m$ links we obtain a system of $n$ equations in $m$ unknowns, whose coefficients are $1$, $-1$ and $0$.
 :::
 
@@ -84,7 +84,7 @@ Recognising which quantities are unknown is often the decisive step: a problem c
 
 ## The proofs {#dimostrazione}
 
-::: legge The polynomial through $n+1$ points is unique
+::: legge Uniqueness of the interpolating polynomial
 Given $n+1$ points with all different x-coordinates, there is one and only one polynomial of degree at most $n$ passing through all of them.
 :::
 

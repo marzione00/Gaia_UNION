@@ -6,7 +6,7 @@ import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, percento, sottoLaCurva } from '../punti.js';
 
-export const titolo = 'Verifica: falsi allarmi ed effetti mancati';
+export const titolo = 'Errori di prima e seconda specie, potenza';
 export const predefiniti = { effetto: 0.5, n: 20, alfa: 0.05, code: 2, massimo: 200 };
 
 const ALFA = [0.001, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2];

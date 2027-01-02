@@ -76,7 +76,7 @@ $$|\,d(v)-d(w)\,|\le1\;\text{ for every edge }vw\qquad\parte{t}{n-1=7}$$
 [x] $vw$ : the other edges, which stay inside a layer or join two consecutive layers
 :::
 
-::: legge What a visit guarantees
+::: legge Correctness of traversals
 - Both visits touch all and only the nodes reachable from $s$, with work proportional to $n+m$.
 - In the breadth-first visit $d(v)$ is the distance of $v$ from $s$, and going back along the "whom I came from" we read a shortest path.
 :::
@@ -87,7 +87,7 @@ $$|\,d(v)-d(w)\,|\le1\;\text{ for every edge }vw\qquad\parte{t}{n-1=7}$$
 A **colouring** assigns a colour to every node so that two adjacent nodes have different colours. The smallest possible number of colours is the **chromatic number** $\chi(G)$.
 :::
 
-::: legge Two guarantees
+::: legge Spanning trees and greedy colouring
 - Kruskal's algorithm finds a spanning tree of minimum cost.
 - Colouring the nodes in any order, each with the first free colour, $\Delta+1$ colours are enough, where $\Delta$ is the maximum degree.
 :::

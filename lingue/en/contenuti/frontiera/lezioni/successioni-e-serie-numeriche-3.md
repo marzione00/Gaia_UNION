@@ -51,7 +51,7 @@ The first oscillates around the limit, and the error is always smaller than the 
 
 One reference series is needed more than all others: $\sum\tfrac1{n^p}$ converges if $p>1$ and diverges if $p\le1$.
 
-::: legge Four tests
+::: legge Tests for numerical series
 - **Term.** If $a_n$ does not tend to zero, the series diverges.
 - **Limit comparison.** If $a_n,b_n>0$ and $\tfrac{a_n}{b_n}\to c$ with $0<c<\infty$, the two series behave in the same way.
 - **Ratio.** If $\left|\tfrac{a_{n+1}}{a_n}\right|\to r$: it converges for $r<1$, diverges for $r>1$, is silent for $r=1$.

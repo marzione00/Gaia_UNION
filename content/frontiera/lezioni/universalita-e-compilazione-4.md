@@ -70,7 +70,7 @@ $$\parte{s}{S X S^\dagger=Y}\qquad\qquad\parte{t}{T X T^\dagger=\tfrac1{\sqrt2}(
 [r] righe : ogni $T$ può raddoppiare le righe da tenere a mente
 :::
 
-::: legge Il teorema di Gottesman e Knill
+::: legge Teorema di Gottesman-Knill
 Un circuito che parte da $\ket{0\cdots0}$, usa soltanto $H$, $S$ e CNOT e misura ogni qubit si simula esattamente su un calcolatore ordinario, con circa $2n^2$ bit di memoria e un tempo che cresce come una potenza di $n$.
 :::
 

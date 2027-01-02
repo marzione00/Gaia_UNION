@@ -1,4 +1,4 @@
-/** Laboratorio «Attenzione» (3.15.0): parole tagliate in pezzi, posti che si interrogano a vicenda, una rete di due strati che
+/** Laboratorio «Attenzione e transformer» (3.15.0): parole tagliate in pezzi, posti che si interrogano a vicenda, una rete di due strati che
  * continua un motivo già visto, un testo scritto una parola alla volta. */
 import * as confronto from './attenzione/confronto.js';
 import * as motivo from './attenzione/motivo.js';

@@ -4,7 +4,6 @@
  "for x in dati:": "for x in data:",
  "    somma = somma + x": "    total = total + x",
  "!print(somma)": "print(total)",
- "Una riga alla volta": "One line at a time",
  "Righe eseguite": "Lines executed",
  "Programma da eseguire": "Program to run",
  "Cambia il programma": "Change the program",
@@ -13,5 +12,6 @@
  "Da rivedere: {0}.": "To be revised: {0}.",
  "Scritto a video: {0}": "Printed: {0}",
  "Dopo seicento passi il programma gira ancora: la dimostrazione si ferma qui.": "After six hundred steps the program is still running: the demonstration stops here.",
- "Programma": "Program"
+ "Programma": "Program",
+ "Esecuzione di un programma, riga per riga": "Execution of a program, line by line"
 }

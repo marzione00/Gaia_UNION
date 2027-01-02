@@ -53,7 +53,7 @@ The cell $000$ only feels **how many** signs are negative. The other seven cells
 
 An $H$ on a qubit takes $\ket x$ to $\tfrac1{\sqrt2}\bigl(\ket0+(-1)^x\ket1\bigr)$, that is it gives a minus sign only to the pair that starts from $1$ and arrives at $1$. With $n$ qubits the signs multiply, one per wire.
 
-::: definizione The parity of the shared bits
+::: definizione Inner product modulo $2$
 For two strings of $n$ bits, $x\cdot y=x_{n-1}y_{n-1}\oplus\dots\oplus x_0y_0$. It is $0$ if the places where both have a $1$ are even in number, $1$ if they are odd in number.
 :::
 
@@ -73,7 +73,7 @@ $$P(0\cdots0)=\parte{s}{\Bigl(\frac1{2^n}\sum_x(-1)^{f(x)}\Bigr)^2}=\begin{cases
 [s] the sum : the only quantity that is read, the same for every order of the values
 :::
 
-::: legge The algorithm of Deutsch and Jozsa
+::: legge Deutsch-Jozsa algorithm
 It is known that $f$, on $n$ bits, is constant or split in half. One question to the box and $2n+2$ other gates decide with certainty. Without quantum gates, certainty requires in the worst case $2^{n-1}+1$ questions.
 :::
 

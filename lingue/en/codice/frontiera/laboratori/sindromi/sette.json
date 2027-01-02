@@ -5,7 +5,6 @@
  "Y, tutti e due": "Y, both",
  "che cosa resta sul qubit protetto": "what is left on the protected qubit",
  "rimedio": "remedy",
- "Sindromi: sette qubit e tre domande": "Syndromes: seven qubits and three questions",
  "{0}, cioè {1}": "{0}, that is {1}",
  "domande sugli scambi": "questions on flips",
  "domande sui segni": "questions on signs",
@@ -19,5 +18,6 @@
  "tacca sinistra": null,
  "tacca sinistra cifre-q": null,
  "uno": null,
- "!nulla": "nothing"
+ "!nulla": "nothing",
+ "Codice di Steane a sette qubit": "Seven-qubit Steane code"
 }

@@ -51,7 +51,7 @@ Qualunque cosa ci sia nella tabella, $D$ resta fuori. Il linguaggio disegnato da
 
 Fissiamo un elenco di tutte le macchine, $M_1,M_2,\dots$, e chiamiamo $\langle M_i\rangle$ il testo della numero $i$.
 
-::: definizione Il linguaggio diagonale
+::: definizione Linguaggio diagonale
 È $L_d=\{\langle M_i\rangle: M_i\text{ non accetta }\langle M_i\rangle\}$. Contiene le macchine che non accettano il proprio testo.
 :::
 
@@ -65,7 +65,7 @@ $$\parte{c}{D(j)}=1-\parte{r}{T}(\parte{g}{j,j})\quad\Rightarrow\quad\parte{c}{D
 [c] $D$ : il contrario della diagonale: con la riga $i$ è in disaccordo al posto $i$
 :::
 
-::: legge Tre piani
+::: legge Classificazione dei linguaggi
 - $L_d$ è **irriconoscibile**: nessuna macchina accetta esattamente le sue parole.
 - $H$, il problema dell'arresto, è **riconoscibile** e indecidibile.
 - $\overline H$, «$P$ gira per sempre su $x$», è irriconoscibile.

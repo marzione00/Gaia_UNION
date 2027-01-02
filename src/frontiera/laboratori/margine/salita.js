@@ -6,7 +6,7 @@ import { scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { pallino, TINTE } from '../punti.js';
 
-export const titolo = 'Kernel: sollevare i punti';
+export const titolo = 'Trasformazione dei dati e tabella del kernel';
 export const predefiniti = {
     x: [-2.6, -2.2, -1.9, -0.9, -0.5, 0, 0.3, 0.8, 1.7, 2.1, 2.5],
     y: [0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0],

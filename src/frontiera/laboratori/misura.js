@@ -1,4 +1,4 @@
-/** Laboratorio «Misura» (3.16.0): la porta di misura su un qubit di un registro, i filtri in fila, due stati da distinguere, una
+/** Laboratorio «Misura quantistica» (3.16.0): la porta di misura su un qubit di un registro, i filtri in fila, due stati da distinguere, una
  * copia che riesce soltanto a metà. */
 import * as copia from './misura/copia.js';
 import * as distingui from './misura/distingui.js';

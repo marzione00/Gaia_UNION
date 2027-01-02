@@ -1,4 +1,4 @@
-/** Laboratorio «Ricerca» (3.18.0): l'algoritmo di Grover. Le ampiezze attorno alla media, la rotazione in un piano, una formula
+/** Laboratorio «Algoritmo di Grover» (3.18.0): l'algoritmo di Grover. Le ampiezze attorno alla media, la rotazione in un piano, una formula
  * trasformata in scatola, il punto in cui conviene. */
 import { quadro } from './quadro.js';
 import * as ampiezze from './ricerca/ampiezze.js';

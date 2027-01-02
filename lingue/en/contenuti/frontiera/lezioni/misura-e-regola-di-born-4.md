@@ -51,7 +51,7 @@ $01$ and $10$ are always missing. The machine produces two qubits in agreement w
 
 ## The formalism {#formalismo}
 
-::: legge No cloning
+::: legge No-cloning theorem
 No unitary gate $U$ satisfies $U\ket\psi\ket0=\ket\psi\ket\psi$ for every state $\ket\psi$. If two states can be copied by the same machine, they are equal or perpendicular. This is the **no-cloning theorem**.
 :::
 
@@ -73,7 +73,7 @@ The prohibition concerns **unknown** states. It pays to separate three situation
 
 **Counting the trials.** Without copies, a probability can be known only by repeating preparation and measurement.
 
-::: metodo How many trials are needed
+::: metodo Required number of trials
 1. **To estimate a probability** $p$ with typical error $\varepsilon$ we need $n=\tfrac{p(1-p)}{\varepsilon^2}$ trials. When in doubt put $p=\tfrac12$, the worst case: $n=\tfrac1{4\varepsilon^2}$.
 2. **To see at least once** an outcome of probability $p$, with risk $\delta$ of missing it, we need $n=\tfrac{\ln\delta}{\ln(1-p)}$ trials.
 3. **If the answer can be verified**, like a divisor of a number, the second calculation is enough. Otherwise a majority vote is taken.

@@ -1,4 +1,4 @@
-/** Laboratorio «Macchine» (3.19.0): la fisica di un qubit vero. Quanto freddo serve, i livelli di un transmon, due atomi che si
+/** Laboratorio «Piattaforme fisiche» (3.19.0): la fisica di un qubit vero. Quanto freddo serve, i livelli di un transmon, due atomi che si
  * bloccano, il conto degli errori di un circuito. */
 import * as bilancio from './macchine/bilancio.js';
 import * as blocco from './macchine/blocco.js';

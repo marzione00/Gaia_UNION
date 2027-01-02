@@ -76,7 +76,7 @@ $$\parte{v}{V(s)}=\max_a\sum_{s'}\parte{p}{P(s'\mid s,a)}\,\big(r+\gamma V(s')\b
 :::
 È l'**equazione di Bellman**. Un problema lungo quanto una vita si riduce a uno di un passo solo, purché si conosca il valore di ciò che viene dopo.
 @ It is the **Bellman equation**. A problem as long as a lifetime is reduced to one of a single step, provided we know the value of what comes next.
-::: legge Dai valori alle mosse ¦ From values to moves
+::: legge Valore ottimo e strategia ottima ¦ Optimal value and optimal policy
 Il valore migliore possibile $V^*$ è l'unica soluzione dell'equazione con $\gamma<1$. Chi lo conosce gioca in modo ottimo senza pianificare: in ogni stato sceglie la mossa che rende massima la media di $r+\gamma V^*(s')$.
 @ The best possible value $V^*$ is the only solution of the equation with $\gamma<1$. Whoever knows it plays optimally without planning: in every state they choose the move that maximises the mean of $r+\gamma V^*(s')$.
 :::

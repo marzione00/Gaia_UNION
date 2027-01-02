@@ -49,13 +49,13 @@ Un limite sbagliato di un decimo resiste finché $\varepsilon$ supera $0{,}1$. L
 
 ## Il formalismo {#formalismo}
 
-::: legge Quattro limiti da ricordare
+::: legge Limiti notevoli
 Per $x\to0$: $\dfrac{\sin x}x\to1$; $\;\dfrac{1-\cos x}{x^2}\to\dfrac12$; $\;\dfrac{e^x-1}x\to1$; $\;\dfrac{\ln(1+x)}x\to1$. Inoltre $\left(1+\tfrac1x\right)^x\to e$ per $x\to+\infty$.
 :::
 
 Il primo, il terzo e il quarto dicono la stessa cosa di tre curve diverse: nell'origine $\sin x$, $e^x-1$ e $\ln(1+x)$ hanno tutte pendenza $1$, e vicino a zero si confondono con la retta $y=x$. Il numero $e$ è scelto apposta perché questo accada: con $2^x-1$ la pendenza sarebbe $\ln2\approx0{,}69$. I radianti sono scelti per lo stesso motivo. In analisi le unità naturali sono quelle che rendono uguale a uno la pendenza di partenza, e tutte le formule che seguono diventano più corte. Il secondo limite descrive una curva che nell'origine è orizzontale, e misura quanto in fretta se ne allontana.
 
-::: definizione Equivalenti e trascurabili
+::: definizione Equivalenza asintotica e o piccolo
 $f\sim g$ per $x\to c$ se $\tfrac{f(x)}{g(x)}\to1$: le due funzioni sono **asintoticamente equivalenti**. $f=o(g)$, si legge «o piccolo di $g$», se $\tfrac{f(x)}{g(x)}\to0$: $f$ è trascurabile rispetto a $g$.
 :::
 
@@ -73,7 +73,7 @@ $$\frac{\parte{a}{\sin3x}\cdot\parte{b}{(e^{2x}-1)}}{\parte{c}{1-\cos x}}\;\sim\
 [c] $1-\cos x\sim\tfrac{x^2}2$ : qui la curva somiglia a una parabola
 :::
 
-::: legge La scala delle velocità
+::: legge Gerarchia degli infiniti
 Per $x\to+\infty$, con $p>0$ e $a>1$: $\ln x=o(x^p)$ e $x^p=o(a^x)$. Per $x\to0^+$: $x^p\ln x\to0$.
 :::
 

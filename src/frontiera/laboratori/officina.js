@@ -1,4 +1,4 @@
-/** Laboratorio «Officina» (3.17.0): dalle porte che si vogliono a quelle che una macchina possiede. Parole di H e T, una porta
+/** Laboratorio «Compilazione dei circuiti» (3.17.0): dalle porte che si vogliono a quelle che una macchina possiede. Parole di H e T, una porta
  * controllata in tre pezzi, circuiti accorciati, scambi per avvicinare i qubit, righe di segni al posto delle ampiezze. */
 import * as mappa from './officina/mappa.js';
 import * as parole from './officina/parole.js';

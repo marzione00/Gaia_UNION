@@ -1,5 +1,4 @@
 {
- "Kernel: prevedere con un’incertezza": "Kernels: predicting with an uncertainty",
  "quanto lontano si somigliano": "how far apart they still resemble",
  "rumore delle misure": "noise of the measurements",
  "previsione in x =": "prediction at x =",
@@ -8,5 +7,6 @@
  "credibilità dei dati, logaritmo": "credibility of the data, logarithm",
  "Qui i dati tacciono quasi del tutto, e la previsione torna al valore di partenza, con tutta la sua incertezza.": "Here the data are almost silent, and the prediction goes back to the starting value, with all its uncertainty.",
  "In {0} il valore sta, con il 95% di fiducia, fra {1} e {2}. Tocca il piano per aggiungere una misura.": "At {0} the value lies, with 95% confidence, between {1} and {2}. Tap the plane to add a measurement.",
- "!misure": "measurements"
+ "!misure": "measurements",
+ "Processi gaussiani: previsione e incertezza": "Gaussian processes: prediction and uncertainty"
 }

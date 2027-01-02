@@ -1,4 +1,4 @@
-/** Laboratorio «Oracolo» (3.18.0): domande a una scatola chiusa. Una funzione di un bit, costante o bilanciata, un numero segreto, un
+/** Laboratorio «Algoritmi con oracolo» (3.18.0): domande a una scatola chiusa. Una funzione di un bit, costante o bilanciata, un numero segreto, un
  * periodo nascosto fra i valori. */
 import * as deutsch from './oracolo/deutsch.js';
 import * as jozsa from './oracolo/jozsa.js';

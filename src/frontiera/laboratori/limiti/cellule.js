@@ -4,7 +4,7 @@ import { cellule } from '../../teorica.js';
 import { casella, el, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Caselle e vicine';
+export const titolo = 'Automi cellulari elementari';
 export const predefiniti = { regola: 110, partenza: 'una', larga: 92, righe: 60 };
 
 export function apri(q) {

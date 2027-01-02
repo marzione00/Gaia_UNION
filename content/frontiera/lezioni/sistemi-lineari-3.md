@@ -86,7 +86,7 @@ Raddoppiando le incognite il lavoro si moltiplica per otto. Per i sistemi enormi
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge L'eliminazione arriva in fondo
+::: legge Terminazione dell'eliminazione
 Applicato a una matrice qualsiasi, il procedimento si ferma dopo un numero finito di mosse e lascia una matrice a gradini.
 :::
 

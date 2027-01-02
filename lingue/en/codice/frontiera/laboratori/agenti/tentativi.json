@@ -1,5 +1,4 @@
 {
- "Agenti: imparare lungo un precipizio": "Agents: learning along a cliff",
  "peso di ogni correzione": "weight of each correction",
  "mosse a caso": "random moves",
  "partite giocate": "games played",
@@ -12,5 +11,6 @@
  "La strada preferita gira al largo dell’orlo, {0} passi.": "The preferred path keeps clear of the edge, {0} steps.",
  "La strada preferita corre lungo l’orlo: 13 passi, la più breve.": "The preferred path runs along the edge: 13 steps, the shortest.",
  "tacca sinistra": null,
- "spezzata due": null
+ "spezzata due": null,
+ "Q-learning e SARSA lungo un precipizio": "Q-learning and SARSA along a cliff"
 }

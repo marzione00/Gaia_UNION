@@ -1,5 +1,4 @@
 {
- "La tabella di una struttura": "The table of a structure",
  "elemento scelto": "chosen element",
  "Raccogli in classi laterali": "Gather into cosets",
  "font-size:{0}px": null,
@@ -21,5 +20,6 @@
  "!commutativa": "commutative",
  " pallida": null,
  "no": null,
- "capo": null
+ "capo": null,
+ "Tabella di una struttura: sottogruppi e classi": "Table of a structure: subgroups and cosets"
 }

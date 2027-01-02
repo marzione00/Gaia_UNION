@@ -73,7 +73,7 @@ Seguire un programma con la matita vuol dire riempire questa tabella: una colonn
 @ **Sequence, choice, loop.** Two instructions one after the other compose their transformations of the state. `if` looks at a condition, true or false, and chooses which block to run. `while` looks at the condition, runs the block, and **goes back to look**. The block is what is indented below the colon.
 **Il ciclo su un elenco.** `for x in dati` fa un giro per ogni elemento, e a ogni giro scrive l'elemento accanto a `x`. `range(n)` è l'elenco $0,1,\dots,n-1$: comincia da zero e si ferma **prima** di $n$, quindi fa $n$ giri.
 @ **The loop over a list.** `for x in data` makes one round for every element, and at every round writes the element next to `x`. `range(n)` is the list $0,1,\dots,n-1$: it starts from zero and stops **before** $n$, hence it makes $n$ rounds.
-::: legge Tre ingredienti bastano ¦ Three ingredients are enough
+::: legge Teorema della programmazione strutturata ¦ Structured program theorem
 Ogni procedura descritta con salti da una riga a un'altra, comunque intricati, si può riscrivere con sequenza, scelta e ciclo `while`, aggiungendo al più qualche nome in più.
 @ Every procedure described with jumps from one line to another, however tangled, can be rewritten with sequence, choice and the `while` loop, adding at most a few more names.
 :::
@@ -276,7 +276,7 @@ Un programma trova il massimo di una lista. Quale prova dice di più, dopo avern
 :::
 **Prima di questa lezione**: [Dal programma alle istruzioni](unit:istruzioni-e-assembly-1), per chi vuole sapere che cosa c'è sotto.
 @ **Before this lesson**: [From the program to the instructions](unit:istruzioni-e-assembly-1), for those who want to know what lies underneath.
-**Dopo questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
-@ **After this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Dopo questa lezione**: [Specifica e correttezza di un programma](unit:fondamenti-di-programmazione-2). Per scrivere e provare codice c'è [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=python).
+@ **After this lesson**: [Specification and correctness of a program](unit:fondamenti-di-programmazione-2). To write and try code there is [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 **Per approfondire**: C. Böhm e G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, primi capitoli.
 @ **Further reading**: C. Böhm and G. Jacopini, *Flow Diagrams, Turing Machines and Languages with Only Two Formation Rules*, 1966; J. V. Guttag, *Introduction to Computation and Programming Using Python*, first chapters.

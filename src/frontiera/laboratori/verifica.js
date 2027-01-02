@@ -1,4 +1,4 @@
-/** Laboratorio «Verifica» (3.13.0): etichette rimescolate, due campane e una soglia, una tabella di conteggi, cento prove
+/** Laboratorio «Verifica di ipotesi» (3.13.0): etichette rimescolate, due campane e una soglia, una tabella di conteggi, cento prove
  * insieme. */
 import { quadro } from './quadro.js';
 import * as conteggi from './verifica/conteggi.js';

@@ -7,7 +7,7 @@ import { pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { Palla } from './palla.js';
 
-export const titolo = 'Giri: tre manopole per una porta';
+export const titolo = 'Decomposizione in tre rotazioni';
 export const predefiniti = { meta: [[1, 0, 1], 180], angoli: [0, 0, 0], seme: 3 };
 const Z = [0, 0, 1],
     Y = [0, 1, 0],

@@ -1,5 +1,4 @@
 {
- "Il caso più piccolo che fallisce": "The smallest failing case",
  "def massimo(v):": "def largest(v):",
  "    for x in v:": null,
  "        if x > m:": null,
@@ -24,5 +23,6 @@
  "{0} va bene: ciò che si è tolto serviva, e si rimette.": "{0} is fine: what was removed was needed, and it goes back.",
  "nessuno": "none",
  "fermata": null,
- "via": null
+ "via": null,
+ "Riduzione di un controesempio": "Reduction of a counterexample"
 }

@@ -52,7 +52,7 @@ Without random moves the two agents learn the same short road. The difference co
 
 **What is learned.** Without written rules the value of a state is not enough to choose, because we do not know where each move leads. So we keep a number for every pair: $Q(s,a)$, how much we expect by doing $a$ in $s$ and playing well afterwards. To choose it is enough to look at the row of $s$ and take the maximum.
 
-::: legge Correcting with what is found
+::: legge Update rule
 After doing $a$ in $s$, receiving $r$ and reaching $s'$,
 
 $$Q(s,a)\leftarrow Q(s,a)+\alpha\,\big(\underbrace{r+\gamma\max_{a'}Q(s',a')}_{\text{what was found}}-Q(s,a)\big).$$

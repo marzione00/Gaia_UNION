@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { casella, el, sv } from '../comune.js';
 import { LARGO, Piano } from '../piano.js';
 
-export const titolo = 'Quanto cresce il lavoro';
+export const titolo = 'Ordini di crescita a confronto';
 export const predefiniti = { curve: ['lineare', 'nlogn', 'quadrato'], n: 100, logaritmi: false, passi: 1e9 };
 const NOMI = {
     log: 'log n',

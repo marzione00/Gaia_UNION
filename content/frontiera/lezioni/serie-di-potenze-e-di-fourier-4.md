@@ -240,6 +240,6 @@ Una fotografia di un cielo sfumato si comprime molto meglio di una pagina di tes
 
 **Prima di questa lezione**: [Serie di Fourier](unit:serie-di-potenze-e-di-fourier-3).
 
-**Dopo questa lezione**: [Equazioni differenziali e problema di Cauchy](unit:equazioni-differenziali-1). Per l'uso delle stesse idee sui dati: [Compressione, raccomandazione, condizionamento](unit:decomposizione-ai-valori-singolari-4). Per la stessa trasformata eseguita sulle ampiezze di uno stato: [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1).
+**Dopo questa lezione**: [Equazioni differenziali e problema di Cauchy](unit:equazioni-differenziali-1). Per l'uso delle stesse idee sui dati: [Compressione, raccomandazione, condizionamento](unit:decomposizione-ai-valori-singolari-4). Per la stessa trasformata eseguita sulle ampiezze di uno stato: [Periodicità e trasformata di Fourier](unit:trasformata-di-fourier-quantistica-1); [Ricarica dei dati e serie di Fourier](unit:apprendimento-automatico-quantistico-3).
 
 **Per approfondire**: C. E. Shannon, *Communication in the Presence of Noise*, 1949; T. W. Körner, *Fourier Analysis*, i primi venti capitoli.

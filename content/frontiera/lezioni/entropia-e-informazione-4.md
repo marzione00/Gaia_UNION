@@ -49,7 +49,7 @@ Si parte da $1{,}280$ bit e si può scendere fino a $1{,}157$, l'entropia vera: 
 
 ## Il formalismo {#formalismo}
 
-::: definizione Tre usi degli stessi bit
+::: definizione Segretezza, perplessità, capacità
 - **Segreto.** Una scelta uniforme fra $N$ possibilità, ripetuta $n$ volte, ha $n\log_2N$ bit, e si trova in media dopo metà delle $N^n$ prove.
 - **Modello.** Su $m$ esempi, dove il modello assegna probabilità $q_k$ alla risposta giusta, la perdita è $\dfrac1m\sum_k\log_2\dfrac1{q_k}$.
 - **Canale.** La **capacità** è il massimo di $I(X;Y)$ al variare della legge di $X$: quanti bit utili porta al più ogni uso.

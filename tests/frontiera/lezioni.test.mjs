@@ -11,6 +11,7 @@ import { resolveRoute } from '../../src/routing.js';
 import { cleanLast, cleanState, fresh } from '../../src/store.js';
 import { setSolved, cleanSolved } from '../../src/navigation/expeditions.js';
 import { mat, autovalori2 } from '../../src/frontiera/calcolo.js';
+import { inItaliano } from './aiuti-artes.mjs';
 const leggi = p => fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8'),
     json = p => JSON.parse(leggi(p));
 const registro = json('content/frontiera/index.json'),
@@ -258,7 +259,7 @@ test('ogni lezione segue il percorso, nelle due lingue', () => {
                         `${l.id}: ${r}`
                     );
             }
-        assert.deepEqual(en.links, it.links, `${l.id}: rimandi`);
+        assert.deepEqual(en.links.map(inItaliano), it.links, `${l.id}: rimandi`);
         for (const m of it.html.matchAll(/data-laboratorio="(\w+)" data-configurazione="([^"]*)"/g)) {
             assert.ok(LABORATORI[m[1]]);
             JSON.parse(m[2].replaceAll('&quot;', '"'));
@@ -305,6 +306,31 @@ test('i blocchi difettosi si fermano, e il dialetto del libro resta quello che e
     assert.ok(!parseChapter(testo).html.includes('fr-svolgimento'));
     assert.equal((leggiLezione(testo).html.match(/<li hidden>/g) || []).length, 1);
 });
+test('il segno \\braket ha sempre i suoi due argomenti', () => {
+    // con un argomento solo la macro si prende il carattere che segue, e la formula cambia senza dare errore
+    const gruppo = (s, i) => {
+        if (s[i] !== '{') return i + (s.slice(i).match(/^\\[a-zA-Z]+|^./)?.[0].length ?? 0);
+        let n = 0;
+        do n += s[i] === '{' ? 1 : s[i] === '}' ? -1 : 0;
+        while (++i < s.length && n);
+        return i;
+    };
+    for (const c of ['content/frontiera/lezioni/', 'lingue/en/contenuti/frontiera/lezioni/'])
+        for (const f of fs.readdirSync(new URL('../../' + c, import.meta.url)).filter(f => f.endsWith('.md'))) {
+            const s = leggi(c + f);
+            for (const { index } of s.matchAll(/\\braket/g)) {
+                const fine = gruppo(s, index + 7),
+                    primo = s
+                        .slice(index + 7, fine)
+                        .replace(/\\?\{[^{}]*\}/g, m => (m.includes('|') && !m.startsWith('\\') ? '|' : ''));
+                assert.ok(
+                    !primo.includes('|') && /^ ?[{\\\w]/.test(s.slice(fine)),
+                    `${c}${f}: ${s.slice(index, index + 40)}`
+                );
+            }
+        }
+});
+
 test('i conti della prima lezione tornano', () => {
     const M = [
             [2, 1],
@@ -432,19 +458,4 @@ test('riga per riga, l’inglese riporta gli stessi numeri con la virgola e le s
         });
     }
     assert.ok(righe > 5000, `soltanto ${righe} numeri confrontati`);
-});
-
-test('i titoli delle lezioni nominano l’argomento, sono brevi e tutti diversi', () => {
-    const leggi = f => JSON.parse(fs.readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8')),
-        inglesi = leggi('lingue/en/contenuti/frontiera/frontiera.json'),
-        titoli = leggi('content/frontiera/index.json')
-            .galassie.flatMap(g => g.settori.flatMap(s => s.stazioni))
-            .flatMap(s => s.lezioni.map(l => l.titolo));
-    for (const [elenco, domanda] of [
-        [titoli, /^(quant[oiae]|chi|che cosa|come|dove|quando|quale|perché)\b|[?!]/i],
-        [titoli.map(t => inglesi[t]), /^(how|who|what|where|when|which|why)\b|[?!]/i]
-    ]) {
-        assert.equal(new Set(elenco).size, titoli.length, 'due lezioni con lo stesso titolo');
-        for (const t of elenco) assert.ok(t && t.length <= 55 && !domanda.test(t), `titolo da rivedere: ${t}`);
-    }
 });

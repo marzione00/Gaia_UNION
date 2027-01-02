@@ -4,7 +4,7 @@ import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { fila, misure, ribalta, tocco } from './fila.js';
 
-export const titolo = 'Sommare in colonna';
+export const titolo = 'Addizione binaria: riporti e interpretazione';
 export const predefiniti = { a: '01100100', b: '00110010' };
 const RIGHE = [44, 100, 176];
 

@@ -76,7 +76,7 @@ I programmi più diffusi usano valori di $w$ fra $3$ e $10$. Costa due stime a o
 = $$z=\frac{v-n/2}{\sqrt{n/4}}.$$
 In un testo umano $z$ resta quasi sempre fra $-2$ e $2$. Il segno resiste a qualche correzione e sparisce se il testo viene riscritto da capo.
 @ In a human text $z$ almost always stays between $-2$ and $2$. The mark survives a few corrections and vanishes if the text is rewritten from scratch.
-::: legge Riconoscere senza chiave è un'inferenza ¦ Recognising without a key is an inference
+::: legge Riconoscimento in assenza di impronta ¦ Recognition without a fingerprint
 Senza un'impronta, dire «questo lo ha scritto una macchina» è una diagnosi, con falsi allarmi e casi mancati. Quanto valga un risultato positivo dipende anche da quanto sono frequenti i testi generati fra quelli esaminati.
 @ Without a fingerprint, saying “a machine wrote this” is a diagnosis, with false alarms and missed cases. How much a positive result is worth also depends on how frequent generated texts are among those examined.
 :::

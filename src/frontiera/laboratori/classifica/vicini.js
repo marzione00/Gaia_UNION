@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { nomiAssi, percento } from '../punti.js';
 import { dipingi, legenda, nuvola, pianoDi, RACCOLTE } from '../zone.js';
 
-export const titolo = 'Classificazione: il voto dei vicini';
+export const titolo = 'Vicini più prossimi: regioni di decisione';
 export const predefiniti = { dati: 'petali', k: 1, punto: null };
 
 export function apri(q) {

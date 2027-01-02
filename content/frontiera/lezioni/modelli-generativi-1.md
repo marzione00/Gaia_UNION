@@ -20,7 +20,7 @@ Le griglie possibili sono $17^{64}$, circa $10^{78}$. Le cifre ne occupano un an
 Devi far disegnare una cifra a un amico al telefono, e puoi dirgli soltanto **due numeri**. Vi accordate prima, provando con centinaia di cifre: tu impari quali due numeri dire, lui che cosa disegnare quando li sente. Con due numeri soli siete costretti a dirvi l'essenziale: «alta o bassa, aperta o chiusa». Quando l'accordo funziona, lui può farne a meno di te: gli basta scegliere due numeri a caso e disegnare.
 :::
 
-La tua parte si chiama **codificatore**, la sua **disegnatore**. I due numeri sono il **codice**.
+La tua parte si chiama **codificatore**, la sua **disegnatore**. I due numeri sono il **codice**, e il piano dei codici si chiama anche **spazio latente**.
 
 L'analogia ha due limiti.
 
@@ -71,7 +71,7 @@ $$\lVert x-g(z)\rVert^2+\beta\,\sum_j\tfrac12\big(\mu_j^2+\sigma_j^2-1-\ln\sigma
 
 La multa è la divergenza fra due campane. Il primo termine vuole codici ben separati, il secondo li stringe attorno all'origine: ne esce un piano senza buchi, in cui punti vicini danno disegni simili. Per inventare si estrae $z$ dalla campana standard e si calcola $g(z)$.
 
-::: legge Due modi di avere un modello dei dati
+::: legge Modelli discriminativi e modelli generativi
 Un modello che **distingue** impara $P(y\mid x)$: data l'immagine, la classe. Un modello che **genera** impara $P(x)$, oppure $P(x\mid y)$: quali immagini esistono, e con quale frequenza. Con il secondo e la regola di Bayes si ottiene anche il primo.
 :::
 

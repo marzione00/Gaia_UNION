@@ -6,7 +6,7 @@ import { generatore } from '../../probabilita.js';
 import { el, pulsante, scelta, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Misura: un qubit alla volta';
+export const titolo = 'Misura di un qubit in un registro';
 export const predefiniti = { qubit: 2, porte: 'RY(pi/3) 1; H 0', quale: 1, seme: 1 };
 
 export function apri(q) {

@@ -54,7 +54,7 @@ Le due valli hanno profondità diverse, e il punto di partenza decide quale si r
 $P$ è un **minimo locale** di $f$ se $f(P)\le f(Q)$ per tutti i $Q$ abbastanza vicini, **globale** se vale per tutti i $Q$ del dominio. $P$ è un **punto critico** se $\nabla f(P)=\mathbf0$. È una **sella** se è critico e in ogni intorno $f$ prende valori maggiori e minori di $f(P)$.
 :::
 
-::: legge Fermat in più variabili
+::: legge Teorema di Fermat in più variabili
 Se $P$ è un minimo o un massimo locale interno al dominio e $f$ è differenziabile in $P$, allora $\nabla f(P)=\mathbf0$.
 :::
 

@@ -54,7 +54,7 @@ La stessa fila di cinque porte fa due cose diverse a seconda di un bit che nessu
 @ The same row of five gates does two different things depending on a bit that none of them reads.
 
 # formalismo
-::: legge Tre pezzi e due CNOT ¦ Three pieces and two CNOTs
+::: legge Decomposizione di una porta controllata ¦ Decomposition of a controlled gate
 Per ogni porta a un qubit $U$ esistono tre porte $A$, $B$, $C$ e una fase $\alpha$ con
 @ For every one-qubit gate $U$ there are three gates $A$, $B$, $C$ and a phase $\alpha$ with
 = $$ABC=I\qquad\text{⟦e¦and⟧}\qquad e^{i\alpha}\,A\,X\,B\,X\,C=U.$$

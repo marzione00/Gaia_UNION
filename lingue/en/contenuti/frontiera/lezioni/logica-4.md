@@ -57,7 +57,7 @@ A formula is in **conjunctive normal form** when it is an "and" of clauses. The 
 
 The form is convenient because every clause is a separate constraint, and an assignment must respect them all. Every formula is brought to it in three moves: remove the arrows, carry the negations onto the letters with De Morgan, distribute $\lor$ over $\land$. So $p\leftrightarrow q$ becomes $(\lnot p\lor q)\land(\lnot q\lor p)$.
 
-::: legge Two shortcuts
+::: legge Simplification rules
 - **Unit clause.** If a clause has a single literal, that literal must be true.
 - **Simplification.** Once a literal is set true, the clauses containing it are deleted, and its negation is removed from the others. A clause left empty signals a dead end.
 :::

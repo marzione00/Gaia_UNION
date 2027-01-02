@@ -4,7 +4,7 @@ import { aggiunta } from '../../software.js';
 import { pulsante, scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Due modi di crescere';
+export const titolo = 'Costo di un’estensione: tipi e operazioni';
 export const predefiniti = {
     tipi: ['cerchio', 'quadrato', 'triangolo', 'rombo', 'trapezio', 'ellisse'],
     operazioni: ['area', 'disegna', 'sposta', 'salva', 'stampa', 'ruota'],

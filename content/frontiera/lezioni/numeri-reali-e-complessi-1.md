@@ -63,8 +63,8 @@ Gli insiemi di numeri si allargano ogni volta che un'operazione resta senza risp
 Un numero è **razionale** se è il quoziente di due interi. In cifre decimali la sua scrittura termina oppure si ripete da un certo punto in poi. Un numero reale privo di questa proprietà è **irrazionale**.
 :::
 
-::: legge Completezza, con gli intervalli
-Si prendano intervalli chiusi, ciascuno contenuto nel precedente, con lunghezze che si riducono verso zero. Esiste un numero reale, e uno solo, che appartiene a tutti.
+::: legge Proprietà degli intervalli incapsulati
+Si prendano intervalli chiusi, ciascuno contenuto nel precedente, con lunghezze che si riducono verso zero. Esiste un numero reale, e uno solo, che appartiene a tutti. È la **proprietà degli intervalli incapsulati**.
 :::
 
 ::: lettura Scrivere un numero è stringere

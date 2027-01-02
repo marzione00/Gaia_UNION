@@ -90,7 +90,7 @@ A language is recognised by a finite automaton if and only if it is described by
 
 One direction is easy to see: for each operation we know how to build the automaton. Union is obtained with a new initial state and two $\varepsilon$ arrows; concatenation by connecting the final states of the first automaton to the initial state of the second; the star by leading the final states back to the start. The opposite direction is obtained by eliminating the states one at a time and writing richer and richer expressions on the arrows.
 
-::: metodo Reducing a deterministic automaton to the minimum
+::: metodo Minimisation of a deterministic automaton
 1. The unreachable states are removed.
 2. The others are divided into two groups: final and non-final.
 3. We look at each group: if two states, reading the same symbol, end up in different groups, they are separated.
@@ -101,7 +101,7 @@ One direction is easy to see: for each operation we know how to build the automa
 
 The second request of the problem concerns the words with as many $a$s as $b$s. We begin with a simpler case: the $a$s all come at the beginning.
 
-::: legge A language that no finite automaton recognises
+::: legge Example of an irregular language
 The language $L=\{a^nb^n : n\ge 0\}$, that is, $\varepsilon$, $ab$, $aabb$, $aaabbb$ and so on, is not regular.
 :::
 
@@ -296,6 +296,6 @@ Two non-final states of a deterministic automaton have the same transitions for 
 
 **After this lesson**: [Automata for text search](unit:automi-4).
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, sections 1.3 and 1.4; S. Kleene, *Representation of Events in Nerve Nets and Finite Automata* (1956), which arose from the study of a model of neurons.

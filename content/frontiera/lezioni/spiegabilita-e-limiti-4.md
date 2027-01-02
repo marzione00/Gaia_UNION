@@ -66,7 +66,7 @@ La somma delle due zone colorate è la quota di persone scelte. La parte azzurra
 - **Gli errori sono divisi alla pari**: stessi falsi allarmi, stessi casi mancati.
 - **La stessa quota di scelti** in ogni gruppo.
 
-::: legge Non si può avere tutto
+::: legge Incompatibilità dei criteri di equità
 Se la frequenza $p$ del fatto è diversa nei due gruppi e il punteggio sbaglia qualche volta, precisione $V$, quota di fatti trovati $T$ e falsi allarmi $F$ non possono essere uguali tutti e tre, perché in ogni gruppo
 
 $$F=\frac p{1-p}\cdot\frac{1-V}V\cdot T.$$

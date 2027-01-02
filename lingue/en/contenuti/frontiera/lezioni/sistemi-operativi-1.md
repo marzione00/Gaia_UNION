@@ -75,7 +75,7 @@ $$\text{mean waiting:}\quad\parte{a}{7}\qquad\parte{r}{2.75}\qquad\parte{g}{5}$$
 [g] $5$ : in turns of two seconds: all begin early, and the end comes later
 :::
 
-::: legge Turns and the cost of switching
+::: legge Response time and cost of switching
 With $n$ ready processes, turns of duration $q$ and a switch costing $c$:
 
 - each receives the processor within $(n-1)(q+c)$;

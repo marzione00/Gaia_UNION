@@ -1,5 +1,4 @@
 {
- "Raggruppamento: un albero di fusioni": "Clustering: a tree of mergers",
  "altezza del taglio": "height of the cut",
  "Distanza fra gruppi": "Distance between groups",
  "fra i due punti più vicini": "between the two nearest points",
@@ -14,5 +13,6 @@
  "Il taglio sta sopra l’ultima fusione: un gruppo solo.": "The cut is above the last merger: a single group.",
  "Il taglio sta sotto ogni fusione: ogni punto è un gruppo.": "The cut is below every merger: every point is a group.",
  "Tagliando a {0} restano {1} gruppi. Dove i rami sono lunghi il numero dei gruppi è più sicuro.": "Cutting at {0} leaves {1} groups. Where the branches are long the number of groups is surer.",
- "!spento": null
+ "!spento": null,
+ "Raggruppamento gerarchico: dendrogramma": "Hierarchical clustering: dendrogram"
 }

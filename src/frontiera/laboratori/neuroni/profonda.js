@@ -6,7 +6,7 @@ import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi } from '../punti.js';
 
-export const titolo = 'Neuroni: attraversare molti strati';
+export const titolo = 'Stabilità del segnale in una rete profonda';
 export const predefiniti = { attivazione: 'tanh', scala: 1, strati: 30, scorciatoie: false, seme: 1 };
 const ESPONENTI = [-12, -9, -6, -3, 0, 3];
 const SOPRA = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];

@@ -1,5 +1,4 @@
 {
- "Percorsi in un triangolo": "Routes in a triangle",
  "riga n": "row n",
  "posto k": "place k",
  "colora secondo il resto nella divisione per": "colour by the remainder on division by",
@@ -15,5 +14,6 @@
  "Per arrivare qui servono {0} passi, di cui {1} a destra: si può fare in {2} modi.": "Getting here takes {0} steps, {1} of them to the right: this can be done in {2} ways.",
  "!spento": "off",
  "!posizione": "position",
- "casella": null
+ "casella": null,
+ "Triangolo di Tartaglia: percorsi e resti": "Pascal’s triangle: paths and remainders"
 }

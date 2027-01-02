@@ -1,4 +1,4 @@
-/** Laboratorio «Fase» (3.18.0): leggere un angolo. Un controllo fra due H, le cifre una alla volta, la distribuzione quando la fase non è
+/** Laboratorio «Stima di fase» (3.18.0): leggere un angolo. Un controllo fra due H, le cifre una alla volta, la distribuzione quando la fase non è
  * esatta, più livelli insieme. */
 import * as cifre from './fase/cifre.js';
 import * as livelli from './fase/livelli.js';

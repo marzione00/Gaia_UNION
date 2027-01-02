@@ -92,7 +92,7 @@ Resta da dividersi i registri. Una funzione scritta in un linguaggio deve potern
 @ | free: the called function may ruin them | all the others |
 C'è anche una regola di allineamento: al momento di ogni `call` il numero in `rsp` dev'essere multiplo di $16$. Nei nostri esempi la trascuriamo, perché nessuna delle funzioni usa istruzioni che la richiedono; in un programma vero va rispettata.
 @ There is also an alignment rule: at the moment of every `call` the number in `rsp` must be a multiple of $16$. In our examples we neglect it, because none of the functions uses instructions that require it; in a real program it must be respected.
-::: legge Come si scrive una funzione ¦ How a function is written
+::: legge Struttura di una funzione ¦ Structure of a function
 - **Entrata.** Si posano con `push` i registri da restituire che si vogliono usare, e si fa posto alle variabili locali.
 @ **Entry.** `push` the registers to be returned that you want to use, and make room for the local variables.
 - **Corpo.** Prima di chiamare un'altra funzione si mettono al sicuro i valori che servono dopo: in un registro da restituire, oppure sulla pila.

@@ -55,8 +55,8 @@ Right after the box the four probabilities are all equal to $\tfrac14$, whatever
 
 The functions from one bit to one bit are four: two **constant** ones, $f=0$ and $f=1$, and two **balanced** ones, $f(x)=x$ and $f(x)=1-x$. The box is the reversible gate $U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}$, where $\oplus$ is addition without carry.
 
-::: definizione A question to the box
-An algorithm that receives $f$ as a closed box can only run $U_f$. Each run is a **question**, and the cost of the algorithm is the number of questions. The other gates are counted separately.
+::: definizione Query complexity
+An algorithm that receives $f$ as a closed box can only run $U_f$. Each run is a **question**, and the cost of the algorithm is the number of questions, that is its **query complexity**. The other gates are counted separately.
 :::
 
 The output is prepared in $\ket-$. If $f(x)=0$ the box leaves $\ket-$ as it is, if $f(x)=1$ it applies an $X$ and changes its sign. Because of the [recoil of the phase](unit:porte-a-piu-qubit-2) the sign is attributed to the input:

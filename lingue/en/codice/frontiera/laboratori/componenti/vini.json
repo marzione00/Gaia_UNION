@@ -1,5 +1,4 @@
 {
- "Componenti principali: quante tenerne": "Principal components: how many to keep",
  "componenti tenute": "components kept",
  "pesi della componente": "weights of component",
  "Ogni misura divisa per la sua deviazione": "Every measurement divided by its deviation",
@@ -24,5 +23,6 @@
  "!uno": null,
  "!componente": "component",
  "!componenti": "components",
- "{0} e {1}": "{0} and {1}"
+ "{0} e {1}": "{0} and {1}",
+ "Scelta del numero di componenti: quota di varianza": "Choice of the number of components: share of variance"
 }

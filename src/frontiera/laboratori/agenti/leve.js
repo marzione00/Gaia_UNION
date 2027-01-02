@@ -7,7 +7,7 @@ import { casella, el, pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, percento, quote } from '../punti.js';
 
-export const titolo = 'Agenti: quale leva tirare';
+export const titolo = 'Esplorazione e sfruttamento: scelta fra più leve';
 export const predefiniti = {
     leve: [0.3, 0.5, 0.6],
     strategia: 'epsilon',

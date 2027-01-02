@@ -78,8 +78,8 @@ $$\begin{pmatrix}\parte{a}{a}&\parte{a}{b}\\\parte{a}{c}&\parte{a}{d}\end{pmatri
 [b] $B$ : quella che agisce sul secondo: lavora dentro ogni blocco
 :::
 
-::: legge Azioni che si ignorano
-Quando le dimensioni permettono i prodotti, $(A\otimes B)(C\otimes D)=(AC)\otimes(BD)$. In particolare $(A\otimes B)(\vect{a}\otimes\vect{b})=(A\vect{a})\otimes(B\vect{b})$. Inoltre $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$, e $\langle\vect{a}\otimes\vect{b},\,\vect{c}\otimes\vect{d}\rangle=\langle\vect{a},\vect{c}\rangle\langle\vect{b},\vect{d}\rangle$.
+::: legge Regola del prodotto misto
+Quando le dimensioni permettono i prodotti, $(A\otimes B)(C\otimes D)=(AC)\otimes(BD)$. In particolare $(A\otimes B)(\vect{a}\otimes\vect{b})=(A\vect{a})\otimes(B\vect{b})$. Inoltre $(A\otimes B)^\dagger=A^\dagger\otimes B^\dagger$, e $\langle\vect{a}\otimes\vect{b},\,\vect{c}\otimes\vect{d}\rangle=\langle\vect{a},\vect{c}\rangle\langle\vect{b},\vect{d}\rangle$. La prima uguaglianza è la **regola del prodotto misto**.
 :::
 
 Ne segue che il prodotto tensoriale di due unitarie è unitario, quello di due hermitiane è hermitiano, e gli autovalori di $A\otimes B$ sono tutti i prodotti $\lambda_i\mu_j$.

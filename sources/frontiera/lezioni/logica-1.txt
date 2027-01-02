@@ -54,11 +54,11 @@ Due ragionamenti reggono e due cadono, sempre per colpa dello stesso mondo: stra
 # formalismo
 Una **proposizione** è una frase che è vera oppure falsa: «$7$ è primo», «$7$ è pari». Una domanda, un ordine, un gusto restano fuori. Le proposizioni si indicano con lettere, $p,q,r$. Dalla frase $p\to q$, che si legge «se $p$, allora $q$», se ne ricavano altre tre.
 @ A **proposition** is a sentence that is either true or false: "$7$ is prime", "$7$ is even". A question, an order, a matter of taste stay out. Propositions are denoted by letters, $p,q,r$. From the sentence $p\to q$, read "if $p$, then $q$", three others are obtained.
-::: definizione Le quattro forme di un «se» ¦ The four forms of an "if"
+::: definizione Diretta, conversa, inversa, contronominale ¦ Direct, converse, inverse, contrapositive
 Data la **diretta** $p\to q$, la **conversa** è $q\to p$, l'**inversa** è $\lnot p\to\lnot q$, la **contronominale** è $\lnot q\to\lnot p$. Il segno $\lnot$ si legge «non».
 @ Given the **direct** form $p\to q$, the **converse** is $q\to p$, the **inverse** is $\lnot p\to\lnot q$, the **contrapositive** is $\lnot q\to\lnot p$. The sign $\lnot$ is read "not".
 :::
-::: legge Chi dice la stessa cosa ¦ Which ones say the same thing
+::: legge Equivalenza della contronominale ¦ Equivalence of the contrapositive
 La diretta e la contronominale sono vere negli stessi mondi. La conversa e l'inversa sono vere negli stessi mondi fra loro, che in generale sono altri.
 @ The direct form and the contrapositive are true in the same worlds. The converse and the inverse are true in the same worlds as each other, which in general are different ones.
 :::

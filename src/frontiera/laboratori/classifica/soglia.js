@@ -7,7 +7,7 @@ import { pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, pallino, percento, tabellina } from '../punti.js';
 
-export const titolo = 'Classificazione: dove mettere la soglia';
+export const titolo = 'Scelta della soglia: curva ROC';
 export const predefiniti = {
     positivi: 100,
     negativi: 400,

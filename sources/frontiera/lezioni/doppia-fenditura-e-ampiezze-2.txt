@@ -50,7 +50,7 @@ Con molte strade basta una fase piccola per annullare tutto. Otto strade si spen
 @ With many paths a small phase is enough to cancel everything. Eight paths are dark already at $45°$, two only at $180°$. This is why a grating of thousands of lines separates colours much better than two slits.
 
 # formalismo
-::: legge Tre regole per le strade ¦ Three rules for paths
+::: legge Regole di composizione delle ampiezze ¦ Rules for composing amplitudes
 **Prima.** Lungo una strada fatta di tappe, le ampiezze delle tappe si **moltiplicano**.
 @ **First.** Along a path made of stages, the amplitudes of the stages are **multiplied**.
 **Seconda.** Se più strade portano allo stesso finale, e nulla registra quale è stata percorsa, le loro ampiezze si **sommano**, e la probabilità è il quadrato del modulo della somma.

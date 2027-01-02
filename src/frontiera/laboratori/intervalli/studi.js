@@ -6,7 +6,7 @@ import { casella, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 import { assi, fila, finestraDi, percento, scriviP } from '../punti.js';
 
-export const titolo = 'Intervalli: più studi, una domanda';
+export const titolo = 'Combinazione di più studi: media pesata';
 export const predefiniti = {
     studi: [
         { nome: 'A', stima: 2.1, errore: 1.2 },

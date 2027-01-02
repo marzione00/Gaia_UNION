@@ -72,7 +72,7 @@ Forms are classified according to the signs they can take.
 | indefinite | takes both signs | saddle | hyperbolas |
 | positive semidefinite | $q(\vect{x})\ge 0$, with some zeros | channel | parallel lines |
 
-::: legge The criterion for two variables
+::: legge Criterion for two variables
 Let $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$. The form is positive definite if $a>0$ and $\det A>0$; negative definite if $a<0$ and $\det A>0$; indefinite if $\det A<0$; semidefinite if $\det A=0$.
 :::
 

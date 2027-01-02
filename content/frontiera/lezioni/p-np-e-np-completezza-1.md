@@ -12,7 +12,7 @@ approfondisci: dimostrazione
 Hai in tasca otto scontrini: $14$, $23$, $31$, $45$, $52$, $68$, $77$, $90$ euro. Ne devi scegliere alcuni che facciano **esattamente** $150$. Provaci: ci vuole un po'. Ora qualcuno ti dice «$14+23+45+68$». Fai la somma: $150$. Due secondi. Con otto scontrini anche la ricerca finisce presto. Con sessanta, controllare una risposta richiede sempre pochi secondi. E trovarla?
 :::
 
-Le lezioni precedenti separavano ciò che si può [decidere](unit:macchine-di-turing-2) da ciò che è impossibile. Qui tutto è decidibile: basta provare ogni scelta. La domanda diventa **quanto tempo** ci vuole.
+Le lezioni precedenti separavano ciò che si può [decidere](unit:macchine-di-turing-2) da ciò che è impossibile. Qui tutto è decidibile: basta provare ogni scelta. Il problema degli scontrini si chiama **somma di sottoinsieme**. La domanda diventa **quanto tempo** ci vuole.
 
 ## L'idea in parole {#idea}
 
@@ -51,11 +51,11 @@ Nel terzo caso tutti i numeri sono multipli di $6$, a differenza di $100$. È un
 
 Un problema è una domanda con risposta sì o no, su ingressi di qualunque lunghezza $n$. «In fretta» vuol dire in tempo **polinomiale**: al più $c\,n^k$ passi, con $c$ e $k$ fissati.
 
-::: definizione P
+::: definizione Classe P
 La classe dei problemi che un algoritmo **decide** in tempo polinomiale.
 :::
 
-::: definizione NP
+::: definizione Classe NP
 La classe dei problemi per cui esiste un **verificatore** $V$, che lavora in tempo polinomiale, tale che
 
 - se la risposta su $x$ è sì, esiste un certificato $c$, lungo al più un polinomio in $\lvert x\rvert$, con $V(x,c)=\text{sì}$;
@@ -83,7 +83,7 @@ La sigla NP abbrevia «tempo polinomiale non deterministico». Una [macchina cap
 | Un [giro](unit:progettazione-di-algoritmi-4) fra $n$ città è lungo al più $k$? | il giro | nessuno lo sa |
 | Una formula può essere vera? | i valori | nessuno lo sa |
 
-::: legge Che cosa è certo
+::: legge Inclusioni note
 $$P\subseteq NP\subseteq EXP,$$
 
 dove $EXP$ raccoglie i problemi che si decidono in tempo $2^{p(n)}$, con $p$ un polinomio. Se la prima inclusione sia un'uguaglianza è ignoto.

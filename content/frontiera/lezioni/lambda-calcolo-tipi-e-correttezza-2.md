@@ -47,7 +47,7 @@ Cambia «che cosa si riduce» nei primi due casi e conta i passi. Nel secondo, q
 
 In $\lambda x.\,t$ la $x$ è **legata**: appartiene a quella funzione. Una variabile che non appartiene a nessuna $\lambda$ che la contiene è **libera**.
 
-::: definizione Stesso termine, altri nomi
+::: definizione Equivalenza per cambio di nome
 Cambiare il nome di una variabile legata, in tutte le sue occorrenze e con un nome nuovo, dà lo **stesso** termine: $\lambda x.\,x=\lambda y.\,y$.
 :::
 
@@ -73,15 +73,15 @@ A destra c'è lo stesso termine scritto **senza nomi**: ogni variabile dice quan
 Un termine è in **forma normale** se nessuna riduzione è possibile. È il «risultato» del calcolo.
 :::
 
-::: legge L'ordine e il risultato
+::: legge Unicità della forma normale e strategia
 - Se da un termine si arriva a due forme normali, sono lo stesso termine.
 - Se una forma normale esiste, la si trova riducendo sempre la funzione **più esterna e più a sinistra**.
 :::
 
 L'ordine quindi cambia il **tempo**, e a volte decide se si arriva. Il risultato, quando c'è, è uno solo.
 
-::: legge Un termine che si richiama
-Sia $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. Per ogni $F$, i termini $Y\,F$ e $F\,(Y\,F)$ si riducono a uno stesso termine.
+::: legge Combinatore di punto fisso
+Sia $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. Per ogni $F$, i termini $Y\,F$ e $F\,(Y\,F)$ si riducono a uno stesso termine. Un termine come $Y$ si chiama **combinatore di punto fisso**.
 :::
 
 È la ricorsione, senza dare un nome alla funzione. $F$ è un «passo» che riceve sé stesso già finito, per esempio $F=\lambda g\,n.\;\text{se }n=0\text{ allora }1\text{ altrimenti }n\cdot g(n-1)$, e $Y\,F$ è il fattoriale.

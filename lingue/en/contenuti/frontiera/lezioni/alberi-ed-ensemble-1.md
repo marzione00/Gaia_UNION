@@ -62,7 +62,7 @@ Every internal node asks “$x_j\le s$?”. Such a question cuts the space with 
 
 **How large it is.** With $d$ questions in a row there are at most $2^d$ leaves. To isolate $M$ objects we need at least $\log_2M$: twenty questions are enough for $2^{20}=1\,048\,576$. A tree on real data is usually unbalanced, with long branches where the classes mix.
 
-::: legge The order of the values counts
+::: legge Invariance under increasing transformations
 If a measurement $x_j$ is replaced by $g(x_j)$, where $g$ is increasing, the tree we obtain divides the data in the same way. Centimetres or inches, values or logarithms give the same tree.
 :::
 

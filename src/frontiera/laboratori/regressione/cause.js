@@ -6,7 +6,7 @@ import { scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { finestraDi, pallino, scriviP, tabellina, TINTE } from '../punti.js';
 
-export const titolo = 'Regressione: due cause insieme';
+export const titolo = 'Due variabili esplicative e interazione';
 export const predefiniti = {
     gruppi: [
         {

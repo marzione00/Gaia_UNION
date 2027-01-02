@@ -1,7 +1,5 @@
 {
  "ABCDEFGH": "ABCDEFGH",
- "Entropia: il costo di una previsione sbagliata": "Entropy: the cost of a wrong prediction",
- "Entropia: quante domande servono": "Entropy: how many questions are needed",
  "Peso di": "Weight of",
  "Peso previsto di": "Predicted weight of",
  "entropia di p": "entropy of p",
@@ -29,5 +27,7 @@
  "px": null,
  "!entropia": "entropy",
  "!divergenza": "divergence",
- "!infinita": "infinite"
+ "!infinita": "infinite",
+ "Entropia incrociata: costo di una previsione errata": "Cross-entropy: cost of a wrong prediction",
+ "Entropia: lunghezza media di un codice": "Entropy: mean length of a code"
 }

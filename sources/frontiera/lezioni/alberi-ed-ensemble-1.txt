@@ -65,7 +65,7 @@ Ogni nodo interno chiede «$x_j\le s$?». Una domanda così taglia lo spazio con
 @ Every internal node asks “$x_j\le s$?”. Such a question cuts the space with a plane perpendicular to an axis, so the leaves are rectangles, or boxes with more measurements. Together they cover the whole space without overlapping.
 **Quanto è grande.** Con $d$ domande in fila le foglie sono al massimo $2^d$. Per isolare $M$ oggetti ne servono almeno $\log_2M$: venti domande bastano per $2^{20}=1\,048\,576$. Un albero su dati veri è di solito sbilanciato, con rami lunghi dove le classi si mescolano.
 @ **How large it is.** With $d$ questions in a row there are at most $2^d$ leaves. To isolate $M$ objects we need at least $\log_2M$: twenty questions are enough for $2^{20}=1\,048\,576$. A tree on real data is usually unbalanced, with long branches where the classes mix.
-::: legge Conta l'ordine dei valori ¦ The order of the values counts
+::: legge Invarianza per trasformazioni crescenti ¦ Invariance under increasing transformations
 Se si sostituisce una misura $x_j$ con $g(x_j)$, dove $g$ è crescente, l'albero che si ottiene divide i dati nello stesso modo. Centimetri o pollici, valori o logaritmi danno lo stesso albero.
 @ If a measurement $x_j$ is replaced by $g(x_j)$, where $g$ is increasing, the tree we obtain divides the data in the same way. Centimetres or inches, values or logarithms give the same tree.
 :::

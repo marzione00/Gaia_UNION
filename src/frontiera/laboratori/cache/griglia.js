@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'La stessa tabella, tre ordini';
+export const titolo = 'Località: ordine di lettura di una tabella';
 export const predefiniti = {
     lato: 16,
     byte: 4,

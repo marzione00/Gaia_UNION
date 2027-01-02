@@ -60,7 +60,7 @@ In the first circuit switch $s$ on and off again: what is left? Do the same with
 The second circuit is the **latch**: with $k=1$ the output follows $d$, with $k=0$ it holds it still. It has a flaw: as long as the gate is open the value goes through, and in a chain of latches it would pass through them all.
 
 ::: definizione Flip-flop
-A **flip-flop** looks at its input $d$ only at the instant when the clock goes from $0$ to $1$. The output $q$ takes that value and keeps it until the next edge. An $n$-bit **register** is a group of $n$ flip-flops with the same clock.
+A **flip-flop** looks at its input $d$ only at the instant when the clock goes from $0$ to $1$. The output $q$ takes that value and keeps it until the next edge. An $n$-bit **register** is a group of $n$ flip-flops with the same clock. A network that contains flip-flops is called **sequential**: its output depends on the past too.
 :::
 
 It is built with two latches in a row and opposite gates, like a canal lock: when the second opens the first is already closed, and the value moves on by one step only.
@@ -76,7 +76,7 @@ $$\parte{q}{q_{\text{after}}}=\parte{d}{d_{\text{at the edge}}}\qquad\parte{t}{t
 [q] $q$ : the output copies what $d$ was at the edge, and ignores the gap between the first and the second
 :::
 
-::: legge How fast the clock can tick
+::: legge Maximum clock frequency
 Between two edges the signal must leave a register, cross the gates and arrive at the next register in time. If $t_q$ is the delay of the register, $t_p$ that of the longest path through the gates and $t_s$ the required advance, the period must satisfy $T\ge t_q+t_p+t_s$.
 :::
 

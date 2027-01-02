@@ -51,7 +51,7 @@ In $\ket+$ la media è ancora $2$: metà della somma di **tutti** gli elementi d
 
 ## Il formalismo {#formalismo}
 
-::: definizione La matrice di una grandezza
+::: definizione Matrice di una grandezza
 A una grandezza con base $\ket{b_k}$ e valori $a_k$ si associa la matrice
 
 $$A=\sum_ka_k\,\ket{b_k}\bra{b_k}.$$
@@ -59,7 +59,7 @@ $$A=\sum_ka_k\,\ket{b_k}\bra{b_k}.$$
 È **hermitiana**: uguale alla sua trasposta coniugata, $A=A^\dagger$. Al contrario, ogni matrice hermitiana si scrive così, in base ai suoi autovettori $\ket{b_k}$ e autovalori $a_k$.
 :::
 
-::: legge La media in un colpo solo
+::: legge Formula del valore medio
 $$\langle A\rangle=\bra\psi A\ket\psi.$$
 :::
 
@@ -90,7 +90,7 @@ Le ultime tre voci sono le coordinate dello stato sulla sfera di Bloch.
 
 $X$, $Y$ e $Z$ sono anche porte, cioè unitarie. È una coincidenza felice di queste tre matrici: come porte **trasformano** lo stato, come grandezze lo **interrogano**.
 
-::: legge Ogni grandezza di un qubit
+::: legge Decomposizione nelle matrici di Pauli
 Ogni matrice hermitiana $2\times2$ si scrive in un modo solo come
 
 $$A=m\,I+r_xX+r_yY+r_zZ.$$
@@ -98,7 +98,7 @@ $$A=m\,I+r_xX+r_yY+r_zZ.$$
 I suoi autovalori sono $m\pm|\vers r|$, e l'asse della domanda è la direzione di $\vers r=(r_x,r_y,r_z)$. Su uno stato con punto $\vers n$ sulla sfera, $\langle A\rangle=m+\vers r\cdot\vers n$.
 :::
 
-::: metodo Da una matrice alle previsioni
+::: metodo Previsioni a partire dalla matrice
 1. Se $A=\begin{pmatrix}a&b-ic\\b+ic&d\end{pmatrix}$, calcola $m=\tfrac{a+d}2$ e $\vers r=\bigl(b,\,c,\,\tfrac{a-d}2\bigr)$.
 2. I valori possibili sono $m\pm|\vers r|$.
 3. La media è $m+\vers r\cdot\vers n$, oppure $\bra\psi A\ket\psi$.

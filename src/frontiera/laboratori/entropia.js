@@ -9,7 +9,7 @@ const LETTERE = 'ABCDEFGH',
 export function crea(radice, { p = [4, 2, 1, 1], q = null } = {}) {
     const L = cornice(
             radice,
-            q ? 'Entropia: il costo di una previsione sbagliata' : 'Entropia: quante domande servono',
+            q ? 'Entropia incrociata: costo di una previsione errata' : 'Entropia: lunghezza media di un codice',
             'lab-entropia'
         ),
         partenza = { p: p.slice(), q: q?.slice() };

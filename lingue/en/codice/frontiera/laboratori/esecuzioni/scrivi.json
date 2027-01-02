@@ -1,5 +1,4 @@
 {
- "Esecuzioni: un programma che scrive un circuito": "Runs: a program that writes a circuit",
  "qc = QuantumCircuit(2)": null,
  "qc.cx(1, 0)": null,
  "qc = QuantumCircuit(1)": null,
@@ -21,5 +20,6 @@
  "tacca destra cifre-q": null,
  "barra-q uno": null,
  "profondità": "depth",
- "e altri {0}": "and {0} more"
+ "e altri {0}": "and {0} more",
+ "Costruzione di un circuito con un programma": "Construction of a circuit with a program"
 }

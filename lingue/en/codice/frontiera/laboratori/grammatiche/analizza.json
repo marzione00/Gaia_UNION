@@ -1,5 +1,4 @@
 {
- "Un simbolo avanti": "One symbol ahead",
  "lab-righe stretta tabella-ll": null,
  "La pila contiene {0}, il simbolo di partenza, e sotto il segno di fine.": "The stack holds {0}, the starting symbol, and below it the end mark.",
  "In cima c’era {0}, e in arrivo lo stesso {1}: si leggono insieme.": "On top there was {0}, and the same {1} was arriving: they are read together.",
@@ -12,5 +11,6 @@
  "attesa": null,
  "nuovo": null,
  "!pila": "stack",
- "! oppure ": " or "
+ "! oppure ": " or ",
+ "Analisi LL(1): pila e tabella": "LL(1) parsing: stack and table"
 }

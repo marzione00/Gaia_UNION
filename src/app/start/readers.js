@@ -1,4 +1,5 @@
 /** The HTML pages over the canvas: book, modules of the planets, library of the modules and search of the site. */
+import { caricaArtes, posto } from '../../artes.js';
 import { BookReader } from '../../book/reader.js';
 import { ModuleLibrary } from '../../moduli/biblioteca-vista.js';
 import { setReview, touchRecent } from '../../moduli/biblioteca.js';
@@ -43,6 +44,10 @@ function createBook(chapters) {
             if (markSolved(unit, id, value)) saySolved(value);
         },
         isSolved: hasSolved,
+        after: unit => {
+            caricaArtes(json);
+            return posto('luogo', unit);
+        },
         expeditionNote: unit => expeditionLine(unit),
         unitInfo: unit => {
             const m = moduleById(unit);

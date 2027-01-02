@@ -1,5 +1,4 @@
 {
- "Intervalli: ripescare dal campione": "Intervals: resampling from the sample",
  "la media": "the mean",
  "la mediana": "the median",
  "la deviazione standard": "the standard deviation",
@@ -18,5 +17,6 @@
  "Su {0} campioni ripescati, il 95% centrale dei valori va da {1} a {2}.": "Over {0} resampled samples, the central 95% of the values goes from {1} to {2}.",
  "Aumenta il numero dei campioni: la forma compare dopo qualche decina.": "Increase the number of samples: the shape appears after a few dozen.",
  "due": null,
- "spento": null
+ "spento": null,
+ "Ricampionamento: distribuzione di una statistica": "Resampling: distribution of a statistic"
 }

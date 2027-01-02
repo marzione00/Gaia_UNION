@@ -1,5 +1,4 @@
 {
- "Basta un testimone": "One witness is enough",
  "numero dispari": "odd number",
  "Estrai una base": "Draw a base",
  "Ricomincia": "Start again",
@@ -14,5 +13,6 @@
  "si": null,
  "no": null,
  "qui": null,
- "!nessuna": "none"
+ "!nessuna": "none",
+ "Test di primalità: testimoni di un numero composto": "Primality test: witnesses of a composite number"
 }

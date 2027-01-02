@@ -78,7 +78,7 @@ A proof by induction is always written with the same four moves.
 
 The same technique proves the sums that are met most often. In each of them the step consists in adding one term to both sides and factoring: if the formula is right, the factoring always succeeds.
 
-::: legge Three sums to remember
+::: legge Standard sums
 $1+2+\dots+n=\dfrac{n(n+1)}2,\qquad 1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6,\qquad 1+2+4+\dots+2^{n}=2^{n+1}-1$
 :::
 

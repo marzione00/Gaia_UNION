@@ -1,5 +1,4 @@
 {
- "La mappa delle attese": "The map of the waits",
  "prendi A": "take A",
  "prendi B": "take B",
  "lascia B": "release B",
@@ -19,5 +18,6 @@
  "Ogni passo a destra è una riga del filo 1, ogni passo in alto una riga del filo 2.": "Each step to the right is a line of thread 1, each step up a line of thread 2.",
  "vietata": null,
  "trappola": null,
- "arrivo": null
+ "arrivo": null,
+ "Stallo: diagramma dei due fili": "Deadlock: diagram of the two threads"
 }

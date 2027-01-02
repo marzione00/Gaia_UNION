@@ -80,7 +80,7 @@ Resta da dividersi i registri. Una funzione scritta in un linguaggio deve potern
 
 C'è anche una regola di allineamento: al momento di ogni `call` il numero in `rsp` dev'essere multiplo di $16$. Nei nostri esempi la trascuriamo, perché nessuna delle funzioni usa istruzioni che la richiedono; in un programma vero va rispettata.
 
-::: legge Come si scrive una funzione
+::: legge Struttura di una funzione
 - **Entrata.** Si posano con `push` i registri da restituire che si vogliono usare, e si fa posto alle variabili locali.
 - **Corpo.** Prima di chiamare un'altra funzione si mettono al sicuro i valori che servono dopo: in un registro da restituire, oppure sulla pila.
 - **Uscita.** Il risultato va in `rax`, si toglie il posto locale, si riprendono i registri in ordine **inverso**, poi `ret`.

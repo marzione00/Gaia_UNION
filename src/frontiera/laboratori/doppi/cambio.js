@@ -5,7 +5,7 @@ import { numero } from '../../calcolo.js';
 import { fraEstremi } from '../comune.js';
 import { LARGO, Piano } from '../piano.js';
 
-export const titolo = 'Celle che si allargano';
+export const titolo = 'Cambio di variabili: determinante e aree';
 /** `mappa` dà x e y in funzione di u e v; `nomi` sono le lettere con cui il testo le chiama. */
 export const predefiniti = {
     mappa: ['u*cos(v)', 'u*sin(v)'],

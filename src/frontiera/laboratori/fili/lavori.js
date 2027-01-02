@@ -4,7 +4,7 @@ import { pianifica } from '../../software.js';
 import { freccia, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Più mani sullo stesso lavoro';
+export const titolo = 'Lavori con precedenze: tempo parallelo';
 export const predefiniti = {
     lavori: {
         A: { dura: 2, a: [0, 1] },

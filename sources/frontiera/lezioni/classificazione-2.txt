@@ -70,7 +70,7 @@ Invertendo si trova $z=\ln\tfrac p{1-p}$: il punteggio è il logaritmo delle quo
 = $$S(b)=-\frac1n\sum_i\big[y_i\ln p_i+(1-y_i)\ln(1-p_i)\big].$$
 È la massima verosimiglianza, con il segno cambiato. Si chiama anche **entropia incrociata**.
 @ It is maximum likelihood, with the sign changed. It is also called **cross-entropy**.
-::: legge La forma della salita ¦ The shape of the climb
+::: legge Convessità della perdita ¦ Convexity of the loss
 Il gradiente è $\nabla S=\tfrac1nX^{\mathsf T}(p-y)$, e la matrice delle derivate seconde è $\tfrac1nX^{\mathsf T}WX$ con $W$ diagonale di elementi $p_i(1-p_i)$. Quindi $S$ è convessa: un solo fondo, e scendendo lo si trova.
 @ The gradient is $\nabla S=\tfrac1nX^{\mathsf T}(p-y)$, and the matrix of second derivatives is $\tfrac1nX^{\mathsf T}WX$ with $W$ diagonal with elements $p_i(1-p_i)$. So $S$ is convex: a single bottom, and going down we find it.
 :::

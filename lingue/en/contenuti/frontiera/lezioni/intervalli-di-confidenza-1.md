@@ -50,7 +50,7 @@ Confidence is paid for in width. Going from $95\%$ to $99\%$ widens the net by a
 ## The formalism {#formalismo}
 
 ::: definizione Confidence interval
-An interval $[A,B]$, with $A$ and $B$ calculated from the data, has **confidence level** $1-\alpha$ if $P(A\le\theta\le B)=1-\alpha$ whatever $\theta$ is. The probability concerns $A$ and $B$, which change from one sample to another; $\theta$ is fixed.
+An interval $[A,B]$, with $A$ and $B$ calculated from the data, has **confidence level** $1-\alpha$ if $P(A\le\theta\le B)=1-\alpha$ whatever $\theta$ is. The probability concerns $A$ and $B$, which change from one sample to another; $\theta$ is fixed. The share of samples for which the interval contains $\theta$ is called **coverage**.
 :::
 
 To build it we need a quantity that contains the parameter and has a known law, the same for every value of the parameter: it is called a **pivot**. For the mean of bell-shaped data with known standard deviation $\sigma$ it is $Z=\tfrac{\bar X-\mu}{\sigma/\sqrt n}$. From $P(-1.96\le Z\le 1.96)=0.95$ we isolate $\mu$:

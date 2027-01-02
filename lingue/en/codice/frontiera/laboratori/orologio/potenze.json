@@ -1,5 +1,4 @@
 {
- "Le potenze su un orologio": "Powers on a clock",
  "ore sul quadrante": "hours on the dial",
  "prime potenze": "first powers",
  "tornano a 1 dopo": "back to 1 after",
@@ -12,5 +11,6 @@
  "{0} e {1} hanno un divisore comune, {2}: le potenze non tornano mai a 1.": "{0} and {1} have a common divisor, {2}: the powers never come back to 1.",
  "!mai": "never",
  "!base": "base",
- "punto": null
+ "punto": null,
+ "Potenze modulari: periodo": "Modular powers: period"
 }

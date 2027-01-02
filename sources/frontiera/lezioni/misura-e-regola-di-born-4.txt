@@ -50,7 +50,7 @@ Mancano sempre $01$ e $10$. La macchina produce due qubit d'accordo fra loro, e 
 @ $01$ and $10$ are always missing. The machine produces two qubits in agreement with each other, and each of the two, taken alone, has lost the phase of the original.
 
 # formalismo
-::: legge Nessuna copia ¦ No cloning
+::: legge Teorema di non clonazione ¦ No-cloning theorem
 Nessuna porta unitaria $U$ soddisfa $U\ket\psi\ket0=\ket\psi\ket\psi$ per ogni stato $\ket\psi$. Se due stati si possono copiare con la stessa macchina, sono uguali oppure perpendicolari. È il **teorema di non clonazione**.
 @ No unitary gate $U$ satisfies $U\ket\psi\ket0=\ket\psi\ket\psi$ for every state $\ket\psi$. If two states can be copied by the same machine, they are equal or perpendicular. This is the **no-cloning theorem**.
 :::
@@ -75,7 +75,7 @@ Il divieto riguarda gli stati **sconosciuti**. Conviene separare tre situazioni.
 @ **An unknown state can be moved**, from one qubit to another, provided the original is destroyed. Teleportation will do it.
 **Contare le prove.** Senza copie, una probabilità si conosce soltanto ripetendo preparazione e misura.
 @ **Counting the trials.** Without copies, a probability can be known only by repeating preparation and measurement.
-::: metodo Quante prove servono ¦ How many trials are needed
+::: metodo Numero di prove necessario ¦ Required number of trials
 1. **Per stimare una probabilità** $p$ con errore tipico $\varepsilon$ servono $n=\tfrac{p(1-p)}{\varepsilon^2}$ prove. Nel dubbio si mette $p=\tfrac12$, il caso peggiore: $n=\tfrac1{4\varepsilon^2}$.
 @ **To estimate a probability** $p$ with typical error $\varepsilon$ we need $n=\tfrac{p(1-p)}{\varepsilon^2}$ trials. When in doubt put $p=\tfrac12$, the worst case: $n=\tfrac1{4\varepsilon^2}$.
 2. **Per vedere almeno una volta** un esito di probabilità $p$, con rischio $\delta$ di non vederlo, servono $n=\tfrac{\ln\delta}{\ln(1-p)}$ prove.

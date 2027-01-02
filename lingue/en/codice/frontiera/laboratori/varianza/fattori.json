@@ -1,5 +1,4 @@
 {
- "Varianza: due fattori e la loro interazione": "Variance: two factors and their interaction",
  "sposta l’ultima casella": "move the last box",
  "Scambia i due fattori": "Swap the two factors",
  "somma dei quadrati": "sum of squares",
@@ -14,5 +13,6 @@
  "!resto": "rest",
  "!interazione": "interaction",
  "!primo": "first",
- "!secondo": "second"
+ "!secondo": "second",
+ "Disegno a due fattori: interazione": "Two-factor design: interaction"
 }

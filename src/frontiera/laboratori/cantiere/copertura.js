@@ -3,7 +3,7 @@ import { copertura, esegui, funzioneDi, scoperti } from '../../software.js';
 import { codice } from '../codice.js';
 import { el, pulsante } from '../comune.js';
 
-export const titolo = 'Che cosa scoprono le prove';
+export const titolo = 'Copertura e mutanti di un insieme di prove';
 export const predefiniti = {
     codice: [
         'def prezzo(eta, gruppo):',

@@ -7,7 +7,7 @@ import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 import { Palla } from './palla.js';
 
-export const titolo = 'Giri: una spinta sbagliata';
+export const titolo = 'Impulsi composti: compensazione dell’errore';
 export const predefiniti = { errore: 10 };
 const LIMITE = 30;
 

@@ -5,7 +5,7 @@ import { errori } from '../validazione/gradi.js';
 import { Piano } from '../piano.js';
 import { pallino } from '../punti.js';
 
-export const titolo = 'Alberi: correggere gli errori rimasti';
+export const titolo = 'Boosting del gradiente: correzioni successive';
 export const predefiniti = {
     curva: 'onda',
     n: 40,

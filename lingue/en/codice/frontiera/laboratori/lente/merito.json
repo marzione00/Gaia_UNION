@@ -1,5 +1,4 @@
 {
- "Lente: dividere il merito di una risposta": "Lens: dividing the credit for an answer",
  "prima classe": "first class",
  "seconda classe": "second class",
  "terza classe": "third class",
@@ -32,5 +31,6 @@
  "quota {0}": null,
  "tacca sinistra": null,
  "cinque": null,
- "tre": null
+ "tre": null,
+ "Valori di Shapley di una previsione": "Shapley values of a prediction"
 }

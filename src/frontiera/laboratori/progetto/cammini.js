@@ -4,7 +4,7 @@ import { giriDiArchi } from '../../algoritmi.js';
 import { leggiGrafo } from '../../discreta.js';
 import { disegno } from '../grafi/disegno.js';
 
-export const titolo = 'Guardare tutti gli archi, più volte';
+export const titolo = 'Cammini minimi con pesi negativi';
 export const predefiniti = {
     nodi: { A: [0, 50], B: [35, 5], C: [35, 95], D: [70, 50], E: [100, 50] },
     archi: [

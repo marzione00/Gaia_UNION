@@ -52,7 +52,7 @@ Con l'opinione «otto su dieci» il primo negozio scende da $1$ a $0{,}85$ e il 
 @ With the opinion “eight out of ten” the first shop goes down from $1$ to $0.85$ and the second passes from $0.92$ to $0.91$. The ranking has reversed, in agreement with common sense. The curve of the first is also much wider: it is the shop of which less is known.
 
 # formalismo
-::: definizione Prima e dopo ¦ Before and after
+::: definizione Legge a priori e legge a posteriori ¦ Prior and posterior distributions
 La legge **a priori** $\pi(\theta)$ descrive ciò che si riteneva di $\theta$ prima dei dati. La legge **a posteriori** è $\pi(\theta\mid x)\propto L(\theta)\,\pi(\theta)$: verosimiglianza per opinione di partenza, divisa per la costante che rende uguale a uno l'area.
 @ The **prior** law $\pi(\theta)$ describes what was believed about $\theta$ before the data. The **posterior** law is $\pi(\theta\mid x)\propto L(\theta)\,\pi(\theta)$: likelihood times starting opinion, divided by the constant that makes the area equal to one.
 :::

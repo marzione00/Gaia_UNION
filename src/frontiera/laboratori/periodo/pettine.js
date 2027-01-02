@@ -6,7 +6,7 @@ import { pulsante, sv } from '../comune.js';
 import { colonneQ, nomiSotto, postiPer } from '../oracolo/barre.js';
 import { percento, quote } from '../punti.js';
 
-export const titolo = 'Periodo: dal pettine ai picchi';
+export const titolo = 'Trasformata di uno stato periodico: posizione dei picchi';
 export const predefiniti = { n: 21, base: 2, qubit: 7, seme: 1 };
 
 export function apri(q) {

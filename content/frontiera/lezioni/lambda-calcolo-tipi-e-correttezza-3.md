@@ -47,7 +47,7 @@ Risolvi le equazioni una alla volta. Nel quarto caso ne compare una impossibile:
 
 I **tipi** si costruiscono da alcuni tipi di base, come Num e Bool, e dalla freccia: $A\to B$ è il tipo delle funzioni da $A$ a $B$. La freccia si raggruppa a **destra**: $A\to B\to C$ vuol dire $A\to(B\to C)$, la funzione che riceve un $A$ e aspetta un $B$.
 
-::: definizione Tre regole
+::: definizione Regole di assegnazione dei tipi
 - **Variabile.** $x$ ha il tipo che le è stato assegnato.
 - **Funzione.** Se, supponendo $x:A$, il corpo ha tipo $B$, allora $\lambda x.\,t:A\to B$.
 - **Applicazione.** Se $t:A\to B$ e $u:A$, allora $t\;u:B$.
@@ -62,9 +62,9 @@ $$\frac{t:\parte{a}{A}\to\parte{b}{B}\qquad u:\parte{a}{A}}{t\;u:\parte{b}{B}}$$
 [b] $B$ : ciò che esce dall'applicazione
 :::
 
-Per **dedurre** un tipo si dà un'incognita a ogni pezzo, si scrive un'equazione per ogni applicazione, «ciò che accetta uguale a ciò che riceve», e si risolve il sistema per sostituzione. Se due forme diverse devono coincidere, come Num e Bool, il termine è rifiutato.
+Per **dedurre** un tipo si dà un'incognita a ogni pezzo, si scrive un'equazione per ogni applicazione, «ciò che accetta uguale a ciò che riceve», e si risolve il sistema per sostituzione. Se due forme diverse devono coincidere, come Num e Bool, il termine è rifiutato. Il procedimento si chiama **inferenza dei tipi**.
 
-::: legge Che cosa promette un tipo
+::: legge Proprietà dei termini con tipo
 - **Si conserva.** Se $t:A$ e $t$ si riduce a $t'$, allora $t':A$.
 - **Si arriva.** Un termine con un tipo, ridotto in qualunque ordine, raggiunge sempre una forma normale.
 - **Si trova.** Un algoritmo dice se un termine ha un tipo, e dà il più generale.

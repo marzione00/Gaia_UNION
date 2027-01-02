@@ -38,6 +38,7 @@ Con due equazioni si trova a occhio la combinazione che elimina un'incognita, pe
 ```
 
 - Il titolo nomina l'argomento con il termine in uso nei libri universitari, in non più di 55 caratteri, e quel termine compare anche nel testo. Il sottotitolo lo spiega con parole comuni, senza ripeterlo.
+- Lo stesso vale per definizioni, leggi e metodi, in non più di 65 caratteri, e per i laboratori e i loro strumenti: «Legge di Amdahl», «Teorema di non clonazione», «Matrici densità». Il titolo comincia dal nome, senza articolo e senza domande. «Idea in parole», problemi ed esempi usano parole comuni.
 - La riga che comincia con `@` è l'inglese di quella che la precede.
 - La riga che comincia con `=` vale per entrambe; le parole diverse stanno fra `⟦italiano¦inglese⟧`.
 - Formule, tabelle di soli numeri e righe JSON valgono da sole per le due lingue. Nelle formule la virgola decimale diventa un punto in inglese.
@@ -50,6 +51,6 @@ Le lezioni di quattro stazioni nate prima di questo formato (automi, autovalori,
 ## Le verifiche
 
 1. I numeri di esempi, esercizi e domande si calcolano due volte, con strumenti diversi.
-2. I programmi in Python, Qiskit, Q#, C++, assembly e SQL si eseguono davvero: `tests/frontiera/codice.test.mjs` ne confronta l'uscita. Per Qiskit e Q# servono i pacchetti `qiskit` e `qdk`, nelle versioni scritte in `.github/workflows/pages.yml`.
+2. I programmi in Python, Qiskit, Q#, C++, assembly e SQL si eseguono davvero: `tests/frontiera/codice.test.mjs` ne confronta l'uscita. Un programma che carica Qiskit comincia con ` ```qiskit `; quelli in Python usano la libreria di base, al più `numpy`. Per Qiskit e Q# servono i pacchetti `qiskit` e `qdk`, nelle versioni scritte in `.github/workflows/pages.yml`.
 3. Le domande si risolvono una seconda volta senza vedere le risposte: `python3 tools/lezioni/domande.py <nome>` le elenca, con `--chiavi` dà le soluzioni nello stesso ordine. Su lezioni appena scritte si passa prima `--mescola`, che cambia posto alle risposte giuste.
 4. `tests/frontiera/lezioni.test.mjs` controlla sezioni, lunghezza, formule e rimandi nelle due lingue.

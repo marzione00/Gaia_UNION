@@ -62,7 +62,7 @@ $$S=\frac{X^{\mathsf T}X}{n-1}=\sum_k\lambda_ku_ku_k^{\mathsf T},\qquad \parte{t
 
 I punteggi di due componenti diverse sono **scorrelati**: ogni dose dice qualcosa che le altre non sanno, almeno in linea retta.
 
-::: legge Meglio di così non si può
+::: legge Ottimalità delle componenti principali
 Fra tutti i modi di scrivere gli esempi con $q$ figure e $q$ dosi, i primi $q$ autovettori danno l'errore quadratico medio più piccolo. Quell'errore è $\sum_{k>q}\lambda_k$, la varianza lasciata fuori.
 :::
 

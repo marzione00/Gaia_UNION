@@ -49,7 +49,7 @@ Le password scartate sono $2368$, quelle ammesse $1728$: la regola elimina più 
 
 ## Il formalismo {#formalismo}
 
-::: legge Le mani di cinque carte
+::: legge Numero delle mani di cinque carte
 Le mani possibili sono $\binom{52}5=2\,598\,960$, tutte ugualmente probabili. Ogni tipo si costruisce scegliendo prima i valori, poi i semi.
 :::
 

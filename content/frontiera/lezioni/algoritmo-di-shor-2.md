@@ -70,7 +70,7 @@ $$a^x=\prod_{k=0}^{t-1}\bigl(a^{2^k}\bigr)^{x_k}.$$
 
 Il qubit $k$ del primo registro comanda una moltiplicazione per il numero $a^{2^k}\bmod n$. Questi $t$ numeri si calcolano prima, su un calcolatore ordinario, elevando ogni volta al quadrato il precedente. La macchina quantistica esegue quindi $t$ moltiplicazioni controllate, ciascuna per una costante nota.
 
-::: legge Il cuore dell'algoritmo di Shor
+::: legge Distribuzione delle letture
 Con $Q\ge n^2$ una lettura del primo registro è, con probabilità almeno del $40\%$, l'intero più vicino a $k\tfrac Qr$ per qualche $k$ fra $0$ e $r-1$, tutti ugualmente probabili o quasi. Le porte crescono come il cubo del numero di bit di $n$, con l'aritmetica elementare.
 :::
 

@@ -75,7 +75,7 @@ $$v_f=\max_{r,c}M^{(f)}_{r,c},\qquad \text{scores}=Wv+b.$$
 
 The laboratory's network has three layers, with $8$, $12$ and $20$ filters $3\times3$, and then this maximum. In all $3346$ weights, against the $3730$ of the dense network.
 
-::: legge Structure is a hypothesis
+::: legge Convolution and translational symmetry
 A linear transformation that commutes with all shifts is a filter. Choosing filters means declaring, before seeing the data, that an object stays the same when it changes place.
 :::
 

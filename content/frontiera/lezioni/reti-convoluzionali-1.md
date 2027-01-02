@@ -71,11 +71,11 @@ Con $k$ dispari, $p=\tfrac{k-1}2$ e $s=1$ la mappa ha le stesse misure dell'imma
 
 **Più canali.** Un'immagine a colori ha tre fogli sovrapposti: rosso, verde, blu. Un filtro allora ha $3$ strati di pesi, uno per foglio, e somma su tutti: $k\cdot k\cdot3$ pesi e una mappa sola. Uno strato della rete usa molti filtri insieme e produce altrettante mappe, che diventano i canali dello strato seguente.
 
-::: legge Sposta e filtra, filtra e sposta
+::: legge Equivarianza per traslazioni
 Lontano dai margini, se l'immagine si sposta di qualche quadretto la mappa si sposta degli stessi quadretti e i suoi valori restano uguali.
 :::
 
-Questa proprietà si chiama **equivarianza** per spostamenti: ciò che un filtro impara a riconoscere in un angolo, lo riconosce ovunque.
+Questa proprietà si chiama **equivarianza** per traslazioni: ciò che un filtro impara a riconoscere in un angolo, lo riconosce ovunque.
 
 **Filtri famosi.** Nove pesi uguali a $\tfrac19$ fanno la media dei vicini e sfumano l'immagine. Il filtro con $8$ al centro e $-1$ attorno risponde a ogni variazione, in qualunque direzione. Quello dell'esperimento prende il nome di Irwin Sobel. In tutti e due i cercatori di bordi la somma dei pesi è zero: su un tono uniforme tacciono.
 

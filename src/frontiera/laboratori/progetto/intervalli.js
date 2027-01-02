@@ -3,7 +3,7 @@ import { goloso } from '../../algoritmi.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Più impegni possibile';
+export const titolo = 'Selezione di intervalli: regole golose';
 export const predefiniti = {
     impegni: [
         ['A', 1, 4],

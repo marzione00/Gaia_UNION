@@ -49,7 +49,7 @@ Gli intervalli più corti della media sono il $63\%$, quelli oltre i venti minut
 
 ## Il formalismo {#formalismo}
 
-::: legge Attesa di chi arriva a caso
+::: legge Attesa media e paradosso dell'ispezione
 Se gli intervalli $T$ fra due passaggi sono indipendenti con media $E(T)$, l'attesa media di chi arriva in un istante a caso è $\dfrac{E(T^2)}{2E(T)}=\dfrac{E(T)}2+\dfrac{\operatorname{Var}(T)}{2E(T)}$.
 :::
 

@@ -73,7 +73,7 @@ $$z=\frac{v-n/2}{\sqrt{n/4}}.$$
 
 In a human text $z$ almost always stays between $-2$ and $2$. The mark survives a few corrections and vanishes if the text is rewritten from scratch.
 
-::: legge Recognising without a key is an inference
+::: legge Recognition without a fingerprint
 Without a fingerprint, saying “a machine wrote this” is a diagnosis, with false alarms and missed cases. How much a positive result is worth also depends on how frequent generated texts are among those examined.
 :::
 

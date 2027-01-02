@@ -56,7 +56,7 @@ Un gruppo su tre finisce fuori dalla fascia senza avere sbagliato nulla. Un nume
 # formalismo
 Un esito ha probabilità $p$ e compare $k$ volte in $N$ esecuzioni. La stima è la **frequenza** $f=\tfrac kN$.
 @ An outcome has probability $p$ and appears $k$ times in $N$ runs. The estimate is the **frequency** $f=\tfrac kN$.
-::: legge L'incertezza di una frequenza ¦ The uncertainty of a frequency
+::: legge Incertezza di una frequenza ¦ Uncertainty of a frequency
 $$\sigma=\sqrt{\frac{p(1-p)}N}\,,\qquad N=\frac{p(1-p)}{\sigma^2}\,.$$
 Circa due volte su tre $f$ dista da $p$ meno di $\sigma$, e circa $95$ volte su cento meno di $2\sigma$.
 @ About two times out of three $f$ is within $\sigma$ of $p$, and about $95$ times out of a hundred within $2\sigma$.

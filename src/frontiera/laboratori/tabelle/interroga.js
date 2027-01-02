@@ -3,7 +3,7 @@ import { interroga } from '../../sistemi.js';
 import { numero } from '../../calcolo.js';
 import { el, pulsante } from '../comune.js';
 
-export const titolo = 'Una clausola alla volta';
+export const titolo = 'Interrogazioni in SQL: ordine delle clausole';
 export const predefiniti = {
     base: {
         t: {

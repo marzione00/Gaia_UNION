@@ -52,7 +52,7 @@ In una casella si entra soltanto dalle due che la sovrastano, e i percorsi dei d
 @ A box is entered only from the two above it, and the routes of the two types are different: they are added. At row $6$ arrive $64$ routes, $2^6$, because every step has two possibilities. The two counts, by sum and by product, check each other: $1+6+15+20+15+6+1=64$.
 
 # formalismo
-::: legge Le quattro regole del contare ¦ The four rules of counting
+::: legge Regole fondamentali del conteggio ¦ Fundamental rules of counting
 - **Prodotto.** Se una costruzione ha $k$ scelte successive, con $n_1,n_2,\dots,n_k$ possibilità, gli esiti sono $n_1n_2\cdots n_k$.
 @ - **Product.** If a construction has $k$ successive choices, with $n_1,n_2,\dots,n_k$ possibilities, the outcomes are $n_1n_2\cdots n_k$.
 - **Somma.** Se gli oggetti si dividono in gruppi disgiunti, si sommano i gruppi.

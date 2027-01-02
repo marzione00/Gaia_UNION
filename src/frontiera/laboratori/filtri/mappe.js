@@ -9,7 +9,7 @@ import { toccato } from '../piano.js';
 import { percento } from '../punti.js';
 import { cifra, foglio, righe } from './foglio.js';
 
-export const titolo = 'Filtri: che cosa accende una rete';
+export const titolo = 'Mappe di una rete addestrata: attivazione e risposta';
 export const predefiniti = { quale: 0, strato: 1, spente: [] };
 /** Quante mappe per riga e quanto è largo un quadretto, strato per strato. */
 const POSTI = { 1: [4, 8], 2: [4, 8], 3: [5, 6.4] };

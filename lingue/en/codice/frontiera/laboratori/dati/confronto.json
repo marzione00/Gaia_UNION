@@ -1,5 +1,4 @@
 {
- "Dati: gruppi a confronto": "Data: comparing groups",
  "Mostra i singoli dati": "Show the single data",
  "Asse a potenze di dieci": "Axis in powers of ten",
  "primo quartile": "first quartile",
@@ -10,5 +9,6 @@
  "!gruppo": "group",
  "!dati": "data",
  "!mediana": "median",
- "!media": "mean"
+ "!media": "mean",
+ "Confronto fra gruppi: diagrammi a scatola": "Comparison of groups: box plots"
 }

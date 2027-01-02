@@ -53,7 +53,7 @@ Una grammatica è **ambigua** se almeno una parola del suo linguaggio ha due alb
 
 Contare gli alberi è più pratico se si fissa un ordine. Una derivazione è **sinistra** se a ogni passo sviluppa la variabile più a sinistra.
 
-::: legge Un albero, una derivazione sinistra
+::: legge Alberi e derivazioni sinistre
 Gli alberi di una parola e le sue derivazioni sinistre si corrispondono uno a uno. Quindi una grammatica è ambigua se e solo se una parola ha due derivazioni sinistre.
 :::
 
@@ -71,7 +71,7 @@ Per togliere l'ambiguità delle espressioni si decide prima che cosa si vuole. D
 - **precedenza**: il prodotto lega più della somma, quindi sta più in basso nell'albero;
 - **associatività**: fra operazioni della stessa forza si raggruppa da sinistra.
 
-::: metodo Regole a piani
+::: metodo Stratificazione delle regole
 1. Una variabile per ogni livello di forza: $E$ per le somme, $T$ per i prodotti, $F$ per i pezzi indivisibili.
 2. Ogni livello si costruisce con pezzi del livello più forte: $E\to E+T\mid E-T\mid T$, $T\to T\cdot F\mid F$.
 3. La variabile che richiama sé stessa sta **a sinistra** dell'operazione, e così si raggruppa da sinistra. A destra si metterebbe per la potenza.
@@ -86,9 +86,9 @@ Nel $1960$ il rapporto su ALGOL permetteva di scrivere: se piove, se fa freddo, 
 
 ## Le dimostrazioni {#dimostrazione}
 
-**Un albero, una derivazione sinistra.** Dato un albero, la derivazione sinistra è obbligata: la variabile da sviluppare è fissata, e la regola da usare si legge sotto di lei. Viceversa una derivazione sinistra costruisce un albero, aggiungendo a ogni passo i figli alla variabile sviluppata. Due alberi diversi differiscono per la prima volta, nell'ordine di lettura, sotto una certa variabile: lì le due derivazioni usano regole diverse, quindi sono diverse. $\square$
+**Alberi e derivazioni sinistre.** Dato un albero, la derivazione sinistra è obbligata: la variabile da sviluppare è fissata, e la regola da usare si legge sotto di lei. Viceversa una derivazione sinistra costruisce un albero, aggiungendo a ogni passo i figli alla variabile sviluppata. Due alberi diversi differiscono per la prima volta, nell'ordine di lettura, sotto una certa variabile: lì le due derivazioni usano regole diverse, quindi sono diverse. $\square$
 
-::: legge Le regole a piani hanno un albero solo
+::: legge Unicità dell'albero di derivazione
 La grammatica $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ dà a ogni parola al più un albero.
 :::
 

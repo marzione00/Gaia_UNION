@@ -71,7 +71,7 @@ $$\sum_i(y_i-x_i^{\mathsf T}b)^2+\lambda\sum_jb_j^2,\qquad b_\lambda=(X^{\mathsf
 
 With $\lambda=0$ we find least squares again, with $\lambda$ very large the coefficients are switched off. This is called *ridge*; putting $\sum|b_j|$ in place of the squares gives the *lasso*, which brings many coefficients exactly to zero. The constant is left free, and the columns are first brought to the same scale.
 
-::: legge A little brake always pays
+::: legge Advantage of shrinkage
 Let $t$ be an unbiased estimate of $\theta\ne0$, with variance $v$. Multiplying it by $c$, the mean squared error is $(1-c)^2\theta^2+c^2v$, smallest for $c=\tfrac{\theta^2}{\theta^2+v}<1$. The smallest value is $\tfrac{\theta^2v}{\theta^2+v}<v$.
 :::
 

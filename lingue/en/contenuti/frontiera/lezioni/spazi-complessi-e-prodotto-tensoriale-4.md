@@ -79,7 +79,7 @@ $$C_{10}=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\qquad C
 
 Two families of matrices return in almost all the algorithms.
 
-::: legge Hadamard and Fourier
+::: legge Hadamard and Fourier transforms
 For $n$ digits, $H^{\otimes n}\ket{x}_n=\dfrac1{2^{n/2}}\sum_{y=0}^{2^n-1}(-1)^{x\cdot y}\ket{y}_n$, where $x\cdot y=x_0y_0\oplus x_1y_1\oplus\dots\oplus x_{n-1}y_{n-1}$. The **Fourier matrix** of order $N$ has elements $F_{jk}=\dfrac1{\sqrt N}\,e^{2\pi ijk/N}$, with $j,k=0,\dots,N-1$. Both are unitary, and for $N=2$ they coincide.
 :::
 

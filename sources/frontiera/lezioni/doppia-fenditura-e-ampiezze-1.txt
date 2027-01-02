@@ -85,7 +85,7 @@ Lo schermo è molto più lontano di quanto la figura possa mostrare: $L$ vale qu
 :::
 Con i numeri del laboratorio $s=\tfrac{50\ \text{pm}\cdot0{,}24\ \text{m}}{272\ \text{nm}}\approx 44\ \mu\text{m}$, meno dello spessore di un capello. Un'onda più lunga o due fenditure più vicine allargano la figura.
 @ With the laboratory's numbers $s=\tfrac{50\ \text{pm}\cdot0.24\ \text{m}}{272\ \text{nm}}\approx 44\ \mu\text{m}$, less than the thickness of a hair. A longer wave or two closer slits widen the pattern.
-::: legge Se la strada resta scritta ¦ If the path is written down
+::: legge Informazione sulla strada e interferenza ¦ Path information and interference
 Se qualcosa, dentro o fuori dall'apparato, conserva una traccia completa di quale fenditura è stata attraversata, le strisce spariscono e la probabilità torna a essere $P_1(x)+P_2(x)$. Una traccia incompleta le sbiadisce in proporzione.
 @ If anything, inside or outside the apparatus, keeps a complete trace of which slit was crossed, the stripes disappear and the probability goes back to being $P_1(x)+P_2(x)$. An incomplete trace makes them fade in proportion.
 :::

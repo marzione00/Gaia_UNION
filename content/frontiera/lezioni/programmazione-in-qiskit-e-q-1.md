@@ -287,6 +287,6 @@ Il circuito `qc.compose(qc.inverse())` riporta sempre a $0\cdots0$. Che cosa dim
 
 **Dopo questa lezione**: [Qubit, bit, istruzioni](unit:programmazione-in-qiskit-e-q-2).
 
-**Per esercitarsi**: i programmi in Python si possono provare in [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**Per esercitarsi**: i circuiti fino a dodici qubit si possono riscrivere in OpenQASM 3 ed eseguire, un’operazione alla volta, nel laboratorio di [Ars Computandi Quantica](https://marzione00.github.io/Ars_Computandi_Quantica/lab.html?modulo=3).
 
 **Per approfondire**: A. Javadi-Abhari e altri, «Quantum computing with Qiskit», 2024; la documentazione di Qiskit, *Construct circuits*.

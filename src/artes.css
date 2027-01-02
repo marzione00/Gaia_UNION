@@ -1,0 +1,78 @@
+/* I rimandi alle Artes, nelle pagine di lettura e nel pannello delle stazioni. */
+.artes {
+    margin: 34px 0 0;
+    font:
+        16px/1.45 Inter,
+        system-ui,
+        sans-serif;
+}
+.fr-pannello .artes {
+    margin-top: 22px;
+}
+.artes ul,
+.libro .artes ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.artes li,
+.libro .artes li {
+    margin: 0;
+}
+.artes a,
+.libro .artes a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-sizing: border-box;
+    height: 100%;
+    padding: 11px 38px 11px 14px;
+    border: 1px solid #2b3f63;
+    border-left: 3px solid #d9b45b;
+    border-radius: 10px;
+    background: #0e1830;
+    color: #eef2f8;
+    text-decoration: none;
+}
+.artes a:hover,
+.libro .artes a:hover {
+    border-color: #d9b45b;
+}
+.artes a:focus-visible {
+    outline: 2px solid #ffe08a;
+    outline-offset: 2px;
+}
+.artes a::after {
+    content: '↗' / '';
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    color: #d9b45b;
+}
+.artes strong {
+    font-size: 15.5px;
+    line-height: 1.35;
+}
+.artes small {
+    font-size: 13px;
+    color: #aeb9cb;
+}
+.artes span {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #c6d0e0;
+}
+@media (min-width: 900px) {
+    .fr-pagina .artes ul,
+    .libro-colonna .artes ul {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media print {
+    .artes {
+        display: none;
+    }
+}

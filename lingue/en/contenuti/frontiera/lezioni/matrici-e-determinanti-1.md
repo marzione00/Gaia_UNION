@@ -107,7 +107,7 @@ One property follows from the meaning, with no calculation. If $A$ multiplies ar
 
 ## The proofs {#dimostrazione}
 
-::: legge The area of the parallelogram
+::: legge Area of the parallelogram
 The parallelogram with sides $(a,c)$ and $(b,d)$, with $a,b,c,d$ positive and $ad>bc$, has area $ad-bc$.
 :::
 
@@ -115,7 +115,7 @@ The parallelogram with sides $(a,c)$ and $(b,d)$, with $a,b,c,d$ positive and $a
 
 $$ac+ad+bc+bd-ac-bd-2bc=ad-bc.\qquad\square$$
 
-::: legge The determinant of a product
+::: legge Determinant of a product
 For $2\times 2$ matrices, $\det(BA)=\det B\,\det A$.
 :::
 

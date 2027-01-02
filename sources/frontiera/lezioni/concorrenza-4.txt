@@ -52,7 +52,7 @@ Disegna i lavori come nodi, con una freccia da ciascuno a quelli che lo aspettan
 Il **lavoro** $T_1$ è la somma di tutte le durate, il tempo con una mano sola. Il **cammino critico** $T_\infty$ è la catena più lunga, il tempo con mani infinite. Con $p$ mani il tempo è $T_p$, e l'**accelerazione** è $T_1/T_p$.
 @ The **work** $T_1$ is the sum of all the durations, the time with a single hand. The **critical path** $T_\infty$ is the longest chain, the time with infinite hands. With $p$ hands the time is $T_p$, and the **speed-up** is $T_1/T_p$.
 :::
-::: legge Fra due limiti ¦ Between two limits
+::: legge Limiti al tempo di esecuzione ¦ Bounds on the execution time
 Se nessuna mano resta ferma quando c'è un lavoro pronto,
 @ If no hand stands idle when there is a job ready,
 $$\max\!\left(\frac{T_1}{p},\,T_\infty\right)\;\le\;T_p\;\le\;\frac{T_1}{p}+T_\infty .$$

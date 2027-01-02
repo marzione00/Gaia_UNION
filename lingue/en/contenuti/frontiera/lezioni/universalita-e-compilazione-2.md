@@ -51,7 +51,7 @@ The same row of five gates does two different things depending on a bit that non
 
 ## The formalism {#formalismo}
 
-::: legge Three pieces and two CNOTs
+::: legge Decomposition of a controlled gate
 For every one-qubit gate $U$ there are three gates $A$, $B$, $C$ and a phase $\alpha$ with
 
 $$ABC=I\qquad\text{and}\qquad e^{i\alpha}\,A\,X\,B\,X\,C=U.$$

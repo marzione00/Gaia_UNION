@@ -1,5 +1,4 @@
 {
- "Esecuzioni: quante ne servono": "Runs: how many are needed",
  "probabilità vera dell’esito": "true probability of the outcome",
  "Altre venti corse": "Another twenty series",
  "scarto tipico": "typical deviation",
@@ -11,5 +10,6 @@
  "Con {0} esecuzioni la frequenza dista dalla probabilità vera circa {1}.": "With {0} runs the frequency is about {1} away from the true probability.",
  "esecuzioni": "runs",
  "dato due": null,
- "tacca sinistra": null
+ "tacca sinistra": null,
+ "Frequenze e incertezza statistica": "Frequencies and statistical uncertainty"
 }

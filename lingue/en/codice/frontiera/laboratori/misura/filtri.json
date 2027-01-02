@@ -1,5 +1,4 @@
 {
- "Misura: filtri in fila": "Measurement: filters in a row",
  "primo filtro": "first filter",
  "secondo filtro": "second filter",
  "terzo filtro": "third filter",
@@ -12,5 +11,6 @@
  "Senza filtri passano tutti.": "With no filters they all pass.",
  "Buio completo: l’ultimo filtro è perpendicolare alla direzione con cui i fotoni ci arrivano.": "Complete darkness: the last filter is perpendicular to the direction of the photons that reach it.",
  "Ogni filtro rimette i fotoni nella propria direzione: conta soltanto l’angolo con il filtro precedente.": "Each filter puts the photons back in its own direction: all that counts is the angle with the previous filter.",
- "Passa una quota uguale al quadrato del coseno dell’angolo.": "The share that passes equals the squared cosine of the angle."
+ "Passa una quota uguale al quadrato del coseno dell’angolo.": "The share that passes equals the squared cosine of the angle.",
+ "Misure successive con filtri polarizzatori": "Successive measurements with polarising filters"
 }

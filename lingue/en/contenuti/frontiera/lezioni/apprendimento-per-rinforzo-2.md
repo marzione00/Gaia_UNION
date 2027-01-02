@@ -74,7 +74,7 @@ $$\parte{v}{V(s)}=\max_a\sum_{s'}\parte{p}{P(s'\mid s,a)}\,\big(r+\gamma V(s')\b
 
 It is the **Bellman equation**. A problem as long as a lifetime is reduced to one of a single step, provided we know the value of what comes next.
 
-::: legge From values to moves
+::: legge Optimal value and optimal policy
 The best possible value $V^*$ is the only solution of the equation with $\gamma<1$. Whoever knows it plays optimally without planning: in every state they choose the move that maximises the mean of $r+\gamma V^*(s')$.
 :::
 

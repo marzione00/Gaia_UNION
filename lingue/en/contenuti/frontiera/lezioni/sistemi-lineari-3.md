@@ -86,7 +86,7 @@ Doubling the unknowns multiplies the work by eight. For the huge systems that ar
 
 ## The proofs {#dimostrazione}
 
-::: legge Elimination reaches the end
+::: legge Termination of elimination
 Applied to any matrix, the procedure stops after a finite number of moves and leaves a matrix in echelon form.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Visitare un grafo": "Traversing a graph",
  "Visita": "Traversal",
  "in ampiezza": "breadth-first",
  "in profondità": "depth-first",
@@ -16,5 +15,6 @@
  "qui": null,
  "fatto": null,
  "attesa": null,
- "preso": null
+ "preso": null,
+ "Visite di un grafo: ampiezza e profondità": "Graph traversals: breadth-first and depth-first"
 }

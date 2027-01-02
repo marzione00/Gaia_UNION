@@ -1,4 +1,4 @@
-/** Laboratorio «Indizi e credenze» (3.14.0): una rete di cause ed effetti a cui dare indizi, i cammini aperti e chiusi fra due
+/** Laboratorio «Reti bayesiane» (3.14.0): una rete di cause ed effetti a cui dare indizi, i cammini aperti e chiusi fra due
  * nodi, le risposte per estrazione, gli stati nascosti dietro una fila di lanci. */
 import * as cammini from './indizi/cammini.js';
 import * as campiona from './indizi/campiona.js';

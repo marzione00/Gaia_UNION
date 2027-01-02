@@ -65,7 +65,7 @@ $$\parte{a}{I(s_0)}\qquad\quad\parte{b}{I(s)\;\Rightarrow\;I(m(s))}\qquad\quad\p
 [c] $s$ : i **campi**, dietro il vetro, cambiano soltanto per mano dei metodi
 @ the **fields**, behind the glass, change only at the hand of the methods
 :::
-::: legge La promessa resta ¦ The promise stays
+::: legge Conservazione dell'invariante ¦ Preservation of the invariant
 Se la promessa vale alla costruzione, se ogni metodo la conserva e se nessun altro scrive nei campi, allora vale dopo qualunque sequenza di chiamate, lunga quanto si vuole.
 @ If the promise holds at construction, if every method preserves it and if nobody else writes into the fields, then it holds after any sequence of calls, however long.
 :::
@@ -79,8 +79,8 @@ Negli anni Sessanta, a Oslo, Ole-Johan Dahl e Kristen Nygaard scrivevano program
 :::
 
 # dimostrazione
-**La promessa resta.** Si procede per induzione sul numero $n$ di chiamate. Con $n=0$ lo stato è $s_0$, e $I(s_0)$ vale per il primo obbligo. Supponi che dopo $n$ chiamate lo stato $s_n$ rispetti la promessa. Fra una chiamata e l'altra nessuno scrive nei campi, quindi la chiamata $n+1$ trova ancora $s_n$; il metodo $m$ produce $s_{n+1}=m(s_n)$, e per il secondo obbligo $I(s_{n+1})$ è vera. $\square$
-@ **The promise stays.** We proceed by induction on the number $n$ of calls. With $n=0$ the state is $s_0$, and $I(s_0)$ holds by the first obligation. Suppose that after $n$ calls the state $s_n$ respects the promise. Between one call and the next nobody writes into the fields, so call $n+1$ still finds $s_n$; the method $m$ produces $s_{n+1}=m(s_n)$, and by the second obligation $I(s_{n+1})$ is true. $\square$
+**Conservazione dell'invariante.** Si procede per induzione sul numero $n$ di chiamate. Con $n=0$ lo stato è $s_0$, e $I(s_0)$ vale per il primo obbligo. Supponi che dopo $n$ chiamate lo stato $s_n$ rispetti la promessa. Fra una chiamata e l'altra nessuno scrive nei campi, quindi la chiamata $n+1$ trova ancora $s_n$; il metodo $m$ produce $s_{n+1}=m(s_n)$, e per il secondo obbligo $I(s_{n+1})$ è vera. $\square$
+@ **Preservation of the invariant.** We proceed by induction on the number $n$ of calls. With $n=0$ the state is $s_0$, and $I(s_0)$ holds by the first obligation. Suppose that after $n$ calls the state $s_n$ respects the promise. Between one call and the next nobody writes into the fields, so call $n+1$ still finds $s_n$; the method $m$ produces $s_{n+1}=m(s_n)$, and by the second obligation $I(s_{n+1})$ is true. $\square$
 **Dove serve il vetro.** Nella prova c'è una frase breve, «fra una chiamata e l'altra nessuno scrive nei campi». Se una riga qualunque del programma può farlo, l'induzione si spezza lì. Con il vetro, per controllare un oggetto di $k$ metodi bastano $k+1$ verifiche. Senza, bisogna guardare tutte le righe del programma che toccano quei campi, e tornare a guardarle ogni volta che se ne aggiunge una. $\square$
 @ **Where the glass is needed.** In the proof there is a short sentence, "between one call and the next nobody writes into the fields". If any line of the program can do so, the induction breaks there. With the glass, to check an object with $k$ methods $k+1$ verifications are enough. Without it, we must look at every line of the program that touches those fields, and look again every time one is added. $\square$
 **Un vetro che perde.** Un metodo restituisce la lista interna, la stessa e senza copiarla. Chi la riceve ha un secondo nome per l'interno dell'oggetto, e una sua `append` cambia lo stato fra una chiamata e l'altra. Nessun metodo è sbagliato, eppure la frase breve è diventata falsa. $\square$

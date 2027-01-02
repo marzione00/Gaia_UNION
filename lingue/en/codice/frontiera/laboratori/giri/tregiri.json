@@ -1,5 +1,4 @@
 {
- "Giri: tre manopole per una porta": "Turns: three knobs for a gate",
  "primo giro, attorno a z": "first turn, about z",
  "secondo giro, attorno a y": "second turn, about y",
  "terzo giro, attorno a z": "third turn, about z",
@@ -17,5 +16,6 @@
  "tacca sinistra nome-uno": null,
  "tacca sinistra nome-due": null,
  "tacca sinistra": null,
- "seconda": null
+ "seconda": null,
+ "Decomposizione in tre rotazioni": "Decomposition into three rotations"
 }

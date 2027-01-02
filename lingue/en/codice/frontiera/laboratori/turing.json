@@ -1,5 +1,4 @@
 {
- "Macchina di Turing: il nastro e le regole": "Turing machine: the tape and the rules",
  "Esecuzione della macchina": "Running the machine",
  "Questa macchina legge soltanto {0}.": "This machine reads only {0}.",
  "Stato": "State",
@@ -41,5 +40,6 @@
  "La macchina scritta come testo": "The machine written as text",
  "Una regola per riga: stato, simbolo letto, due punti, simbolo scritto, mossa, nuovo stato. La mossa è > a destra, < a sinistra, = ferma; _ è la casella vuota. Si parte dallo stato della prima riga.": "One rule per line: state, symbol read, colon, symbol written, move, new state. The move is > to the right, < to the left, = still; _ is the blank cell. We start from the state of the first line.",
  "Costruisci": "Build",
- "Da rivedere: {0}.": "To revise: {0}."
+ "Da rivedere: {0}.": "To revise: {0}.",
+ "Macchina di Turing: nastro e regole": "Turing machine: tape and rules"
 }

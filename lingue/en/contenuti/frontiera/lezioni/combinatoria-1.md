@@ -49,7 +49,7 @@ A box is entered only from the two above it, and the routes of the two types are
 
 ## The formalism {#formalismo}
 
-::: legge The four rules of counting
+::: legge Fundamental rules of counting
 - **Product.** If a construction has $k$ successive choices, with $n_1,n_2,\dots,n_k$ possibilities, the outcomes are $n_1n_2\cdots n_k$.
 - **Sum.** If the objects split into disjoint groups, the groups are added.
 - **Complement.** The objects with a property are all of them minus those that lack it.

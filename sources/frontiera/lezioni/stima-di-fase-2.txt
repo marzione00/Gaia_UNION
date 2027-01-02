@@ -62,12 +62,12 @@ Svolgendo il prodotto, il registro dei controlli è
 = $$\frac1{\sqrt{2^t}}\sum_{j=0}^{2^t-1}e^{2\pi i\,j\varphi}\ket j.$$
 Se $\varphi=\tfrac x{2^t}$ con $x$ intero, questo è esattamente $\mathrm{QFT}\ket x$: sono le lancette della [forma a prodotto](unit:trasformata-di-fourier-quantistica-2). La trasformata inversa lo riporta in $\ket x$, e la lettura dà le cifre di $\varphi$.
 @ If $\varphi=\tfrac x{2^t}$ with $x$ an integer, this is exactly $\mathrm{QFT}\ket x$: they are the hands of the [product form](unit:trasformata-di-fourier-quantistica-2). The inverse transform takes it back to $\ket x$, and the reading gives the digits of $\varphi$.
-::: legge La stima di fase ¦ Phase estimation
+::: legge Stima di fase ¦ Phase estimation
 Con $t$ qubit di controllo, le potenze $U^{2^k}$ per $k=0,\dots,t-1$ e la $\mathrm{QFT}$ inversa, uno stato proprio di fase $\varphi=0{,}c_1c_2\dots c_t$ in base due dà la lettura $c_1c_2\dots c_t$ con certezza. La porta agisce $2^t-1$ volte, e il bersaglio resta $\ket u$.
 @ With $t$ control qubits, the powers $U^{2^k}$ for $k=0,\dots,t-1$ and the inverse $\mathrm{QFT}$, an eigenstate of phase $\varphi=0.c_1c_2\dots c_t$ in base two gives the reading $c_1c_2\dots c_t$ with certainty. The gate acts $2^t-1$ times, and the target stays $\ket u$.
 :::
-**Un controllo solo, usato molte volte.** Poiché la trasformata inversa viene subito prima della lettura, le sue porte controllate si possono sostituire con [decisioni ordinarie](unit:trasformata-di-fourier-quantistica-3). Il bersaglio non cambia mai, quindi i controlli possono entrare in scena uno alla volta: si legge una cifra, si azzera il qubit, si passa alla potenza successiva.
-@ **A single control, used many times.** Since the inverse transform comes right before the reading, its controlled gates can be replaced by [ordinary decisions](unit:trasformata-di-fourier-quantistica-3). The target never changes, so the controls can come on stage one at a time: a digit is read, the qubit is reset, we move on to the next power.
+**Un controllo solo, usato molte volte.** Poiché la trasformata inversa viene subito prima della lettura, le sue porte controllate si possono sostituire con [decisioni ordinarie](unit:trasformata-di-fourier-quantistica-3). Il bersaglio non cambia mai, quindi i controlli possono entrare in scena uno alla volta: si legge una cifra, si azzera il qubit, si passa alla potenza successiva. È la forma **iterativa** della stima di fase.
+@ **A single control, used many times.** Since the inverse transform comes right before the reading, its controlled gates can be replaced by [ordinary decisions](unit:trasformata-di-fourier-quantistica-3). The target never changes, so the controls can come on stage one at a time: a digit is read, the qubit is reset, we move on to the next power. This is the **iterative** form of phase estimation.
 ::: lettura Quattro giri per undici sedicesimi ¦ Four rounds for eleven sixteenths
 {{fig:cifredallultima}}
 ---

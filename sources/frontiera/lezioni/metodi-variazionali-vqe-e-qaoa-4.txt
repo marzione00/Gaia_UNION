@@ -1,0 +1,297 @@
+unit: metodi-variazionali-vqe-e-qaoa-4
+titolo: Mitigazione del rumore e limiti ¦ Error mitigation and limits
+sottotitolo: Ricavare il valore ideale da misure rumorose, il prezzo in esecuzioni e ciò che resta fuori portata ¦ Recovering the ideal value from noisy measurements, the price in runs and what stays out of reach
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Stima di un valore ideale da misure rumorose ¦ Estimating an ideal value from noisy measurements
+Un circuito di sessanta porte dovrebbe dare $\langle Z\rangle=0{,}80$. Ogni porta sbaglia una volta su duecento, e la macchina risponde $0{,}59$. Ripetere un milione di volte dà $0{,}5922$ con quattro cifre sicure, tutte sbagliate allo stesso modo. Per la [correzione degli errori](unit:correzione-degli-errori-4) servirebbero centinaia di qubit per ognuno di quelli usati. Si può arrivare a $0{,}80$ con i soli dati rumorosi?
+@ A circuit of sixty gates should give $\langle Z\rangle=0.80$. Every gate errs once in two hundred, and the machine answers $0.59$. Repeating a million times gives $0.5922$ with four certain digits, all wrong in the same way. [Error correction](unit:correzione-degli-errori-4) would need hundreds of qubits for each of those used. Can one reach $0.80$ with the noisy data alone?
+:::
+Si può, a certe condizioni e pagando in esecuzioni. L'insieme di queste tecniche si chiama **mitigazione degli errori**. Funziona sulle medie, lascia sbagliate le singole letture, e il suo prezzo cresce in modo esponenziale con il numero dei guasti attesi.
+@ It can be done, under certain conditions and paying in runs. The set of these techniques is called **error mitigation**. It works on means, leaves the single readings wrong, and its price grows exponentially with the number of expected faults.
+
+# idea
+::: idea Fotografie in una nebbia crescente ¦ Photographs in a growing fog
+Un faro va fotografato in una giornata di nebbia. Togliere la nebbia è impossibile; aggiungerne altra, con una macchina del fumo, è facile. Si scatta con la nebbia naturale, con il doppio e con il triplo, e ogni volta si misura la luminosità del faro. I tre valori stanno su una curva che scende. Prolungandola **all'indietro**, fino a nebbia zero, si ottiene una stima della luminosità in una giornata limpida che nessuno ha mai visto.
+@ A lighthouse must be photographed on a foggy day. Removing the fog is impossible; adding more, with a smoke machine, is easy. One shoots with the natural fog, with twice as much and with three times as much, and each time measures the brightness of the lighthouse. The three values lie on a falling curve. Extending it **backwards**, down to zero fog, gives an estimate of the brightness on a clear day that nobody has ever seen.
+:::
+La nebbia è il rumore delle porte, la luminosità un valore medio, la macchina del fumo un modo per ripetere porte che si annullano fra loro.
+@ The fog is the noise of the gates, the brightness a mean value, the smoke machine a way of repeating gates that cancel each other.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La nebbia aggiunta è uguale a quella naturale. Il rumore amplificato può essere di tipo diverso da quello di partenza, e allora la curva conduce altrove.
+@ The added fog is like the natural one. Amplified noise may be of a different kind from the original, and then the curve leads elsewhere.
+- Se la nebbia è così fitta da nascondere il faro, tre fotografie nere sono inutili: prolungare una curva richiede che un segnale sia rimasto.
+@ If the fog is so thick that it hides the lighthouse, three black photographs teach nothing: extending a curve requires that some signal has survived.
+
+# esperimento
+Il laboratorio misura lo stesso valore medio con il rumore naturale, doppio e triplo, e prolunga la curva scelta fino a zero. Accanto indica l'errore sistematico e l'incertezza della stima.
+@ The laboratory measures the same mean value with the natural noise, twice and three times as much, and extends the chosen curve down to zero. Beside it, it shows the systematic error and the uncertainty of the estimate.
+::: previsione Retta o parabola ¦ Line or parabola
+Con misure ideali la retta dà $0{,}719$ e la parabola $0{,}786$, più vicina al vero $0{,}80$. Con $1000$ esecuzioni per punto, quale delle due sbaglia di meno, in media?
+@ With ideal measurements the line gives $0.719$ and the parabola $0.786$, closer to the true $0.80$. With $1000$ runs per point, which of the two errs less, on average?
+( ) La parabola: segue meglio la curva.
+@ The parabola: it follows the curve better.
+(x) La retta.
+@ The line.
+( ) Sono pari.
+@ They are equal.
+>>> esito
+La retta. La parabola combina i tre punti con i pesi $3$, $-3$, $1$, che triplicano le oscillazioni: la sua incertezza è $0{,}118$, contro $0{,}041$ della retta. Sommando errore sistematico e incertezza, la retta sbaglia tipicamente di $0{,}09$, la parabola di $0{,}12$. Oltre le duemila esecuzioni per punto il giudizio si rovescia.
+@ The line. The parabola combines the three points with the weights $3$, $-3$, $1$, which triple the fluctuations: its uncertainty is $0.118$, against $0.041$ for the line. Adding systematic error and uncertainty, the line errs typically by $0.09$, the parabola by $0.12$. Beyond two thousand runs per point the judgement is reversed.
+:::
+::: laboratorio variazioni
+{"vista":"rumore","vero":0.8,"guasto":0.005,"porte":60,"colpi":1000,"modo":"retta","seme":1,"scelte":[{"nome":"⟦sessanta porte¦sixty gates⟧","porte":60,"colpi":1000},{"nome":"⟦un milione di esecuzioni¦a million runs⟧","porte":60,"colpi":1000000},{"nome":"⟦duecento porte¦two hundred gates⟧","porte":200,"colpi":1000}]}
+---
+Premi più volte «Altre misure» con la retta, poi con la parabola: quale stima salta di più? Porta le esecuzioni a un milione e ripeti. Poi aumenta le porte fino a $200$: che cosa accade ai tre punti?
+@ Press "More measurements" several times with the line, then with the parabola: which estimate jumps more? Take the runs to a million and repeat. Then increase the gates to $200$: what happens to the three points?
+:::
+L'esponenziale va meglio di entrambe, perché qui il rumore smorza davvero in modo esponenziale. In un esperimento la forma della curva è un'ipotesi, e va dichiarata insieme al risultato.
+@ The exponential does better than both, because here the noise really damps exponentially. In an experiment the shape of the curve is a hypothesis, and must be declared together with the result.
+
+# formalismo
+::: definizione Mitigazione degli errori ¦ Error mitigation
+La **mitigazione degli errori** è l'insieme dei metodi che stimano il valore medio ideale di una grandezza combinando i risultati di molti circuiti rumorosi, senza qubit aggiuntivi e senza correggere le singole esecuzioni.
+@ **Error mitigation** is the set of methods that estimate the ideal mean value of a quantity by combining the results of many noisy circuits, without additional qubits and without correcting the single runs.
+:::
+= | ⟦metodo¦method⟧ | ⟦che cosa occorre sapere¦what must be known⟧ | ⟦che cosa si paga¦what is paid⟧ |
+= |---|---|---|
+= | ⟦inversione della lettura¦readout inversion⟧ | ⟦gli errori della lettura¦the readout errors⟧ | ⟦poche esecuzioni in più¦few extra runs⟧ |
+= | ⟦selezione per simmetria¦symmetry selection⟧ | ⟦una quantità conservata¦a conserved quantity⟧ | ⟦le esecuzioni scartate¦the discarded runs⟧ |
+= | ⟦estrapolazione a rumore zero¦zero-noise extrapolation⟧ | ⟦come aumentare il rumore¦how to increase the noise⟧ | ⟦incertezza più grande¦larger uncertainty⟧ |
+= | ⟦cancellazione probabilistica¦probabilistic cancellation⟧ | ⟦il rumore di ogni porta¦the noise of every gate⟧ | ⟦un fattore esponenziale¦an exponential factor⟧ |
+**La lettura.** Se uno $0$ viene letto $1$ con probabilità $a$, e un $1$ viene letto $0$ con probabilità $b$, il valore misurato è $\langle Z\rangle_{\text{mis}}=(1-a-b)\langle Z\rangle+(b-a)$. Le due probabilità si misurano preparando $\ket0$ e $\ket1$, e la formula si inverte.
+@ **Readout.** If a $0$ is read as $1$ with probability $a$, and a $1$ is read as $0$ with probability $b$, the measured value is $\langle Z\rangle_{\text{mis}}=(1-a-b)\langle Z\rangle+(b-a)$. The two probabilities are measured by preparing $\ket0$ and $\ket1$, and the formula is inverted.
+**Come si aumenta il rumore.** Una porta $G$ si sostituisce con $G\,G^\dagger G$: in teoria è la stessa porta, in pratica sbaglia tre volte tanto. Ripiegando soltanto una parte delle porte si ottengono fattori intermedi. Altri gruppi allungano gli impulsi, o aggiungono porte casuali secondo il rumore misurato.
+@ **How the noise is increased.** A gate $G$ is replaced by $G\,G^\dagger G$: in theory it is the same gate, in practice it errs three times as much. Folding only part of the gates gives intermediate factors. Other groups lengthen the pulses, or add random gates according to the measured noise.
+::: legge Pesi dell'estrapolazione ¦ Weights of the extrapolation
+Con $k$ fattori di rumore distinti $x_1,\dots,x_k$ e valori $y_i$, il polinomio di grado $k-1$ per tutti i punti vale in zero
+@ With $k$ distinct noise factors $x_1,\dots,x_k$ and values $y_i$, the polynomial of degree $k-1$ through all the points is worth at zero
+= $$\sum_iw_iy_i,\qquad w_i=\prod_{j\neq i}\frac{x_j}{x_j-x_i}.$$
+Se ogni $y_i$ ha varianza $\sigma^2$, la stima ha varianza $\sigma^2\sum_iw_i^2$.
+@ If every $y_i$ has variance $\sigma^2$, the estimate has variance $\sigma^2\sum_iw_i^2$.
+:::
+::: lettura Prolungamento fino a rumore zero ¦ Extension to zero noise
+{{fig:prolungarelacurva}}
+---
+$$\parte{z}{y(0)}\approx3\,\parte{m}{y(1)}-3\,\parte{m}{y(2)}+\parte{m}{y(3)}$$
+[m] $y(1),y(2),y(3)$ : i valori misurati con il rumore naturale, doppio e triplo
+@ the values measured with the natural noise, twice and three times as much
+[z] $y(0)$ : il valore a rumore zero, che nessuna macchina ha misurato: dipende dalla curva scelta
+@ the value at zero noise, which no machine has measured: it depends on the chosen curve
+:::
+::: legge Costo della cancellazione probabilistica ¦ Cost of probabilistic cancellation
+Se ogni porta è seguita da un rovesciamento con probabilità $p$, il valore ideale si ottiene inserendo rovesciamenti a caso e cambiando segno a una parte dei risultati. Con $m$ porte le esecuzioni necessarie aumentano del fattore
+@ If every gate is followed by a flip with probability $p$, the ideal value is obtained by inserting random flips and changing the sign of part of the results. With $m$ gates the runs needed increase by the factor
+= $$\Bigl(\frac1{1-2p}\Bigr)^{2m}\approx e^{4pm}.$$
+:::
+**Il limite.** Il numero che conta è $\lambda=pm$, i guasti attesi in un'esecuzione. Con $\lambda=0{,}3$ il fattore è $3{,}3$, con $\lambda=1$ è $55$, con $\lambda=5$ mezzo miliardo. Un teorema del $2024$ ha chiuso la porta alle speranze generali: per i circuiti peggiori i metodi di mitigazione in uso richiedono un numero di esecuzioni che cresce più di ogni potenza della grandezza. La mitigazione sposta il confine di qualche guasto; per superarlo occorre la correzione.
+@ **The limit.** The number that counts is $\lambda=pm$, the faults expected in a run. With $\lambda=0.3$ the factor is $3.3$, with $\lambda=1$ it is $55$, with $\lambda=5$ half a billion. A theorem of $2024$ closed the door to general hopes: for the worst circuits the mitigation methods in use require a number of runs that grows faster than any power of the size. Mitigation moves the boundary by a few faults; to cross it correction is needed.
+**Bilancio dei metodi variazionali.** Quattro ostacoli si sommano: le letture per la precisione, gli altopiani, il rumore, e metodi ordinari molto maturi. Alla fine del $2026$ manca un caso, in chimica o in ottimizzazione, in cui un metodo variazionale abbia superato i migliori metodi ordinari su un problema utile. Restano due ruoli concreti: banco di prova per le macchine attuali, e preparazione dello stato iniziale per la [stima di fase](unit:stima-di-fase-4) su quelle future.
+@ **Balance of variational methods.** Four obstacles add up: the readings for precision, the plateaus, the noise, and very mature ordinary methods. At the end of $2026$ there is still no case, in chemistry or in optimisation, in which a variational method has surpassed the best ordinary methods on a useful problem. Two concrete roles remain: a test bench for present machines, and the preparation of the initial state for [phase estimation](unit:stima-di-fase-4) on future ones.
+::: approfondimento Campionamento e diagonalizzazione ¦ Sampling and diagonalisation
+Una strada recente rovescia i compiti. La macchina quantistica serve soltanto a **suggerire** le configurazioni degli elettroni che contano; un calcolatore ordinario costruisce la matrice su quelle e ne trova il livello più basso. Il risultato è ancora un limite dall'alto, per il principio variazionale, e il rumore può al più suggerire configurazioni inutili. Nel $2025$ un gruppo di IBM e del centro RIKEN ha studiato così aggregati di ferro e zolfo con circuiti fino a $77$ qubit e migliaia di nodi del calcolatore Fugaku. Uno degli autori ha precisato che il lavoro lascia aperto il confronto con i migliori metodi ordinari.
+@ A recent route reverses the tasks. The quantum machine serves only to **suggest** the configurations of the electrons that matter; an ordinary computer builds the matrix on those and finds its lowest level. The result is still a bound from above, by the variational principle, and noise can at most suggest useless configurations. In $2025$ a group from IBM and the RIKEN centre studied clusters of iron and sulphur in this way with circuits of up to $77$ qubits and thousands of nodes of the Fugaku computer. One of the authors specified that the work leaves open the comparison with the best ordinary methods.
+:::
+
+# dimostrazione
+**I pesi.** Il polinomio per i $k$ punti è $y(x)=\sum_iy_i\prod_{j\neq i}\tfrac{x-x_j}{x_i-x_j}$: in $x_i$ tutti i termini si annullano tranne l'$i$-esimo, che vale $y_i$. In $x=0$ il prodotto diventa $\prod_{j\ne i}\tfrac{-x_j}{x_i-x_j}=\prod_{j\ne i}\tfrac{x_j}{x_j-x_i}$. I valori sono indipendenti, e la varianza di una somma pesata è la somma delle varianze per i quadrati dei pesi. $\square$
+@ **The weights.** The polynomial through the $k$ points is $y(x)=\sum_iy_i\prod_{j\neq i}\tfrac{x-x_j}{x_i-x_j}$: at $x_i$ all the terms vanish except the $i$-th, which is worth $y_i$. At $x=0$ the product becomes $\prod_{j\ne i}\tfrac{-x_j}{x_i-x_j}=\prod_{j\ne i}\tfrac{x_j}{x_j-x_i}$. The values are independent, and the variance of a weighted sum is the sum of the variances times the squares of the weights. $\square$
+**La lettura.** Con $\text{Pr}(0)=\tfrac{1+z}2$, dove $z=\langle Z\rangle$, la probabilità di leggere $0$ è $(1-a)\tfrac{1+z}2+b\,\tfrac{1-z}2$, quella di leggere $1$ è $a\,\tfrac{1+z}2+(1-b)\tfrac{1-z}2$. La differenza è $(1-2a)\tfrac{1+z}2-(1-2b)\tfrac{1-z}2=(1-a-b)z+(b-a)$. $\square$
+@ **Readout.** With $\text{Pr}(0)=\tfrac{1+z}2$, where $z=\langle Z\rangle$, the probability of reading $0$ is $(1-a)\tfrac{1+z}2+b\,\tfrac{1-z}2$, that of reading $1$ is $a\,\tfrac{1+z}2+(1-b)\tfrac{1-z}2$. The difference is $(1-2a)\tfrac{1+z}2-(1-2b)\tfrac{1-z}2=(1-a-b)z+(b-a)$. $\square$
+**La cancellazione.** Il rumore è $\Lambda(\rho)=(1-p)\rho+p\,X\rho X$. Si cerca una combinazione $\alpha\rho+\delta X\rho X$ che lo inverta: applicandola si ottiene $[\alpha(1-p)+\delta p]\rho+[\alpha p+\delta(1-p)]X\rho X$. Imponendo $1$ e $0$: $\alpha=\tfrac{1-p}{1-2p}$, $\delta=-\tfrac p{1-2p}$. Il coefficiente negativo impedisce di eseguirla come un'operazione fisica. Si procede per estrazione: con probabilità $p$ si inserisce una $X$ e si cambia segno al risultato, e alla fine si moltiplica tutto per $|\alpha|+|\delta|=\tfrac1{1-2p}$. Con $m$ porte i fattori si moltiplicano, e la varianza cresce con il loro quadrato. $\square$
+@ **Cancellation.** The noise is $\Lambda(\rho)=(1-p)\rho+p\,X\rho X$. We look for a combination $\alpha\rho+\delta X\rho X$ that inverts it: applying it gives $[\alpha(1-p)+\delta p]\rho+[\alpha p+\delta(1-p)]X\rho X$. Imposing $1$ and $0$: $\alpha=\tfrac{1-p}{1-2p}$, $\delta=-\tfrac p{1-2p}$. The negative coefficient prevents it from being carried out as a physical operation. One proceeds by drawing: with probability $p$ an $X$ is inserted and the sign of the result is changed, and at the end everything is multiplied by $|\alpha|+|\delta|=\tfrac1{1-2p}$. With $m$ gates the factors multiply, and the variance grows with their square. $\square$
+
+# esempi
+::: esempio Confronto fra tre curve di estrapolazione ¦ Comparison of three extrapolation curves
+I valori misurati sono $0{,}592$, $0{,}438$, $0{,}325$ con rumore naturale, doppio e triplo. Calcola la stima a rumore zero con la retta ai minimi quadrati, con la parabola e con l'esponenziale. Il vero è $0{,}80$.
+@ The measured values are $0.592$, $0.438$, $0.325$ with natural noise, twice and three times as much. Compute the zero-noise estimate with the least-squares line, with the parabola and with the exponential. The true value is $0.80$.
+**La retta.** I pesi sono $\tfrac43,\tfrac13,-\tfrac23$: $0{,}789+0{,}146-0{,}217=0{,}719$.
+@ **The line.** The weights are $\tfrac43,\tfrac13,-\tfrac23$: $0.789+0.146-0.217=0.719$.
+**La parabola.** $3\cdot0{,}592-3\cdot0{,}438+0{,}325=0{,}787$.
+@ **The parabola.** $3\cdot0.592-3\cdot0.438+0.325=0.787$.
+**L'esponenziale.** Il rapporto fra valori vicini è $0{,}74$ in tutti e due i casi. Un passo indietro: $\tfrac{0{,}592}{0{,}74}=0{,}80$.
+@ **The exponential.** The ratio between neighbouring values is $0.74$ in both cases. One step back: $\tfrac{0.592}{0.74}=0.80$.
+:::
+::: esempio Correzione della lettura ¦ Readout correction
+Preparando $\ket0$ si legge $1$ nell'$1\%$ dei casi, preparando $\ket1$ si legge $0$ nel $3\%$. Un circuito dà $\langle Z\rangle_{\text{mis}}=0{,}62$. Quanto vale quello ideale, e di quanto cresce l'incertezza?
+@ Preparing $\ket0$ one reads $1$ in $1\%$ of cases, preparing $\ket1$ one reads $0$ in $3\%$. A circuit gives $\langle Z\rangle_{\text{mis}}=0.62$. What is the ideal value, and by how much does the uncertainty grow?
+**L'inversione.** $\tfrac{0{,}62-0{,}02}{0{,}96}=0{,}625$.
+@ **The inversion.** $\tfrac{0.62-0.02}{0.96}=0.625$.
+**L'incertezza.** Si divide per $0{,}96$: cresce del $4\%$. È la mitigazione più economica, e si usa quasi sempre.
+@ **The uncertainty.** It is divided by $0.96$: it grows by $4\%$. It is the cheapest mitigation, and it is almost always used.
+:::
+::: esempio Selezione per numero di elettroni ¦ Selection by number of electrons
+Una molecola con due elettroni è scritta su quattro qubit, uno per posto. L'$88\%$ delle letture ha due $1$. Che cosa si fa delle altre? Quali errori sfuggono?
+@ A molecule with two electrons is written on four qubits, one per place. $88\%$ of the readings have two $1$s. What is done with the others? Which errors escape?
+**La selezione.** Le letture con uno o tre elettroni sono certamente sbagliate: si scartano, e servono $\tfrac1{0{,}88}\approx1{,}14$ volte le esecuzioni.
+@ **The selection.** The readings with one or three electrons are certainly wrong: they are discarded, and $\tfrac1{0.88}\approx1.14$ times the runs are needed.
+**Ciò che sfugge.** Due rovesciamenti opposti lasciano il numero uguale, e gli errori di fase sono invisibili a questo controllo.
+@ **What escapes.** Two opposite flips leave the number unchanged, and phase errors are invisible to this check.
+:::
+```qiskit Estrapolazione su un circuito rumoroso ¦ Extrapolation on a noisy circuit
+import numpy as np
+from itertools import product
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import DensityMatrix, Kraus, Pauli, SparsePauliOp
+
+def ⟦passi¦steps⟧(n, ⟦quanti¦count⟧, ⟦pieghe¦folds⟧):
+    qc = QuantumCircuit(n)
+    for _ in range(⟦quanti¦count⟧):
+        for q in range(n - 1):
+            for _ in range(⟦pieghe¦folds⟧):         # ⟦1, 3, 5: un numero dispari di CNOT uguali vale uno¦1, 3, 5: an odd number of equal CNOTs is worth one⟧
+                qc.cx(q + 1, q)
+            qc.rz(-0.4, q)
+            for _ in range(⟦pieghe¦folds⟧):
+                qc.cx(q + 1, q)
+        qc.rx(-0.4, range(n))
+    return qc
+
+def ⟦esegui¦run⟧(qc, p):
+    ⟦guasto¦fault⟧ = Kraus([np.sqrt(1 - p if a + b == "II" else p / 15) * Pauli(a + b).to_matrix()
+                    for a, b in product("IXYZ", repeat=2)])
+    rho = DensityMatrix.from_label("0" * qc.num_qubits)
+    for g in qc.data:
+        ⟦posti¦places⟧ = [qc.find_bit(q).index for q in g.qubits]
+        rho = rho.evolve(g.operation, ⟦posti¦places⟧)
+        if g.operation.name == "cx" and p > 0:
+            rho = rho.evolve(⟦guasto¦fault⟧, ⟦posti¦places⟧)
+    return rho.expectation_value(SparsePauliOp("IZII")).real
+
+⟦volte¦times⟧ = np.array([1, 3, 5])
+⟦ideale¦ideal⟧ = ⟦esegui¦run⟧(⟦passi¦steps⟧(4, 5, 1), 0)
+print("⟦errore  CNOT  misurato  retta   parabola  esponenziale  ideale¦error   CNOT  measured  line    parabola  exponential   ideal⟧")
+for p in (0.002, 0.01, 0.03):
+    y = np.array([⟦esegui¦run⟧(⟦passi¦steps⟧(4, 5, k), p) for k in ⟦volte¦times⟧])
+    ⟦retta¦line⟧, ⟦parabola¦parabola⟧ = (np.polyval(np.polyfit(⟦volte¦times⟧, y, g), 0) for g in (1, 2))
+    ⟦esp¦exp_⟧ = np.exp(np.polyval(np.polyfit(⟦volte¦times⟧, np.log(y), 1), 0))
+    print(f"{p:5.3f}    30   {y[0]:.4f}   {⟦retta¦line⟧:.4f}  {⟦parabola¦parabola⟧:.4f}    {⟦esp¦exp_⟧:.4f}       {⟦ideale¦ideal⟧:.4f}")
+>>> uscita
+⟦errore  CNOT  misurato  retta   parabola  esponenziale  ideale¦error   CNOT  measured  line    parabola  exponential   ideal⟧
+0.002    30   0.2797   0.2922  0.2943    0.2944       0.2944
+0.010    30   0.2275   0.2578  0.2870    0.2937       0.2944
+0.030    30   0.1350   0.1533  0.2193    0.2882       0.2944
+```
+Con porte buone tutte le curve funzionano. Quando il rumore cresce la stima si allontana comunque dal valore ideale, e la curva scelta pesa più dei dati.
+@ With good gates all the curves work. When the noise grows the estimate drifts away from the ideal value in any case, and the chosen curve weighs more than the data.
+
+# errori
+::: errore Estrapolazione senza indicare la curva ¦ Extrapolation without stating the curve
+«Il valore a rumore zero è $0{,}79$» è un'affermazione incompleta. Lo stesso esperimento dà $0{,}72$ con una retta. Vanno dichiarati i fattori di rumore, la curva e l'incertezza.
+@ "The zero-noise value is $0.79$" is an incomplete statement. The same experiment gives $0.72$ with a line. The noise factors, the curve and the uncertainty must be declared.
+:::
+::: errore Mitigazione confusa con correzione ¦ Mitigation confused with correction
+La correzione riporta lo **stato** sulla strada giusta durante il calcolo. La mitigazione aggiusta una **media** alla fine, e con un algoritmo che dà la risposta in una lettura sola, come quello di Shor, serve a poco.
+@ Correction brings the **state** back on track during the computation. Mitigation adjusts a **mean** at the end, and with an algorithm that gives its answer in a single reading, such as Shor's, it is of little use.
+:::
+::: errore Valori fuori dall'intervallo ¦ Values outside the interval
+Una stima mitigata può dare $\langle Z\rangle=1{,}07$. Tagliarla a $1$ di nascosto introduce un errore sistematico: si riporta il numero con la sua incertezza.
+@ A mitigated estimate may give $\langle Z\rangle=1.07$. Quietly cutting it to $1$ introduces a systematic error: the number is reported with its uncertainty.
+:::
+
+# esercizi
+::: esercizio Estrapolazione con due punti ¦ Extrapolation with two points [base]
+Con rumore naturale si misura $0{,}90$, con rumore doppio $0{,}82$. Qual è la stima a rumore zero con una retta? Di quanto cresce la varianza?
+@ With natural noise one measures $0.90$, with twice the noise $0.82$. What is the zero-noise estimate with a line? By how much does the variance grow?
+>>> soluzione
+**La stima.** $w_1=\tfrac2{2-1}=2$, $w_2=\tfrac1{1-2}=-1$: $2\cdot0{,}90-0{,}82=0{,}98$.
+@ **The estimate.** $w_1=\tfrac2{2-1}=2$, $w_2=\tfrac1{1-2}=-1$: $2\cdot0.90-0.82=0.98$.
+---
+**La varianza.** $2^2+1^2=5$ volte. L'incertezza cresce di $\sqrt5\approx2{,}2$.
+@ **The variance.** $2^2+1^2=5$ times. The uncertainty grows by $\sqrt5\approx2.2$.
+:::
+::: esercizio Taratura della lettura ¦ Readout calibration [base]
+Preparando $\ket0$ si legge $1$ nel $2\%$ dei casi, preparando $\ket1$ si legge $0$ nel $5\%$. Si misura $\langle Z\rangle_{\text{mis}}=0{,}30$. Ricava il valore corretto.
+@ Preparing $\ket0$ one reads $1$ in $2\%$ of cases, preparing $\ket1$ one reads $0$ in $5\%$. One measures $\langle Z\rangle_{\text{mis}}=0.30$. Derive the corrected value.
+>>> soluzione
+**I parametri.** $1-a-b=0{,}93$ e $b-a=0{,}03$.
+@ **The parameters.** $1-a-b=0.93$ and $b-a=0.03$.
+---
+**L'inversione.** $\tfrac{0{,}30-0{,}03}{0{,}93}\approx0{,}290$: la correzione può anche abbassare il valore.
+@ **The inversion.** $\tfrac{0.30-0.03}{0.93}\approx0.290$: the correction can also lower the value.
+:::
+::: esercizio Costo per duecento e duemila porte ¦ Cost for two hundred and two thousand gates [medio]
+Con $p=0{,}002$, calcola il fattore della cancellazione probabilistica per $200$ e per $2000$ porte. Un esperimento da un minuto quanto durerebbe?
+@ With $p=0.002$, compute the factor of probabilistic cancellation for $200$ and for $2000$ gates. How long would a one-minute experiment last?
+>>> soluzione
+**Duecento porte.** $\left(\tfrac1{0{,}996}\right)^{400}\approx e^{1{,}60}\approx5$: cinque minuti.
+@ **Two hundred gates.** $\left(\tfrac1{0.996}\right)^{400}\approx e^{1.60}\approx5$: five minutes.
+---
+**Duemila.** $\left(\tfrac1{0{,}996}\right)^{4000}\approx e^{16{,}0}\approx9$ milioni: diciassette anni.
+@ **Two thousand.** $\left(\tfrac1{0.996}\right)^{4000}\approx e^{16.0}\approx9$ million: seventeen years.
+:::
+::: esercizio Fattori di rumore intermedi ¦ Intermediate noise factors [medio]
+Ripiegare una porta la fa contare tre volte. Quale frazione delle porte va ripiegata per avere un rumore $1{,}5$ volte quello naturale? E quali pesi hanno i fattori $1$, $1{,}5$, $2$ nell'estrapolazione con la parabola?
+@ Folding a gate makes it count three times. Which fraction of the gates must be folded to have a noise $1.5$ times the natural one? And which weights do the factors $1$, $1.5$, $2$ have in the extrapolation with the parabola?
+>>> soluzione
+**La frazione.** $1+2f=1{,}5$ dà $f=\tfrac14$.
+@ **The fraction.** $1+2f=1.5$ gives $f=\tfrac14$.
+---
+**I pesi.** $w_1=\tfrac{1{,}5}{0{,}5}\cdot\tfrac21=6$, $w_2=\tfrac1{-0{,}5}\cdot\tfrac2{0{,}5}=-8$, $w_3=\tfrac1{-1}\cdot\tfrac{1{,}5}{-0{,}5}=3$. La somma è $1$.
+@ **The weights.** $w_1=\tfrac{1.5}{0.5}\cdot\tfrac21=6$, $w_2=\tfrac1{-0.5}\cdot\tfrac2{0.5}=-8$, $w_3=\tfrac1{-1}\cdot\tfrac{1.5}{-0.5}=3$. The sum is $1$.
+---
+**Il prezzo.** $36+64+9=109$, contro $19$ con i fattori $1,2,3$. Punti troppo vicini rendono la stima fragile.
+@ **The price.** $36+64+9=109$, against $19$ with the factors $1,2,3$. Points that are too close make the estimate fragile.
+:::
+::: esercizio Proprietà dei pesi ¦ Properties of the weights [avanzato]
+Mostra che i pesi soddisfano $\sum_iw_i=1$ e $\sum_iw_ix_i^r=0$ per $r=1,\dots,k-1$. Che cosa implica per un valore smorzato come $y(x)=y_0(1-ax+bx^2-\cdots)$?
+@ Show that the weights satisfy $\sum_iw_i=1$ and $\sum_iw_ix_i^r=0$ for $r=1,\dots,k-1$. What does it imply for a damped value such as $y(x)=y_0(1-ax+bx^2-\cdots)$?
+>>> soluzione
+**Le identità.** La formula è esatta per ogni polinomio di grado al più $k-1$, perché quello per $k$ punti è unico. Applicata a $y(x)=1$ dà $\sum_iw_i=1$; applicata a $y(x)=x^r$ dà $\sum_iw_ix_i^r=0^r=0$.
+@ **The identities.** The formula is exact for every polynomial of degree at most $k-1$, because the one through $k$ points is unique. Applied to $y(x)=1$ it gives $\sum_iw_i=1$; applied to $y(x)=x^r$ it gives $\sum_iw_ix_i^r=0^r=0$.
+---
+**La conseguenza.** I termini fino al grado $k-1$ spariscono, e resta un errore dell'ordine di $\lambda^k$, con $\lambda$ guasti attesi. Se $\lambda$ è piccolo ogni punto in più lo riduce molto; se $\lambda>1$ può peggiorarlo. $\square$
+@ **The consequence.** The terms up to degree $k-1$ disappear, and an error of the order of $\lambda^k$ remains, with $\lambda$ expected faults. If $\lambda$ is small every extra point reduces it a lot; if $\lambda>1$ it can make it worse. $\square$
+:::
+
+# domande
+::: domanda Mitigazione e correzione ¦ Mitigation and correction
+Quale affermazione distingue la mitigazione dalla correzione degli errori?
+@ Which statement distinguishes mitigation from error correction?
+( ) La mitigazione funziona per circuiti di qualunque lunghezza. | Il suo costo cresce in modo esponenziale con i guasti attesi.
+@ Mitigation works for circuits of any length. | Its cost grows exponentially with the expected faults.
+( ) La mitigazione usa più qubit fisici per ogni qubit del calcolo. | È la correzione a farlo.
+@ Mitigation uses more physical qubits for every qubit of the computation. | It is correction that does so.
+(x) La mitigazione aggiusta le medie e paga in esecuzioni. | Le singole letture restano rumorose.
+@ Mitigation adjusts the means and pays in runs. | The single readings stay noisy.
+:::
+::: domanda Effetto di molte esecuzioni ¦ Effect of many runs
+Si estrapola con una retta e si moltiplicano per cento le esecuzioni. Che cosa migliora?
+@ One extrapolates with a line and multiplies the runs by a hundred. What improves?
+( ) Tutto: con dati a volontà la retta arriva al valore vero. | La curva vera è diversa da una retta, e lo scarto resta.
+@ Everything: with data at will the line reaches the true value. | The true curve differs from a line, and the gap remains.
+(x) L'incertezza cala di dieci volte, l'errore sistematico resta. | Per ridurlo occorre una curva migliore o meno rumore.
+@ The uncertainty falls tenfold, the systematic error remains. | To reduce it a better curve or less noise is needed.
+( ) Nulla: il rumore delle porte è sempre lo stesso. | Le oscillazioni statistiche calano.
+@ Nothing: the noise of the gates is always the same. | The statistical fluctuations fall.
+:::
+::: domanda Scelta della tecnica ¦ Choice of the technique
+Un circuito ha in media sette guasti per esecuzione. Quale tecnica porta a un risultato affidabile?
+@ A circuit has on average seven faults per run. Which technique leads to a reliable result?
+( ) La sola inversione della lettura. | Corregge l'ultimo passo, e lascia i sette guasti.
+@ Readout inversion alone. | It corrects the last step, and leaves the seven faults.
+(x) Codici di correzione degli errori, o un circuito più corto. | Con $\lambda=7$ il fattore è $e^{28}$: nessun numero ragionevole di esecuzioni basta.
+@ Error-correcting codes, or a shorter circuit. | With $\lambda=7$ the factor is $e^{28}$: no reasonable number of runs is enough.
+( ) L'estrapolazione con una curva di grado alto. | I pesi crescono, e il segnale è ormai sepolto.
+@ Extrapolation with a curve of high degree. | The weights grow, and the signal is by now buried.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- La mitigazione stima un valore medio ideale da molti circuiti rumorosi, senza qubit in più.
+@ Mitigation estimates an ideal mean value from many noisy circuits, without extra qubits.
+- L'estrapolazione aumenta il rumore e prolunga la curva a zero; i pesi grandi ingrandiscono l'incertezza.
+@ Extrapolation increases the noise and extends the curve to zero; large weights magnify the uncertainty.
+- Il costo cresce come $e^{4\lambda}$, con $\lambda$ guasti attesi per esecuzione.
+@ The cost grows as $e^{4\lambda}$, with $\lambda$ faults expected per run.
+- I metodi variazionali attendono ancora un caso utile in cui superino i migliori metodi ordinari.
+@ Variational methods still await a useful case in which they surpass the best ordinary methods.
+:::
+**Prima di questa lezione**: [Principio variazionale e VQE](unit:metodi-variazionali-vqe-e-qaoa-1); [Canali quantistici](unit:matrici-densita-e-canali-3); [Metriche di prestazione](unit:piattaforme-fisiche-4).
+@ **Before this lesson**: [Variational principle and VQE](unit:metodi-variazionali-vqe-e-qaoa-1); [Quantum channels](unit:matrici-densita-e-canali-3); [Performance metrics](unit:piattaforme-fisiche-4).
+**Dopo questa lezione**: [Codifica dei dati](unit:apprendimento-automatico-quantistico-1).
+@ **After this lesson**: [Data encoding](unit:apprendimento-automatico-quantistico-1).
+**Per approfondire**: K. Temme, S. Bravyi, J. M. Gambetta, «Error mitigation for short-depth quantum circuits», *Physical Review Letters*, 2017; Y. Kim e altri, «Evidence for the utility of quantum computing before fault tolerance», *Nature*, 2023; Z. Cai e altri, «Quantum error mitigation», *Reviews of Modern Physics*, 2023; Y. Quek e altri, «Exponentially tighter bounds on limitations of quantum error mitigation», *Nature Physics*, 2024; J. Robledo-Moreno e altri, «Chemistry beyond the scale of exact diagonalization on a quantum-centric supercomputer», *Science Advances*, 2025.
+@ **Further reading**: K. Temme, S. Bravyi, J. M. Gambetta, “Error mitigation for short-depth quantum circuits”, *Physical Review Letters*, 2017; Y. Kim and others, “Evidence for the utility of quantum computing before fault tolerance”, *Nature*, 2023; Z. Cai and others, “Quantum error mitigation”, *Reviews of Modern Physics*, 2023; Y. Quek and others, “Exponentially tighter bounds on limitations of quantum error mitigation”, *Nature Physics*, 2024; J. Robledo-Moreno and others, “Chemistry beyond the scale of exact diagonalization on a quantum-centric supercomputer”, *Science Advances*, 2025.

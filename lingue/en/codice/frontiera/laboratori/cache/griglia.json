@@ -1,5 +1,4 @@
 {
- "La stessa tabella, tre ordini": "The same table, three orders",
  "Letture": "Reads",
  "Ordine": "Order",
  "per righe": "by rows",
@@ -23,5 +22,6 @@
  "preso": null,
  "mancato": null,
  "ora": null,
- "!mancati": "misses"
+ "!mancati": "misses",
+ "Località: ordine di lettura di una tabella": "Locality: reading order of a table"
 }

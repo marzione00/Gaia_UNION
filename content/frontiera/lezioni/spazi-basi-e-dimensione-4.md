@@ -53,7 +53,7 @@ Risulta $a=2$, $b=-1$, $c=2$, cioè $y=2-x+2x^2$: infatti $2-1+2=3$ e $2-2+8=8$.
 
 $$\ell_i(x)=\prod_{j\neq i}\frac{x-x_j}{x_i-x_j},\qquad \ell_i(x_i)=1,\quad \ell_i(x_j)=0\ \text{per}\ j\neq i.$$
 
-::: legge La base dei valori
+::: legge Base di Lagrange
 I polinomi $\ell_0,\dots,\ell_n$ sono una base di $\mathcal P_n$, e le coordinate di un polinomio $p$ rispetto a essa sono i suoi valori: $p(x)=p(x_0)\ell_0(x)+\dots+p(x_n)\ell_n(x)$.
 :::
 
@@ -77,7 +77,7 @@ $$H=\begin{pmatrix}0&0&0&\parte{c}{1}&1&1&1\\0&1&1&\parte{c}{0}&0&1&1\\1&0&1&\pa
 [c] $4=100_2$ : la quarta colonna: se si rovescia il quarto bit, la sindrome è $100$, cioè $4$
 :::
 
-::: legge Quanti errori si correggono
+::: legge Distanza e capacità di correzione
 Un codice con distanza $d$ riconosce fino a $d-1$ errori e ne corregge fino a $\lfloor (d-1)/2\rfloor$. Il codice di Hamming $(7,4)$ ha distanza $3$: corregge un errore qualsiasi.
 :::
 

@@ -75,7 +75,7 @@ $$\parte{t}{P_m}=1-(1-\parte{u}{0.05})^m$$
 
 **The world changes.** A rule without leaks holds for the population it comes from. If the one of use is different, three things may have changed: the distribution of the $x$, the frequency of the answers, or the link between $x$ and $y$. For the second case there is an exact remedy.
 
-::: legge Correcting a changed frequency
+::: legge Correction for a change of frequency
 If only the share of positive cases changes, from $\pi$ to $\pi'$, and the law of $x$ within each group stays the same, then the right probabilities are obtained from the learned ones by multiplying the odds $\tfrac{p}{1-p}$ by $\tfrac{\pi'/(1-\pi')}{\pi/(1-\pi)}$.
 :::
 

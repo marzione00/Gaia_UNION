@@ -1,5 +1,4 @@
 {
- "Strade: due fenditure, un arrivo alla volta": "Paths: two slits, one arrival at a time",
  "Arrivi sullo schermo": "Arrivals on the screen",
  "distanza fra le fenditure": "distance between the slits",
  "{0} nm": "{0} nm",
@@ -25,5 +24,6 @@
  "Si sa qualcosa della strada, e le frange sbiadiscono.": "Something is known about the path, and the fringes fade.",
  "Le frange cominciano a intravedersi.": "The fringes begin to show.",
  "Frange nitide: dove le due strade si annullano non arriva quasi nessuno.": "Sharp fringes: where the two paths cancel out hardly any electron arrives.",
- "!arrivi": "arrivals"
+ "!arrivi": "arrivals",
+ "Doppia fenditura: arrivi e frange": "Double slit: arrivals and fringes"
 }

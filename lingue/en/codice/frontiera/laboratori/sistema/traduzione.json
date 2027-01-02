@@ -1,5 +1,4 @@
 {
- "Dove porta un indirizzo": "Where an address leads",
  "bit {0} tinta-{1}": null,
  "{0}, i primi {1} bit": "{0}, the first {1} bits",
  "posto nella pagina": "place in the page",
@@ -22,5 +21,6 @@
  "assente": null,
  "!pagina": "page",
  "!quadro": "frame",
- "!altri": "others"
+ "!altri": "others",
+ "Traduzione degli indirizzi virtuali": "Translation of virtual addresses"
 }

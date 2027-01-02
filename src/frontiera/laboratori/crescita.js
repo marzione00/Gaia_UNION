@@ -1,4 +1,4 @@
-/** Laboratorio «Costi» (3.10.0): curve di crescita, livelli di una ricorrenza, una lista che si allunga. */
+/** Laboratorio «Costo degli algoritmi» (3.10.0): curve di crescita, livelli di una ricorrenza, una lista che si allunga. */
 import * as curve from './crescita/curve.js';
 import * as lista from './crescita/lista.js';
 import * as livelli from './crescita/livelli.js';

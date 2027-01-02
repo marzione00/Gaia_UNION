@@ -56,7 +56,7 @@ Il centro della striscia sta in $-0{,}6\,x$: con $x=1{,}5$ il consumo previsto �
 $E(Y\mid X=x)=\sum_y y\,p(y\mid x)$, oppure $\int y\,f(y\mid x)\,dy$. Al variare di $x$ è una funzione; valutata in $X$ è una nuova variabile aleatoria, $E(Y\mid X)$.
 @ $E(Y\mid X=x)=\sum_y y\,p(y\mid x)$, or $\int y\,f(y\mid x)\,dy$. As $x$ varies it is a function; evaluated at $X$ it is a new random variable, $E(Y\mid X)$.
 :::
-::: legge Media e varianza a tappe ¦ Mean and variance in stages
+::: legge Media e varianza totali ¦ Total expectation and variance
 $E(Y)=E\big(E(Y\mid X)\big)$ e $\operatorname{Var}(Y)=E\big(\operatorname{Var}(Y\mid X)\big)+\operatorname{Var}\big(E(Y\mid X)\big)$.
 @ $E(Y)=E\big(E(Y\mid X)\big)$ and $\operatorname{Var}(Y)=E\big(\operatorname{Var}(Y\mid X)\big)+\operatorname{Var}\big(E(Y\mid X)\big)$.
 :::
@@ -73,7 +73,7 @@ $$\operatorname{Var}(S)=\parte{d}{E(N)\,\sigma^2}+\parte{f}{\operatorname{Var}(N
 :::
 Le due formule valgono per ogni coppia, discreta o continua, legata in qualunque modo. Il guadagno pratico sta nella scelta della variabile da fissare: si prende quella che, una volta nota, rende ordinario il resto del problema. Nel negozio è il numero dei clienti, in una coda è il numero di persone davanti, in un gioco è l'esito della prima mossa.
 @ The two formulas hold for any pair, discrete or continuous, linked in any way. The practical gain lies in the choice of the variable to fix: we take the one which, once known, makes the rest of the problem ordinary. In the shop it is the number of customers, in a queue the number of people ahead, in a game the outcome of the first move.
-::: legge La retta che prevede meglio ¦ The line that predicts best
+::: legge Retta di minimo errore quadratico medio ¦ Line of minimum mean squared error
 Fra tutte le rette, quella che rende minimo l'errore quadratico medio $E\big((Y-a-bX)^2\big)$ è $\hat Y=E(Y)+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(X-E(X))$, con errore $\sigma_Y^2(1-\rho^2)$. Se la coppia è normale, è anche la migliore fra tutte le funzioni.
 @ Among all lines, the one that minimises the mean squared error $E\big((Y-a-bX)^2\big)$ is $\hat Y=E(Y)+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(X-E(X))$, with error $\sigma_Y^2(1-\rho^2)$. If the pair is normal, it is also the best among all functions.
 :::

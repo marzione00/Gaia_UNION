@@ -1,4 +1,4 @@
-/** Laboratorio «Esecuzioni» (3.17.0): dal programma ai conteggi. Un programma che costruisce un circuito, lo stesso circuito in
+/** Laboratorio «Programmazione quantistica» (3.17.0): dal programma ai conteggi. Un programma che costruisce un circuito, lo stesso circuito in
  * tre linguaggi, quante esecuzioni servono, un esperimento con guasti e barre d'errore. */
 import * as esperimento from './esecuzioni/esperimento.js';
 import * as frequenze from './esecuzioni/frequenze.js';

@@ -67,13 +67,13 @@ $$P(y)=\biggl(\frac{\sin\pi\delta}{N\sin(\pi\delta/N)}\biggr)^2,\qquad\parte{f}{
 
 Se la fase è un valore leggibile, $\delta$ è zero per quella lettura e un numero intero per tutte le altre: la prima esce con certezza, come nella [lezione precedente](unit:stima-di-fase-2).
 
-::: legge Quanto spesso la lettura è buona
+::: legge Probabilità di una lettura corretta
 Il valore leggibile più vicino a $\varphi$ esce con probabilità almeno $\tfrac4{\pi^2}\approx40{,}5\%$. Uno dei due che racchiudono $\varphi$ esce con probabilità almeno $\tfrac8{\pi^2}\approx81\%$.
 :::
 
 **Qualche qubit in più.** Vogliamo $m$ cifre binarie, cioè un errore minore di $\tfrac1{2^m}$. Con $t=m+e$ controlli ogni posto è largo $\tfrac1{2^t}$, e si può sbagliare di $2^e$ posti restando entro l'errore voluto. Le code scendono abbastanza in fretta perché bastino pochi $e$.
 
-::: legge Cifre sicure
+::: legge Numero di controlli per la precisione voluta
 Per avere $m$ cifre con probabilità di sbagliare al più $\varepsilon$ bastano
 
 $$t=m+\Bigl\lceil\log_2\Bigl(2+\frac1{2\varepsilon}\Bigr)\Bigr\rceil$$

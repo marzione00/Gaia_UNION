@@ -64,7 +64,7 @@ $$\parte{m}{M}\cdot\parte{n}{N}\qquad\longrightarrow\qquad\parte{m}{M}+\parte{n}
 [n] $N$ : le **macchine**, ciascuna con una metà di dietro
 :::
 
-::: legge Che cosa vede ogni fase
+::: legge Errori rilevati da ciascuna fase
 | fase | guarda | si accorge di |
 |---|---|---|
 | lessicale | caratteri | segni estranei, testi lasciati aperti |

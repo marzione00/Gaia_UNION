@@ -52,7 +52,7 @@ Ogni casella delle parole guarda tre vicine: a sinistra, sopra, in diagonale. Og
 @ Every box of the words looks at three neighbours: on the left, above, diagonally. Every box of the knapsack looks at two in the row above. The number at the end is the answer, and the path backwards says **which** choices realise it.
 
 # formalismo
-::: metodo Quattro passi ¦ Four steps
+::: metodo Schema della programmazione dinamica ¦ Scheme of dynamic programming
 1. **I sottoproblemi.** Una famiglia di domande con pochi parametri, che comprenda quella iniziale.
 @ 1. **The subproblems.** A family of questions with few parameters, which includes the initial one.
 2. **La ricorrenza.** L'ultima decisione ha poche possibilità; ciascuna porta a un sottoproblema più piccolo.
@@ -77,7 +77,7 @@ $$D(i,j)=\min\begin{cases}\parte{t}{D(i-1,j)+1}\\\parte{m}{D(i,j-1)+1}\\\parte{c
 :::
 $D(i,j)$ è la distanza fra le prime $i$ lettere di $x$ e le prime $j$ di $y$. Ai bordi, $D(i,0)=i$ e $D(0,j)=j$. Per parole di $m$ e $n$ lettere le caselle sono $(m+1)(n+1)$: con dieci lettere, $121$ al posto di otto milioni di strade.
 @ $D(i,j)$ is the distance between the first $i$ letters of $x$ and the first $j$ of $y$. At the borders, $D(i,0)=i$ and $D(0,j)=j$. For words of $m$ and $n$ letters the boxes are $(m+1)(n+1)$: with ten letters, $121$ in place of eight million roads.
-::: definizione Zaino ¦ Knapsack
+::: definizione Problema dello zaino ¦ Knapsack problem
 Con oggetti di peso $p_i$ e valore $v_i$ e capienza $C$, sia $V(i,c)$ il miglior valore usando i primi $i$ oggetti e al più $c$ chili. L'oggetto $i$ si lascia o si prende:
 @ With objects of weight $p_i$ and value $v_i$ and capacity $C$, let $V(i,c)$ be the best value using the first $i$ objects and at most $c$ kilos. Object $i$ is left or taken:
 $$V(i,c)=\max\bigl\{V(i-1,c),\;V(i-1,c-p_i)+v_i\bigr\},$$

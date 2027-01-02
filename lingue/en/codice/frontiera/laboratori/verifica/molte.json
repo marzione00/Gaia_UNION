@@ -1,5 +1,4 @@
 {
- "Verifica: cento prove insieme": "Testing: a hundred tests together",
  "p sotto 0,05": "p below 0.05",
  "di Bonferroni": "Bonferroni’s",
  "di Holm": "Holm’s",
@@ -24,5 +23,6 @@
  "sfuggita": null,
  "ignota": null,
  "nessuno": "none",
- "!dichiarati": "declared"
+ "!dichiarati": "declared",
+ "Confronti multipli: cento ipotesi": "Multiple comparisons: one hundred hypotheses"
 }

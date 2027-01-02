@@ -53,7 +53,7 @@ Un lato intero, per esempio $1,3,2$, lascia tutto spento: ogni zona ne contiene 
 
 **Quando due domande vanno d'accordo.** $X$ e $Z$ sullo stesso qubit anticommutano: scambiarle costa un segno meno. Un prodotto di $X$ e un prodotto di $Z$ ne accumulano uno per ogni qubit in comune.
 
-::: legge La regola dei pari
+::: legge Criterio di commutazione
 Un prodotto di $X$ sull'insieme $A$ e un prodotto di $Z$ sull'insieme $B$ commutano se e solo se $A$ e $B$ hanno in comune un numero **pari** di qubit.
 :::
 
@@ -83,7 +83,7 @@ I codici di Shor e di Steane hanno distanza tre. Si scrive $[[n,k,d]]$: $[[9,1,3
 
 **Calcolare restando protetti.** Applicare $H$ a tutti e sette i qubit scambia ogni domanda di $Z$ con la gemella di $X$: l'elenco resta lo stesso, e sul dato avviene una $H$. Un CNOT fra due blocchi si fa accoppiando i qubit con lo stesso numero, sette CNOT in parallelo.
 
-::: legge Porte una per una
+::: legge Porte trasversali
 Una porta **trasversale** agisce separatamente su ogni posto. Se una delle sue parti si guasta, in ogni blocco si rovina al più un qubit, e la correzione successiva lo ripara.
 :::
 
@@ -95,7 +95,7 @@ Il triangolo di sette qubit è il più piccolo di una famiglia, i **codici a col
 
 ## Le dimostrazioni {#dimostrazione}
 
-**La regola dei pari.** Per portare il prodotto di $Z$ davanti a quello di $X$ si scambiano $X$ e $Z$ su ogni qubit comune, e ogni scambio dà $-1$. Con un numero pari di scambi il segno è $+1$. $\square$
+**Criterio di commutazione.** Per portare il prodotto di $Z$ davanti a quello di $X$ si scambiano $X$ e $Z$ su ogni qubit comune, e ogni scambio dà $-1$. Con un numero pari di scambi il segno è $+1$. $\square$
 
 **La distanza è tre.** Una $X$ sull'insieme $A$ sfugge alle domande se la somma binaria dei numeri in $A$ è zero. Un numero solo è diverso da zero; due numeri diversi hanno somma diversa da zero; tre possono farcela, come $1,2,3$. Gli insiemi con somma zero e quattro elementi sono prodotti delle carte, che lo stato non sente; quelli con tre scambiano il dato. $\square$
 

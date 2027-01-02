@@ -7,7 +7,7 @@ import { aDieci } from '../periodo/misure.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Macchine: un atomo artificiale';
+export const titolo = 'Transmon: livelli di energia e impulsi';
 export const predefiniti = { rapporto: 50, durata: 12 };
 /** L'energia di carica, in gigahertz: resta ferma, e il rapporto cambia la giunzione. */
 export const CARICA = 0.25;

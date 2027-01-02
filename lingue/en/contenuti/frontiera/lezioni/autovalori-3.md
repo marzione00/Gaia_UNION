@@ -85,7 +85,7 @@ The three matrices are built in a precise way.
 - The **diagonal of $D$** contains the eigenvalues, in the same order: the first eigenvalue is that of the first column of $P$, and so on.
 - The matrix $P^{-1}$ is the inverse of $P$, and is computed after choosing $P$.
 
-::: metodo Diagonalising an $n\times n$ matrix
+::: metodo Diagonalisation of an $n\times n$ matrix
 1. Write the characteristic polynomial and find the eigenvalues with their algebraic multiplicities.
 2. For each eigenvalue solve $(A-\lambda I)\vect{v}=\vect{0}$ and choose a basis of the eigenspace.
 3. Count the eigenvectors found. If they are fewer than $n$ the matrix has no basis of eigenvectors and the procedure stops.
@@ -101,7 +101,7 @@ The power of a diagonalisable matrix has been reduced to the power of a few numb
 
 ## The proof {#dimostrazione}
 
-::: legge When a matrix can be diagonalised
+::: legge Criterion for diagonalisability
 An $n\times n$ matrix $A$ is diagonalisable if and only if it has $n$ linearly independent eigenvectors.
 :::
 

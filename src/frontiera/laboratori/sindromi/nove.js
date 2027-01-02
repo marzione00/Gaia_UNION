@@ -4,7 +4,7 @@ import { correggiNove } from '../../quantistica.js';
 import { scelta, sv } from '../comune.js';
 import { lettera, luce, qubit, vicinoAlDito } from './posti.js';
 
-export const titolo = 'Sindromi: nove qubit contro ogni errore';
+export const titolo = 'Codice di Shor a nove qubit';
 export const predefiniti = { x: [], z: [], tipo: 'X' };
 /** Tre file di tre qubit, dal numero 8 allo 0. */
 const POSTI = Array.from({ length: 9 }, (_, i) => {

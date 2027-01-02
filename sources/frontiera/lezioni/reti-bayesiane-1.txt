@@ -79,9 +79,9 @@ Per il giardino: nuvole $N$, irrigatore $I$, pioggia $P$, erba bagnata $E$, stra
 @ | $S$, road | $P$ | dry $0.05$; rain $0.92$ |
 **Quanto si risparmia.** Sono $11$ numeri al posto di $31$. Con $n$ variabili a due valori e al massimo $k$ genitori bastano $n\,2^k$ numeri invece di $2^n-1$: con quaranta variabili e tre genitori, $320$ invece di un milione di milioni.
 @ **How much is saved.** They are $11$ numbers instead of $31$. With $n$ two-valued variables and at most $k$ parents $n\,2^k$ numbers are enough instead of $2^n-1$: with forty variables and three parents, $320$ instead of a million million.
-::: legge Che cosa promettono le frecce ¦ What the arrows promise
-Dati i suoi genitori, ogni variabile è indipendente da tutte quelle che non discendono da lei.
-@ Given its parents, every variable is independent of all those that do not descend from it.
+::: legge Proprietà di Markov locale ¦ Local Markov property
+Dati i suoi genitori, ogni variabile è indipendente da tutte quelle che non discendono da lei. È la **proprietà di Markov locale**.
+@ Given its parents, every variable is independent of all those that do not descend from it. This is the **local Markov property**.
 :::
 Sono le frecce **assenti** a contenere l'informazione. Fra nuvole e strada manca la freccia, perché sapendo se ha piovuto il cielo tace sulla strada.
 @ It is the **absent** arrows that contain the information. Between clouds and road the arrow is missing, because knowing whether it rained the sky is silent about the road.

@@ -1,5 +1,4 @@
 {
- "Sindromi: tre qubit per uno": "Syndromes: three qubits for one",
  "probabilità che un qubit si rovesci": "probability that a qubit flips",
  "le due risposte": "the two answers",
  "X sul qubit {0}": "X on qubit {0}",
@@ -21,5 +20,6 @@
  "tacca sinistra": null,
  "spezzata cinque": null,
  "spezzata uno": null,
- "tacca sinistra nome-uno": null
+ "tacca sinistra nome-uno": null,
+ "Codice a tre qubit: sindrome e rimedio": "Three-qubit code: syndrome and remedy"
 }

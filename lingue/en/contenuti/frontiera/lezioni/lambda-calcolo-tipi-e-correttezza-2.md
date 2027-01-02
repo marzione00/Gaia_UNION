@@ -47,7 +47,7 @@ Change "what is reduced" in the first two cases and count the steps. In the seco
 
 In $\lambda x.\,t$ the $x$ is **bound**: it belongs to that function. A variable that belongs to no $\lambda$ containing it is **free**.
 
-::: definizione Same term, other names
+::: definizione Equivalence under renaming
 Changing the name of a bound variable, in all its occurrences and with a new name, gives the **same** term: $\lambda x.\,x=\lambda y.\,y$.
 :::
 
@@ -73,15 +73,15 @@ On the right is the same term written **without names**: every variable says how
 A term is in **normal form** if no reduction is possible. It is the "result" of the computation.
 :::
 
-::: legge The order and the result
+::: legge Uniqueness of the normal form and strategy
 - If from a term we reach two normal forms, they are the same term.
 - If a normal form exists, it is found by always reducing the **outermost and leftmost** function.
 :::
 
 The order therefore changes the **time**, and sometimes decides whether we arrive. The result, when there is one, is unique.
 
-::: legge A term that calls itself
-Let $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. For every $F$, the terms $Y\,F$ and $F\,(Y\,F)$ reduce to a common term.
+::: legge Fixed-point combinator
+Let $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. For every $F$, the terms $Y\,F$ and $F\,(Y\,F)$ reduce to a common term. A term such as $Y$ is called a **fixed-point combinator**.
 :::
 
 It is recursion, without giving the function a name. $F$ is a "step" that receives itself already finished, for example $F=\lambda g\,n.\;\text{if }n=0\text{ then }1\text{ else }n\cdot g(n-1)$, and $Y\,F$ is the factorial.

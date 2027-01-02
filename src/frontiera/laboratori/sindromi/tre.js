@@ -6,7 +6,7 @@ import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 import { luce, qubit, vicinoAlDito } from './posti.js';
 
-export const titolo = 'Sindromi: tre qubit per uno';
+export const titolo = 'Codice a tre qubit: sindrome e rimedio';
 export const predefiniti = { errori: [0, 0, 0], p: 0.1 };
 /** I qubit 2, 1, 0 da sinistra. */
 const POSTI = [2, 1, 0].map((_, k) => [70 + 80 * k, 62]).reverse(),

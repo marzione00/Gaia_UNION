@@ -49,7 +49,7 @@ Draw the jobs as nodes, with an arrow from each to those that wait for it: it is
 The **work** $T_1$ is the sum of all the durations, the time with a single hand. The **critical path** $T_\infty$ is the longest chain, the time with infinite hands. With $p$ hands the time is $T_p$, and the **speed-up** is $T_1/T_p$.
 :::
 
-::: legge Between two limits
+::: legge Bounds on the execution time
 If no hand stands idle when there is a job ready,
 
 $$\max\!\left(\frac{T_1}{p},\,T_\infty\right)\;\le\;T_p\;\le\;\frac{T_1}{p}+T_\infty .$$

@@ -53,7 +53,7 @@ The ions hold fifteen layers. The circuits, all used together, start already bel
 
 ## The formalism {#formalismo}
 
-::: legge The count of errors
+::: legge Probability of a correct run
 If the operations fail independently with probabilities $\varepsilon_1,\varepsilon_2,\dots$ all small, the share of runs without faults is
 
 $$P=\prod_k(1-\varepsilon_k)\approx e^{-(\varepsilon_1+\varepsilon_2+\cdots)}.$$
@@ -73,7 +73,7 @@ $$P(m)=\tfrac12+\parte{l}{A}\,(1-2r)^m,\qquad\parte{a}{r=0.0008},\quad\parte{b}{
 [l] $A$ : preparation and reading shift the start, and leave the rhythm of the descent intact
 :::
 
-::: legge Random gates, a single number
+::: legge Randomised benchmarking
 Whatever [shape](unit:matrici-densita-e-canali-3) the noise has, the average over gates drawn at random makes it equal in all directions. The return to $\ket0$ falls as $(1-2r)^m$, where $r$ is the average error per gate, one minus the average fidelity.
 :::
 
@@ -89,7 +89,7 @@ Whatever [shape](unit:matrici-densita-e-canali-3) the noise has, the average ove
 
 The table will age quickly. The way of reading it stays: width, error, connections, and the times, which are missing here.
 
-::: metodo Six questions for an announcement
+::: metodo Criteria for reading an announcement
 1. Is the error an **average** or the value of the best pair?
 2. Is it measured with one gate at a time or with all together?
 3. How much do preparation and reading err?
@@ -292,6 +292,6 @@ On a circuit the expected errors are $0.3$ for single gates, $1.3$ for pairs, $0
 
 **Before this lesson**: [Trapped ions and neutral atoms](unit:piattaforme-fisiche-3); [A Bell experiment with faults and uncertainties](unit:programmazione-in-qiskit-e-q-4).
 
-**After this lesson**: [The repetition code](unit:correzione-degli-errori-1).
+**After this lesson**: [The repetition code](unit:correzione-degli-errori-1); [Analogue and digital simulators](unit:simulazione-quantistica-4); [Error mitigation and limits](unit:metodi-variazionali-vqe-e-qaoa-4).
 
 **Further reading**: E. Magesan, J. M. Gambetta, J. Emerson, “Scalable and robust randomized benchmarking of quantum processes”, 2011; A. W. Cross and others, “Validating quantum computers using randomized model circuits”, 2019; Google Quantum AI, *Willow Spec Sheet*, 2024; A. Ransford and others, “A 98-qubit trapped-ion quantum computer with all-to-all connectivity”, 2026.

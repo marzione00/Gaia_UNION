@@ -551,3 +551,19 @@ Convenzioni comuni: in italiano la virgola decimale (`$1{,}5$`), in inglese il p
 | distanza, soglia | distance, threshold |
 | superficie, fila, bordo, decodificatore | surface, chain, edge, decoder |
 | porta trasversale | transversal gate |
+| hamiltoniana, stato fondamentale, salto | Hamiltonian, ground state, gap |
+| stringa di Pauli | Pauli string |
+| legame, campo trasversale | bond, transverse field |
+| scala di CNOT, parità | CNOT ladder, parity |
+| simulatore analogico, simulatore digitale | analogue simulator, digital simulator |
+| rete di tensori | tensor network |
+| principio variazionale, stato di prova | variational principle, trial state |
+| precisione chimica | chemical precision |
+| regola dello spostamento del parametro | parameter-shift rule |
+| altopiano sterile | barren plateau |
+| taglio massimo, operatore di costo, mescolamento | maximum cut, cost operator, mixing |
+| mitigazione degli errori, estrapolazione a rumore zero | error mitigation, zero-noise extrapolation |
+| codifica dei dati, scala | data encoding, scale |
+| kernel quantistico, somiglianza | quantum kernel, similarity |
+| ricarica dei dati | data re-uploading |
+| concentrazione esponenziale | exponential concentration |

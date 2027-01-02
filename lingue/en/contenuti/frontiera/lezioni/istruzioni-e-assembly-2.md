@@ -76,7 +76,7 @@ How many bytes are read is told by the register: `rax` asks for $8$, `eax` $4$, 
 
 The `l` stands for *less*, the `b` for *below*. How $a<b$ is derived from the flags is proved by the last exercise of [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2): signed $SF\neq OF$, unsigned $CF=1$.
 
-::: legge Choices and loops with jumps
+::: legge Translation of choices and loops
 - A **choice** jumps over the lines to be avoided: comparison, jump with the **opposite** condition, lines of the true case, exit label.
 - A **loop** is a label, a body, a comparison and a jump backwards. To respect the case of zero repetitions we jump at once to the comparison, placed at the bottom.
 :::

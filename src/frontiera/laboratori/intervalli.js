@@ -1,4 +1,4 @@
-/** Laboratorio «Intervalli» (3.13.0): cento reti lanciate sullo stesso numero, la copertura di tre metodi per una quota, il
+/** Laboratorio «Intervalli di confidenza» (3.13.0): cento reti lanciate sullo stesso numero, la copertura di tre metodi per una quota, il
  * ricampionamento, più studi messi insieme. */
 import * as quote from './intervalli/quote.js';
 import * as reti from './intervalli/reti.js';

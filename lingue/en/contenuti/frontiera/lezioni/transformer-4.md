@@ -83,7 +83,7 @@ It is the usual scissors between remembering and predicting. Counting a context 
 
 **How an assistant is born.** The first training, on the next token of enormous texts, gives a model that **continues**: in front of a question it may answer with more questions, as in a questionnaire. Then it is trained on examples of dialogues written by people. Finally pairs of answers are compared, and it is pushed towards the preferred ones: the third phase uses reinforcement learning.
 
-::: legge Probable and true
+::: legge Plausibility and truth
 A model trained to predict the next token learns what **sounds** plausible. Where the texts agree, plausible and true often coincide. On a rare detail, a date or a quotation, the model may compose a well-formed and false answer, in the same tone as a true one.
 :::
 

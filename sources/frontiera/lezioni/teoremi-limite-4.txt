@@ -69,7 +69,7 @@ $$\hat\pi=\parte{q}{4}\cdot\frac{\parte{d}{\text{⟦dentro¦inside⟧}}}{\parte{
 [q] $4$ : il quarto di cerchio ha area $\tfrac\pi4$
 @ the quarter circle has area $\tfrac\pi4$
 :::
-::: legge Ridurre la varianza ¦ Reducing the variance
+::: legge Riduzione della varianza ¦ Variance reduction
 Se due variabili hanno lo stesso valore atteso $I$, conviene quella di varianza minore: per lo stesso errore il numero di estrazioni è proporzionale alla varianza.
 @ If two variables have the same expected value $I$, the one with the smaller variance is better: for the same error the number of draws is proportional to the variance.
 :::

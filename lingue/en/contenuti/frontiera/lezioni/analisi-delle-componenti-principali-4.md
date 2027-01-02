@@ -49,7 +49,7 @@ Increase the number of neighbours one step at a time and look for the thread tha
 
 **From distances to positions.** Often we know only the distances: between cities, between genetic profiles, between opinions. The positions can be rebuilt, up to moving, turning or reflecting everything.
 
-::: legge From distances to dot products
+::: legge Distances and dot products
 Let $d_{ij}$ be the distance between points $i$ and $j$, and let the points be centred. Then
 
 $$b_{ij}=x_i\cdot x_j=-\tfrac12\Big(d_{ij}^2-\overline{d_{i\cdot}^2}-\overline{d_{\cdot j}^2}+\overline{d_{\cdot\cdot}^2}\Big),$$

@@ -1,5 +1,4 @@
 {
- "Fase: letture attorno al valore vero": "Phase: readings around the true value",
  "fase, in giri": "phase, in turns",
  "qubit di controllo": "control qubits",
  "lettura più probabile": "most likely reading",
@@ -17,5 +16,6 @@
  "uno": null,
  "zero": null,
  "destra": null,
- "sinistra": null
+ "sinistra": null,
+ "Distribuzione delle letture attorno alla fase": "Distribution of the readings around the phase"
 }

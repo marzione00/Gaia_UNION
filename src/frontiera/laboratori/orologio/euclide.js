@@ -4,7 +4,7 @@ import { euclide } from '../../discreta.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Riempire un rettangolo di quadrati';
+export const titolo = 'Algoritmo di Euclide: costruzione geometrica';
 export const predefiniti = { a: 30, b: 21 };
 
 export function apri(q) {

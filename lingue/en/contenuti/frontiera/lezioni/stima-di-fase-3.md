@@ -67,13 +67,13 @@ $$P(y)=\biggl(\frac{\sin\pi\delta}{N\sin(\pi\delta/N)}\biggr)^2,\qquad\parte{f}{
 
 If the phase is a readable value, $\delta$ is zero for that reading and an integer for all the others: the first comes out with certainty, as in the [previous lesson](unit:stima-di-fase-2).
 
-::: legge How often the reading is good
+::: legge Probability of a correct reading
 The readable value nearest to $\varphi$ comes out with probability at least $\tfrac4{\pi^2}\approx40.5\%$. One of the two that enclose $\varphi$ comes out with probability at least $\tfrac8{\pi^2}\approx81\%$.
 :::
 
 **A few extra qubits.** We want $m$ binary digits, that is an error smaller than $\tfrac1{2^m}$. With $t=m+e$ controls each place is $\tfrac1{2^t}$ wide, and one can be wrong by $2^e$ places while staying within the desired error. The tails fall fast enough for a few $e$ to suffice.
 
-::: legge Safe digits
+::: legge Number of controls for the wanted precision
 To have $m$ digits with probability of error at most $\varepsilon$ it is enough to have
 
 $$t=m+\Bigl\lceil\log_2\Bigl(2+\frac1{2\varepsilon}\Bigr)\Bigr\rceil$$

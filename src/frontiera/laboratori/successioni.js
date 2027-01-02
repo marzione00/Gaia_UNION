@@ -1,4 +1,4 @@
-/** Laboratorio «Successioni e somme» (3.7.0): i termini uno per uno, la fascia larga ε attorno al limite proposto e il primo
+/** Laboratorio «Successioni e serie» (3.7.0): i termini uno per uno, la fascia larga ε attorno al limite proposto e il primo
  * indice da cui nessun termine ne esce più. La stessa vista mostra le somme parziali di una serie. */
 import { inTeX, leggi, soglia, termini } from '../analisi.js';
 import { numero, numeroTeX } from '../calcolo.js';
@@ -37,7 +37,9 @@ export function crea(radice, configurazione = {}) {
     const conf = { ...PREDEFINITI, ...configurazione },
         L = cornice(
             radice,
-            conf.vista === 'somme' ? 'Serie: le somme parziali' : 'Successioni: la fascia e l’indice N',
+            conf.vista === 'somme'
+                ? 'Serie numeriche: somme parziali'
+                : 'Limite di una successione: verifica della definizione',
             'lab-successioni'
         ),
         disegno = sv('svg', { viewBox: `0 0 ${LARGO} 316`, class: 'lab-piano lab-legge', role: 'img' }),

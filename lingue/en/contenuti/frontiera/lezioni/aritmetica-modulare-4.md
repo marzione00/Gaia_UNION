@@ -49,7 +49,7 @@ The weight must be invertible: modulo $10$ the good ones are $1,3,7,9$, modulo $
 
 ## The formalism {#formalismo}
 
-::: legge What a check code sees
+::: legge Errors detected by a check code
 Let $\sum w_ix_i\equiv c\pmod n$. An error $x_i\to x_i'$ is always seen if $w_i(x_i-x_i')\not\equiv0$ for every pair of different digits. A swap of $x_i$ and $x_j$ is seen if $(w_i-w_j)(x_i-x_j)\not\equiv0$.
 :::
 
@@ -63,7 +63,7 @@ The old ISBN paid for its strength with an oddity: the remainder could be $10$, 
 
 **Public keys.** In 1977 Ron Rivest, Adi Shamir and Leonard Adleman found a way of encrypting in which the key for locking is different from the one for unlocking, and the first can be published.
 
-::: legge The RSA system
+::: legge RSA cryptosystem
 Choose two primes $p,q$ and set $n=pq$, $\varphi=(p-1)(q-1)$. Choose $e$ coprime to $\varphi$, and calculate $d\equiv e^{-1}\pmod\varphi$. The pair $(n,e)$ is public, $d$ is secret. For $0\le m<n$: encrypt with $c\equiv m^e$, decrypt with $m\equiv c^d\pmod n$.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Accesso per accesso": "Access by access",
  "una via": "one way",
  "tutta insieme": "fully associative",
  "{0} vie": "{0} ways",
@@ -25,5 +24,6 @@
  "vuoto": null,
  "!etichetta": "tag",
  "!insieme": "set",
- "!byte": "offset"
+ "!byte": "offset",
+ "Memoria cache: sequenza di accessi": "Cache memory: sequence of accesses"
 }

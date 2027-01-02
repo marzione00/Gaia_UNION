@@ -1,5 +1,4 @@
 {
- "Trasformata: sommare con le fasi": "Transform: adding with phases",
  "numero x nel registro": "number x in the register",
  "numero b da aggiungere": "number b to add",
  "x trasformato": "x transformed",
@@ -12,5 +11,6 @@
  "La somma supera {0}: le lancette ricominciano da capo, e si legge il resto, {1}.": "The sum exceeds {0}: the hands start again from the beginning, and the remainder, {1}, is read.",
  "riporti": "carries",
  "tacca sinistra": null,
- "!nessuno": "none"
+ "!nessuno": "none",
+ "Addizionatore di Draper: somma con le fasi": "Draper’s adder: addition with phases"
 }

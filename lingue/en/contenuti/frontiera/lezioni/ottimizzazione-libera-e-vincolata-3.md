@@ -76,7 +76,7 @@ The procedure is short.
 3. Solve together with the constraint. Add the points with $\nabla g=\mathbf0$ and any end points of the curve.
 4. Compare the values of $f$. If the set $g=0$ is closed and bounded, Weierstrass guarantees that the largest is the maximum.
 
-::: legge The price of a constraint
+::: legge Interpretation of the multiplier
 If the constraint is $g(x,y)=c$ and $V(c)$ is the optimal value, then $V'(c)=\lambda$: relaxing the constraint by one unit improves the result by about $\lambda$.
 :::
 

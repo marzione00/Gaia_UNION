@@ -49,7 +49,7 @@ With the angles $0°$ and $90°$ for Ada, $45°$ and $-45°$ for Bruno, every qu
 
 ## The formalism {#formalismo}
 
-::: legge The limit of agreements
+::: legge Classical bound
 If the answers depend only on one's own question and on what was decided beforehand, the share of wins is at most $\tfrac34$.
 :::
 
@@ -77,7 +77,7 @@ $$S=E(a_0,b_0)+E(a_0,b_1)+E(a_1,b_0)-E(a_1,b_1)=8P-4.$$
 
 The third row is forbidden by both theories, and nobody can say in a single sentence why nature stops at $2\sqrt2$.
 
-**Three lights, no statistics.** With three qubits the contradiction becomes total. The idea is due to Daniel Greenberger, Michael Horne and Anton Zeilinger, $1989$; the version with lights is Mermin's. Three distant instruments, each with a switch on $1$ or on $2$ and a light, red or green. The source sends to each one qubit of the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$. Switch $1$ measures $X$, switch $2$ measures $Y$; red is the answer $-1$. Two rules are **always** observed.
+**Three lights, no statistics.** With three qubits the contradiction becomes total. The idea is due to Daniel Greenberger, Michael Horne and Anton Zeilinger, $1989$; the version with lights is Mermin's. Three distant instruments, each with a switch on $1$ or on $2$ and a light, red or green. The source sends to each one qubit of the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$, called **GHZ** after the initials of the three. Switch $1$ measures $X$, switch $2$ measures $Y$; red is the answer $-1$. Two rules are **always** observed.
 
 - With one switch on $1$ and two on $2$ the number of red lights is **odd**.
 - With all three on $1$ the number of red lights is **even**.

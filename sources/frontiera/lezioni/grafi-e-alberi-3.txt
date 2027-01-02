@@ -83,7 +83,7 @@ $$|\,d(v)-d(w)\,|\le1\;\text{ ⟦per ogni arco¦for every edge⟧ }vw\qquad\part
 [x] $vw$ : gli altri archi, che restano dentro uno strato o uniscono due strati consecutivi
 @ the other edges, which stay inside a layer or join two consecutive layers
 :::
-::: legge Che cosa garantisce una visita ¦ What a visit guarantees
+::: legge Correttezza delle visite ¦ Correctness of traversals
 - Le due visite toccano tutti e soli i nodi raggiungibili da $s$, con un lavoro proporzionale a $n+m$.
 @ - Both visits touch all and only the nodes reachable from $s$, with work proportional to $n+m$.
 - Nella visita in ampiezza $d(v)$ è la distanza di $v$ da $s$, e risalendo i «da chi sono arrivato» si legge un cammino più corto.
@@ -95,7 +95,7 @@ $$|\,d(v)-d(w)\,|\le1\;\text{ ⟦per ogni arco¦for every edge⟧ }vw\qquad\part
 Una **colorazione** assegna un colore a ogni nodo in modo che due nodi vicini abbiano colori diversi. Il minor numero di colori possibile è il **numero cromatico** $\chi(G)$.
 @ A **colouring** assigns a colour to every node so that two adjacent nodes have different colours. The smallest possible number of colours is the **chromatic number** $\chi(G)$.
 :::
-::: legge Due garanzie ¦ Two guarantees
+::: legge Alberi di copertura e colorazione golosa ¦ Spanning trees and greedy colouring
 - L'algoritmo di Kruskal trova un albero di copertura di costo minimo.
 @ - Kruskal's algorithm finds a spanning tree of minimum cost.
 - Colorando i nodi in un ordine qualsiasi, ognuno con il primo colore libero, bastano $\Delta+1$ colori, dove $\Delta$ è il grado massimo.

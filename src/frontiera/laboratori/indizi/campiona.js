@@ -6,7 +6,7 @@ import { Piano } from '../piano.js';
 import { altezze, pallino, percento } from '../punti.js';
 import { RETI } from './reti.js';
 
-export const titolo = 'Indizi e credenze: rispondere estraendo';
+export const titolo = 'Metodi di campionamento a confronto';
 export const predefiniti = { rete: 'allarme', chiede: 'L', noti: { V: 1, C: 1 }, estrazioni: 300, massimo: 30000 };
 const MODI = [
     ['scarta', 'scartare', 'cinque'],

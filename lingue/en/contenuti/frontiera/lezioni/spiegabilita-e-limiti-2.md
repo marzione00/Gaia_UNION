@@ -67,7 +67,7 @@ The **Shapley value** is the mean of the steps over all the orders. Collecting t
 
 $$\phi_j=\sum_{S\not\ni j}\frac{|S|!\,(n-|S|-1)!}{n!}\,\big(v(S\cup\{j\})-v(S)\big).$$
 
-::: legge The only division with these rules
+::: legge Uniqueness of the Shapley values
 There is only one way of dividing $v(\text{all})-v(\varnothing)$ that respects four requirements together: the sum adds up; those who contribute equally receive the same; whoever never adds anything receives zero; adding two games adds the credits.
 :::
 

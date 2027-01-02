@@ -49,7 +49,7 @@ Il terzo è ciò che un compilatore scrive al posto di un ciclo che somma $1+2+\
 
 ## Il formalismo {#formalismo}
 
-::: legge Le trasformazioni più frequenti
+::: legge Trasformazioni del compilatore
 - **Variabili nei registri.** I valori usati spesso restano nei registri, e la memoria si tocca quando serve.
 - **Operazioni più economiche.** $31x$ diventa $32x-x$, uno spostamento e una sottrazione; il resto per $8$ diventa `and` con $7$; la divisione per una costante diventa una moltiplicazione.
 - **Lavoro fuori dal ciclo.** Ciò che dà lo stesso valore a ogni giro si calcola una volta, prima.

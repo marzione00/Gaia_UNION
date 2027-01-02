@@ -51,7 +51,7 @@ Nel secondo esempio di' in anticipo dove finirà ogni riga. Perché la condizion
 @ `and` looks at the second half only if the first is true: with the empty string `int` would fail, and we stop before. The dictionary associates a value with every **key**. Here it counts: `get(p, 0)` gives the count, or zero for a word never seen.
 
 # formalismo
-::: definizione Interpretare e convalidare ¦ Parsing and validating
+::: definizione Interpretazione e convalida ¦ Parsing and validation
 **Interpretare** un testo significa trasformarlo in un dato con una struttura, oppure dichiarare che la struttura manca. **Convalidare** un dato significa controllare che appartenga all'insieme dei valori ammessi. Sia $T$ l'insieme dei testi e $D$ quello dei dati ammessi: la dogana è una funzione
 @ **Parsing** a text means turning it into a datum with a structure, or declaring that the structure is missing. **Validating** a datum means checking that it belongs to the set of admitted values. Let $T$ be the set of texts and $D$ that of the admitted data: the customs post is a function
 $$d:T\to D\cup E$$
@@ -75,7 +75,7 @@ $$T\;\parte{d}{\xrightarrow{\;d\;}}\;\parte{n}{D\xrightarrow{\;f\;}R}\;\parte{u}
 @ **When something goes wrong.** A function that cannot keep its promise has three roads. It can return a special value, such as `None`, and the caller must remember to look at it. It can **raise an exception**: the execution leaves the function, and the one that called it, and so on, until somebody catches it. It can keep silent and return a random number, and this is the road to avoid.
 Si cattura un'eccezione dove si sa **che cosa fare**: una riga illeggibile si annota e si prosegue; un file inesistente si segnala a chi usa il programma. In ogni altro punto conviene lasciarla passare.
 @ An exception is caught where one knows **what to do**: an unreadable line is noted and we go on; a missing file is reported to the user of the program. At every other point it is better to let it pass.
-::: legge Fallire presto ¦ Failing early
+::: legge Segnalazione precoce degli errori ¦ Early reporting of errors
 Se un dato è sbagliato, più vicino al suo ingresso compare l'errore, meno righe bisogna rileggere per spiegarlo. Un errore alla dogana indica la riga del file; lo stesso errore mille istruzioni dopo indica soltanto dove il programma è inciampato.
 @ If a datum is wrong, the closer to its entrance the error appears, the fewer lines must be reread to explain it. An error at the customs post indicates the line of the file; the same error a thousand instructions later indicates only where the program stumbled.
 :::

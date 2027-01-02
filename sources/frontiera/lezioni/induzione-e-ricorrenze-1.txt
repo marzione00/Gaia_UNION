@@ -86,7 +86,7 @@ Una dimostrazione per induzione si scrive sempre con le stesse quattro mosse.
 @ | conclusion | $P(n)$ holds for every $n\ge1$ |
 La stessa tecnica dimostra le somme che si incontrano più spesso. In ognuna il passo consiste nell'aggiungere un addendo ai due membri e nel raccogliere: se la formula è giusta, il raccoglimento riesce sempre.
 @ The same technique proves the sums that are met most often. In each of them the step consists in adding one term to both sides and factoring: if the formula is right, the factoring always succeeds.
-::: legge Tre somme da ricordare ¦ Three sums to remember
+::: legge Somme notevoli ¦ Standard sums
 = $1+2+\dots+n=\dfrac{n(n+1)}2,\qquad 1^2+2^2+\dots+n^2=\dfrac{n(n+1)(2n+1)}6,\qquad 1+2+4+\dots+2^{n}=2^{n+1}-1$
 :::
 Vale anche per disuguaglianze e divisibilità, e lì il passo richiede un po' di attenzione. Per una disuguaglianza $f(n)<g(n)$ basta che $g$ cresca almeno quanto $f$. Per la divisibilità si riscrive il caso $n+1$ in modo da farvi comparire il caso $n$, più qualcosa che si divide da sé.

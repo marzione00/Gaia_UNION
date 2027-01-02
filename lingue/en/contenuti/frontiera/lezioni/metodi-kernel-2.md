@@ -74,7 +74,7 @@ $$f(x)=\sum_i\alpha_iy_i\,K(x_i,x)+b.$$
 
 The Gaussian kernel is $1$ between a point and itself and falls with the distance. The parameter $\gamma$ says how fast: it is the inverse of a squared distance, beyond which two points ignore each other.
 
-::: legge Which likenesses are lawful
+::: legge Characterisation of admissible kernels
 A symmetric function $K$ is a dot product in some space if and only if, for every choice of points, the table $K_{ij}=K(x_i,x_j)$ satisfies $\sum_{i,j}c_ic_jK_{ij}\ge0$ for all numbers $c_i$.
 :::
 

@@ -53,7 +53,7 @@ With the common scale the first two components keep $55\%$ of the variance, and 
 
 When is it worth it? If the units are different, almost always. If they are the same and the differences in variance have a meaning, it is better to leave them.
 
-::: definizione Three rules for stopping
+::: definizione Stopping criteria
 With eigenvalues $\lambda_1\ge\lambda_2\ge\dots$ we keep
 
 1. enough components to reach a fixed share, for example $80\%$;
@@ -84,7 +84,7 @@ $$\parte{l}{\lambda_k}>\parte{c}{\lambda_k^{\text{chance}}}$$
 
 The last two rules say three. The first, with $80\%$, wants five. Which to follow depends on the purpose. For a drawing two are enough; to say how many different things the data tell we use the third; to prepare another model we choose with cross-validation, like every knob.
 
-::: legge Reading an axis
+::: legge Interpretation of a component
 On the common scale the correlation between measurement $j$ and component $k$ is $\sqrt{\lambda_k}\,u_{jk}$. Its square is the share of the variance of that measurement told by that component.
 :::
 

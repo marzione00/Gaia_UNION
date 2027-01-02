@@ -5,7 +5,7 @@ import { sommaConLeFasi } from '../../quantistica.js';
 import { sv } from '../comune.js';
 import { frazioneDiGiro, quadrante } from './quadrante.js';
 
-export const titolo = 'Trasformata: sommare con le fasi';
+export const titolo = 'Addizionatore di Draper: somma con le fasi';
 export const predefiniti = { qubit: 4, x: 5, b: 6 };
 
 export function apri(q) {

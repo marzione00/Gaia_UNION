@@ -77,7 +77,7 @@ To add a known number $b$ to a register of $n$ qubits the $\mathrm{QFT}$, $n$ ga
 
 **Finding a shift.** Two boxes $f$ and $g$ have the same values shifted: $g(x)=f(x+s)$. For certain functions $f$, flat in frequency, the shift appears as a phase on all the frequencies together, and a single question to $g$ reveals it. It is the mechanism of Bernstein and Vazirani with integers in place of strings of bits.
 
-::: legge What stays unreadable
+::: legge Limits of the reading
 A reading after the transform gives a frequency $y$ with probability $|\hat a_y|^2$. The amplitudes $\hat a_y$, their phases and the complete list of frequencies stay in the state. To estimate a single probability with error $\varepsilon$ about $\tfrac1{\varepsilon^2}$ preparations are needed.
 :::
 

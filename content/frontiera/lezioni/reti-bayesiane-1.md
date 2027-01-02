@@ -71,8 +71,8 @@ $$P(N,I,P,E,S)=P(N)\,P(I\mid N)\,P(P\mid N)\,P(E\mid I,P)\,P(S\mid P).$$
 
 **Quanto si risparmia.** Sono $11$ numeri al posto di $31$. Con $n$ variabili a due valori e al massimo $k$ genitori bastano $n\,2^k$ numeri invece di $2^n-1$: con quaranta variabili e tre genitori, $320$ invece di un milione di milioni.
 
-::: legge Che cosa promettono le frecce
-Dati i suoi genitori, ogni variabile è indipendente da tutte quelle che non discendono da lei.
+::: legge Proprietà di Markov locale
+Dati i suoi genitori, ogni variabile è indipendente da tutte quelle che non discendono da lei. È la **proprietà di Markov locale**.
 :::
 
 Sono le frecce **assenti** a contenere l'informazione. Fra nuvole e strada manca la freccia, perché sapendo se ha piovuto il cielo tace sulla strada.

@@ -107,7 +107,7 @@ Una proprietà discende dal significato, senza calcoli. Se $A$ moltiplica le are
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge L'area del parallelogramma
+::: legge Area del parallelogramma
 Il parallelogramma di lati $(a,c)$ e $(b,d)$, con $a,b,c,d$ positivi e $ad>bc$, ha area $ad-bc$.
 :::
 
@@ -115,7 +115,7 @@ Il parallelogramma di lati $(a,c)$ e $(b,d)$, con $a,b,c,d$ positivi e $ad>bc$, 
 
 $$ac+ad+bc+bd-ac-bd-2bc=ad-bc.\qquad\square$$
 
-::: legge Il determinante di un prodotto
+::: legge Determinante di un prodotto
 Per matrici $2\times 2$ vale $\det(BA)=\det B\,\det A$.
 :::
 

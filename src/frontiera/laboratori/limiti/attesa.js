@@ -4,7 +4,7 @@ import { collatz, conTempo } from '../../teorica.js';
 import { sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Finito, o non ancora';
+export const titolo = 'Congettura di Collatz: esecuzione a tempo limitato';
 export const predefiniti = { quante: 100, tempo: 20, scelta: null };
 const COLONNE = 20;
 

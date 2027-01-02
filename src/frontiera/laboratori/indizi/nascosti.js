@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, percento } from '../punti.js';
 
-export const titolo = 'Indizi e credenze: il dado scambiato';
+export const titolo = 'Modello di Markov nascosto: stato di un dado';
 export const predefiniti = { sei: 0.5, cambio: 0.08, lanci: 60, visti: 60, seme: 23 };
 
 /** Il modello: due dadi, uno onesto e uno che dà 6 con probabilità `sei`; a ogni lancio si cambia con probabilità `cambio`. */

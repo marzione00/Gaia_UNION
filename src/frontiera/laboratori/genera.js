@@ -1,4 +1,4 @@
-/** Laboratorio «Generare» (3.15.0): una cifra per ogni punto di un piano, una campana che ne imita due, il rumore che torna
+/** Laboratorio «Modelli generativi» (3.15.0): una cifra per ogni punto di un piano, una campana che ne imita due, il rumore che torna
  * forma, una richiesta seguita con più o meno insistenza. */
 import * as copre from './genera/copre.js';
 import * as diffusione from './genera/diffusione.js';

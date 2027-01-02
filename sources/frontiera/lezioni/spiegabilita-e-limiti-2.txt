@@ -70,7 +70,7 @@ $$\parte{b}{v(\varnothing)}+\parte{s}{\phi_1+\phi_2+\phi_3}=\parte{r}{f(x)}$$
 Il **valore di Shapley** è la media dei gradini su tutti gli ordini. Raccogliendo gli ordini in cui prima di $j$ è già arrivato l'insieme $S$:
 @ The **Shapley value** is the mean of the steps over all the orders. Collecting the orders in which the set $S$ has already arrived before $j$:
 = $$\phi_j=\sum_{S\not\ni j}\frac{|S|!\,(n-|S|-1)!}{n!}\,\big(v(S\cup\{j\})-v(S)\big).$$
-::: legge L'unica divisione con queste regole ¦ The only division with these rules
+::: legge Unicità dei valori di Shapley ¦ Uniqueness of the Shapley values
 C'è un solo modo di dividere $v(\text{tutte})-v(\varnothing)$ che rispetti insieme quattro richieste: la somma torna; chi contribuisce allo stesso modo riceve lo stesso; chi non aggiunge mai nulla riceve zero; sommando due giochi si sommano i meriti.
 @ There is only one way of dividing $v(\text{all})-v(\varnothing)$ that respects four requirements together: the sum adds up; those who contribute equally receive the same; whoever never adds anything receives zero; adding two games adds the credits.
 :::

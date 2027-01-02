@@ -94,7 +94,7 @@ Quanto grande può essere $n$, facendo un miliardo di operazioni al secondo?
 @ | $n!$ | $12$ | $14$ | enormous |
 Le ultime due righe spiegano perché certi problemi restano fuori portata: mille volte più tempo aggiunge dieci oggetti, o due.
 @ The last two lines explain why certain problems remain out of reach: a thousand times more time adds ten objects, or two.
-::: legge Prima o poi vince chi cresce meno ¦ Sooner or later whoever grows less wins
+::: legge Confronto asintotico dei costi ¦ Asymptotic comparison of costs
 Se $\tfrac{f(n)}{g(n)}\to0$, allora per ogni fattore $c$ esiste un $n_0$ oltre il quale $c\,f(n)<g(n)$.
 @ If $\tfrac{f(n)}{g(n)}\to0$, then for every factor $c$ there exists an $n_0$ beyond which $c\,f(n)<g(n)$.
 :::

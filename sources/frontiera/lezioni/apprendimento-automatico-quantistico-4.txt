@@ -1,0 +1,295 @@
+unit: apprendimento-automatico-quantistico-4
+titolo: Concentrazione e vantaggio quantistico ¦ Concentration and quantum advantage
+sottotitolo: Perché le somiglianze svaniscono con molti qubit, che cosa dicono i confronti pubblicati e dove un vantaggio è dimostrato ¦ Why similarities vanish with many qubits, what published comparisons say and where an advantage is proven
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Tabella di somiglianze priva di informazione ¦ Table of similarities without information
+Quaranta misure per paziente, un qubit per misura, mille esecuzioni per ogni coppia. La tabella delle somiglianze esce con $1$ sulla diagonale e $0$ in ogni altro posto. Nessun errore di macchina: il risultato è corretto. Che cosa può imparare un classificatore da una tabella in cui ogni dato somiglia soltanto a sé stesso?
+@ Forty measurements per patient, one qubit per measurement, a thousand runs for every pair. The table of similarities comes out with $1$ on the diagonal and $0$ everywhere else. There is no machine error: the result is correct. What can a classifier learn from a table in which every datum resembles only itself?
+:::
+Nulla. Le somiglianze vere sono diverse da zero, ma così piccole che mille esecuzioni non le vedono. È la **concentrazione**, il parente degli [altopiani sterili](unit:metodi-variazionali-vqe-e-qaoa-2): lo spazio enorme che doveva dare il vantaggio rende tutti i punti ugualmente lontani. Questa lezione mette in ordine i limiti, i confronti pubblicati e i casi in cui un vantaggio è dimostrato.
+@ Nothing. The true similarities differ from zero, but are so small that a thousand runs do not see them. It is **concentration**, the relative of [barren plateaus](unit:metodi-variazionali-vqe-e-qaoa-2): the enormous space that was meant to give the advantage makes all the points equally far apart. This lesson puts in order the limits, the published comparisons and the cases in which an advantage is proven.
+
+# idea
+::: idea Pianura e pozzo ¦ Plain and well
+In una valle ampia una pallina rotola verso il fondo da qualunque punto la si posi: il terreno le dice sempre dove andare. Si immagini ora una pianura sterminata e piatta con un pozzo largo un metro. Il fondo esiste ed è più profondo che nella valle, e chi parte a caso non riceve alcuna indicazione finché non vi cade dentro. A ogni dimensione aggiunta la pianura cresce, e il pozzo no.
+@ In a wide valley a ball rolls towards the bottom from any point where it is placed: the ground always tells it where to go. Now imagine an endless flat plain with a well one metre wide. The bottom exists and is deeper than in the valley, and whoever starts at random receives no indication until they fall into it. With every added dimension the plain grows, and the well does not.
+:::
+La valle è un costo che guarda pochi qubit, o un kernel con una scala adatta. La pianura con il pozzo è una somiglianza fra stati interi di molti qubit: vale quasi zero ovunque, tranne attorno al dato stesso.
+@ The valley is a cost that looks at few qubits, or a kernel with a suitable scale. The plain with the well is a similarity between whole states of many qubits: it is almost zero everywhere, except around the datum itself.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Su un terreno la pendenza, per quanto piccola, si può misurare con uno strumento migliore. Qui la misura è una frequenza, e distinguere un miliardesimo da zero costa un miliardo di esecuzioni.
+@ On a terrain the slope, however small, can be measured with a better instrument. Here the measurement is a frequency, and telling a billionth from zero costs a billion runs.
+- Una pianura è uniforme per caso. La concentrazione segue da un teorema, ed è tanto più forte quanto più il circuito mescola.
+@ A plain is uniform by accident. Concentration follows from a theorem, and is the stronger the more the circuit mixes.
+
+# esperimento
+Il laboratorio disegna la somiglianza media fra dati presi a caso, e la sua oscillazione, al crescere dei qubit. La scala verticale è logaritmica. In alternativa mostra la grandezza tipica di una derivata.
+@ The laboratory draws the mean similarity between random data, and its fluctuation, as the qubits grow. The vertical scale is logarithmic. Alternatively it shows the typical size of a derivative.
+::: previsione Esecuzioni per una somiglianza tipica ¦ Runs for a typical similarity
+Con dieci qubit servono circa centomila esecuzioni per conoscere una somiglianza media con un errore del $10\%$. Quante ne servono con venti?
+@ With ten qubits about a hundred thousand runs are needed to know a mean similarity with an error of $10\%$. How many are needed with twenty?
+( ) Duecentomila.
+@ Two hundred thousand.
+( ) Quattrocentomila.
+@ Four hundred thousand.
+(x) Cento milioni.
+@ A hundred million.
+( ) Le stesse: i qubit lavorano insieme.
+@ The same: the qubits work together.
+>>> esito
+Cento milioni, mille volte tante. La somiglianza media si dimezza a ogni qubit, dieci dimezzamenti fanno $1024$, e il numero di esecuzioni è inversamente proporzionale alla somiglianza.
+@ A hundred million, a thousand times as many. The mean similarity is halved for every qubit, ten halvings make $1024$, and the number of runs is inversely proportional to the similarity.
+:::
+::: laboratorio codifiche
+{"vista":"concentra","qubit":4,"guarda":"somiglianze","scelte":[{"nome":"⟦quattro qubit¦four qubits⟧","qubit":4},{"nome":"⟦dieci qubit¦ten qubits⟧","qubit":10},{"nome":"⟦venti qubit¦twenty qubits⟧","qubit":20}]}
+---
+Leggi la media con $4$, $10$ e $20$ qubit. Confronta l'oscillazione con la media: quale cala più in fretta? Passa alle pendenze: da quale numero di qubit il costo che guarda un qubit alla volta diventa il più facile da addestrare?
+@ Read the mean with $4$, $10$ and $20$ qubits. Compare the fluctuation with the mean: which falls faster? Switch to the slopes: from which number of qubits does the cost that looks at one qubit at a time become the easiest to train?
+:::
+Due punti a caso in uno spazio con molte dimensioni sono quasi sempre quasi ortogonali. È la stessa ragione per cui i [vicini più prossimi](unit:classificazione-1) perdono significato quando le misure sono troppe.
+@ Two random points in a space with many dimensions are almost always almost orthogonal. It is the same reason why [nearest neighbours](unit:classificazione-1) lose meaning when the measurements are too many.
+
+# formalismo
+::: definizione Concentrazione esponenziale ¦ Exponential concentration
+Una quantità $Y_n$ che dipende da dati o parametri a caso **si concentra in modo esponenziale** se la sua varianza è al più $c\,b^{-n}$, con $b>1$ e $n$ numero dei qubit: quasi ogni scelta dà lo stesso valore, e per vedere le differenze servono esecuzioni in numero esponenziale.
+@ A quantity $Y_n$ that depends on random data or parameters **concentrates exponentially** if its variance is at most $c\,b^{-n}$, with $b>1$ and $n$ the number of qubits: almost every choice gives the same value, and seeing the differences takes an exponential number of runs.
+:::
+::: legge Media e varianza delle somiglianze ¦ Mean and variance of the similarities
+Con un angolo per qubit e dati uniformi su un giro intero, la somiglianza $k=\prod_j\cos^2\tfrac{x_j-y_j}2$ ha
+@ With one angle per qubit and data uniform over a full turn, the similarity $k=\prod_j\cos^2\tfrac{x_j-y_j}2$ has
+= $$\overline k=\Bigl(\frac12\Bigr)^n,\qquad\text{Var}(k)=\Bigl(\frac38\Bigr)^n-\Bigl(\frac14\Bigr)^n.$$
+:::
+::: lettura Valle ampia e pozzo stretto ¦ Wide valley and narrow well
+{{fig:pianuraepozzo}}
+---
+$$\parte{p}{\text{⟦pendenza¦slope⟧}\sim\tfrac1n}\qquad\qquad\parte{t}{\text{⟦pendenza¦slope⟧}\sim b^{-n/2}}$$
+[p] $\tfrac1n$ : con un costo che guarda un qubit alla volta la pendenza cala piano, e si misura
+@ with a cost that looks at one qubit at a time the slope falls slowly, and can be measured
+[t] $b^{-n/2}$ : con un costo o una somiglianza globale il terreno è piatto quasi ovunque
+@ with a global cost or similarity the terrain is flat almost everywhere
+:::
+::: legge Classificazione con una tabella identità ¦ Classification with an identity table
+Se $k(\vect x_i,\vect x_j)=0$ per ogni coppia di dati diversi, un classificatore a kernel riproduce qualunque etichetta sui dati di addestramento, e assegna a ogni dato nuovo **lo stesso** valore $b$, qualunque esso sia.
+@ If $k(\vect x_i,\vect x_j)=0$ for every pair of different data, a kernel classifier reproduces any labels on the training data, and assigns to every new datum **the same** value $b$, whatever it is.
+:::
+**Il rimedio e il suo prezzo.** Se la scala si riduce come $w=\tfrac c{\sqrt n}$, il prodotto di $n$ coseni quadrati tende a $e^{-c^2\Vert\vect u\Vert^2/4n}$, con $\vect u$ differenza dei dati: una campana di larghezza ragionevole. La concentrazione sparisce, e il kernel diventa quello di Gauss, che si calcola senza qubit. È un dilemma ricorrente: un modello troppo generico si concentra, uno abbastanza semplice da addestrarsi è spesso abbastanza semplice da simulare. I candidati interessanti stanno nel mezzo, con una struttura presa dal problema.
+@ **The remedy and its price.** If the scale is reduced as $w=\tfrac c{\sqrt n}$, the product of $n$ squared cosines tends to $e^{-c^2\Vert\vect u\Vert^2/4n}$, with $\vect u$ the difference of the data: a bell of reasonable width. The concentration disappears, and the kernel becomes the Gaussian one, which is computed without qubits. It is a recurring dilemma: a model that is too generic concentrates, one simple enough to be trained is often simple enough to be simulated. The interesting candidates lie in between, with a structure taken from the problem.
+**Che cosa dicono i confronti.** Nel $2024$ Joseph Bowles, Shahnawaz Ahmed e Maria Schuld hanno provato dodici modelli quantistici su sei problemi e $160$ insiemi di dati, con la stessa cura riservata agli avversari. I modelli ordinari, presi senza ritocchi, hanno vinto nel complesso. Togliendo l'intreccio dai modelli quantistici il risultato spesso restava uguale o migliorava. Sono prove su problemi piccoli e dati ordinari, e su quelli il giudizio è netto.
+@ **What the comparisons say.** In $2024$ Joseph Bowles, Shahnawaz Ahmed and Maria Schuld tested twelve quantum models on six problems and $160$ data sets, with the same care reserved for the opponents. The ordinary models, taken without adjustments, won overall. Removing entanglement from the quantum models the result often stayed the same or improved. These are tests on small problems and ordinary data, and on those the judgement is clear.
+::: legge Vantaggio nell'apprendimento da due copie ¦ Advantage in learning from two copies
+Sia $\rho$ uno stato ignoto di $n$ qubit. Per stimare $|\langle P\rangle|$ su **tutte** le stringhe di Pauli con una precisione fissata bastano misure congiunte su coppie di copie, in numero proporzionale a $n$. Misurando una copia alla volta il numero delle copie cresce in modo esponenziale con $n$, qualunque sia l'elaborazione successiva.
+@ Let $\rho$ be an unknown state of $n$ qubits. To estimate $|\langle P\rangle|$ on **all** the Pauli strings, with a fixed precision, joint measurements on pairs of copies are enough, in a number proportional to $n$. Measuring one copy at a time the number of copies grows exponentially with $n$, whatever the subsequent processing.
+:::
+Qui il vantaggio è un teorema, e riguarda **quanti esperimenti** servono, a prescindere dalla potenza di calcolo. Nel $2022$ un gruppo guidato da Hsin-Yuan Huang lo ha mostrato su un processore di Google, con esperimenti fino a $40$ qubit e $1300$ porte. La condizione è che i dati siano stati quantistici, forniti da un sensore o da un'altra macchina, e conservati in una memoria quantistica.
+@ Here the advantage is a theorem, and concerns **how many experiments** are needed, regardless of computing power. In $2022$ a group led by Hsin-Yuan Huang showed it on a Google processor, with experiments of up to $40$ qubits and $1300$ gates. The condition is that the data are quantum states, supplied by a sensor or by another machine, and kept in a quantum memory.
+::: metodo Lettura critica di un annuncio di vantaggio ¦ Critical reading of a claim of advantage
+1. **I dati**: da dove vengono, e quanto costa scriverli in uno stato.
+@ 1. **The data**: where they come from, and how much it costs to write them in a state.
+2. **L'avversario**: quale metodo ordinario è stato usato, e quanto è stato regolato.
+@ 2. **The opponent**: which ordinary method was used, and how much it was tuned.
+3. **La crescita**: come cambia il risultato al crescere del problema, con quante dimensioni provate.
+@ 3. **The growth**: how the result changes as the problem grows, with how many sizes tested.
+4. **Le esecuzioni**: quante ne servono, incluse quelle per vincere la concentrazione e il rumore.
+@ 4. **The runs**: how many are needed, including those to overcome concentration and noise.
+5. **L'ingrediente**: se il risultato peggiora davvero togliendo l'intreccio.
+@ 5. **The ingredient**: whether the result really worsens when entanglement is removed.
+:::
+::: approfondimento Direzioni aperte ¦ Open directions
+Tre strade restano vive. La prima usa macchine quantistiche per imparare da **sistemi quantistici**: sensori, molecole, materiali. La seconda inserisce nel circuito le **simmetrie** del problema, per ridurre lo spazio esplorato. La terza cerca problemi di **campionamento**, in cui la risposta è una distribuzione di probabilità che un calcolatore ordinario non sa riprodurre, e in cui l'addestramento si può fare senza macchina quantistica. Per ciascuna esistono risultati parziali, e nessuna applicazione utile riconosciuta alla fine del $2026$.
+@ Three routes remain alive. The first uses quantum machines to learn from **quantum systems**: sensors, molecules, materials. The second puts the **symmetries** of the problem into the circuit, to reduce the space explored. The third looks for **sampling** problems, in which the answer is a probability distribution that an ordinary computer cannot reproduce, and in which training can be done without a quantum machine. For each there are partial results, and no recognised useful application at the end of $2026$.
+:::
+
+# dimostrazione
+**Media e varianza.** Se $x$ e $y$ sono uniformi su un giro, lo è anche la loro differenza $u$. La media di $\cos^2\tfrac u2$ è $\tfrac12$, quella di $\cos^4\tfrac u2$ è $\tfrac38$. Le misure sono indipendenti, quindi $\overline k=\tfrac1{2^n}$ e $\overline{k^2}=\bigl(\tfrac38\bigr)^n$. La varianza è $\overline{k^2}-\overline k^2$. $\square$
+@ **Mean and variance.** If $x$ and $y$ are uniform over a turn, so is their difference $u$. The mean of $\cos^2\tfrac u2$ is $\tfrac12$, that of $\cos^4\tfrac u2$ is $\tfrac38$. The measurements are independent, so $\overline k=\tfrac1{2^n}$ and $\overline{k^2}=\bigl(\tfrac38\bigr)^n$. The variance is $\overline{k^2}-\overline k^2$. $\square$
+**La tabella identità.** Il classificatore è $f(\vect x)=\sum_i\alpha_iy_ik(\vect x_i,\vect x)+b$. Su un dato di addestramento resta un termine solo, $f(\vect x_j)=\alpha_jy_j+b$, e con $\alpha_j$ abbastanza grande il segno è quello di $y_j$. Su un dato nuovo tutti i $k$ sono zero, e $f(\vect x)=b$. $\square$
+@ **The identity table.** The classifier is $f(\vect x)=\sum_i\alpha_iy_ik(\vect x_i,\vect x)+b$. On a training datum a single term remains, $f(\vect x_j)=\alpha_jy_j+b$, and with $\alpha_j$ large enough the sign is that of $y_j$. On a new datum all the $k$s are zero, and $f(\vect x)=b$. $\square$
+**Perché due copie bastano.** Due stringhe $P$ e $Q$ si scambiano oppure cambiano segno: $PQ=\pm QP$. Sulle coppie il segno si presenta due volte: $(P\otimes P)(Q\otimes Q)=(\pm1)^2(Q\otimes Q)(P\otimes P)$. Quindi le grandezze $P\otimes P$ si scambiano **tutte** fra loro, e una sola misura sulla coppia le legge insieme. Il valore medio è $\langle P\otimes P\rangle_{\rho\otimes\rho}=\langle P\rangle_\rho^2$, da cui $|\langle P\rangle|$. Con $N$ coppie l'errore su ciascun quadrato è circa $\tfrac1{\sqrt N}$, e perché valga insieme per tutte le $4^n$ stringhe basta $N$ proporzionale a $\log4^n$, cioè a $n$. $\square$
+@ **Why two copies are enough.** Two strings $P$ and $Q$ either commute or change sign: $PQ=\pm QP$. On the pairs the sign appears twice: $(P\otimes P)(Q\otimes Q)=(\pm1)^2(Q\otimes Q)(P\otimes P)$. So the quantities $P\otimes P$ **all** commute with each other, and a single measurement on the pair reads them together. The mean value is $\langle P\otimes P\rangle_{\rho\otimes\rho}=\langle P\rangle_\rho^2$, from which $|\langle P\rangle|$. With $N$ pairs the error on each square is about $\tfrac1{\sqrt N}$, and for it to hold together for all the $4^n$ strings it is enough that $N$ is proportional to $\log4^n$, that is to $n$. $\square$
+
+# esempi
+::: esempio Tempo per riempire una tabella ¦ Time to fill a table
+Cento dati, venti qubit, dati uniformi. Quanto dura una tabella con errore relativo del $10\%$ su una somiglianza tipica, a diecimila esecuzioni al secondo?
+@ A hundred data, twenty qubits, uniform data. How long does a table with a relative error of $10\%$ on a typical similarity last, at ten thousand runs per second?
+**Una coppia.** $k\approx2^{-20}$: servono $\tfrac{1-k}{k\cdot0{,}01}\approx1{,}05\cdot10^8$ esecuzioni, quasi tre ore.
+@ **One pair.** $k\approx2^{-20}$: $\tfrac{1-k}{k\cdot0.01}\approx1.05\cdot10^8$ runs are needed, almost three hours.
+**Tutte.** $\tfrac{100\cdot99}2=4950$ coppie: circa un anno e otto mesi.
+@ **All.** $\tfrac{100\cdot99}2=4950$ pairs: about a year and eight months.
+:::
+::: esempio Scala ridotta con la radice ¦ Scale reduced with the square root
+Con $n=20$ misure, ciascuna con differenza tipica $1$, confronta la somiglianza per $w=1$ e per $w=\tfrac1{\sqrt{20}}$.
+@ With $n=20$ measurements, each with typical difference $1$, compare the similarity for $w=1$ and for $w=\tfrac1{\sqrt{20}}$.
+**Scala uno.** $\bigl(\cos^2\tfrac12\bigr)^{20}=0{,}770^{20}\approx0{,}0054$.
+@ **Scale one.** $\bigl(\cos^2\tfrac12\bigr)^{20}=0.770^{20}\approx0.0054$.
+**Scala ridotta.** $\cos^2\tfrac{0{,}2236}2=0{,}98755$, e alla ventesima $0{,}778$. È quasi $e^{-1/4}=0{,}779$: la campana.
+@ **Reduced scale.** $\cos^2\tfrac{0.2236}2=0.98755$, and to the twentieth $0.778$. It is almost $e^{-1/4}=0.779$: the bell.
+:::
+::: esempio Tre stringhe lette insieme ¦ Three strings read together
+Un qubit ignoto ha $\langle X\rangle$, $\langle Y\rangle$, $\langle Z\rangle$. Su una copia le tre misure si escludono. Quali grandezze si leggono insieme su due copie? Che cosa si perde?
+@ An unknown qubit has $\langle X\rangle$, $\langle Y\rangle$, $\langle Z\rangle$. On one copy the three measurements exclude each other. Which quantities are read together on two copies? What is lost?
+**Le grandezze.** $X\otimes X$, $Y\otimes Y$, $Z\otimes Z$ si scambiano: la misura nella [base di Bell](unit:sistemi-composti-ed-entanglement-2) le dà tutte e tre, e le medie sono $\langle X\rangle^2$, $\langle Y\rangle^2$, $\langle Z\rangle^2$.
+@ **The quantities.** $X\otimes X$, $Y\otimes Y$, $Z\otimes Z$ commute: the measurement in the [Bell basis](unit:sistemi-composti-ed-entanglement-2) gives all three, and the means are $\langle X\rangle^2$, $\langle Y\rangle^2$, $\langle Z\rangle^2$.
+**La perdita.** I segni. Si recuperano con altre misure, in numero ancora proporzionale a $n$.
+@ **The loss.** The signs. They are recovered with other measurements, still in a number proportional to $n$.
+:::
+```python Concentrazione e scala ridotta ¦ Concentration and reduced scale
+import numpy as np
+
+rng = np.random.default_rng(4)
+
+def kernel(A, B, w, ⟦esecuzioni¦runs⟧=1000):
+    k = np.prod(np.cos(w * (A[:, None] - B[None]) / 2) ** 2, axis=2)
+    return rng.binomial(⟦esecuzioni¦runs⟧, k) / ⟦esecuzioni¦runs⟧
+
+def ⟦prova¦test⟧(n, w, M=100):
+    X, ⟦nuovi¦new⟧ = rng.standard_normal((M, n)), rng.standard_normal((2000, n))
+    y, ⟦veri¦truth⟧ = np.sign(X.sum(axis=1)), np.sign(⟦nuovi¦new⟧.sum(axis=1))    # ⟦la classe è il segno della somma¦the class is the sign of the sum⟧
+    K = np.triu(kernel(X, X, w), 1)
+    ⟦coppie¦pairs⟧ = K[np.triu_indices(M, 1)]
+    K = K + K.T + np.eye(M)
+    f = kernel(⟦nuovi¦new⟧, X, w) @ np.linalg.solve(K + np.eye(M), y)
+    f = np.where(f == 0, rng.choice([-1, 1], len(f)), f)                # ⟦nessuna indicazione: a sorte¦no indication: at random⟧
+    return np.mean(⟦coppie¦pairs⟧ == 0), np.mean(np.sign(f) != ⟦veri¦truth⟧)
+
+print("⟦          scala 1                     scala 1/√n¦          scale 1                     scale 1/√n⟧")
+print("⟦qubit     coppie lette 0   errori     coppie lette 0   errori¦qubits    pairs read as 0  errors     pairs read as 0  errors⟧")
+for n in (2, 5, 10, 20, 40):
+    (a, e), (b, g) = ⟦prova¦test⟧(n, 1), ⟦prova¦test⟧(n, 1 / np.sqrt(n))
+    print(f"{n:4} {100 * a:14.0f}%  {100 * e:11.0f}%  {100 * b:14.0f}%  {100 * g:11.0f}%")
+>>> uscita
+⟦          scala 1                     scala 1/√n¦          scale 1                     scale 1/√n⟧
+⟦qubit     coppie lette 0   errori     coppie lette 0   errori¦qubits    pairs read as 0  errors     pairs read as 0  errors⟧
+   2              2%            3%               0%            4%
+   5              7%           12%               0%            7%
+  10             34%           17%               0%            8%
+  20             87%           28%               0%           13%
+  40            100%           48%               0%           21%
+```
+Con quaranta qubit e scala $1$ la tabella è vuota e il classificatore tira a sorte. Con la scala ridotta impara, e fa esattamente ciò che farebbe una campana di Gauss.
+@ With forty qubits and scale $1$ the table is empty and the classifier draws lots. With the reduced scale it learns, and does exactly what a Gaussian bell would do.
+
+# errori
+::: errore Accuratezza sui soli dati visti ¦ Accuracy on seen data only
+Con una tabella identità l'errore di addestramento è zero e quello sui dati nuovi è pari al caso. Un risultato perfetto con molti qubit va controllato prima di tutto su dati nuovi.
+@ With an identity table the training error is zero and that on new data equals chance. A perfect result with many qubits must first of all be checked on new data.
+:::
+::: errore Limiti attuali scambiati per impossibilità ¦ Present limits mistaken for impossibility
+Le prove negative riguardano certi modelli su dati ordinari. Restano i teoremi su dati quantistici e i problemi costruiti dove il vantaggio esiste. La conclusione corretta è circoscritta.
+@ The negative evidence concerns certain models on ordinary data. The theorems on quantum data and the constructed problems where the advantage exists remain. The correct conclusion is limited in scope.
+:::
+::: errore Concentrazione e numero di esecuzioni ¦ Concentration and number of runs
+Raddoppiare le esecuzioni compensa **un** qubit in più. Contro una crescita esponenziale occorre cambiare modello: scala, costo locale, struttura.
+@ Doubling the runs compensates for **one** more qubit. Against an exponential growth the model must be changed: scale, local cost, structure.
+:::
+
+# esercizi
+::: esercizio Somiglianza media per otto qubit ¦ Mean similarity for eight qubits [base]
+Con dati uniformi e otto qubit, quanto valgono la media e la deviazione standard di $k$? Quale delle due è più grande?
+@ With uniform data and eight qubits, what are the mean and the standard deviation of $k$? Which of the two is larger?
+>>> soluzione
+**La media.** $\tfrac1{256}\approx0{,}0039$.
+@ **The mean.** $\tfrac1{256}\approx0.0039$.
+---
+**La deviazione.** $\bigl(\tfrac38\bigr)^8=3{,}91\cdot10^{-4}$ e $\bigl(\tfrac14\bigr)^8=1{,}5\cdot10^{-5}$: la radice della differenza è $0{,}0194$, cinque volte la media. Quasi tutte le coppie stanno sotto la media, e poche molto sopra.
+@ **The deviation.** $\bigl(\tfrac38\bigr)^8=3.91\cdot10^{-4}$ and $\bigl(\tfrac14\bigr)^8=1.5\cdot10^{-5}$: the root of the difference is $0.0194$, five times the mean. Almost all the pairs lie below the mean, and a few far above.
+:::
+::: esercizio Esame di un annuncio ¦ Examination of a claim [base]
+Un comunicato dice: «il nostro modello a $8$ qubit supera una regressione logistica del $2\%$ su $200$ immagini». Quali tre domande faresti?
+@ A press release says: "our $8$-qubit model beats a logistic regression by $2\%$ on $200$ images". Which three questions would you ask?
+>>> soluzione
+**L'avversario.** È stato confrontato anche con metodi adatti alle immagini, regolati con la stessa cura?
+@ **The opponent.** Was it also compared with methods suited to images, tuned with the same care?
+---
+**L'incertezza.** Con $200$ immagini, di cui forse $50$ di prova, il $2\%$ è **una** immagine: la differenza supera l'oscillazione statistica?
+@ **The uncertainty.** With $200$ images, of which perhaps $50$ for testing, $2\%$ is **one** image: does the difference exceed the statistical fluctuation?
+---
+**La crescita.** Otto qubit si simulano su un telefono: che cosa accade con più qubit e più dati?
+@ **The growth.** Eight qubits are simulated on a telephone: what happens with more qubits and more data?
+:::
+::: esercizio Qubit massimi con un numero di esecuzioni ¦ Maximum qubits with a number of runs [medio]
+Con un milione di esecuzioni per coppia e un errore relativo del $10\%$, fino a quanti qubit si conosce una somiglianza media? E con un miliardo?
+@ With a million runs per pair and a relative error of $10\%$, up to how many qubits is a mean similarity known? And with a billion?
+>>> soluzione
+**La condizione.** $N\approx\tfrac{100}k=100\cdot2^n$.
+@ **The condition.** $N\approx\tfrac{100}k=100\cdot2^n$.
+---
+**I numeri.** $2^n\le10^4$: $n\le13$. Con un miliardo $2^n\le10^7$: $n\le23$. Mille volte più esecuzioni, dieci qubit in più.
+@ **The numbers.** $2^n\le10^4$: $n\le13$. With a billion $2^n\le10^7$: $n\le23$. A thousand times more runs, ten more qubits.
+:::
+::: esercizio Limite della scala ridotta ¦ Limit of the reduced scale [medio]
+Mostra che $\prod_j\cos^2\tfrac{cu_j}{2\sqrt n}$ tende a $e^{-c^2\sigma^2/4}$ se gli $u_j$ hanno media dei quadrati $\sigma^2$. Usa $\ln\cos z\approx-\tfrac{z^2}2$.
+@ Show that $\prod_j\cos^2\tfrac{cu_j}{2\sqrt n}$ tends to $e^{-c^2\sigma^2/4}$ if the $u_j$ have mean square $\sigma^2$. Use $\ln\cos z\approx-\tfrac{z^2}2$.
+>>> soluzione
+**Il logaritmo.** $2\sum_j\ln\cos\tfrac{cu_j}{2\sqrt n}\approx-\sum_j\tfrac{c^2u_j^2}{4n}$.
+@ **The logarithm.** $2\sum_j\ln\cos\tfrac{cu_j}{2\sqrt n}\approx-\sum_j\tfrac{c^2u_j^2}{4n}$.
+---
+**Il limite.** $\tfrac1n\sum_ju_j^2\to\sigma^2$, quindi l'esponente tende a $-\tfrac{c^2\sigma^2}4$. I termini trascurati sono dell'ordine di $\tfrac1n$. $\square$
+@ **The limit.** $\tfrac1n\sum_ju_j^2\to\sigma^2$, so the exponent tends to $-\tfrac{c^2\sigma^2}4$. The neglected terms are of order $\tfrac1n$. $\square$
+:::
+::: esercizio Misura di Bell su due copie ¦ Bell measurement on two copies [avanzato]
+Su due copie di uno stato di un qubit si misura nella base di Bell. Gli stati $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$ e $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$ hanno valori sicuri di $XX$ e $ZZ$. Scrivili, e ricava quello di $YY$. Quale esito è impossibile se lo stato è puro?
+@ On two copies of a one-qubit state one measures in the Bell basis. The states $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$ and $\tfrac{\ket{01}\pm\ket{10}}{\sqrt2}$ have certain values of $XX$ and $ZZ$. Write them, and derive that of $YY$. Which outcome is impossible if the state is pure?
+>>> soluzione
+**I valori.** $ZZ$ vale $+1$ sui primi due e $-1$ sugli altri; $XX$ vale il segno nella somma. Da $Y=iXZ$ segue $YY=(iXZ)\otimes(iXZ)=-(XX)(ZZ)$.
+@ **The values.** $ZZ$ is $+1$ on the first two and $-1$ on the others; $XX$ is the sign in the sum. From $Y=iXZ$ it follows that $YY=(iXZ)\otimes(iXZ)=-(XX)(ZZ)$.
+---
+**La tabella.** $(XX,YY,ZZ)$ vale $(+,-,+)$, $(-,+,+)$, $(+,+,-)$, $(-,-,-)$, nell'ordine.
+@ **The table.** $(XX,YY,ZZ)$ is $(+,-,+)$, $(-,+,+)$, $(+,+,-)$, $(-,-,-)$, in order.
+---
+**L'esito impossibile.** L'ultimo cambia segno scambiando le copie, mentre $\ket\psi\ket\psi$ resta uguale: la probabilità è zero. Vederlo rivela uno stato misto. $\square$
+@ **The impossible outcome.** The last one changes sign when the copies are swapped, while $\ket\psi\ket\psi$ stays the same: the probability is zero. Seeing it reveals a mixed state. $\square$
+:::
+
+# domande
+::: domanda Diagnosi di una tabella vuota ¦ Diagnosis of an empty table
+Una tabella di somiglianze ha $1$ sulla diagonale e valori sotto $0{,}001$ altrove. Il classificatore è perfetto sui dati di addestramento. Che cosa ci si aspetta sui dati nuovi?
+@ A table of similarities has $1$ on the diagonal and values below $0.001$ elsewhere. The classifier is perfect on the training data. What is expected on new data?
+(x) Risposte pari al caso. | Ogni dato nuovo è lontano da tutti, e riceve sempre lo stesso valore.
+@ Answers equal to chance. | Every new datum is far from all, and always receives the same value.
+( ) Lo stesso risultato, perché il problema è convesso. | La convessità garantisce il minimo, e tace sui dati nuovi.
+@ The same result, because the problem is convex. | Convexity guarantees the minimum, and is silent about new data.
+( ) Un errore circa doppio. | Il classificatore è privo di informazioni sui punti nuovi.
+@ About twice the error. | The classifier has no information on new points.
+:::
+::: domanda Casi di vantaggio dimostrato ¦ Cases of proven advantage
+In quale situazione esiste una dimostrazione di vantaggio per l'apprendimento quantistico?
+@ In which situation is there a proof of advantage for quantum learning?
+( ) Classificare immagini con un kernel a molti qubit. | Per dati ordinari mancano sia prove sia esempi convincenti.
+@ Classifying images with a many-qubit kernel. | For ordinary data both proofs and convincing examples are missing.
+( ) Addestrare reti di neuroni con meno energia. | Nessun teorema lo afferma.
+@ Training neural networks with less energy. | No theorem states it.
+(x) Stimare molte proprietà di stati quantistici ignoti, misurando due copie insieme. | Il numero di copie passa da esponenziale a proporzionale a $n$.
+@ Estimating many properties of unknown quantum states, by measuring two copies together. | The number of copies goes from exponential to proportional to $n$.
+:::
+::: domanda Effetto di una scala ridotta ¦ Effect of a reduced scale
+Con cento qubit si riduce la scala come $\tfrac1{\sqrt n}$ e il classificatore torna a funzionare. Che cosa si può dire del vantaggio?
+@ With a hundred qubits the scale is reduced as $\tfrac1{\sqrt n}$ and the classifier works again. What can be said about the advantage?
+(x) Il kernel è diventato quasi una campana di Gauss, e si calcola senza qubit. | La cura della concentrazione ha tolto anche la difficoltà.
+@ The kernel has become almost a Gaussian bell, and is computed without qubits. | The cure for concentration has removed the difficulty too.
+( ) Cento qubit garantiscono il vantaggio. | Contano le somiglianze, che qui sono semplici.
+@ A hundred qubits guarantee the advantage. | What counts are the similarities, which here are simple.
+( ) Il rumore è stato eliminato. | La scala riguarda i dati, il rumore riguarda le porte.
+@ The noise has been removed. | The scale concerns the data, noise concerns the gates.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Con molti qubit le somiglianze fra stati generici svaniscono come $2^{-n}$, e la tabella diventa un'identità.
+@ With many qubits the similarities between generic states vanish as $2^{-n}$, and the table becomes an identity.
+- Una scala ridotta o un costo locale curano la concentrazione, e spesso rendono il modello simulabile.
+@ A reduced scale or a local cost cure concentration, and often make the model simulable.
+- Nei confronti accurati su dati ordinari vincono per ora i modelli ordinari.
+@ In careful comparisons on ordinary data the ordinary models win for now.
+- Il vantaggio dimostrato riguarda dati quantistici: misurare due copie insieme.
+@ The proven advantage concerns quantum data: measuring two copies together.
+:::
+**Prima di questa lezione**: [Kernel quantistici](unit:apprendimento-automatico-quantistico-2); [Ansatz e regola dello spostamento](unit:metodi-variazionali-vqe-e-qaoa-2); [Generalizzazione e sovradattamento](unit:impostazione-e-validazione-1).
+@ **Before this lesson**: [Quantum kernels](unit:apprendimento-automatico-quantistico-2); [Ansatz and parameter-shift rule](unit:metodi-variazionali-vqe-e-qaoa-2); [Generalisation and overfitting](unit:impostazione-e-validazione-1).
+**Dopo questa lezione**: [Simulatori analogici e digitali](unit:simulazione-quantistica-4); [Codici di superficie](unit:correzione-degli-errori-4).
+@ **After this lesson**: [Analogue and digital simulators](unit:simulazione-quantistica-4); [Surface codes](unit:correzione-degli-errori-4).
+**Per approfondire**: S. Thanasilp, S. Wang, M. Cerezo, Z. Holmes, «Exponential concentration in quantum kernel methods», *Nature Communications*, 2024; J. Bowles, S. Ahmed, M. Schuld, «Better than classical? The subtle art of benchmarking quantum machine learning models», arXiv:2403.07059, 2024; H.-Y. Huang e altri, «Quantum advantage in learning from experiments», *Science*, 2022.
+@ **Further reading**: S. Thanasilp, S. Wang, M. Cerezo, Z. Holmes, “Exponential concentration in quantum kernel methods”, *Nature Communications*, 2024; J. Bowles, S. Ahmed, M. Schuld, “Better than classical? The subtle art of benchmarking quantum machine learning models”, arXiv:2403.07059, 2024; H.-Y. Huang and others, “Quantum advantage in learning from experiments”, *Science*, 2022.

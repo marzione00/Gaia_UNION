@@ -68,7 +68,7 @@ In pratica si seguono quattro passi.
 
 Quando $V=W=\mathbb{R}^n$ e si usa una sola base, con i vettori in colonna in $P$, il legame con la matrice consueta $A$ è una formula.
 
-::: legge La stessa trasformazione in un'altra base
+::: legge Similitudine di matrici
 Se $A$ è la matrice di $T$ nelle coordinate consuete, quella nella base delle colonne di $P$ è $M=P^{-1}AP$. Viceversa $A=PMP^{-1}$.
 :::
 

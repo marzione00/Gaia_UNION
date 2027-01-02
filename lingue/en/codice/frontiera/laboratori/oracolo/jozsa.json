@@ -1,5 +1,4 @@
 {
- "Oracolo: costante o divisa a metà": "Oracle: constant or split in half",
  "ingressi con valore 1": "inputs with value 1",
  "{0} su 8": "{0} out of 8",
  "probabilità di leggere 000": "probability of reading 000",
@@ -13,5 +12,6 @@
  "totale": null,
  "tacca sinistra": null,
  "zero": null,
- "terzo": null
+ "terzo": null,
+ "Algoritmo di Deutsch-Jozsa": "Deutsch-Jozsa algorithm"
 }

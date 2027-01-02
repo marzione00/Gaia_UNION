@@ -63,8 +63,8 @@ The sets of numbers widen every time an operation is left without an answer.
 A number is **rational** if it is the quotient of two integers. In decimal digits its expansion ends or repeats from some point on. A real number without this property is **irrational**.
 :::
 
-::: legge Completeness, with intervals
-Take closed intervals, each contained in the previous one, with lengths that shrink towards zero. There is one real number, and only one, that belongs to all of them.
+::: legge Nested interval property
+Take closed intervals, each contained in the previous one, with lengths that shrink towards zero. There is one real number, and only one, that belongs to all of them. This is the **nested interval property**.
 :::
 
 ::: lettura Writing a number is tightening

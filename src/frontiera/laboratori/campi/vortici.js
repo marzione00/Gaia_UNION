@@ -6,7 +6,7 @@ import { fraEstremi } from '../comune.js';
 import { pianoUguale } from '../livelli/mappa.js';
 import { cerchio, frecce, vettore } from './frecce.js';
 
-export const titolo = 'Vortici e sorgenti';
+export const titolo = 'Divergenza e rotore di un campo piano';
 export const predefiniti = { campo: ['-y', 'x'], x: [-3, 3], cy: 0, x0: 1, y0: 0.5, r: 0.8 };
 
 /** Dove il campo manca, come al centro di un gorgo ideale, il numero è assente. */

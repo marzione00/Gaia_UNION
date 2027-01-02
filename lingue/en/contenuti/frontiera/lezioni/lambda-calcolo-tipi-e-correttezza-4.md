@@ -45,13 +45,13 @@ Climb to the top and read the obligations. In the fourth case the program is rig
 
 ## The formalism {#formalismo}
 
-::: definizione The weakest condition
+::: definizione Weakest precondition
 $\text{wp}(S,Q)$ is the **weakest** condition on the initial state such that, after running $S$, $Q$ holds at the end. Every other sufficient condition implies it. So the contract $\{P\}\;S\;\{Q\}$ is equivalent to a single implication:
 
 $$P\;\Rightarrow\;\text{wp}(S,Q).$$
 :::
 
-::: legge Climbing back
+::: legge Backward calculation of the condition
 $$\begin{aligned}\text{wp}(x=e,\;Q)&=Q[x:=e]\\\text{wp}(S;T,\;Q)&=\text{wp}(S,\;\text{wp}(T,Q))\end{aligned}$$
 
 $$\begin{gathered}\text{wp}(\texttt{if}\;c:S\;\texttt{else}:T,\;Q)=\\(c\land\text{wp}(S,Q))\lor(\lnot c\land\text{wp}(T,Q))\end{gathered}$$

@@ -1,0 +1,283 @@
+unit: simulazione-quantistica-4
+titolo: Simulatori analogici e digitali ¦ Analogue and digital simulators
+sottotitolo: Imitare la natura con un'altra natura, oppure ricostruirla porta per porta, e chi controlla il risultato ¦ Imitating nature with another nature, or rebuilding it gate by gate, and who checks the result
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Verifica di una simulazione quantistica ¦ Verification of a quantum simulation
+Una macchina quantistica annuncia la magnetizzazione di cento spin dopo un certo tempo. Il conto esatto è fuori dalla portata di qualunque calcolatore: è proprio per questo che si è usata quella macchina. Come si fa a sapere se il numero è giusto? E chi garantisce che un calcolatore ordinario con un'idea migliore fallirebbe?
+@ A quantum machine announces the magnetisation of a hundred spins after a certain time. The exact calculation is beyond the reach of any computer: that is precisely why that machine was used. How does one know whether the number is right? And who guarantees that an ordinary computer with a better idea would fail?
+:::
+Queste due domande accompagnano la simulazione quantistica da quando ha cominciato a funzionare. La storia degli ultimi anni mostra che la seconda è la più insidiosa.
+@ These two questions have accompanied quantum simulation ever since it began to work. The history of recent years shows that the second is the more treacherous.
+
+# idea
+::: idea Modello fisico e modello numerico ¦ Physical model and numerical model
+Per studiare come un porto resiste alle onde si può costruire un modellino in una vasca e agitare l'acqua: l'acqua vera fa il calcolo da sola, subito, ma sa fare soltanto onde. Oppure si può scrivere un programma che divide il mare in tanti cubetti e aggiorna ognuno a piccoli passi: serve molta potenza, e lo stesso programma domani simulerà un incendio.
+@ To study how a harbour withstands waves one can build a scale model in a tank and stir the water: real water does the calculation by itself, at once, but it can only do waves. Or one can write a program that divides the sea into many little cubes and updates each in small steps: much power is needed, and the same program will simulate a fire tomorrow.
+:::
+La vasca è il simulatore **analogico**: atomi disposti in modo che la loro energia somigli a quella del sistema da studiare. Il programma è il simulatore **digitale**: una macchina a porte che esegue la [formula di Trotter](unit:simulazione-quantistica-2).
+@ The tank is the **analogue** simulator: atoms arranged so that their energy resembles that of the system to be studied. The program is the **digital** simulator: a gate machine that carries out the [Trotter formula](unit:simulazione-quantistica-2).
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- Il modellino si confronta con il porto vero. Un simulatore quantistico studia spesso sistemi in cui quella misura è impossibile, e va controllato in altri modi.
+@ The scale model is compared with the real harbour. A quantum simulator often studies systems in which that measurement is impossible, and must be checked in other ways.
+- Un programma ordinario dà ogni volta lo stesso numero. Tutte e due le macchine quantistiche danno letture casuali, e la risposta è una [media con la sua incertezza](unit:programmazione-in-qiskit-e-q-3).
+@ An ordinary program gives the same number every time. Both quantum machines give random readings, and the answer is a [mean with its uncertainty](unit:programmazione-in-qiskit-e-q-3).
+
+# esperimento
+Nel laboratorio si confrontano due costi per una catena di spin: la memoria di chi scrive tutte le ampiezze, e le porte a due qubit di chi usa la formula del secondo ordine. La linea tratteggiata segna dieci petabyte, circa quanto hanno i calcolatori più grandi.
+@ In the laboratory two costs are compared for a chain of spins: the memory of whoever writes all the amplitudes, and the two-qubit gates of whoever uses the second-order formula. The dashed line marks ten petabytes, about what the largest computers have.
+::: previsione Crescita di memoria e porte ¦ Growth of memory and gates
+Da quaranta a cinquanta spin la memoria cresce di $1024$ volte. E le porte?
+@ From forty to fifty spins the memory grows $1024$ times. And the gates?
+( ) Anche loro di $1024$ volte.
+@ They too, $1024$ times.
+( ) Di dieci volte.
+@ Ten times.
+(x) Di circa $1{,}4$ volte.
+@ About $1.4$ times.
+( ) Restano uguali.
+@ They stay the same.
+>>> esito
+I legami aumentano di un quarto, e servono un po' più passi per tenere fermo l'errore. Le porte crescono come $n^{3/2}$: $(50/40)^{3/2}\approx1{,}4$. È questa differenza, fra un raddoppio per spin e una potenza, la ragione di tutto il campo.
+@ The bonds increase by a quarter, and slightly more steps are needed to keep the error fixed. The gates grow like $n^{3/2}$: $(50/40)^{3/2}\approx1.4$. This difference, between a doubling per spin and a power, is the reason for the whole field.
+:::
+::: laboratorio catene
+{"vista":"costi","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001,"scelte":[{"nome":"⟦una macchina di oggi¦a machine of today⟧","qubit":40,"tempo":10,"errore":0.01,"guasto":0.001},{"nome":"⟦qubit corretti¦corrected qubits⟧","qubit":60,"tempo":10,"errore":0.01,"guasto":1e-08},{"nome":"⟦tempo breve¦short time⟧","qubit":50,"tempo":1,"errore":0.1,"guasto":0.001}]}
+---
+Trova il numero di spin a cui la memoria supera la linea. Con un errore di uno su mille per porta, quante esecuzioni finiscono senza guasti? Abbassa l'errore finché diventano più della metà: a che valore sei arrivato? Quali macchine ci riescono?
+@ Find the number of spins at which the memory crosses the line. With an error of one in a thousand per gate, how many runs end without faults? Lower the error until they become more than half: what value have you reached? Which machines can do it?
+:::
+La memoria diventa insufficiente attorno a cinquanta spin. Lì il circuito ha circa trecentomila porte, e serve un errore di pochi milionesimi. Le macchine attuali sbagliano una volta su mille: il vuoto fra i due numeri si riempie con la [correzione degli errori](unit:correzione-degli-errori-4), oppure accontentandosi di tempi brevi e di errori più grandi.
+@ The memory becomes insufficient around fifty spins. There the circuit has about three hundred thousand gates, and an error of a few millionths is needed. Today's machines err once in a thousand: the gap between the two numbers is filled with [error correction](unit:correzione-degli-errori-4), or by settling for short times and larger errors.
+
+# formalismo
+::: definizione Simulatore analogico e simulatore digitale ¦ Analogue simulator and digital simulator
+Un **simulatore analogico** è un sistema quantistico la cui hamiltoniana si regola fino a somigliare a quella voluta: poi lo si lascia evolvere. Un **simulatore digitale** è un calcolatore quantistico che approssima $e^{-iHt}$ con una successione di porte.
+@ An **analogue simulator** is a quantum system whose Hamiltonian is tuned until it resembles the wanted one: then it is left to evolve. A **digital simulator** is a quantum computer that approximates $e^{-iHt}$ with a sequence of gates.
+:::
+::: lettura Simulazione analogica e simulazione digitale ¦ Analogue simulation and digital simulation
+{{fig:analogicoedigitale}}
+---
+$$\parte{a}{H_{\text{⟦atomi¦atoms⟧}}\approx H}\qquad\qquad\parte{d}{\textstyle\prod_j e^{-iH_j\delta}\approx e^{-iH\delta}}$$
+[a] $H_{\text{⟦atomi¦atoms⟧}}\approx H$ : si regola l'energia di un sistema vero finché somiglia a $H$, e il tempo scorre da solo
+@ the energy of a real system is tuned until it resembles $H$, and time flows by itself
+[d] $\textstyle\prod_j e^{-iH_j\delta}\approx e^{-iH\delta}$ : si approssima un tratto di tempo con un prodotto di porte, e lo si ripete
+@ a stretch of time is approximated with a product of gates, and repeated
+:::
+= | | ⟦analogico¦analogue⟧ | ⟦digitale¦digital⟧ |
+= |---|---|---|
+= | ⟦che cosa si regola¦what is tuned⟧ | ⟦distanze, laser, campi¦distances, lasers, fields⟧ | ⟦una lista di porte¦a list of gates⟧ |
+= | ⟦quali sistemi¦which systems⟧ | ⟦quelli che gli somigliano¦those that resemble it⟧ | ⟦qualunque¦any⟧ |
+= | ⟦errore di formula¦formula error⟧ | ⟦nessuno¦none⟧ | ⟦cala con i passi¦falls with the steps⟧ |
+= | ⟦correzione degli errori¦error correction⟧ | ⟦nessun metodo generale¦no general method⟧ | ⟦possibile¦possible⟧ |
+= | ⟦dimensioni raggiunte¦sizes reached⟧ | ⟦centinaia o migliaia di atomi¦hundreds or thousands of atoms⟧ | ⟦circa cento qubit¦about a hundred qubits⟧ |
+**Un esempio di analogico.** Atomi neutri eccitati in stati di Rydberg si respingono con un'energia $\tfrac{C_6}{R^6}$, come nella lezione sulle [piattaforme](unit:piattaforme-fisiche-3). Disposti su un quadrato e illuminati da un laser obbediscono a una formula quasi uguale a quella di Ising: la repulsione fa da legame, il laser da campo trasversale. Nel $2021$ un gruppo di Harvard ha studiato in questo modo $256$ atomi e ne ha tracciato le fasi.
+@ **An example of analogue.** Neutral atoms excited to Rydberg states repel each other with an energy $\tfrac{C_6}{R^6}$, as in the lesson on [platforms](unit:piattaforme-fisiche-3). Arranged on a square and lit by a laser they obey a formula almost identical to Ising's: the repulsion acts as the bond, the laser as the transverse field. In $2021$ a group at Harvard studied $256$ atoms in this way and mapped their phases.
+::: legge Costo di una simulazione a confronto ¦ Costs of a simulation compared
+Per una catena di Ising con $n$ spin, $J=h=1$, tempo $t$ ed errore $\varepsilon$: scrivere lo stato chiede $16\cdot2^n$ byte. La formula di Trotter del secondo ordine chiede al più circa $2\sqrt2\,\dfrac{(nt)^{3/2}}{\sqrt\varepsilon}$ CNOT, se $n$ è grande.
+@ For an Ising chain with $n$ spins, $J=h=1$, time $t$ and error $\varepsilon$: writing the state requires $16\cdot2^n$ bytes. The second-order Trotter formula requires at most about $2\sqrt2\,\dfrac{(nt)^{3/2}}{\sqrt\varepsilon}$ CNOTs, if $n$ is large.
+:::
+**L'altra metà del confronto.** Scrivere tutte le ampiezze è il modo più ingenuo. Se gli spin sono poco intrecciati bastano molti meno numeri: le **reti di tensori** tengono soltanto l'[intreccio](unit:matrici-densita-e-canali-2) che c'è. In una catena l'intreccio cresce con il tempo, e il loro costo diventa esponenziale nel **tempo** invece che nel numero degli spin. I sistemi in cui una macchina quantistica può vincere sono quindi quelli che si intrecciano in fretta, a lungo, e meglio se in due dimensioni.
+@ **The other half of the comparison.** Writing all the amplitudes is the most naive way. If the spins are little entangled far fewer numbers are enough: **tensor networks** keep only the [entanglement](unit:matrici-densita-e-canali-2) that is there. In a chain entanglement grows with time, and their cost becomes exponential in the **time** instead of in the number of spins. The systems in which a quantum machine can win are therefore those that entangle quickly, for long, and preferably in two dimensions.
+**Una frontiera che si sposta.** Ogni annuncio si confronta con il miglior metodo ordinario **conosciuto quel giorno**, e a volte un'idea nuova rovescia il confronto nel giro di settimane.
+@ **A frontier that moves.** Every announcement is compared with the best ordinary method **known on that day**, and sometimes a new idea overturns the comparison within weeks.
+= | ⟦anno¦year⟧ | ⟦macchina¦machine⟧ | ⟦che cosa ha simulato¦what it simulated⟧ | ⟦la risposta dei calcolatori ordinari¦the answer of ordinary computers⟧ |
+= |---|---|---|---|
+= | $2023$ | IBM, $127$ qubit | ⟦una rete di Ising¦an Ising network⟧ | ⟦rifatto in due settimane, su un portatile¦redone within two weeks, on a laptop⟧ |
+= | $2025$ | Google, $103$ qubit | ⟦echi in un sistema caotico¦echoes in a chaotic system⟧ | ⟦dichiarato $13\,000$ volte più veloce del miglior metodo noto¦declared $13\,000$ times faster than the best known method⟧ |
+= | $2026$ | IBM ⟦e¦and⟧ Q-CTRL, $120$ qubit | ⟦elettroni in fila, trenta passi¦electrons in a row, thirty steps⟧ | ⟦rifatto e superato in un mese, con reti di tensori¦redone and surpassed within a month, with tensor networks⟧ |
+**Come ci si fida.** Si parte da casi piccoli o risolti, come la catena di Pfeuty, e si controlla che la macchina li azzecchi. Si verificano le grandezze che devono restare costanti, per esempio l'energia. Si confrontano due macchine di tipo diverso. E si può tornare indietro: eseguire $e^{-iHt}$ e poi $e^{iHt}$ deve riportare allo stato di partenza.
+@ **How trust is built.** One starts from small or solved cases, such as Pfeuty's chain, and checks that the machine gets them right. One verifies the quantities that must stay constant, for example the energy. One compares two machines of different kinds. And one can go back: carrying out $e^{-iHt}$ and then $e^{iHt}$ must lead back to the starting state.
+::: approfondimento Cofattore FeMoco e fissazione dell'azoto ¦ FeMoco cofactor and nitrogen fixation
+Alcuni batteri trasformano l'azoto dell'aria in ammoniaca a temperatura ambiente. L'industria ci riesce soltanto a centinaia di gradi, consumando fra l'uno e il due per cento dell'energia mondiale. Il segreto sta in un gruppetto di atomi di ferro e molibdeno, il **FeMoco**, i cui elettroni sono troppo intrecciati per i metodi ordinari. È diventato il banco di prova del settore, e le stime per calcolarne l'energia sono scese in fretta: nel $2021$ quattro milioni di qubit fisici e quattro giorni; nel $2026$ un gruppo di Google parla di $89\,000$ qubit superconduttori e meno di un mese. Altre stime, con qubit di nuovo tipo che nessuno ha ancora costruito in quel numero, scendono sotto i diecimila.
+@ Some bacteria turn the nitrogen of the air into ammonia at room temperature. Industry manages it only at hundreds of degrees, using between one and two per cent of the world's energy. The secret lies in a small group of iron and molybdenum atoms, **FeMoco**, whose electrons are too entangled for ordinary methods. It has become the test bench of the field, and the estimates for computing its energy have fallen quickly: in $2021$ four million physical qubits and four days; in $2026$ a group at Google speaks of $89\,000$ superconducting qubits and less than a month. Other estimates, with qubits of a new kind that nobody has yet built in that number, go below ten thousand.
+:::
+
+# dimostrazione
+**Il numero delle porte.** Nel secondo ordine l'errore è al più $\tfrac{t^3}{r^2}\bigl(\tfrac{16(n-1)}{12}+\tfrac{16(n-2)+8}{24}\bigr)$ con $J=h=1$. Per $n$ grande la parentesi vale circa $\tfrac{16n}{12}+\tfrac{16n}{24}=2n$. Imponendo $\tfrac{2nt^3}{r^2}=\varepsilon$ si ha $r=\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}$. I CNOT sono $2(n-1)r\approx2n\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}=2\sqrt2\,\tfrac{(nt)^{3/2}}{\sqrt\varepsilon}$. $\square$
+@ **The number of gates.** In the second order the error is at most $\tfrac{t^3}{r^2}\bigl(\tfrac{16(n-1)}{12}+\tfrac{16(n-2)+8}{24}\bigr)$ with $J=h=1$. For large $n$ the bracket is worth about $\tfrac{16n}{12}+\tfrac{16n}{24}=2n$. Imposing $\tfrac{2nt^3}{r^2}=\varepsilon$ we have $r=\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}$. The CNOTs are $2(n-1)r\approx2n\sqrt{2n}\,\tfrac{t^{3/2}}{\sqrt\varepsilon}=2\sqrt2\,\tfrac{(nt)^{3/2}}{\sqrt\varepsilon}$. $\square$
+**L'energia si conserva.** Nell'evoluzione esatta $\ket{\psi(t)}=e^{-iHt}\ket{\psi(0)}$, e $H$ si scambia con $e^{-iHt}$, che è una serie di sue potenze. Quindi $\bra{\psi(t)}H\ket{\psi(t)}=\bra{\psi(0)}e^{iHt}He^{-iHt}\ket{\psi(0)}=\bra{\psi(0)}H\ket{\psi(0)}$. Se una macchina mostra un'energia media che cambia, sta sbagliando: per il rumore, o per passi troppo lunghi. $\square$
+@ **Energy is conserved.** In the exact evolution $\ket{\psi(t)}=e^{-iHt}\ket{\psi(0)}$, and $H$ commutes with $e^{-iHt}$, which is a series of its powers. So $\bra{\psi(t)}H\ket{\psi(t)}=\bra{\psi(0)}e^{iHt}He^{-iHt}\ket{\psi(0)}=\bra{\psi(0)}H\ket{\psi(0)}$. If a machine shows a mean energy that changes, it is erring: because of noise, or of steps that are too long. $\square$
+**Poco intreccio, pochi numeri.** Si tagli la catena in due metà. Per la [decomposizione di Schmidt](unit:spazi-complessi-e-prodotto-tensoriale-3) lo stato è una somma di $\chi$ prodotti. Se $\chi$ resta piccolo a ogni taglio, bastano circa $2n\chi^2$ numeri al posto di $2^n$: ogni spin porta una tabella con $\chi$ righe, $\chi$ colonne e due strati. Con $n=100$ e $\chi=100$ sono due milioni. Per uno stato molto intrecciato però $\chi$ arriva a $2^{n/2}$, e il vantaggio sparisce. $\square$
+@ **Little entanglement, few numbers.** Cut the chain into two halves. By the [Schmidt decomposition](unit:spazi-complessi-e-prodotto-tensoriale-3) the state is a sum of $\chi$ products. If $\chi$ stays small at every cut, about $2n\chi^2$ numbers are enough in place of $2^n$: each spin carries a table with $\chi$ rows, $\chi$ columns and two layers. With $n=100$ and $\chi=100$ they are two million. For a highly entangled state, however, $\chi$ reaches $2^{n/2}$, and the advantage disappears. $\square$
+
+# esempi
+::: esempio Interazione di Rydberg e distanza ¦ Rydberg interaction and distance
+Per due atomi di rubidio $C_6\approx862\,690$ MHz·µm⁶. Quanto vale il legame a $8$ e a $10$ micrometri? A quale distanza si dimezza rispetto a $8$?
+@ For two rubidium atoms $C_6\approx862\,690$ MHz·µm⁶. What is the bond worth at $8$ and at $10$ micrometres? At what distance is it halved with respect to $8$?
+**I valori.** $\tfrac{862\,690}{8^6}\approx3{,}29$ MHz e $\tfrac{862\,690}{10^6}\approx0{,}86$ MHz.
+@ **The values.** $\tfrac{862\,690}{8^6}\approx3.29$ MHz and $\tfrac{862\,690}{10^6}\approx0.86$ MHz.
+**La metà.** $R^6$ deve raddoppiare: $R=8\cdot2^{1/6}\approx8{,}98$ µm. Spostare un atomo di un micrometro cambia la fisica che si simula.
+@ **The half.** $R^6$ must double: $R=8\cdot2^{1/6}\approx8.98$ µm. Moving an atom by one micrometre changes the physics being simulated.
+:::
+::: esempio Errore per porta richiesto ¦ Required error per gate
+Cinquanta spin, $t=10$, $\varepsilon=0{,}01$: il circuito ha circa $306\,000$ CNOT. Quale errore per porta lascia intatta metà delle esecuzioni?
+@ Fifty spins, $t=10$, $\varepsilon=0.01$: the circuit has about $306\,000$ CNOTs. Which error per gate leaves half of the runs intact?
+**Il conto.** $(1-p)^{306\,000}=\tfrac12$ dà $p\approx\tfrac{\ln2}{306\,000}\approx2{,}3\cdot10^{-6}$.
+@ **The calculation.** $(1-p)^{306\,000}=\tfrac12$ gives $p\approx\tfrac{\ln2}{306\,000}\approx2.3\cdot10^{-6}$.
+**La lettura.** Quattrocento volte meglio di una macchina da uno su mille. Con $p=10^{-3}$ la probabilità di un'esecuzione intatta ha più di cento zeri dopo la virgola.
+@ **The reading.** Four hundred times better than a one-in-a-thousand machine. With $p=10^{-3}$ the probability of an intact run has more than a hundred zeros after the point.
+:::
+::: esempio Cono di influenza di una misura locale ¦ Cone of influence of a local measurement
+Si vuole soltanto $\langle Z_{25}\rangle$ dopo tre passi del primo ordine, in una catena di cinquanta spin. Quanti CNOT possono rovinarla?
+@ Only $\langle Z_{25}\rangle$ after three first-order steps is wanted, in a chain of fifty spins. How many CNOTs can spoil it?
+**Il cono.** Tornando indietro dalla misura, ogni passo allarga la zona che conta di al più due spin per lato: i legami del secondo turno ne aggiungono uno, quelli del primo un altro. Dopo tre passi la zona arriva a sei spin per lato.
+@ **The cone.** Going back from the measurement, every step widens the zone that matters by at most two spins per side: the bonds of the second turn add one, those of the first another. After three steps the zone reaches six spins per side.
+**Il conto.** Tredici spin, al più dodici legami per passo: $3\cdot12\cdot2=72$ CNOT, contro i $294$ dell'intero circuito. Gli errori lontani non arrivano in tempo.
+@ **The count.** Thirteen spins, at most twelve bonds per step: $3\cdot12\cdot2=72$ CNOTs, against the $294$ of the whole circuit. Distant errors do not arrive in time.
+:::
+```python Confronto fra memoria e numero di porte ¦ Comparison of memory and number of gates
+from math import ceil, exp, log1p, sqrt
+
+def ⟦porte¦gates⟧(n, t, eps):
+    ⟦passi¦steps⟧ = ceil(sqrt(t**3 * (16 * (n - 1) / 12 + (16 * (n - 2) + 8) / 24) / eps))
+    return 2 * (n - 1) * ⟦passi¦steps⟧
+
+def ⟦leggibile¦readable⟧(b):
+    for u in ("B", "kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB"):
+        if b < 1000:
+            return f"{b:5.1f} {u}"
+        b /= 1000
+    return f"{b:.0e} YB"
+
+t, eps = 10, 0.01
+print("⟦spin   memoria      CNOT   senza guasti con errore per porta¦spins  memory       CNOT   without faults with error per gate⟧")
+print("                              1e-3     1e-6     1e-10")
+for n in (20, 30, 40, 50, 60, 100):
+    g = ⟦porte¦gates⟧(n, t, eps)
+    ⟦quote¦shares⟧ = " ".join(f"{100 * exp(g * log1p(-p)):7.2f}%" for p in (1e-3, 1e-6, 1e-10))
+    print(f"{n:4}  {⟦leggibile¦readable⟧(16 * 2**n):>9}  {g:7}  {⟦quote¦shares⟧}")
+>>> uscita
+⟦spin   memoria      CNOT   senza guasti con errore per porta¦spins  memory       CNOT   without faults with error per gate⟧
+                              1e-3     1e-6     1e-10
+  20    16.8 MB    73758     0.00%   92.89%  100.00%
+  30    17.2 GB   139316     0.00%   87.00%  100.00%
+  40    17.6 TB   217386     0.00%   80.46%  100.00%
+  50    18.0 PB   306348     0.00%   73.61%  100.00%
+  60    18.4 EB   404858     0.00%   66.71%  100.00%
+ 100   2e+04 YB   880308     0.00%   41.47%   99.99%
+```
+Oltre i cinquanta spin le ampiezze escono da ogni memoria. Con un errore di un milionesimo il circuito finisce intatto due volte su tre, con uno su dieci miliardi quasi sempre.
+@ Beyond fifty spins the amplitudes exceed any memory. With an error of one millionth the circuit ends intact two times out of three, with one in ten billion almost always.
+
+# errori
+::: errore Forza bruta e metodi ordinari migliori ¦ Brute force and the best ordinary methods
+Che uno stato abbia $2^{127}$ ampiezze dice soltanto che scriverle tutte è impossibile. Un metodo che sfrutta la struttura del problema può arrivare allo stesso numero, e più di una volta è successo.
+@ That a state has $2^{127}$ amplitudes says only that writing them all is impossible. A method that exploits the structure of the problem can reach the same number, and more than once it has happened.
+:::
+::: errore Errori di un simulatore analogico ¦ Errors of an analogue simulator
+È privo dell'errore di formula e ne ha altri: distanze imperfette, termini in più nell'energia, atomi persi. Nessun codice li corregge.
+@ It is free of formula error and has others: imperfect distances, extra terms in the energy, lost atoms. No code corrects them.
+:::
+::: errore Costo della preparazione dello stato ¦ Cost of state preparation
+Far evolvere uno stato semplice è facile. Preparare lo stato fondamentale di una molecola può essere difficile anche per una macchina quantistica: nel caso peggiore è un problema [più duro di NP](unit:spazio-casualita-e-bqp-4).
+@ Making a simple state evolve is easy. Preparing the ground state of a molecule can be hard even for a quantum machine: in the worst case it is a problem [harder than NP](unit:spazio-casualita-e-bqp-4).
+:::
+
+# esercizi
+::: esercizio Massimo numero di spin memorizzabili ¦ Maximum number of storable spins [base]
+Un calcolatore ha $5$ petabyte di memoria. Qual è il massimo numero di spin di cui può scrivere lo stato, con $16$ byte per ampiezza?
+@ A computer has $5$ petabytes of memory. What is the largest number of spins whose state it can write, with $16$ bytes per amplitude?
+>>> soluzione
+**Le ampiezze.** $\tfrac{5\cdot10^{15}}{16}\approx3{,}1\cdot10^{14}$.
+@ **The amplitudes.** $\tfrac{5\cdot10^{15}}{16}\approx3.1\cdot10^{14}$.
+---
+**Gli spin.** $\log_2(3{,}1\cdot10^{14})\approx48{,}2$: quarantotto. Con otto byte per ampiezza, meno precisi, se ne guadagna uno solo.
+@ **The spins.** $\log_2(3.1\cdot10^{14})\approx48.2$: forty-eight. With eight bytes per amplitude, less precise, only one is gained.
+:::
+::: esercizio Scelta del simulatore ¦ Choice of the simulator [base]
+Quale simulatore sceglieresti per: (a) le fasi di una griglia di $200$ magneti con legami uguali; (b) l'energia di una molecola con precisione chimica; (c) un sistema con legami diversi per ogni coppia, scelti da te?
+@ Which simulator would you choose for: (a) the phases of a grid of $200$ magnets with equal bonds; (b) the energy of a molecule to chemical precision; (c) a system with different bonds for every pair, chosen by you?
+>>> soluzione
+**(a)** Analogico: gli atomi di Rydberg hanno quella forma, e le centinaia sono alla loro portata.
+@ **(a)** Analogue: Rydberg atoms have that form, and hundreds are within their reach.
+---
+**(b)** Digitale: serve una precisione che soltanto la correzione degli errori può garantire.
+@ **(b)** Digital: a precision is needed that only error correction can guarantee.
+---
+**(c)** Digitale: ogni legame è un angolo da scegliere. In un sistema analogico le distanze legano fra loro i valori.
+@ **(c)** Digital: every bond is an angle to be chosen. In an analogue system the distances tie the values together.
+:::
+::: esercizio Legge di scala del costo ¦ Scaling law of the cost [medio]
+Di quanto crescono i CNOT della formula del secondo ordine se raddoppiano sia gli spin sia il tempo? E se in più si vuole un errore quattro volte più piccolo?
+@ By how much do the CNOTs of the second-order formula grow if both the spins and the time double? And if one also wants an error four times smaller?
+>>> soluzione
+**Spin e tempo.** $(2\cdot2)^{3/2}=8$ volte.
+@ **Spins and time.** $(2\cdot2)^{3/2}=8$ times.
+---
+**L'errore.** $\tfrac1{\sqrt{1/4}}=2$: in tutto sedici volte. La memoria di chi scrive lo stato, da trenta a sessanta spin, cresce di un miliardo.
+@ **The error.** $\tfrac1{\sqrt{1/4}}=2$: sixteen times in all. The memory of whoever writes the state, from thirty to sixty spins, grows by a billion.
+:::
+::: esercizio Parametri di una rete di tensori ¦ Parameters of a tensor network [medio]
+Uno stato di $n=60$ spin ha a ogni taglio $\chi\le64$. Quanti numeri bastano, con la stima $2n\chi^2$? Quanti ne servirebbero scrivendo tutto? E se il tempo raddoppiasse $\chi$ a ogni unità, dopo dieci unità?
+@ A state of $n=60$ spins has $\chi\le64$ at every cut. How many numbers are enough, with the estimate $2n\chi^2$? How many would be needed by writing everything? And if time doubled $\chi$ at every unit, after ten units?
+>>> soluzione
+**Adesso.** $2\cdot60\cdot4096=491\,520$, contro $2^{60}\approx1{,}15\cdot10^{18}$.
+@ **Now.** $2\cdot60\cdot4096=491\,520$, against $2^{60}\approx1.15\cdot10^{18}$.
+---
+**Dopo dieci unità.** $\chi=64\cdot1024=65\,536$, e i numeri diventano $2\cdot60\cdot2^{32}\approx5{,}2\cdot10^{11}$: un milione di volte di più. Il muro si è spostato dal numero degli spin alla durata.
+@ **After ten units.** $\chi=64\cdot1024=65\,536$, and the numbers become $2\cdot60\cdot2^{32}\approx5.2\cdot10^{11}$: a million times more. The wall has moved from the number of spins to the duration.
+:::
+::: esercizio Limiti della prova di inversione ¦ Limits of the inversion test [avanzato]
+Una macchina esegue $V\approx e^{-iHt}$ e poi $V^\dagger$, e legge $\ket{0\dots0}$ con probabilità $q$. Mostra che $q=1$ non garantisce che $V$ sia l'evoluzione giusta. Quale prova aggiungeresti?
+@ A machine carries out $V\approx e^{-iHt}$ and then $V^\dagger$, and reads $\ket{0\dots0}$ with probability $q$. Show that $q=1$ does not guarantee that $V$ is the right evolution. Which test would you add?
+>>> soluzione
+**Il difetto.** $V^\dagger V=I$ per qualunque $V$ unitaria: anche con angoli sbagliati, o con passi troppo lunghi, l'andata e ritorno riesce. La prova misura il rumore, che non torna indietro, e ignora gli errori sistematici.
+@ **The flaw.** $V^\dagger V=I$ for any unitary $V$: even with wrong angles, or with steps that are too long, the round trip succeeds. The test measures the noise, which does not go back, and ignores systematic errors.
+---
+**Il rimedio.** Confrontare con un caso risolto: gli stessi circuiti con $h=0$, o con pochi spin, o la catena di Pfeuty. Oppure controllare che l'energia media resti costante: un $V$ sbagliato di solito la cambia. $\square$
+@ **The remedy.** Comparing with a solved case: the same circuits with $h=0$, or with few spins, or Pfeuty's chain. Or checking that the mean energy stays constant: a wrong $V$ usually changes it. $\square$
+:::
+
+# domande
+::: domanda Portata di una dichiarazione di vantaggio ¦ Scope of a claim of advantage
+Un gruppo simula $120$ qubit e dichiara di essere tremila volte più veloce del miglior calcolo ordinario. Che cosa sappiamo con certezza?
+@ A group simulates $120$ qubits and declares itself three thousand times faster than the best ordinary calculation. What do we know for certain?
+(x) Che ha superato i metodi provati fino a quel giorno. | Un metodo nuovo può cambiare il confronto.
+@ That it has surpassed the methods tried up to that day. | A new method can change the comparison.
+( ) Che nessun calcolatore ordinario potrà mai farlo. | Servirebbe una dimostrazione, e nessuno l'ha.
+@ That no ordinary computer will ever be able to do it. | A proof would be needed, and nobody has one.
+( ) Che il risultato è corretto. | Va controllato a parte, per esempio su casi risolti.
+@ That the result is correct. | It must be checked separately, for example on solved cases.
+:::
+::: domanda Condizioni sfavorevoli alle reti di tensori ¦ Conditions unfavourable to tensor networks
+In quale caso una rete di tensori ha più difficoltà?
+@ In which case does a tensor network have more difficulty?
+( ) Mille spin in fila, tutti separati. | Senza intreccio bastano due numeri per spin.
+@ A thousand spins in a row, all separate. | Without entanglement two numbers per spin are enough.
+( ) Lo stato fondamentale di una catena con un salto grande. | L'intreccio resta piccolo: è il loro terreno migliore.
+@ The ground state of a chain with a large gap. | Entanglement stays small: it is their best ground.
+(x) Una griglia che evolve a lungo dopo un cambio improvviso. | L'intreccio cresce con il tempo, e ogni taglio attraversa molti legami.
+@ A grid that evolves for long after a sudden change. | Entanglement grows with time, and every cut crosses many bonds.
+:::
+::: domanda Proprietà della simulazione digitale ¦ Properties of digital simulation
+Quale proprietà ha un simulatore digitale e manca a quello analogico?
+@ Which property does a digital simulator have that the analogue one lacks?
+( ) Lavora con più qubit. | Oggi è il contrario: gli analogici arrivano a centinaia o migliaia di atomi.
+@ It works with more qubits. | Today it is the opposite: analogue ones reach hundreds or thousands of atoms.
+(x) Si possono correggere i suoi errori e scegliere qualunque hamiltoniana. | Porte e codici lavorano insieme; un sistema che evolve da solo non si può interrompere per controllarlo.
+@ Its errors can be corrected and any Hamiltonian can be chosen. | Gates and codes work together; a system that evolves by itself cannot be stopped to be checked.
+( ) Non ha errore di formula. | È l'analogico a non averne.
+@ It has no formula error. | It is the analogue one that has none.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- L'analogico imita un sistema con un altro; il digitale lo ricostruisce con porte, e si può correggere.
+@ The analogue one imitates a system with another; the digital one rebuilds it with gates, and can be corrected.
+- Scrivere le ampiezze costa $2^n$; la formula di Trotter costa una potenza di $n$ e di $t$.
+@ Writing the amplitudes costs $2^n$; the Trotter formula costs a power of $n$ and of $t$.
+- I metodi ordinari migliori sfruttano il poco intreccio: il confronto vero è con loro.
+@ The best ordinary methods exploit little entanglement: the true comparison is with them.
+- Un risultato si controlla con casi risolti, quantità conservate e macchine diverse.
+@ A result is checked with solved cases, conserved quantities and different machines.
+:::
+**Prima di questa lezione**: [Circuiti per l'evoluzione temporale](unit:simulazione-quantistica-3); [Ioni intrappolati e atomi neutri](unit:piattaforme-fisiche-3); [Metriche di prestazione](unit:piattaforme-fisiche-4).
+@ **Before this lesson**: [Circuits for time evolution](unit:simulazione-quantistica-3); [Trapped ions and neutral atoms](unit:piattaforme-fisiche-3); [Performance metrics](unit:piattaforme-fisiche-4).
+**Dopo questa lezione**: [Principio variazionale e VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
+@ **After this lesson**: [Variational principle and VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
+**Per approfondire**: S. Ebadi e altri, «Quantum phases of matter on a 256-atom programmable quantum simulator», *Nature*, 2021; Y. Kim e altri, «Evidence for the utility of quantum computing before fault tolerance», *Nature*, 2023; T. Begušić, J. Gray, G. K.-L. Chan, «Fast and converged classical simulations of evidence for the utility of quantum computing before fault tolerance», *Science Advances*, 2024; Google Quantum AI, «Observation of constructive interference at the edge of quantum ergodicity», *Nature*, 2025; J. Lee e altri, «Even more efficient quantum computations of chemistry through tensor hypercontraction», *PRX Quantum*, 2021.
+@ **Further reading**: S. Ebadi and others, “Quantum phases of matter on a 256-atom programmable quantum simulator”, *Nature*, 2021; Y. Kim and others, “Evidence for the utility of quantum computing before fault tolerance”, *Nature*, 2023; T. Begušić, J. Gray, G. K.-L. Chan, “Fast and converged classical simulations of evidence for the utility of quantum computing before fault tolerance”, *Science Advances*, 2024; Google Quantum AI, “Observation of constructive interference at the edge of quantum ergodicity”, *Nature*, 2025; J. Lee and others, “Even more efficient quantum computations of chemistry through tensor hypercontraction”, *PRX Quantum*, 2021.

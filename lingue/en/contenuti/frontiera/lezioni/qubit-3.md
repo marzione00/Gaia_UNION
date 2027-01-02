@@ -89,7 +89,7 @@ The reason is in the previous lesson. A gate preserves the inner products betwee
 
 **Measuring along $x$ with an instrument that measures along $z$.** Many devices can only distinguish $\ket{0}$ from $\ket{1}$. The remedy is to rotate the state before the measurement, so that the desired axis ends up on $z$. The $H$ gate exchanges $x$ and $z$: applying $H$ and measuring along $z$ amounts to measuring along $x$, where $0$ means $\ket{+}$ and $1$ means $\ket{-}$.
 
-::: metodo Predicting the result of a circuit on one qubit
+::: metodo Calculation of the result of a one-qubit circuit
 1. We write the starting point, usually $(0,0,1)$.
 2. We apply the gates in the order of the circuit, from left to right, updating the coordinates.
 3. We choose the axis of the measurement and read the projection.
@@ -100,7 +100,7 @@ A prediction is checked with frequencies. Repeating the test $N$ times on qubits
 
 ## The proof {#dimostrazione}
 
-::: legge The projection rule
+::: legge Projection rule
 If the state has point $\vers{n}$ and we measure along $\vers{m}$, the probability of the result “plus” is $\tfrac12(1+\vers{n}\cdot\vers{m})$.
 :::
 

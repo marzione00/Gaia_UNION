@@ -60,7 +60,7 @@ Trovare la frase è il lavoro creativo, e quattro forme tornano spesso:
 @ **two roads**: the fast method gives the result of the slow and safe one;
 - **un ingresso cambiato in modo noto**: raddoppiando tutti i prezzi il totale raddoppia.
 @ **an input changed in a known way**: doubling all the prices doubles the total.
-::: legge Quanto dice il silenzio ¦ How much silence says
+::: legge Probabilità di rilevare un errore ¦ Probability of detecting an error
 Se una frazione $p$ degli ingressi rivela l'errore, la probabilità di trovarlo in $n$ casi indipendenti è $1-(1-p)^n$. Se $n$ casi sono andati tutti bene, con fiducia del $95$ per cento
 @ If a fraction $p$ of the inputs reveals the error, the probability of finding it in $n$ independent cases is $1-(1-p)^n$. If $n$ cases have all gone well, with a confidence of $95$ per cent
 $$p<\frac3n.$$

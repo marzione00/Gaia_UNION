@@ -51,11 +51,11 @@ Sposta l'ultima casella verso il basso finché le spezzate diventano parallele: 
 
 **I confronti dopo l'analisi.** Per due gruppi con $n$ dati ciascuno l'errore standard della differenza usa la varianza comune: $\sqrt{\tfrac{2\,QM_d}n}$, con i gradi di tutti i gruppi. I valori $p$ delle coppie si correggono, per esempio con la regola di Holm.
 
-::: definizione Blocchi
+::: definizione Disegno a blocchi
 In ogni blocco compaiono tutti i trattamenti, in ordine sorteggiato. Il modello è $y_{ij}=\mu+\alpha_j+\beta_i+\varepsilon_{ij}$, con $\alpha_j$ effetto del trattamento e $\beta_i$ del blocco. La dispersione dovuta ai blocchi si toglie dal resto.
 :::
 
-::: definizione Due fattori
+::: definizione Modello a due fattori
 Con $a$ livelli del primo, $b$ del secondo e $n$ dati in ogni casella, $y_{ijl}=\mu+\alpha_i+\beta_j+\gamma_{ij}+\varepsilon_{ijl}$. L'**interazione** $\gamma_{ij}$ è ciò che resta di una casella dopo la somma dei due effetti: $\bar y_{ij}-\bar y_{i\cdot}-\bar y_{\cdot j}+\bar y$. Ha $(a-1)(b-1)$ gradi.
 :::
 

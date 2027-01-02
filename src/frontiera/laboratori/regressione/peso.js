@@ -6,7 +6,7 @@ import { scelta } from '../comune.js';
 import { Piano } from '../piano.js';
 import { finestraDi, pallino, vicinoA } from '../punti.js';
 
-export const titolo = 'Regressione: quanto pesa un punto';
+export const titolo = 'Punti influenti: leva e distanza di Cook';
 export const predefiniti = {
     coppie: [
         [1, 2.1],

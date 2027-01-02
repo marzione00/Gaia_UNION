@@ -1,5 +1,4 @@
 {
- "Ogni tratto, una volta sola": "Every stretch, only once",
  "Tratti esaminati": "Stretches examined",
  "Parola": "Word",
  "{0} si ricava da {1}.": "{0} is derived from {1}.",
@@ -12,5 +11,6 @@
  "vuota": null,
  "ora": null,
  "fonte": null,
- "via": null
+ "via": null,
+ "Algoritmo di Cocke, Younger e Kasami": "Cocke-Younger-Kasami algorithm"
 }

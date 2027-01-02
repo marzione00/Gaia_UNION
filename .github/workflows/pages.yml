@@ -29,8 +29,8 @@ jobs:
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: dist
-  # Side by side: the labs of the frontier grow with every new sector, so they are shared out (GAIA_LABORATORI=1/2 is the
-  # first of two shares). When a share comes near the limit, one more line is enough.
+  # Side by side: the labs of the frontier grow with every new sector, so they are shared out (GAIA_LABORATORI=1/3 is the
+  # first of three shares). When a share comes near the limit, one more line is enough.
   browser:
     needs: build
     runs-on: ubuntu-latest
@@ -41,15 +41,19 @@ jobs:
         include:
           - share: site
             suites: atlas leggera inglese frontiera
-            parts: sito,ammasso
+            parts: artes,sito,ammasso
           - share: labs-1
             suites: frontiera
             parts: giri
-            labs: 1/2
+            labs: 1/3
           - share: labs-2
             suites: frontiera
             parts: giri
-            labs: 2/2
+            labs: 2/3
+          - share: labs-3
+            suites: frontiera
+            parts: giri
+            labs: 3/3
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

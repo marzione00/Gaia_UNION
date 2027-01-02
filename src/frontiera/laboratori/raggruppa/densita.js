@@ -7,7 +7,7 @@ import { Piano } from '../piano.js';
 import { nuvola } from '../zone.js';
 import { FINESTRA, NUVOLE } from './nuvole.js';
 
-export const titolo = 'Raggruppamento: seguire le zone fitte';
+export const titolo = 'Raggruppamento per densità';
 export const predefiniti = { dati: 'lune', raggio: 0.3, minimo: 4, centri: false, scelto: 0 };
 
 export function apri(q) {

@@ -1,5 +1,4 @@
 {
- "Tre domande, un grafo": "Three questions, one graph",
  "AB": null,
  "BC": null,
  "CD": null,
@@ -28,5 +27,6 @@
  "guasto": null,
  "girato": null,
  "trovato": null,
- "!nessuno": "none"
+ "!nessuno": "none",
+ "Insieme indipendente, copertura, cricca": "Independent set, cover, clique"
 }

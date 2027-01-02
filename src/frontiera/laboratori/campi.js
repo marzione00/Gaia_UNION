@@ -1,4 +1,4 @@
-/** Laboratorio «Curve e campi» (3.7.0): il moto lungo una curva, il lavoro di un campo, vortici e sorgenti dentro un
+/** Laboratorio «Curve, superfici, campi vettoriali» (3.7.0): il moto lungo una curva, il lavoro di un campo, vortici e sorgenti dentro un
  * cerchio, un pezzetto di superficie nello spazio. */
 import * as curva from './campi/curva.js';
 import * as lavoro from './campi/lavoro.js';

@@ -55,7 +55,7 @@ $E_1$ and $E_2$ are **independent given** $H$ if $P(E_1\cap E_2\mid H)=P(E_1\mid
 
 Two words typical of unwanted messages often appear together in the whole mailbox, so they are dependent; within the group of the unwanted they may ignore each other. The **naive Bayes classifier** assumes that this is always so.
 
-::: legge Sum of the weights
+::: legge Additivity of the weights
 If the signals $w_1,\dots,w_n$ are independent given $H$ and given $H^c$, the logarithm of the final odds is $\ln\dfrac{P(H)}{P(H^c)}+\sum_{i=1}^{n}\ln\dfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$.
 :::
 
@@ -71,7 +71,7 @@ $$\parte{t}{\ln\tfrac{40}{60}}+\parte{g}{\ln\tfrac{30}{2}}+\parte{r}{\ln\tfrac{1
 
 The probabilities $P(w\mid H)$ are estimated by counting in an archive of already classified messages. A word never seen among the good ones would have frequency zero and an infinite weight, capable of cancelling all the other votes. This is corrected by adding one imaginary observation on each side: with $k$ occurrences in $n$ messages we use $\tfrac{k+1}{n+2}$.
 
-::: legge The threshold from the costs
+::: legge Optimal decision threshold
 If hiding a good message costs $c$ times as much as letting an unwanted one through, it is best to hide it when the final odds exceed $c$, that is when the probability exceeds $\tfrac{c}{1+c}$.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Filtri: i conti di una pila di strati": "Filters: the numbers of a stack of layers",
  "strati di filtri": "layers of filters",
  "lato di ogni filtro": "side of each filter",
  "Dimezzare la mappa dopo ogni strato": "Halve the map after every layer",
@@ -20,5 +19,6 @@
  "Un quadretto dell’ultima mappa vede l’immagine intera.": "One square of the last map sees the whole image.",
  "Un quadretto dell’ultima mappa vede una zona di {0} per {1}.": "One square of the last map sees an area of {0} by {1}.",
  "ultima": null,
- "tacca sinistra": null
+ "tacca sinistra": null,
+ "Dimensioni, pesi e zona vista degli strati": "Sizes, weights and receptive field of the layers"
 }

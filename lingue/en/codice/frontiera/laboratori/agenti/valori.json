@@ -1,5 +1,4 @@
 {
- "Agenti: quanto vale ogni casella": "Agents: how much each square is worth",
  "probabilità di scivolare di lato": "probability of slipping sideways",
  "costo di ogni passo": "cost of each step",
  "peso del futuro": "weight of the future",
@@ -16,5 +15,6 @@
  "partenza": null,
  "meno": null,
  "stanza {0}": null,
- "tacca nome-tappa": null
+ "tacca nome-tappa": null,
+ "Valore degli stati in un labirinto": "Value of the states in a maze"
 }

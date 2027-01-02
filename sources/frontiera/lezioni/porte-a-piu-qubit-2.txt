@@ -59,7 +59,7 @@ Il punto di partenza è che $\ket+$ e $\ket-$ sono i punti fermi di $X$: $X\ket+
 = $$\mathrm{CNOT}_{10}\,\ket x\ket-=(-1)^x\ket x\ket-.$$
 Il segno è un numero, e un numero davanti a un prodotto si può attribuire all'uno o all'altro fattore. Conviene attribuirlo a $\ket x$: su una sovrapposizione $\alpha\ket0+\beta\ket1$ diventa $\alpha\ket0-\beta\ket1$, cioè una porta $Z$ sul controllo.
 @ The sign is a number, and a number in front of a product can be attributed to either factor. It is convenient to attribute it to $\ket x$: on a superposition $\alpha\ket0+\beta\ket1$ it becomes $\alpha\ket0-\beta\ket1$, that is a gate $Z$ on the control.
-::: legge Il rinculo della fase ¦ The recoil of the phase
+::: legge Rinculo di fase ¦ Phase kickback
 Una porta $U$ è controllata da un qubit, e il bersaglio è in uno stato $\ket u$ con $U\ket u=e^{i\varphi}\ket u$. Allora il bersaglio resta in $\ket u$ e il controllo riceve la porta $P(\varphi)$: $\alpha\ket0+\beta\ket1$ diventa $\alpha\ket0+e^{i\varphi}\beta\ket1$.
 @ A gate $U$ is controlled by a qubit, and the target is in a state $\ket u$ with $U\ket u=e^{i\varphi}\ket u$. Then the target stays in $\ket u$ and the control receives the gate $P(\varphi)$: $\alpha\ket0+\beta\ket1$ becomes $\alpha\ket0+e^{i\varphi}\beta\ket1$.
 :::

@@ -1,5 +1,4 @@
 {
- "Generare: una campana che ne imita due": "Generating: one bell that imitates two",
  "centro della campana": "centre of the bell",
  "larghezza della campana": "width of the bell",
  "La migliore che copre": "The best that covers",
@@ -14,5 +13,6 @@
  "spezzata uno": null,
  "spezzata due": null,
  "tacca sinistra nome-uno": null,
- "tacca sinistra nome-due": null
+ "tacca sinistra nome-due": null,
+ "Divergenza nei due versi: copertura e selezione": "Divergence in the two directions: coverage and selection"
 }

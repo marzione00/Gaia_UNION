@@ -59,7 +59,7 @@ $$\ket{0\cdots0}\ket\psi\;\to\;\sum_ka_k\ket{\widetilde\varphi_k}\ket{u_k},$$
 
 dove $\ket{\widetilde\varphi_k}$ è il registro concentrato attorno a $2^t\varphi_k$.
 
-::: legge La lettura sceglie un livello
+::: legge Proiezione su un livello
 Se le fasi sono abbastanza distanti da non confondersi, la lettura cade nel gruppo di $\varphi_k$ con probabilità $|a_k|^2$, e il bersaglio resta in $\ket{u_k}$.
 :::
 
@@ -81,7 +81,7 @@ $$\varphi=\parte{p}{+\frac\theta\pi}\ \text{oppure}\ \parte{m}{-\frac\theta\pi}\
 
 Lo stato uniforme da cui parte la ricerca contiene i due stati propri con pesi uguali, ed è già la preparazione giusta.
 
-::: legge Il conteggio quantistico
+::: legge Conteggio quantistico
 Con $t$ controlli si usa la scatola $2^t-1$ volte. Con probabilità almeno $\tfrac8{\pi^2}$ il numero stimato dista da quello vero al più $\dfrac{2\pi\sqrt{M(N-M)}}{2^t}+\dfrac{\pi^2N}{2^{2t}}$.
 :::
 
@@ -274,6 +274,6 @@ Vuoi dimezzare l'errore su un'energia. Che cosa deve raddoppiare?
 
 **Prima di questa lezione**: [Precisione della stima](unit:stima-di-fase-3); [Interpretazione geometrica](unit:algoritmo-di-grover-2).
 
-**Dopo questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1).
+**Dopo questa lezione**: [Fattorizzazione e ricerca del periodo](unit:algoritmo-di-shor-1); [Hamiltoniana e livelli di energia](unit:simulazione-quantistica-1); [Principio variazionale e VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
 
 **Per approfondire**: D. S. Abrams, S. Lloyd, «Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors», 1999; G. Brassard, P. Høyer, A. Tapp, «Quantum counting», 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, «Simulated quantum computation of molecular energies», 2005.

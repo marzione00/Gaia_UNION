@@ -6,7 +6,7 @@ import { candidatiSegreto, circuitoSegreto, paritaDi } from '../../quantistica.j
 import { casella, pulsante, sv } from '../comune.js';
 import { altezzaSchema, schema } from '../registro/schema.js';
 
-export const titolo = 'Oracolo: un numero segreto';
+export const titolo = 'Algoritmo di Bernstein-Vazirani';
 export const predefiniti = { segreto: 11, domanda: 1, aperta: false, rovescia: false };
 const BIT = 4;
 

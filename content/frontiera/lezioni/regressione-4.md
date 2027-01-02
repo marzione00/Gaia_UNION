@@ -57,7 +57,7 @@ La **leva** $h_i$ è il posto $i$ sulla diagonale di $H$: quanto $\hat y_i$ si s
 
 Come regola pratica si guardano da vicino le leve oltre $\tfrac{2p}n$, i residui standardizzati oltre $2$ o $3$, le distanze di Cook vicine o superiori a $1$. Il sesto punto ha leva $0{,}89$ e distanza $16$.
 
-::: legge Togliere un dato senza rifare i conti
+::: legge Residuo con un dato escluso
 La previsione di $y_i$ fatta senza il dato $i$ sbaglia di $\dfrac{e_i}{1-h_i}$.
 :::
 

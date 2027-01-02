@@ -56,7 +56,7 @@ Le due rette si incontrano sempre, perché una ha pendenza doppia dell'altra. La
 @ The two lines always meet, because one has twice the slope of the other. The position of the meeting point decides whether quantum search is a tool or a curiosity.
 
 # formalismo
-::: legge Il limite di Bennett, Bernstein, Brassard e Vazirani ¦ The limit of Bennett, Bernstein, Brassard and Vazirani
+::: legge Limite di Bennett, Bernstein, Brassard e Vazirani ¦ Bound of Bennett, Bernstein, Brassard and Vazirani
 Un metodo quantistico che decide se una scatola su $N$ casi ha una soluzione, sbagliando al più una volta su tre, fa almeno $\tfrac{\sqrt N}6$ domande. Nessun algoritmo può quindi migliorare la ricerca senza struttura di più di un fattore costante.
 @ A quantum method that decides whether a box on $N$ cases has a solution, erring at most once in three, asks at least $\tfrac{\sqrt N}6$ questions. No algorithm can therefore improve unstructured search by more than a constant factor.
 :::

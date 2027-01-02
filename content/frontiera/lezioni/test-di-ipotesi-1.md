@@ -45,7 +45,7 @@ Se il concime è inutile ogni pianta sarebbe cresciuta uguale con o senza: le et
 Aumenta i rimescolamenti uno alla volta e guarda dove cadono le differenze. Poi mostrali tutti: la differenza osservata sta nel mucchio o in una coda? Conta le divisioni estreme sulle due code.
 :::
 
-Il rimescolamento usa una cosa sola: che le etichette siano state assegnate a caso. Niente campane, niente deviazioni. È anche il motivo per cui negli esperimenti si sorteggia: il sorteggio autorizza il calcolo.
+Il metodo si chiama **test di permutazione**. Il rimescolamento usa una cosa sola: che le etichette siano state assegnate a caso. Niente campane, niente deviazioni. È anche il motivo per cui negli esperimenti si sorteggia: il sorteggio autorizza il calcolo.
 
 ## Il formalismo {#formalismo}
 

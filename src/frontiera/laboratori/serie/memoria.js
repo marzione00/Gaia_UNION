@@ -6,7 +6,7 @@ import { pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, assi, finestraDi } from '../punti.js';
 
-export const titolo = 'Serie: quanto ricorda una serie';
+export const titolo = 'Autocorrelazione di una serie';
 export const predefiniti = { memoria: 0.8, n: 120, ritardi: 20 };
 
 export function apri(q) {

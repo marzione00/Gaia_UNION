@@ -1,4 +1,4 @@
-/** Laboratorio «Varianza» (3.13.0): distanza fra i gruppi e dispersione dentro i gruppi, la legge del loro rapporto, due
+/** Laboratorio «Analisi della varianza» (3.13.0): distanza fra i gruppi e dispersione dentro i gruppi, la legge del loro rapporto, due
  * fattori che si combinano, i valori ridotti al loro posto in fila. */
 import { quadro } from './quadro.js';
 import * as fattori from './varianza/fattori.js';

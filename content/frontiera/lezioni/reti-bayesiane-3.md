@@ -63,7 +63,7 @@ Si ripete finché resta la variabile chiesta. Gli indizi si fissano prima di com
 
 **Il costo** lo decide la tabella più grande incontrata. In una rete ad albero, eliminando dalle foglie, le tabelle restano piccole e il lavoro cresce come il numero dei nodi. In una rete molto intrecciata nessun ordine evita tabelle enormi: il problema in generale è NP-difficile.
 
-::: definizione Tre modi di estrarre
+::: definizione Metodi di campionamento
 **Scartare.** Si simulano casi interi, dai genitori ai figli, e si tengono quelli in accordo con gli indizi.
 
 **Pesare.** Gli indizi si fissano invece di estrarli, e ogni caso conta per il prodotto delle probabilità che gli indizi avrebbero avuto.

@@ -74,8 +74,8 @@ $QK^{\mathsf T}$ is an $n\times n$ table with one comparison for every pair of p
 
 **Looking only backwards.** A model that writes predicts the next word, and the words after it are the answer: seeing them would be cheating. Before softmax we put $-\infty$ in all the cells with $j>i$, and their shares become zero. This is the **mask**.
 
-::: legge Order is information to be added
-Without a mask and without the mark of the place, if we swap two rows of $X$ the same two rows of the result are swapped, and everything else stays the same.
+::: legge Permutation equivariance
+Without a mask and without the mark of the place, if we swap two rows of $X$ the same two rows of the result are swapped, and everything else stays the same. Attention is said to be **permutation equivariant**.
 :::
 
 **What it costs.** The comparisons are $n^2$: doubling the text quadruples the work. In exchange any two words are only **one** step apart, and all the calculations can be done together, without waiting for the previous word.

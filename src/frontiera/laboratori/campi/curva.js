@@ -5,7 +5,7 @@ import { fraEstremi } from '../comune.js';
 import { pianoUguale } from '../livelli/mappa.js';
 import { cerchio, vettore } from './frecce.js';
 
-export const titolo = 'Percorrere una curva';
+export const titolo = 'Curve parametriche: velocità e curvatura';
 export const predefiniti = { curva: ['t', 't^2'], t: [-1.6, 1.6], x: [-2.4, 2.4], cy: 1, da: -0.6 };
 
 const n3 = x => numero(x, 3),

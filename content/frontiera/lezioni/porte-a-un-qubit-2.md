@@ -59,7 +59,7 @@ Una matrice $U$ è **unitaria** quando $U^\dagger U=I$, dove $U^\dagger$ si otti
 
 La condizione toglie quattro degli otto numeri: due lunghezze fissate, e un prodotto interno, complesso, uguale a zero. Ne restano quattro. Tre sono il giro, e il quarto è una **fase comune** a tutta la matrice, che nessuna misura sul qubit può vedere.
 
-::: legge La formula di un giro
+::: legge Matrice di una rotazione
 Il giro di un angolo $\theta$ attorno all'asse $\hat n=(n_x,n_y,n_z)$, di lunghezza $1$, è la matrice
 
 $$R_{\hat n}(\theta)=\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,\bigl(n_xX+n_yY+n_zZ\bigr).$$

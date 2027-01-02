@@ -1,5 +1,4 @@
 {
- "Serie: correlazioni nate dal nulla": "Series: correlations born of nothing",
  "memoria φ": "memory φ",
  "Correla le variazioni": "Correlate the changes",
  "Un’altra coppia": "Another pair",
@@ -14,5 +13,6 @@
  "Due serie che vagano si somigliano per caso.": "Two wandering series resemble each other by chance.",
  "Con poca memoria succede di rado.": "With little memory it rarely happens.",
  "lunghezza": "length",
- "corsa": null
+ "corsa": null,
+ "Correlazioni spurie fra serie vaganti": "Spurious correlations between wandering series"
 }

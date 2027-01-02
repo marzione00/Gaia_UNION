@@ -1,5 +1,4 @@
 {
- "Una sostituzione alla volta": "One substitution at a time",
  "prima la più esterna": "the outermost first",
  "prima gli argomenti": "the arguments first",
  "per valore, fuori dalle funzioni": "by value, outside functions",
@@ -14,5 +13,6 @@
  "Nulla da ridurre: è la forma finale{0}.": "Nothing to reduce: this is the final form{0}.",
  ", il numero {0}": ", the number {0}",
  "Dopo {0} riduzioni si va ancora avanti: qui la dimostrazione si ferma.": "After {0} reductions it is still going: the demonstration stops here.",
- "La funzione colorata riceve l’argomento accanto: lo mette al posto del suo nome.": "The coloured function receives the argument beside it: it puts it in place of its name."
+ "La funzione colorata riceve l’argomento accanto: lo mette al posto del suo nome.": "The coloured function receives the argument beside it: it puts it in place of its name.",
+ "Riduzione di un termine": "Reduction of a term"
 }

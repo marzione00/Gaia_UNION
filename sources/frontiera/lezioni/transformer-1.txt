@@ -79,9 +79,9 @@ Vale $1$ se le righe hanno la stessa direzione, $0$ se sono perpendicolari.
 = $$P_{i,2k}=\sin\frac{i}{10000^{2k/d}},\qquad P_{i,2k+1}=\cos\frac{i}{10000^{2k/d}}.$$
 Le prime colonne oscillano in fretta e distinguono posti vicini, le ultime variano lentamente e dicono in che parte del testo ci si trova: come le lancette di un orologio.
 @ The first columns oscillate quickly and tell neighbouring places apart, the last vary slowly and say which part of the text we are in: like the hands of a clock.
-::: legge Una parola dalle sue compagnie ¦ A word from the company it keeps
-Il significato di una parola si ricava in buona parte dalle parole che le stanno attorno. È l'ipotesi su cui poggiano tutte le tabelle imparate dai testi.
-@ The meaning of a word can largely be recovered from the words around it. It is the hypothesis on which all tables learned from texts rest.
+::: legge Ipotesi distribuzionale ¦ Distributional hypothesis
+Il significato di una parola si ricava in buona parte dalle parole che le stanno attorno. È l'**ipotesi distribuzionale**, su cui poggiano tutte le tabelle imparate dai testi.
+@ The meaning of a word can largely be recovered from the words around it. It is the **distributional hypothesis**, on which all tables learned from texts rest.
 :::
 ::: approfondimento Da una compressione a un vocabolario ¦ From a compression to a vocabulary
 Le fusioni successive nacquero nel $1994$ per tutt'altro: Philip Gage le propose per **comprimere** i file, sostituendo la coppia di byte più frequente con un byte libero. Nel $2015$ Rico Sennrich, Barry Haddow e Alexandra Birch le usarono per tradurre le parole rare. L'idea del significato dalle compagnie è dei linguisti: «conoscerai una parola dalla compagnia che tiene», scrisse John Firth nel $1957$. Nel $2013$ Tomas Mikolov e colleghi impararono tabelle da miliardi di parole, e videro che alcune differenze fra righe si ripetono: da «Parigi» a «Francia» si va quasi nella stessa direzione che da «Roma» a «Italia».

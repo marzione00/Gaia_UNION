@@ -83,7 +83,7 @@ $$\parte{a}{\tfrac12\ket{a}\bra{a}+\tfrac12\ket{b}\bra{b}}=\parte{b}{\tfrac34\ke
 [r] il punto : sta in $z=\tfrac12$, e nessuna misura dice quale corda sia stata usata
 :::
 
-::: legge Il punto dentro la sfera
+::: legge Rappresentazione nella sfera di Bloch
 Ogni matrice densità di un qubit si scrive in un modo solo come
 
 $$\rho=\tfrac12\bigl(I+xX+yY+zZ\bigr),\qquad x^2+y^2+z^2\le1.$$
@@ -93,7 +93,7 @@ I tre numeri sono le medie di $X$, $Y$, $Z$, e il punto di una ricetta è la med
 
 La [sfera degli stati](unit:qubit-2) diventa così una palla piena: sulla superficie gli stati puri, dentro le miscele, al centro il caso completo.
 
-::: metodo Usare una matrice densità
+::: metodo Calcolo con la matrice densità
 1. La probabilità di leggere $\ket m$ è $\bra m\rho\ket m$.
 2. La media di una grandezza $A$ è $\operatorname{Tr}(\rho A)$, la somma degli elementi sulla diagonale del prodotto.
 3. Una porta $U$ trasforma $\rho$ in $U\rho U^\dagger$.

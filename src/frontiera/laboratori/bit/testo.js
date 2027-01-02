@@ -3,7 +3,7 @@ import { esadecimale, utf8 } from '../../sistemi.js';
 import { el, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Dal carattere ai byte';
+export const titolo = 'Codifica UTF-8: dal carattere ai byte';
 export const predefiniti = { testo: 'caffè', scelto: 4 };
 
 export function apri(q) {

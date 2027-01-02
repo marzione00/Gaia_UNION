@@ -81,7 +81,7 @@ Sono la stessa domanda con unità diverse: ogni riga si ottiene dalla prima con 
 = $$\langle A\rangle=\sum_kp_k\,a_k,\qquad \Delta A=\sqrt{\sum_kp_k\,(a_k-\langle A\rangle)^2}.$$
 La media dice dove sta il centro, la deviazione quanto le letture se ne allontanano. Sono le definizioni consuete della statistica; di quantistico c'è l'origine delle probabilità.
 @ The mean says where the centre is, the deviation how far the readings stray from it. They are the usual definitions of statistics; what is quantum is the origin of the probabilities.
-::: legge Con due valori opposti ¦ With two opposite values
+::: legge Media di una grandezza a due valori ¦ Mean of a two-valued quantity
 Se i valori sono $+1$ e $-1$ e lo stato forma sulla sfera un angolo $\theta$ con l'asse,
 @ If the values are $+1$ and $-1$ and the state forms an angle $\theta$ with the axis on the sphere,
 = $$\langle A\rangle=\cos\theta,\qquad \Delta A=\sin\theta.$$

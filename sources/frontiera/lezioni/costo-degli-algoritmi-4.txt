@@ -48,7 +48,7 @@ Nel terzo programma ogni riga gira otto volte o poco più, e il conteggio sembra
 @ In the third program every line runs eight times or little more, and the count looks innocent. The work is **inside** `pop(0)`, which moves all the others: $7+6+\dots+0=28$. Counting the lines is useful, knowing how much each costs is more so.
 
 # formalismo
-::: metodo L'esperimento del raddoppio ¦ The doubling experiment
+::: metodo Esperimento del raddoppio ¦ Doubling experiment
 1. Si prepara un generatore di dati di dimensione $n$, del tipo che il programma incontrerà davvero.
 @ 1. We prepare a generator of data of size $n$, of the kind the program will really meet.
 2. Si misura per $n,2n,4n,\dots$, più volte ciascuno, e si tiene il **minimo**: il rumore può soltanto allungare.
@@ -77,10 +77,12 @@ Con molte misure si cerca la retta che le segue meglio, cioè si fa una **regres
 Con gli assi logaritmici la curva di $n\log n$ sembra una retta. In che cosa differisce da quella di $n$? Fino a quale $n$ si arriva, con ciascuna, entro i passi indicati?
 @ With logarithmic axes the curve of $n\log n$ looks like a straight line. How does it differ from that of $n$? Up to which $n$ can one go, with each, within the steps indicated?
 :::
-::: legge Quanto si può guadagnare ¦ How much can be gained
+::: legge Legge di Amdahl ¦ Amdahl's law
 Se una parte del programma occupa la frazione $q$ del tempo e la si rende $s$ volte più veloce, il programma intero accelera di
 @ If a part of the program takes the fraction $q$ of the time and is made $s$ times faster, the whole program speeds up by
 $$\frac1{(1-q)+\tfrac qs}\;<\;\frac1{1-q}.$$
+È la **legge di Amdahl**, enunciata da Gene Amdahl nel $1967$.
+@ This is **Amdahl's law**, stated by Gene Amdahl in $1967$.
 :::
 Con $q=0{,}1$ nemmeno una velocità infinita guadagna più dell'$11\%$. Con $q=0{,}7$ si può arrivare a $3{,}3$ volte. Prima si misura $q$, poi si decide se vale la pena. Uno strumento che misura il tempo di ogni funzione si chiama **profilatore**, e quasi ogni linguaggio ne ha uno.
 @ With $q=0.1$ not even an infinite speed gains more than $11\%$. With $q=0.7$ we can get to $3.3$ times. First we measure $q$, then decide whether it is worth it. An instrument that measures the time of every function is called a **profiler**, and almost every language has one.

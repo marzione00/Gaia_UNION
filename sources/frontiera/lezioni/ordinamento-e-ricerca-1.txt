@@ -74,7 +74,7 @@ $$\parte{i}{I(v)}=\#\{\,\parte{p}{j<k}\ :\ \parte{x}{v_j>v_k}\,\}$$
 @ | selection | $\tfrac{n(n-1)}2$, always | at most $n-1$ exchanges | no advantage |
 | inserimento | fra $I$ e $I+n-1$ | $I$ caselle | $n-1$ confronti |
 @ | insertion | between $I$ and $I+n-1$ | $I$ boxes | $n-1$ comparisons |
-::: legge Il lavoro dell'inserimento ¦ The work of insertion
+::: legge Costo dell'ordinamento per inserimento ¦ Cost of insertion sort
 L'ordinamento per inserimento sposta gli elementi di $I(v)$ caselle in tutto, e fa fra $I(v)$ e $I(v)+n-1$ confronti. Qualunque metodo che scambi soltanto elementi **vicini** ha bisogno di almeno $I(v)$ scambi.
 @ Insertion sort moves the elements by $I(v)$ boxes in all, and makes between $I(v)$ and $I(v)+n-1$ comparisons. Any method that exchanges only **neighbouring** elements needs at least $I(v)$ exchanges.
 :::

@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, percento, sottoLaCurva } from '../punti.js';
 
-export const titolo = 'Stime: un’opinione che impara';
+export const titolo = 'Stima bayesiana di una proporzione';
 export const predefiniti = { prima: [2, 2], successi: 7, prove: 10, massimo: 100 };
 
 export function apri(q) {

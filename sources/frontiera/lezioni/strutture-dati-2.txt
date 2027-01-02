@@ -71,7 +71,7 @@ $$\parte{l}{C_{\text{⟦liste¦lists⟧}}\approx1+\frac{\alpha}{2}}\qquad\parte{
 [v] $\tfrac1{1-\alpha}$ : con i vicini, vicino al pieno il costo esplode: a $\alpha=0{,}9$ vale $5{,}5$
 @ with neighbours, close to full the cost explodes: at $\alpha=0.9$ it is worth $5.5$
 :::
-::: legge Costo costante, in media ¦ Constant cost, on average
+::: legge Costo medio delle operazioni ¦ Average cost of the operations
 Se $h$ sparge le chiavi come se fossero estratte a caso e si tiene $\alpha$ sotto una soglia fissa, trovare, inserire e togliere costano in media un numero di confronti che **non dipende da $n$**.
 @ If $h$ scatters the keys as if they were drawn at random and $\alpha$ is kept under a fixed threshold, finding, inserting and removing cost on average a number of comparisons that **does not depend on $n$**.
 :::

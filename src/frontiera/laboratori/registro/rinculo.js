@@ -5,7 +5,7 @@ import { numero } from '../../calcolo.js';
 import { coppiaDi, nomiDi } from '../../quantistica.js';
 import { el, scelta, sv } from '../comune.js';
 
-export const titolo = 'Registro: chi cambia sotto un CNOT';
+export const titolo = 'Rinculo di fase in un CNOT';
 export const predefiniti = { controllo: '+', bersaglio: '-', porta: 'CNOT' };
 const NOMI = [
         ['0', '|0⟩'],

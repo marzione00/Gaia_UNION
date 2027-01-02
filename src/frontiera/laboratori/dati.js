@@ -1,4 +1,4 @@
-/** Laboratorio «Dati» (3.13.0): un gruppo di valori con la media e la mediana, le classi di un istogramma, più gruppi a
+/** Laboratorio «Statistica descrittiva» (3.13.0): un gruppo di valori con la media e la mediana, le classi di un istogramma, più gruppi a
  * confronto, coppie di misure con la loro retta. */
 import * as confronto from './dati/confronto.js';
 import * as istogramma from './dati/istogramma.js';

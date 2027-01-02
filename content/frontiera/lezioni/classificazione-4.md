@@ -65,7 +65,7 @@ La funzione si chiama **softmax**: è un massimo addolcito. Con due classi e un 
 
 Per le cifre i coefficienti sono $10\times(64+1)=650$, con trecento esempi. Serve un freno, lo stesso della regressione.
 
-::: legge Confini diritti
+::: legge Geometria delle regioni di decisione
 Il confine fra due classi è l'iperpiano $z_j=z_k$, e la regione di ogni classe è un poliedro convesso. Se due cifre $5$ sono riconosciute, ogni media pesata delle loro griglie lo è.
 :::
 

@@ -56,7 +56,7 @@ Nel totale il successo è $0{,}78$ per A e $0{,}8257$ per B, e la correlazione f
 $Z$ è un **confondente** per il legame fra $X$ e $Y$ se influenza sia $X$ sia $Y$. Dentro ogni valore di $Z$ il legame può essere diverso, o opposto, rispetto al totale.
 @ $Z$ is a **confounder** for the link between $X$ and $Y$ if it influences both $X$ and $Y$. Within each value of $Z$ the link can be different from, or opposite to, that in the total.
 :::
-::: legge Confronto a parità di condizioni ¦ Comparison under equal conditions
+::: legge Aggiustamento per un confondente ¦ Adjustment for a confounder
 Se $Z$ è l'unico confondente, l'effetto di fissare $X=x$ si calcola pesando ogni gruppo con la sua frequenza nella popolazione intera: $\sum_z P(Y=1\mid X=x,Z=z)\,P(Z=z)$.
 @ If $Z$ is the only confounder, the effect of setting $X=x$ is calculated by weighting every group with its frequency in the whole population: $\sum_z P(Y=1\mid X=x,Z=z)\,P(Z=z)$.
 :::

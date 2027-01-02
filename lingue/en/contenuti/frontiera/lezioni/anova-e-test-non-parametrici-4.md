@@ -47,7 +47,7 @@ Move the largest value away and compare the two $p$. Then bring it back until it
 
 The **rank** of a datum is its place in the queue of all the data, starting from the smallest; those that tie receive the mean of the places occupied.
 
-::: definizione The Mann and Whitney test
+::: definizione Mann-Whitney test
 Given two groups of $n$ and $m$ observations, $U$ is the number of pairs, one per group, in which the first wins; ties count a half. With $R$ the sum of the ranks of the first group, $U=R-\tfrac{n(n+1)}2$. If the two populations are equal, all the $\binom{n+m}n$ arrangements of the places are equally probable.
 :::
 

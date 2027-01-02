@@ -3,7 +3,7 @@ import { fila, ordina, ORDINA } from '../../algoritmi.js';
 import { scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Un confronto alla volta';
+export const titolo = 'Ordinamento: confronti e spostamenti';
 export const predefiniti = {
     algoritmo: 'inserimento',
     dati: null,

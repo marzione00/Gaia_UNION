@@ -1,6 +1,4 @@
 {
- "Eliminazione di Gauss: un sistema, riga per riga": "Gaussian elimination: a system, row by row",
- "Eliminazione di Gauss: una matrice, riga per riga": "Gaussian elimination: a matrix, row by row",
  "lab-formula lab-grande": "lab-formula lab-grande",
  "Moltiplicatore k, anche una frazione come −3/2": "Multiplier k, a fraction such as −3/2 is allowed",
  "lab-piano lab-rette": "lab-piano lab-rette",
@@ -37,5 +35,7 @@
  "asse": null,
  "retta ": null,
  " no": null,
- " si": null
+ " si": null,
+ "Eliminazione di Gauss: soluzione di un sistema": "Gaussian elimination: solution of a system",
+ "Eliminazione di Gauss: riduzione di una matrice": "Gaussian elimination: reduction of a matrix"
 }

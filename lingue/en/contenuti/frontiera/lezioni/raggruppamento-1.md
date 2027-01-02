@@ -61,7 +61,7 @@ In the drawing $k=3$: three groups of five points, each tied to its own centre b
 
 With the centres fixed, every point goes to the nearest. With the groups fixed, the best centre is their **mean**: it is the value that minimises the sum of squares, as in least squares. The two conditions together give the method of the next lesson.
 
-::: legge Within and between the groups
+::: legge Decomposition of the total dispersion
 The total dispersion divides into two parts:
 
 $$\sum_i\lVert x_i-\bar x\rVert^2=\sum_i\lVert x_i-c_{g(i)}\rVert^2+\sum_mn_m\lVert c_m-\bar x\rVert^2.$$

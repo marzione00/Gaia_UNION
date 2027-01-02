@@ -51,7 +51,7 @@ Con zero ipotesi vere la soglia semplice continua a dichiarare cinque scoperte s
 
 Con $m$ test indipendenti senza alcun effetto, la probabilità di almeno un falso allarme è $1-(1-\alpha)^m$: $64\%$ con $m=20$, $99{,}4\%$ con $m=100$.
 
-::: definizione Due garanzie
+::: definizione Errore di famiglia e quota di false scoperte
 **Errore di famiglia**: la probabilità di anche un solo falso allarme fra gli $m$ test. **Quota di false scoperte**: il valore atteso del rapporto fra falsi allarmi e ipotesi dichiarate.
 :::
 

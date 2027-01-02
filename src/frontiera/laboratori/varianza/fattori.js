@@ -6,7 +6,7 @@ import { casella, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, finestraDi, pallino, scriviP, tabellina, TINTE } from '../punti.js';
 
-export const titolo = 'Varianza: due fattori e la loro interazione';
+export const titolo = 'Disegno a due fattori: interazione';
 export const predefiniti = {
     righe: ['a1', 'a2'],
     colonne: ['b1', 'b2'],

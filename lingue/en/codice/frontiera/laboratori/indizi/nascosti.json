@@ -1,5 +1,4 @@
 {
- "Indizi e credenze: il dado scambiato": "Clues and beliefs: the swapped die",
  "probabilità del 6 col dado truccato": "probability of a 6 with the loaded die",
  "probabilità di scambio a ogni lancio": "probability of a swap at every throw",
  "lanci già visti": "throws already seen",
@@ -24,5 +23,6 @@
  " sei": null,
  "!vero": "true",
  "Una serie di 6 alza il sospetto, e i lanci venuti dopo correggono i dubbi. Con il senno di poi, dadi indovinati: {0} su {1}.": "A run of 6s raises the suspicion, and the throws that come later correct the doubts. With hindsight, dice guessed: {0} out of {1}.",
- "!fila": "row"
+ "!fila": "row",
+ "Modello di Markov nascosto: stato di un dado": "Hidden Markov model: state of a die"
 }

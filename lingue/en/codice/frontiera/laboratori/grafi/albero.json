@@ -1,5 +1,4 @@
 {
- "Collegare tutto al minor costo": "Connecting everything at the lowest cost",
  "archi presi": "edges taken",
  "archi scartati": "edges discarded",
  "costo fin qui": "cost so far",
@@ -12,5 +11,6 @@
  "!nessuno": "none",
  "scelto": null,
  "preso": null,
- "scartato": null
+ "scartato": null,
+ "Albero di costo minimo: algoritmo di Kruskal": "Minimum-cost tree: Kruskal’s algorithm"
 }

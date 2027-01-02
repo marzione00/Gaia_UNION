@@ -76,7 +76,7 @@ $$w\leftarrow w-\eta\,\frac{\hat m}{\sqrt{\hat q}+\varepsilon},\qquad \hat m=\fr
 
 In this way every weight moves by about $\eta$ at every step, whether its gradients are huge or tiny. The usual values are $\beta_1=0.9$, $\beta_2=0.999$ and $\varepsilon=10^{-8}$; the two final divisions correct for starting from zero.
 
-::: legge Quadratic valleys
+::: legge Convergence on quadratic functions
 Let $f$ be quadratic with curvatures between $\lambda$ and $\kappa\lambda$. With the best plain step the distance from the minimum is multiplied at every step by $\tfrac{\kappa-1}{\kappa+1}$. With the best momentum the factor becomes, in the long run, $\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$.
 :::
 

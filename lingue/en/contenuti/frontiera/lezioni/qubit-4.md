@@ -82,7 +82,7 @@ A fourth application, the distribution of secret keys, exploits the fact that me
 
 ## The proof {#dimostrazione}
 
-::: legge The precision on the phase
+::: legge Uncertainty of the phase
 If $\varphi$ is obtained from the frequency of the result $0$ over $N$ independent trials, the typical error is $\Delta\varphi=\tfrac{1}{\sqrt N}$ radians, whatever $\varphi$ is, provided it differs from a multiple of $\pi$ and $N$ is large.
 :::
 

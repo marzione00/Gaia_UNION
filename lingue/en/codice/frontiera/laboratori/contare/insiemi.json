@@ -1,5 +1,4 @@
 {
- "Tre insiemi che si sovrappongono": "Three overlapping sets",
  "AB": null,
  "AC": null,
  "BC": null,
@@ -16,5 +15,6 @@
  "dentro grande": null,
  "{0} − {1} + {2} = {3}: chi sta in due insiemi era contato due volte, chi sta in tutti e tre torna in conto alla fine.": "{0} − {1} + {2} = {3}: what lies in two sets was counted twice, what lies in all three is counted again at the end.",
  "gruppo ": null,
- "nome ": null
+ "nome ": null,
+ "Inclusione ed esclusione su tre insiemi": "Inclusion and exclusion on three sets"
 }

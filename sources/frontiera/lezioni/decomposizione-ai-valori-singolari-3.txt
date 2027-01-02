@@ -81,7 +81,7 @@ $$A^+\parte{b}{\vect{b}}=\sum_{i=1}^{r}\frac{\parte{p}{\vect{u}_i\cdot\vect{b}}}
 [v] $\vect{v}_i$ : la freccia di partenza che produceva quell'asse
 @ the starting arrow that produced that axis
 :::
-::: legge Che cosa risolve la pseudoinversa ¦ What the pseudoinverse solves
+::: legge Soluzione di norma minima ¦ Minimum-norm solution
 Fra tutti i vettori che rendono minima $\lVert A\vect{x}-\vect{b}\rVert$, $\vect{x}^+=A^+\vect{b}$ è quello di lunghezza minima, ed è unico.
 @ Among all the vectors that minimise $\lVert A\vect{x}-\vect{b}\rVert$, $\vect{x}^+=A^+\vect{b}$ is the one of minimum length, and it is unique.
 :::

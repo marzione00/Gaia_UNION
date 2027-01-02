@@ -3,7 +3,7 @@ import { onda, RETI } from '../../sistemi.js';
 import { sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Segnali nel tempo';
+export const titolo = 'Reti sequenziali: segnali nel tempo';
 export const predefiniti = { rete: 'scorrimento', segnali: { d: '1011000000' } };
 
 const X0 = 74,

@@ -85,7 +85,7 @@ Le tre matrici hanno una composizione precisa.
 - La **diagonale di $D$** contiene gli autovalori, nello stesso ordine: il primo autovalore è quello della prima colonna di $P$, e così via.
 - La matrice $P^{-1}$ è l'inversa di $P$, e si calcola dopo aver scelto $P$.
 
-::: metodo Diagonalizzare una matrice $n\times n$
+::: metodo Diagonalizzazione di una matrice $n\times n$
 1. Scrivi il polinomio caratteristico e trova gli autovalori con le loro molteplicità algebriche.
 2. Per ogni autovalore risolvi $(A-\lambda I)\vect{v}=\vect{0}$ e scegli una base dell'autospazio.
 3. Conta gli autovettori trovati. Se sono meno di $n$ la matrice è priva di una base di autovettori e il procedimento si ferma.
@@ -101,7 +101,7 @@ La potenza di una matrice diagonalizzabile si è ridotta alla potenza di alcuni 
 
 ## La dimostrazione {#dimostrazione}
 
-::: legge Quando una matrice si diagonalizza
+::: legge Criterio di diagonalizzabilità
 Una matrice $A$ di dimensione $n\times n$ è diagonalizzabile se e solo se possiede $n$ autovettori linearmente indipendenti.
 :::
 

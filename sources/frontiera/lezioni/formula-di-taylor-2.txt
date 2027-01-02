@@ -52,7 +52,7 @@ A ogni dimezzamento lo scarto si divide per circa $32$, come promette la quinta 
 @ At every halving the error is divided by about $32$, as the fifth power promises. At $1$ the errors are $0.0081$, $0.0002$, $0.0000027$: every pair of degrees divides by $42$, then by $72$, because $6\cdot7$ and $8\cdot9$ enter the denominator. For the root the error is greater to the left of the centre: towards zero the derivatives of $\sqrt x$ blow up, and the ceiling rises.
 
 # formalismo
-::: definizione Il resto ¦ The remainder
+::: definizione Resto di uno sviluppo ¦ Remainder of an expansion
 Il **resto** di grado $n$ è ciò che manca al polinomio per arrivare alla funzione: $R_n(x)=f(x)-P_n(x)$.
 @ The **remainder** of degree $n$ is what the polynomial lacks to reach the function: $R_n(x)=f(x)-P_n(x)$.
 :::

@@ -53,7 +53,7 @@ Con sedici ingressi i due metodi si equivalgono. La differenza nasce crescendo: 
 
 ## Il formalismo {#formalismo}
 
-::: definizione Il problema di Simon
+::: definizione Problema di Simon
 $f$ va da $n$ bit a $m\ge n-1$ bit. Esiste una stringa $a\neq0$ tale che $f(x)=f(z)$ se e solo se $z=x$ oppure $z=x\oplus a$. Si chiede $a$, usando $f$ come scatola chiusa.
 :::
 
@@ -74,7 +74,7 @@ $$H^{\otimes n}\,\frac{\ket{x_0}+\ket{x_0\oplus a}}{\sqrt2}=\frac1{\sqrt{2^{n+1}
 [a] $1+(-1)^{a\cdot y}$ : vale $2$ se $a\cdot y=0$, e $0$ se $a\cdot y=1$: escono soltanto le $y$ del primo tipo
 :::
 
-::: legge L'algoritmo di Simon
+::: legge Algoritmo di Simon
 Ogni esecuzione dà una stringa $y$ scelta a caso, in modo uniforme, fra le $2^{n-1}$ con $a\cdot y=0$. Con $n-1$ letture indipendenti il sistema $y_1\cdot a=0,\dots,y_{n-1}\cdot a=0$ ha una sola soluzione diversa da zero, ed è il periodo. In media bastano meno di $n+1$ esecuzioni.
 :::
 

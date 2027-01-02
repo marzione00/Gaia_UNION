@@ -71,7 +71,7 @@ That uncertainty is an indication, a slightly optimistic one: the marks use data
 | $5$ or $10$ | $80\%$ or $90\%$ | good compromise, the most used | five to ten fits |
 | $n$ | all but one | no chance in the division | $n$ fits, barring shortcuts |
 
-::: legge A shortcut for linear models
+::: legge Validation formula for linear models
 With least squares, the error we would make on observation $i$ by learning from all the others is $\tfrac{e_i}{1-h_i}$, where $e_i$ is the usual residual and $h_i$ its leverage. A single fit is enough for all $n$ exams.
 :::
 

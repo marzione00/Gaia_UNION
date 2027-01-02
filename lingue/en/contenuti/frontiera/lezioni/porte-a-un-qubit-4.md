@@ -53,7 +53,7 @@ The second probability is the **square** of the first. One failure in a hundred 
 
 Let $\epsilon$ be the excess fraction of a turn: $0.05$ for the initial problem. A half turn becomes a turn of $180°(1+\epsilon)$.
 
-::: legge Errors in a row
+::: legge Accumulation of errors
 Let $\delta$ be the small excess angle of each gate. After $N$ gates the probability of error is about
 
 - $\Bigl(\dfrac{N\delta}2\Bigr)^2$ if the excess is always the same, about the same axis;

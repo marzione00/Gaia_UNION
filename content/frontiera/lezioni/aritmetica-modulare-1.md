@@ -68,7 +68,7 @@ $$\parte{c}{\{\dots,-3,\,2,\,7,\,12,\dots\}}\qquad \parte{a}{12}\equiv\parte{b}{
 
 La congruenza è un'equivalenza, e divide gli interi in $n$ classi. L'insieme delle classi si indica $\mathbb Z_n$. Con esse si calcola, perché le operazioni **rispettano** la congruenza.
 
-::: legge Si può ridurre quando si vuole
+::: legge Compatibilità con le operazioni
 Se $a\equiv a'$ e $b\equiv b'\pmod n$, allora $a+b\equiv a'+b'$, $a-b\equiv a'-b'$, $ab\equiv a'b'$ e $a^k\equiv a'^k$ per ogni $k\ge0$.
 :::
 

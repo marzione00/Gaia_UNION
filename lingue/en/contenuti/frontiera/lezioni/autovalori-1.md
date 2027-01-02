@@ -124,7 +124,7 @@ The first step uses the linearity of the product, the second the definition, the
 
 The lab has shown matrices that preserve no direction, one, two, or all of them. The case of three is missing, and its absence has a precise reason.
 
-::: legge Eigendirections in the plane
+::: legge Eigenvectors in the plane
 Let $A$ be a $2\times 2$ matrix. If $A$ preserves three different directions, then $A=\lambda I$ and it preserves them all.
 :::
 

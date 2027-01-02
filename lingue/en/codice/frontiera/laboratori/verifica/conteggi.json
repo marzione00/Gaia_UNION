@@ -1,5 +1,4 @@
 {
- "Verifica: una tabella di conteggi": "Testing: a table of counts",
  "sì": "yes",
  "conteggi visti": "seen counts",
  "conteggi attesi": "expected counts",
@@ -16,5 +15,6 @@
  "quota {0}": null,
  "tutti insieme": "all together",
  "Se la riga non contasse, tutte le barre somiglierebbero all’ultima. Una distanza di almeno {0} uscirebbe allora con probabilità {1}.": "If the row did not matter, all the bars would resemble the last one. A distance of at least {0} would then come out with probability {1}.",
- "!totale": "total"
+ "!totale": "total",
+ "Test chi quadro su una tabella di conteggi": "Chi-square test on a table of counts"
 }

@@ -59,7 +59,7 @@ A matrix $U$ is **unitary** when $U^\dagger U=I$, where $U^\dagger$ is obtained 
 
 The condition removes four of the eight numbers: two fixed lengths, and one inner product, complex, equal to zero. Four are left. Three are the turn, and the fourth is a **common phase** of the whole matrix, which no measurement on the qubit can see.
 
-::: legge The formula of a turn
+::: legge Matrix of a rotation
 The turn by an angle $\theta$ about the axis $\hat n=(n_x,n_y,n_z)$, of length $1$, is the matrix
 
 $$R_{\hat n}(\theta)=\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,\bigl(n_xX+n_yY+n_zZ\bigr).$$

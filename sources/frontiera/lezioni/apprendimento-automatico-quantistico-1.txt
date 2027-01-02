@@ -1,0 +1,285 @@
+unit: apprendimento-automatico-quantistico-1
+titolo: Codifica dei dati ¦ Data encoding
+sottotitolo: Scrivere numeri ordinari in uno stato quantistico: tre codifiche, la scala da scegliere e il costo del caricamento ¦ Writing ordinary numbers in a quantum state: three encodings, the scale to be chosen and the cost of loading
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Caricamento dei dati in uno stato quantistico ¦ Loading data into a quantum state
+Una tabella contiene mille esami del sangue, con dieci misure ciascuno, e per ogni esame si sa se il paziente era malato. Una macchina ordinaria legge i numeri e impara a [classificare](unit:classificazione-1) un esame nuovo. Una macchina quantistica lavora su stati. Prima di imparare qualcosa occorre decidere come un esame diventa uno stato: quanti qubit, quali porte, e che cosa si perde nella traduzione.
+@ A table contains a thousand blood tests, with ten measurements each, and for every test it is known whether the patient was ill. An ordinary machine reads the numbers and learns to [classify](unit:classificazione-1) a new test. A quantum machine works on states. Before learning anything one must decide how a test becomes a state: how many qubits, which gates, and what is lost in the translation.
+:::
+Questa scelta si chiama **codifica**, e in un modello quantistico conta più di quanto sembri. Decide quali dati finiscono vicini, quali diventano indistinguibili e quali funzioni il modello saprà rappresentare. Spesso decide anche se il vantaggio sperato svanisce prima di cominciare.
+@ This choice is called **encoding**, and in a quantum model it matters more than it seems. It decides which data end up close, which become indistinguishable and which functions the model will be able to represent. Often it also decides whether the hoped-for advantage vanishes before the start.
+
+# idea
+::: idea Quadrante di un orologio ¦ Face of a clock
+Si vuole segnare il numero delle ore trascorse da un evento con la sola lancetta corta di un orologio. Per eventi delle ultime dodici ore funziona benissimo: ore vicine danno posizioni vicine. Dopo tredici ore la lancetta sta dove stava dopo una, e la differenza è perduta. Rimedio: rallentare l'orologio, così che un giro duri un mese. Però adesso due ore di distanza si distinguono appena.
+@ One wants to mark the number of hours since an event with only the short hand of a clock. For events of the last twelve hours it works very well: close hours give close positions. After thirteen hours the hand is where it was after one, and the difference is lost. Remedy: slowing the clock down, so that a turn lasts a month. But now two hours of distance can barely be told apart.
+:::
+La lancetta è un qubit che gira di un angolo proporzionale al dato, e la velocità dell'orologio è la **scala** della codifica.
+@ The hand is a qubit that turns by an angle proportional to the datum, and the speed of the clock is the **scale** of the encoding.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- La lancetta si guarda e mostra l'ora. Un qubit, misurato, risponde $0$ o $1$, e la sua direzione si ricostruisce con molte copie.
+@ The hand is looked at and shows the time. A qubit, when measured, answers $0$ or $1$, and its direction is reconstructed with many copies.
+- Un orologio porta un numero. Lo stato di $n$ qubit può portarne $2^n$ nelle ampiezze, se si accetta il costo di scriverli.
+@ A clock carries one number. The state of $n$ qubits can carry $2^n$ in its amplitudes, if one accepts the cost of writing them.
+
+# esperimento
+Nel laboratorio ogni dato $x$ fra $-3$ e $3$ diventa il giro $R_y(wx)$ di un qubit. Una rotazione finale di angolo $\varphi$ sceglie da dove leggere, e la classe prevista è il segno di $\langle Z\rangle$.
+@ In the laboratory every datum $x$ between $-3$ and $3$ becomes the turn $R_y(wx)$ of a qubit. A final rotation by an angle $\varphi$ chooses where to read from, and the predicted class is the sign of $\langle Z\rangle$.
+::: previsione Classi alternate ¦ Alternating classes
+I dati arancio e blu si alternano a gruppi di due, cinque gruppi in tutto. Con quale scala un solo qubit li separa tutti?
+@ The orange and blue data alternate in groups of two, five groups in all. With which scale does a single qubit separate them all?
+( ) Con nessuna: un qubit traccia un confine solo.
+@ With none: a qubit draws a single boundary.
+( ) Con una scala piccola, circa $0{,}5$.
+@ With a small scale, about $0.5$.
+(x) Con una scala intermedia, circa $2{,}4$.
+@ With an intermediate scale, about $2.4$.
+( ) Con qualunque scala, scegliendo bene $\varphi$.
+@ With any scale, choosing $\varphi$ well.
+>>> esito
+La lettura è un'onda, $\cos(wx-\varphi)$, e cambia segno ogni $\tfrac\pi w$. I gruppi si ripetono ogni $2{,}6$ unità, quindi serve $w\approx\tfrac{2\pi}{2{,}6}\approx2{,}4$. Il confine è unico sulla sfera, e sulla linea dei dati torna molte volte: a decidere è la scala.
+@ The reading is a wave, $\cos(wx-\varphi)$, and changes sign every $\tfrac\pi w$. The groups repeat every $2.6$ units, so $w\approx\tfrac{2\pi}{2.6}\approx2.4$ is needed. The boundary is unique on the sphere, and on the line of the data it comes back many times: the scale decides.
+:::
+::: laboratorio codifiche
+{"vista":"angoli","dati":"alterni","scala":0.5,"giro":0,"scelte":[{"nome":"⟦classi alternate¦alternating classes⟧","dati":"alterni"},{"nome":"⟦due lati¦two sides⟧","dati":"lati"},{"nome":"⟦centro e bordi¦centre and edges⟧","dati":"centro"}]}
+---
+Aumenta la scala un decimo alla volta: quanti dati sono classificati bene a $0{,}5$, a $1$, a $2{,}4$, a $5$? Muovi anche il giro. Per quale intervallo di scale tutti e dieci sono al loro posto?
+@ Increase the scale a tenth at a time: how many data are well classified at $0.5$, at $1$, at $2.4$, at $5$? Move the turn as well. For which interval of scales are all ten in place?
+:::
+Fra $2{,}1$ e $2{,}8$ esiste sempre un giro che separa tutto. Dieci dati e due manopole: un accordo perfetto che va guardato con sospetto, e provato su [dati nuovi](unit:impostazione-e-validazione-1).
+@ Between $2.1$ and $2.8$ there is always a turn that separates everything. Ten data and two knobs: a perfect agreement that must be regarded with suspicion, and tested on [new data](unit:impostazione-e-validazione-1).
+
+# formalismo
+::: definizione Mappa di codifica ¦ Encoding map
+Una **mappa di codifica** associa a ogni dato $\vect x$ uno stato $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, prodotto da un circuito le cui porte dipendono dal dato.
+@ An **encoding map** assigns to every datum $\vect x$ a state $\ket{\phi(\vect x)}=S(\vect x)\ket{0\dots0}$, produced by a circuit whose gates depend on the datum.
+:::
+= | ⟦codifica¦encoding⟧ | ⟦stato¦state⟧ | ⟦qubit per $N$ numeri¦qubits for $N$ numbers⟧ | ⟦porte¦gates⟧ |
+= |---|---|---|---|
+= | ⟦nella base, con $b$ bit¦in the basis, with $b$ bits⟧ | $\ket{x_{Nb-1}\dots x_0}$ | $Nb$ | ⟦al più $Nb$¦at most $Nb$⟧ |
+= | ⟦negli angoli¦in the angles⟧ | $\bigotimes_jR_y(w_jx_j)\ket0$ | $N$ | $N$ |
+= | ⟦nelle ampiezze¦in the amplitudes⟧ | $\tfrac1{\Vert\vect x\Vert}\sum_jx_j\ket j$ | $\log_2N$ | ⟦circa $N$¦about $N$⟧ |
+La prima serve quando il circuito deve **calcolare** sui dati, come l'[aritmetica modulare di Shor](unit:algoritmo-di-shor-2). La seconda è la più usata nei modelli che imparano. La terza è la più compatta, e la più costosa da preparare.
+@ The first serves when the circuit must **compute** on the data, like [Shor's modular arithmetic](unit:algoritmo-di-shor-2). The second is the most used in models that learn. The third is the most compact, and the most expensive to prepare.
+::: legge Somiglianza nella codifica in angoli ¦ Similarity in angle encoding
+Due dati codificati con la stessa scala $w$ hanno somiglianza
+@ Two data encoded with the same scale $w$ have similarity
+= $$|\braket{\phi(\vect x)}{\phi(\vect y)}|^2=\prod_j\cos^2\frac{w(x_j-y_j)}2.$$
+Dipende soltanto dalle differenze, e due valori lontani $\tfrac{2\pi}w$ danno lo stesso stato.
+@ It depends only on the differences, and two values $\tfrac{2\pi}w$ apart give the same state.
+:::
+::: lettura Dati sulla sfera e lettura ¦ Data on the sphere and reading
+{{fig:datointornoalqubit}}
+---
+$$\langle Z\rangle=\cos(wx-\varphi)\quad\begin{cases}\parte{a}{>0}\\\parte{b}{<0}\end{cases}\qquad\parte{l}{wx-\varphi=\pm\tfrac\pi2}$$
+[a] $\langle Z\rangle>0$ : i dati nella metà alta della sfera ricevono la prima classe
+@ the data in the upper half of the sphere receive the first class
+[b] $\langle Z\rangle<0$ : quelli nella metà bassa ricevono la seconda
+@ those in the lower half receive the second
+[l] $wx-\varphi=\pm\tfrac\pi2$ : il confine: l'angolo $\varphi$ lo ruota, la scala $w$ decide quante volte i dati lo attraversano
+@ the boundary: the angle $\varphi$ rotates it, the scale $w$ decides how many times the data cross it
+:::
+**La scelta della scala.** Si riportano prima tutte le misure alla stessa ampiezza, togliendo la media e dividendo per la deviazione standard. Poi si sceglie $w$ in modo che l'intervallo dei dati copra meno di un giro, e si affina il valore con la [validazione incrociata](unit:impostazione-e-validazione-3). La scala regola la complessità del modello, come la larghezza di un [kernel gaussiano](unit:metodi-kernel-2).
+@ **The choice of the scale.** First all the measurements are brought to the same size, by removing the mean and dividing by the standard deviation. Then $w$ is chosen so that the interval of the data covers less than one turn, and the value is refined with [cross-validation](unit:impostazione-e-validazione-3). The scale controls the complexity of the model, like the width of a [Gaussian kernel](unit:metodi-kernel-2).
+::: legge Costo della codifica nelle ampiezze ¦ Cost of amplitude encoding
+Un circuito capace di preparare **qualunque** vettore di $2^n$ numeri reali di lunghezza $1$ contiene almeno $2^n-1$ angoli regolabili.
+@ A circuit able to prepare **any** vector of $2^n$ real numbers of length $1$ contains at least $2^n-1$ adjustable angles.
+:::
+Un miliardo di numeri sta in trenta qubit, e per scriverlo servono un miliardo di giri. Leggere la tabella costa già altrettanto, quindi un algoritmo che promette tempi esponenzialmente più brevi deve spiegare **come** i dati sono entrati. Fanno eccezione i vettori con una struttura: pochi valori diversi da zero, o una formula che li genera.
+@ A billion numbers fit in thirty qubits, and writing them takes a billion turns. Reading the table already costs as much, so an algorithm that promises exponentially shorter times must explain **how** the data got in. Vectors with a structure are an exception: few non-zero values, or a formula that generates them.
+::: approfondimento Accesso ai dati e confronti equi ¦ Data access and fair comparisons
+Molti algoritmi degli anni fra il $2009$ e il $2017$ supponevano una memoria capace di preparare lo stato delle ampiezze in un colpo solo. Nel $2018$ Ewin Tang, allora studentessa, osservò che una memoria simile permette anche a un calcolatore ordinario di **estrarre a caso** gli elementi con probabilità proporzionale al quadrato. Con questa facoltà costruì un metodo ordinario per i sistemi di raccomandazione con lo stesso tipo di crescita di quello quantistico. Il vantaggio esponenziale annunciato veniva in quel caso dall'accesso ai dati. Da allora chi confronta i due mondi concede a entrambi le stesse regole d'ingresso.
+@ Many algorithms of the years between $2009$ and $2017$ assumed a memory able to prepare the state of the amplitudes in one stroke. In $2018$ Ewin Tang, then a student, observed that such a memory also lets an ordinary computer **draw at random** the elements with probability proportional to the square. With this ability she built an ordinary method for recommendation systems with the same kind of growth as the quantum one. The announced exponential advantage came in that case from the access to the data. Since then those who compare the two worlds grant both the same rules of entry.
+:::
+
+# dimostrazione
+**La somiglianza.** Per un qubit $R_y(a)\ket0=\cos\tfrac a2\ket0+\sin\tfrac a2\ket1$. Il prodotto scalare fra i giri $wx$ e $wy$ è $\cos\tfrac{wx}2\cos\tfrac{wy}2+\sin\tfrac{wx}2\sin\tfrac{wy}2=\cos\tfrac{w(x-y)}2$. Per più qubit i prodotti scalari si moltiplicano, come in ogni [prodotto tensoriale](unit:spazi-complessi-e-prodotto-tensoriale-1). Con $x-y=\tfrac{2\pi}w$ il coseno vale $-1$ e la somiglianza $1$. $\square$
+@ **The similarity.** For one qubit $R_y(a)\ket0=\cos\tfrac a2\ket0+\sin\tfrac a2\ket1$. The dot product between the turns $wx$ and $wy$ is $\cos\tfrac{wx}2\cos\tfrac{wy}2+\sin\tfrac{wx}2\sin\tfrac{wy}2=\cos\tfrac{w(x-y)}2$. For several qubits the dot products multiply, as in every [tensor product](unit:spazi-complessi-e-prodotto-tensoriale-1). With $x-y=\tfrac{2\pi}w$ the cosine is $-1$ and the similarity $1$. $\square$
+**La lettura.** Il giro finale $R_y(-\varphi)$ porta l'angolo a $wx-\varphi$, e $\langle Z\rangle=\cos^2-\sin^2$ della metà di quell'angolo, cioè $\cos(wx-\varphi)$. $\square$
+@ **The reading.** The final turn $R_y(-\varphi)$ brings the angle to $wx-\varphi$, and $\langle Z\rangle=\cos^2-\sin^2$ of half that angle, that is $\cos(wx-\varphi)$. $\square$
+**Il costo delle ampiezze.** I vettori reali di lunghezza $1$ con $2^n$ componenti formano una sfera di dimensione $2^n-1$: tanti sono i numeri indipendenti per indicarne uno. Un circuito con $p$ angoli ne produce una famiglia a $p$ parametri, e una funzione liscia da $p$ numeri a una sfera di dimensione maggiore ne copre soltanto una parte di misura nulla. Quindi $p\ge2^n-1$. $\square$
+@ **The cost of the amplitudes.** The real vectors of length $1$ with $2^n$ components form a sphere of dimension $2^n-1$: that is how many independent numbers are needed to indicate one. A circuit with $p$ angles produces a family with $p$ parameters, and a smooth function from $p$ numbers to a sphere of larger dimension covers only a part of zero measure. So $p\ge2^n-1$. $\square$
+
+# esempi
+::: esempio Codifica di quattro numeri in due qubit ¦ Encoding of four numbers in two qubits
+Scrivi il vettore $(1,2,4,2)$ nelle ampiezze di due qubit con tre giri.
+@ Write the vector $(1,2,4,2)$ in the amplitudes of two qubits with three turns.
+**La lunghezza.** $\sqrt{1+4+16+4}=5$: le ampiezze di $\ket{00},\ket{01},\ket{10},\ket{11}$ sono $\tfrac15,\tfrac25,\tfrac45,\tfrac25$.
+@ **The length.** $\sqrt{1+4+16+4}=5$: the amplitudes of $\ket{00},\ket{01},\ket{10},\ket{11}$ are $\tfrac15,\tfrac25,\tfrac45,\tfrac25$.
+**Il qubit 1.** Vale $1$ con probabilità $\tfrac{16+4}{25}=0{,}8$: giro $R_y(\theta)$ con $\theta=2\arctan\sqrt{\tfrac{0{,}8}{0{,}2}}\approx126{,}9°$.
+@ **Qubit 1.** It is $1$ with probability $\tfrac{16+4}{25}=0.8$: turn $R_y(\theta)$ with $\theta=2\arctan\sqrt{\tfrac{0.8}{0.2}}\approx126.9°$.
+**Il qubit 0.** Se il primo è $0$ le ampiezze stanno come $1:2$, giro $126{,}9°$. Se è $1$ stanno come $4:2$, giro $53{,}1°$. Sono due giri controllati. In tutto tre angoli, $2^2-1$.
+@ **Qubit 0.** If the first is $0$ the amplitudes are as $1:2$, turn $126.9°$. If it is $1$ they are as $4:2$, turn $53.1°$. They are two controlled turns. In all three angles, $2^2-1$.
+:::
+::: esempio Qubit e porte per un'immagine ¦ Qubits and gates for an image
+Un'immagine ha $28\times28$ punti, ciascuno con un grigio fra $0$ e $255$. Quanti qubit e quante porte per le tre codifiche?
+@ An image has $28\times28$ points, each with a grey between $0$ and $255$. How many qubits and how many gates for the three encodings?
+**Nella base.** Otto bit per punto: $784\cdot8=6272$ qubit, e altrettante porte al più.
+@ **In the basis.** Eight bits per point: $784\cdot8=6272$ qubits, and at most as many gates.
+**Negli angoli.** $784$ qubit e $784$ giri, tutti nello stesso momento.
+@ **In the angles.** $784$ qubits and $784$ turns, all at the same moment.
+**Nelle ampiezze.** $2^{10}=1024\ge784$: dieci qubit, e circa mille giri controllati uno dopo l'altro. Con un errore di uno su mille per porta il caricamento riesce intatto una volta su tre.
+@ **In the amplitudes.** $2^{10}=1024\ge784$: ten qubits, and about a thousand controlled turns one after another. With an error of one in a thousand per gate the loading succeeds intact one time out of three.
+:::
+::: esempio Scala e confusione fra dati ¦ Scale and confusion between data
+Un'età fra $0$ e $100$ anni viene codificata con $w=1$. Quali età diventano indistinguibili? Quale scala lo evita?
+@ An age between $0$ and $100$ years is encoded with $w=1$. Which ages become indistinguishable? Which scale avoids it?
+**Il periodo.** $2\pi\approx6{,}28$ anni: chi ha $20$ anni e chi ne ha $26{,}28$ hanno lo stesso stato, e così $32{,}57$.
+@ **The period.** $2\pi\approx6.28$ years: someone aged $20$ and someone aged $26.28$ have the same state, and so does $32.57$.
+**La scala.** Per una lettura che cresca sempre l'intervallo deve stare in mezzo giro: $w\le\tfrac\pi{100}\approx0{,}031$.
+@ **The scale.** For a reading that always grows the interval must fit in half a turn: $w\le\tfrac\pi{100}\approx0.031$.
+:::
+```python Scala della codifica ed etichette casuali ¦ Encoding scale and random labels
+import numpy as np
+
+rng = np.random.default_rng(5)
+x = np.sort(rng.uniform(-3, 3, 10))
+⟦classi¦classes⟧ = rng.integers(0, 2, 10)            # ⟦etichette tirate a sorte, prive di regole da imparare¦labels drawn by lot, with no rule to learn⟧
+⟦nuovi¦new⟧, ⟦veri¦truth⟧ = rng.uniform(-3, 3, 2000), rng.integers(0, 2, 2000)
+
+def ⟦giuste¦right⟧(w, phi, x, y):
+    return np.mean((np.cos(w * x - phi) > 0) == (y == 1))
+
+⟦angoli¦angles⟧ = np.radians(np.arange(0, 360, 5))
+print("⟦scala fino a   dati visti   dati nuovi¦scale up to    seen data    new data⟧")
+for ⟦tetto¦limit⟧ in (1, 3, 10, 30, 100):
+    ⟦scale¦scales⟧ = np.arange(0.1, ⟦tetto¦limit⟧ + 0.05, 0.1)
+    ⟦esito¦result⟧ = max((⟦giuste¦right⟧(w, f, x, ⟦classi¦classes⟧), -w, f) for w in ⟦scale¦scales⟧ for f in ⟦angoli¦angles⟧)
+    ⟦quota¦share⟧, w, f = ⟦esito¦result⟧[0], -⟦esito¦result⟧[1], ⟦esito¦result⟧[2]
+    print(f"{⟦tetto¦limit⟧:8}       {100 * ⟦quota¦share⟧:7.0f}%   {100 * ⟦giuste¦right⟧(w, f, ⟦nuovi¦new⟧, ⟦veri¦truth⟧):9.1f}%")
+>>> uscita
+⟦scala fino a   dati visti   dati nuovi¦scale up to    seen data    new data⟧
+       1            80%        47.1%
+       3            80%        47.1%
+      10            90%        50.3%
+      30            90%        50.3%
+     100           100%        48.4%
+```
+Alzando il tetto della scala un solo qubit impara a memoria etichette tirate a sorte, e sui dati nuovi indovina la metà delle volte. Un accordo perfetto ottenuto con una scala grande prova poco.
+@ Raising the limit of the scale a single qubit learns by heart labels drawn by lot, and on new data it guesses right half of the time. A perfect agreement obtained with a large scale proves little.
+
+# errori
+::: errore Misure con unità diverse ¦ Measurements with different units
+Un'altezza in centimetri e un peso in tonnellate, codificati con la stessa scala, danno un qubit che gira decine di volte e uno quasi fermo. Le misure vanno prima riportate alla stessa ampiezza.
+@ A height in centimetres and a weight in tonnes, encoded with the same scale, give one qubit that turns dozens of times and one almost still. The measurements must first be brought to the same size.
+:::
+::: errore Compressione gratuita ¦ Free compression
+Scrivere $N$ numeri in $\log_2N$ qubit risparmia spazio, e lascia intatto il tempo. E da uno stato di dieci qubit una misura estrae dieci bit, ben lontani dai $1024$ numeri scritti.
+@ Writing $N$ numbers in $\log_2N$ qubits saves space, and leaves the time untouched. And from a state of ten qubits a measurement extracts ten bits, far from the $1024$ numbers written.
+:::
+::: errore Lunghezza perduta ¦ Lost length
+Nelle ampiezze $(1,2)$ e $(10,20)$ sono lo stesso stato. Se la grandezza conta va aggiunta come dato a parte.
+@ In the amplitudes $(1,2)$ and $(10,20)$ are the same state. If the size matters it must be added as a separate datum.
+:::
+
+# esercizi
+::: esercizio Somiglianza fra due valori ¦ Similarity between two values [base]
+Calcola la somiglianza fra $x=0{,}5$ e $y=1{,}5$ nella codifica in un angolo, con $w=1$ e con $w=\pi$.
+@ Compute the similarity between $x=0.5$ and $y=1.5$ in the encoding in an angle, with $w=1$ and with $w=\pi$.
+>>> soluzione
+**Scala uno.** $\cos^2(0{,}5)\approx0{,}770$.
+@ **Scale one.** $\cos^2(0.5)\approx0.770$.
+---
+**Scala π.** $\cos^2\tfrac\pi2=0$: la stessa distanza produce due stati ortogonali.
+@ **Scale π.** $\cos^2\tfrac\pi2=0$: the same distance produces two orthogonal states.
+:::
+::: esercizio Qubit per mille misure ¦ Qubits for a thousand measurements [base]
+Un dato ha $1000$ misure. Quanti qubit servono con la codifica negli angoli e con quella nelle ampiezze? Che cosa si mette nei posti che avanzano?
+@ A datum has $1000$ measurements. How many qubits are needed with angle encoding and with amplitude encoding? What is put in the places left over?
+>>> soluzione
+**Angoli.** Mille qubit.
+@ **Angles.** A thousand qubits.
+---
+**Ampiezze.** $2^{10}=1024$: dieci qubit. I $24$ posti in più si riempiono di zeri, oppure con una costante che conserva la lunghezza del vettore.
+@ **Amplitudes.** $2^{10}=1024$: ten qubits. The $24$ extra places are filled with zeros, or with a constant that preserves the length of the vector.
+:::
+::: esercizio Angoli per un vettore assegnato ¦ Angles for a given vector [medio]
+Trova i tre giri che scrivono $(3,1,1,5)$ nelle ampiezze di due qubit.
+@ Find the three turns that write $(3,1,1,5)$ in the amplitudes of two qubits.
+>>> soluzione
+**La lunghezza.** $\sqrt{9+1+1+25}=6$.
+@ **The length.** $\sqrt{9+1+1+25}=6$.
+---
+**Il qubit 1.** Le due metà hanno lunghezze $\sqrt{10}$ e $\sqrt{26}$: $\theta=2\arctan\sqrt{\tfrac{26}{10}}\approx116{,}4°$.
+@ **Qubit 1.** The two halves have lengths $\sqrt{10}$ and $\sqrt{26}$: $\theta=2\arctan\sqrt{\tfrac{26}{10}}\approx116.4°$.
+---
+**Il qubit 0.** Se il primo è $0$: $2\arctan\tfrac13\approx36{,}9°$. Se è $1$: $2\arctan5\approx157{,}4°$.
+@ **Qubit 0.** If the first is $0$: $2\arctan\tfrac13\approx36.9°$. If it is $1$: $2\arctan5\approx157.4°$.
+:::
+::: esercizio Conservazione della lunghezza ¦ Preservation of the length [medio]
+Per distinguere $(1,2)$ da $(10,20)$ si aggiunge una terza componente uguale a $1$ prima di normalizzare. Mostra che i due stati diventano diversi. Quanto vale la loro somiglianza?
+@ To tell $(1,2)$ from $(10,20)$ a third component equal to $1$ is added before normalising. Show that the two states become different. What is their similarity?
+>>> soluzione
+**I vettori.** $(1,2,1)$ ha lunghezza $\sqrt6$, $(10,20,1)$ ha lunghezza $\sqrt{501}$.
+@ **The vectors.** $(1,2,1)$ has length $\sqrt6$, $(10,20,1)$ has length $\sqrt{501}$.
+---
+**La somiglianza.** Il prodotto scalare è $10+40+1=51$: $\tfrac{51^2}{6\cdot501}\approx0{,}865$. Gli stati sono diversi. Con una costante più grande, per esempio $10$, la somiglianza scende: $\tfrac{150^2}{105\cdot600}\approx0{,}357$.
+@ **The similarity.** The dot product is $10+40+1=51$: $\tfrac{51^2}{6\cdot501}\approx0.865$. The states are different. With a larger constant, for example $10$, the similarity falls: $\tfrac{150^2}{105\cdot600}\approx0.357$.
+:::
+::: esercizio Capacità di un solo qubit ¦ Capacity of a single qubit [avanzato]
+Siano $x_j=10^{-j}$, $j=1,\dots,m$, con classi qualunque $c_j\in\{0,1\}$. Mostra che con $w=\pi\bigl(1+\sum_i(1-c_i)10^i\bigr)$ il segno di $\sin(wx_j)$ dà la classe giusta per tutti: positivo se $c_j=1$, negativo se $c_j=0$. Che cosa insegna sulla scala?
+@ Let $x_j=10^{-j}$, $j=1,\dots,m$, with arbitrary classes $c_j\in\{0,1\}$. Show that with $w=\pi\bigl(1+\sum_i(1-c_i)10^i\bigr)$ the sign of $\sin(wx_j)$ gives the right class for all: positive if $c_j=1$, negative if $c_j=0$. What does it teach about the scale?
+>>> soluzione
+**Il prodotto.** $wx_j=\pi\bigl(10^{-j}+\sum_i(1-c_i)10^{i-j}\bigr)$. I termini con $i>j$ sono multipli di $10\pi$, e il seno li ignora.
+@ **The product.** $wx_j=\pi\bigl(10^{-j}+\sum_i(1-c_i)10^{i-j}\bigr)$. The terms with $i>j$ are multiples of $10\pi$, and the sine ignores them.
+---
+**Ciò che resta.** $\pi(1-c_j)+\epsilon$, dove $\epsilon=\pi\bigl(10^{-j}+\sum_{i<j}(1-c_i)10^{i-j}\bigr)$ sta fra $0$ e $\pi(0{,}1+0{,}112)<\pi$. Se $c_j=1$ il seno è positivo, se $c_j=0$ si aggiunge mezzo giro ed è negativo.
+@ **What remains.** $\pi(1-c_j)+\epsilon$, where $\epsilon=\pi\bigl(10^{-j}+\sum_{i<j}(1-c_i)10^{i-j}\bigr)$ lies between $0$ and $\pi(0.1+0.112)<\pi$. If $c_j=1$ the sine is positive, if $c_j=0$ half a turn is added and it is negative.
+---
+**La lezione.** Un solo parametro, se può crescere senza limite, riproduce qualunque etichetta. Contare i parametri dice poco sulla capacità di un modello: va limitata la scala. $\square$
+@ **The lesson.** A single parameter, if it can grow without limit, reproduces any labelling. Counting the parameters says little about the capacity of a model: the scale must be limited. $\square$
+:::
+
+# domande
+::: domanda Costo nascosto di una codifica ¦ Hidden cost of an encoding
+Un articolo dichiara che un metodo impara da un milione di numeri in venti passi, usando venti qubit. Quale domanda va posta per prima?
+@ An article declares that a method learns from a million numbers in twenty steps, using twenty qubits. Which question must be asked first?
+( ) Se i numeri sono interi. | Le ampiezze accettano qualunque numero, una volta normalizzate.
+@ Whether the numbers are integers. | Amplitudes accept any number, once normalised.
+( ) Se venti qubit bastano a contenere un milione di ampiezze. | Bastano: $2^{20}$ supera il milione.
+@ Whether twenty qubits are enough to hold a million amplitudes. | They are: $2^{20}$ exceeds a million.
+(x) Quanto costa scrivere i dati nello stato. | Per dati qualunque servono circa un milione di giri.
+@ How much it costs to write the data in the state. | For arbitrary data about a million turns are needed.
+:::
+::: domanda Scala troppo grande ¦ Scale too large
+Una codifica con $w$ molto grande classifica bene tutti i dati di addestramento e metà di quelli nuovi. Che cosa è successo?
+@ An encoding with very large $w$ classifies all the training data correctly and half of the new ones. What has happened?
+( ) I dati nuovi sono sbagliati. | Metà di risposte giuste è ciò che si ottiene tirando a sorte.
+@ The new data are wrong. | Half of right answers is what one gets by drawing lots.
+(x) Il modello ha imparato a memoria: la sua onda oscilla fra un dato e l'altro. | È sovradattamento, e si cura riducendo la scala.
+@ The model has learned by heart: its wave oscillates between one datum and the next. | It is overfitting, and it is cured by reducing the scale.
+( ) Il qubit ha perso coerenza. | Il modello funziona sui dati visti, quindi il circuito è sano.
+@ The qubit has lost coherence. | The model works on the seen data, so the circuit is sound.
+:::
+::: domanda Indistinguibilità di due valori ¦ Indistinguishability of two values
+Con la codifica $R_y(wx)$ e $w=0{,}5$, quale valore è indistinguibile da $x=1$?
+@ With the encoding $R_y(wx)$ and $w=0.5$, which value is indistinguishable from $x=1$?
+( ) $1+2\pi\approx7{,}28$. | A mezzo periodo lo stato è ortogonale a quello di partenza.
+@ $1+2\pi\approx7.28$. | At half a period the state is orthogonal to the starting one.
+( ) $-1$. | Dà una rotazione opposta: la somiglianza è $\cos^2(0{,}5)\approx0{,}77$.
+@ $-1$. | It gives an opposite rotation: the similarity is $\cos^2(0.5)\approx0.77$.
+(x) $1+4\pi\approx13{,}57$. | Il periodo è $\tfrac{2\pi}{0{,}5}=4\pi$.
+@ $1+4\pi\approx13.57$. | The period is $\tfrac{2\pi}{0.5}=4\pi$.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- Codificare significa scegliere un circuito $S(\vect x)$: nella base, negli angoli, nelle ampiezze.
+@ Encoding means choosing a circuit $S(\vect x)$: in the basis, in the angles, in the amplitudes.
+- Negli angoli la somiglianza è un prodotto di coseni quadrati, periodico con periodo $\tfrac{2\pi}w$.
+@ In the angles the similarity is a product of squared cosines, periodic with period $\tfrac{2\pi}w$.
+- La scala decide la complessità del modello, e si sceglie con la validazione.
+@ The scale decides the complexity of the model, and is chosen by validation.
+- Scrivere $2^n$ numeri qualunque richiede almeno $2^n-1$ angoli: il caricamento fa parte del costo.
+@ Writing $2^n$ arbitrary numbers requires at least $2^n-1$ angles: loading is part of the cost.
+:::
+**Prima di questa lezione**: [Decomposizione in angoli di Eulero](unit:porte-a-un-qubit-3); [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1); [Generalizzazione e sovradattamento](unit:impostazione-e-validazione-1).
+@ **Before this lesson**: [Decomposition into Euler angles](unit:porte-a-un-qubit-3); [States of two qubits](unit:sistemi-composti-ed-entanglement-1); [Generalisation and overfitting](unit:impostazione-e-validazione-1).
+**Dopo questa lezione**: [Kernel quantistici](unit:apprendimento-automatico-quantistico-2).
+@ **After this lesson**: [Quantum kernels](unit:apprendimento-automatico-quantistico-2).
+**Per approfondire**: M. Schuld, F. Petruccione, *Machine Learning with Quantum Computers*, Springer, 2021, capitolo 4; S. Aaronson, «Read the fine print», *Nature Physics*, 2015; E. Tang, «A quantum-inspired classical algorithm for recommendation systems», *Proceedings of the 51st ACM Symposium on Theory of Computing*, 2019.
+@ **Further reading**: M. Schuld, F. Petruccione, *Machine Learning with Quantum Computers*, Springer, 2021, chapter 4; S. Aaronson, “Read the fine print”, *Nature Physics*, 2015; E. Tang, “A quantum-inspired classical algorithm for recommendation systems”, *Proceedings of the 51st ACM Symposium on Theory of Computing*, 2019.

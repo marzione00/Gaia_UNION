@@ -66,11 +66,11 @@ $$\parte{p}{0,\dots,7}\qquad\parte{n}{-8,\dots,-1}\qquad\parte{u}{x\mapsto x+1}\
 [s] $7+1\to-8$ : the border between the two worlds: whoever crosses it overflows
 :::
 
-::: legge Changing sign
+::: legge Negation in two's complement
 The opposite of $x$ is obtained by flipping all the boxes and adding one: $-x=\bar x+1$, where $\bar x$ is the row with zeros and ones exchanged.
 :::
 
-::: legge One addition for two readings
+::: legge Addition modulo $2^n$
 Adding two rows of $n$ bits and discarding the outgoing carry, the result is right up to multiples of $2^n$, both without the sign and with it. The signed reading is wrong exactly when the two addends have the same first bit and the sum has the other: this is **overflow**.
 :::
 

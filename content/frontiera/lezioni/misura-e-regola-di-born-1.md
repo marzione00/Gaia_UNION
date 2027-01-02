@@ -57,7 +57,7 @@ $$\ket\Psi=a_0\ket0\ket{\phi_0}+a_1\ket1\ket{\phi_1},$$
 
 dove $\ket{\phi_0}$ e $\ket{\phi_1}$ sono stati degli altri qubit, di lunghezza $1$, e $|a_0|^2+|a_1|^2=1$.
 
-::: legge La regola di Born per un qubit
+::: legge Regola di Born per un qubit
 La **porta di misura** su quel qubit dà $x$, uguale a $0$ o a $1$, con probabilità $|a_x|^2$. Il registro si trova allora nello stato $\ket x\ket{\phi_x}$.
 :::
 

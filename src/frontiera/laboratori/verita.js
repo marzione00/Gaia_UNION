@@ -7,9 +7,9 @@ import { alberi } from './verita/albero.js';
 import { tavola } from './verita/tavola.js';
 
 const TITOLI = {
-    tavola: 'Una formula e le sue righe',
-    confronto: 'Due formule a confronto',
-    segue: 'Premesse e conclusione'
+    tavola: 'Tavola di verità di una formula',
+    confronto: 'Equivalenza logica di due formule',
+    segue: 'Conseguenza logica: premesse e conclusione'
 };
 const PREDEFINITI = {
     tavola: { formule: ['(p -> q) & p'] },

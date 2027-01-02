@@ -1,5 +1,4 @@
 {
- "Generare: dal rumore alla forma": "Generating: from noise to shape",
  "alone attorno a ogni esempio": "halo around each example",
  "segno che resta della forma": "trace left of the shape",
  "punti inventati": "invented points",
@@ -12,5 +11,6 @@
  "L’alone è così largo che la forma si perde.": "The halo is so wide that the shape gets lost.",
  "I punti nuovi stanno sulla forma, e quasi nessuno coincide con un esempio.": "The new points lie on the shape, and hardly any coincides with an example.",
  "tacca sinistra nome-uno": null,
- "tacca sinistra nome-due": null
+ "tacca sinistra nome-due": null,
+ "Modelli di diffusione: aggiunta e rimozione del rumore": "Diffusion models: addition and removal of noise"
 }

@@ -50,7 +50,7 @@ Cambia «che cosa si riduce» nei primi due casi e conta i passi. Nel secondo, q
 # formalismo
 In $\lambda x.\,t$ la $x$ è **legata**: appartiene a quella funzione. Una variabile che non appartiene a nessuna $\lambda$ che la contiene è **libera**.
 @ In $\lambda x.\,t$ the $x$ is **bound**: it belongs to that function. A variable that belongs to no $\lambda$ containing it is **free**.
-::: definizione Stesso termine, altri nomi ¦ Same term, other names
+::: definizione Equivalenza per cambio di nome ¦ Equivalence under renaming
 Cambiare il nome di una variabile legata, in tutte le sue occorrenze e con un nome nuovo, dà lo **stesso** termine: $\lambda x.\,x=\lambda y.\,y$.
 @ Changing the name of a bound variable, in all its occurrences and with a new name, gives the **same** term: $\lambda x.\,x=\lambda y.\,y$.
 :::
@@ -77,7 +77,7 @@ A destra c'è lo stesso termine scritto **senza nomi**: ogni variabile dice quan
 Un termine è in **forma normale** se nessuna riduzione è possibile. È il «risultato» del calcolo.
 @ A term is in **normal form** if no reduction is possible. It is the "result" of the computation.
 :::
-::: legge L'ordine e il risultato ¦ The order and the result
+::: legge Unicità della forma normale e strategia ¦ Uniqueness of the normal form and strategy
 - Se da un termine si arriva a due forme normali, sono lo stesso termine.
 @ If from a term we reach two normal forms, they are the same term.
 - Se una forma normale esiste, la si trova riducendo sempre la funzione **più esterna e più a sinistra**.
@@ -85,9 +85,9 @@ Un termine è in **forma normale** se nessuna riduzione è possibile. È il «ri
 :::
 L'ordine quindi cambia il **tempo**, e a volte decide se si arriva. Il risultato, quando c'è, è uno solo.
 @ The order therefore changes the **time**, and sometimes decides whether we arrive. The result, when there is one, is unique.
-::: legge Un termine che si richiama ¦ A term that calls itself
-Sia $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. Per ogni $F$, i termini $Y\,F$ e $F\,(Y\,F)$ si riducono a uno stesso termine.
-@ Let $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. For every $F$, the terms $Y\,F$ and $F\,(Y\,F)$ reduce to a common term.
+::: legge Combinatore di punto fisso ¦ Fixed-point combinator
+Sia $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. Per ogni $F$, i termini $Y\,F$ e $F\,(Y\,F)$ si riducono a uno stesso termine. Un termine come $Y$ si chiama **combinatore di punto fisso**.
+@ Let $Y=\lambda f.\,(\lambda x.\,f\,(x\;x))\,(\lambda x.\,f\,(x\;x))$. For every $F$, the terms $Y\,F$ and $F\,(Y\,F)$ reduce to a common term. A term such as $Y$ is called a **fixed-point combinator**.
 :::
 È la ricorsione, senza dare un nome alla funzione. $F$ è un «passo» che riceve sé stesso già finito, per esempio $F=\lambda g\,n.\;\text{⟦se¦if⟧ }n=0\text{⟦ allora¦ then⟧ }1\text{⟦ altrimenti¦ else⟧ }n\cdot g(n-1)$, e $Y\,F$ è il fattoriale.
 @ It is recursion, without giving the function a name. $F$ is a "step" that receives itself already finished, for example $F=\lambda g\,n.\;\text{if }n=0\text{ then }1\text{ else }n\cdot g(n-1)$, and $Y\,F$ is the factorial.

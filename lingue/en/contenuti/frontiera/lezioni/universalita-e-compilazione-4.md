@@ -70,7 +70,7 @@ $$\parte{s}{S X S^\dagger=Y}\qquad\qquad\parte{t}{T X T^\dagger=\tfrac1{\sqrt2}(
 [r] rows : every $T$ can double the rows to keep in mind
 :::
 
-::: legge The Gottesman–Knill theorem
+::: legge Gottesman-Knill theorem
 A circuit that starts from $\ket{0\cdots0}$, uses only $H$, $S$ and CNOT and measures every qubit can be simulated exactly on an ordinary computer, with about $2n^2$ bits of memory and a time that grows as a power of $n$.
 :::
 

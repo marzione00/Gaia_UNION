@@ -5,7 +5,7 @@ import { correggi, moltiTest } from '../../statistica.js';
 import { pulsante, scelta, sv } from '../comune.js';
 import { percento, scriviP } from '../punti.js';
 
-export const titolo = 'Verifica: cento prove insieme';
+export const titolo = 'Confronti multipli: cento ipotesi';
 export const predefiniti = { quanti: 100, veri: 10, effetto: 0.6, n: 25, regola: 'nessuna', seme: 1 };
 
 const REGOLE = [

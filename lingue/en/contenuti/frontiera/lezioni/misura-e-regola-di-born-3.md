@@ -53,7 +53,7 @@ The best position is symmetric: each arm is $22.5°$ from its state, on the outs
 
 Let $\ket{\psi_1}$ and $\ket{\psi_2}$ be the two possible states, and $c=|\braket{\psi_1}{\psi_2}|=\cos\vartheta$ their **overlap**, where $\vartheta$ is the angle between the two vectors.
 
-::: legge The Helstrom bound
+::: legge Helstrom bound
 If the two states arrive with probabilities $q_1$ and $q_2$, the smallest possible error is
 
 $$E=\frac{1-\sqrt{1-4q_1q_2\,c^2}}2.$$
@@ -74,7 +74,7 @@ $$E=\frac{1-\sin\parte{t}{\vartheta}}2=\sin^2\!\Bigl(45°-\frac{\parte{t}{\varth
 
 **Answering “I don't know”.** Whoever would rather stay silent than be wrong can use an instrument with **three** answers: “first”, “second”, “I don't know”. The first two are always true. The price is the frequency of the third.
 
-::: legge Certainty, sometimes
+::: legge Unambiguous discrimination
 With equally probable states, the largest share of certain answers is $1-c$. “I don't know” occurs with frequency $c=\cos\vartheta$.
 :::
 

@@ -72,7 +72,7 @@ $$\hat x_0=\frac{x_t-\sqrt{1-\alpha_t}\,\hat\epsilon}{\sqrt{\alpha_t}},\qquad x_
 
 We remove the estimated noise and put back a little less. Some versions add a small dose of new chance at every step.
 
-::: legge The best estimate is a mean
+::: legge Optimality of the conditional mean
 Among all functions of $x_t$, the one that makes the squared error smallest is the mean of the clean images compatible with what we see:
 
 $$\hat x_0(x_t)=\mathbb E[x_0\mid x_t].$$

@@ -83,7 +83,7 @@ $$F(x)=W_2\,\varphi(W_1x+b_1)+b_2.$$
 
 The number of heads does not change the count. Two thirds of the weights sit in the dense layers: there a large network keeps much of what it has learned about the world.
 
-::: legge A single layer is not enough
+::: legge Limitation of a single layer
 In a single attention layer, the attention that place $i$ gives to place $j$ depends on the token and the place of $i$ and of $j$. Which token sits **before** $j$ cannot matter. To pick up a pattern at least two layers are needed.
 :::
 

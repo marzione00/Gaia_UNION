@@ -1,4 +1,4 @@
-/** Laboratorio «Un segnale e la sua causa» (3.6.0): mille casi disegnati uno per uno, tre probabilità da spostare e la
+/** Laboratorio «Teorema di Bayes» (3.6.0): mille casi disegnati uno per uno, tre probabilità da spostare e la
  * fiducia che resta dopo un segnale. Un secondo segnale riparte da quella fiducia. */
 import { bayes } from '../probabilita.js';
 import { numero, numeroTeX } from '../calcolo.js';
@@ -45,7 +45,7 @@ const STORIE = {
 };
 
 export function crea(radice, { storia, prima = 1, vero = 90, falso = 5 } = {}) {
-    const L = cornice(radice, 'Un segnale e la sua causa', 'lab-bayes'),
+    const L = cornice(radice, 'Teorema di Bayes: frequenze su mille casi', 'lab-bayes'),
         inizio = { prima, vero, falso },
         v = { ...inizio };
     const libera = !storia;

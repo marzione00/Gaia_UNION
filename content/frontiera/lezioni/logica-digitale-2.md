@@ -49,7 +49,7 @@ Il primo circuito è un **semisommatore**: la somma è un $\oplus$, il riporto u
 
 ## Il formalismo {#formalismo}
 
-::: legge Dalla tavola al circuito
+::: legge Procedimento di sintesi
 - **Tavola.** Si elencano tutte le combinazioni degli ingressi con l'uscita desiderata.
 - **Riconoscitori.** Per ogni riga con uscita $1$ si scrive la «e» degli ingressi, negando quelli che lì valgono $0$.
 - **Unione.** Si uniscono con una «o».

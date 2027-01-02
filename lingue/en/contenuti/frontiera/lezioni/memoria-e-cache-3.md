@@ -57,7 +57,7 @@ Let $B$ be the number of elements in a block and let $n$ be large enough that a 
 | the last index of the matrix | advances by one place | $1/B$ |
 | another index | jumps a row | $1$ |
 
-::: legge The three orders of the product
+::: legge Misses in matrix multiplication
 For $c_{ij}\leftarrow c_{ij}+a_{ik}b_{kj}$, over the $n^3$ rounds the misses are about:
 
 - with $k$ innermost, $n^3\big(1+\tfrac1B\big)$: $c$ still, $a$ in order, $b$ by jumps;
@@ -77,7 +77,7 @@ $$\parte{r}{\tfrac{n^2}{B}}\qquad\parte{c}{n^2}\qquad\parte{q}{\tfrac{n^2}{B}\;\
 [q] $q$ : by tiles of side $q$: as by rows, and moreover we stay **close in both directions**, which helps when another matrix is read by columns
 :::
 
-::: legge Working by tiles
+::: legge Blocked algorithm
 Divide the matrices into $q\times q$ tiles and carry out the product tile by tile, with six loops. If three tiles fit together in the cache, $3q^2\le Z$ elements, the misses are at most $\dfrac{3n^3}{qB}$.
 :::
 

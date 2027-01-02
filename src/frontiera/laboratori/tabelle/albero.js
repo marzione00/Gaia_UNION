@@ -3,7 +3,7 @@ import { albero } from '../../sistemi.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Un indice che resta basso';
+export const titolo = 'Indice ad albero B+';
 export const predefiniti = {
     chiavi: [5, 12, 20, 8, 15, 30, 25, 3, 18, 40, 33, 28],
     massimo: 3,

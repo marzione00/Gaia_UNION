@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { colonneQ, nomiSotto, postiPer } from '../oracolo/barre.js';
 import { percento, quote } from '../punti.js';
 
-export const titolo = 'Trasformata: un ritmo diventa un pettine';
+export const titolo = 'Trasformata di uno stato periodico';
 export const predefiniti = { qubit: 5, periodo: 4, inizio: 1 };
 
 export function apri(q) {

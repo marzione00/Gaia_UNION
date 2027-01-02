@@ -55,7 +55,7 @@ Una funzione $T:V\to W$ fra spazi vettoriali è **lineare** se per ogni $\vect{u
 
 In parole: trasformare e poi sommare dà lo stesso risultato di sommare e poi trasformare. Con $c=0$ si trova $T(\vect{0})=\vect{0}$, che è un controllo rapido: una funzione che sposta l'origine non può essere lineare.
 
-::: legge Una matrice per ogni applicazione lineare
+::: legge Rappresentazione matriciale
 Ogni applicazione lineare $T:\mathbb{R}^n\to\mathbb{R}^m$ è il prodotto per una e una sola matrice $A$ di dimensione $m\times n$: $T(\vect{x})=A\vect{x}$. La colonna $j$ di $A$ è $T(\vect{e}_j)$.
 :::
 

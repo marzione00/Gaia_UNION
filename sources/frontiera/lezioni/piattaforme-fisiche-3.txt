@@ -71,7 +71,7 @@ $$\ket{gg}\xrightarrow{\ \parte{o}{\sqrt2\,\Omega}\ }\ket W=\tfrac{\ket{gr}+\ket
 [v] $V$ : la loro repulsione sposta il livello con due atomi eccitati, e il laser non lo trova più
 @ their repulsion shifts the level with two excited atoms, and the laser no longer finds it
 :::
-::: legge Il raggio di blocco ¦ The blockade radius
+::: legge Raggio di blocco ¦ Blockade radius
 Un laser di forza $\Omega$ eccita un solo atomo fra tutti quelli che stanno entro
 @ A laser of strength $\Omega$ excites only one atom among all those that lie within
 = $$R_b=\Bigl(\frac{C_6}{\Omega}\Bigr)^{1/6}.$$
@@ -80,7 +80,7 @@ A distanza $r<R_b$ la probabilità di eccitarne due è al più dell'ordine di $\
 :::
 Per il livello $70$ del rubidio $C_6\approx8{,}6\cdot10^5$ megahertz per micrometro alla sesta. Con $\Omega=2$ megahertz il raggio è $8{,}7$ micrometri. La sesta potenza lo rende quasi insensibile ai dettagli: per dimezzarlo serve un laser $64$ volte più forte.
 @ For level $70$ of rubidium $C_6\approx8.6\cdot10^5$ megahertz times micrometre to the sixth. With $\Omega=2$ megahertz the radius is $8.7$ micrometres. The sixth power makes it almost insensitive to details: halving it takes a laser $64$ times stronger.
-::: metodo Una CZ in tre impulsi ¦ A CZ in three pulses
+::: metodo Porta CZ in tre impulsi ¦ CZ gate in three pulses
 Il laser agisce soltanto su chi è in $\ket1$. I due atomi sono dentro il raggio di blocco.
 @ The laser acts only on whatever is in $\ket1$. The two atoms are inside the blockade radius.
 1. Sul controllo un impulso che porta $\ket1$ nel livello gigante.

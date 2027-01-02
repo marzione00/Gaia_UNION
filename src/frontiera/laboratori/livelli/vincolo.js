@@ -6,7 +6,7 @@ import { fraEstremi, freccia } from '../comune.js';
 import { altezza, Piano } from '../piano.js';
 import { livello, mappa, pianoUguale } from './mappa.js';
 
-export const titolo = 'Massimi e minimi con un vincolo';
+export const titolo = 'Estremi vincolati: condizione sui gradienti';
 /** `g` è il vincolo g(x, y) = 0; `curva` la stessa curva percorsa da un parametro t. */
 export const predefiniti = {
     f: 'x+y',

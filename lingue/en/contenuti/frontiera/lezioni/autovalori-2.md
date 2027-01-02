@@ -107,13 +107,13 @@ $$1\le\text{geometric multiplicity}\le\text{algebraic multiplicity}.$$
 
 ## The proofs {#dimostrazione}
 
-::: legge The eigenvalues are the roots of the characteristic polynomial
+::: legge Roots of the characteristic polynomial
 A number $\lambda$ is an eigenvalue of $A$ if and only if $\det(A-\lambda I)=0$.
 :::
 
 **Proof.** The number $\lambda$ is an eigenvalue when there is $\vect{v}\neq\vect{0}$ with $(A-\lambda I)\vect{v}=\vect{0}$. Let $N=A-\lambda I$. If $N$ were invertible, multiplying by $N^{-1}$ would give $\vect{v}=N^{-1}\vect{0}=\vect{0}$, against the hypothesis. So $N$ has no inverse, and a square matrix without an inverse has zero determinant. Conversely, if $\det N=0$ the columns of $N$ are linearly dependent: there is a combination of them, with coefficients $v_1,\dots,v_n$ that are not all zero, giving the zero vector. That combination is precisely $N\vect{v}=\vect{0}$ with $\vect{v}\neq\vect{0}$. $\square$
 
-::: legge Distinct eigenvalues, independent eigenvectors
+::: legge Independence of eigenvectors
 Eigenvectors $\vect{v}_1,\dots,\vect{v}_k$ belonging to eigenvalues that are all different from one another are linearly independent.
 :::
 

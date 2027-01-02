@@ -62,7 +62,7 @@ The envelopes of the Internet are organised like this.
 | **network**, IP | the journey to the right **computer** | the addresses of the two ends |
 | **link**, Ethernet or Wi-Fi | the handing over to the **neighbour** | the addresses of the two cards and a check |
 
-Every layer uses the one below without knowing how it works, and offers a service to the one above. A web page travels in the same way on a fibre and on a radio, because only the last envelope changes.
+Every layer uses the one below without knowing how it works, and offers a service to the one above. Adding a header at every step is called **encapsulation**. A web page travels in the same way on a fibre and on a radio, because only the last envelope changes.
 
 ::: lettura Four envelopes
 {"w":420,"h":228,"items":[{"t":"poly","pts":[[10,26],[410,26],[410,176],[10,176]],"close":true,"c":"force4","w":2.2,"parte":"c"},{"t":"text","p":[36.0,106],"s":"14","c":"force4","size":17,"parte":"c"},{"t":"text","p":[388,106],"s":"4","c":"force4","size":17,"parte":"c"},{"t":"text","p":[36,196],"s":"frame","c":"force4","size":14,"parte":"c"},{"t":"poly","pts":[[62,42],[362,42],[362,160],[62,160]],"close":true,"c":"force3","w":2.2,"parte":"r"},{"t":"text","p":[93.0,106],"s":"20","c":"force3","size":17,"parte":"r"},{"t":"text","p":[93,214],"s":"packet","c":"force3","size":14,"parte":"r"},{"t":"poly","pts":[[124,58],[354,58],[354,144],[124,144]],"close":true,"c":"force2","w":2.2,"parte":"t"},{"t":"text","p":[155.0,106],"s":"20","c":"force2","size":17,"parte":"t"},{"t":"text","p":[155,196],"s":"segment","c":"force2","size":14,"parte":"t"},{"t":"poly","pts":[[186,74],[346,74],[346,128],[186,128]],"close":true,"c":"force","w":2.2,"parte":"m"},{"t":"text","p":[266.0,106],"s":"1000","c":"force","size":17,"parte":"m"},{"t":"text","p":[266,214],"s":"message","c":"force","size":14,"parte":"m"}]}
@@ -77,7 +77,7 @@ $$\parte{c}{14}+\parte{r}{20}+\parte{t}{20}+\parte{m}{1000}+\parte{c}{4}=1058\;\
 
 **How long a journey lasts.** On every hop a packet pays two different times. The **transmission** time, $L/R$, serves to push the $L$ bits onto the line that carries $R$ of them per second. The **propagation** time, $d/v$, serves the first bit to travel the distance $d$ at speed $v$, which in fibre is about $200\,000$ km per second. To these are added the queues in crowded nodes.
 
-::: legge Packets across several hops
+::: legge Delivery time over several hops
 A message divided into $k$ packets of $L$ bits crosses $n$ equal hops, each with rate $R$, delay $p$ and no queue, in a time
 
 $$T=(n+k-1)\,\frac LR+n\,p.$$

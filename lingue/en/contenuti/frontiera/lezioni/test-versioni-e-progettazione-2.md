@@ -54,7 +54,7 @@ Finding the sentence is the creative work, and four forms come back often:
 - **two roads**: the fast method gives the result of the slow and safe one;
 - **an input changed in a known way**: doubling all the prices doubles the total.
 
-::: legge How much silence says
+::: legge Probability of detecting an error
 If a fraction $p$ of the inputs reveals the error, the probability of finding it in $n$ independent cases is $1-(1-p)^n$. If $n$ cases have all gone well, with a confidence of $95$ per cent
 
 $$p<\frac3n.$$

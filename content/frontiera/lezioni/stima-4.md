@@ -49,7 +49,7 @@ Con l'opinione «otto su dieci» il primo negozio scende da $1$ a $0{,}85$ e il 
 
 ## Il formalismo {#formalismo}
 
-::: definizione Prima e dopo
+::: definizione Legge a priori e legge a posteriori
 La legge **a priori** $\pi(\theta)$ descrive ciò che si riteneva di $\theta$ prima dei dati. La legge **a posteriori** è $\pi(\theta\mid x)\propto L(\theta)\,\pi(\theta)$: verosimiglianza per opinione di partenza, divisa per la costante che rende uguale a uno l'area.
 :::
 

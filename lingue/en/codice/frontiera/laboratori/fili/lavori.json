@@ -1,5 +1,4 @@
 {
- "Più mani sullo stesso lavoro": "Several hands on the same job",
  "Mani": "Hands",
  "lavoro in tutto": "total work",
  "cammino più lungo": "longest path",
@@ -13,5 +12,6 @@
  "mano": "hand",
  "mani": "hands",
  "!tempo": "time",
- "1 volta": "1 time"
+ "1 volta": "1 time",
+ "Lavori con precedenze: tempo parallelo": "Jobs with precedences: parallel time"
 }

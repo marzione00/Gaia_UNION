@@ -51,7 +51,7 @@ Il primo byte annuncia quanti ne seguono: $110$ per due, $1110$ per tre, $11110$
 
 **I testi.** L'elenco si chiama **Unicode**, e il numero di un carattere è il suo **punto di codice**, scritto in esadecimale dopo `U+`. La «A» è `U+0041`, la «è» `U+00E8`, la tazzina `U+2615`.
 
-::: definizione La scrittura UTF-8
+::: definizione Codifica UTF-8
 Il punto di codice si scrive in base due e le sue cifre riempiono i posti $x$, da destra, nella prima forma abbastanza lunga.
 
 | Numeri | Byte | Cifre utili |
@@ -79,7 +79,7 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 
 **Le immagini e i suoni.** Una fotografia è una griglia di $m\times n$ punti, i **pixel**. Di solito ognuno ha tre byte, uno per il rosso, uno per il verde e uno per il blu, da $0$ a $255$. Un suono si misura $f$ volte al secondo, la **frequenza di campionamento**, e ogni misura si arrotonda a $b$ bit.
 
-::: legge Quanto occupano senza compressione
+::: legge Dimensione dei dati senza compressione
 $$\text{immagine}=m\cdot n\cdot3\ \text{byte}\qquad\text{suono}=\frac{f\cdot b\cdot\text{canali}\cdot\text{secondi}}8\ \text{byte}$$
 :::
 

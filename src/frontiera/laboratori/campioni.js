@@ -1,4 +1,4 @@
-/** Laboratorio «Medie di molti» (3.6.0): la media di una corsa che si assesta e l'istogramma di molte medie, che prende la
+/** Laboratorio «Teoremi limite» (3.6.0): la media di una corsa che si assesta e l'istogramma di molte medie, che prende la
  * forma della campana. Cinque sorgenti, una delle quali è priva di media. */
 import { SORGENTI, corsa, medie, phi } from '../probabilita.js';
 import { numero } from '../calcolo.js';
@@ -33,7 +33,9 @@ export function crea(
     const corse = vista === 'corse',
         L = cornice(
             radice,
-            corse ? 'Medie di molti: cinque corse che si assestano' : 'Medie di molti: la forma che appare',
+            corse
+                ? 'Legge dei grandi numeri: convergenza della media'
+                : 'Teorema del limite centrale: distribuzione della media',
             'lab-campioni'
         );
     let nome = sorgente,

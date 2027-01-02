@@ -54,11 +54,11 @@ A question such as "can the program do something bad?" allows four outcomes.
 | **the defect is there** | right | missed alarm |
 | **there is no defect** | false alarm | right |
 
-::: definizione Sound and complete
+::: definizione Sound analysis and complete analysis
 An analysis is **sound** if it has no missed alarms: silence guarantees. It is **complete** if it has no false alarms: every report is a real defect.
 :::
 
-::: legge We choose one
+::: legge Incompatibility of soundness and completeness
 For a property of what the program does, true for some program and false for some other, no analysis that always halts is both sound and complete.
 :::
 
@@ -90,9 +90,9 @@ In $1984$ Fred Cohen, a student at the University of Southern California, studie
 
 ## The proofs {#dimostrazione}
 
-**We choose one.** An analysis that always halts, sound and complete, would ring if and only if the defect is there: it would be a judge for that property. By Rice's theorem it is impossible. $\square$
+**Incompatibility of soundness and completeness.** An analysis that always halts, sound and complete, would ring if and only if the defect is there: it would be a judge for that property. By Rice's theorem it is impossible. $\square$
 
-::: legge Intervals lose nothing
+::: legge Soundness of interval analysis
 If before an instruction every variable lies in its interval, after the instruction every variable lies in the calculated interval.
 :::
 

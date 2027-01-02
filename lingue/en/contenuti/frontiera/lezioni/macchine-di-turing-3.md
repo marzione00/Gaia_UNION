@@ -47,7 +47,7 @@ You have just used a universal machine: the laboratory is a single program, and 
 
 **Encoding.** A machine is a finite table. We number states and symbols, and every row $\delta(q_i,a_j)=(q_k,a_l,m)$ becomes a word on an alphabet fixed once and for all. Putting the rows in line we obtain the **encoding** $\langle M\rangle$. With $\langle M,w\rangle$ we denote the pair formed by the encoding of $M$ and an input $w$.
 
-::: legge The universal machine
+::: legge Universal machine
 There is a machine $U$ that, given $\langle M,w\rangle$, behaves like $M$ on $w$: it accepts if $M$ accepts, rejects if $M$ rejects, works for ever if $M$ works for ever.
 :::
 
@@ -63,7 +63,7 @@ $$U\bigl(\langle\parte{m}{M},\parte{w}{w}\rangle\bigr)=\parte{m}{M}(\parte{w}{w}
 
 The language $A=\{\langle M,w\rangle: M\text{ accepts }w\}$ is therefore [recognisable](unit:macchine-di-turing-2): $U$ recognises it. Whether it is decidable is another story, which begins in the [next station](unit:indecidibilita-e-riduzioni-1).
 
-::: definizione The Church-Turing thesis
+::: definizione Church-Turing thesis
 Everything that can be computed by following a precise procedure, step by step, can be computed with a Turing machine.
 :::
 

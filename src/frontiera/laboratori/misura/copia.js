@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Misura: una copia che non riesce';
+export const titolo = 'Copia di uno stato: confronto con la non clonazione';
 export const predefiniti = { stato: 30 };
 
 export function apri(q) {

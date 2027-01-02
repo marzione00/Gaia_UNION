@@ -5,7 +5,7 @@ import { DOMANDE, LIMITI_GIOCO, STRATEGIE_GIOCO, vinceConAccordo, vinceConCoppia
 import { pulsante, scelta, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Coppie: il gioco delle due domande';
+export const titolo = 'Gioco CHSH: strategie classiche e quantistiche';
 export const predefiniti = { modo: 'coppia', angoli: [0, 90, 45, 90], accordo: [0, 0, 0, 0] };
 const MIGLIORI = [0, 90, 45, -45],
     NOMI = ['Ada, domanda 0', 'Ada, domanda 1', 'Bruno, domanda 0', 'Bruno, domanda 1'];

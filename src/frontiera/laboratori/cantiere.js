@@ -1,4 +1,4 @@
-/** Laboratorio «Prove, versioni, parti» (3.12.0): che cosa toccano le prove e quali errori scoprono, un caso che fallisce ridotto
+/** Laboratorio «Test, versioni, dipendenze» (3.12.0): che cosa toccano le prove e quali errori scoprono, un caso che fallisce ridotto
  * all'osso, due versioni da unire, un progetto visto come parti che dipendono l'una dall'altra. */
 import * as copertura from './cantiere/copertura.js';
 import * as dipendenze from './cantiere/dipendenze.js';

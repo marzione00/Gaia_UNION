@@ -1,4 +1,4 @@
-/** Laboratorio «Lente» (3.15.0): quanto perde un modello senza una misura, come si divide il merito di una risposta, quanto
+/** Laboratorio «Spiegabilità dei modelli» (3.15.0): quanto perde un modello senza una misura, come si divide il merito di una risposta, quanto
  * poco basta per ingannarlo, che cosa fa una soglia a due gruppi diversi. */
 import * as importa from './lente/importa.js';
 import * as inganno from './lente/inganno.js';

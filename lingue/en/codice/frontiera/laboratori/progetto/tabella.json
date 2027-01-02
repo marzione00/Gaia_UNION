@@ -1,5 +1,4 @@
 {
- "Una casella per ogni sottoproblema": "One box for every subproblem",
  "!nessuno": "none",
  "Nessun oggetto, nessun valore: la prima riga vale zero.": "No object, no value: the first row is zero.",
  "{0} pesa {1} e in {2} non entra: si copia la casella sopra, {3}.": "{0} weighs {1} and does not fit in {2}: the box above is copied, {3}.",
@@ -19,5 +18,6 @@
  "vuota": null,
  "ora": null,
  "fonte": null,
- "via": null
+ "via": null,
+ "Programmazione dinamica: tabella dei sottoproblemi": "Dynamic programming: table of subproblems"
 }

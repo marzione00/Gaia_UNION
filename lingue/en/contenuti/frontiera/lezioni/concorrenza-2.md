@@ -61,7 +61,7 @@ $$\parte{v}{\text{forbidden}}\qquad\quad\parte{s}{\text{deadlock}}\qquad\quad\pa
 [b] ⟶ : a path that goes **around** the zone reaches the end
 :::
 
-::: legge Four conditions and a remedy
+::: legge Necessary conditions for deadlock
 A deadlock requires four things together: resources used by one at a time; someone who holds one **while** waiting for another; no way of snatching it away; a **closed loop** of waits. One fewer is enough, and deadlock is impossible.
 
 The most common remedy removes the fourth: the locks are numbered, and everyone takes them in **increasing order**.

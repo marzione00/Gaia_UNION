@@ -61,7 +61,7 @@ Un gruppo $X$ è una **superchiave** se $X^+$ contiene tutte le colonne, ed è u
 
 In parole: ogni colonna dice qualcosa della chiave, di tutta la chiave, e di nient'altro. Quando una freccia parte da altrove, il fatto che descrive si ripete in ogni riga con lo stesso punto di partenza.
 
-::: legge Dividere una tabella
+::: legge Scomposizione in forma normale
 Se $X\to Y$ viola la forma normale, si divide la tabella $R$ in due: una con le colonne $X\cup Y$, l'altra con tutte tranne quelle di $Y$ che stanno fuori da $X$. Si ripete su ciascuna, finché nessuna freccia viola la regola.
 :::
 

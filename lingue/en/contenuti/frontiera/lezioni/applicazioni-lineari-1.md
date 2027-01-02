@@ -55,7 +55,7 @@ A function $T:V\to W$ between vector spaces is **linear** if for every $\vect{u}
 
 In words: transforming and then adding gives the same result as adding and then transforming. With $c=0$ we find $T(\vect{0})=\vect{0}$, which is a quick check: a function that moves the origin cannot be linear.
 
-::: legge A matrix for every linear map
+::: legge Matrix representation
 Every linear map $T:\mathbb{R}^n\to\mathbb{R}^m$ is multiplication by one and only one matrix $A$ of size $m\times n$: $T(\vect{x})=A\vect{x}$. Column $j$ of $A$ is $T(\vect{e}_j)$.
 :::
 

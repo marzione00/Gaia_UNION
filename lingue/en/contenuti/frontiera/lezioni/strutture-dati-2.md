@@ -67,7 +67,7 @@ $$\parte{l}{C_{\text{lists}}\approx1+\frac{\alpha}{2}}\qquad\parte{v}{C_{\text{n
 [v] $\tfrac1{1-\alpha}$ : with neighbours, close to full the cost explodes: at $\alpha=0.9$ it is worth $5.5$
 :::
 
-::: legge Constant cost, on average
+::: legge Average cost of the operations
 If $h$ scatters the keys as if they were drawn at random and $\alpha$ is kept under a fixed threshold, finding, inserting and removing cost on average a number of comparisons that **does not depend on $n$**.
 :::
 

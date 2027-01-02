@@ -55,7 +55,7 @@ An **IPv4** address is a $32$-bit number, written as four numbers from $0$ to $2
 
 Two prefixes are nested or disjoint: a partial overlap is impossible. The rows that contain a certain address therefore form a chain, from the widest to the narrowest.
 
-::: legge The longest prefix wins
+::: legge Longest prefix rule
 Among the rows of the table that contain the destination address the one with the largest $L$ is chosen.
 :::
 
@@ -75,7 +75,7 @@ The rule makes the tables **short**: a hundred networks that lie on the same sid
 
 **Who fills the tables.** Within an organisation the routers exchange information and derive the shortest paths from it. In one method every router tells everybody the state of **its own** lines; each rebuilds the whole map and applies Dijkstra's algorithm, seen in [Shortest paths, networks, PageRank](unit:grafi-e-alberi-4). In another each tells its **neighbours** how far it is from every destination, and nobody owns the map.
 
-::: legge The distance told by the neighbours
+::: legge Distance vector algorithm
 Let $c(x,v)$ be the cost of the line between $x$ and its neighbour $v$, and $D_v(y)$ the distance from $v$ to $y$ that $v$ declares. Router $x$ updates $D_x(y)=\min_v\big(c(x,v)+D_v(y)\big)$ and notes the neighbour that gives the minimum. With stable lines the distances become correct in a finite number of exchanges.
 :::
 

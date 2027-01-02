@@ -58,7 +58,7 @@ Un problema di ottimo si imposta in quattro passi: scegliere la variabile; scriv
 Se $y=f(x)$ e $x$ ha un errore piccolo $\Delta x$, allora $\Delta y\approx f'(x)\,\Delta x$. In termini relativi $\dfrac{\Delta y}y\approx\dfrac{x f'(x)}{f(x)}\cdot\dfrac{\Delta x}x$. Per $y=x^n$ l'errore relativo si moltiplica per $n$.
 @ If $y=f(x)$ and $x$ has a small error $\Delta x$, then $\Delta y\approx f'(x)\,\Delta x$. In relative terms $\dfrac{\Delta y}y\approx\dfrac{x f'(x)}{f(x)}\cdot\dfrac{\Delta x}x$. For $y=x^n$ the relative error is multiplied by $n$.
 :::
-::: definizione Due metodi di ricerca ¦ Two search methods
+::: definizione Metodo di Newton e discesa del gradiente ¦ Newton's method and gradient descent
 **Metodo di Newton** per $f(x)=0$: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. **Discesa del gradiente** per il minimo di $f$: $x_{n+1}=x_n-\eta f'(x_n)$, con $\eta>0$ il passo.
 @ **Newton's method** for $f(x)=0$: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. **Gradient descent** for the minimum of $f$: $x_{n+1}=x_n-\eta f'(x_n)$, with $\eta>0$ the step size.
 :::

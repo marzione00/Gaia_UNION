@@ -51,7 +51,7 @@ Every instruction changes one or two registers, and leaves all the others as the
 
 We use the processors of the **x86-64** family, those of almost all laptops and servers, and the notation called Intel. Phones use the ARM family: other names, same ideas.
 
-::: definizione The state of the machine
+::: definizione State of the machine
 The state consists of sixteen **registers** of $64$ bits, called `rax`, `rbx`, `rcx`, `rdx`, `rsi`, `rdi`, `rbp`, `rsp` and from `r8` to `r15`; of the register `rip`, which contains the address of the next instruction; of a few bits called **flags**; and of the **memory**, a row of numbered bytes. An **instruction** is a function that turns one state into another.
 :::
 
@@ -222,6 +222,6 @@ What does `lea rax, [rbx + 4*rcx]` do?
 
 **Before this lesson**: [Finite-state machines](unit:logica-digitale-4), [Signed integers and two's complement](unit:rappresentazione-dellinformazione-2).
 
-**After this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2). To write longer programs there is the assembly laboratory of [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/lab.html?linguaggio=assembly).
+**After this lesson**: [Memory, comparisons, loops](unit:istruzioni-e-assembly-2). To write longer programs there is the assembly laboratory of [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=assembly).
 
 **Further reading**: R. Bryant and D. O'Hallaron, *Computer Systems: A Programmer's Perspective*, chapter 3.

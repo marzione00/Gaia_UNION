@@ -68,7 +68,7 @@ $$\parte{i}{I(v)}=\#\{\,\parte{p}{j<k}\ :\ \parte{x}{v_j>v_k}\,\}$$
 | selezione | $\tfrac{n(n-1)}2$, sempre | al più $n-1$ scambi | nessun vantaggio |
 | inserimento | fra $I$ e $I+n-1$ | $I$ caselle | $n-1$ confronti |
 
-::: legge Il lavoro dell'inserimento
+::: legge Costo dell'ordinamento per inserimento
 L'ordinamento per inserimento sposta gli elementi di $I(v)$ caselle in tutto, e fa fra $I(v)$ e $I(v)+n-1$ confronti. Qualunque metodo che scambi soltanto elementi **vicini** ha bisogno di almeno $I(v)$ scambi.
 :::
 

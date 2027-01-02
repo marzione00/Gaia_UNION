@@ -54,7 +54,7 @@ La prima oscilla attorno al limite, e l'errore è sempre minore del primo termin
 # formalismo
 Una serie di riferimento serve più di tutte: $\sum\tfrac1{n^p}$ converge se $p>1$ e diverge se $p\le1$.
 @ One reference series is needed more than all others: $\sum\tfrac1{n^p}$ converges if $p>1$ and diverges if $p\le1$.
-::: legge Quattro criteri ¦ Four tests
+::: legge Criteri per le serie numeriche ¦ Tests for numerical series
 - **Termine.** Se $a_n$ non tende a zero, la serie diverge.
 @ - **Term.** If $a_n$ does not tend to zero, the series diverges.
 - **Confronto asintotico.** Se $a_n,b_n>0$ e $\tfrac{a_n}{b_n}\to c$ con $0<c<\infty$, le due serie hanno lo stesso comportamento.

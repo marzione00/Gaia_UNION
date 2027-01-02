@@ -78,7 +78,7 @@ Quell'incertezza è un'indicazione, un poco ottimista: i voti usano dati in comu
 @ | $5$ or $10$ | $80\%$ or $90\%$ | good compromise, the most used | five to ten fits |
 | $n$ | tutti meno uno | nessuna sorte nella divisione | $n$ adattamenti, salvo scorciatoie |
 @ | $n$ | all but one | no chance in the division | $n$ fits, barring shortcuts |
-::: legge Una scorciatoia per i modelli lineari ¦ A shortcut for linear models
+::: legge Formula di validazione per modelli lineari ¦ Validation formula for linear models
 Con i minimi quadrati, l'errore che si farebbe sull'osservazione $i$ imparando da tutte le altre è $\tfrac{e_i}{1-h_i}$, dove $e_i$ è il residuo solito e $h_i$ la sua leva. Un adattamento solo basta per tutti gli $n$ esami.
 @ With least squares, the error we would make on observation $i$ by learning from all the others is $\tfrac{e_i}{1-h_i}$, where $e_i$ is the usual residual and $h_i$ its leverage. A single fit is enough for all $n$ exams.
 :::

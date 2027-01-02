@@ -4,7 +4,7 @@ import { el, freccia, pulsante, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { caselle } from './caselle.js';
 
-export const titolo = 'Le proprietà di una relazione';
+export const titolo = 'Proprietà di una relazione';
 export const predefiniti = { righe: ['1100', '0110', '0010', '0001'], nomi: ['a', 'b', 'c', 'd'] };
 
 const CENTRO = [LARGO / 2, 158],

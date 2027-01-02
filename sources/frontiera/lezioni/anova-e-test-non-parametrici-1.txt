@@ -54,7 +54,7 @@ Basta allargare i gruppi del $21\%$ perché $F$ scenda sotto $3{,}35$, la soglia
 # formalismo
 Siano $k$ gruppi, con $n_i$ dati nel gruppo $i$ ed $N$ in tutto. Si indicano con $\bar y_i$ la media del gruppo e con $\bar y$ quella di tutti.
 @ Let there be $k$ groups, with $n_i$ data in group $i$ and $N$ in all. We denote by $\bar y_i$ the mean of the group and by $\bar y$ that of all.
-::: legge La scomposizione ¦ The decomposition
+::: legge Scomposizione della dispersione ¦ Decomposition of the dispersion
 La dispersione totale è la somma di due pezzi:
 @ The total spread is the sum of two pieces:
 = $$\sum_{i,j}(y_{ij}-\bar y)^2=\sum_in_i(\bar y_i-\bar y)^2+\sum_{i,j}(y_{ij}-\bar y_i)^2.$$
@@ -82,8 +82,8 @@ Il metodo nacque in campagna. Nel $1919$ la stazione agricola di Rothamsted, vic
 :::
 
 # dimostrazione
-**La scomposizione.** Si scrive $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ e si eleva al quadrato. Sommando su $j$ il doppio prodotto è $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, perché gli scarti di un gruppo dalla propria media hanno somma zero. $\square$
-@ **The decomposition.** We write $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ and square. Adding over $j$ the double product is $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, because the deviations of a group from its own mean add up to zero. $\square$
+**Scomposizione della dispersione.** Si scrive $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ e si eleva al quadrato. Sommando su $j$ il doppio prodotto è $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, perché gli scarti di un gruppo dalla propria media hanno somma zero. $\square$
+@ **Decomposition of the dispersion.** We write $y_{ij}-\bar y=(y_{ij}-\bar y_i)+(\bar y_i-\bar y)$ and square. Adding over $j$ the double product is $2(\bar y_i-\bar y)\sum_j(y_{ij}-\bar y_i)=0$, because the deviations of a group from its own mean add up to zero. $\square$
 **Che cosa stimano i due pezzi.** Dentro: ogni gruppo dà $(n_i-1)\sigma^2$ in media, in tutto $(N-k)\sigma^2$. Fra: sia $\bar y_i=\mu_i+\bar\varepsilon_i$, con $\operatorname{Var}(\bar\varepsilon_i)=\tfrac{\sigma^2}{n_i}$, e sia $\mu$ la media pesata dei $\mu_i$. Il valore atteso è
 @ **What the two pieces estimate.** Within: each group gives $(n_i-1)\sigma^2$ on average, in all $(N-k)\sigma^2$. Between: let $\bar y_i=\mu_i+\bar\varepsilon_i$, with $\operatorname{Var}(\bar\varepsilon_i)=\tfrac{\sigma^2}{n_i}$, and let $\mu$ be the weighted mean of the $\mu_i$. The expected value is
 = $$E\Big(\sum_in_i(\bar y_i-\bar y)^2\Big)=\sum_in_i(\mu_i-\mu)^2+(k-1)\sigma^2.$$

@@ -94,7 +94,7 @@ The reading by columns has an advantage when there are many equations. A system 
 
 ## The proofs {#dimostrazione}
 
-::: legge Zero, one or infinitely many
+::: legge Number of solutions
 A linear system with two different solutions has infinitely many.
 :::
 
@@ -104,7 +104,7 @@ $$A\vect{x}_t=A\vect{p}+t(A\vect{q}-A\vect{p})=\vect{b}+t(\vect{b}-\vect{b})=\ve
 
 Every $\vect{x}_t$ is a solution. Since $\vect{q}-\vect{p}\neq\vect{0}$, different values of $t$ give different points, and the solutions are infinitely many. $\square$
 
-::: legge Combinations preserve solutions
+::: legge Invariance of the solutions under combinations
 If in a system the equation $E_i$ is replaced by $E_i+kE_j$, with $j\neq i$ and $k$ any number, the solutions stay the same.
 :::
 

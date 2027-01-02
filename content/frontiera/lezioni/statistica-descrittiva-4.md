@@ -49,7 +49,7 @@ I numeri sono uguali e i disegni raccontano quattro storie. Nel terzo gruppo, to
 
 ## Il formalismo {#formalismo}
 
-::: definizione Il fattore di esagerazione
+::: definizione Fattore di esagerazione
 Per un disegno che confronta due valori si definisce, con Edward Tufte, il rapporto
 
 $$\text{esagerazione}=\frac{\text{variazione relativa nel disegno}}{\text{variazione relativa nei dati}}.$$

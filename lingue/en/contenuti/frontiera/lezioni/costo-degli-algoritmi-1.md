@@ -84,7 +84,7 @@ How large can $n$ be, making a billion operations per second?
 
 The last two lines explain why certain problems remain out of reach: a thousand times more time adds ten objects, or two.
 
-::: legge Sooner or later whoever grows less wins
+::: legge Asymptotic comparison of costs
 If $\tfrac{f(n)}{g(n)}\to0$, then for every factor $c$ there exists an $n_0$ beyond which $c\,f(n)<g(n)$.
 :::
 

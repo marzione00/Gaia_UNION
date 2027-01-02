@@ -84,7 +84,7 @@ The whole difference lies in the result of $\delta$: a state in the first case, 
 
 The **subset construction** turns a non-deterministic automaton $N$ into a deterministic one $D$ that recognises the same language.
 
-::: metodo Making an automaton deterministic
+::: metodo Subset construction
 1. The initial state of $D$ is the set of the states reachable from $q_0$ with $\varepsilon$ arrows only, $q_0$ included.
 2. From the set $S$, reading $a$, we go to the set of all the states reachable from some element of $S$ with an arrow $a$, followed by any $\varepsilon$ arrows.
 3. We repeat for each new set, until no others appear. The empty set, if it appears, is a sink.
@@ -93,7 +93,7 @@ The **subset construction** turns a non-deterministic automaton $N$ into a deter
 
 ## The proof {#dimostrazione}
 
-::: legge Equivalence
+::: legge Equivalence of automata
 Every non-deterministic finite automaton with $n$ states is equivalent to a deterministic automaton with at most $2^n$ states.
 :::
 
@@ -283,6 +283,6 @@ A non-deterministic automaton has $10$ states. What can be said of the smallest 
 
 **After this lesson**: [Regular expressions and the limits of automata](unit:automi-3), with regular expressions and the languages that no finite automaton recognises.
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: J. Hopcroft, R. Motwani and J. Ullman, *Introduction to Automata Theory, Languages, and Computation*, the chapters on finite automata; M. Rabin and D. Scott, *Finite Automata and Their Decision Problems* (1959), the article that introduced non-determinism.

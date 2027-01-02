@@ -68,7 +68,7 @@ $$\ket{gg}\xrightarrow{\ \parte{o}{\sqrt2\,\Omega}\ }\ket W=\tfrac{\ket{gr}+\ket
 [v] $V$ : la loro repulsione sposta il livello con due atomi eccitati, e il laser non lo trova più
 :::
 
-::: legge Il raggio di blocco
+::: legge Raggio di blocco
 Un laser di forza $\Omega$ eccita un solo atomo fra tutti quelli che stanno entro
 
 $$R_b=\Bigl(\frac{C_6}{\Omega}\Bigr)^{1/6}.$$
@@ -78,7 +78,7 @@ A distanza $r<R_b$ la probabilità di eccitarne due è al più dell'ordine di $\
 
 Per il livello $70$ del rubidio $C_6\approx8{,}6\cdot10^5$ megahertz per micrometro alla sesta. Con $\Omega=2$ megahertz il raggio è $8{,}7$ micrometri. La sesta potenza lo rende quasi insensibile ai dettagli: per dimezzarlo serve un laser $64$ volte più forte.
 
-::: metodo Una CZ in tre impulsi
+::: metodo Porta CZ in tre impulsi
 Il laser agisce soltanto su chi è in $\ket1$. I due atomi sono dentro il raggio di blocco.
 
 1. Sul controllo un impulso che porta $\ket1$ nel livello gigante.

@@ -5,7 +5,7 @@ import { caso } from '../../algoritmi/ordina.js';
 import { el, pulsante, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Basta un testimone';
+export const titolo = 'Test di primalità: testimoni di un numero composto';
 export const predefiniti = { n: 91 };
 const primo = n => {
     for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;

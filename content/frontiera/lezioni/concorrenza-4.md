@@ -49,7 +49,7 @@ Disegna i lavori come nodi, con una freccia da ciascuno a quelli che lo aspettan
 Il **lavoro** $T_1$ è la somma di tutte le durate, il tempo con una mano sola. Il **cammino critico** $T_\infty$ è la catena più lunga, il tempo con mani infinite. Con $p$ mani il tempo è $T_p$, e l'**accelerazione** è $T_1/T_p$.
 :::
 
-::: legge Fra due limiti
+::: legge Limiti al tempo di esecuzione
 Se nessuna mano resta ferma quando c'è un lavoro pronto,
 
 $$\max\!\left(\frac{T_1}{p},\,T_\infty\right)\;\le\;T_p\;\le\;\frac{T_1}{p}+T_\infty .$$

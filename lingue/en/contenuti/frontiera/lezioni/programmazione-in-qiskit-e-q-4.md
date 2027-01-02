@@ -64,7 +64,7 @@ $$\parte{s}{S}=E(0°,45°)+E(0°,-45°)+E(90°,45°)-E(90°,-45°)$$
 [s] $S\pm2\sigma$ : the verdict is clear if the whole bar lies above $2$
 :::
 
-::: legge The sum of a machine with faults
+::: legge Expected value in the presence of faults
 If a share $w$ of the pairs is intact, the others answer at random and every reading errs with probability $r$, then
 
 $$E(a,b)=w\,(1-2r)^2\cos(a-b)\,,\qquad S=2\sqrt2\;w\,(1-2r)^2 .$$
@@ -282,6 +282,6 @@ A machine with two qubits very close together gives $S=2.6\pm0.01$. Which statem
 
 **Before this lesson**: [The CHSH inequality](unit:sistemi-composti-ed-entanglement-4); [Number of shots and uncertainty](unit:programmazione-in-qiskit-e-q-3).
 
-**After this lesson**: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1), where the same tools serve to solve problems; [Performance metrics](unit:piattaforme-fisiche-4), for the errors of the machines.
+**After this lesson**: [Deutsch's algorithm](unit:deutsch-jozsa-e-bernstein-vazirani-1), where the same tools serve to solve problems; [Performance metrics](unit:piattaforme-fisiche-4), for the errors of the machines; [Variational principle and VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
 
 **Further reading**: J. Clauser, M. Horne, A. Shimony, R. Holt, “Proposed experiment to test local hidden-variable theories”, 1969; S. Storz and others, “Loophole-free Bell inequality violation with superconducting circuits”, 2023.

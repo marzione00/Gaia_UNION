@@ -61,7 +61,7 @@ $$\parte{a}{17\to18}\qquad\parte{b}{17\to18}\qquad\Longrightarrow\qquad\parte{x}
 [x] $x$ : la **casella comune** cresce di uno invece che di due
 :::
 
-::: legge Quante alternanze
+::: legge Numero delle alternanze
 Un filo di $n$ azioni e uno di $m$ si alternano in $\binom{n+m}{n}$ modi. Con $k$ fili di $n$ azioni ciascuno sono $\dfrac{(kn)!}{(n!)^k}$.
 :::
 

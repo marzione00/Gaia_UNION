@@ -75,7 +75,7 @@ Few derivatives need to be known by heart, and almost all the others are obtaine
 | $\sin x$ | $\cos x$ | steep where it crosses zero |
 | $\cos x$ | $-\sin x$ | it starts flat and goes down |
 
-::: legge Differentiable implies continuous
+::: legge Continuity of differentiable functions
 If $f$ has a derivative at $c$, it is continuous at $c$. The converse is false: $|x|$ is continuous at $0$ and has no derivative there.
 :::
 
@@ -95,7 +95,7 @@ Newton wrote $\dot x$ and thought of quantities flowing in time. Leibniz wrote $
 
 **The sine.** $\dfrac{\sin(x+h)-\sin x}h=\sin x\,\dfrac{\cos h-1}h+\cos x\,\dfrac{\sin h}h\to\cos x$, because $\tfrac{\cos h-1}h\to0$. $\square$
 
-**Differentiable implies continuous.** $f(c+h)-f(c)=\dfrac{f(c+h)-f(c)}h\cdot h\to f'(c)\cdot0=0$. $\square$
+**Continuity of differentiable functions.** $f(c+h)-f(c)=\dfrac{f(c+h)-f(c)}h\cdot h\to f'(c)\cdot0=0$. $\square$
 
 ## Worked examples {#esempi}
 

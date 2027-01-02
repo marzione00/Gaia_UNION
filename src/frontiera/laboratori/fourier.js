@@ -1,4 +1,4 @@
-/** Laboratorio «Armoniche» (3.7.0): un'onda ricostruita sommando seni e coseni, con l'ampiezza di ciascuno e la parte di
+/** Laboratorio «Serie di Fourier» (3.7.0): un'onda ricostruita sommando seni e coseni, con l'ampiezza di ciascuno e la parte di
  * energia raccolta. */
 import { ONDE, armoniche, quota } from '../analisi.js';
 import { numero, numeroTeX } from '../calcolo.js';
@@ -82,7 +82,7 @@ function disegnaAmpiezze(onda, N) {
 }
 
 export function crea(radice, { onda = 'quadra', n = 1, singole = false, scelte = Object.keys(NOMI) } = {}) {
-    const L = cornice(radice, 'Armoniche: un’onda fatta di seni', 'lab-fourier'),
+    const L = cornice(radice, 'Serie di Fourier: ampiezza ed energia delle armoniche', 'lab-fourier'),
         disegno = sv('svg', { viewBox: `0 0 ${LARGO} 400`, class: 'lab-piano lab-legge', role: 'img' }),
         scritta = el('div', { class: 'lab-formula' }),
         esito = el('p', { class: 'lab-esito' }),

@@ -1,0 +1,297 @@
+unit: simulazione-quantistica-3
+titolo: Circuiti per l'evoluzione temporale ¦ Circuits for time evolution
+sottotitolo: Raccogliere un accordo su un qubit solo, girarlo, e rimettere tutto a posto ¦ Collecting an agreement on a single qubit, turning it, and putting everything back
+applica: formalismo esempi esercizi
+approfondisci: dimostrazione
+
+# problema
+::: problema Evoluzione di più qubit accoppiati ¦ Evolution of several coupled qubits
+Nella [formula di Trotter](unit:simulazione-quantistica-2) un passo contiene pezzi come $e^{i\,0{,}1\,Z_1Z_0}$: una fase che dipende dall'accordo fra due qubit. Una macchina possiede giri su un qubit e CNOT. Nessuna delle sue porte legge un accordo. E se la stringa coinvolge otto qubit, serve una porta a otto qubit?
+@ In the [Trotter formula](unit:simulazione-quantistica-2) one step contains pieces such as $e^{i\,0.1\,Z_1Z_0}$: a phase that depends on the agreement between two qubits. A machine has turns on one qubit and CNOTs. None of its gates reads an agreement. And if the string involves eight qubits, is an eight-qubit gate needed?
+:::
+No. Bastano i CNOT per portare l'accordo su un qubit solo, un giro ordinario su quello, e gli stessi CNOT per disfare. Con otto qubit sono quattordici CNOT e un giro.
+@ No. CNOTs are enough to bring the agreement onto a single qubit, then an ordinary turn on that one, and the same CNOTs to undo. With eight qubits it takes fourteen CNOTs and one turn.
+
+# idea
+::: idea Il passaparola al voto ¦ A whispered vote
+In classe si vuole sapere se i voti contrari sono pari o dispari, senza rivelare i singoli. Il primo sussurra al vicino «pari» o «dispari» secondo il proprio voto; il vicino aggiunge il suo e passa avanti. L'ultimo annuncia il risultato alla maestra, che accende una luce verde o rossa. Poi ciascuno dimentica ciò che ha sentito.
+@ In class one wants to know whether the votes against are even or odd, without revealing the single ones. The first whispers "even" or "odd" to the neighbour according to his own vote; the neighbour adds hers and passes it on. The last announces the result to the teacher, who switches on a green or a red light. Then everyone forgets what they heard.
+:::
+Il passaparola è la scala di CNOT, la luce è il giro $R_z(\theta)$, e il dimenticare è la scala percorsa all'indietro.
+@ The whisper is the ladder of CNOTs, the light is the turn $R_z(\theta)$, and the forgetting is the ladder run backwards.
+L'analogia ha due limiti.
+@ The analogy has two limits.
+- In classe dimenticare è una cortesia. Qui è obbligatorio: un [qubit che ricorda la parità](unit:porte-a-piu-qubit-3) resta intrecciato con gli altri e rovina le interferenze che seguono.
+@ In class forgetting is a courtesy. Here it is compulsory: a [qubit that remembers the parity](unit:porte-a-piu-qubit-3) stays entangled with the others and spoils the interferences that follow.
+- La maestra sente un risultato solo. Il giro agisce su tutti i risultati della sovrapposizione insieme, dando a ognuno la sua fase, e nessuno viene a sapere quale sia.
+@ The teacher hears one result. The turn acts on all the results of the superposition together, giving each its phase, and nobody learns which one it is.
+
+# esperimento
+Nel laboratorio si sceglie una lettera per ognuno dei quattro qubit, e compare il circuito che esegue $e^{-i\theta P/2}$. Sotto ci sono le probabilità partendo da $\ket{0000}$.
+@ In the laboratory a letter is chosen for each of the four qubits, and the circuit that carries out $e^{-i\theta P/2}$ appears. Below are the probabilities starting from $\ket{0000}$.
+::: previsione Stringa con un'identità interna ¦ String with an inner identity
+La stringa è $XIZY$: il qubit $2$ non partecipa. Quanti CNOT servono?
+@ The string is $XIZY$: qubit $2$ does not take part. How many CNOTs are needed?
+( ) Tre, uno per lettera.
+@ Three, one per letter.
+(x) Quattro.
+@ Four.
+( ) Sei, perché i qubit sono quattro.
+@ Six, because the qubits are four.
+( ) Nessuno: bastano tre giri.
+@ None: three turns are enough.
+>>> esito
+Le lettere vere sono tre. La scala ha due gradini, si percorre due volte, e fa quattro CNOT. Il qubit con la $I$ resta fuori, se la macchina sa collegare il qubit $3$ al qubit $1$ direttamente; altrimenti servono anche gli scambi.
+@ The real letters are three. The ladder has two rungs, is run twice, and makes four CNOTs. The qubit with the $I$ stays out, if the machine can connect qubit $3$ to qubit $1$ directly; otherwise swaps are needed too.
+:::
+::: laboratorio catene
+{"vista":"circuito","parola":"IXZZ","giro":0.25,"scelte":[{"nome":"IXZZ","parola":"IXZZ"},{"nome":"ZIIZ","parola":"ZIIZ"},{"nome":"XXXX","parola":"XXXX"},{"nome":"IIYX","parola":"IIYX"}]}
+---
+Costruisci $ZZZZ$ e poi $XXXX$: che cosa cambia nel circuito, e che cosa nelle probabilità? Con $XXXX$ porta l'angolo a mezzo giro. Quali configurazioni compaiono, e perché soltanto due?
+@ Build $ZZZZ$ and then $XXXX$: what changes in the circuit, and what in the probabilities? With $XXXX$ take the angle to half a turn. Which configurations appear, and why only two?
+:::
+Con le sole $Z$ le probabilità restano ferme, e ogni configurazione riceve una fase. Con $X$ e $Y$ i qubit si rovesciano **tutti insieme**: da $\ket{0000}$ si arriva soltanto a $\ket{0000}$ e $\ket{1111}$, mai a metà strada.
+@ With only $Z$s the probabilities stay still, and every configuration receives a phase. With $X$ and $Y$ the qubits flip **all together**: from $\ket{0000}$ one reaches only $\ket{0000}$ and $\ket{1111}$, never halfway.
+
+# formalismo
+Una stringa $P$ vale $+1$ o $-1$, quindi $P^2=I$, e la serie dell'esponenziale si spezza in due: $e^{-i\theta P/2}=\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,P$. È un giro di angolo $\theta$ con la stringa al posto dell'asse.
+@ A string $P$ is worth $+1$ or $-1$, so $P^2=I$, and the series of the exponential splits in two: $e^{-i\theta P/2}=\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,P$. It is a turn by an angle $\theta$ with the string in place of the axis.
+::: lettura Scala di CNOT per la parità ¦ CNOT ladder for the parity
+{{fig:scaladiparita}}
+---
+$$e^{-i\theta\,ZZZ/2}=\parte{d}{V^\dagger}\;\parte{r}{R_z(\theta)_0}\;\parte{u}{V}$$
+[u] $V$ : i CNOT in discesa: alla fine il qubit $0$ contiene la parità di tutti e tre
+@ the CNOTs going down: at the end qubit $0$ contains the parity of all three
+[r] $R_z(\theta)_0$ : un giro solo, che dà $e^{-i\theta/2}$ se la parità è pari ed $e^{i\theta/2}$ se è dispari
+@ a single turn, which gives $e^{-i\theta/2}$ if the parity is even and $e^{i\theta/2}$ if it is odd
+[d] $V^\dagger$ : gli stessi CNOT al contrario: la parità si cancella, la fase resta
+@ the same CNOTs in reverse: the parity is erased, the phase stays
+:::
+**Le altre lettere.** Una $X$ è una $Z$ guardata di lato: $HZH=X$. Si mette una $H$ prima della scala e una dopo. Per la $Y$ servono $S^\dagger$ e $H$ prima, $H$ e $S$ dopo.
+@ **The other letters.** An $X$ is a $Z$ seen from the side: $HZH=X$. One puts an $H$ before the ladder and one after. For the $Y$ one needs $S^\dagger$ and $H$ before, $H$ and $S$ after.
+::: legge Costo di una stringa di Pauli ¦ Cost of a Pauli string
+Se la stringa $P$ ha $w$ lettere diverse da $I$, il circuito di $e^{-i\theta P/2}$ usa $2(w-1)$ CNOT, un solo giro $R_z(\theta)$ e al più $4w$ porte fisse a un qubit, qualunque sia $\theta$.
+@ If the string $P$ has $w$ letters different from $I$, the circuit of $e^{-i\theta P/2}$ uses $2(w-1)$ CNOTs, a single turn $R_z(\theta)$ and at most $4w$ fixed one-qubit gates, whatever $\theta$ is.
+:::
+::: metodo Circuito di un passo di Trotter ¦ Circuit of a Trotter step
+1. Si scrive $H$ come somma di stringhe e si raccolgono in gruppi le stringhe che si scambiano.
+@ 1. Write $H$ as a sum of strings and collect in groups the strings that commute.
+2. Ogni stringa $a_kP_k$ diventa un giro di angolo $\theta_k=2a_k\delta$, con la sua scala.
+@ 2. Every string $a_kP_k$ becomes a turn by an angle $\theta_k=2a_k\delta$, with its ladder.
+3. Dentro un gruppo si eseguono **nello stesso momento** le stringhe che non hanno qubit in comune.
+@ 3. Within a group the strings with no qubits in common are carried out **at the same moment**.
+4. Si cancellano i CNOT vicini e uguali, e si adatta il circuito ai [collegamenti](unit:universalita-e-compilazione-3) della macchina.
+@ 4. Neighbouring identical CNOTs are cancelled, and the circuit is adapted to the [connections](unit:universalita-e-compilazione-3) of the machine.
+:::
+**La catena di Ising.** I legami si dividono in due turni: prima quelli fra $1$ e $0$, fra $3$ e $2$ e così via, poi gli altri. Ogni turno dura due strati di CNOT con un giro in mezzo. Un passo ha quindi quattro strati di CNOT **per qualunque lunghezza**: con cento spin le porte sono di più, e la durata è la stessa.
+@ **The Ising chain.** The bonds are divided into two turns: first those between $1$ and $0$, between $3$ and $2$ and so on, then the others. Each turn lasts two layers of CNOTs with a rotation in the middle. A step therefore has four layers of CNOTs **for any length**: with a hundred spins the gates are more, and the duration is the same.
+Molte macchine possiedono anche il legame come porta unica, $R_{zz}(\theta)=e^{-i\theta ZZ/2}$. Le trappole di ioni lo fanno con una porta sola invece di due, e l'errore cala con l'angolo: un passo corto, con giri piccoli, costa poco.
+@ Many machines also have the bond as a single gate, $R_{zz}(\theta)=e^{-i\theta ZZ/2}$. Ion traps do it with one gate instead of two, and the error falls with the angle: a short step, with small turns, costs little.
+::: approfondimento Trasformazione di Jordan-Wigner ¦ Jordan-Wigner transformation
+Gli elettroni di una molecola o di un metallo si scrivono su qubit con una traduzione del $1928$, dovuta a Pascual Jordan e Eugene Wigner: un qubit per ogni posto, $1$ se è occupato. Scambiare due elettroni cambia il segno dello stato, e per tenerne conto un salto dal posto $p$ al posto $q$ diventa $X\,Z\cdots Z\,X$ e $Y\,Z\cdots Z\,Y$, con una $Z$ su ogni posto in mezzo. Le stringhe si allungano con la distanza. Per una molecola con $100$ orbitali sono milioni, e gran parte della ricerca consiste nel ridurle, raccoglierle, o cambiare traduzione.
+@ The electrons of a molecule or of a metal are written on qubits with a translation from $1928$, due to Pascual Jordan and Eugene Wigner: one qubit per place, $1$ if it is occupied. Swapping two electrons changes the sign of the state, and to take this into account a hop from place $p$ to place $q$ becomes $X\,Z\cdots Z\,X$ and $Y\,Z\cdots Z\,Y$, with a $Z$ on every place in between. The strings grow with the distance. For a molecule with $100$ orbitals they are millions, and a large part of the research consists in reducing them, collecting them, or changing translation.
+:::
+
+# dimostrazione
+**La scala raccoglie la parità.** Un CNOT dal qubit $a$ al qubit $b$ manda $\ket{x_a,x_b}$ in $\ket{x_a,x_a\oplus x_b}$. Scendendo da $w-1$ a $0$, ogni qubit riceve la somma di quelli sopra: alla fine il qubit $0$ contiene $x_{w-1}\oplus\cdots\oplus x_0$. Il giro moltiplica allora la configurazione per $e^{-i\theta/2}$ se la parità è $0$ e per $e^{i\theta/2}$ se è $1$, cioè per $e^{-i\theta z/2}$, dove $z$ è il valore di $Z\cdots Z$. La scala al contrario riporta le configurazioni com'erano, ognuna con la sua fase. Poiché vale per ogni configurazione, vale per ogni sovrapposizione. $\square$
+@ **The ladder collects the parity.** A CNOT from qubit $a$ to qubit $b$ sends $\ket{x_a,x_b}$ to $\ket{x_a,x_a\oplus x_b}$. Going down from $w-1$ to $0$, every qubit receives the sum of those above: at the end qubit $0$ contains $x_{w-1}\oplus\cdots\oplus x_0$. The turn then multiplies the configuration by $e^{-i\theta/2}$ if the parity is $0$ and by $e^{i\theta/2}$ if it is $1$, that is by $e^{-i\theta z/2}$, where $z$ is the value of $Z\cdots Z$. The reversed ladder brings the configurations back as they were, each with its phase. Since it holds for every configuration, it holds for every superposition. $\square$
+**Cambiare lettera.** Se $U$ è unitaria e $UZU^\dagger=P$, allora $Ue^{-i\theta Z/2}U^\dagger=e^{-i\theta P/2}$: basta applicare $U$ e $U^\dagger$ ai due pezzi di $\cos\tfrac\theta2I-i\sin\tfrac\theta2Z$. Con $U=H$ si ha $HZH=X$. Con $U=SH$ si ha $S(HZH)S^\dagger=SXS^\dagger=Y$; la prima porta da eseguire è $U^\dagger=HS^\dagger$, cioè $S^\dagger$ e poi $H$. $\square$
+@ **Changing letter.** If $U$ is unitary and $UZU^\dagger=P$, then $Ue^{-i\theta Z/2}U^\dagger=e^{-i\theta P/2}$: it is enough to apply $U$ and $U^\dagger$ to the two pieces of $\cos\tfrac\theta2I-i\sin\tfrac\theta2Z$. With $U=H$ we have $HZH=X$. With $U=SH$ we have $S(HZH)S^\dagger=SXS^\dagger=Y$; the first gate to carry out is $U^\dagger=HS^\dagger$, that is $S^\dagger$ and then $H$. $\square$
+**Il conto.** $w$ qubit si collegano con $w-1$ CNOT, percorsi due volte. Ogni $X$ aggiunge due porte, ogni $Y$ quattro. $\square$
+@ **The count.** $w$ qubits are connected with $w-1$ CNOTs, run twice. Every $X$ adds two gates, every $Y$ four. $\square$
+
+# esempi
+::: esempio Circuito di un legame di Ising ¦ Circuit of an Ising bond
+Nella catena con $J=1$ e un passo $\delta=0{,}1$, scrivi il circuito del legame fra i qubit $1$ e $0$.
+@ In the chain with $J=1$ and a step $\delta=0.1$, write the circuit of the bond between qubits $1$ and $0$.
+**L'angolo.** Il pezzo è $e^{-i(-J)\delta Z_1Z_0}=e^{i\,0{,}1\,Z_1Z_0}$. Confrontato con $e^{-i\theta ZZ/2}$ dà $\theta=-2J\delta=-0{,}2$.
+@ **The angle.** The piece is $e^{-i(-J)\delta Z_1Z_0}=e^{i\,0.1\,Z_1Z_0}$. Compared with $e^{-i\theta ZZ/2}$ it gives $\theta=-2J\delta=-0.2$.
+**Il circuito.** CNOT da $1$ a $0$, $R_z(-0{,}2)$ sul qubit $0$, CNOT da $1$ a $0$.
+@ **The circuit.** CNOT from $1$ to $0$, $R_z(-0.2)$ on qubit $0$, CNOT from $1$ to $0$.
+**Controllo.** Su $\ket{00}$ la parità è pari: fase $e^{i\,0{,}1}$. Su $\ket{01}$ è dispari: $e^{-i\,0{,}1}$. È ciò che fa $e^{i\,0{,}1\,ZZ}$.
+@ **Check.** On $\ket{00}$ the parity is even: phase $e^{i\,0.1}$. On $\ket{01}$ it is odd: $e^{-i\,0.1}$. It is what $e^{i\,0.1\,ZZ}$ does.
+:::
+::: esempio Porte e profondità per una catena ¦ Gates and depth for a chain
+Venti spin, cinquanta passi del secondo ordine. Quanti CNOT, e quanti strati?
+@ Twenty spins, fifty second-order steps. How many CNOTs, and how many layers?
+**I CNOT.** $19$ legami, due CNOT ciascuno, cinquanta volte: $1900$.
+@ **The CNOTs.** $19$ bonds, two CNOTs each, fifty times: $1900$.
+**Gli strati.** Quattro per passo: $200$. Con porte da $70$ nanosecondi durano $14$ microsecondi, meno dei tempi di coerenza di un buon transmon.
+@ **The layers.** Four per step: $200$. With gates of $70$ nanoseconds they last $14$ microseconds, less than the coherence times of a good transmon.
+**L'errore.** Con un guasto ogni mille porte la probabilità che nessun CNOT sbagli è $0{,}999^{1900}\approx15\%$. Il limite, qui, sono i guasti e non il tempo.
+@ **The error.** With one fault every thousand gates the probability that no CNOT errs is $0.999^{1900}\approx15\%$. The limit, here, is the faults and not the time.
+:::
+::: esempio Stato intrecciato generato da XXX ¦ Entangled state generated by XXX
+Applica $e^{-i\theta\,XXX/2}$ a $\ket{000}$. Per quale $\theta$ si ottiene uno stato con le due configurazioni alla pari?
+@ Apply $e^{-i\theta\,XXX/2}$ to $\ket{000}$. For which $\theta$ is a state with the two configurations on a par obtained?
+**La formula.** $\cos\tfrac\theta2\ket{000}-i\sin\tfrac\theta2\ket{111}$, perché $XXX$ rovescia tutti e tre.
+@ **The formula.** $\cos\tfrac\theta2\ket{000}-i\sin\tfrac\theta2\ket{111}$, because $XXX$ flips all three.
+**L'angolo.** $\tfrac\theta2=45°$, cioè $\theta=90°$. Nasce uno stato intrecciato a tre, con quattro CNOT.
+@ **The angle.** $\tfrac\theta2=45°$, that is $\theta=90°$. An entangled state of three is born, with four CNOTs.
+:::
+```qiskit Verifica della scala con l'esponenziale ¦ Checking the ladder against the exponential
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import PauliEvolutionGate
+from qiskit.quantum_info import Operator, Pauli
+
+def ⟦scala¦ladder⟧(⟦lettere¦letters⟧, theta):
+    n = len(⟦lettere¦letters⟧)
+    qc = QuantumCircuit(n)
+    # ⟦la prima lettera è il qubit con il numero più grande¦the first letter is the qubit with the largest number⟧
+    ⟦attivi¦active⟧ = [(n - 1 - k, p) for k, p in enumerate(⟦lettere¦letters⟧) if p != "I"]
+    for q, p in ⟦attivi¦active⟧:
+        if p == "Y":
+            qc.sdg(q)
+        if p in "XY":
+            qc.h(q)
+    qubit = [q for q, _ in ⟦attivi¦active⟧]
+    ⟦coppie¦pairs⟧ = list(zip(qubit, qubit[1:]))
+    for a, b in ⟦coppie¦pairs⟧:
+        qc.cx(a, b)
+    qc.rz(theta, qubit[-1])
+    for a, b in reversed(⟦coppie¦pairs⟧):
+        qc.cx(a, b)
+    for q, p in ⟦attivi¦active⟧:
+        if p in "XY":
+            qc.h(q)
+        if p == "Y":
+            qc.s(q)
+    return qc
+
+for p in ("ZZ", "XX", "IXZZ", "XIZY", "YYYYY"):
+    qc = ⟦scala¦ladder⟧(p, 0.7)
+    ⟦esatta¦exact⟧ = QuantumCircuit(len(p))
+    ⟦esatta¦exact⟧.append(PauliEvolutionGate(Pauli(p), 0.35), range(len(p)))   # exp(-i 0.35 P)
+    ⟦uguali¦equal⟧ = Operator(qc) == Operator(⟦esatta¦exact⟧)
+    print(f"{p:6} CNOT {qc.count_ops().get('cx', 0)}   ⟦profondità¦depth⟧ {qc.depth():2}   ⟦uguali¦equal⟧ {⟦uguali¦equal⟧}")
+>>> uscita
+⟦ZZ     CNOT 2   profondità  3   uguali True¦ZZ     CNOT 2   depth  3   equal True⟧
+⟦XX     CNOT 2   profondità  5   uguali True¦XX     CNOT 2   depth  5   equal True⟧
+⟦IXZZ   CNOT 4   profondità  7   uguali True¦IXZZ   CNOT 4   depth  7   equal True⟧
+⟦XIZY   CNOT 4   profondità  7   uguali True¦XIZY   CNOT 4   depth  7   equal True⟧
+⟦YYYYY  CNOT 8   profondità 13   uguali True¦YYYYY  CNOT 8   depth 13   equal True⟧
+```
+La funzione di Qiskit riceve il tempo, la nostra scala l'angolo $\theta$: il fattore due sta tutto lì, ed è la fonte più comune di simulazioni che corrono al doppio della velocità.
+@ The Qiskit function receives the time, our ladder the angle $\theta$: the factor of two is all there, and it is the most common source of simulations that run at twice the speed.
+
+# errori
+::: errore Omissione della scala inversa ¦ Omission of the reversed ladder
+Senza la scala al contrario il qubit $0$ conserva la parità. Il giro è giusto, e tutto ciò che viene dopo è sbagliato.
+@ Without the reversed ladder qubit $0$ keeps the parity. The turn is right, and everything that comes after is wrong.
+:::
+::: errore Rotazioni separate al posto di una congiunta ¦ Separate rotations in place of a joint one
+$e^{-i\theta ZZ/2}$ è diverso da un $R_z$ su ciascun qubit: due giri separati non creano mai intreccio, il legame sì.
+@ $e^{-i\theta ZZ/2}$ differs from an $R_z$ on each qubit: two separate turns never create entanglement, the bond does.
+:::
+::: errore Fattore due e segno dell'angolo ¦ Factor of two and sign of the angle
+Il termine $aP$ per un tempo $\delta$ è $e^{-ia\delta P}$, quindi $\theta=2a\delta$. Con $a=-J$ l'angolo è negativo.
+@ The term $aP$ for a time $\delta$ is $e^{-ia\delta P}$, so $\theta=2a\delta$. With $a=-J$ the angle is negative.
+:::
+
+# esercizi
+::: esercizio Conteggio dei CNOT per tre stringhe ¦ CNOT count for three strings [base]
+Quanti CNOT servono in tutto per $e^{-i\alpha\,ZIIZ/2}$, $e^{-i\beta\,IYYI/2}$ e $e^{-i\gamma\,XXXX/2}$? Quali due si possono eseguire nello stesso momento?
+@ How many CNOTs are needed in all for $e^{-i\alpha\,ZIIZ/2}$, $e^{-i\beta\,IYYI/2}$ and $e^{-i\gamma\,XXXX/2}$? Which two can be carried out at the same moment?
+>>> soluzione
+**I CNOT.** Due lettere, due lettere, quattro lettere: $2+2+6=10$.
+@ **The CNOTs.** Two letters, two letters, four letters: $2+2+6=10$.
+---
+**Insieme.** $ZIIZ$ usa i qubit $3$ e $0$, $IYYI$ i qubit $2$ e $1$: non hanno qubit in comune.
+@ **Together.** $ZIIZ$ uses qubits $3$ and $0$, $IYYI$ qubits $2$ and $1$: they have no qubits in common.
+:::
+::: esercizio Circuito della stringa YX ¦ Circuit of the string YX [base]
+Scrivi in ordine le porte di $e^{-i\theta\,YX/2}$.
+@ Write in order the gates of $e^{-i\theta\,YX/2}$.
+>>> soluzione
+**Prima.** $S^\dagger$ e $H$ sul qubit $1$, che ha la $Y$; $H$ sul qubit $0$.
+@ **Before.** $S^\dagger$ and $H$ on qubit $1$, which has the $Y$; $H$ on qubit $0$.
+---
+**In mezzo.** CNOT da $1$ a $0$, $R_z(\theta)$ sul qubit $0$, CNOT da $1$ a $0$.
+@ **In the middle.** CNOT from $1$ to $0$, $R_z(\theta)$ on qubit $0$, CNOT from $1$ to $0$.
+---
+**Dopo.** $H$ e $S$ sul qubit $1$; $H$ sul qubit $0$.
+@ **After.** $H$ and $S$ on qubit $1$; $H$ on qubit $0$.
+:::
+::: esercizio Reticolo quadrato di sedici spin ¦ Square lattice of sixteen spins [medio]
+Sedici spin formano una griglia $4\times4$, con un legame per ogni coppia di vicini. Quanti CNOT ha un passo, e in quanti strati si possono eseguire?
+@ Sixteen spins form a $4\times4$ grid, with a bond for every pair of neighbours. How many CNOTs does a step have, and in how many layers can they be carried out?
+>>> soluzione
+**I legami.** Tre per ogni riga e tre per ogni colonna: $4\cdot3+4\cdot3=24$. I CNOT sono $48$.
+@ **The bonds.** Three for every row and three for every column: $4\cdot3+4\cdot3=24$. The CNOTs are $48$.
+---
+**Gli strati.** Uno spin interno ha quattro legami, che vanno in momenti diversi. Bastano quattro turni: orizzontali dispari, orizzontali pari, verticali dispari, verticali pari. Ogni turno ha due strati di CNOT: otto.
+@ **The layers.** An inner spin has four bonds, which go at different moments. Four turns are enough: odd horizontal, even horizontal, odd vertical, even vertical. Each turn has two layers of CNOTs: eight.
+:::
+::: esercizio Raccolta della parità ad albero ¦ Tree collection of the parity [medio]
+Per una stringa con otto lettere la scala mette sette CNOT uno dopo l'altro. Disponili invece ad albero, a coppie. Quanti strati servono all'andata? Il numero dei CNOT cambia?
+@ For a string with eight letters the ladder puts seven CNOTs one after another. Arrange them instead as a tree, in pairs. How many layers are needed on the way in? Does the number of CNOTs change?
+>>> soluzione
+**L'albero.** Al primo strato quattro coppie riducono otto parità a quattro, al secondo due, al terzo una: tre strati invece di sette.
+@ **The tree.** In the first layer four pairs reduce eight parities to four, in the second to two, in the third to one: three layers instead of seven.
+---
+**I CNOT.** $4+2+1=7$, gli stessi. Si guadagna tempo, a patto che la macchina colleghi quei qubit.
+@ **The CNOTs.** $4+2+1=7$, the same. Time is gained, provided the machine connects those qubits.
+:::
+::: esercizio Scala condivisa fra due stringhe ¦ Ladder shared by two strings [avanzato]
+Vuoi eseguire $e^{-i\alpha\,ZZI/2}$ e subito dopo $e^{-i\beta\,ZZZ/2}$. Separate costano sei CNOT. Mostra come farlo con quattro.
+@ You want to carry out $e^{-i\alpha\,ZZI/2}$ and right after $e^{-i\beta\,ZZZ/2}$. Separately they cost six CNOTs. Show how to do it with four.
+>>> soluzione
+**La parità a metà strada.** Scendendo, dopo il primo CNOT (da $2$ a $1$) il qubit $1$ contiene $x_2\oplus x_1$: è già la parità di $ZZI$.
+@ **The parity halfway.** Going down, after the first CNOT (from $2$ to $1$) qubit $1$ contains $x_2\oplus x_1$: it is already the parity of $ZZI$.
+---
+**Il circuito.** CNOT $2\to1$, $R_z(\alpha)$ sul qubit $1$, CNOT $1\to0$, $R_z(\beta)$ sul qubit $0$, CNOT $1\to0$, CNOT $2\to1$.
+@ **The circuit.** CNOT $2\to1$, $R_z(\alpha)$ on qubit $1$, CNOT $1\to0$, $R_z(\beta)$ on qubit $0$, CNOT $1\to0$, CNOT $2\to1$.
+---
+**Perché vale.** Si mettono in fila i due circuiti separati. Il CNOT $2\to1$ che chiude il primo e quello che apre il secondo sono vicini e uguali: si cancellano. $\square$
+@ **Why it holds.** Put the two separate circuits in a row. The CNOT $2\to1$ that closes the first and the one that opens the second are neighbours and identical: they cancel. $\square$
+:::
+
+# domande
+::: domanda Funzione della scala inversa ¦ Purpose of the reversed ladder
+Perché dopo il giro si ripetono i CNOT al contrario?
+@ Why are the CNOTs repeated in reverse after the turn?
+( ) Per raddoppiare l'angolo. | L'angolo lo decide il giro, una volta sola.
+@ To double the angle. | The angle is decided by the turn, once only.
+( ) Per correggere gli errori dei primi CNOT. | Li aggiunge: ogni porta in più può sbagliare.
+@ To correct the errors of the first CNOTs. | It adds some: every extra gate can err.
+(x) Per cancellare la parità e lasciare soltanto la fase. | Altrimenti un qubit resta intrecciato con la risposta.
+@ To erase the parity and leave only the phase. | Otherwise a qubit stays entangled with the answer.
+:::
+::: domanda Durata di un passo per catene lunghe ¦ Duration of a step for long chains
+La catena passa da dieci a cento spin, con lo stesso numero di passi. Che cosa succede alla durata del circuito?
+@ The chain goes from ten to a hundred spins, with the same number of steps. What happens to the duration of the circuit?
+( ) Cresce di dieci volte. | Cresce così il numero delle porte.
+@ It grows ten times. | That is how the number of gates grows.
+(x) Resta la stessa. | I legami senza qubit in comune si eseguono insieme, in due turni.
+@ It stays the same. | The bonds with no qubits in common are carried out together, in two turns.
+( ) Raddoppia a ogni spin. | A raddoppiare sono le ampiezze di chi simula con carta e matita.
+@ It doubles with every spin. | What doubles are the amplitudes of whoever simulates with pencil and paper.
+:::
+::: domanda Effetto di una rotazione XX ¦ Effect of an XX rotation
+Si applica $e^{-i\theta\,XX/2}$ a $\ket{00}$. Quali configurazioni può dare una misura?
+@ $e^{-i\theta\,XX/2}$ is applied to $\ket{00}$. Which configurations can a measurement give?
+( ) Soltanto $00$: cambia la fase. | Così farebbe $ZZ$.
+@ Only $00$: the phase changes. | That is what $ZZ$ would do.
+(x) Soltanto $00$ e $11$. | $XX$ rovescia i due qubit insieme.
+@ Only $00$ and $11$. | $XX$ flips the two qubits together.
+( ) Tutte e quattro. | Succederebbe con due giri separati.
+@ All four. | It would happen with two separate turns.
+:::
+
+# sintesi
+::: sintesi Che cosa portare con sé ¦ What to take away
+- $e^{-i\theta P/2}=\cos\tfrac\theta2I-i\sin\tfrac\theta2P$: un giro con una stringa al posto dell'asse.
+@ $e^{-i\theta P/2}=\cos\tfrac\theta2I-i\sin\tfrac\theta2P$: a turn with a string in place of the axis.
+- Una scala di CNOT porta la parità su un qubit, un $R_z$ la trasforma in fase, la scala al contrario la cancella.
+@ A ladder of CNOTs brings the parity onto one qubit, an $R_z$ turns it into a phase, the reversed ladder erases it.
+- $w$ lettere costano $2(w-1)$ CNOT; $X$ e $Y$ si riducono a $Z$ con porte a un qubit.
+@ $w$ letters cost $2(w-1)$ CNOTs; $X$ and $Y$ are reduced to $Z$ with one-qubit gates.
+- Le stringhe senza qubit in comune si eseguono insieme: la durata di un passo non dipende dalla lunghezza della catena.
+@ Strings with no qubits in common are carried out together: the duration of a step does not depend on the length of the chain.
+:::
+**Prima di questa lezione**: [Formula di Trotter](unit:simulazione-quantistica-2); [Decomposizione delle porte controllate](unit:universalita-e-compilazione-2); [Calcolo reversibile e qubit di servizio](unit:porte-a-piu-qubit-3).
+@ **Before this lesson**: [The Trotter formula](unit:simulazione-quantistica-2); [Decomposition of controlled gates](unit:universalita-e-compilazione-2); [Reversible computation and service qubits](unit:porte-a-piu-qubit-3).
+**Dopo questa lezione**: [Simulatori analogici e digitali](unit:simulazione-quantistica-4).
+@ **After this lesson**: [Analogue and digital simulators](unit:simulazione-quantistica-4).
+**Per approfondire**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, sezione 4.7.3; P. Jordan, E. Wigner, «Über das Paulische Äquivalenzverbot», *Zeitschrift für Physik*, 1928; J. D. Whitfield, J. Biamonte, A. Aspuru-Guzik, «Simulation of electronic structure Hamiltonians using quantum computers», *Molecular Physics*, 2011.
+@ **Further reading**: M. A. Nielsen, I. L. Chuang, *Quantum Computation and Quantum Information*, section 4.7.3; P. Jordan, E. Wigner, “Über das Paulische Äquivalenzverbot”, *Zeitschrift für Physik*, 1928; J. D. Whitfield, J. Biamonte, A. Aspuru-Guzik, “Simulation of electronic structure Hamiltonians using quantum computers”, *Molecular Physics*, 2011.

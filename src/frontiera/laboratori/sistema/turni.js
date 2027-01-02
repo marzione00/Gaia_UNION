@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { el, scelta, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Un processore, molti processi';
+export const titolo = 'Pianificazione dei processi';
 export const predefiniti = {
     processi: [
         ['A', 0, 8],

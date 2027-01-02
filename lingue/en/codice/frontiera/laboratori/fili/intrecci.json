@@ -1,5 +1,4 @@
 {
- "Chi va avanti adesso?": "Who moves now?",
  "lab-righe tabella-finali": null,
  "A caso fino in fondo": "At random to the end",
  "Da capo": "Start over",
@@ -29,5 +28,6 @@
  "!finale": "ending",
  "!libere": "free",
  "!serrature": "locks",
- "{0}ch": null
+ "{0}ch": null,
+ "Alternanze di fili: esiti possibili": "Interleavings of threads: possible outcomes"
 }

@@ -1,5 +1,4 @@
 {
- "Chi vince, con poca memoria": "Who wins, with little memory",
  "Risposte trovate": "Answers found",
  "finali guardati": "endings examined",
  "{0} su {1}": "{0} of {1}",
@@ -20,5 +19,6 @@
  "girato": null,
  "ultimo": null,
  "stretto": null,
- "!V": "T"
+ "!V": "T",
+ "Formule con quantificatori: valutazione in poca memoria": "Formulas with quantifiers: evaluation in little memory"
 }

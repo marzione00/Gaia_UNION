@@ -1,5 +1,4 @@
 {
- "Ogni termine dai due precedenti": "Each term from the two before it",
  "peso del termine precedente": "weight of the previous term",
  "peso di quello prima ancora": "weight of the one before that",
  "primi termini": "first terms",
@@ -18,5 +17,6 @@
  "La radice più grande in valore assoluto è uno: nessuna crescita esponenziale.": "The root of greatest absolute value is one: no exponential growth.",
  "!assente": "none",
  "!termini": "terms",
- "!radici": "roots"
+ "!radici": "roots",
+ "Ricorrenze lineari del secondo ordine": "Second-order linear recurrences"
 }

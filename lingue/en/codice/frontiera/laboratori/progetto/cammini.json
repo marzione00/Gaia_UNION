@@ -1,5 +1,4 @@
 {
- "Guardare tutti gli archi, più volte": "Looking at all the edges, several times",
  "Archi guardati": "Edges looked at",
  "!giro": "round",
  "!distanze": "distances",
@@ -9,5 +8,6 @@
  "Passando per {0} si arriva a {1} con {2}: meglio di prima.": "Going through {0} we reach {1} with {2}: better than before.",
  "L’arco da {0} a {1} per ora lascia tutto com’è.": "For now the edge from {0} to {1} leaves everything as it is.",
  "preso": null,
- "attesa": null
+ "attesa": null,
+ "Cammini minimi con pesi negativi": "Shortest paths with negative weights"
 }

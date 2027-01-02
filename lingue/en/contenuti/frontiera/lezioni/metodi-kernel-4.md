@@ -255,6 +255,6 @@ Model A gives $0.2\pm0.4$ and credibility $-20$; model B gives $0.2\pm1.6$ and c
 
 **Before this lesson**: [The kernel trick](unit:metodi-kernel-2); [Sums, prediction, conditional mean](unit:variabili-congiunte-3).
 
-**After this lesson**: [Variability within and between clusters](unit:raggruppamento-1).
+**After this lesson**: [Variability within and between clusters](unit:raggruppamento-1); [Quantum kernels](unit:apprendimento-automatico-quantistico-2).
 
 **Further reading**: C. E. Rasmussen, C. K. I. Williams, *Gaussian Processes for Machine Learning*, 2006, available online; D. G. Krige, “A Statistical Approach to Some Basic Mine Valuation Problems on the Witwatersrand”, 1951.

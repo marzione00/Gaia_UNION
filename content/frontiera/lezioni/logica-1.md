@@ -51,11 +51,11 @@ Due ragionamenti reggono e due cadono, sempre per colpa dello stesso mondo: stra
 
 Una **proposizione** è una frase che è vera oppure falsa: «$7$ è primo», «$7$ è pari». Una domanda, un ordine, un gusto restano fuori. Le proposizioni si indicano con lettere, $p,q,r$. Dalla frase $p\to q$, che si legge «se $p$, allora $q$», se ne ricavano altre tre.
 
-::: definizione Le quattro forme di un «se»
+::: definizione Diretta, conversa, inversa, contronominale
 Data la **diretta** $p\to q$, la **conversa** è $q\to p$, l'**inversa** è $\lnot p\to\lnot q$, la **contronominale** è $\lnot q\to\lnot p$. Il segno $\lnot$ si legge «non».
 :::
 
-::: legge Chi dice la stessa cosa
+::: legge Equivalenza della contronominale
 La diretta e la contronominale sono vere negli stessi mondi. La conversa e l'inversa sono vere negli stessi mondi fra loro, che in generale sono altri.
 :::
 

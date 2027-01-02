@@ -67,7 +67,7 @@ $$\min_{w,b}\ \parte{w}{\tfrac12\lVert w\rVert^2}\qquad\text{⟦con¦with⟧}\qq
 :::
 È un problema convesso con vincoli lineari: la soluzione è unica, se una strada esiste.
 @ It is a convex problem with linear constraints: the solution is unique, if a road exists.
-::: legge Decidono pochi punti ¦ A few points decide
+::: legge Vettori di supporto ¦ Support vectors
 La soluzione ha la forma
 @ The solution has the form
 $$w=\sum_i\alpha_iy_ix_i,\qquad \alpha_i\ge0,\qquad \sum_i\alpha_iy_i=0,$$

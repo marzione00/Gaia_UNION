@@ -72,7 +72,7 @@ $$\ket x\ket{0\cdots0}\;\parte{v}{\xrightarrow{\;V\;}}\;\ket x\ket{c(x)}\;\parte
 [w] $V^\dagger$ : le porte di $V$ al contrario: i servizi tornano a $0$
 @ the gates of $V$ in reverse: the service qubits go back to $0$
 :::
-::: legge Quanto costa la scatola ¦ How much the box costs
+::: legge Costo dell'oracolo ¦ Cost of the oracle
 Una formula con $m$ clausole di $k$ lettere si segna con $m$ qubit di servizio, $2m$ porte $X$ con $k$ controlli e una $Z$ con $m-1$ controlli. Il costo cresce in proporzione alla lunghezza della formula, qualunque sia il numero $2^n$ dei casi.
 @ A formula with $m$ clauses of $k$ letters is marked with $m$ service qubits, $2m$ gates $X$ with $k$ controls and one $Z$ with $m-1$ controls. The cost grows in proportion to the length of the formula, whatever the number $2^n$ of cases.
 :::
@@ -80,7 +80,7 @@ Lo stesso schema vale per ogni programma che controlla una soluzione: si riscriv
 @ The same scheme holds for every program that checks a solution: it is rewritten with reversible gates, run, the sign is put, and it is run in reverse. This is why the search applies to all the problems of [NP](unit:p-np-e-np-completezza-1), that is to those in which a solution is checked quickly.
 **Se il numero di soluzioni è ignoto.** Senza $M$ il numero giusto di passi non si può calcolare. Il rimedio è tirare a sorte anche quello. Si fissa un tetto, si sceglie a caso un numero di passi sotto il tetto, si cerca e si **controlla** la lettura con una domanda ordinaria. Se è sbagliata, si alza il tetto del $20\%$ e si riprova.
 @ **If the number of solutions is unknown.** Without $M$ the right number of steps cannot be computed. The remedy is to draw lots for that too. We set a ceiling, choose at random a number of steps below the ceiling, search and **check** the reading with an ordinary question. If it is wrong, we raise the ceiling by $20\%$ and try again.
-::: legge Cercare senza sapere quante sono ¦ Searching without knowing how many there are
+::: legge Ricerca con numero ignoto di soluzioni ¦ Search with an unknown number of solutions
 Con il tetto che cresce di un quinto ogni volta, fino a $\sqrt N$, una soluzione si trova in media con meno di $\tfrac9{2\sin2\theta}$ passi, se $M$ è diverso da zero e al più $\tfrac34N$. Per $M$ piccolo sono circa $\tfrac94\sqrt{\tfrac NM}$.
 @ With the ceiling growing by a fifth each time, up to $\sqrt N$, a solution is found on average with fewer than $\tfrac9{2\sin2\theta}$ steps, if $M$ is nonzero and at most $\tfrac34N$. For small $M$ they are about $\tfrac94\sqrt{\tfrac NM}$.
 :::

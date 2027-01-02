@@ -1,5 +1,4 @@
 {
- "Stime: un’opinione che impara": "Estimates: an opinion that learns",
  "successi immaginati prima": "successes imagined beforehand",
  "insuccessi immaginati prima": "failures imagined beforehand",
  "successi visti": "successes seen",
@@ -15,5 +14,6 @@
  "prove": "trials",
  "tacca{0}": null,
  " destra": null,
- " sinistra": null
+ " sinistra": null,
+ "Stima bayesiana di una proporzione": "Bayesian estimation of a proportion"
 }

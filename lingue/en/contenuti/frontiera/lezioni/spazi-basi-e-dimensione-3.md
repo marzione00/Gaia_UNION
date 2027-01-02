@@ -63,7 +63,7 @@ Let $E$ be the reduced form of $A$, with $r$ pivots. A basis of each is read as 
 | $\operatorname{Row}A$ | the non-zero rows of $E$ | $r$ |
 | $\operatorname{Ker}A$ | one solution for each free unknown, set to $1$ with the other free ones at $0$ | $n-r$ |
 
-::: legge Rows and columns have the same dimension
+::: legge Equality of row rank and column rank
 For every matrix $\dim\operatorname{Col}A=\dim\operatorname{Row}A=\operatorname{rg}A$, hence $\operatorname{rg}A=\operatorname{rg}A^{\mathsf T}$.
 :::
 

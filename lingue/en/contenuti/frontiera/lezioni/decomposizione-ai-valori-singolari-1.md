@@ -71,7 +71,7 @@ The definition holds unchanged in every dimension. A $3\times 3$ matrix transfor
 
 The singular values are calculated through a symmetric matrix we have already met, the one of the normal equations.
 
-::: legge From $A^{\mathsf T}A$ to the singular values
+::: legge Relation to the eigenvalues of $A^{\mathsf T}A$
 The right singular vectors are the eigenvectors of $A^{\mathsf T}A$, and the singular values are the square roots of its eigenvalues: $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$. Moreover $\sigma_1$ is the maximum of $\lVert A\vect{x}\rVert$ over the vectors of length one.
 :::
 

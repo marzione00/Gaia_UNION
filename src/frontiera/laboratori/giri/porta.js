@@ -7,7 +7,7 @@ import { pulsante, scelta } from '../comune.js';
 import { percento } from '../punti.js';
 import { barraQuota, Palla } from './palla.js';
 
-export const titolo = 'Giri: la stessa porta più volte';
+export const titolo = 'Ripetizione di una porta: traiettoria sulla sfera';
 export const predefiniti = { porta: 'SX', stato: [0, 0], volte: 0 };
 export const NOMI = { SX: '√X', X: 'X', Y: 'Y', Z: 'Z', H: 'H', S: 'S', T: 'T' };
 const ATTORNO = { SX: 'x', X: 'x', Y: 'y', Z: 'z', H: 'x + z', S: 'z', T: 'z' },

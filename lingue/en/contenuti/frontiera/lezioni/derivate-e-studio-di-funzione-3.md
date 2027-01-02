@@ -53,7 +53,7 @@ The first has a minimum at $-1$ and a maximum at $1$. The second has two minima 
 $c$ is a **local maximum** if $f(c)\ge f(x)$ for all $x$ close enough. $f$ is **convex** on an interval if the segment between two points of the graph always lies above the curve, **concave** if it lies below. An **inflection point** is a point where we pass from one to the other.
 :::
 
-::: legge The signs that matter
+::: legge Sign of the derivatives and behaviour
 On an interval: $f'>0$, it increases; $f'<0$, it decreases; $f''>0$, convex; $f''<0$, concave. At a stationary point $c$: if $f''(c)>0$ it is a local minimum, if $f''(c)<0$ a local maximum, if $f''(c)=0$ the test is silent.
 :::
 

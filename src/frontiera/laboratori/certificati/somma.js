@@ -4,7 +4,7 @@ import { sommeGiuste } from '../../teorica.js';
 import { el, pulsante, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Una somma da raggiungere';
+export const titolo = 'Somma di sottoinsieme: ricerca e verifica';
 export const predefiniti = { numeri: [14, 23, 31, 45, 52, 68, 77, 90], totale: 150, scelti: [] };
 
 export function apri(q) {

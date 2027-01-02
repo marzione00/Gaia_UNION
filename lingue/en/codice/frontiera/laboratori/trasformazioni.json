@@ -5,11 +5,6 @@
  "Allungamento orizzontale": "Horizontal stretch",
  "Riduzione a metà": "Reduction to one half",
  "Proiezione sull’asse x": "Projection onto the x axis",
- "Trasformazioni del piano: la griglia e l’area": "Transformations of the plane: grid and area",
- "Trasformazioni del piano: due in fila": "Transformations of the plane: two in a row",
- "Coordinate in un’altra base": "Coordinates in another basis",
- "Dal cerchio all’ellisse: i valori singolari": "From circle to ellipse: the singular values",
- "Forme quadratiche: i livelli e gli assi": "Quadratic forms: contour lines and axes",
  "lab-piano lab-mappa ": "lab-piano lab-mappa ",
  "area rovescia": "area rovescia",
  "Ae₁": "Ae₁",
@@ -89,5 +84,10 @@
  "su": null,
  "giu": null,
  " primo": null,
- "Vai alla coppia giusta": "Go to the right pair"
+ "Vai alla coppia giusta": "Go to the right pair",
+ "Trasformazioni lineari: griglia e determinante": "Linear transformations: grid and determinant",
+ "Trasformazioni lineari: composizione": "Linear transformations: composition",
+ "Cambiamento di base": "Change of basis",
+ "Valori singolari: immagine del cerchio": "Singular values: image of the circle",
+ "Forme quadratiche: curve di livello e assi principali": "Quadratic forms: level curves and principal axes"
 }

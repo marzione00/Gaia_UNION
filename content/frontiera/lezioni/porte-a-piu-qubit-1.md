@@ -51,7 +51,7 @@ Nessun filo si perde e nessuno si divide. Un circuito fatto di queste porte rime
 
 ## Il formalismo {#formalismo}
 
-::: definizione CNOT
+::: definizione Porta CNOT
 La porta $\mathrm{CNOT}_{ij}$, con controllo $i$ e bersaglio $j$, agisce sulle configurazioni così: il bit $i$ resta $x$, il bit $j$ passa da $y$ a $y\oplus x$, dove $\oplus$ è la somma senza riporto ($1\oplus1=0$). Sugli altri stati agisce per linearità.
 :::
 

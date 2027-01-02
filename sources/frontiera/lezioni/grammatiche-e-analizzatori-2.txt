@@ -56,7 +56,7 @@ Una grammatica è **ambigua** se almeno una parola del suo linguaggio ha due alb
 :::
 Contare gli alberi è più pratico se si fissa un ordine. Una derivazione è **sinistra** se a ogni passo sviluppa la variabile più a sinistra.
 @ Counting trees is more practical if we fix an order. A derivation is **leftmost** if at every step it expands the leftmost variable.
-::: legge Un albero, una derivazione sinistra ¦ One tree, one leftmost derivation
+::: legge Alberi e derivazioni sinistre ¦ Trees and leftmost derivations
 Gli alberi di una parola e le sue derivazioni sinistre si corrispondono uno a uno. Quindi una grammatica è ambigua se e solo se una parola ha due derivazioni sinistre.
 @ The parse trees of a word and its leftmost derivations correspond one to one. So a grammar is ambiguous if and only if a word has two leftmost derivations.
 :::
@@ -75,7 +75,7 @@ Per togliere l'ambiguità delle espressioni si decide prima che cosa si vuole. D
 @ **precedence**: the product binds tighter than the sum, so it lies lower in the tree;
 - **associatività**: fra operazioni della stessa forza si raggruppa da sinistra.
 @ **associativity**: among operations of the same strength we group from the left.
-::: metodo Regole a piani ¦ Rules in layers
+::: metodo Stratificazione delle regole ¦ Layering of the rules
 1. Una variabile per ogni livello di forza: $E$ per le somme, $T$ per i prodotti, $F$ per i pezzi indivisibili.
 @ One variable for every level of strength: $E$ for sums, $T$ for products, $F$ for indivisible pieces.
 2. Ogni livello si costruisce con pezzi del livello più forte: $E\to E+T\mid E-T\mid T$, $T\to T\cdot F\mid F$.
@@ -93,9 +93,9 @@ Nel $1960$ il rapporto su ALGOL permetteva di scrivere: se piove, se fa freddo, 
 :::
 
 # dimostrazione
-**Un albero, una derivazione sinistra.** Dato un albero, la derivazione sinistra è obbligata: la variabile da sviluppare è fissata, e la regola da usare si legge sotto di lei. Viceversa una derivazione sinistra costruisce un albero, aggiungendo a ogni passo i figli alla variabile sviluppata. Due alberi diversi differiscono per la prima volta, nell'ordine di lettura, sotto una certa variabile: lì le due derivazioni usano regole diverse, quindi sono diverse. $\square$
-@ **One tree, one leftmost derivation.** Given a tree, the leftmost derivation is forced: the variable to expand is fixed, and the rule to use is read below it. Conversely a leftmost derivation builds a tree, adding at every step the children to the expanded variable. Two different trees differ for the first time, in reading order, below a certain variable: there the two derivations use different rules, so they are different. $\square$
-::: legge Le regole a piani hanno un albero solo ¦ The rules in layers have a single tree
+**Alberi e derivazioni sinistre.** Dato un albero, la derivazione sinistra è obbligata: la variabile da sviluppare è fissata, e la regola da usare si legge sotto di lei. Viceversa una derivazione sinistra costruisce un albero, aggiungendo a ogni passo i figli alla variabile sviluppata. Due alberi diversi differiscono per la prima volta, nell'ordine di lettura, sotto una certa variabile: lì le due derivazioni usano regole diverse, quindi sono diverse. $\square$
+@ **Trees and leftmost derivations.** Given a tree, the leftmost derivation is forced: the variable to expand is fixed, and the rule to use is read below it. Conversely a leftmost derivation builds a tree, adding at every step the children to the expanded variable. Two different trees differ for the first time, in reading order, below a certain variable: there the two derivations use different rules, so they are different. $\square$
+::: legge Unicità dell'albero di derivazione ¦ Uniqueness of the derivation tree
 La grammatica $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ dà a ogni parola al più un albero.
 @ The grammar $E\to E+T\mid T$, $T\to T\cdot F\mid F$, $F\to(E)\mid n$ gives every word at most one tree.
 :::

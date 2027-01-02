@@ -6,7 +6,7 @@ import { Piano } from '../piano.js';
 import { assi, pallino } from '../punti.js';
 import { aspetta, testo } from './testo.js';
 
-export const titolo = 'Attenzione: parole tagliate in pezzi';
+export const titolo = 'Scomposizione in token: fusioni successive';
 export const predefiniti = { parola: 'campionamento', fusioni: 60 };
 const MASSIMO = 400;
 let imparate = null;

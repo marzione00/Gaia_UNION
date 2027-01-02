@@ -5,7 +5,7 @@ import { deutsch } from '../../quantistica.js';
 import { sv } from '../comune.js';
 import { altezzaSchema, schema } from '../registro/schema.js';
 
-export const titolo = 'Oracolo: due risposte, una domanda';
+export const titolo = 'Algoritmo di Deutsch';
 export const predefiniti = { f: [0, 1], passo: 0 };
 
 export function apri(q) {

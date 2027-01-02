@@ -67,7 +67,7 @@ $$\parte{m}{q_{t+1}}=\parte{l}{\delta}\big(\parte{m}{q_t},\parte{i}{x_t}\big)\qq
 [k] $t\to t+1$ : the clock turns the calculated future into the new present
 :::
 
-::: legge Designing in five steps
+::: legge Design procedure
 - List the states, asking what the circuit must **remember**.
 - Write the table: state, inputs, next state.
 - Give the states numbers in base two, with at least $\lceil\log_2(\text{states})\rceil$ flip-flops.

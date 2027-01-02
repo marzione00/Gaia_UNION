@@ -7,7 +7,7 @@ import { pulsante, sv } from '../comune.js';
 import { Palla } from './palla.js';
 import { NOMI } from './porta.js';
 
-export const titolo = 'Giri: un asse, un angolo, una matrice';
+export const titolo = 'Rotazione: asse, angolo, matrice';
 export const predefiniti = { teta: 90, fi: 0, angolo: 90 };
 const RAD = Math.PI / 180;
 

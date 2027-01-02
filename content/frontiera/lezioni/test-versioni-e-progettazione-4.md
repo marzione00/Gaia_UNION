@@ -60,7 +60,7 @@ $$\parte{p}{\text{piano}(m)=1+\max_{m\to k}\text{piano}(k)}\qquad\qquad\parte{g}
 [g] $m\to\dots\to m$ : in un **giro** nessuno viene prima, e si capiscono, si provano e si cambiano tutti insieme
 :::
 
-::: legge Rovesciare una freccia
+::: legge Inversione di una dipendenza
 Se $A$ usa $B$ e la freccia chiude un giro, si può scrivere un'interfaccia $I$ dalla parte di $A$, con ciò di cui $A$ ha bisogno: ora $A$ usa $I$, e $B$ la realizza, quindi **anche $B$ dipende da $I$**. La freccia fra $A$ e $B$ è sparita, e chi costruisce il programma consegna $B$ ad $A$.
 :::
 

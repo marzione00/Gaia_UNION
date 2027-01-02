@@ -4,7 +4,7 @@ import { casella, pulsante, el, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { fila, ribalta, tocco } from './fila.js';
 
-export const titolo = 'Una fila di bit, due letture';
+export const titolo = 'Interi: lettura con e senza segno';
 export const predefiniti = { bit: '00101101', segno: false };
 const Y = 58;
 

@@ -1,5 +1,4 @@
 {
- "Quando la lista è piena": "When the list is full",
  "Quando è piena": "When it is full",
  "se ne prende una doppia": "take one twice as long",
  "otto posti in più": "eight more places",
@@ -12,5 +11,6 @@
  "tacca destra": null,
  "Ogni copia è lunga, e arriva sempre più di rado: la linea della media resta sotto tre.": "Every copy is long, and comes more and more rarely: the line of the average stays below three.",
  "Le copie arrivano a ritmo fisso e sono sempre più lunghe: la media cresce con la lista.": "The copies come at a fixed pace and are longer and longer: the average grows with the list.",
- "copia": null
+ "copia": null,
+ "Costo ammortizzato di una lista dinamica": "Amortised cost of a dynamic list"
 }

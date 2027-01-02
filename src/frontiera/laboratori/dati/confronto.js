@@ -4,7 +4,7 @@ import { media, mediana, quantileDi } from '../../statistica.js';
 import { casella, sv } from '../comune.js';
 import { assi, disegnaScatola, fila, finestraDi, pallino, tabellina, TINTE } from '../punti.js';
 
-export const titolo = 'Dati: gruppi a confronto';
+export const titolo = 'Confronto fra gruppi: diagrammi a scatola';
 export const predefiniti = {
     gruppi: [
         { nome: 'A', valori: [3, 4, 4, 5, 6, 7] },

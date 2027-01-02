@@ -6,7 +6,7 @@ import { casella, pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, finestraDi, percento, scriviP } from '../punti.js';
 
-export const titolo = 'Serie: correlazioni nate dal nulla';
+export const titolo = 'Correlazioni spurie fra serie vaganti';
 export const predefiniti = { memoria: 1, n: 100, variazioni: false, quale: 0 };
 
 const QUANTE = 400;

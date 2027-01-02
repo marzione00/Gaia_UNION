@@ -45,7 +45,7 @@ Before starting count the overlapping bars: the largest number is that of the re
 
 From the [previous lesson](unit:compilatori-3) we know which names are alive at every point. Two names **interfere** if at some point they are alive together: they cannot share a register. We draw a [graph](unit:grafi-e-alberi-3) with a node per name and an edge for every interference.
 
-::: definizione Assigning is colouring
+::: definizione Assignment as colouring
 Assigning $k$ registers without using the memory means colouring the interference graph with $k$ colours, so that two nodes joined by an edge have different colours.
 :::
 
@@ -61,7 +61,7 @@ If the colours are too few, someone goes to memory: we choose one that has many 
 
 **Interpreter, compiler, both.** An **interpreter** reads an instruction, understands which one it is, executes it, and starts all over again at every turn of every loop. A compiler understands only once and writes machine instructions, and translating costs. A **just-in-time** translator starts by interpreting, counts how many times it passes through each point, and translates only the hot spots.
 
-::: legge When it pays to translate
+::: legge Break-even point of translation
 If interpreting costs $i$ per execution, the translated code $m<i$, and the translation $C$ once only, translating pays when the number of executions exceeds
 
 $$n^*=\frac{C}{i-m}.$$

@@ -73,7 +73,7 @@ $$\parte{l}{s_k}=\Bigl(\parte{x}{\textstyle\sum_{q\in k}e_q}\Bigr)\bmod2\qquad\p
 @ **The data.** $\bar X$ is a column of $X$s from the top edge to the bottom one; $\bar Z$ a row of $Z$s from left to right. A column and a row meet at one qubit, so they anticommute, as they must. The shortest crossing counts $d$ qubits: that is the distance.
 **Il decodificatore.** Le luci accese si abbinano a due a due, oppure con il bordo, in modo che il totale dei passi sia minimo. È un problema sui [grafi](unit:grafi-e-alberi-2), e Jack Edmonds ne trovò nel $1965$ una soluzione efficiente. Il programma deve rispondere in fretta: su una macchina superconduttrice arriva un giro di risposte ogni milionesimo di secondo.
 @ **The decoder.** The lit lights are paired two by two, or with the edge, so that the total number of steps is smallest. It is a problem on [graphs](unit:grafi-e-alberi-2), and Jack Edmonds found an efficient solution to it in $1965$. The program must answer quickly: on a superconducting machine a round of answers arrives every millionth of a second.
-::: legge Sotto la soglia crescere conviene ¦ Below the threshold growing pays
+::: legge Legge di scala sotto la soglia ¦ Scaling law below the threshold
 Se $p$ è l'errore dei qubit e $p_s$ la soglia, l'errore del dato è circa
 @ If $p$ is the error of the qubits and $p_s$ the threshold, the error of the data is about
 = $$\varepsilon_d\simeq A\Bigl(\frac p{p_s}\Bigr)^{(d+1)/2},\qquad\Lambda=\frac{\varepsilon_d}{\varepsilon_{d+2}}\simeq\frac{p_s}p.$$
@@ -84,7 +84,7 @@ L'esponente è il numero minimo di errori che ingannano il codice. Sotto la sogl
 @ The exponent is the minimum number of errors that deceive the code. Below the threshold the protection grows exponentially, while the qubits grow as a square. It is the trade that makes a large machine possible.
 **La soglia vera.** Il $10\%$ del laboratorio vale quando le domande dicono sempre il vero. Con porte e misure imperfette le risposte sbagliano, si ripetono i giri, e gli abbinamenti si fanno nello spazio e nel tempo. La soglia scende attorno all'$1\%$, e per avere un $\Lambda$ utile servono operazioni ben al di sotto.
 @ **The true threshold.** The $10\%$ of the laboratory holds when the questions always tell the truth. With imperfect gates and measurements the answers err, the rounds are repeated, and the pairings are made in space and time. The threshold falls to around $1\%$, and for a useful $\Lambda$ operations well below it are needed.
-::: metodo Quanto costa un qubit affidabile ¦ What a reliable qubit costs
+::: metodo Stima dei qubit fisici ¦ Estimate of the physical qubits
 1. Prendi un valore misurato, $\varepsilon$ alla distanza $d_0$, e il suo $\Lambda$.
 @ Take a measured value, $\varepsilon$ at distance $d_0$, and its $\Lambda$.
 2. Dividi per $\Lambda$ finché non scendi sotto l'errore voluto. Ogni divisione costa due unità di distanza.
@@ -328,5 +328,7 @@ Per ridurre i qubit fisici di un calcolo, quale di questi progressi aiuta meno?
 :::
 **Prima di questa lezione**: [Codice di Steane e stabilizzatori](unit:correzione-degli-errori-3); [Metriche di prestazione](unit:piattaforme-fisiche-4).
 @ **Before this lesson**: [The Steane code and stabilizers](unit:correzione-degli-errori-3); [Performance metrics](unit:piattaforme-fisiche-4).
+**Dopo questa lezione**: [Hamiltoniana e livelli di energia](unit:simulazione-quantistica-1); [Simulatori analogici e digitali](unit:simulazione-quantistica-4).
+@ **After this lesson**: [Hamiltonian and energy levels](unit:simulazione-quantistica-1); [Analogue and digital simulators](unit:simulazione-quantistica-4).
 **Per approfondire**: A. Yu. Kitaev, «Fault-tolerant quantum computation by anyons», 1997; E. Dennis, A. Kitaev, A. Landahl, J. Preskill, «Topological quantum memory», 2002; Google Quantum AI, «Quantum error correction below the surface code threshold», 2025; S. Bravyi e altri, «High-threshold and low-overhead fault-tolerant quantum memory», 2024.
 @ **Further reading**: A. Yu. Kitaev, “Fault-tolerant quantum computation by anyons”, 1997; E. Dennis, A. Kitaev, A. Landahl, J. Preskill, “Topological quantum memory”, 2002; Google Quantum AI, “Quantum error correction below the surface code threshold”, 2025; S. Bravyi and others, “High-threshold and low-overhead fault-tolerant quantum memory”, 2024.

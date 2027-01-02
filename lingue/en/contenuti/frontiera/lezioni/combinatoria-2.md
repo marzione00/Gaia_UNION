@@ -55,7 +55,7 @@ The **factorial** $n!=n(n-1)\cdots2\cdot1$ counts the orderings of $n$ different
 $\dbinom nk=\dfrac{n!}{k!\,(n-k)!}$, read "$n$ choose $k$", is the number of subsets with $k$ elements of a set with $n$ elements. It is $0$ if $k>n$.
 :::
 
-::: legge Choosing $k$ things from $n$
+::: legge Arrangements and combinations
 - **Order yes, repetition yes** (arrangements with repetition): $n^k$.
 - **Order yes, repetition no** (simple arrangements): $n(n-1)\cdots(n-k+1)=\dfrac{n!}{(n-k)!}$.
 - **Order no, repetition no** (combinations): $\dbinom nk$.

@@ -6,7 +6,7 @@ export function crea(
     radice,
     { algoritmo = 'fattoriale', valori = {}, scelte = Object.keys(ALGORITMI), linguaggio = 'python' } = {}
 ) {
-    const L = cornice(radice, 'Ricorsione: la pila e l’albero', 'lab-ricorsione');
+    const L = cornice(radice, 'Ricorsione: pila e albero delle chiamate', 'lab-ricorsione');
     let id = algoritmo,
         val = { ...valori },
         T,

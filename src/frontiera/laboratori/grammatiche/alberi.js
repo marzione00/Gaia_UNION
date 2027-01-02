@@ -3,7 +3,7 @@ import { alberi, leggiGrammatica, pezziDi, scriviRegola, valoreDi } from '../../
 import { numero } from '../../calcolo.js';
 import { campoParola, disegnaAlbero, elencoRegole } from './disegno.js';
 
-export const titolo = 'Quante letture ha una parola';
+export const titolo = 'Ambiguità: alberi di derivazione di una parola';
 export const predefiniti = { regole: ['E -> E + E | E · E | 1 | 2 | 3'], parola: '1+2·3', valori: true };
 const MASSIMO = 60;
 

@@ -58,9 +58,9 @@ Subito dopo la scatola le quattro probabilità sono tutte uguali a $\tfrac14$, q
 # formalismo
 Le funzioni da un bit a un bit sono quattro: due **costanti**, $f=0$ e $f=1$, e due **bilanciate**, $f(x)=x$ e $f(x)=1-x$. La scatola è la porta reversibile $U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}$, dove $\oplus$ è la somma senza riporto.
 @ The functions from one bit to one bit are four: two **constant** ones, $f=0$ and $f=1$, and two **balanced** ones, $f(x)=x$ and $f(x)=1-x$. The box is the reversible gate $U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}$, where $\oplus$ is addition without carry.
-::: definizione Una domanda alla scatola ¦ A question to the box
-Un algoritmo che riceve $f$ come scatola chiusa può soltanto eseguire $U_f$. Ogni esecuzione è una **domanda**, e il costo dell'algoritmo è il numero di domande. Le altre porte si contano a parte.
-@ An algorithm that receives $f$ as a closed box can only run $U_f$. Each run is a **question**, and the cost of the algorithm is the number of questions. The other gates are counted separately.
+::: definizione Complessità di interrogazione ¦ Query complexity
+Un algoritmo che riceve $f$ come scatola chiusa può soltanto eseguire $U_f$. Ogni esecuzione è una **domanda**, e il costo dell'algoritmo è il numero di domande, cioè la sua **complessità di interrogazione**. Le altre porte si contano a parte.
+@ An algorithm that receives $f$ as a closed box can only run $U_f$. Each run is a **question**, and the cost of the algorithm is the number of questions, that is its **query complexity**. The other gates are counted separately.
 :::
 L'uscita si prepara in $\ket-$. Se $f(x)=0$ la scatola lascia $\ket-$ com'è, se $f(x)=1$ ci applica una $X$ e lo cambia di segno. Per il [rinculo della fase](unit:porte-a-piu-qubit-2) il segno si attribuisce all'ingresso:
 @ The output is prepared in $\ket-$. If $f(x)=0$ the box leaves $\ket-$ as it is, if $f(x)=1$ it applies an $X$ and changes its sign. Because of the [recoil of the phase](unit:porte-a-piu-qubit-2) the sign is attributed to the input:
@@ -78,7 +78,7 @@ $$\ket0\;\parte{h}{\xrightarrow{\;H\;}}\;\ket{+}\;\parte{u}{\xrightarrow{\;U_f\;
 [l] $\ket{f(0)\oplus f(1)}$ : $0$ se le due risposte sono uguali, $1$ se sono diverse
 @ $0$ if the two answers are equal, $1$ if they are different
 :::
-::: legge L'algoritmo di Deutsch ¦ Deutsch's algorithm
+::: legge Algoritmo di Deutsch ¦ Deutsch's algorithm
 Una sola domanda alla scatola determina con certezza $f(0)\oplus f(1)$. Una macchina ordinaria, anche se può tirare monete, dopo una sola domanda ha probabilità $\tfrac12$ di indovinare quando le quattro funzioni sono ugualmente probabili.
 @ A single question to the box determines $f(0)\oplus f(1)$ with certainty. An ordinary machine, even one that can toss coins, has after a single question probability $\tfrac12$ of guessing when the four functions are equally likely.
 :::

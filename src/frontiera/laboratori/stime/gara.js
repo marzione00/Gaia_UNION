@@ -6,7 +6,7 @@ import { pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, colonne, tabellina } from '../punti.js';
 
-export const titolo = 'Stime: una gara fra stimatori';
+export const titolo = 'Confronto fra stimatori: distorsione e varianza';
 export const predefiniti = { problema: 'numeri', n: 5, vero: 100, forma: 'campana', massimo: 40 };
 
 const NOMI = {

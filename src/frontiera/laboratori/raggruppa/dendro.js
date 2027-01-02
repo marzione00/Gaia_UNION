@@ -7,7 +7,7 @@ import { finestraDi, TINTE } from '../punti.js';
 import { Piano } from '../piano.js';
 import { nuvola } from '../zone.js';
 
-export const titolo = 'Raggruppamento: un albero di fusioni';
+export const titolo = 'Raggruppamento gerarchico: dendrogramma';
 export const predefiniti = { punti: null, legame: 'medio', taglio: 0.5 };
 /** Diciotto punti in tre gruppi, più due che fanno da ponte. */
 const DI_SOLITO = () => [

@@ -80,7 +80,7 @@ $$\parte{a}{\tfrac12\ket{a}\bra{a}+\tfrac12\ket{b}\bra{b}}=\parte{b}{\tfrac34\ke
 [r] ⟦il punto¦the point⟧ : sta in $z=\tfrac12$, e nessuna misura dice quale corda sia stata usata
 @ it lies at $z=\tfrac12$, and no measurement tells which chord was used
 :::
-::: legge Il punto dentro la sfera ¦ The point inside the sphere
+::: legge Rappresentazione nella sfera di Bloch ¦ Representation in the Bloch sphere
 Ogni matrice densità di un qubit si scrive in un modo solo come
 @ Every density matrix of a qubit is written in one way only as
 = $$\rho=\tfrac12\bigl(I+xX+yY+zZ\bigr),\qquad x^2+y^2+z^2\le1.$$
@@ -89,7 +89,7 @@ I tre numeri sono le medie di $X$, $Y$, $Z$, e il punto di una ricetta è la med
 :::
 La [sfera degli stati](unit:qubit-2) diventa così una palla piena: sulla superficie gli stati puri, dentro le miscele, al centro il caso completo.
 @ The [sphere of states](unit:qubit-2) thus becomes a solid ball: on the surface the pure states, inside the mixtures, at the centre complete chance.
-::: metodo Usare una matrice densità ¦ Using a density matrix
+::: metodo Calcolo con la matrice densità ¦ Calculation with the density matrix
 1. La probabilità di leggere $\ket m$ è $\bra m\rho\ket m$.
 @ The probability of reading $\ket m$ is $\bra m\rho\ket m$.
 2. La media di una grandezza $A$ è $\operatorname{Tr}(\rho A)$, la somma degli elementi sulla diagonale del prodotto.

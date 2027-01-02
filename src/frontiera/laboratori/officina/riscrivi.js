@@ -5,7 +5,7 @@ import { conta, semplifica, uguali } from '../../quantistica.js';
 import { aParole, sv } from '../comune.js';
 import { altezzaSchema, nomeDi, schema } from '../registro/schema.js';
 
-export const titolo = 'Officina: lo stesso circuito con meno porte';
+export const titolo = 'Semplificazione di un circuito con regole di riscrittura';
 export const predefiniti = { qubit: 2, porte: 'H 0; CNOT 1 0; H 0; T 1; CZ 1 0; T 1; H 1; H 1', passo: 0 };
 
 /** La frase di una mossa. */

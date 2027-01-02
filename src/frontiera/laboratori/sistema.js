@@ -1,4 +1,4 @@
-/** Laboratorio «Processi e pagine» (3.9.0): i turni al processore, la traduzione di un indirizzo, le pagine che entrano ed
+/** Laboratorio «Processi e memoria virtuale» (3.9.0): i turni al processore, la traduzione di un indirizzo, le pagine che entrano ed
  * escono dalla memoria. */
 import * as pagine from './sistema/pagine.js';
 import * as traduzione from './sistema/traduzione.js';

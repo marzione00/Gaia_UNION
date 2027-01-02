@@ -55,7 +55,7 @@ An optimisation problem is set up in four steps: choose the variable; write the 
 If $y=f(x)$ and $x$ has a small error $\Delta x$, then $\Delta y\approx f'(x)\,\Delta x$. In relative terms $\dfrac{\Delta y}y\approx\dfrac{x f'(x)}{f(x)}\cdot\dfrac{\Delta x}x$. For $y=x^n$ the relative error is multiplied by $n$.
 :::
 
-::: definizione Two search methods
+::: definizione Newton's method and gradient descent
 **Newton's method** for $f(x)=0$: $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. **Gradient descent** for the minimum of $f$: $x_{n+1}=x_n-\eta f'(x_n)$, with $\eta>0$ the step size.
 :::
 

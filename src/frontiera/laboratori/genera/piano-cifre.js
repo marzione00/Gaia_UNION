@@ -9,7 +9,7 @@ import { foglio, righe } from '../filtri/foglio.js';
 import { Piano } from '../piano.js';
 import { pallino } from '../punti.js';
 
-export const titolo = 'Generare: una cifra per ogni punto del piano';
+export const titolo = 'Spazio latente di un generatore di cifre';
 export const predefiniti = { x: 0.4, y: 0.9, da: 1, a: 7 };
 let posti = null;
 /** Dove cadono le trecento cifre imparate, e il centro di ogni cifra. */

@@ -1,5 +1,4 @@
 {
- "Componenti principali: rifare una cifra": "Principal components: rebuilding a digit",
  "tono meno": null,
  "componenti tenute": "components kept",
  "quale cifra": "which digit",
@@ -21,5 +20,6 @@
  "!ritocco": "touch",
  "!ritocchi": "touches",
  "!nessuna": "none",
- "!originale": "original"
+ "!originale": "original",
+ "Ricostruzione di una cifra da poche componenti": "Reconstruction of a digit from a few components"
 }

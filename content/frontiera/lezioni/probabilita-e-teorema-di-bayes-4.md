@@ -55,7 +55,7 @@ $E_1$ ed $E_2$ sono **indipendenti dato** $H$ se $P(E_1\cap E_2\mid H)=P(E_1\mid
 
 Due parole tipiche degli indesiderati compaiono spesso insieme nella casella intera, quindi sono dipendenti; dentro il gruppo degli indesiderati possono ignorarsi. Il **classificatore bayesiano ingenuo** suppone che accada sempre così.
 
-::: legge Somma dei pesi
+::: legge Additività dei pesi
 Se i segnali $w_1,\dots,w_n$ sono indipendenti dato $H$ e dato $H^c$, il logaritmo della quota finale è $\ln\dfrac{P(H)}{P(H^c)}+\sum_{i=1}^{n}\ln\dfrac{P(w_i\mid H)}{P(w_i\mid H^c)}$.
 :::
 
@@ -71,7 +71,7 @@ $$\parte{t}{\ln\tfrac{40}{60}}+\parte{g}{\ln\tfrac{30}{2}}+\parte{r}{\ln\tfrac{1
 
 Le probabilità $P(w\mid H)$ si stimano contando in un archivio di messaggi già classificati. Una parola mai vista fra i buoni avrebbe frequenza zero e un peso infinito, capace di annullare tutti gli altri voti. Si corregge aggiungendo un'osservazione finta per parte: con $k$ presenze su $n$ messaggi si usa $\tfrac{k+1}{n+2}$.
 
-::: legge La soglia dai costi
+::: legge Soglia ottima di decisione
 Se nascondere un messaggio buono costa $c$ volte più che lasciare passare un indesiderato, conviene nascondere quando la quota finale supera $c$, cioè quando la probabilità supera $\tfrac{c}{1+c}$.
 :::
 

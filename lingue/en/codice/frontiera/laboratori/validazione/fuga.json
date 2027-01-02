@@ -1,5 +1,4 @@
 {
- "Validazione: una risposta che trapela": "Validation: an answer that leaks",
  "colonne di numeri a caso": "columns of random numbers",
  "colonne scelte": "columns chosen",
  "Rifai otto volte": "Redo eight times",
@@ -13,5 +12,6 @@
  "!due": null,
  "!uno": null,
  "Etichette tirate a sorte: nessuna regola può indovinare più di metà delle volte. Scegliendo prima dell’esame le colonne migliori, {0} su {1}, il risultato apparente è {2}.": "Labels drawn at random: no rule can guess more than half the time. Choosing the best columns before the exam, {0} out of {1}, the apparent result is {2}.",
- "!esperimenti": "experiments"
+ "!esperimenti": "experiments",
+ "Fuga di informazione nella scelta delle colonne": "Data leakage in the choice of the columns"
 }

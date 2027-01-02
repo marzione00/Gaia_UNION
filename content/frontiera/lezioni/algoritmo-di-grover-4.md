@@ -53,7 +53,7 @@ Le due rette si incontrano sempre, perché una ha pendenza doppia dell'altra. La
 
 ## Il formalismo {#formalismo}
 
-::: legge Il limite di Bennett, Bernstein, Brassard e Vazirani
+::: legge Limite di Bennett, Bernstein, Brassard e Vazirani
 Un metodo quantistico che decide se una scatola su $N$ casi ha una soluzione, sbagliando al più una volta su tre, fa almeno $\tfrac{\sqrt N}6$ domande. Nessun algoritmo può quindi migliorare la ricerca senza struttura di più di un fattore costante.
 :::
 

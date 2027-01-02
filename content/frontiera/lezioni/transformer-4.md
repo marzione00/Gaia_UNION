@@ -83,7 +83,7 @@ Il taglio alle prime $k$ è rigido: tiene cinque parole anche quando ne basta un
 
 **Come nasce un assistente.** Il primo addestramento, sul pezzo seguente di testi enormi, dà un modello che **continua**: davanti a una domanda può rispondere con altre domande, come in un questionario. Poi lo si addestra su esempi di dialoghi scritti da persone. Infine si confrontano coppie di risposte, e si spinge verso quelle preferite: la terza fase usa l'apprendimento per rinforzo.
 
-::: legge Probabile e vero
+::: legge Plausibilità e verità
 Un modello addestrato a prevedere il pezzo seguente impara ciò che **suona** plausibile. Dove i testi concordano, plausibile e vero coincidono spesso. Su un dettaglio raro, una data o una citazione, il modello può comporre una risposta ben formata e falsa, con lo stesso tono di una vera.
 :::
 

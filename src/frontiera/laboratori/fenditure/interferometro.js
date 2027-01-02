@@ -7,7 +7,7 @@ import { pulsante, scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 
-export const titolo = 'Strade: un interferometro, un fotone alla volta';
+export const titolo = 'Interferometro di Mach-Zehnder';
 export const predefiniti = { fase: 0, chiusa: 'nessuna', fotoni: 1000 };
 const NOMI = { nessuna: 'nessuna delle due', alta: 'quella in alto', bassa: 'quella in basso' };
 const [X1, X2, SU, GIU] = [120, 320, 40, 128];

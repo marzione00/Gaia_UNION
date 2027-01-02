@@ -69,7 +69,7 @@ $$\parte{a}{\text{⟦albero¦tree⟧}}\;\le\;OPT\;\le\;\parte{g}{\text{⟦giro¦
 [g] $\text{⟦giro¦tour⟧}$ : si salta dritti alla prossima città mai vista: una scorciatoia è sempre più corta
 @ we jump straight to the next city never seen: a shortcut is always shorter
 :::
-::: legge Al più il doppio ¦ At most twice
+::: legge Approssimazione con fattore due ¦ Factor-two approximation
 Se le distanze rispettano la **disuguaglianza triangolare**, $d(a,c)\le d(a,b)+d(b,c)$, il giro ottenuto visitando l'albero di costo minimo in profondità e saltando le città già viste è lungo al più $2\,OPT$.
 @ If the distances respect the **triangle inequality**, $d(a,c)\le d(a,b)+d(b,c)$, the tour obtained by visiting the tree of minimum cost depth-first and skipping the cities already seen is at most $2\,OPT$ long.
 :::

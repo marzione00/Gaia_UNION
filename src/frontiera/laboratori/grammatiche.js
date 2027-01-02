@@ -1,4 +1,4 @@
-/** Laboratorio «Grammatiche» (3.11.0): sviluppare un simbolo alla volta, leggere una parola in più modi, analizzarla con una
+/** Laboratorio «Grammatiche e analizzatori» (3.11.0): sviluppare un simbolo alla volta, leggere una parola in più modi, analizzarla con una
  * pila, riempire la tabella triangolare. */
 import * as alberi from './grammatiche/alberi.js';
 import * as analizza from './grammatiche/analizza.js';

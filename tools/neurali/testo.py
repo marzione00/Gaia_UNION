@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Il testo su cui il laboratorio «Attenzione» conta le parole: le frasi di sola prosa delle ventotto lezioni di statistica,
-una lezione per riga. Si fissa una volta, così i numeri delle lezioni restano gli stessi anche se la statistica cambia.
+"""Il testo su cui il laboratorio «Attenzione e transformer» conta le parole: le frasi di sola prosa delle ventotto
+lezioni di statistica, una lezione per riga. Si fissa una volta, così i numeri delle lezioni restano gli stessi anche se la statistica cambia.
 
 Uso: python3 tools/neurali/testo.py"""
 

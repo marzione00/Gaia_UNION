@@ -4,7 +4,7 @@ import { correggiSette, DOMANDE_SETTE } from '../../quantistica.js';
 import { scelta, sv } from '../comune.js';
 import { lettera, luce, qubit, vicinoAlDito } from './posti.js';
 
-export const titolo = 'Sindromi: sette qubit e tre domande';
+export const titolo = 'Codice di Steane a sette qubit';
 export const predefiniti = { x: [], z: [], tipo: 'X' };
 /** I qubit da 1 a 7: i vertici, i punti di mezzo, il centro. */
 const POSTI = [

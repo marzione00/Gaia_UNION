@@ -20,7 +20,7 @@ Sì. Un foglio di brutta dimenticato non disturba un calcolatore ordinario. In u
 Cucini in casa d'altri. Prendi pentole e coltelli, prepari il piatto, e alla fine rimetti ogni cosa pulita al suo posto. In casa rimane una sola differenza: il piatto sulla tavola. Chi entra dopo non può capire dalle pentole che cosa hai cucinato.
 :::
 
-I qubit di servizio sono le pentole: arrivano a $\ket0$ e devono tornare a $\ket0$. Il risultato è il piatto, e sta su un qubit a parte. «Pulire» vuol dire disfare il calcolo, porta per porta, dall'ultima alla prima.
+I qubit di servizio sono le pentole: arrivano a $\ket0$ e devono tornare a $\ket0$. Il risultato è il piatto, e sta su un qubit a parte. «Pulire» vuol dire disfare il calcolo, porta per porta, dall'ultima alla prima. L'operazione si chiama **annullamento** del calcolo.
 
 L'analogia ha due limiti.
 
@@ -57,7 +57,7 @@ $$\ket{a}\ket{b}\ket{y}\to\ket a\ket b\ket{y\oplus ab}.$$
 
 Con il bersaglio a $0$ calcola AND. Con il bersaglio a $1$ calcola NAND, e da NAND si costruisce [ogni circuito classico](unit:logica-digitale-1). Quindi un circuito reversibile sa calcolare tutto ciò che calcola una macchina ordinaria, a patto di avere qubit di servizio.
 
-::: definizione La forma standard di una funzione
+::: definizione Forma standard di una funzione
 Una funzione $f$ da $n$ bit a $m$ bit si realizza con una porta $U_f$ su due registri, ingresso e uscita:
 
 $$U_f\ket x\ket y=\ket x\ket{y\oplus f(x)}.$$

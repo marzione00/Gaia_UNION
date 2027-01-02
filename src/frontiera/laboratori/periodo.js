@@ -1,4 +1,4 @@
-/** Laboratorio «Periodo» (3.18.0): l'algoritmo di Shor. Potenze che si ripetono, il pettine e i suoi picchi, le frazioni continue, il
+/** Laboratorio «Algoritmo di Shor» (3.18.0): l'algoritmo di Shor. Potenze che si ripetono, il pettine e i suoi picchi, le frazioni continue, il
  * costo di una chiave. */
 import * as chiave from './periodo/chiave.js';
 import * as frazioni from './periodo/frazioni.js';

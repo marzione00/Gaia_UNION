@@ -5,7 +5,7 @@ import { numero } from '../../calcolo.js';
 import { el, scelta, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Lente: dividere il merito di una risposta';
+export const titolo = 'Valori di Shapley di una previsione';
 export const predefiniti = { chi: [2, 1, 0], ordine: 0 };
 const CLASSI = ['prima classe', 'seconda classe', 'terza classe', 'equipaggio'];
 const SESSI = ['uomo', 'donna'];

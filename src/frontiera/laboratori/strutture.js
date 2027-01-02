@@ -1,4 +1,4 @@
-/** Laboratorio «Strutture» (3.10.0): tabelle hash, alberi di ricerca, mucchi, gruppi che si uniscono. */
+/** Laboratorio «Strutture dati» (3.10.0): tabelle hash, alberi di ricerca, mucchi, gruppi che si uniscono. */
 import { quadro } from './quadro.js';
 import * as albero from './strutture/albero.js';
 import * as gruppi from './strutture/gruppi.js';

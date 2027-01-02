@@ -5,7 +5,7 @@ import { mannWhitney, media, ranghi, STUDENT } from '../../statistica.js';
 import { sv } from '../comune.js';
 import { assi, fila, finestraDi, pallino, scriviP } from '../punti.js';
 
-export const titolo = 'Varianza: soltanto l’ordine';
+export const titolo = 'Test sui ranghi: dai valori ai posti';
 export const predefiniti = {
     gruppi: [
         [3.1, 4.2, 5.0, 6.4, 7.7],

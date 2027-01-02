@@ -1,5 +1,4 @@
 {
- "Dalla fine all’inizio": "From the end to the beginning",
  "Righe risalite": "Lines climbed",
  "Programma": "Program",
  "Garantito all’inizio": "Guaranteed at the start",
@@ -25,5 +24,6 @@
  "inizio": null,
  "no": null,
  "si": null,
- "!all’inizio": "at the start"
+ "!all’inizio": "at the start",
+ "Condizione più debole di un programma": "Weakest precondition of a program"
 }

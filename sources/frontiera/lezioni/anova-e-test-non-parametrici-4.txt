@@ -50,7 +50,7 @@ Allontana il valore più grande e confronta i due $p$. Poi riportalo indietro fi
 # formalismo
 Il **rango** di un dato è il suo posto nella fila di tutti i dati, dal più piccolo; chi è alla pari riceve la media dei posti occupati.
 @ The **rank** of a datum is its place in the queue of all the data, starting from the smallest; those that tie receive the mean of the places occupied.
-::: definizione Il test di Mann e Whitney ¦ The Mann and Whitney test
+::: definizione Test di Mann e Whitney ¦ Mann-Whitney test
 Dati due gruppi di $n$ e $m$ osservazioni, $U$ è il numero di coppie, una per gruppo, in cui vince il primo; le parità valgono mezzo. Con $R$ la somma dei ranghi del primo gruppo, $U=R-\tfrac{n(n+1)}2$. Se le due popolazioni sono uguali, tutte le $\binom{n+m}n$ disposizioni dei posti sono equiprobabili.
 @ Given two groups of $n$ and $m$ observations, $U$ is the number of pairs, one per group, in which the first wins; ties count a half. With $R$ the sum of the ranks of the first group, $U=R-\tfrac{n(n+1)}2$. If the two populations are equal, all the $\binom{n+m}n$ arrangements of the places are equally probable.
 :::

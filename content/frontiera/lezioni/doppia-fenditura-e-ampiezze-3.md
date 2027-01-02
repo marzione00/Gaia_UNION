@@ -65,7 +65,7 @@ $$\parte{u}{P_A}=\Bigl|\parte{a}{\tfrac12}+\parte{b}{\tfrac12}\,e^{i\parte{f}{\v
 [u] $P_A,\,P_B$ : le due uscite, che insieme fanno sempre $1$
 :::
 
-::: metodo Prevedere un interferometro
+::: metodo Calcolo delle uscite di un interferometro
 1. Elenca le strade dalla sorgente a ogni uscita.
 2. Per ogni strada moltiplica le ampiezze degli specchi e la fase accumulata.
 3. Chiediti se qualcosa registra la strada. Se no, somma le ampiezze ed eleva al quadrato. Se sì, somma i quadrati.
@@ -74,7 +74,7 @@ $$\parte{u}{P_A}=\Bigl|\parte{a}{\tfrac12}+\parte{b}{\tfrac12}\,e^{i\parte{f}{\v
 
 **Una traccia parziale.** Mettiamo sulla strada bassa un filtro che ruota la polarizzazione del fotone di un angolo $\vartheta$. Chi misurasse la polarizzazione in uscita potrebbe indovinare la strada, tanto meglio quanto più $\vartheta$ è vicino a $90°$. Lo stato completo è $\tfrac1{\sqrt2}\bigl(\ket0\ket{m_0}+e^{i\varphi}\ket1\ket{m_1}\bigr)$, dove $\ket{m_0}$ e $\ket{m_1}$ sono i due segni lasciati dalle strade.
 
-::: legge Il prezzo di sapere
+::: legge Relazione fra nitidezza e distinguibilità
 Chiamiamo $V$ la **nitidezza**, cioè l'ampiezza dell'oscillazione: $P_A=\tfrac{1+V\cos\varphi}2$. Chiamiamo $K$ la **conoscenza della strada**: chi guarda il segno nel modo migliore indovina la strada con probabilità $\tfrac{1+K}2$. Allora
 
 $$V=|\braket{m_0}{m_1}|,\qquad V^2+K^2=1.$$

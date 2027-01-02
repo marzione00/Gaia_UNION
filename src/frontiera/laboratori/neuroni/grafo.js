@@ -3,7 +3,7 @@ import { numero } from '../../calcolo.js';
 import { calcola } from '../../neurali.js';
 import { aParole, freccia, sv } from '../comune.js';
 
-export const titolo = 'Neuroni: le derivate tornano indietro';
+export const titolo = 'Retropropagazione su un grafo di calcolo';
 export const predefiniti = { conto: 'neurone' };
 
 const foglia = (nome, scritta, valore, posto, corsa = null) => ({ nome, scritta, valore, posto, corsa }),

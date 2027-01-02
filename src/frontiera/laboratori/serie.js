@@ -1,4 +1,4 @@
-/** Laboratorio «Serie» (3.13.0): dati in ordine di tempo divisi in tendenza, stagione e resto; quanto una serie ricorda sé
+/** Laboratorio «Serie temporali» (3.13.0): dati in ordine di tempo divisi in tendenza, stagione e resto; quanto una serie ricorda sé
  * stessa; previsioni messe alla prova; correlazioni nate dal nulla. */
 import { quadro } from './quadro.js';
 import * as memoria from './serie/memoria.js';

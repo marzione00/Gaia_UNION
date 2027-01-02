@@ -1,5 +1,4 @@
 {
- "Periodo: dalla lettura al denominatore": "Period: from the reading to the denominator",
  "lettura y": "reading y",
  "Una lettura a sorte": "A random reading",
  "y diviso Q": "y divided by Q",
@@ -20,5 +19,6 @@
  "tacca sinistra": null,
  "limite-q vera": null,
  "tacca nome-due": null,
- "Il denominatore 1 non dice nulla sul periodo: la lettura è accanto a 0, e si ripete.": "The denominator 1 says nothing about the period: the reading is next to 0, and we repeat."
+ "Il denominatore 1 non dice nulla sul periodo: la lettura è accanto a 0, e si ripete.": "The denominator 1 says nothing about the period: the reading is next to 0, and we repeat.",
+ "Frazioni continue: dalla lettura al periodo": "Continued fractions: from the reading to the period"
 }

@@ -80,7 +80,7 @@ $$\parte{t}{f(\mathbf p)+\nabla f(\mathbf p)\cdot(\mathbf q-\mathbf p)}\;\le\;\p
 [t] tangente : at every point it is a floor for the whole function
 :::
 
-::: legge Why convexity is precious
+::: legge Convexity and global minima
 If $f$ is convex and differentiable, every critical point is a global minimum. If it has second derivatives, it is convex when the Hessian has eigenvalues greater than or equal to zero at **every** point.
 :::
 

@@ -70,7 +70,7 @@ $$\parte{i}{Z_8Z_7,\ Z_7Z_6,\ Z_5Z_4,\ Z_4Z_3,\ Z_2Z_1,\ Z_1Z_0}\qquad\parte{f}{
 
 $X_8X_7X_6$ swaps $\ket{000}$ and $\ket{111}$: it is $+1$ on the block with the plus, $-1$ on the one with the minus. The product over two blocks is $+1$ if the signs are equal, and is silent about which it is: again, a question about the error that ignores the data.
 
-::: legge Two errors are enough
+::: legge Sufficiency of $X$ and $Z$ errors
 Any operation on a qubit is written as
 
 $$E=a\,I+b\,X+c\,Y+d\,Z,\qquad Y=iXZ.$$
@@ -82,17 +82,17 @@ The reason is the same as for the rotations of the previous lesson. After $E$ th
 
 **How many qubits are needed, at least.** With $n$ qubits the errors to be told apart are $1+3n$: none, or one of the three types on one of the $n$. Each needs a space of its own, of two dimensions, to host the data.
 
-::: legge The minimum is five
+::: legge Quantum Hamming bound
 If a different syndrome corresponds to each error, we need
 
 $$2\,(1+3n)\le2^n,$$
 
-which is false up to $n=4$ and becomes an equality at $n=5$.
+which is false up to $n=4$ and becomes an equality at $n=5$. The condition is called the **quantum Hamming bound**.
 :::
 
 A code with five qubits exists, and fills the space exactly. Shor's nine are more than necessary, and in exchange have simple questions. Those of the next lesson are seven.
 
-::: metodo Correcting with the nine qubits
+::: metodo Correction procedure
 1. Read the two questions of each block: $10$, $11$, $01$ point to the first, second, third qubit. Apply $X$.
 2. Read the two questions between the blocks: by the same rule they point to a block. Apply $Z$ on any of its qubits.
 3. A $Y$ lights both types of questions, and is repaired by itself with the two steps.

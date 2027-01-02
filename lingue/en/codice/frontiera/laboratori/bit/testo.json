@@ -1,5 +1,4 @@
 {
- "Dal carattere ai byte": "From character to bytes",
  "caffè": "café",
  "Testo da codificare": "Text to encode",
  "Testo": "Text",
@@ -17,5 +16,6 @@
  "!carattere": "character",
  "!numero": "number",
  "!byte": "bytes",
- "!caratteri": "characters"
+ "!caratteri": "characters",
+ "Codifica UTF-8: dal carattere ai byte": "UTF-8 encoding: from the character to the bytes"
 }

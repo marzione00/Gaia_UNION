@@ -5,7 +5,7 @@ import { elenchi, rigaDi } from '../../quantistica.js';
 import { sv } from '../comune.js';
 import { altezzaSchema, nomeDi, schema } from '../registro/schema.js';
 
-export const titolo = 'Officina: poche righe al posto di tante ampiezze';
+export const titolo = 'Formalismo degli stabilizzatori: righe di segni';
 export const predefiniti = { qubit: 3, porte: 'H 2; CNOT 2 1; CNOT 1 0; S 0; H 0', passo: 0 };
 
 export function apri(q) {

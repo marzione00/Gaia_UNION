@@ -68,7 +68,7 @@ $$\ket{gg}\xrightarrow{\ \parte{o}{\sqrt2\,\Omega}\ }\ket W=\tfrac{\ket{gr}+\ket
 [v] $V$ : their repulsion shifts the level with two excited atoms, and the laser no longer finds it
 :::
 
-::: legge The blockade radius
+::: legge Blockade radius
 A laser of strength $\Omega$ excites only one atom among all those that lie within
 
 $$R_b=\Bigl(\frac{C_6}{\Omega}\Bigr)^{1/6}.$$
@@ -78,7 +78,7 @@ At distance $r<R_b$ the probability of exciting two is at most of the order of $
 
 For level $70$ of rubidium $C_6\approx8.6\cdot10^5$ megahertz times micrometre to the sixth. With $\Omega=2$ megahertz the radius is $8.7$ micrometres. The sixth power makes it almost insensitive to details: halving it takes a laser $64$ times stronger.
 
-::: metodo A CZ in three pulses
+::: metodo CZ gate in three pulses
 The laser acts only on whatever is in $\ket1$. The two atoms are inside the blockade radius.
 
 1. On the control a pulse that takes $\ket1$ to the giant level.

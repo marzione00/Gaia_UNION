@@ -84,7 +84,7 @@ The second important use is **lexical analysis**, the first step of every compil
 | number | `[0-9]+(\.[0-9]+)?` | `27`, `3.14` |
 | symbol | `[=+*()-]` | `=`, `+` |
 
-::: metodo The longest piece rule
+::: metodo Longest match rule
 1. From the current position we read as long as the automaton can go on.
 2. We remember the last position at which the state was final.
 3. The piece ends there, even if the reading had gone further.
@@ -95,7 +95,7 @@ Thanks to this rule `27` is a single number, and `x1` is a single name.
 
 ## The proof {#dimostrazione}
 
-::: legge The search automaton is correct
+::: legge Correctness of the search automaton
 After reading a text $t$, the automaton is in state $\sigma(t)$. In particular it is in state $m$ if and only if $t$ ends with the sequence we are looking for.
 :::
 
@@ -322,6 +322,6 @@ The analyser of the example reads `12.5.3`. How does it split it?
 
 **Elsewhere in the cluster**: the trees of expressions, which begin where lexical analysis ends, are in [Recursive structures and languages](unit:ricorsione-4).
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: D. Knuth, J. Morris and V. Pratt, *Fast Pattern Matching in Strings* (1977); A. Aho, M. Lam, R. Sethi and J. Ullman, *Compilers: Principles, Techniques, and Tools*, the chapter on lexical analysis.

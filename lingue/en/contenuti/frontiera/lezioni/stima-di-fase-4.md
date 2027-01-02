@@ -59,7 +59,7 @@ $$\ket{0\cdots0}\ket\psi\;\to\;\sum_ka_k\ket{\widetilde\varphi_k}\ket{u_k},$$
 
 where $\ket{\widetilde\varphi_k}$ is the register concentrated around $2^t\varphi_k$.
 
-::: legge The reading chooses a level
+::: legge Projection onto a level
 If the phases are far enough apart not to be confused, the reading falls in the group of $\varphi_k$ with probability $|a_k|^2$, and the target is left in $\ket{u_k}$.
 :::
 
@@ -274,6 +274,6 @@ You want to halve the error on an energy. What must double?
 
 **Before this lesson**: [Precision of the estimate](unit:stima-di-fase-3); [Geometric interpretation](unit:algoritmo-di-grover-2).
 
-**After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1).
+**After this lesson**: [Factoring and period finding](unit:algoritmo-di-shor-1); [Hamiltonian and energy levels](unit:simulazione-quantistica-1); [Variational principle and VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
 
 **Further reading**: D. S. Abrams, S. Lloyd, “Quantum algorithm providing exponential speed increase for finding eigenvalues and eigenvectors”, 1999; G. Brassard, P. Høyer, A. Tapp, “Quantum counting”, 1998; A. Aspuru-Guzik, A. D. Dutoi, P. J. Love, M. Head-Gordon, “Simulated quantum computation of molecular energies”, 2005.

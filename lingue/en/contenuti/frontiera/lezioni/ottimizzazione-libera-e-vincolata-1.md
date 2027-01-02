@@ -54,7 +54,7 @@ The two valleys have different depths, and the starting point decides which is r
 $P$ is a **local minimum** of $f$ if $f(P)\le f(Q)$ for all $Q$ close enough, **global** if it holds for all $Q$ in the domain. $P$ is a **critical point** if $\nabla f(P)=\mathbf0$. It is a **saddle** if it is critical and in every neighbourhood $f$ takes values greater and smaller than $f(P)$.
 :::
 
-::: legge Fermat in several variables
+::: legge Fermat's theorem in several variables
 If $P$ is a local minimum or maximum inside the domain and $f$ is differentiable at $P$, then $\nabla f(P)=\mathbf0$.
 :::
 

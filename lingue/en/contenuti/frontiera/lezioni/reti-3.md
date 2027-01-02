@@ -69,7 +69,7 @@ $$\parte{c}{0,1,2}\quad\parte{f}{[\;}\parte{v}{3,4,5}\;\;\parte{p}{6,7}\parte{f}
 [b] $8,9,10$ : held until the acknowledgement of $3$ arrives and the window moves on
 :::
 
-::: legge How much of the channel is used
+::: legge Channel utilisation
 If transmitting a packet lasts $1$ and the round trip $R$, with window $W$ and without losses the share of the channel used is $\min\!\Big(1,\;\dfrac W{1+R}\Big)$. The window that fills the channel contains the data in flight: rate of the line times round-trip time.
 :::
 

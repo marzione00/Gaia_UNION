@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, finestraDi, pallino, percento, scriviP, TINTE } from '../punti.js';
 
-export const titolo = 'Varianza: fra i gruppi e dentro i gruppi';
+export const titolo = 'Scomposizione della varianza fra gruppi';
 export const predefiniti = {
     gruppi: [
         [5.1, 4.8, 5.6, 5.3],

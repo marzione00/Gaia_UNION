@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-The laboratory shows the amplitudes of sixteen cases, one column per case. A step has two times: the box changes the sign of the solution, then all the columns flip about their average, the dashed line.
+The laboratory shows the amplitudes of sixteen cases, one column per case. A step has two times: the box changes the sign of the solution, then all the columns flip about their average, the dashed line. The second time is called **inversion about the mean**.
 
 ::: previsione Too many steps
 With sixteen cases and one solution, after three steps we read the solution with probability $96\%$. What happens if we do three more?

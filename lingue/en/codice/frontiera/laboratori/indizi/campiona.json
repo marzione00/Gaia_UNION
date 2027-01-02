@@ -1,5 +1,4 @@
 {
- "Indizi e credenze: rispondere estraendo": "Clues and beliefs: answering by drawing",
  "!scartare": "rejecting",
  "!pesare": "weighting",
  "cambiare un nodo alla volta": "changing one node at a time",
@@ -18,5 +17,6 @@
  "!uno": null,
  "!tre": null,
  "{0}, casi buoni equivalenti: {1}": "{0}, equivalent good cases: {1}",
- "«{0}» dati gli indizi: {1}. Casi tenuti da chi scarta: {2} su {3}; gli altri usano ogni estrazione.": "“{0}” given the clues: {1}. Cases kept by whoever rejects: {2} out of {3}; the others use every draw."
+ "«{0}» dati gli indizi: {1}. Casi tenuti da chi scarta: {2} su {3}; gli altri usano ogni estrazione.": "“{0}” given the clues: {1}. Cases kept by whoever rejects: {2} out of {3}; the others use every draw.",
+ "Metodi di campionamento a confronto": "Comparison of sampling methods"
 }

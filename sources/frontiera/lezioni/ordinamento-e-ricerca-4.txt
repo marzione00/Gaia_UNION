@@ -80,7 +80,7 @@ $$\parte{a}{L_{\text{⟦mare¦sea⟧}}}\cap\parte{b}{L_{\text{⟦vento¦wind⟧}
 @ | by jumps | about $2m\log_2\tfrac nm$ | almost always |
 **A salti.** Dalla posizione raggiunta si prova $1$, $2$, $4$, $8$ posti più avanti, finché si supera il numero cercato; poi si dimezza nell'ultimo tratto. Per avanzare di $g$ posti bastano circa $2\log_2g$ confronti: poco se il prossimo è vicino, poco anche se è lontano.
 @ **By jumps.** From the position reached we try $1$, $2$, $4$, $8$ places further on, until the number sought is passed; then we halve in the last stretch. To advance by $g$ places about $2\log_2g$ comparisons are enough: few if the next is near, few even if it is far.
-::: definizione Quanto pesa una parola ¦ What a word weighs
+::: definizione Peso di una parola e punteggio ¦ Weight of a word and score
 Il **peso** di una parola è $p_w=\log_2\tfrac N{n_w}$. Il **punteggio** di un documento per una domanda è la somma dei pesi delle parole della domanda che contiene, corretta da altri segnali.
 @ The **weight** of a word is $p_w=\log_2\tfrac N{n_w}$. The **score** of a document for a question is the sum of the weights of the words of the question it contains, corrected by other signals.
 :::

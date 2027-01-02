@@ -56,7 +56,7 @@ Con $n=20$ ci si aspetta un solo evento, e le colonne sono pochissime, addossate
 Per $n$ grande, l'intervallo $\bar x\pm z\,\dfrac{s}{\sqrt n}$, con $s$ deviazione standard del campione, contiene $\mu$ in una quota di campioni vicina a $2\Phi(z)-1$. Con $z=1{,}96$ la quota è il $95\%$. Per una proporzione $s=\sqrt{\hat p(1-\hat p)}$.
 @ For large $n$, the interval $\bar x\pm z\,\dfrac{s}{\sqrt n}$, with $s$ the standard deviation of the sample, contains $\mu$ in a share of samples close to $2\Phi(z)-1$. With $z=1.96$ the share is $95\%$. For a proportion $s=\sqrt{\hat p(1-\hat p)}$.
 :::
-::: legge Quante osservazioni ¦ How many observations
+::: legge Dimensione del campione ¦ Sample size
 Per avere un errore $\varepsilon$ al livello scelto servono circa $n=\left(\dfrac{z\,\sigma}{\varepsilon}\right)^2$ osservazioni.
 @ To have an error $\varepsilon$ at the chosen level we need about $n=\left(\dfrac{z\,\sigma}{\varepsilon}\right)^2$ observations.
 :::

@@ -1,5 +1,4 @@
 {
- "Intervalli: più studi, una domanda": "Intervals: several studies, one question",
  "Ammetti che gli studi differiscano davvero": "Allow the studies to really differ",
  "intervallo al 95%": "95% interval",
  "da {0} a {1}": "from {0} to {1}",
@@ -17,5 +16,6 @@
  "baffo": null,
  "studio": null,
  "!effetto": "effect",
- "!insieme": "together"
+ "!insieme": "together",
+ "Combinazione di più studi: media pesata": "Combination of several studies: weighted mean"
 }

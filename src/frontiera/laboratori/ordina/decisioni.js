@@ -5,7 +5,7 @@ import { numero } from '../../calcolo.js';
 import { el, pulsante, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Quante domande servono';
+export const titolo = 'Albero di decisione su tre elementi';
 export const predefiniti = { valori: [20, 10, 30] };
 const LETTERE = 'abc';
 

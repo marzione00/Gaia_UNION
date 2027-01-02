@@ -1,0 +1,18 @@
+{
+ "Circuito di una stringa di Pauli": "Circuit of a Pauli string",
+ "IXZZ": null,
+ "Qubit {0}": null,
+ "angolo θ, in giri": "angle θ, in turns",
+ "CNOT": null,
+ "porte a un qubit": "one-qubit gates",
+ "configurazioni raggiunte da |0000⟩": "configurations reached from |0000⟩",
+ "tacca sinistra": null,
+ "probabilità partendo da |0000⟩": "probabilities starting from |0000⟩",
+ "Quattro I: ogni qubit resta com’è, e il circuito è vuoto.": "Four I: every qubit stays as it is, and the circuit is empty.",
+ "Una lettera sola: basta un giro su quel qubit, senza CNOT.": "A single letter: one turn on that qubit is enough, without CNOTs.",
+ "Servono {0} CNOT: metà raccoglie la parità, metà la disfa. {1}": "{0} CNOTs are needed: half collect the parity, half undo it. {1}",
+ "Le lettere X e Y rovesciano i loro qubit, tutti insieme.": "The letters X and Y flip their qubits, all together.",
+ "Con le sole Z cambia soltanto la fase.": "With only Z letters just the phase changes.",
+ "uno": null,
+ "zero": null
+}

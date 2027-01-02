@@ -61,7 +61,7 @@ Follow the descent to the single elements and then the ascent. The tree has four
 
 ## The formalism {#formalismo}
 
-::: metodo The four questions
+::: metodo Design scheme
 1. **What is the problem, stated precisely?** We write what the function receives and what it returns, in a sentence valid for every size.
 2. **Which cases are solved at once?** These are the base cases. It pays to start from the smallest of all: empty list, number zero, amount zero.
 3. **Which decision reduces the problem?** We look for problems of the same kind and strictly smaller, which together cover all the possibilities without repetitions.
@@ -318,6 +318,6 @@ A function divides the data into two halves, solves them both and then combines 
 
 **After this lesson**: [Recursive structures and languages](unit:ricorsione-4), with expressions, mazes and figures that repeat.
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: J. Kleinberg and É. Tardos, *Algorithm Design*, the chapters on divide and conquer and on dynamic programming.

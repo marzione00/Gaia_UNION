@@ -1,4 +1,4 @@
-/** Laboratorio «Validazione» (3.14.0): curve che imparano a memoria, distorsione e varianza, parti a rotazione, colonne scelte
+/** Laboratorio «Validazione dei modelli» (3.14.0): curve che imparano a memoria, distorsione e varianza, parti a rotazione, colonne scelte
  * guardando la risposta. */
 import { quadro } from './quadro.js';
 import * as fuga from './validazione/fuga.js';

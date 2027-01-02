@@ -61,7 +61,7 @@ Look for a state in which $X$ is certain: what does $Y$ do? Then bring $\theta$ 
 
 The **commutator** of two matrices is $[A,B]=AB-BA$. It is zero when the order does not matter.
 
-::: legge Compatible questions
+::: legge Compatible quantities
 Two quantities have a common basis of eigenvectors if and only if $[A,B]=0$. In that case they can be known together: measuring one leaves certain the answer already obtained from the other.
 :::
 
@@ -81,7 +81,7 @@ $$P(\text{the third contradicts the first})=\frac{\sin^2\theta}2$$
 [c] $A$ : it questions a state that remembers little of $A$, or nothing if $\theta=90°$
 :::
 
-::: legge The uncertainty relation
+::: legge Uncertainty relation
 For every state and every pair of quantities
 
 $$\Delta A\;\Delta B\ \ge\ \tfrac12\,\bigl|\langle[A,B]\rangle\bigr|.$$

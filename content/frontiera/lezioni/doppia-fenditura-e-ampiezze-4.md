@@ -76,8 +76,8 @@ $$P_{\text{intatto}}=\Bigl(\parte{v}{\cos^2\parte{r}{\tfrac{90°}n}}\Bigr)^n,\qq
 
 Senza oggetto le rotazioni si sommano: dopo $n$ giri il fotone è passato dall'altra parte. Con l'oggetto ogni giro ricomincia da capo, e alla fine il fotone è ancora al suo posto. Basta guardare da che lato esce.
 
-::: legge Interrogare spesso, disturbare poco
-Con $n$ giri l'oggetto viene trovato intatto con probabilità almeno $1-\tfrac{\pi^2}{4n}$. Il rischio diventa piccolo quanto si vuole.
+::: legge Effetto Zenone quantistico
+Con $n$ giri l'oggetto viene trovato intatto con probabilità almeno $1-\tfrac{\pi^2}{4n}$. Il rischio diventa piccolo quanto si vuole. Il fenomeno si chiama **effetto Zenone quantistico**.
 :::
 
 **Cancellare una traccia.** Torniamo alle due strade con due segni perpendicolari $\ket{m_0}$ e $\ket{m_1}$: niente frange. Si può misurare il segno in due modi.

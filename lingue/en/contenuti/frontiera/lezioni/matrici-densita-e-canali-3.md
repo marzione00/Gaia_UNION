@@ -77,7 +77,7 @@ $$\parte{x}{(x,\ qy,\ qz)},\qquad\parte{z}{(qx,\ qy,\ z)},\qquad\parte{c}{(\sqrt
 
 The fourth noise in the laboratory, the **loss of the state**, replaces the qubit with a random one with probability $p$: every direction shrinks by $1-p$. In books it is called *depolarization*, and it is used when little is known about a fault.
 
-::: legge Noise is a forgotten bond
+::: legge Realisation of a channel with an external system
 Every channel is obtained this way: the qubit meets an outside system, a gate binds them, and then the outside system leaves the stage. The Kraus operators are what the gate does to the qubit for each final state of the outside.
 :::
 
@@ -89,7 +89,7 @@ $$F=\frac12+\frac{k_x+k_y+k_z}6.$$
 
 The flip at $10\%$ has $F\approx93.3\%$. A loss at $13.3\%$ has the same fidelity too, and an entirely different effect on $\ket+$.
 
-::: metodo Drawing a noise
+::: metodo Geometric representation of a channel
 1. Apply the channel to the centre, $\tfrac12I$: the image is the centre of the ellipsoid.
 2. Apply it to $\ket0$, $\ket+$ and the state along $y$: they give the length of the three semiaxes.
 3. If the noise acts $n$ times, the factors are raised to the power $n$.

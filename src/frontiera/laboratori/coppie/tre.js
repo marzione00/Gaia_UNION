@@ -3,7 +3,7 @@
 import { PROVE_A_TRE, esitiTre, rispetta } from '../../quantistica.js';
 import { casella, el, sv } from '../comune.js';
 
-export const titolo = 'Coppie: tre risposte decise prima';
+export const titolo = 'Stato GHZ: impossibilità di risposte predeterminate';
 export const predefiniti = {
     risposte: [
         [0, 0],

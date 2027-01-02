@@ -82,7 +82,7 @@ La procedura è breve.
 @ Solve together with the constraint. Add the points with $\nabla g=\mathbf0$ and any end points of the curve.
 4. Confrontare i valori di $f$. Se l'insieme $g=0$ è chiuso e limitato, Weierstrass garantisce che il più grande è il massimo.
 @ Compare the values of $f$. If the set $g=0$ is closed and bounded, Weierstrass guarantees that the largest is the maximum.
-::: legge Il prezzo di un vincolo ¦ The price of a constraint
+::: legge Interpretazione del moltiplicatore ¦ Interpretation of the multiplier
 Se il vincolo è $g(x,y)=c$ e $V(c)$ è il valore ottimo, allora $V'(c)=\lambda$: allentando il vincolo di un'unità il risultato migliora di circa $\lambda$.
 @ If the constraint is $g(x,y)=c$ and $V(c)$ is the optimal value, then $V'(c)=\lambda$: relaxing the constraint by one unit improves the result by about $\lambda$.
 :::

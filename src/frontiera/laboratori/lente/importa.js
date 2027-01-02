@@ -8,7 +8,7 @@ import { mescola } from '../../statistica/estrai.js';
 import { casella, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Lente: quanto conta ogni misura';
+export const titolo = 'Importanza delle variabili per permutazione';
 export const predefiniti = { misure: [6, 9, 12], seme: 2, insieme: false };
 /** Le misure fra cui scegliere: le prime tre dicono quasi la stessa cosa. */
 const OFFERTE = [6, 5, 11, 9, 12, 0];

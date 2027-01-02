@@ -1,0 +1,22 @@
+{
+ "Livelli di energia di una catena di Ising": "Energy levels of an Ising chain",
+ "spin della catena": "spins of the chain",
+ "campo trasversale h, con J = 1": "transverse field h, with J = 1",
+ "energia più bassa, in unità di J": "lowest energy, in units of J",
+ "salto fino al livello successivo": "gap to the next level",
+ "meno di un millesimo": "less than a thousandth",
+ "media di X per ogni spin": "mean of X for every spin",
+ "tacca sinistra": null,
+ "energia sopra il livello più basso, in unità di J": "energy above the lowest level, in units of J",
+ "spezzata {0}": null,
+ "spezzata uno": null,
+ "limite-q vera": null,
+ "tacca destra": null,
+ "campo trasversale h": "transverse field h",
+ "I legami comandano: i due livelli più bassi quasi coincidono, tutti su oppure tutti giù.": "The bonds rule: the two lowest levels almost coincide, all up or all down.",
+ "Il campo comanda: gli spin puntano di lato e il livello più basso resta solo.": "The field rules: the spins point sideways and the lowest level stays alone.",
+ "Legami e campo si equivalgono: è qui che la catena cambia comportamento, tanto più bruscamente quanto più è lunga.": "Bonds and field balance: here the chain changes its behaviour, the more sharply the longer it is.",
+ "!configurazioni": "configurations",
+ "due": null,
+ "grigia": null
+}

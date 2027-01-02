@@ -5,7 +5,7 @@ import { sv } from '../comune.js';
 import { colonneQ, nomiSotto, postiPer, postoToccato } from '../oracolo/barre.js';
 import { percento, quote } from '../punti.js';
 
-export const titolo = 'Ricerca: ribaltarsi attorno alla media';
+export const titolo = 'Algoritmo di Grover: inversione rispetto alla media';
 export const predefiniti = { qubit: 4, buoni: [6], giri: 6, passo: 0 };
 
 export function apri(q) {

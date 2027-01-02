@@ -71,7 +71,7 @@ La definizione vale senza cambiamenti in ogni dimensione. Una matrice $3\times 3
 
 I valori singolari si calcolano passando per una matrice simmetrica già incontrata, quella delle equazioni normali.
 
-::: legge Da $A^{\mathsf T}A$ ai valori singolari
+::: legge Relazione con gli autovalori di $A^{\mathsf T}A$
 I vettori singolari destri sono gli autovettori di $A^{\mathsf T}A$, e i valori singolari sono le radici quadrate dei suoi autovalori: $\sigma_i=\sqrt{\lambda_i(A^{\mathsf T}A)}$. Inoltre $\sigma_1$ è il massimo di $\lVert A\vect{x}\rVert$ sui vettori di lunghezza uno.
 :::
 

@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { casella, fraEstremi } from '../comune.js';
 import { Piano } from '../piano.js';
 
-export const titolo = 'Il campo delle pendenze';
+export const titolo = 'Campo di pendenze: soluzioni e metodo di Eulero';
 /** `eulero` accende la spezzata; `esatta` è la soluzione scritta in formula, quando il testo la commenta. */
 export const predefiniti = { f: 'x-y', x: [0, 5], y: [-2, 4], x0: 0, y0: 1, h: 1, eulero: false };
 

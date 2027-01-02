@@ -49,7 +49,7 @@ Con $n$ primo il numero di passi divide sempre $n-1$: modulo $7$ si trova $6$ pe
 
 ## Il formalismo {#formalismo}
 
-::: legge Potenza per quadrati
+::: legge Elevamento a potenza per quadrati
 Se $e=\sum_je_j2^j$ è la scrittura binaria dell'esponente, $a^e=\prod_{e_j=1}a^{2^j}$. Servono $\lfloor\log_2e\rfloor$ quadrati e, al più, altrettanti prodotti.
 :::
 

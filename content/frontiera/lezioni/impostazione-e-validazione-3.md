@@ -71,7 +71,7 @@ Quell'incertezza è un'indicazione, un poco ottimista: i voti usano dati in comu
 | $5$ o $10$ | l'$80\%$ o il $90\%$ | buon compromesso, il più usato | da cinque a dieci adattamenti |
 | $n$ | tutti meno uno | nessuna sorte nella divisione | $n$ adattamenti, salvo scorciatoie |
 
-::: legge Una scorciatoia per i modelli lineari
+::: legge Formula di validazione per modelli lineari
 Con i minimi quadrati, l'errore che si farebbe sull'osservazione $i$ imparando da tutte le altre è $\tfrac{e_i}{1-h_i}$, dove $e_i$ è il residuo solito e $h_i$ la sua leva. Un adattamento solo basta per tutti gli $n$ esami.
 :::
 

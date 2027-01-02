@@ -1,5 +1,4 @@
 {
- "Riempire un rettangolo di quadrati": "Filling a rectangle with squares",
  "resto {0}": "remainder {0}",
  "massimo comune divisore": "greatest common divisor",
  "come combinazione": "as a combination",
@@ -9,5 +8,6 @@
  " ultimo": null,
  "!base": "width",
  "!altezza": "height",
- "!finito": "done"
+ "!finito": "done",
+ "Algoritmo di Euclide: costruzione geometrica": "Euclid’s algorithm: geometric construction"
 }

@@ -82,7 +82,7 @@ $$\langle A\rangle=\sum_kp_k\,a_k,\qquad \Delta A=\sqrt{\sum_kp_k\,(a_k-\langle 
 
 La media dice dove sta il centro, la deviazione quanto le letture se ne allontanano. Sono le definizioni consuete della statistica; di quantistico c'è l'origine delle probabilità.
 
-::: legge Con due valori opposti
+::: legge Media di una grandezza a due valori
 Se i valori sono $+1$ e $-1$ e lo stato forma sulla sfera un angolo $\theta$ con l'asse,
 
 $$\langle A\rangle=\cos\theta,\qquad \Delta A=\sin\theta.$$

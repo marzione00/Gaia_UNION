@@ -83,7 +83,7 @@ $$\parte{u}{p=\sigma\big(c\,(a_1+a_2+a_3-2.5)\big)}$$
 [u] output : it exceeds $\tfrac12$ only inside the triangle; the number $c$ decides how sharp the edge is
 :::
 
-::: legge Without a curve, a single layer
+::: legge Necessity of a nonlinear activation
 If $\varphi$ is the identity, a network with as many layers as you like computes $Mx+c$, with a single matrix. The boundary between two classes stays a line.
 :::
 
@@ -99,7 +99,7 @@ In $1943$ Warren McCulloch and Walter Pitts described a neuron as a small logica
 
 ## The proofs {#dimostrazione}
 
-**Without a curve, a single layer.** With $\varphi$ the identity, two layers give
+**Necessity of a nonlinear activation.** With $\varphi$ the identity, two layers give
 
 $$W_2(W_1x+b_1)+b_2=(W_2W_1)x+(W_2b_1+b_2),$$
 

@@ -64,7 +64,7 @@ $$\parte{s}{S}=E(0°,45°)+E(0°,-45°)+E(90°,45°)-E(90°,-45°)$$
 [s] $S\pm2\sigma$ : il verdetto è chiaro se tutta la barra sta sopra $2$
 :::
 
-::: legge La somma di una macchina con guasti
+::: legge Valore atteso in presenza di guasti
 Se una quota $w$ delle coppie è intatta, le altre rispondono a caso e ogni lettura sbaglia con probabilità $r$, allora
 
 $$E(a,b)=w\,(1-2r)^2\cos(a-b)\,,\qquad S=2\sqrt2\;w\,(1-2r)^2 .$$
@@ -282,6 +282,6 @@ Una macchina con due qubit vicinissimi dà $S=2{,}6\pm0{,}01$. Quale affermazion
 
 **Prima di questa lezione**: [Disuguaglianza CHSH](unit:sistemi-composti-ed-entanglement-4); [Numero di esecuzioni e incertezza](unit:programmazione-in-qiskit-e-q-3).
 
-**Dopo questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi; [Metriche di prestazione](unit:piattaforme-fisiche-4), per gli errori delle macchine.
+**Dopo questa lezione**: [Algoritmo di Deutsch](unit:deutsch-jozsa-e-bernstein-vazirani-1), dove gli stessi strumenti servono a risolvere problemi; [Metriche di prestazione](unit:piattaforme-fisiche-4), per gli errori delle macchine; [Principio variazionale e VQE](unit:metodi-variazionali-vqe-e-qaoa-1).
 
 **Per approfondire**: J. Clauser, M. Horne, A. Shimony, R. Holt, «Proposed experiment to test local hidden-variable theories», 1969; S. Storz e altri, «Loophole-free Bell inequality violation with superconducting circuits», 2023.

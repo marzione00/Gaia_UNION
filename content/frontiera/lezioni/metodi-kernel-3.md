@@ -65,7 +65,7 @@ $$\min_{w,b}\ \sum_i\max\big(0,\,1-y_if(x_i)\big)+\frac1{2C}\lVert w\rVert^2.$$
 
 La perdita si chiama **cerniera**, per la forma del suo grafico. La logistica con il freno ha la stessa struttura, con $\ln(1+e^{-yf})$ al posto della cerniera. Un $C$ grande corrisponde a un freno leggero.
 
-::: legge Tre specie di punti
+::: legge Coefficienti e posizione dei punti
 Nella soluzione $w=\sum\alpha_iy_ix_i$ si ha $0\le\alpha_i\le C$, e
 
 - $\alpha_i=0$: il punto sta fuori dalla strada, dal lato giusto;

@@ -49,7 +49,7 @@ Una **coda limitata** con $k$ posti ha due azioni. `metti` aspetta se la coda è
 Più fili si **scambiano messaggi** quando ciascuno tiene per sé i propri dati e comunica soltanto attraverso code. Un dato appartiene a un filo per volta: chi lo mette in coda vi rinuncia, chi lo prende ne diventa il padrone.
 :::
 
-Il rallentamento che una coda piena impone a chi produce si chiama **contropressione**. È la parte che mancava al programma delle fotografie: con cento posti, il filo che legge si sarebbe fermato, e la rete avrebbe aspettato con lui.
+Due fili separati da una coda sono un **produttore** e un **consumatore**. Il rallentamento che una coda piena impone a chi produce si chiama **contropressione**. È la parte che mancava al programma delle fotografie: con cento posti, il filo che legge si sarebbe fermato, e la rete avrebbe aspettato con lui.
 
 Quando si può mettere il pezzo $i$? Quando è pronto e quando il pezzo $i-k$ è uscito, liberando un posto. E quando si può prendere? Quando è entrato e quando chi consuma ha finito il precedente:
 

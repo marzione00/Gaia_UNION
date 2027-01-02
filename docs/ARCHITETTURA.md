@@ -49,6 +49,7 @@ Le altre cartelle:
 | `src/education/` | I percorsi guidati, i laboratori delle unità, le attività |
 | `src/quiz/` | Modelli dei quesiti, prove, console, risultati |
 | `src/frontiera/` | Le galassie universitarie: lezioni, laboratori, mappe |
+| `src/artes.js` | I rimandi alle altre opere dell'autore, nelle lezioni, nei capitoli e nelle stazioni |
 | `src/navigation/` | La mappa della galassia, la ricerca, il taccuino, le visite |
 | `src/app/` | L'applicazione, che tiene insieme tutto il resto |
 
@@ -77,7 +78,8 @@ Un modulo grande ha accanto una cartella con il suo nome: `src/quiz/terminale.js
 | `content/curriculum/` | I percorsi guidati, un file per unità | a mano in `authored.json`, `prototypes.json` e `levels.json`; il resto con `npm run indici` |
 | `content/libro/`, `content/moduli/` | Capitoli e moduli in Markdown | a mano; `index.json` e `ricerca.json` con `npm run indici` |
 | `content/quiz-modelli/`, `content/quizzes/` | I modelli dei quesiti e la verifica di Funzioni | `tools/quiz/`; gli indici con `npm run indici` |
-| `content/frontiera/` | Il registro delle galassie, le lezioni e il testo su cui il laboratorio «Attenzione» conta le parole | `tools/lezioni/`; il testo resta fermo |
+| `content/frontiera/` | Il registro delle galassie, le lezioni e il testo su cui il laboratorio «Attenzione e transformer» conta le parole | `tools/lezioni/`; il testo resta fermo |
+| `content/artes/` | I rimandi alle altre opere dell'autore, con titolo e indirizzo | `tools/artes/` ([guida](../tools/artes/LEGGIMI.md)) |
 | `content/worlds/` | Fenomeni, carte d'identità e modelli dei pianeti | il primo a mano, gli altri dal codice |
 | `content/atlas/`, `content/ricerca/` | Passaggi, strumenti, spedizioni, indice della ricerca | `npm run indici` |
 | `content/lessons/`, `content/missions/`, `content/gaia.json` | Le quattro lezioni narrative di matematica, la missione, il Nucleo di Gaia | a mano |

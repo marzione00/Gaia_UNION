@@ -1,6 +1,4 @@
 {
- "Serie: le somme parziali": "Series: the partial sums",
- "Successioni: la fascia e l’indice N": "Sequences: the band and the index N",
  "lab-piano lab-legge": "lab-piano lab-legge",
  "tolleranza ε": "tolerance ε",
  "termini disegnati": "terms drawn",
@@ -25,5 +23,7 @@
  "tutte le somme calcolate restano": "all the computed sums stay",
  "tutti i termini calcolati restano": "all the computed terms stay",
  "granello lontano": null,
- "granello": null
+ "granello": null,
+ "Serie numeriche: somme parziali": "Numerical series: partial sums",
+ "Limite di una successione: verifica della definizione": "Limit of a sequence: verification of the definition"
 }

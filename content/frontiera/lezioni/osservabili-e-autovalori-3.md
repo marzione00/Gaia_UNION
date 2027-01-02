@@ -61,7 +61,7 @@ Cerca uno stato in cui $X$ è sicura: che cosa fa $Y$? Poi porta $\theta$ a zero
 
 Il **commutatore** di due matrici è $[A,B]=AB-BA$. È zero quando l'ordine è indifferente.
 
-::: legge Domande compatibili
+::: legge Grandezze compatibili
 Due grandezze hanno una base di autovettori in comune se e solo se $[A,B]=0$. In quel caso si possono conoscere insieme: misurare l'una lascia certa la risposta già ottenuta dall'altra.
 :::
 
@@ -81,7 +81,7 @@ $$P(\text{la terza smentisce la prima})=\frac{\sin^2\theta}2$$
 [c] $A$ : interroga uno stato che di $A$ ricorda poco, o nulla se $\theta=90°$
 :::
 
-::: legge La relazione di indeterminazione
+::: legge Relazione di indeterminazione
 Per ogni stato e ogni coppia di grandezze
 
 $$\Delta A\;\Delta B\ \ge\ \tfrac12\,\bigl|\langle[A,B]\rangle\bigr|.$$

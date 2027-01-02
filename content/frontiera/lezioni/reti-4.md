@@ -49,7 +49,7 @@ Servono cinque dimezzamenti, perché $18/2^5\approx0{,}56$, qualunque sia la cap
 
 ## Il formalismo {#formalismo}
 
-::: legge Aumentare piano, dimezzare
+::: legge Aumento additivo, riduzione moltiplicativa
 Sia $w$ la finestra di chi spedisce, in pacchetti. A ogni andata e ritorno senza perdite $w\leftarrow w+1$. A ogni perdita $w\leftarrow\tfrac w2$. La velocità è $\tfrac wR$ pacchetti al secondo, dove $R$ è il tempo di andata e ritorno.
 :::
 
@@ -66,7 +66,7 @@ $$\parte{t}{(x,y)\to(x{+}1,\,y{+}1)}\qquad\parte{c}{x+y=30}\;\Rightarrow\;\parte
 [q] $(15,15)$ : dove i due trasferimenti finiscono per incontrare il limite
 :::
 
-::: legge La velocità e le perdite
+::: legge Velocità media e perdite
 Se si perde una frazione $p$ dei pacchetti, con $p$ piccolo, la velocità media in regime è circa $\dfrac1R\sqrt{\dfrac3{2p}}$ pacchetti al secondo.
 :::
 

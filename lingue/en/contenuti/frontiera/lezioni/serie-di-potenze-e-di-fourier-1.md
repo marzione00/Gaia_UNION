@@ -74,7 +74,7 @@ Almost all useful series descend from three.
 
 From the three we obtain the others with operations allowed inside the radius.
 
-::: legge Differentiating and integrating term by term
+::: legge Term-by-term differentiation and integration
 If $f(x)=\sum a_nx^n$ has radius $R$, inside the radius $f$ is differentiable and
 
 $$f'(x)=\sum_{n\ge1}n\,a_nx^{n-1},\qquad\int_0^xf(t)\,dt=\sum_{n\ge0}\frac{a_n}{n+1}x^{n+1}.$$

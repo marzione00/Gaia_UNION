@@ -47,15 +47,15 @@ Choose one node per group and read the values that the choice imposes. In the th
 
 From [logic](unit:logica-4) we take up the **literals**, the **clauses** and the conjunctive normal form. A formula is an "and" of clauses, every clause is an "or" of literals, and the **SAT** problem asks whether there are values that make it true.
 
-::: definizione 3-SAT
+::: definizione 3-SAT problem
 It is the SAT problem restricted to the formulas in which every clause has at most **three** literals.
 :::
 
-::: legge Cook and Levin
+::: legge Cook-Levin theorem
 SAT is NP-complete, and so is 3-SAT.
 :::
 
-::: legge From 3-SAT to independent set
+::: legge Reduction from 3-SAT to independent set
 To the formula $\varphi$ with $m$ clauses we associate the graph $G_\varphi$ with one node for every literal of every clause, an edge between the nodes of the same clause and an edge between every literal and its opposite. Then
 
 $$\varphi\text{ is satisfiable}\iff G_\varphi\text{ has an independent set of }m\text{ nodes}.$$

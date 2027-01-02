@@ -1,5 +1,4 @@
 {
- "Periodo: quanto costa una chiave": "Period: how much a key costs",
  "lunghezza della chiave, in bit": "length of the key, in bits",
  "porte Toffoli al secondo": "Toffoli gates per second",
  "qubit logici": "logical qubits",
@@ -15,5 +14,6 @@
  "spezzata uno": null,
  "spezzata due": null,
  "tacca destra nome-uno": null,
- "tacca destra nome-due": null
+ "tacca destra nome-due": null,
+ "Risorse per una chiave RSA: metodi a confronto": "Resources for an RSA key: methods compared"
 }

@@ -1,5 +1,4 @@
 {
- "La riga che manca": "The missing row",
  "si ferma": "halts",
  "gira per sempre": "runs for ever",
  "testata destra {0}": null,
@@ -11,5 +10,6 @@
  "no": null,
  "contro": null,
  "diagonale": null,
- "qui": null
+ "qui": null,
+ "Argomento diagonale: tabella delle risposte": "Diagonal argument: table of the answers"
 }

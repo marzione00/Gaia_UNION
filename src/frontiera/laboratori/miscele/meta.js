@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { Sezione } from './sezione.js';
 
-export const titolo = 'Miscele: metà di una coppia';
+export const titolo = 'Stato ridotto di una coppia di Bell';
 export const predefiniti = { legame: 90, misura: 0 };
 const S = new Sezione(136, 160, 106);
 

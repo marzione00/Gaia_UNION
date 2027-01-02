@@ -1,5 +1,4 @@
 {
- "Numeri con la virgola mobile": "Floating-point numbers",
  "più": "plus",
  "tutti uno": "all ones",
  "{0},{1} in base due": "{0}.{1} in base two",
@@ -20,5 +19,6 @@
  "!cifre": "digits",
  "!valore": "value",
  "!frazione": "fraction",
- "!nessuna": "none"
+ "!nessuna": "none",
+ "Virgola mobile: segno, esponente, frazione": "Floating point: sign, exponent, fraction"
 }

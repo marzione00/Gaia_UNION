@@ -51,7 +51,7 @@ The second pair is $\tfrac{\ket0-\ket1}{\sqrt2}$ times $\tfrac{2\ket0+\ket1}{\sq
 
 ## The formalism {#formalismo}
 
-::: legge The determinant test
+::: legge Determinant criterion
 The state $a\ket{00}+b\ket{01}+c\ket{10}+d\ket{11}$ is separable if and only if
 
 $$ad-bc=0.$$
@@ -78,7 +78,7 @@ $$\ell^2+C^2=1.$$
 
 It is a practical way of discovering entanglement without looking at the pair: if a carefully prepared qubit answers at random in **every** direction, the rest of its information is bound to something else.
 
-::: legge The Schmidt form
+::: legge Schmidt form
 Every state of a pair can be written, by choosing a suitable basis for each qubit, with only **two** terms:
 
 $$\ket\Psi=\sqrt{p}\,\ket{e_0}\ket{f_0}+\sqrt{1-p}\,\ket{e_1}\ket{f_1},\qquad p=\frac{1+\ell}2.$$
@@ -86,7 +86,7 @@ $$\ket\Psi=\sqrt{p}\,\ket{e_0}\ket{f_0}+\sqrt{1-p}\,\ket{e_1}\ket{f_1},\qquad p=
 
 The number of terms is the **rank** of the table: one for products, two for entangled states. It is the singular value decomposition, applied to a table of amplitudes. And it says how to build any pair: start from $\sqrt p\,\ket{00}+\sqrt{1-p}\,\ket{11}$, which takes **one** controlled gate, and then each turns their own qubit.
 
-::: metodo Examining a pair
+::: metodo Analysis of a pair
 1. Write the table and compute $ad-bc$.
 2. If it is zero, a nonzero row gives qubit $0$, and the coefficients that multiply it give qubit $1$.
 3. If it is nonzero, compute $C$, then $\ell=\sqrt{1-C^2}$, then the weights $\tfrac{1\pm\ell}2$.

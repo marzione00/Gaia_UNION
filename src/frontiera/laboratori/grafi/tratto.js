@@ -1,7 +1,7 @@
 /** Un percorso che usa ogni arco una volta sola, come un disegno senza staccare la matita. */
 import { euleriano, gradi } from '../../discreta.js';
 
-export const titolo = 'Senza staccare la matita';
+export const titolo = 'Cammino euleriano di un grafo';
 export const predefiniti = {};
 
 /** I passi del percorso: gli archi già usati e il nodo in cui ci si trova. Se il percorso manca, un passo solo. */

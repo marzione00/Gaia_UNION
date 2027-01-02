@@ -49,7 +49,7 @@ Halving we jump far, and a new block is needed at every step; only the last comp
 
 ## The formalism {#formalismo}
 
-::: definizione The two-level model
+::: definizione Two-level memory model
 An internal memory contains $M$ elements, an external one as many as we like. Data pass from one to the other in blocks of $B$ elements. The **cost** of an algorithm is the number of blocks transferred; calculations in internal memory are free.
 :::
 

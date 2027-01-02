@@ -1,5 +1,4 @@
 {
- "Classificazione: il voto dei vicini": "Classification: the vote of the neighbours",
  "quanti vicini votano": "how many neighbours vote",
  "prima classe": "first class",
  "seconda classe": "second class",
@@ -13,5 +12,6 @@
  "Con {0} vicini il confine diventa più liscio. Tocca il piano per vedere chi vota.": "With {0} neighbours the border becomes smoother. Tap the plane to see who votes.",
  "!votante": null,
  "{0} a {1}": "{0} to {1}",
- "!nessuno": "none"
+ "!nessuno": "none",
+ "Vicini più prossimi: regioni di decisione": "Nearest neighbours: decision regions"
 }

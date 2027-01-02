@@ -1,4 +1,4 @@
-/** Laboratorio «Limiti» (3.11.0): la tabella con la sua diagonale, tessere da accostare, programmi con il tempo contato, file
+/** Laboratorio «Limiti del calcolo» (3.11.0): la tabella con la sua diagonale, tessere da accostare, programmi con il tempo contato, file
  * di caselle che cambiano insieme. */
 import * as attesa from './limiti/attesa.js';
 import * as cellule from './limiti/cellule.js';

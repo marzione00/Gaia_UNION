@@ -47,13 +47,13 @@ Go forward one step at a time and watch the two counters: the endings seen grow,
 
 The **memory** used by a machine is the number of cells in which it writes. The input can be read again as often as we like, and its cells stay out of the count.
 
-::: definizione PSPACE and L
+::: definizione Classes PSPACE and L
 **PSPACE** gathers the problems decided with a memory limited by a polynomial in $n$, with no limit on time. **L** gathers those for which $c\log n$ cells are enough.
 :::
 
 With $c\log n$ cells we keep a fixed number of **positions** in the input: a few bookmarks, and nothing else.
 
-::: legge Time and space
+::: legge Relations between time and space
 In $t$ steps at most $t$ cells are written. With $s\ge\log n$ cells, a computation that halts lasts at most $2^{cs}$ steps. Hence
 
 $$L\subseteq P\subseteq NP\subseteq PSPACE\subseteq EXP.$$
@@ -73,7 +73,7 @@ $$\text{situations}=\parte{q}{|Q|}\cdot\parte{p}{s}\cdot\parte{c}{2^{s}}$$
 A formula such as $\exists x\,\forall y\,\exists z\;\varphi(x,y,z)$, with no free variables, is true or false. The **TQBF** problem asks which of the two cases holds.
 :::
 
-::: legge The complete game
+::: legge Completeness of TQBF
 TQBF is **PSPACE-complete**: it is in PSPACE, and every problem of PSPACE reduces to it in polynomial time.
 :::
 

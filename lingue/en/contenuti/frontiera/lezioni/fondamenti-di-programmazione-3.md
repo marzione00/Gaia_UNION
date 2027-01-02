@@ -68,7 +68,7 @@ Assigning to a name **moves its arrow**; modifying an object changes what lies a
 
 A function is **pure** if the result depends only on the arguments and if it leaves everything outside as it was. A pure function is tested with a table of questions and answers, without preparing anything.
 
-::: legge Replacing a piece
+::: legge Substitutability of functions
 If two functions respect the same contract, one can take the place of the other in every program that relies only on the contract, and the program stays correct.
 :::
 

@@ -65,7 +65,7 @@ $$\parte{g}{\Bigl\lfloor\frac{k-1}2\Bigr\rfloor}\;\longleftarrow\;\parte{k}{k}\;
 
 L'albero ha $\lfloor\log_2n\rfloor+1$ piani, sempre: la forma è fissata da $n$. Aggiungere vuol dire mettere in fondo e far salire; togliere il minimo, mettere l'ultimo in cima e far scendere. Entrambe costano al più circa $\log_2n$ scambi.
 
-::: definizione Insiemi che si uniscono
+::: definizione Struttura unisci e trova
 Una struttura **unisci e trova** tiene una divisione di $n$ oggetti in gruppi. `trova(x)` dice il rappresentante del gruppo di $x$; `unisci(x, y)` fonde due gruppi. Ogni gruppo è un albero in cui ciascuno indica il proprio genitore e la radice è il rappresentante.
 :::
 
@@ -77,7 +77,7 @@ Due accorgimenti lo tengono basso. La radice del gruppo **più piccolo** si appe
 Nel primo caso i legami arrivano in fila: quanto è lunga la strada da $A$ alla radice? Negli altri due, quando si uniscono due gruppi di quattro, quanto diventa alto l'albero? L'ultimo legame, fra $H$ e $D$, è inutile: che cosa cambia lo stesso nel terzo caso?
 :::
 
-::: legge Gli alberi dei gruppi sono bassi
+::: legge Altezza degli alberi dei gruppi
 Appendendo sempre il gruppo più piccolo sotto il più grande, un nodo dista dalla radice al più $\log_2n$.
 :::
 

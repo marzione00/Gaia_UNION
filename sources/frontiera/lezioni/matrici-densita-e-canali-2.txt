@@ -79,7 +79,7 @@ $$\rho_A=\begin{pmatrix}\parte{u}{a^2+b^2}&\parte{m}{ac+bd}\\\parte{m}{ac+bd}&\p
 :::
 (Le ampiezze della figura sono reali; con quelle complesse la seconda riga va coniugata.)
 @ (The amplitudes in the figure are real; with complex ones the second row must be conjugated.)
-::: legge Chi è lontano non si fa sentire ¦ Whoever is far away goes unheard
+::: legge Assenza di segnali a distanza ¦ Absence of signals at a distance
 Le probabilità di Ada dipendono soltanto da $\rho_A$. Qualunque porta o misura Bruno applichi al proprio qubit, finché non comunica il risultato $\rho_A$ resta uguale.
 @ Ada's probabilities depend only on $\rho_A$. Whatever gate or measurement Bruno applies to his own qubit, as long as he does not communicate the result $\rho_A$ stays the same.
 :::
@@ -87,7 +87,7 @@ L'intreccio quindi **non trasporta messaggi**. Il legame si vede soltanto confro
 @ Entanglement therefore **does not carry messages**. The bond is seen only by comparing the two lists of answers, and the comparison travels by ordinary means.
 **Quanto manca ad Ada.** Per una coppia in uno stato puro la lunghezza $\ell$ del punto di Ada e il [legame](unit:sistemi-composti-ed-entanglement-2) $C$ soddisfano $\ell^2+C^2=1$. Gli autovalori di $\rho_A$ sono i pesi $\tfrac{1\pm\ell}2$ della forma di Schmidt, e quelli di $\rho_B$ sono gli stessi.
 @ **How much Ada is missing.** For a pair in a pure state the length $\ell$ of Ada's point and the [bond](unit:sistemi-composti-ed-entanglement-2) $C$ satisfy $\ell^2+C^2=1$. The eigenvalues of $\rho_A$ are the weights $\tfrac{1\pm\ell}2$ of the Schmidt form, and those of $\rho_B$ are the same.
-::: legge Ignoranza alla pari ¦ Equal ignorance
+::: legge Uguaglianza delle entropie ¦ Equality of the entropies
 Se la coppia è in uno stato puro, le due metà hanno la stessa entropia: $S(\rho_A)=S(\rho_B)$. È un bit per una coppia di Bell, zero per un prodotto.
 @ If the pair is in a pure state, the two halves have the same entropy: $S(\rho_A)=S(\rho_B)$. It is one bit for a Bell pair, zero for a product.
 :::
@@ -95,7 +95,7 @@ Con le monete ordinarie accade il contrario: chi sa tutto della coppia sa tutto 
 @ With ordinary coins the opposite happens: whoever knows everything about the pair knows everything about each coin. Here the parts can be **more** unknown than the whole.
 **Il cammino inverso.** Ogni matrice densità si può leggere come metà di uno stato puro più grande. Se $\rho=\sum_kp_k\ket{e_k}\bra{e_k}$, basta la coppia $\sum_k\sqrt{p_k}\,\ket{e_k}\ket{k}$. Si dice che la si è **purificata**. Una sorgente difettosa e una metà di coppia sono, per chi le riceve, la stessa cosa: spesso il difetto è proprio questo, un legame con qualcosa che nessuno sta guardando.
 @ **The reverse path.** Every density matrix can be read as half of a larger pure state. If $\rho=\sum_kp_k\ket{e_k}\bra{e_k}$, the pair $\sum_k\sqrt{p_k}\,\ket{e_k}\ket{k}$ is enough. We say it has been **purified**. A faulty source and half of a pair are, for whoever receives them, the same thing: often the defect is precisely this, a bond with something nobody is looking at.
-::: metodo Trovare lo stato di una parte ¦ Finding the state of a part
+::: metodo Calcolo dello stato ridotto ¦ Calculation of the reduced state
 1. Metti le ampiezze in una tabella, con la parte che interessa sulle righe.
 @ Put the amplitudes in a table, with the part of interest on the rows.
 2. Moltiplica ogni riga per ogni riga, coniugando la seconda: sono gli elementi di $\rho$.

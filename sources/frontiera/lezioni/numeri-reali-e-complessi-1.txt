@@ -71,9 +71,9 @@ Gli insiemi di numeri si allargano ogni volta che un'operazione resta senza risp
 Un numero è **razionale** se è il quoziente di due interi. In cifre decimali la sua scrittura termina oppure si ripete da un certo punto in poi. Un numero reale privo di questa proprietà è **irrazionale**.
 @ A number is **rational** if it is the quotient of two integers. In decimal digits its expansion ends or repeats from some point on. A real number without this property is **irrational**.
 :::
-::: legge Completezza, con gli intervalli ¦ Completeness, with intervals
-Si prendano intervalli chiusi, ciascuno contenuto nel precedente, con lunghezze che si riducono verso zero. Esiste un numero reale, e uno solo, che appartiene a tutti.
-@ Take closed intervals, each contained in the previous one, with lengths that shrink towards zero. There is one real number, and only one, that belongs to all of them.
+::: legge Proprietà degli intervalli incapsulati ¦ Nested interval property
+Si prendano intervalli chiusi, ciascuno contenuto nel precedente, con lunghezze che si riducono verso zero. Esiste un numero reale, e uno solo, che appartiene a tutti. È la **proprietà degli intervalli incapsulati**.
+@ Take closed intervals, each contained in the previous one, with lengths that shrink towards zero. There is one real number, and only one, that belongs to all of them. This is the **nested interval property**.
 :::
 ::: lettura Scrivere un numero è stringere ¦ Writing a number is tightening
 {{fig:incastrati}}

@@ -89,7 +89,7 @@ Il taglio alle prime $k$ è rigido: tiene cinque parole anche quando ne basta un
 @ It is the usual scissors between remembering and predicting. Counting a context a thousand words long is impossible: we would need to have already seen it identical.
 **Come nasce un assistente.** Il primo addestramento, sul pezzo seguente di testi enormi, dà un modello che **continua**: davanti a una domanda può rispondere con altre domande, come in un questionario. Poi lo si addestra su esempi di dialoghi scritti da persone. Infine si confrontano coppie di risposte, e si spinge verso quelle preferite: la terza fase usa l'apprendimento per rinforzo.
 @ **How an assistant is born.** The first training, on the next token of enormous texts, gives a model that **continues**: in front of a question it may answer with more questions, as in a questionnaire. Then it is trained on examples of dialogues written by people. Finally pairs of answers are compared, and it is pushed towards the preferred ones: the third phase uses reinforcement learning.
-::: legge Probabile e vero ¦ Probable and true
+::: legge Plausibilità e verità ¦ Plausibility and truth
 Un modello addestrato a prevedere il pezzo seguente impara ciò che **suona** plausibile. Dove i testi concordano, plausibile e vero coincidono spesso. Su un dettaglio raro, una data o una citazione, il modello può comporre una risposta ben formata e falsa, con lo stesso tono di una vera.
 @ A model trained to predict the next token learns what **sounds** plausible. Where the texts agree, plausible and true often coincide. On a rare detail, a date or a quotation, the model may compose a well-formed and false answer, in the same tone as a true one.
 :::

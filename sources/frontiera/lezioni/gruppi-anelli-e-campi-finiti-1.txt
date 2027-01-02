@@ -60,7 +60,7 @@ Un **gruppo** è un insieme $G$ con un'operazione $\cdot$ che a due elementi ne 
 :::
 Nella definizione manca di proposito la richiesta $ab=ba$. Quando vale per ogni coppia il gruppo si dice **commutativo**, o abeliano. Le ore dell'orologio con la somma formano un gruppo commutativo; le simmetrie del quadrato, come si è visto, no.
 @ The definition deliberately omits the requirement $ab=ba$. When it holds for every pair the group is called **commutative**, or abelian. The hours of the clock with addition form a commutative group; the symmetries of the square, as we have seen, do not.
-::: legge Le simmetrie di un poligono regolare ¦ The symmetries of a regular polygon
+::: legge Gruppo delle simmetrie di un poligono regolare ¦ Symmetry group of a regular polygon
 Il poligono regolare di $n$ lati ha $2n$ simmetrie: $1,r,\dots,r^{n-1}$ e $s,sr,\dots,sr^{n-1}$. Le regole di calcolo sono $r^n=1$, $s^2=1$ e $rs=sr^{-1}$. Il gruppo si chiama **diedrale** e si indica con $D_n$.
 @ The regular polygon with $n$ sides has $2n$ symmetries: $1,r,\dots,r^{n-1}$ and $s,sr,\dots,sr^{n-1}$. The rules of calculation are $r^n=1$, $s^2=1$ and $rs=sr^{-1}$. The group is called **dihedral** and denoted $D_n$.
 :::

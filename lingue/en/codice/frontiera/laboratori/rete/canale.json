@@ -1,5 +1,4 @@
 {
- "Dividere un canale senza accordarsi": "Sharing a channel without an agreement",
  "partenza della seconda": "start of the second",
  "partenza della prima": "start of the first",
  "capienza del canale": "channel capacity",
@@ -11,5 +10,6 @@
  "Le due finestre sono ormai uguali: a ogni dimezzamento la differenza si dimezza, e l’aumento la lascia com’è.": "The two windows are equal by now: every halving halves the difference, and the increase leaves it as it is.",
  "La differenza si accorcia a ogni perdita. Aspetta ancora qualche giro, o allarga la partenza.": "The difference shrinks at every loss. Wait a few more rounds, or widen the start.",
  "!perdite": "losses",
- "{0} contro {1}": "{0} against {1}"
+ "{0} contro {1}": "{0} against {1}",
+ "Controllo della congestione: equità fra due trasmissioni": "Congestion control: fairness between two transmissions"
 }

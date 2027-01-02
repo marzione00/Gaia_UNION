@@ -70,8 +70,8 @@ $$\parte{a}{r_1(x)}\;\;\parte{b}{r_2(x)}\;\;\parte{a}{w_1(x)}\;\;\parte{b}{w_2(x
 [x] $T_1\to T_2\to T_1$ : $r_2$ comes before $w_1$, hence $T_2$ before $T_1$; $r_1$ before $w_2$, hence $T_1$ before $T_2$: a closed loop
 :::
 
-::: legge When an interleaving is lawful
-Draw a node per transaction and an arrow $T_i\to T_j$ when an action of $T_i$ precedes an action of $T_j$ with which it is in conflict. The interleaving is equivalent to an execution in a row, exchanging actions without conflict, **if and only if** the graph has no cycles. The order in a row is an ordering of the graph.
+::: legge Conflict serialisability
+Draw a node per transaction and an arrow $T_i\to T_j$ when an action of $T_i$ precedes an action of $T_j$ with which it is in conflict. The interleaving is equivalent to an execution in a row, exchanging actions without conflict, **if and only if** the graph has no cycles. The order in a row is an ordering of the graph. An interleaving with this property is called **conflict serialisable**.
 :::
 
 **How it is obtained.** A classic method uses locks. To read a datum a shared lock is asked for, to write it an exclusive one. The **two-phase** rule says: after giving back a lock no others are asked for. This is enough to exclude cycles. It can happen however that two transactions wait for each other: the system notices and rolls one back, which tries again. Another method, very widespread, keeps several **versions** of every row: whoever reads sees a photograph taken at the beginning, and whoever writes can go on.

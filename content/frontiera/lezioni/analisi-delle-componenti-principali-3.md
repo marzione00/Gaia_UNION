@@ -53,7 +53,7 @@ Con la scala comune le prime due componenti tengono il $55\%$ della varianza, e 
 
 Quando conviene? Se le unità sono diverse, quasi sempre. Se sono le stesse e le differenze di varianza hanno un significato, è meglio lasciarle.
 
-::: definizione Tre regole per fermarsi
+::: definizione Criteri di arresto
 Con autovalori $\lambda_1\ge\lambda_2\ge\dots$ si tengono
 
 1. abbastanza componenti da arrivare a una quota fissata, per esempio l'$80\%$;
@@ -84,7 +84,7 @@ $$\parte{l}{\lambda_k}>\parte{c}{\lambda_k^{\text{caso}}}$$
 
 Le ultime due regole dicono tre. La prima, con l'$80\%$, ne vuole cinque. Quale seguire dipende dallo scopo. Per un disegno bastano due; per dire quante cose diverse raccontano i dati si usa la terza; per preparare un altro modello si sceglie con la validazione incrociata, come ogni manopola.
 
-::: legge Leggere un asse
+::: legge Interpretazione di una componente
 Sulla scala comune la correlazione fra la misura $j$ e la componente $k$ è $\sqrt{\lambda_k}\,u_{jk}$. Il suo quadrato è la quota della varianza di quella misura raccontata da quella componente.
 :::
 

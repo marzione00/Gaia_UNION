@@ -4,7 +4,7 @@ import { FILTRI, finestra, resta, scorri } from '../../neurali.js';
 import { casella, scelta, sv } from '../comune.js';
 import { foglio, IMMAGINI } from './foglio.js';
 
-export const titolo = 'Filtri: una finestra che scorre';
+export const titolo = 'Convoluzione di un’immagine con un filtro';
 export const predefiniti = { immagine: 'quadrato', filtro: 'verticali', bordo: 0, passo: 1, posto: null };
 const NOMI = {
     verticali: 'bordi verticali',

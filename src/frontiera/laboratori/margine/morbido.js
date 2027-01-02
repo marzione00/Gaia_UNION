@@ -6,7 +6,7 @@ import { scelta } from '../comune.js';
 import { nomiAssi, percento } from '../punti.js';
 import { dipingi, legenda, nuvola, pianoDi, RACCOLTE } from '../zone.js';
 
-export const titolo = 'Margine: quanti errori ammettere';
+export const titolo = 'Margine morbido: costo degli errori';
 export const predefiniti = { dati: 'petali', kernel: 'lineare', C: 1, gamma: 1 };
 const NOMI = [
     ['lineare', 'confine dritto'],

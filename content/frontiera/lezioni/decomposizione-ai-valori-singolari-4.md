@@ -59,7 +59,7 @@ I valori sono circa $5{,}05$ e $0{,}05$, con rapporto $102$. Le due rette del si
 Il **numero di condizionamento** di una matrice invertibile è $\kappa(A)=\dfrac{\sigma_1}{\sigma_n}=\lVert A\rVert\,\lVert A^{-1}\rVert$. Vale sempre $\kappa\ge 1$, con uguaglianza per i multipli delle matrici ortogonali.
 :::
 
-::: legge Quanto cresce l'errore relativo
+::: legge Amplificazione dell'errore relativo
 Se $A\vect{x}=\vect{b}$ e $A(\vect{x}+\vect{\delta})=\vect{b}+\vect{\beta}$, allora $\dfrac{\lVert\vect{\delta}\rVert}{\lVert\vect{x}\rVert}\le\kappa(A)\,\dfrac{\lVert\vect{\beta}\rVert}{\lVert\vect{b}\rVert}$.
 :::
 

@@ -71,7 +71,7 @@ $$\parte{u}{0\mapsto4,\;1\mapsto1}\qquad\parte{d}{0\mapsto0,\;1\mapsto5}\qquad\p
 
 A table of tables is used. The $36$ bits are divided into four groups of $9$. The first chooses a row of the topmost table, which says where the table of the second level is, and so on. Tables of which no row is needed are not built at all. Every table has $512$ rows of $8$ bytes: exactly one page.
 
-::: legge The cost and its remedy
+::: legge Cost of address translation
 With four levels every access would require four more for the translation. The processor keeps the recent translations in a small dedicated cache, the **TLB**. If it covers a share $h$ of the accesses, the mean time is $t_m+(1-h)\cdot4\,t_m$, where $t_m$ is the time of one memory access.
 :::
 

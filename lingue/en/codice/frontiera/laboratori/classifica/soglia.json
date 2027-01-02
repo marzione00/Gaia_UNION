@@ -1,5 +1,4 @@
 {
- "Classificazione: dove mettere la soglia": "Classification: where to put the threshold",
  "un caso mancato costa come": "a missed case costs as much as",
  "1 falso allarme": "1 false alarm",
  "{0} falsi allarmi": "{0} false alarms",
@@ -19,5 +18,6 @@
  "!sani": "healthy",
  "!precisione": "precision",
  "!richiamo": "recall",
- "!dichiarati": "declared"
+ "!dichiarati": "declared",
+ "Scelta della soglia: curva ROC": "Choice of the threshold: ROC curve"
 }

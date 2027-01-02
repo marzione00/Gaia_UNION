@@ -4,7 +4,7 @@ import { misura } from '../../neurali.js';
 import { casella, el, sv } from '../comune.js';
 import { tabellina } from '../punti.js';
 
-export const titolo = 'Filtri: i conti di una pila di strati';
+export const titolo = 'Dimensioni, pesi e zona vista degli strati';
 export const predefiniti = { lato: 32, canali: 3, strati: 3, k: 3, quanti: 16, riduci: false };
 const intero = n => numero(n, 0);
 

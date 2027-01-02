@@ -71,7 +71,7 @@ $$\parte{a}{a_t(j)}\ \propto\ \parte{m}{P(x_t\mid z_t=j)}\ \parte{p}{\sum_ia_{t-
 
 **Vedere e fare.** Osservare $X=x$ significa scegliere, fra tutti i casi, quelli in cui è successo. Imporre $X=x$ significa cambiare il meccanismo che decide $X$: si scrive $\operatorname{do}(X=x)$.
 
-::: legge Tagliare le frecce
+::: legge Effetto di un intervento
 Se le frecce sono causali, l'effetto di $\operatorname{do}(X=x)$ si calcola togliendo le frecce che **entrano** in $X$, fissando $X=x$, e lasciando uguali tutte le altre tabelle.
 :::
 

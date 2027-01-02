@@ -73,7 +73,7 @@ $$\parte{a}{L_{\text{mare}}}\cap\parte{b}{L_{\text{vento}}}=\parte{x}{\{5,12,19\
 
 **A salti.** Dalla posizione raggiunta si prova $1$, $2$, $4$, $8$ posti più avanti, finché si supera il numero cercato; poi si dimezza nell'ultimo tratto. Per avanzare di $g$ posti bastano circa $2\log_2g$ confronti: poco se il prossimo è vicino, poco anche se è lontano.
 
-::: definizione Quanto pesa una parola
+::: definizione Peso di una parola e punteggio
 Il **peso** di una parola è $p_w=\log_2\tfrac N{n_w}$. Il **punteggio** di un documento per una domanda è la somma dei pesi delle parole della domanda che contiene, corretta da altri segnali.
 :::
 

@@ -8,7 +8,7 @@ import { quadretti } from '../classifica/cifre.js';
 import { Piano } from '../piano.js';
 import { altezze, assi, pallino, percento } from '../punti.js';
 
-export const titolo = 'Componenti principali: rifare una cifra';
+export const titolo = 'Ricostruzione di una cifra da poche componenti';
 export const predefiniti = { quale: 0, tenute: 5, massimo: 40 };
 
 let pronto = null;

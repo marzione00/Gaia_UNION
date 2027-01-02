@@ -75,7 +75,7 @@ $$\parte{a}{A}<\parte{x}{x}<\parte{b}{B}<\parte{y}{y}<\parte{c}{C}$$
 :::
 Se il ramo troppo lungo è quello di mezzo, $B$, una rotazione sola lo lascia com'era. Prima si ruota dentro il figlio, poi sul nodo: due rotazioni. Dopo un inserimento basta correggere un solo punto, il più basso squilibrato.
 @ If the branch that is too long is the middle one, $B$, a single rotation leaves it as it was. First we rotate inside the child, then at the node: two rotations. After an insertion it is enough to correct a single point, the lowest one out of balance.
-::: legge Un albero AVL è basso ¦ An AVL tree is low
+::: legge Altezza di un albero AVL ¦ Height of an AVL tree
 Un albero AVL con $n$ chiavi ha altezza
 @ An AVL tree with $n$ keys has height
 $$h<1{,}4405\,\log_2(n+2).$$

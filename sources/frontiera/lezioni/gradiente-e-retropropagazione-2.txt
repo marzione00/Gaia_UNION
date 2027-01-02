@@ -71,7 +71,7 @@ Il segno $\odot$ è il prodotto elemento per elemento. Si legge così: l'errore 
 @ The sign $\odot$ is the element-by-element product. It reads like this: the error crosses the same weights as on the way out, in the opposite direction, and every neuron multiplies it by its slope. The derivative of a weight is the error of whoever uses it times the value that went through it.
 **L'ultimo strato.** Con la logistica e la sorpresa come perdita, oppure con la softmax, si ha $\delta^{(L)}=p-y$, probabilità dichiarata meno risposta vera: le pendenze dell'attivazione si semplificano.
 @ **The last layer.** With the logistic and the surprise as the loss, or with softmax, we have $\delta^{(L)}=p-y$, declared probability minus true answer: the slopes of the activation cancel out.
-::: legge Quanto costa ¦ What it costs
+::: legge Costo della retropropagazione ¦ Cost of backpropagation
 Per un conto fatto di somme, prodotti e funzioni di una variabile, calcolare **tutte** le derivate dell'unico risultato costa al massimo un piccolo multiplo del conto stesso, qualunque sia il numero degli ingressi.
 @ For a computation made of sums, products and functions of one variable, calculating **all** the derivatives of the single result costs at most a small multiple of the computation itself, whatever the number of inputs.
 :::

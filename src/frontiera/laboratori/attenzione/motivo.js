@@ -6,7 +6,7 @@ import { mescola } from '../../statistica/estrai.js';
 import { pulsante, scelta, sv } from '../comune.js';
 import { percento } from '../punti.js';
 
-export const titolo = 'Attenzione: una rete che riconosce un motivo';
+export const titolo = 'Attenzione su due strati: riconoscimento di un motivo';
 export const predefiniti = { lungo: 7, seme: 1, posto: 10, strato: 2 };
 const QUANTI = 20;
 /** Un motivo di simboli tutti diversi, ripetuto fino a riempire venti posti. */

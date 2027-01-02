@@ -1,5 +1,4 @@
 {
- "Cammini che si sommano, cammini che si annullano": "Paths that add up, paths that cancel",
  "Mosse fatte": "Moves made",
  "Sistema": "System",
  "una moneta": "a coin",
@@ -17,5 +16,6 @@
  "piu": null,
  "nulla": null,
  "Lancia": "Flip",
- "Gira": "Turn"
+ "Gira": "Turn",
+ "Somma sui cammini: probabilità e ampiezze": "Sum over paths: probabilities and amplitudes"
 }

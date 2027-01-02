@@ -51,7 +51,7 @@ The first byte announces how many follow: $110$ for two, $1110$ for three, $1111
 
 **Texts.** The list is called **Unicode**, and the number of a character is its **code point**, written in hexadecimal after `U+`. "A" is `U+0041`, "è" is `U+00E8`, the cup `U+2615`.
 
-::: definizione The UTF-8 encoding
+::: definizione UTF-8 encoding
 The code point is written in base two and its digits fill the places $x$, from the right, in the first form that is long enough.
 
 | Numbers | Bytes | Useful digits |
@@ -79,7 +79,7 @@ $$232=\parte{a}{00011}\,\parte{b}{101000}_2\;\to\;\parte{g}{110}\,\parte{a}{0001
 
 **Images and sounds.** A photograph is a grid of $m\times n$ points, the **pixels**. Usually each has three bytes, one for red, one for green and one for blue, from $0$ to $255$. A sound is measured $f$ times per second, the **sampling rate**, and every measurement is rounded to $b$ bits.
 
-::: legge How much they take without compression
+::: legge Size of uncompressed data
 $$\text{image}=m\cdot n\cdot3\ \text{bytes}\qquad\text{sound}=\frac{f\cdot b\cdot\text{channels}\cdot\text{seconds}}8\ \text{bytes}$$
 :::
 

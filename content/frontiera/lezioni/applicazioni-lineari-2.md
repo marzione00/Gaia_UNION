@@ -77,7 +77,7 @@ Una funzione è **iniettiva** quando elementi diversi hanno immagini diverse, **
 | suriettiva | $\dim\operatorname{Im}T=\dim W$ | almeno una soluzione per ogni $\vect{b}$ |
 | biunivoca | entrambe, quindi $\dim V=\dim W$ | esattamente una soluzione per ogni $\vect{b}$ |
 
-::: legge Quando partenza e arrivo hanno la stessa dimensione
+::: legge Iniettività e suriettività a pari dimensione
 Se $\dim V=\dim W$ è finita, un'applicazione lineare è iniettiva esattamente quando è suriettiva.
 :::
 

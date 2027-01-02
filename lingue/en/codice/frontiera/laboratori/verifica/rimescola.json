@@ -1,5 +1,4 @@
 {
- "Verifica: rimescolare le etichette": "Testing: shuffling the labels",
  "differenza osservata": "observed difference",
  "divisioni possibili": "possible divisions",
  "troppe: se ne estraggono cinquemila": "too many: five thousand are drawn",
@@ -20,5 +19,6 @@
  "uno": null,
  "due": null,
  "!trattati": "treated",
- "!controllo": "control"
+ "!controllo": "control",
+ "Test di permutazione: differenza fra due gruppi": "Permutation test: difference between two groups"
 }

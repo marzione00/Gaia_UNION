@@ -51,7 +51,7 @@ Con quattro quadri: la più vecchia $10$, la meno usata di recente $8$, chi vede
 
 Quando un processo tocca una pagina assente il sistema: cerca un quadro libero; se manca, sceglie una pagina da far uscire e, se è stata modificata, la scrive sul disco; carica la pagina richiesta; aggiorna le tabelle; fa ripetere l'istruzione che si era fermata. Nel frattempo il processore lavora per altri.
 
-::: definizione Quattro regole di uscita
+::: definizione Regole di sostituzione
 - **La più vecchia** (FIFO): esce chi è entrato da più tempo.
 - **La meno usata di recente** (LRU): esce chi è stato richiesto più indietro nel tempo.
 - **A orologio**: una lancetta gira sui quadri; a chi ha il segno «usata da poco» lo cancella e passa oltre; manda via il primo che ne è privo.
@@ -71,7 +71,7 @@ $$\parte{l}{\text{lancetta}}:\;\parte{p}{3}\to\parte{p}{7}\to\parte{x}{1}\qquad\
 [p] $3,7,9,4,6$ : se al giro seguente la $3$ è ancora senza segno, toccherà a lei
 :::
 
-::: legge Quanto pesa una mancata
+::: legge Tempo effettivo di accesso
 Se la memoria risponde in $t$, una pagina dal disco costa $D$ e una frazione $p$ degli accessi manca, il tempo medio è $t+p\,D$. Con $t=100$ ns e $D=100\,000$ ns, per restare entro il $10\%$ serve $p\le10^{-4}$: una mancata ogni diecimila accessi.
 :::
 

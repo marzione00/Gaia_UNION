@@ -64,13 +64,13 @@ They are read "not", "and", "or", "either one or the other", "if… then", "if a
 A formula true in every row is a **tautology**, one false in every row is a **contradiction**. Two formulas with the same column are **equivalent**, written $\varphi\equiv\psi$: in any sentence one can take the place of the other.
 :::
 
-::: legge The equivalences we need
+::: legge Standard equivalences
 $\lnot(p\land q)\equiv\lnot p\lor\lnot q$ and $\lnot(p\lor q)\equiv\lnot p\land\lnot q$ (De Morgan's laws). $p\to q\equiv\lnot p\lor q$ and $\lnot(p\to q)\equiv p\land\lnot q$. $p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$, and the same with $\land$ and $\lor$ swapped.
 :::
 
 A sentence like "$x$ is even" becomes true or false once we say who $x$ is. It is called a **predicate**, and written $P(x)$. The quantifier $\forall x\,P(x)$ asserts $P$ of every element, $\exists x\,P(x)$ of at least one.
 
-::: legge Negating a quantifier
+::: legge Negation of quantifiers
 $\lnot\,\forall x\,P(x)\equiv\exists x\,\lnot P(x)$ and $\lnot\,\exists x\,P(x)\equiv\forall x\,\lnot P(x)$. With several quantifiers the negation passes through them one at a time, swapping them.
 :::
 

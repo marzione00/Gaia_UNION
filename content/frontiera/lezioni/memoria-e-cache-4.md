@@ -49,7 +49,7 @@ Dimezzando si salta lontano, e un blocco nuovo serve a ogni passo; soltanto gli 
 
 ## Il formalismo {#formalismo}
 
-::: definizione Il modello a due piani
+::: definizione Modello di memoria a due livelli
 Una memoria interna contiene $M$ elementi, una esterna quanti se ne vuole. I dati passano dall'una all'altra a blocchi di $B$ elementi. Il **costo** di un algoritmo è il numero di blocchi trasferiti; i calcoli in memoria interna sono gratuiti.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Strade: una freccia per ogni strada": "Paths: one arrow for each path",
  "numero di strade": "number of paths",
  "fase fra una strada e la seguente": "phase between one path and the next",
  "probabilità, sommando le frecce": "probability, adding the arrows",
@@ -16,5 +15,6 @@
  "Le frecce tornano al punto di partenza: qui non arriva nulla, anche se le strade sono tutte aperte.": "The arrows come back to the starting point: nothing arrives here, even with all the paths open.",
  "Le strade si rinforzano: insieme valgono più della somma di ciascuna.": "The paths reinforce each other: together they are worth more than the sum of each.",
  "Le strade si ostacolano: insieme valgono meno della somma di ciascuna.": "The paths hinder each other: together they are worth less than the sum of each.",
- "tacca destra": null
+ "tacca destra": null,
+ "Somma delle ampiezze lungo più cammini": "Sum of the amplitudes over several paths"
 }

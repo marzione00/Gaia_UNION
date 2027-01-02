@@ -48,7 +48,7 @@ In the third program every line runs eight times or little more, and the count l
 
 ## The formalism {#formalismo}
 
-::: metodo The doubling experiment
+::: metodo Doubling experiment
 1. We prepare a generator of data of size $n$, of the kind the program will really meet.
 2. We measure for $n,2n,4n,\dots$, several times each, and keep the **minimum**: noise can only lengthen.
 3. We calculate $\log_2\tfrac{T(2n)}{T(n)}$ and see where it settles.
@@ -73,10 +73,12 @@ With many measurements we look for the line that follows them best, that is we m
 With logarithmic axes the curve of $n\log n$ looks like a straight line. How does it differ from that of $n$? Up to which $n$ can one go, with each, within the steps indicated?
 :::
 
-::: legge How much can be gained
+::: legge Amdahl's law
 If a part of the program takes the fraction $q$ of the time and is made $s$ times faster, the whole program speeds up by
 
 $$\frac1{(1-q)+\tfrac qs}\;<\;\frac1{1-q}.$$
+
+This is **Amdahl's law**, stated by Gene Amdahl in $1967$.
 :::
 
 With $q=0.1$ not even an infinite speed gains more than $11\%$. With $q=0.7$ we can get to $3.3$ times. First we measure $q$, then decide whether it is worth it. An instrument that measures the time of every function is called a **profiler**, and almost every language has one.

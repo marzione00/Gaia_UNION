@@ -81,7 +81,7 @@ L'**albero di derivazione** ha la variabile iniziale in cima; sotto ogni variabi
 | palindromi di $a$ e $b$ | $S\to aSa\mid bSb\mid a\mid b\mid\varepsilon$ |
 | parole che finiscono con $01$ | $S\to0S\mid1S\mid01$ |
 
-::: legge Più dei linguaggi regolari
+::: legge Relazione con i linguaggi regolari
 Ogni linguaggio regolare ha una grammatica libera dal contesto. Il contrario è falso: $\{a^nb^n\}$ ha una grammatica e nessun automa finito.
 :::
 
@@ -95,7 +95,7 @@ Verso il quarto secolo avanti Cristo, in India, Pāṇini descrisse il sanscrito
 
 Una fila di parentesi è **in pari** se le aperte sono tante quante le chiuse, e in ogni inizio della fila le aperte sono almeno quante le chiuse.
 
-::: legge La grammatica dice il vero, tutto il vero
+::: legge Correttezza della grammatica delle parentesi
 Le parole generate da $S\to(S)S\mid\varepsilon$ sono esattamente le file in pari.
 :::
 

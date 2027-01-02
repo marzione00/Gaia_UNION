@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 
-export const titolo = 'Buste dentro buste';
+export const titolo = 'Incapsulamento: intestazioni dei quattro strati';
 export const predefiniti = { byte: 1000, massimo: 1500, passo: 3 };
 const NOMI = ['messaggio', 'segmento', 'pacchetto', 'trama'],
     SCRITTE = ['porte, numero di sequenza', 'indirizzi da capo a capo', 'indirizzi di questo tratto'];

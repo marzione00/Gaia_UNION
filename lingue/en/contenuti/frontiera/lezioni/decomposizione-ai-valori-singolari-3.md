@@ -72,7 +72,7 @@ $$A^+\parte{b}{\vect{b}}=\sum_{i=1}^{r}\frac{\parte{p}{\vect{u}_i\cdot\vect{b}}}
 [v] $\vect{v}_i$ : the starting arrow that produced that axis
 :::
 
-::: legge What the pseudoinverse solves
+::: legge Minimum-norm solution
 Among all the vectors that minimise $\lVert A\vect{x}-\vect{b}\rVert$, $\vect{x}^+=A^+\vect{b}$ is the one of minimum length, and it is unique.
 :::
 

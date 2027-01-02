@@ -103,7 +103,7 @@ La lettura per colonne ha un vantaggio quando le equazioni sono molte. Un sistem
 @ The reading by columns has an advantage when there are many equations. A system of one hundred equations in two unknowns is hard to picture as one hundred lines. By columns a single question remains: does the vector $\vect{b}$, which has one hundred numbers, lie in the plane formed by the combinations of two vectors? As a rule the answer is negative, and the station on [projections](unit:ortogonalita-e-minimi-quadrati-1) shows how to look for the nearest point instead.
 
 # dimostrazione
-::: legge Zero, una o infinite ¦ Zero, one or infinitely many
+::: legge Numero delle soluzioni ¦ Number of solutions
 Un sistema lineare che ha due soluzioni diverse ne ha infinite.
 @ A linear system with two different solutions has infinitely many.
 :::
@@ -112,7 +112,7 @@ Un sistema lineare che ha due soluzioni diverse ne ha infinite.
 $$A\vect{x}_t=A\vect{p}+t(A\vect{q}-A\vect{p})=\vect{b}+t(\vect{b}-\vect{b})=\vect{b}.$$
 Ogni $\vect{x}_t$ è una soluzione. Poiché $\vect{q}-\vect{p}\neq\vect{0}$, valori diversi di $t$ danno punti diversi, e le soluzioni sono infinite. $\square$
 @ Every $\vect{x}_t$ is a solution. Since $\vect{q}-\vect{p}\neq\vect{0}$, different values of $t$ give different points, and the solutions are infinitely many. $\square$
-::: legge Le combinazioni conservano le soluzioni ¦ Combinations preserve solutions
+::: legge Invarianza delle soluzioni per combinazione ¦ Invariance of the solutions under combinations
 Sostituendo in un sistema l'equazione $E_i$ con $E_i+kE_j$, dove $j\neq i$ e $k$ è un numero qualsiasi, le soluzioni restano le stesse.
 @ If in a system the equation $E_i$ is replaced by $E_i+kE_j$, with $j\neq i$ and $k$ any number, the solutions stay the same.
 :::

@@ -71,7 +71,7 @@ Let $Z$ be the set of known nodes. A path between $X$ and $Y$, followed without 
 - every collision has its middle node, or a descendant of it, **inside** $Z$.
 :::
 
-::: legge Separated on the map, independent in fact
+::: legge Separation and independence
 If all the paths between $X$ and $Y$ are closed by $Z$, then $X$ and $Y$ are independent given $Z$, whatever the numbers in the tables.
 :::
 

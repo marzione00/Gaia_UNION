@@ -1,5 +1,4 @@
 {
- "Dati: il centro e la dispersione": "Data: centre and spread",
  "dato più grande": "largest datum",
  "quanti dati": "number of data",
  "deviazione standard": "standard deviation",
@@ -14,5 +13,6 @@
  "forte": null,
  "uno": null,
  "!media": "mean",
- "!mediana": "median"
+ "!mediana": "median",
+ "Centro e dispersione: media e mediana": "Centre and spread: mean and median"
 }

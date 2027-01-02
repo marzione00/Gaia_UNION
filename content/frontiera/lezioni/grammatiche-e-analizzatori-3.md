@@ -93,7 +93,7 @@ All'inizio degli anni Cinquanta Grace Hopper, matematica e ufficiale della marin
 
 ## Le dimostrazioni {#dimostrazione}
 
-::: legge Una scelta obbligata, un albero solo
+::: legge Unicità dell'analisi LL(1)
 Una grammatica LL(1) è non ambigua, e l'analizzatore accetta una parola se e solo se appartiene al linguaggio.
 :::
 

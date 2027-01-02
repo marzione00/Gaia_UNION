@@ -71,11 +71,11 @@ $$\parte{p}{0,\dots,7}\qquad\parte{n}{-8,\dots,-1}\qquad\parte{u}{x\mapsto x+1}\
 [s] $7+1\to-8$ : il confine fra i due mondi: chi lo attraversa trabocca
 @ the border between the two worlds: whoever crosses it overflows
 :::
-::: legge Cambiare segno ¦ Changing sign
+::: legge Opposto in complemento a due ¦ Negation in two's complement
 L'opposto di $x$ si ottiene ribaltando tutte le caselle e aggiungendo uno: $-x=\bar x+1$, dove $\bar x$ è la fila con zeri e uno scambiati.
 @ The opposite of $x$ is obtained by flipping all the boxes and adding one: $-x=\bar x+1$, where $\bar x$ is the row with zeros and ones exchanged.
 :::
-::: legge Una somma per due letture ¦ One addition for two readings
+::: legge Addizione modulo $2^n$ ¦ Addition modulo $2^n$
 Sommando due file di $n$ bit e buttando il riporto che esce, il risultato è giusto a meno di multipli di $2^n$, sia senza segno sia con il segno. La lettura con il segno è sbagliata esattamente quando i due addendi hanno lo stesso primo bit e la somma ha l'altro: è il **traboccamento**.
 @ Adding two rows of $n$ bits and discarding the outgoing carry, the result is right up to multiples of $2^n$, both without the sign and with it. The signed reading is wrong exactly when the two addends have the same first bit and the sum has the other: this is **overflow**.
 :::

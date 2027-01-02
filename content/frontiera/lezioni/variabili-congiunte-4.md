@@ -53,7 +53,7 @@ Nel totale il successo è $0{,}78$ per A e $0{,}8257$ per B, e la correlazione f
 $Z$ è un **confondente** per il legame fra $X$ e $Y$ se influenza sia $X$ sia $Y$. Dentro ogni valore di $Z$ il legame può essere diverso, o opposto, rispetto al totale.
 :::
 
-::: legge Confronto a parità di condizioni
+::: legge Aggiustamento per un confondente
 Se $Z$ è l'unico confondente, l'effetto di fissare $X=x$ si calcola pesando ogni gruppo con la sua frequenza nella popolazione intera: $\sum_z P(Y=1\mid X=x,Z=z)\,P(Z=z)$.
 :::
 

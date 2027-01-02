@@ -53,7 +53,7 @@ La casella $000$ sente soltanto **quanti** segni sono negativi. Le altre sette c
 
 Una $H$ su un qubit porta $\ket x$ in $\tfrac1{\sqrt2}\bigl(\ket0+(-1)^x\ket1\bigr)$, cioè dà il segno meno alla sola coppia in cui si parte da $1$ e si arriva a $1$. Con $n$ qubit i segni si moltiplicano, uno per filo.
 
-::: definizione La parità dei bit in comune
+::: definizione Prodotto scalare modulo $2$
 Per due stringhe di $n$ bit, $x\cdot y=x_{n-1}y_{n-1}\oplus\dots\oplus x_0y_0$. Vale $0$ se i posti in cui entrambe hanno un $1$ sono in numero pari, $1$ se sono in numero dispari.
 :::
 
@@ -73,7 +73,7 @@ $$P(0\cdots0)=\parte{s}{\Bigl(\frac1{2^n}\sum_x(-1)^{f(x)}\Bigr)^2}=\begin{cases
 [s] la somma : la sola quantità che si legge, uguale per tutti gli ordini dei valori
 :::
 
-::: legge L'algoritmo di Deutsch e Jozsa
+::: legge Algoritmo di Deutsch-Jozsa
 Si sa che $f$, su $n$ bit, è costante oppure divisa a metà. Una domanda alla scatola e $2n+2$ altre porte decidono con certezza. Senza porte quantistiche, per avere la certezza servono nel caso peggiore $2^{n-1}+1$ domande.
 :::
 

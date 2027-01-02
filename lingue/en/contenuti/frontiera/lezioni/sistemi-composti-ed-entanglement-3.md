@@ -53,14 +53,14 @@ The shares of Ada and of Bruno, taken alone, stay at $50\%$ whatever the other d
 
 Let us count $+1$ and $-1$ for the two answers of each. The **correlation** is the mean of the product: how often they are equal, minus how often they differ.
 
-::: legge The agreement of a Bell pair
+::: legge Correlations of a Bell pair
 For $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$, with instruments turned by $\alpha$ and $\beta$ in the $z$, $x$ plane,
 
 $$E(\alpha,\beta)=\cos(\alpha-\beta),\qquad P(\text{equal})=\frac{1+\cos(\alpha-\beta)}2.$$
 :::
 
-::: legge No message
-The probabilities of Bruno's answers are the same whatever Ada does: measuring in one direction, in another, applying a gate, doing nothing.
+::: legge No-communication theorem
+The probabilities of Bruno's answers are the same whatever Ada does: measuring in one direction, in another, applying a gate, doing nothing. This is the **no-communication theorem**.
 :::
 
 The second law holds for every state, and reconciles entanglement with relativity: the bond is there, and nobody can use it as a telephone.
@@ -81,7 +81,7 @@ $$\parte{q}{\cos\theta}\qquad\text{against}\qquad\parte{c}{1-\frac{2\theta}{180�
 
 Can a cleverer factory be invented, with more complicated instructions? John Bell, in $1964$, proved that none works. The argument fits in three angles, and we do it now.
 
-::: legge The inequality of the three angles
+::: legge Bell inequality with three angles
 If the answers to three questions are already written in the boxes, the same in both, then
 
 $$P(\text{different};\,0°,90°)\ \le\ P(\text{different};\,0°,45°)+P(\text{different};\,45°,90°).$$
@@ -99,9 +99,9 @@ Bell uses two reasonable assumptions. The first: the answers were determined bef
 
 **The correlation.** Let us turn both qubits by the same angle in the real plane. The table of the pair is $\tfrac1{\sqrt2}I$, and becomes $\tfrac1{\sqrt2}R\,I\,R^{\mathsf T}=\tfrac1{\sqrt2}I$: it stays the same. So only the difference $\theta=\alpha-\beta$ counts, and Ada can be put at $0°$. If she gets $+$, Bruno has $\ket0$, and his instrument at $\theta$ answers $+$ with probability $\tfrac{1+\cos\theta}2$. If she gets $-$, Bruno has $\ket1$ and answers $-$ with the same probability. $\square$
 
-**No message.** Let $\ket\Psi=\sum_xa_x\ket{x}\ket{\phi_x}$ with $x$ Ada's answer in any basis. The probability that Bruno answers $k$ is $\sum_x|a_x|^2|\braket{b_k}{\phi_x}|^2$, that is the squared length of $(I\otimes\bra{b_k})\ket\Psi$. This last expression does not contain Ada's basis. $\square$
+**No-communication theorem.** Let $\ket\Psi=\sum_xa_x\ket{x}\ket{\phi_x}$ with $x$ Ada's answer in any basis. The probability that Bruno answers $k$ is $\sum_x|a_x|^2|\braket{b_k}{\phi_x}|^2$, that is the squared length of $(I\otimes\bra{b_k})\ket\Psi$. This last expression does not contain Ada's basis. $\square$
 
-**The inequality of the three angles.** Every pair of boxes contains three answers, for $0°$, $45°$ and $90°$. If those for $0°$ and $90°$ differ, the one for $45°$ differs from at least one of the two. So every pair that counts on the left also counts on the right. And since the two boxes have the same instructions, each share is measured by asking one angle of Ada and the other of Bruno. $\square$
+**Bell inequality with three angles.** Every pair of boxes contains three answers, for $0°$, $45°$ and $90°$. If those for $0°$ and $90°$ differ, the one for $45°$ differs from at least one of the two. So every pair that counts on the left also counts on the right. And since the two boxes have the same instructions, each share is measured by asking one angle of Ada and the other of Bruno. $\square$
 
 ## Worked examples {#esempi}
 

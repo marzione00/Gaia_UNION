@@ -77,7 +77,7 @@ The roots may be complex, $x=r(\cos\theta\pm i\sin\theta)$. The real solution is
 
 Often there is a constant term too. The recurrence $a_n=q\,a_{n-1}+c$, with $q\neq1$, has a constant solution, the **fixed point** $a^*=\tfrac c{1-q}$. The deviation from it behaves in an extremely simple way.
 
-::: legge First order with a constant term
+::: legge First-order recurrence
 $a_n=a^*+(a_0-a^*)\,q^n$, with $a^*=\dfrac c{1-q}$. If $|q|<1$ the sequence tends to $a^*$, whatever the start.
 :::
 

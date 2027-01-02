@@ -50,7 +50,7 @@ In $x^4+y^4$ l'origine è un minimo evidente, e tutte le derivate seconde sono z
 @ In $x^4+y^4$ the origin is an evident minimum, and all the second derivatives are zero. In $x^3+y^2$ it is a kind of saddle, and the determinant is zero there too. When the determinant vanishes the second order is insufficient, and we look at the function directly.
 
 # formalismo
-::: legge Prova delle derivate seconde ¦ Second derivative test
+::: legge Criterio delle derivate seconde ¦ Second derivative test
 Sia $P$ un punto critico di $f$ con derivate seconde continue, e $D=f_{xx}f_{yy}-f_{xy}^2$ in $P$.
 @ Let $P$ be a critical point of $f$ with continuous second derivatives, and $D=f_{xx}f_{yy}-f_{xy}^2$ at $P$.
 - $D>0$ e $f_{xx}>0$: minimo locale. $D>0$ e $f_{xx}<0$: massimo locale.
@@ -84,7 +84,7 @@ $$\parte{t}{f(\mathbf p)+\nabla f(\mathbf p)\cdot(\mathbf q-\mathbf p)}\;\le\;\p
 [t] tangente : in ogni punto è un pavimento per tutta la funzione
 @ at every point it is a floor for the whole function
 :::
-::: legge Perché la convessità è preziosa ¦ Why convexity is precious
+::: legge Convessità e minimi globali ¦ Convexity and global minima
 Se $f$ è convessa e differenziabile, ogni punto critico è un minimo globale. Se ha derivate seconde, è convessa quando l'hessiana ha autovalori maggiori o uguali a zero in **ogni** punto.
 @ If $f$ is convex and differentiable, every critical point is a global minimum. If it has second derivatives, it is convex when the Hessian has eigenvalues greater than or equal to zero at **every** point.
 :::

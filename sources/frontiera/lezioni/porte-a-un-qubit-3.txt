@@ -56,7 +56,7 @@ Due punti al loro posto fissano l'intera sfera, come due spilli fissano un fogli
 # formalismo
 **Comporre due giri.** Prima si gira di $\alpha$ attorno a $\hat a$, poi di $\beta$ attorno a $\hat b$. Il risultato è un giro solo, di un angolo $\gamma$ che si trova moltiplicando le due formule.
 @ **Composing two turns.** First we turn by $\alpha$ about $\hat a$, then by $\beta$ about $\hat b$. The result is a single turn, by an angle $\gamma$ found by multiplying the two formulas.
-::: legge L'angolo di due giri in fila ¦ The angle of two turns in a row
+::: legge Composizione di due rotazioni ¦ Composition of two rotations
 = $$\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2-\sin\tfrac\alpha2\sin\tfrac\beta2\;\hat a\cdot\hat b.$$
 Se gli assi coincidono, $\hat a\cdot\hat b=1$ e gli angoli si sommano. Se sono perpendicolari, resta $\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2$.
 @ If the axes coincide, $\hat a\cdot\hat b=1$ and the angles add. If they are perpendicular, what remains is $\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2$.
@@ -65,7 +65,7 @@ Scambiando l'ordine l'angolo resta uguale, e cambia l'asse. Un quarto di giro at
 @ Swapping the order leaves the angle equal, and changes the axis. A quarter turn about $x$ and then one about $z$ give $120°$ about the diagonal $(1,1,1)$. In the opposite order we still have $120°$, about $(1,-1,1)$.
 **Raggiungere una porta.** La ricetta del mappamondo, scritta in formule, è una fattorizzazione.
 @ **Reaching a gate.** The recipe of the globe, written in formulas, is a factorization.
-::: legge Tre giri attorno a due assi ¦ Three turns about two axes
+::: legge Decomposizione in tre rotazioni ¦ Decomposition into three rotations
 Ogni porta a un qubit si scrive, a meno di una fase comune, come
 @ Every one-qubit gate can be written, up to a common phase, as
 = $$U=R_z(\varphi)\,R_y(\theta)\,R_z(\lambda),$$

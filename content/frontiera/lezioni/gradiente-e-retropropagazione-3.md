@@ -76,7 +76,7 @@ $$w\leftarrow w-\eta\,\frac{\hat m}{\sqrt{\hat q}+\varepsilon},\qquad \hat m=\fr
 
 Così ogni peso si muove di circa $\eta$ a ogni passo, che i suoi gradienti siano enormi o minuscoli. I valori abituali sono $\beta_1=0{,}9$, $\beta_2=0{,}999$ ed $\varepsilon=10^{-8}$; le due divisioni finali correggono la partenza da zero.
 
-::: legge Valli quadratiche
+::: legge Convergenza su funzioni quadratiche
 Sia $f$ quadratica con curvature fra $\lambda$ e $\kappa\lambda$. Con il passo semplice migliore la distanza dal minimo si moltiplica a ogni passo per $\tfrac{\kappa-1}{\kappa+1}$. Con l'inerzia migliore il fattore diventa, alla lunga, $\tfrac{\sqrt\kappa-1}{\sqrt\kappa+1}$.
 :::
 

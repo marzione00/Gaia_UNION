@@ -69,7 +69,7 @@ $$\parte{g}{\Bigl\lfloor\frac{k-1}2\Bigr\rfloor}\;\longleftarrow\;\parte{k}{k}\;
 :::
 L'albero ha $\lfloor\log_2n\rfloor+1$ piani, sempre: la forma è fissata da $n$. Aggiungere vuol dire mettere in fondo e far salire; togliere il minimo, mettere l'ultimo in cima e far scendere. Entrambe costano al più circa $\log_2n$ scambi.
 @ The tree always has $\lfloor\log_2n\rfloor+1$ levels: the shape is fixed by $n$. Adding means putting at the end and letting it rise; removing the minimum, putting the last on top and letting it sink. Both cost at most about $\log_2n$ exchanges.
-::: definizione Insiemi che si uniscono ¦ Sets that merge
+::: definizione Struttura unisci e trova ¦ Union-find structure
 Una struttura **unisci e trova** tiene una divisione di $n$ oggetti in gruppi. `trova(x)` dice il rappresentante del gruppo di $x$; `unisci(x, y)` fonde due gruppi. Ogni gruppo è un albero in cui ciascuno indica il proprio genitore e la radice è il rappresentante.
 @ A **union-find** structure keeps a division of $n$ objects into groups. `find(x)` says the representative of the group of $x$; `union(x, y)` merges two groups. Every group is a tree in which each points to its parent and the root is the representative.
 :::
@@ -81,7 +81,7 @@ Due accorgimenti lo tengono basso. La radice del gruppo **più piccolo** si appe
 Nel primo caso i legami arrivano in fila: quanto è lunga la strada da $A$ alla radice? Negli altri due, quando si uniscono due gruppi di quattro, quanto diventa alto l'albero? L'ultimo legame, fra $H$ e $D$, è inutile: che cosa cambia lo stesso nel terzo caso?
 @ In the first case the links arrive in a row: how long is the road from $A$ to the root? In the other two, when two groups of four are merged, how tall does the tree become? The last link, between $H$ and $D$, is useless: what does it change all the same in the third case?
 :::
-::: legge Gli alberi dei gruppi sono bassi ¦ The trees of the groups are low
+::: legge Altezza degli alberi dei gruppi ¦ Height of the trees of the groups
 Appendendo sempre il gruppo più piccolo sotto il più grande, un nodo dista dalla radice al più $\log_2n$.
 @ Always hanging the smaller group under the larger, a node lies at a distance of at most $\log_2n$ from the root.
 :::

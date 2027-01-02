@@ -1,5 +1,4 @@
 {
- "Attenzione: un testo una parola alla volta": "Attention: a text one word at a time",
  "parole guardate indietro": "words looked back at",
  "!temperatura": "temperature",
  "parole tenute, al massimo": "words kept, at most",
@@ -20,5 +19,6 @@
  "quota spento": null,
  "quota {0}": null,
  "tre": null,
- "uno": null
+ "uno": null,
+ "Generazione di un testo: temperatura e tagli": "Generation of a text: temperature and cut-offs"
 }

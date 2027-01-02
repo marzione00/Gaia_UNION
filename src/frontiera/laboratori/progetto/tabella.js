@@ -4,7 +4,7 @@ import { distanza, risali, zaino } from '../../algoritmi.js';
 import { el, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Una casella per ogni sottoproblema';
+export const titolo = 'Programmazione dinamica: tabella dei sottoproblemi';
 export const predefiniti = {
     problema: 'parole',
     a: 'gatto',

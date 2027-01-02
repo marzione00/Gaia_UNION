@@ -57,7 +57,7 @@ $$\mathrm{CNOT}_{10}\,\ket x\ket-=(-1)^x\ket x\ket-.$$
 
 The sign is a number, and a number in front of a product can be attributed to either factor. It is convenient to attribute it to $\ket x$: on a superposition $\alpha\ket0+\beta\ket1$ it becomes $\alpha\ket0-\beta\ket1$, that is a gate $Z$ on the control.
 
-::: legge The recoil of the phase
+::: legge Phase kickback
 A gate $U$ is controlled by a qubit, and the target is in a state $\ket u$ with $U\ket u=e^{i\varphi}\ket u$. Then the target stays in $\ket u$ and the control receives the gate $P(\varphi)$: $\alpha\ket0+\beta\ket1$ becomes $\alpha\ket0+e^{i\varphi}\beta\ket1$.
 :::
 

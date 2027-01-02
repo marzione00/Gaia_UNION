@@ -57,7 +57,7 @@ Una formula è in **forma normale congiuntiva** quando è una «e» di clausole.
 
 La forma è comoda perché ogni clausola è un vincolo separato, e un'assegnazione deve rispettarli tutti. Ogni formula ci si riporta in tre mosse: si tolgono le frecce, si portano le negazioni sulle lettere con De Morgan, si distribuisce $\lor$ su $\land$. Così $p\leftrightarrow q$ diventa $(\lnot p\lor q)\land(\lnot q\lor p)$.
 
-::: legge Due scorciatoie
+::: legge Regole di semplificazione
 - **Clausola unitaria.** Se una clausola ha un letterale solo, quel letterale deve essere vero.
 - **Semplificazione.** Fissato un letterale vero, si cancellano le clausole che lo contengono, e dalle altre si toglie la sua negazione. Una clausola rimasta vuota segnala un vicolo cieco.
 :::

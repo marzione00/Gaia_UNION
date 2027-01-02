@@ -7,7 +7,7 @@ import { sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { cifra, foglio } from './foglio.js';
 
-export const titolo = 'Filtri: una cifra spostata';
+export const titolo = 'Strato denso e filtri davanti a uno spostamento';
 export const predefiniti = { quale: 0, dx: 0, dy: 0 };
 /** Quante delle duecento cifre nuove riconosce ogni rete, per ogni spostamento da −2 a 2: riga dy, colonna dx. */
 export const GIUSTE = {

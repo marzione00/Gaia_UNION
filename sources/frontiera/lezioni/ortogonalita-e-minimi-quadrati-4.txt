@@ -54,7 +54,7 @@ Spostando il punto centrale la retta sale o scende tutta insieme, e la pendenza 
 # formalismo
 Indichiamo con $\bar x$ e $\bar y$ le medie dei dati, e misuriamo tutto a partire da esse.
 @ Let $\bar x$ and $\bar y$ be the means of the data, and measure everything from them.
-::: legge La retta di regressione ¦ The regression line
+::: legge Retta di regressione ¦ Regression line
 La retta dei minimi quadrati è $y=\bar y+m(x-\bar x)$, con $m=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$.
 @ The least squares line is $y=\bar y+m(x-\bar x)$, with $m=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}$.
 :::
@@ -75,7 +75,7 @@ Siano $S_{\text{tot}}=\sum(y_i-\bar y)^2$ e $S_{\text{res}}=\sum r_i^2$. Il **co
 :::
 $R^2$ vicino a $1$ dice che la retta riproduce bene i valori osservati. Tace su tre cose: se la relazione sia davvero una retta, se $x$ sia la causa di $y$, se la previsione valga lontano dai dati.
 @ $R^2$ close to $1$ says that the line reproduces the observed values well. It is silent about three things: whether the relation really is a line, whether $x$ is the cause of $y$, whether the prediction holds far from the data.
-::: legge Quanto è incerta la pendenza ¦ How uncertain the slope is
+::: legge Varianza della pendenza ¦ Variance of the slope
 Se i valori $y_i$ hanno errori indipendenti con la stessa varianza $\sigma^2$, la varianza della pendenza è $\dfrac{\sigma^2}{\sum(x_i-\bar x)^2}$.
 @ If the values $y_i$ have independent errors with the same variance $\sigma^2$, the variance of the slope is $\dfrac{\sigma^2}{\sum(x_i-\bar x)^2}$.
 :::

@@ -52,7 +52,7 @@ La fascia stretta ha la vita sottile sopra la media delle durate, $3{,}3$ minuti
 @ The narrow band has a thin waist above the mean of the lengths, $3.3$ minutes, and opens at the sides, like the plank. The wide band is almost parallel to the line, because the variety of the individuals dominates everything else. Out of forty eruptions we expect two to fall outside the wide band; here only one does, that of $3.6$ minutes followed by a wait of $85$. A band containing all the data would be as suspicious as one leaving ten outside: the first exaggerates the doubt, the second hides it.
 
 # formalismo
-::: definizione Il modello ¦ The model
+::: definizione Modello lineare semplice ¦ Simple linear model
 $y_i=\beta_0+\beta_1x_i+\varepsilon_i$, con scarti $\varepsilon_i$ indipendenti, di media zero e uguale deviazione $\sigma$. Per gli intervalli si suppone anche che siano normali. $\beta_0$, $\beta_1$ e $\sigma$ sono ignoti; $b_0$, $b_1$ e $s$ li stimano, con
 @ $y_i=\beta_0+\beta_1x_i+\varepsilon_i$, with independent deviations $\varepsilon_i$, of mean zero and equal standard deviation $\sigma$. For the intervals we also suppose that they are normal. $\beta_0$, $\beta_1$ and $\sigma$ are unknown; $b_0$, $b_1$ and $s$ estimate them, with
 = $$b_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{S_{xx}},\qquad s^2=\frac{\sum e_i^2}{n-2},\qquad S_{xx}=\sum(x_i-\bar x)^2.$$

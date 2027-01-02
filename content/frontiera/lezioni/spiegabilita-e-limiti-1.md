@@ -81,7 +81,7 @@ $$\bar f_j(v)=\frac1n\sum_{i=1}^nf\big(x_{i1},\dots,v,\dots,x_{ip}\big).$$
 
 La curva che ne esce dice se il rischio sale, scende o ha una soglia.
 
-::: legge Una spiegazione è un altro modello
+::: legge Fedeltà e destinatario di una spiegazione
 Un'importanza, una curva media, una frase riassumono milioni di operazioni in poche parole. Qualcosa va perso sempre. Di ogni spiegazione conviene chiedere: quanto è **fedele** al modello, e per **chi** è stata fatta?
 :::
 

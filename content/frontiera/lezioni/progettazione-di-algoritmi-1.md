@@ -65,7 +65,7 @@ $$\parte{o}{\{o_1,o_2,\dots,o_k\}}\;\longrightarrow\;\{\parte{g}{g_1},\parte{r}{
 [r] $o_2,\dots$ : cominciano dopo la fine di $o_1$, quindi anche dopo quella di $g_1$: lo scambio è permesso, e il numero resta $k$
 :::
 
-::: legge La regola della fine è ottima
+::: legge Ottimalità della regola golosa
 Scegliendo ogni volta, fra gli impegni compatibili con quelli già presi, quello che finisce prima, si ottiene il massimo numero di impegni.
 :::
 

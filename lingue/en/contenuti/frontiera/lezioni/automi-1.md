@@ -112,7 +112,7 @@ The word $10010$ is $18$ in base ten. Follow the remainders at each step, then t
 
 ## The proof {#dimostrazione}
 
-::: legge The state is the remainder
+::: legge Correctness of the remainder automaton
 After reading a binary word, the three-state automaton is in state $r$ if and only if the number read has remainder $r$ on division by $3$.
 :::
 
@@ -298,6 +298,6 @@ The parity automaton reads $0000$. What is the answer?
 
 **After this lesson**: [Formal definition and nondeterminism](unit:automi-2), with the complete definition and the automata that explore several roads at once.
 
-**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/).
+**To try the code**: [Ars Programmandi](https://marzione00.github.io/Ars_Programmandi/en/lab.html?language=python).
 
 **Further reading**: M. Sipser, *Introduction to the Theory of Computation*, the first chapter.

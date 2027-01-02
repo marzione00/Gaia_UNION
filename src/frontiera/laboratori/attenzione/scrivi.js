@@ -6,7 +6,7 @@ import { el, pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { aspetta, testo } from './testo.js';
 
-export const titolo = 'Attenzione: un testo una parola alla volta';
+export const titolo = 'Generazione di un testo: temperatura e tagli';
 export const predefiniti = { contesto: 1, temperatura: 1, prime: 40, massa: 1, seme: 1, quante: 24 };
 const modelli = new Map();
 /** Il modello che guarda le ultime `contesto` parole, con la sua perplessità sul testo nuovo. */

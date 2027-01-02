@@ -1,5 +1,4 @@
 {
- "Area: le strisce che si assottigliano": "Area: strips growing thinner",
  "altezza a sinistra": "height on the left",
  "altezza a destra": "height on the right",
  "altezza al centro": "height in the middle",
@@ -15,5 +14,6 @@
  "Raddoppiando le strisce l’errore sparisce.": "Doubling the strips makes the error vanish.",
  "L’errore è zero.": "The error is zero.",
  "Raddoppiando le strisce l’errore si divide per {0}.": "Doubling the strips divides the error by {0}.",
- "Con {0} la somma è {1} e l’area {2}. {3}": "With {0} the sum is {1} and the area {2}. {3}"
+ "Con {0} la somma è {1} e l’area {2}. {3}": "With {0} the sum is {1} and the area {2}. {3}",
+ "Integrale definito: somme di rettangoli": "Definite integral: sums of rectangles"
 }

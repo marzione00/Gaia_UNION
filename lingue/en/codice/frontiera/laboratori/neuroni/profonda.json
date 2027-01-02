@@ -1,5 +1,4 @@
 {
- "Neuroni: attraversare molti strati": "Neurons: crossing many layers",
  "larghezza dei pesi all’inizio": "spread of the weights at the start",
  "Scorciatoie attorno a ogni strato": "Shortcuts around every layer",
  "ampiezza del segnale all’ultimo strato": "size of the signal at the last layer",
@@ -18,5 +17,6 @@
  "spezzata uno": null,
  "spezzata due": null,
  "tacca sinistra nome-uno": null,
- "tacca destra nome-due": null
+ "tacca destra nome-due": null,
+ "Stabilità del segnale in una rete profonda": "Stability of the signal in a deep network"
 }

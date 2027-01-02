@@ -61,8 +61,8 @@ export function crea(
     const L = cornice(
             radice,
             termini
-                ? 'Eliminazione di Gauss: un sistema, riga per riga'
-                : 'Eliminazione di Gauss: una matrice, riga per riga',
+                ? 'Eliminazione di Gauss: soluzione di un sistema'
+                : 'Eliminazione di Gauss: riduzione di una matrice',
             'lab-gauss'
         ),
         inizio = matrice.map(r => r.map(daNumero)),

@@ -61,7 +61,7 @@ $$\parte{a}{I(s_0)}\qquad\quad\parte{b}{I(s)\;\Rightarrow\;I(m(s))}\qquad\quad\p
 [c] $s$ : i **campi**, dietro il vetro, cambiano soltanto per mano dei metodi
 :::
 
-::: legge La promessa resta
+::: legge Conservazione dell'invariante
 Se la promessa vale alla costruzione, se ogni metodo la conserva e se nessun altro scrive nei campi, allora vale dopo qualunque sequenza di chiamate, lunga quanto si vuole.
 :::
 
@@ -75,7 +75,7 @@ Negli anni Sessanta, a Oslo, Ole-Johan Dahl e Kristen Nygaard scrivevano program
 
 ## Le dimostrazioni {#dimostrazione}
 
-**La promessa resta.** Si procede per induzione sul numero $n$ di chiamate. Con $n=0$ lo stato è $s_0$, e $I(s_0)$ vale per il primo obbligo. Supponi che dopo $n$ chiamate lo stato $s_n$ rispetti la promessa. Fra una chiamata e l'altra nessuno scrive nei campi, quindi la chiamata $n+1$ trova ancora $s_n$; il metodo $m$ produce $s_{n+1}=m(s_n)$, e per il secondo obbligo $I(s_{n+1})$ è vera. $\square$
+**Conservazione dell'invariante.** Si procede per induzione sul numero $n$ di chiamate. Con $n=0$ lo stato è $s_0$, e $I(s_0)$ vale per il primo obbligo. Supponi che dopo $n$ chiamate lo stato $s_n$ rispetti la promessa. Fra una chiamata e l'altra nessuno scrive nei campi, quindi la chiamata $n+1$ trova ancora $s_n$; il metodo $m$ produce $s_{n+1}=m(s_n)$, e per il secondo obbligo $I(s_{n+1})$ è vera. $\square$
 
 **Dove serve il vetro.** Nella prova c'è una frase breve, «fra una chiamata e l'altra nessuno scrive nei campi». Se una riga qualunque del programma può farlo, l'induzione si spezza lì. Con il vetro, per controllare un oggetto di $k$ metodi bastano $k+1$ verifiche. Senza, bisogna guardare tutte le righe del programma che toccano quei campi, e tornare a guardarle ogni volta che se ne aggiunge una. $\square$
 

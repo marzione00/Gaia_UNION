@@ -1,4 +1,4 @@
-/** Laboratorio «Certificati» (3.11.0): numeri da sommare, insiemi di nodi, una formula che diventa un grafo, la soglia oltre
+/** Laboratorio «Problemi in NP» (3.11.0): numeri da sommare, insiemi di nodi, una formula che diventa un grafo, la soglia oltre
  * cui le soluzioni spariscono. */
 import * as insiemi from './certificati/insiemi.js';
 import * as riduzione from './certificati/riduzione.js';

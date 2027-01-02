@@ -1,5 +1,4 @@
 {
- "Macchine: un atomo artificiale": "Machines: an artificial atom",
  "energia della giunzione, divisa per quella di carica": "energy of the junction, divided by that of charge",
  "durata dell’impulso": "length of the pulse",
  "{0} ns": "{0} ns",
@@ -24,5 +23,6 @@
  "spezzata due": null,
  "tacca destra nome-uno": null,
  "tacca destra nome-due": null,
- "uno": null
+ "uno": null,
+ "Transmon: livelli di energia e impulsi": "Transmon: energy levels and pulses"
 }

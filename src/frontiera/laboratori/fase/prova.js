@@ -7,7 +7,7 @@ import { Piano } from '../piano.js';
 import { assi, pallino, percento, quote } from '../punti.js';
 import { quadrante } from '../trasformata/quadrante.js';
 
-export const titolo = 'Fase: un angolo diventa una probabilità';
+export const titolo = 'Prova di Hadamard: dalla fase alla probabilità';
 export const predefiniti = { fase: 0.2, potenza: 0, quarto: false, colpi: 100, seme: 3 };
 
 export function apri(q) {

@@ -1,4 +1,4 @@
-/** Laboratorio «Relazioni» (3.8.0): caselle da accendere e frecce da seguire. Quantificatori nei due ordini, proprietà con
+/** Laboratorio «Relazioni e funzioni» (3.8.0): caselle da accendere e frecce da seguire. Quantificatori nei due ordini, proprietà con
  * un controesempio, classi, funzioni iniettive e suriettive. */
 import * as funzione from './relazioni/funzione.js';
 import * as proprieta from './relazioni/proprieta.js';

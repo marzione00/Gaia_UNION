@@ -82,7 +82,8 @@ test('le traduzioni conservano segnaposto e tag, e la grafia inglese', () => {
         assert.ok(!/—/.test(en) || /—/.test(it), dove);
         assert.ok(
             !/\b(della|delle|degli|dello|nella|nelle|questa|quella|perché|dalla|dalle)\b/.test(
-                en.replace(/<[^>]*>/g, ' ')
+                // gli indirizzi conservano le parole italiane dei file che aprono
+                en.replace(/<[^>]*>|https:\S+/g, ' ')
             ),
             dove
         );
@@ -162,6 +163,9 @@ test('i contenuti inglesi conservano struttura e codici, e ciò che manca porta 
                 confronta(a[k], b[k], `${dove}.${k}`, k);
             }
             for (const k in b) assert.ok(k in a || ['italiano', 'chiavi'].includes(k), `${dove}: campo nuovo ${k}`);
+        } else if (dove.startsWith('content/artes/') && chiave === 'indirizzo') {
+            // le pagine con un nome proprio in ciascuna lingua le verifica tests/frontiera/artes.test.mjs
+            assert.ok(b.startsWith(a.split('/').slice(0, 4).join('/')), dove);
         } else if (typeof a !== 'string' || INTERNI.has(chiave)) assert.equal(b, a, dove);
         else if (/^(https?:|assets\/|content\/|materials\/)/.test(a)) assert.equal(b, a, dove);
     };

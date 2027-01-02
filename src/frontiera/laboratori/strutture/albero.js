@@ -4,7 +4,7 @@ import { numero } from '../../calcolo.js';
 import { casella } from '../comune.js';
 import { albero } from './disegno.js';
 
-export const titolo = 'A sinistra i minori, a destra i maggiori';
+export const titolo = 'Albero di ricerca: inserimento e bilanciamento';
 export const predefiniti = { chiavi: [50, 30, 70, 20, 40, 60, 80], pari: false, cerca: null, passo: undefined };
 
 export function apri(q) {

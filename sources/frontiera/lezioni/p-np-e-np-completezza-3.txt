@@ -50,15 +50,15 @@ Scegli un nodo per gruppo e leggi i valori che la scelta impone. Nel terzo caso,
 # formalismo
 Dalla [logica](unit:logica-4) riprendiamo i **letterali**, le **clausole** e la forma normale congiuntiva. Una formula è un «e» di clausole, ogni clausola è un «oppure» di letterali, e il problema **SAT** chiede se esistono valori che la rendono vera.
 @ From [logic](unit:logica-4) we take up the **literals**, the **clauses** and the conjunctive normal form. A formula is an "and" of clauses, every clause is an "or" of literals, and the **SAT** problem asks whether there are values that make it true.
-::: definizione 3-SAT ¦ 3-SAT
+::: definizione Problema 3-SAT ¦ 3-SAT problem
 È il problema SAT limitato alle formule in cui ogni clausola ha al più **tre** letterali.
 @ It is the SAT problem restricted to the formulas in which every clause has at most **three** literals.
 :::
-::: legge Cook e Levin ¦ Cook and Levin
+::: legge Teorema di Cook e Levin ¦ Cook-Levin theorem
 SAT è NP-completo, e lo è anche 3-SAT.
 @ SAT is NP-complete, and so is 3-SAT.
 :::
-::: legge Da 3-SAT a insieme indipendente ¦ From 3-SAT to independent set
+::: legge Riduzione da 3-SAT a insieme indipendente ¦ Reduction from 3-SAT to independent set
 Alla formula $\varphi$ con $m$ clausole si associa il grafo $G_\varphi$ con un nodo per ogni letterale di ogni clausola, un arco fra i nodi di una stessa clausola e un arco fra ogni letterale e il suo contrario. Allora
 @ To the formula $\varphi$ with $m$ clauses we associate the graph $G_\varphi$ with one node for every literal of every clause, an edge between the nodes of the same clause and an edge between every literal and its opposite. Then
 $$\varphi\text{⟦ si soddisfa¦ is satisfiable⟧}\iff G_\varphi\text{⟦ ha un insieme indipendente di¦ has an independent set of⟧ }m\text{⟦ nodi¦ nodes⟧}.$$

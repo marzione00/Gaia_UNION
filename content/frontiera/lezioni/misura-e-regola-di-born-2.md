@@ -51,11 +51,11 @@ Il massimo si ha dividendo l'angolo in parti uguali. Con $n$ filtri passa la quo
 
 ## Il formalismo {#formalismo}
 
-::: definizione Una domanda è una base
+::: definizione Misura come scelta di una base
 Una misura completa su un sistema con $N$ stati di base si descrive con $N$ vettori $\ket{b_1},\dots,\ket{b_N}$ di lunghezza $1$ e perpendicolari a due a due. Ogni vettore è una risposta possibile.
 :::
 
-::: legge La regola di Born
+::: legge Regola di Born
 Se il sistema è nello stato $\ket\psi$, la risposta $k$ esce con probabilità
 
 $$p_k=|\braket{b_k}{\psi}|^2,$$
@@ -75,7 +75,7 @@ $$\parte{v}{\ket\psi}=\parte{b}{\braket{b_0}{\psi}}\,\ket{b_0}+\parte{c}{\braket
 
 Con la base $\ket0,\ket1$ si ritrova la porta di misura della lezione precedente. Con un'altra base serve uno strumento diverso, oppure lo stesso strumento e una porta prima.
 
-::: metodo Misurare in una base qualunque
+::: metodo Misura in una base arbitraria
 1. Trova la porta unitaria $U$ che manda $\ket{b_k}$ in $\ket k$. Le sue righe sono i vettori $\bra{b_k}$.
 2. Applica $U$ allo stato.
 3. Misura con la porta di misura: esce $k$ con probabilità $|\braket{b_k}{\psi}|^2$.

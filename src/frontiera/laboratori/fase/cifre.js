@@ -6,7 +6,7 @@ import { pulsante, sv } from '../comune.js';
 import { percento } from '../punti.js';
 import { quadrante } from '../trasformata/quadrante.js';
 
-export const titolo = 'Fase: una cifra alla volta, dall’ultima';
+export const titolo = 'Stima iterativa: una cifra per esecuzione';
 export const predefiniti = { cifre: 4, fase: 0.6875, passo: 0, seme: 1 };
 
 export function apri(q) {

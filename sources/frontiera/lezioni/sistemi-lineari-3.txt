@@ -98,7 +98,7 @@ Raddoppiando le incognite il lavoro si moltiplica per otto. Per i sistemi enormi
 @ Doubling the unknowns multiplies the work by eight. For the huge systems that arise from a physical model one therefore exploits the fact that almost all the coefficients are zero, or turns to methods that approach the solution by degrees, which belong to the sector of numerical calculus.
 
 # dimostrazione
-::: legge L'eliminazione arriva in fondo ¦ Elimination reaches the end
+::: legge Terminazione dell'eliminazione ¦ Termination of elimination
 Applicato a una matrice qualsiasi, il procedimento si ferma dopo un numero finito di mosse e lascia una matrice a gradini.
 @ Applied to any matrix, the procedure stops after a finite number of moves and leaves a matrix in echelon form.
 :::

@@ -1,5 +1,4 @@
 {
- "Il cammino più breve": "The shortest path",
  "ancora aperti": "still open",
  "distanza di {0}": "distance of {0}",
  "Tutto fissato. Fino a {0} il cammino più breve costa {1}.": "All settled. The shortest path to {0} costs {1}.",
@@ -13,5 +12,6 @@
  "scelto": null,
  "preso": null,
  "{0} è il più vicino fra gli aperti, a {1}. Passando di qui si accorcia la strada verso {2}.": "{0} is the nearest of the open ones, at {1}. Passing through here shortens the road to {2}.",
- "{0} è il più vicino fra gli aperti, a {1}. Passando di qui nessuna strada si accorcia.": "{0} is the nearest of the open ones, at {1}. Passing through here shortens no road."
+ "{0} è il più vicino fra gli aperti, a {1}. Passando di qui nessuna strada si accorcia.": "{0} is the nearest of the open ones, at {1}. Passing through here shortens no road.",
+ "Cammini minimi: algoritmo di Dijkstra": "Shortest paths: Dijkstra’s algorithm"
 }

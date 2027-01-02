@@ -80,8 +80,8 @@ The space of a composite system contains all these products and their sums too. 
 | three two-state systems | $6$ | $8$ |
 | fifty two-state systems | $100$ | more than a million billion |
 
-::: legge When the table is explained by two lists
-A vector $(c_{11},c_{12},c_{21},c_{22})$ is a product $\vect{a}\otimes\vect{b}$ exactly when $c_{11}c_{22}=c_{12}c_{21}$.
+::: legge Separability criterion
+A vector $(c_{11},c_{12},c_{21},c_{22})$ is a product $\vect{a}\otimes\vect{b}$ exactly when $c_{11}c_{22}=c_{12}c_{21}$. A vector of this kind is called **separable**.
 :::
 
 The condition is a zero determinant: the $2\times 2$ table of the $c_{ij}$ has rank at most $1$.

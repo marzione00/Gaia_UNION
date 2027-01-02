@@ -5,7 +5,7 @@ import { instrada, profondita } from '../../quantistica.js';
 import { aParole, scelta, sv } from '../comune.js';
 import { schema } from '../registro/schema.js';
 
-export const titolo = 'Officina: un circuito sulla mappa di una macchina';
+export const titolo = 'Collegamenti fra qubit: aggiunta di porte SWAP';
 export const predefiniti = { porte: 'H 3; CNOT 3 0; CNOT 2 0; CNOT 3 1', mappa: 'linea', passo: 0 };
 /** Quattro posti: dove si disegnano e quali sono collegati. */
 export const MAPPE = {

@@ -5,7 +5,7 @@ import { generatore } from '../../probabilita.js';
 import { aGradini, candidati, conPeriodo, letturePossibili } from '../../quantistica.js';
 import { pulsante, sv } from '../comune.js';
 
-export const titolo = 'Oracolo: un periodo nascosto';
+export const titolo = 'Algoritmo di Simon';
 export const predefiniti = { qubit: 4, periodo: 9, seme: 2 };
 const [LARGA, ALTA] = [54, 42],
     [X0, Y0] = [14, 34];

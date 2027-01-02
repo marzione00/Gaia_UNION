@@ -1,0 +1,177 @@
+# I rimandi di GAIA alle Artes. A sinistra una stazione della frontiera o un'unità della prima galassia, a destra le
+# pagine, dalla più vicina all'argomento: opera/pagina, come in sources/artes/indice.json. Al massimo quattro.
+# Dopo una modifica: node tools/artes/rimandi.mjs
+
+# Numerantia · Matematica
+numeri-reali-e-complessi: quantica/algebra/01-complessi, modellandi/m01
+formula-di-taylor: modellandi/m06
+integrali-propri-e-impropri: modellandi/m05
+serie-di-potenze-e-di-fourier: quantica/algebra/04-fourier, quantica/meccanica/02-onde
+equazioni-differenziali: modellandi/m02, modellandi/m03, modellandi/m04, cybernetica/popolazioni
+ottimizzazione-libera-e-vincolata: inferendi/apprendimento
+sistemi-lineari: quantica/algebra/12-bit
+matrici-e-determinanti: programmandi/python/09-numpy
+spazi-basi-e-dimensione: quantica/algebra/02-spazi-basi
+applicazioni-lineari: quantica/algebra/05-applicazioni
+autovalori: quantica/algebra/07-autovalori, modellandi/m04
+ortogonalita-e-minimi-quadrati: quantica/algebra/03-proiezioni, geostat/M07
+teorema-spettrale-e-forme-quadratiche: quantica/algebra/07-autovalori, quantica/2/03-osservabili
+decomposizione-ai-valori-singolari: inferendi/proiezioni, quantica/algebra/09-tensori, geostat/M08
+spazi-complessi-e-prodotto-tensoriale: quantica/algebra/09-tensori, quantica/2/05-tensore
+logica: quantica/0/03-circuiti, sistemi/1.5
+induzione-e-ricorrenze: fabulandi/metrica
+combinatoria: fabulandi/metrica
+aritmetica-modulare: quantica/algebra/11-gruppi, custodiendi/crittografia/05-logaritmo
+gruppi-anelli-e-campi-finiti: quantica/algebra/11-gruppi, quantica/algebra/12-bit
+grafi-e-alberi: cybernetica/lampade
+probabilita-e-teorema-di-bayes: inferendi/inferenza, custodiendi/6/02-frequenza, geostat/M21, geostat/M04
+variabili-discrete: geostat/M04
+variabili-continue: geostat/M04, geostat/M14
+variabili-congiunte: geostat/M07
+teoremi-limite: geostat/M05, quantica/2/04-misura
+entropia-e-informazione: inferendi/informazione, inferendi/compressione, inferendi/comunicazione, quantica/0/05-informazione
+aritmetica-di-macchina: programmandi/calcolatore/03-numeri-e-testi, sistemi/1.6
+integrazione-ed-equazioni-differenziali-al-calcolatore: modellandi/m06
+sistemi-lineari-al-calcolatore: programmandi/python/09-numpy
+ottimizzazione-convessa: inferendi/apprendimento
+metodi-monte-carlo: geostat/M04, geostat/M21
+
+# Logimachina · Informatica
+rappresentazione-dellinformazione: programmandi/calcolatore/03-numeri-e-testi, sistemi/1.2, sistemi/1.3, sistemi/1.4
+logica-digitale: programmandi/calcolatore/08-porte-logiche, quantica/0/03-circuiti, sistemi/3.1, sistemi/3.2
+istruzioni-e-assembly: programmandi/assembly/01-registri, programmandi/calcolatore/15-due-famiglie-di-processori, sistemi/2.1
+memoria-e-cache: programmandi/calcolatore/05-livelli-della-memoria, custodiendi/3/03-cache, sistemi/6.1
+sistemi-operativi: programmandi/calcolatore/06-sistema-operativo, programmandi/calcolatore/10-processi-e-memoria-virtuale, custodiendi/2/03-isolamento, sistemi/5.1
+reti: programmandi/calcolatore/16-un-messaggio-in-rete, custodiendi/4/01-nomi, custodiendi/1/06-tls
+basi-di-dati: programmandi/sicurezza/04-quando-un-dato-diventa-un-comando, custodiendi/modelli/04-clark-e-wilson
+fondamenti-di-programmazione: programmandi/python/01-primi-passi, programmandi/cpp/01-struttura, programmandi/java/01-struttura, programmandi/r/01-primi-passi
+ricorsione: programmandi/python/06-funzioni, programmandi/assembly/06-funzioni-e-stack, sistemi/2.6
+strutture-dati: programmandi/calcolatore/04-memoria, programmandi/cpp/09-libreria-standard, programmandi/java/09-raccolte-ed-eccezioni
+ordinamento-e-ricerca: programmandi/calcolatore/07-costo, quantica/6/01-quattro
+costo-degli-algoritmi: programmandi/calcolatore/07-costo, quantica/0/04-complessita
+progettazione-di-algoritmi: inferendi/catena
+automi: quantica/0/02-automi, cybernetica/vita
+grammatiche-e-analizzatori: quantica/0/02-automi, fabulandi/panini
+macchine-di-turing: quantica/0/01-decisione, cybernetica/vita
+indecidibilita-e-riduzioni: quantica/0/01-decisione, custodiendi/modelli/01-matrice-degli-accessi, custodiendi/origini/06-ciberspazio
+p-np-e-np-completezza: quantica/0/04-complessita
+spazio-casualita-e-bqp: quantica/4/01-oracoli, quantica/8/04-conclusione
+lambda-calcolo-tipi-e-correttezza: custodiendi/modelli/06-flusso-nei-programmi
+oggetti-e-funzioni: programmandi/java/07-classi, programmandi/java/08-interfacce, programmandi/cpp/08-classi
+concorrenza: programmandi/calcolatore/11-piu-lavori-insieme, programmandi/sicurezza/07-fra-il-controllo-e-l-uso, sistemi/5.5, sistemi/5.7
+compilatori: programmandi/calcolatore/14-dal-sorgente-all-eseguibile, custodiendi/0/04-di-chi-ci-si-fida, sistemi/1.1
+test-versioni-e-progettazione: custodiendi/7/01-forniture, geostat/M15
+
+# Cogitastra · Dati e IA
+statistica-descrittiva: geostat/M03
+stima: geostat/M05
+intervalli-di-confidenza: geostat/M05
+test-di-ipotesi: custodiendi/6/03-soglia, geostat/M06
+regressione: geostat/M07, geostat/M20
+anova-e-test-non-parametrici: geostat/M06
+serie-temporali: inferendi/serie, inferendi/rotta, geostat/M09, geostat/M10
+impostazione-e-validazione: custodiendi/6/05-validazione, lectiones/m17, geostat/M16
+classificazione: inferendi/confini, custodiendi/6/03-soglia, geostat/M16
+alberi-ed-ensemble: inferendi/confini, inferendi/strutture, geostat/M16
+metodi-kernel: inferendi/confini
+raggruppamento: inferendi/strutture, inferendi/proiezioni, geostat/M08
+analisi-delle-componenti-principali: inferendi/proiezioni, geostat/M08
+reti-bayesiane: inferendi/inferenza, inferendi/catena, fabulandi/condizioni
+gradiente-e-retropropagazione: inferendi/apprendimento, inferendi/strati, modellandi/m07
+reti-convoluzionali: inferendi/visione
+transformer: inferendi/transformer, inferendi/gpt, inferendi/testo, inferendi/scala
+modelli-generativi: inferendi/sintesi, inferendi/gpt
+apprendimento-per-rinforzo: inferendi/azioni, inferendi/curiosita, inferendi/assistente, cybernetica/omeostato
+spiegabilita-e-limiti: custodiendi/6/04-spiegazione, inferendi/assistente
+
+# Quantumbra · Quantum
+doppia-fenditura-e-ampiezze: quantica/1/01-cammini, quantica/1/04-ambiente, lectiones/m1
+qubit: quantica/1/02-qubit, quantica/meccanica/10-spin, modellandi/m09
+misura-e-regola-di-born: quantica/2/01-vettori, quantica/meccanica/09-postulati, quantica/fisica/09-interpretazioni
+osservabili-e-autovalori: quantica/2/03-osservabili, quantica/2/04-misura, quantica/meccanica/05-indeterminazione
+sistemi-composti-ed-entanglement: quantica/2/05-tensore, quantica/fisica/08-realta, lectiones/m13
+porte-a-un-qubit: quantica/2/02-porte, quantica/algebra/08-esponenziale, lectiones/m3
+porte-a-piu-qubit: quantica/3/02-reversibile, quantica/3/01-leggere, lectiones/m3
+universalita-e-compilazione: quantica/3/01-leggere, quantica/algebra/08-esponenziale
+programmazione-in-qiskit-e-q: quantica/3/01-leggere, lectiones/m3
+deutsch-jozsa-e-bernstein-vazirani: quantica/3/03-deutsch, quantica/4/02-bernstein, quantica/4/03-simon, lectiones/m4
+algoritmo-di-grover: quantica/6/01-quattro, quantica/6/02-rotazione, quantica/6/03-amplificazione, lectiones/m6
+trasformata-di-fourier-quantistica: quantica/5/01-fourier, lectiones/m5
+stima-di-fase: quantica/5/01-fourier, quantica/5/02-periodo
+algoritmo-di-shor: quantica/5/02-periodo, quantica/5/03-frazioni, quantica/5/04-rsa, lectiones/m5
+matrici-densita-e-canali: quantica/algebra/10-densita, quantica/1/04-ambiente, lectiones/m10, lectiones/m24
+piattaforme-fisiche: quantica/1/03-realizzazione, quantica/meccanica/08-oscillatore, quantica/meccanica/10-spin
+correzione-degli-errori: quantica/7/04-sindrome, quantica/7/05-codici, lectiones/m8
+simulazione-quantistica: quantica/algebra/08-esponenziale, quantica/meccanica/04-schroedinger
+metodi-variazionali-vqe-e-qaoa: modellandi/m10, lectiones/m21
+apprendimento-automatico-quantistico: lectiones/m18, lectiones/m19, lectiones/m20, lectiones/m21
+teletrasporto-e-codifica-superdensa: quantica/7/03-teletrasporto, quantica/7/02-superdensa, lectiones/m7
+distribuzione-di-chiavi-bb84: quantica/7/01-bb84, lectiones/m7
+crittografia-su-reticoli: quantica/8/02-reticoli, quantica/8/03-equazioni
+standard-e-migrazione-post-quantum: quantica/8/01-minaccia
+
+# Vallarcana · Cybersecurity
+modelli-di-minaccia-e-rischio: custodiendi/0/01-che-cosa-significa-sicuro, custodiendi/0/02-saltzer-e-schroeder, custodiendi/0/03-il-rischio
+autenticazione-e-accessi: custodiendi/2/01-autenticazione, custodiendi/2/02-capacita, custodiendi/modelli/01-matrice-degli-accessi
+fattore-umano: custodiendi/2/01-autenticazione
+cifrari-simmetrici: custodiendi/crittografia/01-indistinguibilita, custodiendi/origini/01-kerckhoffs, custodiendi/origini/02-shannon
+hash-e-codici-di-autenticazione: custodiendi/crittografia/02-impronte, custodiendi/crittografia/03-autenticazione, programmandi/sicurezza/05-password-e-impronte
+rsa-e-scambio-di-chiavi: custodiendi/origini/04-chiave-pubblica, custodiendi/1/05-diffie-e-hellman, custodiendi/crittografia/04-firme, quantica/5/04-rsa
+curve-ellittiche: custodiendi/crittografia/05-logaritmo
+tls-e-certificati: custodiendi/1/06-tls, custodiendi/4/03-certificati
+errori-di-memoria: programmandi/sicurezza/02-oltre-il-confine, programmandi/sicurezza/03-numeri-che-traboccano, sistemi/2.7
+sicurezza-dei-sistemi-operativi: custodiendi/2/03-isolamento, custodiendi/2/04-controllo, custodiendi/origini/03-multics, sistemi/6.7
+sicurezza-web: custodiendi/5/01-origine, custodiendi/5/02-sessioni, programmandi/sicurezza/04-quando-un-dato-diventa-un-comando
+analisi-del-malware: custodiendi/origini/05-morris, custodiendi/6/01-tracce, cybernetica/contagio, cybernetica/coevoluzione
+reverse-engineering: sistemi/2.6, programmandi/calcolatore/02-dal-testo-all-esecuzione
+attacchi-di-rete-e-firewall: custodiendi/4/02-filtri, custodiendi/4/04-negazione, custodiendi/4/01-nomi
+rilevamento-delle-intrusioni: custodiendi/6/01-tracce, custodiendi/6/02-frequenza, custodiendi/6/03-soglia, cybernetica/artificiale
+risposta-agli-incidenti: custodiendi/origini/05-morris, cybernetica/autoimmunita
+analisi-forense: custodiendi/7/02-attribuzione
+tracciamento-e-cookie: custodiendi/5/03-tracciamento
+gdpr-anonimizzazione-e-nis2: custodiendi/5/04-riservatezza, custodiendi/5/03-tracciamento
+ia-per-il-rilevamento-e-attacchi-ai-modelli: custodiendi/6/04-spiegazione, custodiendi/6/05-validazione
+
+# GAIA · Matematica
+math-c06: cybernetica/popolazioni, modellandi/m02
+math-c10: inferendi/inferenza, geostat/M04
+math-p01: fabulandi/metrica, quantica/0/01-decisione
+math-p02: quantica/algebra/02-spazi-basi, quantica/algebra/05-applicazioni
+math-p03: quantica/algebra/01-complessi, modellandi/m01
+math-p06: quantica/algebra/11-gruppi, fabulandi/siva
+math-p07: inferendi/informazione, quantica/fisica/03-probabilita
+math-p08: modellandi/m06, modellandi/m01
+math-p09: quantica/algebra/04-fourier, quantica/meccanica/02-onde
+math-p12: quantica/meccanica/08-oscillatore, quantica/meccanica/07-buca
+
+# GAIA · Fisica
+physics-01: geostat/M05
+physics-16: quantica/meccanica/01-stato, modellandi/m03
+physics-17: quantica/meccanica/02-onde
+physics-20: quantica/fisica/03-probabilita
+physics-25: quantica/fisica/05-quanti
+physics-26: quantica/fisica/02-campo
+physics-27: quantica/meccanica/03-ottica
+physics-28: quantica/1/01-cammini
+physics-30: quantica/fisica/04-corpo-nero
+physics-35: quantica/fisica/02-campo
+physics-37: quantica/fisica/06-matrici-onde, quantica/meccanica/04-schroedinger, quantica/meccanica/07-buca
+physics-38: geostat/M19
+physics-40: fabulandi/yuga
+
+# GAIA · Chimica
+chemistry-02: geostat/M19
+chemistry-04: quantica/fisica/05-quanti
+
+# GAIA · Biologia
+biology-01: cybernetica/vita, cybernetica/ordine
+biology-10: cybernetica/simbiosi
+biology-12: inferendi/selezione, cybernetica/simbiosi
+biology-13: cybernetica/ordine, cybernetica/coevoluzione, inferendi/selezione
+biology-16: geostat/M13, geostat/M19
+biology-17: cybernetica/simbiosi, cybernetica/cicli
+biology-21: cybernetica/popolazioni, cybernetica/contagio
+biology-22: cybernetica/cicli, cybernetica/pianeta
+biology-23: cybernetica/instabilita, cybernetica/cicli, geostat/P05
+biology-25: cybernetica/daisyworld, cybernetica/gaia, cybernetica/regolatori, cybernetica/pianeta
+biology-33: cybernetica/gaia

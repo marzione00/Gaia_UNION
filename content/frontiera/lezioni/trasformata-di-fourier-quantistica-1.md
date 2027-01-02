@@ -55,7 +55,7 @@ Più il ritmo è fitto, più i picchi sono radi. Il prodotto fra il passo del ri
 
 Un registro di $n$ qubit ha $N=2^n$ configurazioni, che qui leggiamo come i numeri da $0$ a $N-1$.
 
-::: definizione La trasformata di Fourier quantistica
+::: definizione Trasformata di Fourier quantistica
 È la trasformazione, indicata con $\mathrm{QFT}$, che porta ogni $\ket x$ in una somma di tutti i termini, con ampiezze uguali e fasi che girano a velocità $x$:
 
 $$\mathrm{QFT}\,\ket x=\frac1{\sqrt N}\sum_{y=0}^{N-1}e^{2\pi i\,xy/N}\,\ket y.$$
@@ -75,7 +75,7 @@ $$\sqrt{\frac rN}\,\sum_{j}\parte{r}{\ket{x_0+jr}}\;\parte{f}{\xrightarrow{\;\ma
 [p] $k\,\tfrac Nr$ : i picchi: multipli di $\tfrac Nr$, tutti con probabilità $\tfrac1r$
 :::
 
-::: legge Il pettine diventa un pettine
+::: legge Trasformata di uno stato periodico
 Se $r$ divide $N$, uno stato con ampiezze uguali nei posti $x_0,x_0+r,x_0+2r,\dots$ dà dopo la trasformata soltanto letture della forma $k\tfrac Nr$, ciascuna con probabilità $\tfrac1r$. L'inizio $x_0$ compare nelle fasi e in nessuna probabilità.
 :::
 

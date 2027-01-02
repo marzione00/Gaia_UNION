@@ -45,7 +45,7 @@ In the first example write the missing tests until all the errors are caught. Th
 
 A **test** is an input together with the expected outcome. The expected outcome comes from what the program **must** do: copying it from what it does means promoting the error to a rule.
 
-::: definizione Classes, borders, coverage
+::: definizione Equivalence classes, boundaries, coverage
 An **equivalence class** is a set of inputs that the program should treat in the same way. A **border** is a pair of neighbouring inputs in different classes. **Coverage** says what part of the lines, or of the exits of each choice, has been run by at least one test.
 :::
 

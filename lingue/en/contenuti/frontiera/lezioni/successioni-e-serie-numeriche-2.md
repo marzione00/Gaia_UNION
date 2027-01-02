@@ -66,13 +66,13 @@ $$|\parte{a}{a_n}-\parte{l}{L}|<\parte{e}{\varepsilon}\qquad\text{for every }n\g
 
 The definition is rarely used directly. With it we prove some rules, and then we use the rules.
 
-::: legge The rules of calculation
+::: legge Algebra of limits
 If $a_n\to a$ and $b_n\to b$: $a_n+b_n\to a+b$; $a_nb_n\to ab$; $\tfrac{a_n}{b_n}\to\tfrac ab$ if $b\neq0$. If $a_n\le c_n\le b_n$ and $a=b$, then $c_n\to a$: this is the **squeeze theorem**.
 :::
 
 The rules are silent about **indeterminate forms**, $\tfrac00$, $\tfrac\infty\infty$, $\infty-\infty$, $0\cdot\infty$, $1^\infty$: there the result depends on the case, and the expression must be transformed.
 
-::: legge Monotonic and bounded converges
+::: legge Convergence of monotonic sequences
 An increasing sequence that is bounded above converges, and its limit is the supremum of the values.
 :::
 

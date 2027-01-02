@@ -71,13 +71,13 @@ $$P(y)=\biggl(\frac{\sin\pi\delta}{N\sin(\pi\delta/N)}\biggr)^2,\qquad\parte{f}{
 :::
 Se la fase è un valore leggibile, $\delta$ è zero per quella lettura e un numero intero per tutte le altre: la prima esce con certezza, come nella [lezione precedente](unit:stima-di-fase-2).
 @ If the phase is a readable value, $\delta$ is zero for that reading and an integer for all the others: the first comes out with certainty, as in the [previous lesson](unit:stima-di-fase-2).
-::: legge Quanto spesso la lettura è buona ¦ How often the reading is good
+::: legge Probabilità di una lettura corretta ¦ Probability of a correct reading
 Il valore leggibile più vicino a $\varphi$ esce con probabilità almeno $\tfrac4{\pi^2}\approx40{,}5\%$. Uno dei due che racchiudono $\varphi$ esce con probabilità almeno $\tfrac8{\pi^2}\approx81\%$.
 @ The readable value nearest to $\varphi$ comes out with probability at least $\tfrac4{\pi^2}\approx40.5\%$. One of the two that enclose $\varphi$ comes out with probability at least $\tfrac8{\pi^2}\approx81\%$.
 :::
 **Qualche qubit in più.** Vogliamo $m$ cifre binarie, cioè un errore minore di $\tfrac1{2^m}$. Con $t=m+e$ controlli ogni posto è largo $\tfrac1{2^t}$, e si può sbagliare di $2^e$ posti restando entro l'errore voluto. Le code scendono abbastanza in fretta perché bastino pochi $e$.
 @ **A few extra qubits.** We want $m$ binary digits, that is an error smaller than $\tfrac1{2^m}$. With $t=m+e$ controls each place is $\tfrac1{2^t}$ wide, and one can be wrong by $2^e$ places while staying within the desired error. The tails fall fast enough for a few $e$ to suffice.
-::: legge Cifre sicure ¦ Safe digits
+::: legge Numero di controlli per la precisione voluta ¦ Number of controls for the wanted precision
 Per avere $m$ cifre con probabilità di sbagliare al più $\varepsilon$ bastano
 @ To have $m$ digits with probability of error at most $\varepsilon$ it is enough to have
 = $$t=m+\Bigl\lceil\log_2\Bigl(2+\frac1{2\varepsilon}\Bigr)\Bigr\rceil$$

@@ -4,7 +4,7 @@ import { numero, numeroTeX } from '../../calcolo.js';
 import { PER_POTENZE } from '../comune.js';
 import { Piano } from '../piano.js';
 
-export const titolo = 'Un’area senza fine';
+export const titolo = 'Integrale improprio: convergenza e divergenza';
 /** `limite` è il valore a cui l'area si avvicina, oppure null se cresce senza fine. */
 export const predefiniti = { f: '1/x^2', a: 1, b: 4, fino: 1000, limite: 1 };
 

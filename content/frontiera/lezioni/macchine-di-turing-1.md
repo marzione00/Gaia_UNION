@@ -70,7 +70,7 @@ $$\delta(\,\parte{q}{\text{riporto}},\;\parte{a}{1}\,)=(\,\parte{q}{\text{riport
 
 Una **computazione** è una successione di configurazioni, ognuna ricavata dalla precedente con la tabella. Ne sono possibili tre: si ferma nel sì, si ferma nel no, oppure **non si ferma mai**. La terza possibilità mancava negli automi finiti, e sarà la protagonista delle prossime lezioni.
 
-::: metodo Progettare una macchina
+::: metodo Progetto di una macchina
 1. Descrivi a parole le fasi: «scorri fino in fondo», «torna al segno», «controlla». Ogni fase è uno stato.
 2. Ciò che va ricordato in **poche** varianti sta nello stato: «ho visto una $a$».
 3. Ciò che cresce con l'ingresso va sul nastro, anche con simboli in più: una $X$ sopra le $a$ già contate.
@@ -85,7 +85,7 @@ Turing arrivò al problema seguendo un corso a Cambridge, in cui il docente doma
 
 Anche una macchina così piccola si può dimostrare corretta, con un invariante per ogni stato.
 
-::: legge La macchina aggiunge uno
+::: legge Correttezza della macchina del successore
 Partendo dalla scrittura binaria di $n$, la macchina a due stati si ferma con la scrittura binaria di $n+1$.
 :::
 

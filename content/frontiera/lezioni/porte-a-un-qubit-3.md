@@ -53,7 +53,7 @@ Due punti al loro posto fissano l'intera sfera, come due spilli fissano un fogli
 
 **Comporre due giri.** Prima si gira di $\alpha$ attorno a $\hat a$, poi di $\beta$ attorno a $\hat b$. Il risultato è un giro solo, di un angolo $\gamma$ che si trova moltiplicando le due formule.
 
-::: legge L'angolo di due giri in fila
+::: legge Composizione di due rotazioni
 $$\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2-\sin\tfrac\alpha2\sin\tfrac\beta2\;\hat a\cdot\hat b.$$
 
 Se gli assi coincidono, $\hat a\cdot\hat b=1$ e gli angoli si sommano. Se sono perpendicolari, resta $\cos\tfrac\gamma2=\cos\tfrac\alpha2\cos\tfrac\beta2$.
@@ -63,7 +63,7 @@ Scambiando l'ordine l'angolo resta uguale, e cambia l'asse. Un quarto di giro at
 
 **Raggiungere una porta.** La ricetta del mappamondo, scritta in formule, è una fattorizzazione.
 
-::: legge Tre giri attorno a due assi
+::: legge Decomposizione in tre rotazioni
 Ogni porta a un qubit si scrive, a meno di una fase comune, come
 
 $$U=R_z(\varphi)\,R_y(\theta)\,R_z(\lambda),$$

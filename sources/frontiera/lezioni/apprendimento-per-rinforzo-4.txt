@@ -56,7 +56,7 @@ La curva ha cali vistosi: verso il gruppo $40$ l'agente gioca peggio che al $30$
 # formalismo
 **La strategia come funzione.** Una rete, o quattro pesi, riceve lo stato e dà una **probabilità** a ogni mossa: $\pi_\theta(a\mid s)$. Il caso serve a provare varianti, e rende il risultato una funzione liscia dei pesi.
 @ **The policy as a function.** A network, or four weights, receives the state and gives a **probability** to every move: $\pi_\theta(a\mid s)$. Chance serves to try variants, and makes the result a smooth function of the weights.
-::: legge La spinta delle mosse riuscite ¦ The push of the moves that worked
+::: legge Gradiente della strategia ¦ Policy gradient
 Per far crescere il raccolto medio $J(\theta)$ si seguono
 @ To make the mean takings $J(\theta)$ grow we follow
 = $$\nabla J(\theta)=\mathbb E\Big[\sum_t\nabla\ln\pi_\theta(a_t\mid s_t)\,(G_t-b)\Big],$$

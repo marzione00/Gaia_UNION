@@ -51,7 +51,7 @@ One qubit in a hundred at about $52$ millikelvin. The ion is half and half: cold
 
 ## The formalism {#formalismo}
 
-::: legge Heat and two levels
+::: legge Thermal occupation of two levels
 A system with two levels separated by $hf$, in equilibrium at temperature $T$, is found in $\ket1$ with probability
 
 $$p=\frac1{1+e^{hf/kT}}.$$
@@ -70,7 +70,7 @@ $$p=\frac1{1+e^{\,\parte{s}{hf}/\parte{k}{kT}}}$$
 
 **Three ways of saying “zero”.** The first is **waiting in the cold**: if $kT$ is much smaller than $hf$, after a few $T_1$ the qubit is in $\ket0$ by itself. The second is **measuring and correcting**: the qubit is read and, if $1$ came out, an $X$ is applied. It is quicker, and the error that remains is that of the reading. The third is **optical pumping**, the method of atoms. A laser excites only what is in $\ket1$; the atom falls back at random to $\ket0$ or to $\ket1$; whatever arrives in $\ket0$ no longer sees the laser and stays there.
 
-::: legge Pumping empties quickly
+::: legge Efficiency of pumping
 If at each cycle $\ket0$ is reached with probability $q$, after $n$ cycles $(1-q)^n$ of the initial share remains in $\ket1$.
 :::
 

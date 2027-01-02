@@ -5,7 +5,7 @@ import { Piano } from '../piano.js';
 import { altezze, assi, nomiAssi, percento } from '../punti.js';
 import { dipingi, nuvola, pianoDi, RACCOLTE } from '../zone.js';
 
-export const titolo = 'Alberi: il parere di molti';
+export const titolo = 'Foresta casuale: errore al crescere degli alberi';
 export const predefiniti = { dati: 'lune', alberi: 1, quante: 2, massimo: 100 };
 
 export function apri(q) {

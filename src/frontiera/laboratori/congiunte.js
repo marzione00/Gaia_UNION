@@ -1,4 +1,4 @@
-/** Laboratorio «Due variabili insieme» (3.6.0): una tabella di probabilità con i suoi margini, che si condiziona toccando
+/** Laboratorio «Variabili congiunte» (3.6.0): una tabella di probabilità con i suoi margini, che si condiziona toccando
  * una riga o una colonna, e una nuvola di punti in cui la correlazione si regola con un cursore. */
 import { numero, numeroTeX } from '../calcolo.js';
 import { congiunta, generatore } from '../probabilita.js';
@@ -20,7 +20,7 @@ function tabella(
         ]
     }
 ) {
-    const L = cornice(radice, 'Due variabili: la tabella e i suoi margini', 'lab-congiunte');
+    const L = cornice(radice, 'Variabili congiunte: leggi marginali e condizionate', 'lab-congiunte');
     let T = pesi.map(r => r.slice()),
         scelta = null;
     const quadro = el('div', { class: 'lab-tabella' }),
@@ -232,7 +232,7 @@ function tabella(
 }
 
 function nuvola(radice, { rho = 0.7, taglio = 1, punti = 400, seme = 11 }) {
-    const L = cornice(radice, 'Due variabili: la nuvola e la sua retta', 'lab-congiunte'),
+    const L = cornice(radice, 'Variabili congiunte: correlazione e retta di regressione', 'lab-congiunte'),
         W = 420,
         s = 58,
         O = W / 2,

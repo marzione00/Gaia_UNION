@@ -53,14 +53,14 @@ Le quote di Ada e di Bruno, presi da soli, restano al $50\%$ qualunque cosa facc
 
 Contiamo $+1$ e $-1$ per le due risposte di ciascuno. La **correlazione** è la media del prodotto: quante volte sono uguali, meno quante volte sono diverse.
 
-::: legge L'accordo di una coppia di Bell
+::: legge Correlazioni di una coppia di Bell
 Per $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$, con strumenti girati di $\alpha$ e $\beta$ nel piano $z$, $x$,
 
 $$E(\alpha,\beta)=\cos(\alpha-\beta),\qquad P(\text{uguali})=\frac{1+\cos(\alpha-\beta)}2.$$
 :::
 
-::: legge Nessun messaggio
-Le probabilità delle risposte di Bruno sono le stesse qualunque cosa faccia Ada: misurare in una direzione, in un'altra, applicare una porta, restare ferma.
+::: legge Teorema di non comunicazione
+Le probabilità delle risposte di Bruno sono le stesse qualunque cosa faccia Ada: misurare in una direzione, in un'altra, applicare una porta, restare ferma. È il **teorema di non comunicazione**.
 :::
 
 La seconda legge vale per ogni stato, e mette d'accordo l'intreccio con la relatività: il legame c'è, e nessuno lo può usare come telefono.
@@ -81,7 +81,7 @@ $$\parte{q}{\cos\theta}\qquad\text{contro}\qquad\parte{c}{1-\frac{2\theta}{180°
 
 Si può inventare una fabbrica più astuta, con istruzioni più complicate? John Bell, nel $1964$, dimostrò che nessuna funziona. L'argomento sta in tre angoli, e lo facciamo adesso.
 
-::: legge La disuguaglianza dei tre angoli
+::: legge Disuguaglianza di Bell a tre angoli
 Se le risposte a tre domande sono già scritte nelle scatole, uguali nelle due, allora
 
 $$P(\text{diverse};\,0°,90°)\ \le\ P(\text{diverse};\,0°,45°)+P(\text{diverse};\,45°,90°).$$
@@ -99,9 +99,9 @@ Bell usa due ipotesi ragionevoli. La prima: le risposte erano determinate prima 
 
 **La correlazione.** Giriamo tutti e due i qubit dello stesso angolo nel piano reale. La tabella della coppia è $\tfrac1{\sqrt2}I$, e diventa $\tfrac1{\sqrt2}R\,I\,R^{\mathsf T}=\tfrac1{\sqrt2}I$: resta uguale. Quindi conta solo la differenza $\theta=\alpha-\beta$, e si può mettere Ada a $0°$. Se le esce $+$, Bruno ha $\ket0$, e il suo strumento a $\theta$ risponde $+$ con probabilità $\tfrac{1+\cos\theta}2$. Se le esce $-$, Bruno ha $\ket1$ e risponde $-$ con la stessa probabilità. $\square$
 
-**Nessun messaggio.** Sia $\ket\Psi=\sum_xa_x\ket{x}\ket{\phi_x}$ con $x$ la risposta di Ada in una base qualunque. La probabilità che Bruno risponda $k$ è $\sum_x|a_x|^2|\braket{b_k}{\phi_x}|^2$, cioè il quadrato della lunghezza di $(I\otimes\bra{b_k})\ket\Psi$. Quest'ultima espressione non contiene la base di Ada. $\square$
+**Teorema di non comunicazione.** Sia $\ket\Psi=\sum_xa_x\ket{x}\ket{\phi_x}$ con $x$ la risposta di Ada in una base qualunque. La probabilità che Bruno risponda $k$ è $\sum_x|a_x|^2|\braket{b_k}{\phi_x}|^2$, cioè il quadrato della lunghezza di $(I\otimes\bra{b_k})\ket\Psi$. Quest'ultima espressione non contiene la base di Ada. $\square$
 
-**La disuguaglianza dei tre angoli.** Ogni coppia di scatole contiene tre risposte, per $0°$, $45°$ e $90°$. Se quelle per $0°$ e $90°$ sono diverse, quella per $45°$ è diversa da almeno una delle due. Quindi ogni coppia che conta a sinistra conta anche a destra. E poiché le due scatole hanno le stesse istruzioni, ogni quota si misura chiedendo un angolo ad Ada e l'altro a Bruno. $\square$
+**Disuguaglianza di Bell a tre angoli.** Ogni coppia di scatole contiene tre risposte, per $0°$, $45°$ e $90°$. Se quelle per $0°$ e $90°$ sono diverse, quella per $45°$ è diversa da almeno una delle due. Quindi ogni coppia che conta a sinistra conta anche a destra. E poiché le due scatole hanno le stesse istruzioni, ogni quota si misura chiedendo un angolo ad Ada e l'altro a Bruno. $\square$
 
 ## Esempi svolti {#esempi}
 

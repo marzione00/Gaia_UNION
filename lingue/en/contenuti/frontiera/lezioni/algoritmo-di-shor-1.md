@@ -55,7 +55,7 @@ The drawing is irregular within a period and perfectly regular from one period t
 
 Let $n$ be the number to factor and $a$ a base with no factors in common with $n$. The powers $1,a,a^2,\dots$ modulo $n$ are finite in number and sooner or later return to $1$.
 
-::: definizione The period of a base
+::: definizione Period of a base
 The **period**, or order, of $a$ modulo $n$ is the smallest $r>0$ with $a^r\equiv1\pmod n$. The function $f(x)=a^x\bmod n$ satisfies $f(x+r)=f(x)$, and takes all different values within a period.
 :::
 
@@ -76,7 +76,7 @@ $$\parte{u}{7^4\equiv1}\pmod{15},\qquad\parte{m}{b=7^2\equiv4},\qquad\parte{f}{\
 [f] $\gcd(b\pm1,15)$ : $3$ and $5$ divide one $b-1$ and the other $b+1$
 :::
 
-::: legge From the period to the factors
+::: legge Factors obtained from the period
 If $r$ is even and $a^{r/2}\not\equiv-1\pmod n$, the numbers $\gcd\bigl(a^{r/2}-1,n\bigr)$ and $\gcd\bigl(a^{r/2}+1,n\bigr)$ are proper divisors of $n$. If $n$ is odd and has at least two different prime factors, at least half of the bases satisfy the two conditions.
 :::
 

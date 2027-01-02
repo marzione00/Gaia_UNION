@@ -63,7 +63,7 @@ $$\begin{pmatrix}\parte{L}{l_{11}}&\parte{L}{l_{12}}&\parte{t}{t_1}\\\parte{L}{l
 [u] $1$ : the hook: it multiplies $\vect{t}$ and stays $1$ after every step
 :::
 
-::: legge Composing and inverting movements
+::: legge Composition and inversion of affine transformations
 If $M_1$ has parts $L_1,\vect{t}_1$ and $M_2$ has parts $L_2,\vect{t}_2$, the product $M_2M_1$ has parts $L_2L_1$ and $L_2\vect{t}_1+\vect{t}_2$. If $L$ is invertible, the inverse of $M$ has parts $L^{-1}$ and $-L^{-1}\vect{t}$.
 :::
 

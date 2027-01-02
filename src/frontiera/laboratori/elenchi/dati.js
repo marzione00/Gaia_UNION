@@ -1,40 +1,40 @@
 /** I laboratori di Cogitastra, la galassia dei dati. */
 export const DATI = {
     dati: {
-        nome: 'Dati',
+        nome: 'Statistica descrittiva',
         galassia: 'dati',
         stazione: 'statistica-descrittiva',
         testo: 'Sposta un valore e guarda media e mediana, cambia le classi di un istogramma, confronta gruppi e coppie di misure.',
         banco: [
             ['Centro e dispersione', 'statistica-descrittiva-1'],
-            ['Più gruppi', 'statistica-descrittiva-2'],
-            ['Classi e densità', 'statistica-descrittiva-3'],
-            ['Coppie di misure', 'statistica-descrittiva-4']
+            ['Confronto fra gruppi', 'statistica-descrittiva-2'],
+            ['Istogramma e densità', 'statistica-descrittiva-3'],
+            ['Correlazione e retta', 'statistica-descrittiva-4']
         ],
         apri: () => import('../dati.js')
     },
     stime: {
-        nome: 'Stime',
+        nome: 'Stima dei parametri',
         galassia: 'dati',
         stazione: 'stima',
         testo: 'Fai gareggiare più stimatori, cerca il parametro che rende i dati più probabili, aggiorna un’opinione.',
         banco: [
-            ['Una gara fra stimatori', 'stima-1'],
-            ['La verosimiglianza', 'stima-3'],
-            ['Un’opinione che impara', 'stima-4']
+            ['Confronto fra stimatori', 'stima-1'],
+            ['Funzione di verosimiglianza', 'stima-3'],
+            ['Stima bayesiana', 'stima-4']
         ],
         apri: () => import('../stime.js')
     },
     intervalli: {
-        nome: 'Intervalli',
+        nome: 'Intervalli di confidenza',
         galassia: 'dati',
         stazione: 'intervalli-di-confidenza',
         testo: 'Lancia cento reti sullo stesso numero, controlla una promessa, ripesca da un campione, unisci più studi.',
         banco: [
-            ['Cento reti', 'intervalli-di-confidenza-1'],
-            ['Una quota', 'intervalli-di-confidenza-3', 'quote'],
-            ['Ripescare', 'intervalli-di-confidenza-3', 'ripesca'],
-            ['Più studi', 'intervalli-di-confidenza-4']
+            ['Copertura di un intervallo', 'intervalli-di-confidenza-1'],
+            ['Intervalli per una proporzione', 'intervalli-di-confidenza-3', 'quote'],
+            ['Ricampionamento', 'intervalli-di-confidenza-3', 'ripesca'],
+            ['Combinazione di più studi', 'intervalli-di-confidenza-4']
         ],
         apri: () => import('../intervalli.js')
     },
@@ -44,10 +44,10 @@ export const DATI = {
         stazione: 'test-di-ipotesi',
         testo: 'Rimescola le etichette, scegli una soglia fra due campane, leggi una tabella di conteggi, prova cento ipotesi.',
         banco: [
-            ['Rimescolare', 'test-di-ipotesi-1'],
+            ['Test di permutazione', 'test-di-ipotesi-1'],
             ['Errori e potenza', 'test-di-ipotesi-2'],
-            ['Tabelle', 'test-di-ipotesi-3'],
-            ['Cento prove', 'test-di-ipotesi-4']
+            ['Test chi quadro', 'test-di-ipotesi-3'],
+            ['Confronti multipli', 'test-di-ipotesi-4']
         ],
         apri: () => import('../verifica.js')
     },
@@ -57,23 +57,23 @@ export const DATI = {
         stazione: 'regressione',
         testo: 'Una retta con le sue fasce, il ventaglio di molti campioni, due cause insieme, il peso di ogni punto.',
         banco: [
-            ['La retta e le fasce', 'regressione-1'],
-            ['Un ventaglio di rette', 'regressione-2'],
-            ['Due cause', 'regressione-3'],
-            ['Il peso dei punti', 'regressione-4']
+            ['Retta e fasce di incertezza', 'regressione-1'],
+            ['Variabilità della pendenza', 'regressione-2'],
+            ['Due variabili esplicative', 'regressione-3'],
+            ['Punti influenti', 'regressione-4']
         ],
         apri: () => import('../regressione.js')
     },
     varianza: {
-        nome: 'Varianza e ranghi',
+        nome: 'Analisi della varianza',
         galassia: 'dati',
         stazione: 'anova-e-test-non-parametrici',
         testo: 'Allontana i gruppi, leggi il rapporto F, combina due fattori, conserva soltanto l’ordine dei dati.',
         banco: [
-            ['Fra e dentro', 'anova-e-test-non-parametrici-1'],
-            ['Il rapporto F', 'anova-e-test-non-parametrici-2'],
-            ['Due fattori', 'anova-e-test-non-parametrici-3'],
-            ['Soltanto l’ordine', 'anova-e-test-non-parametrici-4']
+            ['Variabilità fra ed entro i gruppi', 'anova-e-test-non-parametrici-1'],
+            ['Legge F', 'anova-e-test-non-parametrici-2'],
+            ['Disegno a due fattori', 'anova-e-test-non-parametrici-3'],
+            ['Test sui ranghi', 'anova-e-test-non-parametrici-4']
         ],
         apri: () => import('../varianza.js')
     },
@@ -83,23 +83,23 @@ export const DATI = {
         stazione: 'serie-temporali',
         testo: 'Dividi una serie in tendenza, stagione e resto, misurane la memoria, prevedila, scopri correlazioni nate dal nulla.',
         banco: [
-            ['Tre parti', 'serie-temporali-1'],
-            ['La memoria', 'serie-temporali-2'],
-            ['Prevedere', 'serie-temporali-3'],
-            ['Dal nulla', 'serie-temporali-4']
+            ['Scomposizione di una serie', 'serie-temporali-1'],
+            ['Autocorrelazione', 'serie-temporali-2'],
+            ['Previsione', 'serie-temporali-3'],
+            ['Correlazioni spurie', 'serie-temporali-4']
         ],
         apri: () => import('../serie.js')
     },
     validazione: {
-        nome: 'Validazione',
+        nome: 'Validazione dei modelli',
         galassia: 'dati',
         stazione: 'impostazione-e-validazione',
         testo: 'Piega una curva finché impara a memoria, dividi l’errore in tre pezzi, fai ruotare le parti, scopri una risposta che trapela.',
         banco: [
-            ['Quanto si piega', 'impostazione-e-validazione-1'],
-            ['Tre pezzi di errore', 'impostazione-e-validazione-2'],
-            ['Parti a rotazione', 'impostazione-e-validazione-3'],
-            ['La risposta trapela', 'impostazione-e-validazione-4']
+            ['Grado di un polinomio', 'impostazione-e-validazione-1'],
+            ['Distorsione e varianza', 'impostazione-e-validazione-2'],
+            ['Validazione incrociata', 'impostazione-e-validazione-3'],
+            ['Fuga di informazione', 'impostazione-e-validazione-4']
         ],
         apri: () => import('../validazione.js')
     },
@@ -109,10 +109,10 @@ export const DATI = {
         stazione: 'classificazione',
         testo: 'Fai votare i vicini, adatta una probabilità, sposta una soglia fra due errori, leggi duecento cifre scritte a mano.',
         banco: [
-            ['Il voto dei vicini', 'classificazione-1'],
-            ['Una probabilità', 'classificazione-2'],
-            ['La soglia', 'classificazione-3'],
-            ['Dieci cifre', 'classificazione-4']
+            ['Vicini più prossimi', 'classificazione-1'],
+            ['Regressione logistica', 'classificazione-2'],
+            ['Scelta della soglia', 'classificazione-3'],
+            ['Classificazione di cifre', 'classificazione-4']
         ],
         apri: () => import('../classifica.js')
     },
@@ -122,10 +122,10 @@ export const DATI = {
         stazione: 'alberi-ed-ensemble',
         testo: 'Scegli una domanda, fai crescere un albero, chiedi il parere a cento, correggi gli errori uno strato alla volta.',
         banco: [
-            ['Un taglio', 'alberi-ed-ensemble-2'],
-            ['Un albero', 'alberi-ed-ensemble-1'],
-            ['Una foresta', 'alberi-ed-ensemble-3'],
-            ['Correzioni in fila', 'alberi-ed-ensemble-4']
+            ['Scelta di una suddivisione', 'alberi-ed-ensemble-2'],
+            ['Albero di decisione', 'alberi-ed-ensemble-1'],
+            ['Foresta casuale', 'alberi-ed-ensemble-3'],
+            ['Boosting del gradiente', 'alberi-ed-ensemble-4']
         ],
         apri: () => import('../alberi.js')
     },
@@ -135,10 +135,10 @@ export const DATI = {
         stazione: 'metodi-kernel',
         testo: 'Allarga la strada fra due classi, solleva i punti per separarli, scegli quanti errori ammettere, prevedi con un’incertezza.',
         banco: [
-            ['La strada', 'metodi-kernel-1'],
-            ['La salita', 'metodi-kernel-2'],
-            ['Errori ammessi', 'metodi-kernel-3'],
-            ['Previsioni incerte', 'metodi-kernel-4']
+            ['Margine massimo', 'metodi-kernel-1'],
+            ['Trasformazione dei dati', 'metodi-kernel-2'],
+            ['Margine morbido', 'metodi-kernel-3'],
+            ['Processi gaussiani', 'metodi-kernel-4']
         ],
         apri: () => import('../margine.js')
     },
@@ -148,11 +148,11 @@ export const DATI = {
         stazione: 'raggruppamento',
         testo: 'Sposta i centri finché si fermano, sovrapponi campane, taglia un albero di fusioni, segui le zone fitte, conta i gruppi veri.',
         banco: [
-            ['I centri', 'raggruppamento-1'],
-            ['Il miscuglio', 'raggruppamento-2'],
-            ['Le fusioni', 'raggruppamento-3'],
-            ['Le zone fitte', 'raggruppamento-3', 'densita'],
-            ['Quanti gruppi', 'raggruppamento-4']
+            ['Algoritmo delle k medie', 'raggruppamento-1'],
+            ['Modelli a miscuglio', 'raggruppamento-2'],
+            ['Raggruppamento gerarchico', 'raggruppamento-3'],
+            ['Raggruppamento per densità', 'raggruppamento-3', 'densita'],
+            ['Scelta del numero di gruppi', 'raggruppamento-4']
         ],
         apri: () => import('../raggruppa.js')
     },
@@ -162,101 +162,101 @@ export const DATI = {
         stazione: 'analisi-delle-componenti-principali',
         testo: 'Cerca la direzione più larga, disegna una mappa di vini, rifai una cifra con pochi numeri, stendi una nuvola arrotolata.',
         banco: [
-            ['L’ombra', 'analisi-delle-componenti-principali-1'],
-            ['La mappa dei vini', 'analisi-delle-componenti-principali-3'],
-            ['Rifare una cifra', 'analisi-delle-componenti-principali-2'],
-            ['Una nuvola arrotolata', 'analisi-delle-componenti-principali-4']
+            ['Direzione di massima varianza', 'analisi-delle-componenti-principali-1'],
+            ['Scelta del numero di componenti', 'analisi-delle-componenti-principali-3'],
+            ['Ricostruzione di un’immagine', 'analisi-delle-componenti-principali-2'],
+            ['Riduzione non lineare', 'analisi-delle-componenti-principali-4']
         ],
         apri: () => import('../componenti.js')
     },
     indizi: {
-        nome: 'Indizi e credenze',
+        nome: 'Reti bayesiane',
         galassia: 'dati',
         stazione: 'reti-bayesiane',
         testo: 'Accendi un indizio e guarda cambiare le altre probabilità, segui i cammini aperti, estrai casi, scopri uno stato nascosto.',
         banco: [
-            ['Una rete', 'reti-bayesiane-1'],
-            ['I cammini', 'reti-bayesiane-2'],
-            ['Rispondere estraendo', 'reti-bayesiane-3'],
-            ['Stati nascosti', 'reti-bayesiane-4']
+            ['Aggiornamento delle probabilità', 'reti-bayesiane-1'],
+            ['Cammini aperti e chiusi', 'reti-bayesiane-2'],
+            ['Metodi di campionamento', 'reti-bayesiane-3'],
+            ['Modello di Markov nascosto', 'reti-bayesiane-4']
         ],
         apri: () => import('../indizi.js')
     },
     neuroni: {
-        nome: 'Neuroni',
+        nome: 'Reti neurali',
         galassia: 'dati',
         stazione: 'gradiente-e-retropropagazione',
         testo: 'Allena una rete su un confine curvo, fai tornare indietro le derivate di un conto, scendi una valle stretta, attraversa trenta strati.',
         banco: [
-            ['Una rete', 'gradiente-e-retropropagazione-1'],
-            ['Il conto all’indietro', 'gradiente-e-retropropagazione-2'],
-            ['La discesa', 'gradiente-e-retropropagazione-3'],
-            ['Molti strati', 'gradiente-e-retropropagazione-4']
+            ['Addestramento di una rete', 'gradiente-e-retropropagazione-1'],
+            ['Retropropagazione', 'gradiente-e-retropropagazione-2'],
+            ['Algoritmi di discesa', 'gradiente-e-retropropagazione-3'],
+            ['Stabilità del segnale', 'gradiente-e-retropropagazione-4']
         ],
         apri: () => import('../neuroni.js')
     },
     filtri: {
-        nome: 'Filtri',
+        nome: 'Reti convoluzionali',
         galassia: 'dati',
         stazione: 'reti-convoluzionali',
         testo: 'Fai scorrere una finestra su un’immagine, conta i pesi di una pila di strati, sposta una cifra, guarda che cosa accende una rete.',
         banco: [
-            ['La finestra', 'reti-convoluzionali-1'],
-            ['La cifra spostata', 'reti-convoluzionali-2'],
-            ['La pila', 'reti-convoluzionali-3'],
-            ['Le mappe', 'reti-convoluzionali-4']
+            ['Convoluzione', 'reti-convoluzionali-1'],
+            ['Equivarianza per traslazioni', 'reti-convoluzionali-2'],
+            ['Dimensioni e pesi degli strati', 'reti-convoluzionali-3'],
+            ['Mappe di una rete addestrata', 'reti-convoluzionali-4']
         ],
         apri: () => import('../filtri.js')
     },
     attenzione: {
-        nome: 'Attenzione',
+        nome: 'Attenzione e transformer',
         galassia: 'dati',
         stazione: 'transformer',
         testo: 'Taglia le parole in pezzi, guarda una parola che interroga le altre, segui una rete che riconosce un motivo, scrivi un testo una parola alla volta.',
         banco: [
-            ['Ogni parola interroga', 'transformer-2'],
-            ['I pezzi', 'transformer-1'],
-            ['Un motivo che torna', 'transformer-3'],
-            ['Una parola alla volta', 'transformer-4']
+            ['Meccanismo di attenzione', 'transformer-2'],
+            ['Scomposizione in token', 'transformer-1'],
+            ['Attenzione su due strati', 'transformer-3'],
+            ['Generazione di un testo', 'transformer-4']
         ],
         apri: () => import('../attenzione.js')
     },
     genera: {
-        nome: 'Generare',
+        nome: 'Modelli generativi',
         galassia: 'dati',
         stazione: 'modelli-generativi',
         testo: 'Tocca un piano e disegna una cifra mai scritta, imita due gobbe con una campana, fai tornare una forma dal rumore, insisti su una richiesta.',
         banco: [
-            ['Il piano delle cifre', 'modelli-generativi-1'],
-            ['Coprire o scegliere', 'modelli-generativi-2'],
-            ['Dal rumore', 'modelli-generativi-3'],
-            ['La richiesta', 'modelli-generativi-4']
+            ['Spazio latente', 'modelli-generativi-1'],
+            ['Divergenza nei due versi', 'modelli-generativi-2'],
+            ['Modelli di diffusione', 'modelli-generativi-3'],
+            ['Generazione guidata', 'modelli-generativi-4']
         ],
         apri: () => import('../genera.js')
     },
     agenti: {
-        nome: 'Agenti',
+        nome: 'Apprendimento per rinforzo',
         galassia: 'dati',
         stazione: 'apprendimento-per-rinforzo',
         testo: 'Tira leve dai premi sconosciuti, guarda il valore di un arrivo allargarsi in un labirinto, impara un sentiero cadendo, tieni un’asta in piedi.',
         banco: [
-            ['Le leve', 'apprendimento-per-rinforzo-1'],
-            ['Il labirinto', 'apprendimento-per-rinforzo-2'],
-            ['Il precipizio', 'apprendimento-per-rinforzo-3'],
-            ['L’asta', 'apprendimento-per-rinforzo-4']
+            ['Esplorazione e sfruttamento', 'apprendimento-per-rinforzo-1'],
+            ['Valore degli stati', 'apprendimento-per-rinforzo-2'],
+            ['Q-learning e SARSA', 'apprendimento-per-rinforzo-3'],
+            ['Gradiente della strategia', 'apprendimento-per-rinforzo-4']
         ],
         apri: () => import('../agenti.js')
     },
     lente: {
-        nome: 'Lente',
+        nome: 'Spiegabilità dei modelli',
         galassia: 'dati',
         stazione: 'spiegabilita-e-limiti',
         testo: 'Chiedi a un modello quali misure usa, dividi il merito di una risposta, inganna una rete con un ritocco invisibile, prova una soglia su due gruppi.',
         banco: [
-            ['Quali misure contano', 'spiegabilita-e-limiti-1'],
-            ['Dividere il merito', 'spiegabilita-e-limiti-2'],
-            ['Il ritocco', 'spiegabilita-e-limiti-3'],
-            ['Due gruppi', 'spiegabilita-e-limiti-4']
+            ['Importanza delle variabili', 'spiegabilita-e-limiti-1'],
+            ['Valori di Shapley', 'spiegabilita-e-limiti-2'],
+            ['Esempi avversari', 'spiegabilita-e-limiti-3'],
+            ['Criteri di equità', 'spiegabilita-e-limiti-4']
         ],
         apri: () => import('../lente.js')
     }

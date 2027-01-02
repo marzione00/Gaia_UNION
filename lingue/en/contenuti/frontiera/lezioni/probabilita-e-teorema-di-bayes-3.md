@@ -55,7 +55,7 @@ The **odds** of a hypothesis $H$ are $\dfrac{P(H)}{P(H^c)}$. The **likelihood ra
 
 From the odds $q$ we return to the probability with $\tfrac{q}{1+q}$: $3:1$ corresponds to $\tfrac34$, $1:4$ to $\tfrac15$.
 
-::: legge Bayes with odds
+::: legge Bayes' theorem in odds form
 $\dfrac{P(H\mid E)}{P(H^c\mid E)}=\dfrac{P(H)}{P(H^c)}\cdot\dfrac{P(E\mid H)}{P(E\mid H^c)}$. If $E_1,\dots,E_n$ are independent both given $H$ and given $H^c$, their ratios multiply.
 :::
 

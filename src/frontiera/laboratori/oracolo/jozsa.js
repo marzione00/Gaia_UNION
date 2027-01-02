@@ -5,7 +5,7 @@ import { freccia, sv } from '../comune.js';
 import { percento, quote } from '../punti.js';
 import { colonneQ, nomiSotto, postiPer, postoToccato } from './barre.js';
 
-export const titolo = 'Oracolo: costante o divisa a metà';
+export const titolo = 'Algoritmo di Deutsch-Jozsa';
 export const predefiniti = { valori: [0, 1, 1, 0, 1, 0, 0, 1] };
 
 export function apri(q) {

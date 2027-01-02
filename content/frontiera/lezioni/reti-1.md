@@ -62,7 +62,7 @@ Le buste di Internet sono organizzate così.
 | **rete**, IP | il viaggio fino al **computer** giusto | gli indirizzi dei due estremi |
 | **collegamento**, Ethernet o Wi-Fi | il passaggio al **vicino** | gli indirizzi delle due schede e un controllo |
 
-Ogni strato usa quello di sotto senza sapere come funziona, e offre un servizio a quello di sopra. Una pagina web viaggia uguale su una fibra e su una radio, perché cambia soltanto l'ultima busta.
+Ogni strato usa quello di sotto senza sapere come funziona, e offre un servizio a quello di sopra. L'aggiunta di un'intestazione a ogni passaggio si chiama **incapsulamento**. Una pagina web viaggia uguale su una fibra e su una radio, perché cambia soltanto l'ultima busta.
 
 ::: lettura Quattro buste
 {"w":420,"h":228,"items":[{"t":"poly","pts":[[10,26],[410,26],[410,176],[10,176]],"close":true,"c":"force4","w":2.2,"parte":"c"},{"t":"text","p":[36.0,106],"s":"14","c":"force4","size":17,"parte":"c"},{"t":"text","p":[388,106],"s":"4","c":"force4","size":17,"parte":"c"},{"t":"text","p":[36,196],"s":"trama","c":"force4","size":14,"parte":"c"},{"t":"poly","pts":[[62,42],[362,42],[362,160],[62,160]],"close":true,"c":"force3","w":2.2,"parte":"r"},{"t":"text","p":[93.0,106],"s":"20","c":"force3","size":17,"parte":"r"},{"t":"text","p":[93,214],"s":"pacchetto","c":"force3","size":14,"parte":"r"},{"t":"poly","pts":[[124,58],[354,58],[354,144],[124,144]],"close":true,"c":"force2","w":2.2,"parte":"t"},{"t":"text","p":[155.0,106],"s":"20","c":"force2","size":17,"parte":"t"},{"t":"text","p":[155,196],"s":"segmento","c":"force2","size":14,"parte":"t"},{"t":"poly","pts":[[186,74],[346,74],[346,128],[186,128]],"close":true,"c":"force","w":2.2,"parte":"m"},{"t":"text","p":[266.0,106],"s":"1000","c":"force","size":17,"parte":"m"},{"t":"text","p":[266,214],"s":"messaggio","c":"force","size":14,"parte":"m"}]}
@@ -77,7 +77,7 @@ $$\parte{c}{14}+\parte{r}{20}+\parte{t}{20}+\parte{m}{1000}+\parte{c}{4}=1058\;\
 
 **Quanto dura un viaggio.** Su ogni tratto un pacchetto paga due tempi diversi. Il tempo di **trasmissione**, $L/R$, serve a spingere gli $L$ bit sulla linea che ne porta $R$ al secondo. Il tempo di **propagazione**, $d/v$, serve al primo bit per percorrere la distanza $d$ alla velocità $v$, che nella fibra è circa $200\,000$ km al secondo. A questi si aggiungono le code nei nodi affollati.
 
-::: legge Pacchetti attraverso più tratti
+::: legge Tempo di consegna su più tratti
 Un messaggio diviso in $k$ pacchetti da $L$ bit attraversa $n$ tratti uguali, ciascuno con velocità $R$, ritardo $p$ e nessuna coda, in un tempo
 
 $$T=(n+k-1)\,\frac LR+n\,p.$$

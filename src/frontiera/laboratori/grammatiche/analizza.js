@@ -5,7 +5,7 @@ import { el, sv } from '../comune.js';
 import { LARGO } from '../piano.js';
 import { campoParola, disegnaAlbero } from './disegno.js';
 
-export const titolo = 'Un simbolo avanti';
+export const titolo = 'Analisi LL(1): pila e tabella';
 export const predefiniti = {
     regole: ['E -> T R', 'R -> + T R | ε', 'T -> F S', 'S -> * F S | ε', 'F -> ( E ) | n'],
     parola: 'n+n*n',

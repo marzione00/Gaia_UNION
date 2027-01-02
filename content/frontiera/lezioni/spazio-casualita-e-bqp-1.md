@@ -47,13 +47,13 @@ Avanza un passo alla volta e guarda i due contatori: i finali visti crescono, i 
 
 La **memoria** usata da una macchina è il numero di caselle in cui scrive. L'ingresso si può rileggere quante volte si vuole, e le sue caselle restano fuori dal conto.
 
-::: definizione PSPACE e L
+::: definizione Classi PSPACE e L
 **PSPACE** raccoglie i problemi che si decidono con una memoria limitata da un polinomio in $n$, senza limiti di tempo. **L** raccoglie quelli per cui bastano $c\log n$ caselle.
 :::
 
 Con $c\log n$ caselle si tiene un numero fisso di **posizioni** nell'ingresso: alcuni segnalibri, e nient'altro.
 
-::: legge Tempo e spazio
+::: legge Relazioni fra tempo e spazio
 In $t$ passi si scrivono al più $t$ caselle. Con $s\ge\log n$ caselle, un calcolo che si ferma dura al più $2^{cs}$ passi. Quindi
 
 $$L\subseteq P\subseteq NP\subseteq PSPACE\subseteq EXP.$$
@@ -73,7 +73,7 @@ $$\text{situazioni}=\parte{q}{|Q|}\cdot\parte{p}{s}\cdot\parte{c}{2^{s}}$$
 Una formula come $\exists x\,\forall y\,\exists z\;\varphi(x,y,z)$, senza variabili libere, è vera o falsa. Il problema **TQBF** chiede quale dei due casi vale.
 :::
 
-::: legge Il gioco completo
+::: legge Completezza di TQBF
 TQBF è **PSPACE-completo**: sta in PSPACE, e ogni problema di PSPACE vi si riduce in tempo polinomiale.
 :::
 

@@ -1,5 +1,4 @@
 {
- "Regressione: due cause insieme": "Regression: two causes together",
  "soltanto x": "only x",
  "x e il gruppo": "x and the group",
  "x, il gruppo e il loro prodotto": "x, the group and their product",
@@ -18,5 +17,6 @@
  "Ogni gruppo ha la sua pendenza: {0} e {1}.": "Each group has its own slope: {0} and {1}.",
  "!costante": "constant",
  "!termine": "term",
- "!coefficiente": "coefficient"
+ "!coefficiente": "coefficient",
+ "Due variabili esplicative e interazione": "Two explanatory variables and interaction"
 }

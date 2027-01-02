@@ -54,7 +54,7 @@ In the narrow valley no step satisfies both directions. Rescaling $y$ the curves
 For a function with Hessian $H$ whose eigenvalues lie between $m>0$ and $M$, the **condition number** is $\kappa=\tfrac Mm$: how many times the steepest direction is more curved than the gentlest.
 :::
 
-::: legge How fast the descent runs
+::: legge Rate of convergence of the descent
 On a quadratic function the descent converges if and only if $0<\eta<\tfrac2M$. The best step is $\eta=\tfrac2{m+M}$, and every step multiplies the error by at most $\dfrac{\kappa-1}{\kappa+1}$.
 :::
 

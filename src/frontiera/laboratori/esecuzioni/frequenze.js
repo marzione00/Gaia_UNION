@@ -6,7 +6,7 @@ import { PER_POTENZE, pulsante, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { assi, percento, quote } from '../punti.js';
 
-export const titolo = 'Esecuzioni: quante ne servono';
+export const titolo = 'Frequenze e incertezza statistica';
 export const predefiniti = { p: 0.3, colpi: 300, seme: 1 };
 const CORSE = 20,
     MASSIMO = 3000;

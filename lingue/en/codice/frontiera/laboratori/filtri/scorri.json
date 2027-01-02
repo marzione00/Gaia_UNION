@@ -1,5 +1,4 @@
 {
- "Filtri: una finestra che scorre": "Filters: a sliding window",
  "bordi verticali": "vertical edges",
  "bordi orizzontali": "horizontal edges",
  "!contorno": "outline",
@@ -20,5 +19,6 @@
  "tacca sinistra": null,
  "prodotto {0}": null,
  "tacca sinistra nome-tappa": null,
- "piena": null
+ "piena": null,
+ "Convoluzione di un’immagine con un filtro": "Convolution of an image with a filter"
 }

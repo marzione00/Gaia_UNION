@@ -8,7 +8,7 @@ import { Piano } from '../piano.js';
 import { assi, nomiAssi, pallino } from '../punti.js';
 import { legenda, nuvola, pianoDi, RACCOLTE } from '../zone.js';
 
-export const titolo = 'Alberi: quanto vale una domanda';
+export const titolo = 'Scelta di una suddivisione: guadagno';
 export const predefiniti = { dati: 'petali', variabile: 0, soglia: 5, misura: 'gini' };
 const MISURE = [
     ['gini', 'indice di Gini'],

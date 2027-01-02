@@ -69,7 +69,7 @@ $$\max_{\parte{e}{|\delta_i|\le\varepsilon}}L(x+\delta),\qquad\parte{g}{\delta=\
 
 The derivative is the same as in training, computed with respect to the **input** instead of the weights. Repeating in small steps, coming back into the box every time, finds even worse cases.
 
-::: legge Disagreement grows with the root, agreement with the number
+::: legge Effect of the dimension
 For a linear answer $w\cdot x$ with $n$ inputs, a retouch of size $\varepsilon$ with random signs shifts it by about $\varepsilon\lVert w\rVert$, the worst one by $\varepsilon\sum_i|w_i|$. The ratio grows like $\sqrt n$: the more inputs there are, the further the worst case moves from the average case.
 :::
 

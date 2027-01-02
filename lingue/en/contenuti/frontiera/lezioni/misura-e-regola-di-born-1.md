@@ -57,7 +57,7 @@ $$\ket\Psi=a_0\ket0\ket{\phi_0}+a_1\ket1\ket{\phi_1},$$
 
 where $\ket{\phi_0}$ and $\ket{\phi_1}$ are states of the other qubits, of length $1$, and $|a_0|^2+|a_1|^2=1$.
 
-::: legge The Born rule for one qubit
+::: legge Born rule for one qubit
 The **measurement gate** on that qubit gives $x$, equal to $0$ or $1$, with probability $|a_x|^2$. The register is then in the state $\ket x\ket{\phi_x}$.
 :::
 

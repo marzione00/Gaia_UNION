@@ -4,7 +4,7 @@ import { traduci } from '../../sistemi.js';
 import { freccia, sv } from '../comune.js';
 import { LARGO, toccato } from '../piano.js';
 
-export const titolo = 'Dove porta un indirizzo';
+export const titolo = 'Traduzione degli indirizzi virtuali';
 export const predefiniti = { tabella: [5, 2, null, 7, 0, null, 3, null], scarto: 4, indirizzo: 27, quadri: 8 };
 const ALTO = 340,
     RIGA = 31;

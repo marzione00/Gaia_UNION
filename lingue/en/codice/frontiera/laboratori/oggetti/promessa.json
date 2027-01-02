@@ -1,5 +1,4 @@
 {
- "Una promessa mantenuta dai metodi": "A promise kept by the methods",
  "Coppia": "Pair",
  "if a < b: b = b - 1": null,
  "Campi scrivibili da fuori": "Fields writable from outside",
@@ -20,5 +19,6 @@
  "buono": null,
  "male": null,
  "!promessa": "promise",
- "!adesso": "now"
+ "!adesso": "now",
+ "Invariante di un oggetto: stati ammessi": "Invariant of an object: allowed states"
 }

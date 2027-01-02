@@ -266,6 +266,6 @@ Raddoppi il numero di neuroni di ogni strato e lasci uguale la deviazione dei pe
 
 **Prima di questa lezione**: [Algoritmi di addestramento](unit:gradiente-e-retropropagazione-3).
 
-**Dopo questa lezione**: [Convoluzione discreta](unit:reti-convoluzionali-1); [Architettura a blocchi](unit:transformer-3).
+**Dopo questa lezione**: [Convoluzione discreta](unit:reti-convoluzionali-1); [Architettura a blocchi](unit:transformer-3); [Ansatz e regola dello spostamento](unit:metodi-variazionali-vqe-e-qaoa-2).
 
 **Per approfondire**: K. He, X. Zhang, S. Ren, J. Sun, «Deep Residual Learning for Image Recognition», 2015; X. Glorot, Y. Bengio, «Understanding the difficulty of training deep feedforward neural networks», 2010; N. Srivastava e altri, «Dropout», *JMLR*, 2014.

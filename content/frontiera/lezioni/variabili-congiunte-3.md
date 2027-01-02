@@ -53,7 +53,7 @@ Il centro della striscia sta in $-0{,}6\,x$: con $x=1{,}5$ il consumo previsto �
 $E(Y\mid X=x)=\sum_y y\,p(y\mid x)$, oppure $\int y\,f(y\mid x)\,dy$. Al variare di $x$ è una funzione; valutata in $X$ è una nuova variabile aleatoria, $E(Y\mid X)$.
 :::
 
-::: legge Media e varianza a tappe
+::: legge Media e varianza totali
 $E(Y)=E\big(E(Y\mid X)\big)$ e $\operatorname{Var}(Y)=E\big(\operatorname{Var}(Y\mid X)\big)+\operatorname{Var}\big(E(Y\mid X)\big)$.
 :::
 
@@ -70,7 +70,7 @@ $$\operatorname{Var}(S)=\parte{d}{E(N)\,\sigma^2}+\parte{f}{\operatorname{Var}(N
 
 Le due formule valgono per ogni coppia, discreta o continua, legata in qualunque modo. Il guadagno pratico sta nella scelta della variabile da fissare: si prende quella che, una volta nota, rende ordinario il resto del problema. Nel negozio è il numero dei clienti, in una coda è il numero di persone davanti, in un gioco è l'esito della prima mossa.
 
-::: legge La retta che prevede meglio
+::: legge Retta di minimo errore quadratico medio
 Fra tutte le rette, quella che rende minimo l'errore quadratico medio $E\big((Y-a-bX)^2\big)$ è $\hat Y=E(Y)+\rho\,\dfrac{\sigma_Y}{\sigma_X}\,(X-E(X))$, con errore $\sigma_Y^2(1-\rho^2)$. Se la coppia è normale, è anche la migliore fra tutte le funzioni.
 :::
 

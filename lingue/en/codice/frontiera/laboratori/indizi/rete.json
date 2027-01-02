@@ -1,5 +1,4 @@
 {
- "Indizi e credenze: una rete": "Clues and beliefs: a network",
  "Indizi": "Clues",
  "Il prossimo valore lo fisso io, con le mie mani": "I set the next value myself, with my own hands",
  "sì": "yes",
@@ -13,5 +12,6 @@
  "questo indizio": "this clue",
  "questi indizi": "these clues",
  "Con questi indizi nessuna delle altre probabilità si sposta in modo visibile.": "With these clues none of the other probabilities moves visibly.",
- "!no": "no"
+ "!no": "no",
+ "Rete bayesiana: aggiornamento delle probabilità": "Bayesian network: updating of the probabilities"
 }

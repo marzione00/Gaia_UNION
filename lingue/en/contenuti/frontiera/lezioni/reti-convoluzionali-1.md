@@ -71,11 +71,11 @@ With $k$ odd, $p=\tfrac{k-1}2$ and $s=1$ the map has the same size as the image.
 
 **More channels.** A colour image has three sheets on top of each other: red, green, blue. A filter then has $3$ layers of weights, one per sheet, and sums over all of them: $k\cdot k\cdot3$ weights and a single map. One layer of the network uses many filters together and produces as many maps, which become the channels of the next layer.
 
-::: legge Shift and filter, filter and shift
+::: legge Translation equivariance
 Away from the margins, if the image shifts by some squares the map shifts by the same squares and its values stay the same.
 :::
 
-This property is called **equivariance** under shifts: what a filter learns to recognise in one corner, it recognises everywhere.
+This property is called **equivariance** under translations: what a filter learns to recognise in one corner, it recognises everywhere.
 
 **Famous filters.** Nine weights equal to $\tfrac19$ average the neighbours and blur the image. The filter with $8$ in the centre and $-1$ around it responds to every change, in any direction. The one in the experiment is named after Irwin Sobel. In both edge finders the sum of the weights is zero: on a uniform tone they are silent.
 

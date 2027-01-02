@@ -79,7 +79,7 @@ $$\parte{f}{F}\big(\parte{s}{T}x\big)=\parte{s}{T}\big(\parte{f}{F}x\big)$$
 = $$v_f=\max_{r,c}M^{(f)}_{r,c},\qquad \text{⟦punteggi¦scores⟧}=Wv+b.$$
 La rete del laboratorio ha tre strati, con $8$, $12$ e $20$ filtri $3\times3$, e poi questo massimo. In tutto $3346$ pesi, contro i $3730$ della rete densa.
 @ The laboratory's network has three layers, with $8$, $12$ and $20$ filters $3\times3$, and then this maximum. In all $3346$ weights, against the $3730$ of the dense network.
-::: legge La struttura è un'ipotesi ¦ Structure is a hypothesis
+::: legge Convoluzione e simmetria per traslazioni ¦ Convolution and translational symmetry
 Una trasformazione lineare che commuta con tutti gli spostamenti è un filtro. Scegliere i filtri significa dichiarare, prima di vedere i dati, che un oggetto resta lo stesso quando cambia posto.
 @ A linear transformation that commutes with all shifts is a filter. Choosing filters means declaring, before seeing the data, that an object stays the same when it changes place.
 :::

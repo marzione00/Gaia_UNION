@@ -6,7 +6,7 @@ import { scelta } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, assi, finestraDi, percento } from '../punti.js';
 
-export const titolo = 'Serie: prevedere il prossimo valore';
+export const titolo = 'Previsione: errore sul passato';
 export const predefiniti = {
     valori: [12, 15, 21, 18, 14, 17, 24, 20, 15, 20, 26, 22, 18, 21, 29, 24],
     periodo: 4,

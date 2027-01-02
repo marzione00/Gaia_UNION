@@ -74,7 +74,7 @@ In pratica si seguono quattro passi.
 @ Repeat for the other vectors.
 Quando $V=W=\mathbb{R}^n$ e si usa una sola base, con i vettori in colonna in $P$, il legame con la matrice consueta $A$ è una formula.
 @ When $V=W=\mathbb{R}^n$ and a single basis is used, with its vectors as columns in $P$, the link with the usual matrix $A$ is a formula.
-::: legge La stessa trasformazione in un'altra base ¦ The same transformation in another basis
+::: legge Similitudine di matrici ¦ Similarity of matrices
 Se $A$ è la matrice di $T$ nelle coordinate consuete, quella nella base delle colonne di $P$ è $M=P^{-1}AP$. Viceversa $A=PMP^{-1}$.
 @ If $A$ is the matrix of $T$ in the usual coordinates, the one in the basis of the columns of $P$ is $M=P^{-1}AP$. Conversely $A=PMP^{-1}$.
 :::

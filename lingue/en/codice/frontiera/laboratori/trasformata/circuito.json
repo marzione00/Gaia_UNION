@@ -1,5 +1,4 @@
 {
- "Trasformata: il circuito, una porta alla volta": "Transform: the circuit, one gate at a time",
  "Porte eseguite": "Gates run",
  "numero x nel registro": "number x in the register",
  "{0}, cioè {1}": "{0}, that is {1}",
@@ -18,5 +17,6 @@
  "dopo": null,
  "due": null,
  "uno": null,
- "destra": null
+ "destra": null,
+ "Circuito della trasformata di Fourier": "Circuit of the Fourier transform"
 }

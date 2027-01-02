@@ -48,7 +48,7 @@ Nel terzo esempio trova i due salti: quale serve a evitare il ramo sbagliato e q
 # formalismo
 La macchina ha una pila di valori, un elenco di nomi e sei istruzioni: `metti` un numero in cima, `leggi` un nome e mettine il valore in cima, `scrivi` la cima in un nome, `fai` un'operazione fra i due valori in cima, `salta a` un'istruzione, `se falso salta a`, che toglie la cima e decide.
 @ The machine has a stack of values, a list of names and six instructions: `put` a number on top, `load` a name and put its value on top, `store` the top into a name, `do` an operation between the two top values, `jump to` an instruction, `if false jump to`, which removes the top and decides.
-::: definizione La traduzione di un'espressione ¦ The translation of an expression
+::: definizione Traduzione di un'espressione ¦ Translation of an expression
 Si scrive $C(e)$ per le istruzioni che calcolano $e$, e si definisce percorrendo l'albero:
 @ We write $C(e)$ for the instructions that compute $e$, and define it by travelling the tree:
 $$C(n)=\text{⟦metti¦put⟧ }n\qquad C(x)=\text{⟦leggi¦load⟧ }x\qquad C(a\circ b)=C(a)\;\,C(b)\;\,\text{⟦fai¦do⟧ }\circ$$
@@ -83,7 +83,7 @@ $$C\big(\parte{a}{(a+b)}\parte{o}{\times}\parte{b}{c}\big)=\parte{a}{C(a+b)}\;\;
 @ | end | what follows |
 L'indirizzo di «fine» è ignoto quando si scrive il primo salto: si lascia il posto vuoto e lo si riempie dopo.
 @ The address of "end" is unknown when the first jump is written: the place is left empty and filled in later.
-::: legge La traduzione conserva il valore ¦ The translation preserves the value
+::: legge Correttezza della traduzione ¦ Correctness of the translation
 Eseguire $C(e)$ partendo da una pila $s$ termina con la pila $s$ e in cima il valore di $e$; i nomi restano com'erano.
 @ Running $C(e)$ starting from a stack $s$ ends with the stack $s$ and the value of $e$ on top; the names stay as they were.
 :::

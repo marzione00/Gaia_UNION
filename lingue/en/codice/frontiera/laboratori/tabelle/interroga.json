@@ -1,5 +1,4 @@
 {
- "Una clausola alla volta": "One clause at a time",
  "SELECT a, b FROM t WHERE a > 1": null,
  "Si parte dalla tabella intera: {0} righe.": "We start from the whole table: {0} rows.",
  "Ogni riga si unisce a quelle dell’altra tabella che soddisfano la condizione: {0} righe.": "Every row joins those of the other table that satisfy the condition: {0} rows.",
@@ -26,5 +25,6 @@
  "numero": null,
  "qui": null,
  "fatta": null,
- "step": null
+ "step": null,
+ "Interrogazioni in SQL: ordine delle clausole": "Queries in SQL: order of the clauses"
 }

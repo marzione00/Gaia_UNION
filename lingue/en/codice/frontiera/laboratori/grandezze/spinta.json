@@ -1,5 +1,4 @@
 {
- "Grandezze: spingere un qubit al ritmo giusto": "Quantities: pushing a qubit at the right pace",
  "{0} MHz": "{0} MHz",
  "forza dell’onda": "strength of the wave",
  "errore di frequenza": "frequency error",
@@ -15,5 +14,6 @@
  "Durata e frequenza giuste: il qubit è passato tutto in |1⟩. È la porta X.": "Right length and right frequency: the qubit has moved over to |1⟩ completely. This is the X gate.",
  "A metà strada, con la frequenza giusta: una sovrapposizione alla pari.": "Halfway, with the right frequency: an even superposition.",
  "La frequenza è sbagliata: l’oscillazione è più rapida e più bassa.": "The frequency is wrong: the oscillation is faster and lower.",
- "La frequenza è giusta: con la durata adatta si arriva fino in cima.": "The frequency is right: with a suitable length the top is within reach."
+ "La frequenza è giusta: con la durata adatta si arriva fino in cima.": "The frequency is right: with a suitable length the top is within reach.",
+ "Oscillazioni di Rabi e risonanza": "Rabi oscillations and resonance"
 }

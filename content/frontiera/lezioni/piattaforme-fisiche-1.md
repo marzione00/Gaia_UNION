@@ -51,7 +51,7 @@ Un qubit su cento a circa $52$ millikelvin. Lo ione è a metà e metà: il fredd
 
 ## Il formalismo {#formalismo}
 
-::: legge Il calore e due livelli
+::: legge Occupazione termica di due livelli
 Un sistema a due livelli separati da $hf$, in equilibrio alla temperatura $T$, si trova in $\ket1$ con probabilità
 
 $$p=\frac1{1+e^{hf/kT}}.$$
@@ -70,7 +70,7 @@ $$p=\frac1{1+e^{\,\parte{s}{hf}/\parte{k}{kT}}}$$
 
 **Tre modi di dire «zero».** Il primo è **aspettare al freddo**: se $kT$ è molto minore di $hf$, dopo qualche $T_1$ il qubit è in $\ket0$ da solo. Il secondo è **misurare e correggere**: si legge il qubit e, se è uscito $1$, si applica una $X$. È più rapido, e l'errore che resta è quello della lettura. Il terzo è il **pompaggio ottico**, il metodo degli atomi. Un laser eccita soltanto chi è in $\ket1$; l'atomo ricade a caso in $\ket0$ o in $\ket1$; chi arriva in $\ket0$ non vede più il laser e ci resta.
 
-::: legge Il pompaggio svuota in fretta
+::: legge Efficienza del pompaggio
 Se a ogni ciclo si arriva in $\ket0$ con probabilità $q$, dopo $n$ cicli in $\ket1$ resta $(1-q)^n$ della quota iniziale.
 :::
 

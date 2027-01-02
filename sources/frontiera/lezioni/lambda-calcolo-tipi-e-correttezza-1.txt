@@ -76,14 +76,14 @@ $$(\lambda \parte{x}{x}.\;\parte{x}{x}\;\parte{x}{x})\;\parte{a}{A}\;\longrighta
 :::
 È l'**unica** regola di calcolo. Tutto il resto sono nomi per termini utili.
 @ It is the **only** rule of computation. Everything else is names for useful terms.
-::: definizione I numeri di Church ¦ Church numerals
+::: definizione Numeri di Church ¦ Church numerals
 Il numero $n$ è la funzione che applica $n$ volte:
 @ The number $n$ is the function that applies $n$ times:
 $$0=\lambda f\,x.\,x,\qquad1=\lambda f\,x.\,f\,x,\qquad2=\lambda f\,x.\,f\,(f\,x),\qquad n=\lambda f\,x.\,f^{\,n}(x).$$
 :::
 Il primo argomento, $f$, è l'azione; il secondo, $x$, è il punto di partenza. Lo zero ignora l'azione e restituisce la partenza intatta. Il successivo di $n$ fa ciò che fa $n$, e poi agisce ancora una volta. Per sommare si parte dal punto a cui è arrivato l'altro numero.
 @ The first argument, $f$, is the action; the second, $x$, is the starting point. Zero ignores the action and returns the starting point untouched. The successor of $n$ does what $n$ does, and then acts once more. To add, we start from the point the other number has reached.
-::: legge Aritmetica senza numeri ¦ Arithmetic without numbers
+::: legge Operazioni aritmetiche ¦ Arithmetic operations
 $$\text{SUCC}=\lambda n\,f\,x.\,f\,(n\,f\,x),\qquad\text{⟦PIU¦PLUS⟧}=\lambda m\,n\,f\,x.\,m\,f\,(n\,f\,x),\qquad\text{⟦PER¦TIMES⟧}=\lambda m\,n\,f.\,m\,(n\,f).$$
 :::
 **Perché calcola tutto.** Per imitare una macchina di Turing servono quattro ingredienti. Lo stato e i simboli sono scelte fra poche possibilità, come VERO e FALSO. Il nastro è una coppia: la parte a sinistra della testina e quella a destra, ognuna fatta di coppie dentro coppie. La tabella è una cascata di «se». Il quarto ingrediente è ripetere finché serve, senza sapere quante volte, e lo dà un termine sorprendente che incontreremo nella [prossima lezione](unit:lambda-calcolo-tipi-e-correttezza-2).

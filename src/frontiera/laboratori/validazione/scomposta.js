@@ -6,7 +6,7 @@ import { sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { altezze, assi } from '../punti.js';
 
-export const titolo = 'Validazione: distorsione, varianza, rumore';
+export const titolo = 'Scomposizione dell’errore: distorsione e varianza';
 export const predefiniti = { curva: 'onda', n: 12, rumore: 0.4, grado: 1 };
 const GRADI = [0, 1, 2, 3, 4, 5, 6, 7],
     VOLTE = 200;

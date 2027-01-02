@@ -62,7 +62,7 @@ $$s_i=\frac{\parte{b}{b_i}-\parte{a}{a_i}}{\max(a_i,b_i)}$$
 
 $s_i$ sta fra $-1$ e $1$. Vicino a $1$ il punto è ben collocato, vicino a $0$ è di confine, sotto zero starebbe meglio altrove. Si sceglie il $k$ con la sagoma media più alta. Con un gruppo solo la sagoma è indefinita, quindi questo metodo consiglia sempre almeno due gruppi.
 
-::: definizione Lo scarto dal caso
+::: definizione Statistica dello scarto
 Si spargono molte nuvole di $n$ punti uniformi nello stesso rettangolo dei dati, e per ognuna si calcola l'inerzia migliore. Lo scarto è
 
 $$G_k=\overline{\ln W_k^{\,\text{caso}}}-\ln W_k.$$

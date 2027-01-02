@@ -1,5 +1,4 @@
 {
- "Lente: quanto conta ogni misura": "Lens: how much each measurement matters",
  "Rimescolare insieme le misure gemelle": "Shuffle the twin measurements together",
  "le gemelle insieme": "the twins together",
  "vini nuovi riconosciuti": "new wines recognised",
@@ -14,5 +13,6 @@
  "quota {0}": null,
  "tre": null,
  "due": null,
- "uno": null
+ "uno": null,
+ "Importanza delle variabili per permutazione": "Permutation importance of the variables"
 }

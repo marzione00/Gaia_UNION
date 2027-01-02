@@ -50,7 +50,7 @@ Due errori danno la stessa sindrome di uno solo, quello sul terzo qubit. Il rime
 @ Two errors give the same syndrome as a single one, that on the third qubit. The remedy flips it too, and all three end up flipped: a complete error, which no question sees. The break-even point is at $50\%$.
 
 # formalismo
-::: definizione Scrivere su tre qubit ¦ Writing on three qubits
+::: definizione Codice a ripetizione ¦ Repetition code
 Il **codice a ripetizione** scrive
 @ The **repetition code** writes
 = $$\alpha\ket0+\beta\ket1\ \longmapsto\ \alpha\ket{000}+\beta\ket{111}.$$
@@ -80,7 +80,7 @@ Nei due termini $\ket{010}$ e $\ket{101}$ i vicini sono diversi **allo stesso mo
 = | $X_2$ | $1$ | $0$ | $X_2$ |
 = | $X_1$ | $1$ | $1$ | $X_1$ |
 = | $X_0$ | $0$ | $1$ | $X_0$ |
-::: legge Quando conviene ¦ When it pays
+::: legge Errore residuo e soglia ¦ Residual error and threshold
 Se ogni qubit si rovescia con probabilità $p$, dopo la correzione il dato è sbagliato con probabilità
 @ If each qubit is flipped with probability $p$, after the correction the data is wrong with probability
 = $$p_3=3p^2-2p^3,$$
@@ -91,9 +91,9 @@ Per $p$ piccolo conta il quadrato: con $p=1\%$ si scende allo $0{,}03\%$. Con ci
 @ For small $p$ it is the square that counts: with $p=1\%$ one falls to $0.03\%$. With five qubits the power becomes the third, $10p^3$, and so on.
 **E gli errori piccoli?** Supponi che il qubit $1$ giri di un piccolo angolo $\theta$ attorno all'asse $x$: $\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,X_1$. Lo stato diventa una sovrapposizione di «nessun errore» e «scambio completo». Le domande misurano proprio quale dei due: con probabilità $\cos^2\tfrac\theta2$ rispondono $00$ e l'errore è **sparito**; altrimenti rispondono $11$ e l'errore è diventato una $X$ intera, che si ripara.
 @ **What about small errors?** Suppose qubit $1$ turns by a small angle $\theta$ about the $x$ axis: $\cos\tfrac\theta2\,I-i\sin\tfrac\theta2\,X_1$. The state becomes a superposition of “no error” and “complete flip”. The questions measure precisely which of the two: with probability $\cos^2\tfrac\theta2$ they answer $00$ and the error has **disappeared**; otherwise they answer $11$ and the error has become a whole $X$, which is repaired.
-::: legge La domanda costringe l'errore ¦ The question forces the error
-Misurare la sindrome trasforma un errore qualunque, anche continuo, in uno dei pochi errori che il codice sa distinguere.
-@ Measuring the syndrome turns any error, even a continuous one, into one of the few errors the code can tell apart.
+::: legge Discretizzazione degli errori ¦ Discretisation of errors
+Misurare la sindrome trasforma un errore qualunque, anche continuo, in uno dei pochi errori che il codice sa distinguere. È la **discretizzazione degli errori**.
+@ Measuring the syndrome turns any error, even a continuous one, into one of the few errors the code can tell apart. This is the **discretisation of errors**.
 :::
 La misura, che sembrava il terzo ostacolo, è diventata lo strumento.
 @ Measurement, which looked like the third obstacle, has become the tool.

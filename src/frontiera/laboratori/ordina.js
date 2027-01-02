@@ -1,4 +1,4 @@
-/** Laboratorio «Ordinamenti» (3.10.0): un algoritmo passo per passo, una gara fra sei, l'albero dei confronti. */
+/** Laboratorio «Algoritmi di ordinamento» (3.10.0): un algoritmo passo per passo, una gara fra sei, l'albero dei confronti. */
 import * as decisioni from './ordina/decisioni.js';
 import * as gara from './ordina/gara.js';
 import * as passi from './ordina/passi.js';

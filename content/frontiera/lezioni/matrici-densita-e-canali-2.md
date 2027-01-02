@@ -77,7 +77,7 @@ $$\rho_A=\begin{pmatrix}\parte{u}{a^2+b^2}&\parte{m}{ac+bd}\\\parte{m}{ac+bd}&\p
 
 (Le ampiezze della figura sono reali; con quelle complesse la seconda riga va coniugata.)
 
-::: legge Chi è lontano non si fa sentire
+::: legge Assenza di segnali a distanza
 Le probabilità di Ada dipendono soltanto da $\rho_A$. Qualunque porta o misura Bruno applichi al proprio qubit, finché non comunica il risultato $\rho_A$ resta uguale.
 :::
 
@@ -85,7 +85,7 @@ L'intreccio quindi **non trasporta messaggi**. Il legame si vede soltanto confro
 
 **Quanto manca ad Ada.** Per una coppia in uno stato puro la lunghezza $\ell$ del punto di Ada e il [legame](unit:sistemi-composti-ed-entanglement-2) $C$ soddisfano $\ell^2+C^2=1$. Gli autovalori di $\rho_A$ sono i pesi $\tfrac{1\pm\ell}2$ della forma di Schmidt, e quelli di $\rho_B$ sono gli stessi.
 
-::: legge Ignoranza alla pari
+::: legge Uguaglianza delle entropie
 Se la coppia è in uno stato puro, le due metà hanno la stessa entropia: $S(\rho_A)=S(\rho_B)$. È un bit per una coppia di Bell, zero per un prodotto.
 :::
 
@@ -93,7 +93,7 @@ Con le monete ordinarie accade il contrario: chi sa tutto della coppia sa tutto 
 
 **Il cammino inverso.** Ogni matrice densità si può leggere come metà di uno stato puro più grande. Se $\rho=\sum_kp_k\ket{e_k}\bra{e_k}$, basta la coppia $\sum_k\sqrt{p_k}\,\ket{e_k}\ket{k}$. Si dice che la si è **purificata**. Una sorgente difettosa e una metà di coppia sono, per chi le riceve, la stessa cosa: spesso il difetto è proprio questo, un legame con qualcosa che nessuno sta guardando.
 
-::: metodo Trovare lo stato di una parte
+::: metodo Calcolo dello stato ridotto
 1. Metti le ampiezze in una tabella, con la parte che interessa sulle righe.
 2. Moltiplica ogni riga per ogni riga, coniugando la seconda: sono gli elementi di $\rho$.
 3. Controlla che la diagonale sommi a $1$.

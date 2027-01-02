@@ -79,7 +79,7 @@ Nella strada più larga i dati compaiono soltanto in prodotti $x_i\cdot x_j$. Si
 @ | Gaussian, or bell | $e^{-\gamma\lVert x-x'\rVert^2}$ | infinitely many |
 Il kernel gaussiano vale $1$ fra un punto e se stesso e cala con la distanza. Il parametro $\gamma$ dice quanto in fretta: è l'inverso di una distanza al quadrato, oltre la quale due punti si ignorano.
 @ The Gaussian kernel is $1$ between a point and itself and falls with the distance. The parameter $\gamma$ says how fast: it is the inverse of a squared distance, beyond which two points ignore each other.
-::: legge Quali somiglianze sono lecite ¦ Which likenesses are lawful
+::: legge Caratterizzazione dei kernel ammissibili ¦ Characterisation of admissible kernels
 Una funzione simmetrica $K$ è un prodotto scalare in qualche spazio se e solo se, per ogni scelta di punti, la tabella $K_{ij}=K(x_i,x_j)$ soddisfa $\sum_{i,j}c_ic_jK_{ij}\ge0$ per tutti i numeri $c_i$.
 @ A symmetric function $K$ is a dot product in some space if and only if, for every choice of points, the table $K_{ij}=K(x_i,x_j)$ satisfies $\sum_{i,j}c_ic_jK_{ij}\ge0$ for all numbers $c_i$.
 :::

@@ -70,7 +70,7 @@ $$\parte{i}{Z_8Z_7,\ Z_7Z_6,\ Z_5Z_4,\ Z_4Z_3,\ Z_2Z_1,\ Z_1Z_0}\qquad\parte{f}{
 
 $X_8X_7X_6$ scambia $\ket{000}$ e $\ket{111}$: vale $+1$ sul blocco con il più, $-1$ su quello con il meno. Il prodotto su due blocchi è $+1$ se i segni sono uguali, e tace su quale sia: di nuovo, una domanda sull'errore che ignora il dato.
 
-::: legge Due errori bastano
+::: legge Sufficienza degli errori $X$ e $Z$
 Qualunque operazione su un qubit si scrive come
 
 $$E=a\,I+b\,X+c\,Y+d\,Z,\qquad Y=iXZ.$$
@@ -82,17 +82,17 @@ Il motivo è lo stesso delle rotazioni della lezione precedente. Dopo $E$ lo sta
 
 **Quanti qubit servono, al minimo.** Con $n$ qubit gli errori da distinguere sono $1+3n$: nessuno, oppure uno dei tre tipi su uno degli $n$. Ognuno ha bisogno di uno spazio suo, di due dimensioni, per ospitare il dato.
 
-::: legge Il minimo è cinque
+::: legge Limite di Hamming quantistico
 Se a ogni errore corrisponde una sindrome diversa, serve
 
 $$2\,(1+3n)\le2^n,$$
 
-che è falso fino a $n=4$ e diventa un'uguaglianza a $n=5$.
+che è falso fino a $n=4$ e diventa un'uguaglianza a $n=5$. La condizione si chiama **limite di Hamming quantistico**.
 :::
 
 Un codice con cinque qubit esiste, e riempie lo spazio esattamente. I nove di Shor sono più del necessario, e in cambio hanno domande semplici. Quelli della prossima lezione sono sette.
 
-::: metodo Correggere con i nove qubit
+::: metodo Procedimento di correzione
 1. Leggi le due domande di ogni blocco: $10$, $11$, $01$ indicano il primo, il secondo, il terzo qubit. Applica $X$.
 2. Leggi le due domande fra i blocchi: con la stessa regola indicano un blocco. Applica $Z$ su un suo qubit qualunque.
 3. Una $Y$ accende entrambi i tipi di domande, e si ripara da sola con i due passi.

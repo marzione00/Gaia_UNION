@@ -76,7 +76,7 @@ Quanti byte si leggono lo dice il registro: `rax` ne chiede $8$, `eax` $4$, `ax`
 
 La `l` sta per *less*, la `b` per *below*. Come si ricava $a<b$ dai segnalatori lo dimostra l'ultimo esercizio di [Interi con segno e complemento a due](unit:rappresentazione-dellinformazione-2): con il segno $SF\neq OF$, senza segno $CF=1$.
 
-::: legge Scelte e cicli con i salti
+::: legge Traduzione di scelte e cicli
 - Una **scelta** salta le righe da evitare: confronto, salto con la condizione **contraria**, righe del caso vero, etichetta di uscita.
 - Un **ciclo** è un'etichetta, un corpo, un confronto e un salto all'indietro. Per rispettare il caso di zero ripetizioni si salta subito al confronto, posto in fondo.
 :::

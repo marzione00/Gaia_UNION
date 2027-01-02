@@ -50,14 +50,14 @@ In $\ket+$ la media è ancora $2$: metà della somma di **tutti** gli elementi d
 @ In $\ket+$ the mean is again $2$: half the sum of **all** the entries of the matrix. At $45°$ and at $225°$ on the sphere the answer is certain, and there the eigenvectors lie.
 
 # formalismo
-::: definizione La matrice di una grandezza ¦ The matrix of a quantity
+::: definizione Matrice di una grandezza ¦ Matrix of a quantity
 A una grandezza con base $\ket{b_k}$ e valori $a_k$ si associa la matrice
 @ To a quantity with basis $\ket{b_k}$ and values $a_k$ we associate the matrix
 = $$A=\sum_ka_k\,\ket{b_k}\bra{b_k}.$$
 È **hermitiana**: uguale alla sua trasposta coniugata, $A=A^\dagger$. Al contrario, ogni matrice hermitiana si scrive così, in base ai suoi autovettori $\ket{b_k}$ e autovalori $a_k$.
 @ It is **Hermitian**: equal to its conjugate transpose, $A=A^\dagger$. Conversely, every Hermitian matrix can be written like this, with its eigenvectors $\ket{b_k}$ and eigenvalues $a_k$.
 :::
-::: legge La media in un colpo solo ¦ The mean in one go
+::: legge Formula del valore medio ¦ Formula for the mean value
 = $$\langle A\rangle=\bra\psi A\ket\psi.$$
 :::
 Una riga, una matrice, una colonna: niente autovalori. Se servono anche le probabilità, invece, gli autovettori sono indispensabili.
@@ -87,14 +87,14 @@ Le ultime tre voci sono le coordinate dello stato sulla sfera di Bloch.
 @ The last three entries are the coordinates of the state on the Bloch sphere.
 $X$, $Y$ e $Z$ sono anche porte, cioè unitarie. È una coincidenza felice di queste tre matrici: come porte **trasformano** lo stato, come grandezze lo **interrogano**.
 @ $X$, $Y$ and $Z$ are also gates, that is unitary. It is a happy coincidence of these three matrices: as gates they **transform** the state, as quantities they **question** it.
-::: legge Ogni grandezza di un qubit ¦ Every quantity of a qubit
+::: legge Decomposizione nelle matrici di Pauli ¦ Decomposition into Pauli matrices
 Ogni matrice hermitiana $2\times2$ si scrive in un modo solo come
 @ Every Hermitian $2\times2$ matrix can be written in just one way as
 = $$A=m\,I+r_xX+r_yY+r_zZ.$$
 I suoi autovalori sono $m\pm|\vers r|$, e l'asse della domanda è la direzione di $\vers r=(r_x,r_y,r_z)$. Su uno stato con punto $\vers n$ sulla sfera, $\langle A\rangle=m+\vers r\cdot\vers n$.
 @ Its eigenvalues are $m\pm|\vers r|$, and the axis of the question is the direction of $\vers r=(r_x,r_y,r_z)$. On a state with point $\vers n$ on the sphere, $\langle A\rangle=m+\vers r\cdot\vers n$.
 :::
-::: metodo Da una matrice alle previsioni ¦ From a matrix to the predictions
+::: metodo Previsioni a partire dalla matrice ¦ Predictions from the matrix
 1. Se $A=\begin{pmatrix}a&b-ic\\b+ic&d\end{pmatrix}$, calcola $m=\tfrac{a+d}2$ e $\vers r=\bigl(b,\,c,\,\tfrac{a-d}2\bigr)$.
 @ If $A=\begin{pmatrix}a&b-ic\\b+ic&d\end{pmatrix}$, compute $m=\tfrac{a+d}2$ and $\vers r=\bigl(b,\,c,\,\tfrac{a-d}2\bigr)$.
 2. I valori possibili sono $m\pm|\vers r|$.

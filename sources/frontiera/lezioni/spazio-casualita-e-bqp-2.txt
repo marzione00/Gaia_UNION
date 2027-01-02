@@ -50,13 +50,13 @@ Estrai qualche base. Con $97$ nessuna parlerà mai: è primo. Con $9$ i testimon
 :::
 
 # formalismo
-::: definizione BPP ¦ BPP
+::: definizione Classe BPP ¦ Class BPP
 La classe dei problemi per cui esiste un algoritmo che lavora in tempo polinomiale, può tirare monete, e su **ogni** ingresso dà la risposta giusta con probabilità almeno $\tfrac23$.
 @ The class of the problems for which there is an algorithm that works in polynomial time, can toss coins, and on **every** input gives the right answer with probability at least $\tfrac23$.
 :::
 Il numero $\tfrac23$ è comodo, e un altro qualunque sopra $\tfrac12$ darebbe la stessa classe, grazie alla legge seguente.
 @ The number $\tfrac23$ is convenient, and any other above $\tfrac12$ would give the same class, thanks to the following law.
-::: legge La maggioranza sbaglia di rado ¦ The majority is rarely wrong
+::: legge Amplificazione per maggioranza ¦ Amplification by majority
 Se una prova sbaglia con probabilità $p<\tfrac12$, la maggioranza di $k$ prove indipendenti ($k$ dispari) sbaglia con probabilità al più $\bigl(4p(1-p)\bigr)^{k/2}$, che cala esponenzialmente con $k$.
 @ If one trial is wrong with probability $p<\tfrac12$, the majority of $k$ independent trials ($k$ odd) is wrong with probability at most $\bigl(4p(1-p)\bigr)^{k/2}$, which falls exponentially with $k$.
 :::
@@ -73,7 +73,7 @@ $$P(\text{⟦errore¦error⟧})=\parte{e}{\sum_{j>k/2}}\binom kj\parte{p}{p}^{j}
 :::
 Se l'errore sta **da un lato solo**, come per i testimoni, la maggioranza è superflua: basta che parli **uno**, e $k$ silenzi ingannevoli di fila hanno probabilità al più $p^k$.
 @ If the error is **on one side only**, as with the witnesses, the majority is superfluous: it is enough that **one** speaks, and $k$ deceptive silences in a row have probability at most $p^k$.
-::: legge L'impronta di un archivio ¦ The fingerprint of an archive
+::: legge Impronta polinomiale di un archivio ¦ Polynomial fingerprint of an archive
 Siano $a_0,\dots,a_{n-1}$ e $b_0,\dots,b_{n-1}$ due archivi diversi, con simboli minori del numero primo $p$. Se $r$ è estratto a caso fra $0$ e $p-1$,
 @ Let $a_0,\dots,a_{n-1}$ and $b_0,\dots,b_{n-1}$ be two different archives, with symbols less than the prime number $p$. If $r$ is drawn at random between $0$ and $p-1$,
 $$P\Bigl(\sum_i a_i r^i\equiv\sum_i b_i r^i\pmod p\Bigr)\le\frac{n-1}{p}.$$

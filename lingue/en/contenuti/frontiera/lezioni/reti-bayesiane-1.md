@@ -71,8 +71,8 @@ $$P(N,I,P,E,S)=P(N)\,P(I\mid N)\,P(P\mid N)\,P(E\mid I,P)\,P(S\mid P).$$
 
 **How much is saved.** They are $11$ numbers instead of $31$. With $n$ two-valued variables and at most $k$ parents $n\,2^k$ numbers are enough instead of $2^n-1$: with forty variables and three parents, $320$ instead of a million million.
 
-::: legge What the arrows promise
-Given its parents, every variable is independent of all those that do not descend from it.
+::: legge Local Markov property
+Given its parents, every variable is independent of all those that do not descend from it. This is the **local Markov property**.
 :::
 
 It is the **absent** arrows that contain the information. Between clouds and road the arrow is missing, because knowing whether it rained the sky is silent about the road.

@@ -8,7 +8,7 @@ import { scelta, sv } from '../comune.js';
 import { Piano } from '../piano.js';
 import { pallino, percento, TINTE } from '../punti.js';
 
-export const titolo = 'Generare: quanto insistere su una richiesta';
+export const titolo = 'Generazione guidata: fedeltà e varietà';
 export const predefiniti = { classe: 0, guida: 1, seme: 1, alone: 0.12 };
 const QUANTI = 160;
 /** Tre classi che si toccano: chiedere la prima vuol dire anche allontanarsi dalle altre. */

@@ -69,12 +69,12 @@ $$\int_1^\infty\frac{dx}{x^2}=\parte{a}{1-\frac1b}+\parte{c}{\frac1b}\qquad\part
 [b] $b$ : il confine mobile: spostandolo la coda svanisce
 @ the moving boundary: shifting it makes the tail vanish
 :::
-::: legge Le potenze come metro ¦ Powers as a yardstick
+::: legge Integrali delle potenze ¦ Integrals of powers
 $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converge per $p>1$, con valore $\tfrac1{p-1}$, e diverge per $p\le1$. $\displaystyle\int_0^1\frac{dx}{x^p}$ converge per $p<1$, con valore $\tfrac1{1-p}$, e diverge per $p\ge1$.
 @ $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converges for $p>1$, with value $\tfrac1{p-1}$, and diverges for $p\le1$. $\displaystyle\int_0^1\frac{dx}{x^p}$ converges for $p<1$, with value $\tfrac1{1-p}$, and diverges for $p\ge1$.
 :::
-Le due metà si rispecchiano. Lontano serve scendere in fretta, vicino a zero serve salire piano. La funzione $\tfrac1x$ fallisce in entrambe.
-@ The two halves mirror each other. Far away it is necessary to fall fast, near zero to rise slowly. The function $\tfrac1x$ fails in both.
+Le due metà si rispecchiano. Lontano serve scendere in fretta, vicino a zero serve salire piano. La funzione $\tfrac1x$ sta proprio sul confine e fallisce in entrambe.
+@ The two halves mirror each other. Far away it is necessary to fall fast, near zero to rise slowly. The function $\tfrac1x$ sits exactly on the boundary and fails in both.
 Quasi tutti gli altri integrali si giudicano per confronto, senza calcolarli. Con $f$ e $g$ positive:
 @ Almost all other integrals are judged by comparison, without calculating them. With $f$ and $g$ positive:
 - se $f\le g$ e $\int g$ converge, converge anche $\int f$; se $f\ge g$ e $\int g$ diverge, diverge anche $\int f$;

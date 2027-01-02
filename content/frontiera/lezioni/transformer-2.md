@@ -74,8 +74,8 @@ $QK^{\mathsf T}$ è una tabella $n\times n$ con un confronto per ogni coppia di 
 
 **Guardare soltanto indietro.** Un modello che scrive prevede la parola seguente, e le parole dopo sono la risposta: vederle sarebbe barare. Prima della softmax si mette $-\infty$ in tutte le caselle con $j>i$, e le loro quote diventano zero. È la **maschera**.
 
-::: legge L'ordine è un'informazione da aggiungere
-Senza maschera e senza segno del posto, se si scambiano due righe di $X$ si scambiano le stesse due righe del risultato, e tutto il resto rimane uguale.
+::: legge Equivarianza per permutazioni
+Senza maschera e senza segno del posto, se si scambiano due righe di $X$ si scambiano le stesse due righe del risultato, e tutto il resto rimane uguale. Si dice che l'attenzione è **equivariante per permutazioni**.
 :::
 
 **Che cosa costa.** I confronti sono $n^2$: raddoppiare il testo quadruplica il lavoro. In cambio due parole qualsiasi distano **un** passo solo, e tutti i conti si possono fare insieme, senza aspettare la parola precedente.

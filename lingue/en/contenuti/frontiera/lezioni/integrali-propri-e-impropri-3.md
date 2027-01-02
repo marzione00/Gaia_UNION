@@ -53,11 +53,11 @@ The exact values are $\tfrac12(1-e^{-4})=0.4908$, $\pi=3.1416$, $1$ and $\ln\tfr
 
 ## The formalism {#formalismo}
 
-::: legge Substitution
+::: legge Integration by substitution
 If $u=g(x)$ has a continuous derivative, $\displaystyle\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. The variable, the differential and the limits change: all three together.
 :::
 
-::: legge By parts
+::: legge Integration by parts
 If $u$ and $v$ have continuous derivatives, $\displaystyle\int_a^bu\,v'\,dx=\big[u\,v\big]_a^b-\int_a^bu'\,v\,dx$.
 :::
 
@@ -101,9 +101,9 @@ In 1835 Joseph Liouville proved that the antiderivatives of $e^{-x^2}$, of $\tfr
 
 ## The proofs {#dimostrazione}
 
-**Substitution.** Let $F$ be an antiderivative of $f$. By the chain rule $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Hence the integral on the left is $F(g(b))-F(g(a))$, which is also the value of the one on the right. $\square$
+**Integration by substitution.** Let $F$ be an antiderivative of $f$. By the chain rule $\tfrac d{dx}F(g(x))=f(g(x))\,g'(x)$. Hence the integral on the left is $F(g(b))-F(g(a))$, which is also the value of the one on the right. $\square$
 
-**By parts.** $(uv)'=u'v+uv'$. Integrating between $a$ and $b$ the left-hand side gives $\big[uv\big]_a^b$; we move $\int u'v$ to the right. $\square$
+**Integration by parts.** $(uv)'=u'v+uv'$. Integrating between $a$ and $b$ the left-hand side gives $\big[uv\big]_a^b$; we move $\int u'v$ to the right. $\square$
 
 ## Worked examples {#esempi}
 

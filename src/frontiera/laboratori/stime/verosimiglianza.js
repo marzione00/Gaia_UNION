@@ -8,7 +8,7 @@ import { tacche } from '../leggi.js';
 import { Piano } from '../piano.js';
 import { assi } from '../punti.js';
 
-export const titolo = 'Stime: il parametro più credibile';
+export const titolo = 'Funzione di verosimiglianza e suo massimo';
 export const predefiniti = { modello: 'moneta', dati: [1, 1, 0, 1, 1, 1, 0, 1, 1, 0], valore: 0.4, copie: 1 };
 
 const NOMI = {
