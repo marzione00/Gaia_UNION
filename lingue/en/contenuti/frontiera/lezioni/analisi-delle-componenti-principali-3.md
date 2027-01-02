@@ -217,7 +217,7 @@ Two measurements with correlation $r$ are brought to the common scale. Find the 
 **The shares.** $\tfrac{1+r}2$: $75\%$ and $95\%$. The axis is always at $45°$, whatever the measurements.
 :::
 
-::: esercizio Marchenko-Pastur bound [medio]
+::: esercizio Marčenko-Pastur bound [medio]
 Calculate the upper limit of Marčenko and Pastur for $p=20$ with $n=50$, $n=200$, $n=2000$. How many rows are needed for it to be below $1.2$? What does it say about the rule of one?
 >>> soluzione
 **The values.** $(1+0.632)^2\approx 2.66$; $(1+0.316)^2\approx 1.73$; $(1.1)^2=1.21$.

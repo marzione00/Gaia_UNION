@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Optimal denoiser and memorisation
+::: previsione Optimal reconstruction and memorisation
 We give the sculptor the eighty true examples and let them calculate the **exact** estimate of the clean point, without errors. Starting from $140$ different noises, what do they produce?
 ( ) New points, scattered along the shape.
 (x) The starting examples, one on top of another.

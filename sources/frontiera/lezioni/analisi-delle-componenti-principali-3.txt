@@ -225,7 +225,7 @@ Due misure con correlazione $r$ sono portate sulla scala comune. Trova gli autov
 **Le quote.** $\tfrac{1+r}2$: $75\%$ e $95\%$. L'asse è sempre a $45°$, qualunque siano le misure.
 @ **The shares.** $\tfrac{1+r}2$: $75\%$ and $95\%$. The axis is always at $45°$, whatever the measurements.
 :::
-::: esercizio Limite di Marčenko e Pastur ¦ Marchenko-Pastur bound [medio]
+::: esercizio Limite di Marčenko e Pastur ¦ Marčenko-Pastur bound [medio]
 Calcola il limite alto di Marčenko e Pastur per $p=20$ con $n=50$, $n=200$, $n=2000$. Quante righe servono perché sia sotto $1{,}2$? Che cosa dice sulla regola dell'uno?
 @ Calculate the upper limit of Marčenko and Pastur for $p=20$ with $n=50$, $n=200$, $n=2000$. How many rows are needed for it to be below $1.2$? What does it say about the rule of one?
 >>> soluzione

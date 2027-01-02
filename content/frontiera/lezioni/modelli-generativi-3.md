@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Denoiser ottimo e memorizzazione
+::: previsione Ricostruzione ottima e memorizzazione
 Diamo allo scultore gli ottanta esempi veri e lasciamogli calcolare la stima **esatta** del punto pulito, senza errori. Partendo da $140$ rumori diversi, che cosa produce?
 ( ) Punti nuovi, sparsi lungo la forma.
 (x) Gli esempi di partenza, uno sopra l'altro.

@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The sculptor knows statues. The network knows what it has seen, and too diligent a sculptor would remake only those.
 
 # esperimento
-::: previsione Denoiser ottimo e memorizzazione ¦ Optimal denoiser and memorisation
+::: previsione Ricostruzione ottima e memorizzazione ¦ Optimal reconstruction and memorisation
 Diamo allo scultore gli ottanta esempi veri e lasciamogli calcolare la stima **esatta** del punto pulito, senza errori. Partendo da $140$ rumori diversi, che cosa produce?
 @ We give the sculptor the eighty true examples and let them calculate the **exact** estimate of the clean point, without errors. Starting from $140$ different noises, what do they produce?
 ( ) Punti nuovi, sparsi lungo la forma.
