@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quante sono davvero le equazioni?
+::: problema Equazioni indipendenti di un sistema
 Un sistema ha quattro incognite e tre equazioni:
 
 $$\begin{cases}x_1+2x_2+x_3+x_4=4\\2x_1+4x_2+3x_3+x_4=9\\x_1+2x_2+2x_3=5\end{cases}$$
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il gradino che manca
+::: previsione Variabile libera e pivot mancante
 Il sistema del problema, portato a gradini, ha una riga di zeri. Quante incognite resteranno libere?
 ( ) Nessuna, perché le equazioni di partenza sono tre.
 ( ) Una, la differenza fra quattro incognite e tre equazioni.
@@ -108,13 +108,13 @@ Se invece manca, ogni riga non nulla ha il pivot in una colonna di $A$ e afferma
 
 **Struttura delle soluzioni.** Se $A\vect{p}=\vect{b}$ e $A\vect{h}=\vect{0}$, allora $A(\vect{p}+\vect{h})=\vect{b}+\vect{0}=\vect{b}$. Viceversa, se $\vect{q}$ è una soluzione qualsiasi, la differenza $\vect{h}=\vect{q}-\vect{p}$ soddisfa $A\vect{h}=\vect{b}-\vect{b}=\vect{0}$, e $\vect{q}=\vect{p}+\vect{h}$. $\square$
 
-::: approfondimento Perché il rango dipende soltanto dalla matrice
+::: approfondimento Unicità del rango
 Due forme a gradini della stessa $A$ descrivono lo stesso sistema omogeneo, quindi hanno le stesse soluzioni di $A\vect{x}=\vect{0}$. Una colonna è priva di pivot quando la sua incognita può essere diversa da zero mentre sono nulle tutte quelle alla sua destra. Questa condizione parla delle soluzioni e ignora le mosse: le colonne libere sono perciò le stesse in tutte e due le forme, e con loro il numero dei pivot.
 :::
 
 ## Esempi svolti {#esempi}
 
-::: esempio Portare a gradini il sistema iniziale
+::: esempio Riduzione a gradini di un sistema
 **Prima colonna.** Con $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ si ha
 
 $$\left(\begin{array}{rrrr|r}1&2&1&1&4\\0&0&1&-1&1\\0&0&1&-1&1\end{array}\right).$$
@@ -128,7 +128,7 @@ $$\left(\begin{array}{rrrr|r}1&2&0&2&3\\0&0&1&-1&1\\0&0&0&0&0\end{array}\right).
 **La lettura.** I ranghi di $A$ e della matrice completa sono entrambi $2$. Le incognite sono $4$, quindi i parametri liberi sono $2$.
 :::
 
-::: esempio Un parametro nei coefficienti
+::: esempio Rango al variare di un parametro
 Studiare al variare di $k$ il sistema di matrice completa $\left(\begin{array}{rrr|r}1&1&1&1\\1&k&1&1\\1&1&k&2\end{array}\right)$.
 
 **Le mosse.** Sottraendo la prima riga dalle altre due:
@@ -142,21 +142,21 @@ $$\left(\begin{array}{rrr|r}1&1&1&1\\0&k-1&0&0\\0&0&k-1&1\end{array}\right).$$
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare una riga mentre la si cambia
+::: errore Operazioni simultanee su righe diverse
 Fare insieme $R_1\leftarrow R_1-R_2$ e $R_2\leftarrow R_2-R_1$ leggendo in entrambe i valori vecchi è scorretto: le due righe nuove sono una l'opposta dell'altra, e un'informazione è andata persa. Le mosse si eseguono una dopo l'altra, e ciascuna usa le righe come sono in quel momento.
 :::
 
-::: errore Leggere il rango sulla matrice di partenza
+::: errore Rango letto sulla matrice non ridotta
 Una matrice con tre righe tutte diverse può avere rango $2$, come nel problema iniziale. Il rango si conta sui gradini, dopo le mosse.
 :::
 
-::: errore Mescolare righe e colonne
+::: errore Operazioni miste su righe e colonne
 Le mosse sulle righe conservano le soluzioni. Aggiungere a una colonna un multiplo di un'altra cambia il significato delle incognite, e la soluzione letta alla fine appartiene a un altro problema. Per risolvere un sistema si lavora soltanto sulle righe.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare le libertà [base]
+::: esercizio Numero di parametri liberi [base]
 Un sistema compatibile ha $7$ incognite, $5$ equazioni e rango $4$. Quanti parametri liberi ha? Quante equazioni erano superflue?
 >>> soluzione
 **I parametri.** Sono $n-\operatorname{rg}A=7-4=3$.
@@ -164,7 +164,7 @@ Un sistema compatibile ha $7$ incognite, $5$ equazioni e rango $4$. Quanti param
 **Le equazioni.** Le righe non nulle a gradini sono $4$, quindi una delle $5$ era una combinazione delle altre.
 :::
 
-::: esercizio Dalla forma ridotta alle soluzioni [base]
+::: esercizio Soluzioni dalla forma ridotta [base]
 La forma ridotta di un sistema è $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\\0&0&0&0\end{array}\right)$. Scrivi tutte le soluzioni.
 >>> soluzione
 **Le incognite libere.** La terza colonna è priva di pivot: $z=t$.
@@ -174,7 +174,7 @@ La forma ridotta di un sistema è $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\
 **In forma di vettori.** $(x,y,z)=(5,-1,0)+t\,(2,-3,1)$: una retta nello spazio.
 :::
 
-::: esercizio Un sistema tre per tre [medio]
+::: esercizio Sistema di tre equazioni in tre incognite [medio]
 Risolvi $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
 >>> soluzione
 **Prima colonna.** $R_2\leftarrow R_2-R_1$ e $R_3\leftarrow R_3-2R_1$ danno $y+2z=8$ e $-y-3z=-11$.
@@ -184,7 +184,7 @@ Risolvi $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
 **All'indietro.** $y=8-6=2$ e $x=6-2-3=1$. Controllo nella terza: $2+2-3=1$.
 :::
 
-::: esercizio Quando è compatibile [medio]
+::: esercizio Condizione di compatibilità [medio]
 Quale relazione devono soddisfare $a$, $b$ e $c$ perché il sistema $x+y=a$, $y+z=b$, $x+2y+z=c$ abbia soluzioni?
 >>> soluzione
 **Le mosse.** $R_3\leftarrow R_3-R_1$ dà $y+z=c-a$. Poi $R_3\leftarrow R_3-R_2$ dà $0=c-a-b$.
@@ -194,7 +194,7 @@ Quale relazione devono soddisfare $a$, $b$ e $c$ perché il sistema $x+y=a$, $y+
 **Il senso.** Il primo membro della terza equazione è la somma dei primi due. I termini noti devono rispettare la stessa relazione.
 :::
 
-::: esercizio Costruire un sistema dalle soluzioni [avanzato]
+::: esercizio Sistema con soluzioni assegnate [avanzato]
 Trova un sistema lineare in tre incognite le cui soluzioni siano esattamente i punti $(1,0,2)+t\,(1,1,-1)$.
 >>> soluzione
 **Eliminare il parametro.** Da $y=t$ si ha $x=1+y$ e $z=2-y$.
@@ -208,21 +208,21 @@ Trova un sistema lineare in tre incognite le cui soluzioni siano esattamente i p
 
 ## Hai capito? {#domande}
 
-::: domanda Poche equazioni
+::: domanda Sistema omogeneo sottodeterminato
 Un sistema omogeneo ha $3$ equazioni e $5$ incognite. Che cosa è sicuramente vero?
 ( ) Ha soltanto la soluzione nulla. | I pivot sono al massimo $3$, quindi almeno due incognite restano libere e danno soluzioni diverse da zero.
 (x) Ha infinite soluzioni. | La soluzione nulla c'è sempre, e con al massimo $3$ pivot restano almeno $5-3=2$ parametri liberi.
 ( ) Può essere impossibile. | Un sistema omogeneo ha sempre la soluzione nulla: con termini noti nulli una riga $0=1$ non può comparire.
 :::
 
-::: domanda Il pivot fuori posto
+::: domanda Pivot nella colonna dei termini noti
 Nella forma a gradini della matrice completa un pivot sta nella colonna dei termini noti. Che cosa significa?
 (x) Il sistema è impossibile. | Quella riga ha coefficienti tutti nulli e un termine noto diverso da zero: dice $0=c$ con $c\neq 0$.
 ( ) L'ultima incognita è libera. | La colonna dei termini noti è fuori dal gruppo delle incognite, e un pivot indica comunque il contrario della libertà.
 ( ) Le soluzioni sono infinite. | Le soluzioni infinite si riconoscono dalle colonne di $A$ senza pivot, purché il sistema sia compatibile.
 :::
 
-::: domanda Due soluzioni e la loro differenza
+::: domanda Media e differenza di due soluzioni
 $\vect{p}$ e $\vect{q}$ risolvono $A\vect{x}=\vect{b}$, con $\vect{b}\neq\vect{0}$. Quale vettore risolve lo stesso sistema?
 ( ) $\vect{p}+\vect{q}$ | Si ottiene $A(\vect{p}+\vect{q})=2\vect{b}$, diverso da $\vect{b}$.
 ( ) $\vect{p}-\vect{q}$ | Si ottiene $\vect{0}$: la differenza risolve il sistema omogeneo associato.

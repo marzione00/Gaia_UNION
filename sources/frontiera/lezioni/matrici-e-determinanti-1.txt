@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Prima gira, poi rifletti ¦ First turn, then reflect
+::: problema Ordine di rotazione e riflessione ¦ Order of rotation and reflection
 Una figura disegnata su un foglio trasparente viene ruotata di $90°$ e poi ribaltata rispetto alla linea orizzontale. Un amico, con un foglio uguale, fa le stesse due cose nell'ordine opposto. I due fogli coincidono? E si può sapere il risultato senza eseguire i movimenti?
 @ A figure drawn on a transparent sheet is rotated by $90°$ and then flipped about the horizontal line. A friend, with an identical sheet, does the same two things in the opposite order. Do the two sheets coincide? And can we know the result without carrying out the movements?
 :::
@@ -32,7 +32,7 @@ L'analogia ha due limiti.
 @ An omelette does not turn back into an egg. Many matrices, on the other hand, can be undone by another matrix, the inverse, and the determinant will tell which.
 
 # esperimento
-::: previsione Dove finisce la lettera F ¦ Where the letter F ends up
+::: previsione Immagine di una figura sotto due trasformazioni ¦ Image of a figure under two transformations
 Il laboratorio applica alla lettera F due trasformazioni in fila, nei due ordini possibili. Con la rotazione di $90°$ e la riflessione rispetto all'asse $x$, che cosa si vedrà?
 @ The lab applies two transformations in a row to the letter F, in the two possible orders. With the rotation by $90°$ and the reflection about the $x$ axis, what will we see?
 ( ) Due figure uguali, perché le due azioni sono le stesse.
@@ -75,7 +75,7 @@ L'ordine di scrittura può confondere: in $BA\vect{x}$ agisce per prima la matri
 $$SR=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\begin{pmatrix}0&-1\\-1&0\end{pmatrix},\qquad RS=\begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
 Accanto a dove vanno le frecce c'è una seconda informazione da leggere in una matrice: di quanto cambiano le aree. Il quadrato di lati $\vect{e}_1$ ed $\vect{e}_2$, che ha area $1$, diventa il parallelogramma con lati le due colonne.
 @ Besides where the arrows go, there is a second piece of information to read in a matrix: by how much areas change. The square with sides $\vect{e}_1$ and $\vect{e}_2$, which has area $1$, becomes the parallelogram whose sides are the two columns.
-::: approfondimento Che cosa resta fuori dalle matrici ¦ What matrices leave out
+::: approfondimento Traslazioni e coordinate omogenee ¦ Translations and homogeneous coordinates
 Una matrice lascia sempre l'origine dov'è, perché la combinazione delle colonne con coefficienti nulli è il vettore nullo. Lo spostamento di una figura verso destra di tre unità è quindi fuori dalla portata di una matrice $2\times 2$, benché sia il movimento più semplice di tutti. La grafica al calcolatore aggira l'ostacolo aggiungendo una coordinata, come racconta la lezione sulle [applicazioni lineari](unit:applicazioni-lineari-4). Restano fuori anche le deformazioni che curvano le rette, come una lente o un'onda: lontano da un punto una matrice le descrive male, mentre vicino a un punto ne è la migliore approssimazione, ed è così che le derivate in più variabili diventano matrici.
 @ A matrix always leaves the origin where it is, because the combination of the columns with zero coefficients is the zero vector. Moving a figure three units to the right is therefore beyond the reach of a $2\times 2$ matrix, although it is the simplest movement of all. Computer graphics gets around the obstacle by adding a coordinate, as the lesson on [linear maps](unit:applicazioni-lineari-4) tells. Deformations that bend lines, such as a lens or a wave, are left out too: far from a point a matrix describes them badly, while near a point it is their best approximation, and this is how derivatives in several variables become matrices.
 :::
@@ -130,7 +130,7 @@ Per matrici $2\times 2$ vale $\det(BA)=\det B\,\det A$.
 @ **Proof.** With $B=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ and $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ we have $BA=\begin{pmatrix}pa+qc&pb+qd\\ra+sc&rb+sd\end{pmatrix}$. The determinant is $(pa+qc)(rb+sd)-(pb+qd)(ra+sc)$. Expanding, the terms $prab$ and $qscd$ appear with opposite signs and cancel. What remains is $psad+qrbc-psbc-qrad$, that is $(ps-qr)(ad-bc)$. $\square$
 
 # esempi
-::: esempio I due fogli ¦ The two sheets
+::: esempio Confronto fra i due ordini ¦ Comparison of the two orders
 Dove finisce il punto $(2,1)$ con «prima rotazione, poi riflessione»? E con l'ordine opposto?
 @ Where does the point $(2,1)$ end up with “first rotation, then reflection”? And with the opposite order?
 **Un passo alla volta.** La rotazione manda $(2,1)$ in $2(0,1)+1(-1,0)=(-1,2)$. La riflessione cambia segno alla seconda coordinata: $(-1,-2)$.
@@ -140,7 +140,7 @@ Dove finisce il punto $(2,1)$ con «prima rotazione, poi riflessione»? E con l'
 **L'altro ordine.** $RS\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$. I due risultati sono opposti, come le due F del laboratorio.
 @ **The other order.** $RS\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$. The two results are opposite, like the two Fs of the lab.
 :::
-::: esempio Un prodotto riga per colonna ¦ A product, row by column
+::: esempio Prodotto riga per colonna ¦ Row-by-column product
 Calcolare $BA$ con $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ e $A=\begin{pmatrix}1&4\\2&-1\end{pmatrix}$, e controllare il determinante.
 @ Calculate $BA$ with $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ and $A=\begin{pmatrix}1&4\\2&-1\end{pmatrix}$, and check the determinant.
 **Prima colonna.** $B$ applicata a $(1,2)$: $1(2,0)+2(1,3)=(4,6)$.
@@ -151,7 +151,7 @@ Calcolare $BA$ con $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ e $A=\begin{pmatrix}
 @ **The check.** $\det B=6$, $\det A=-1-8=-9$, and the product is $-54$. Directly: $4\cdot(-3)-7\cdot 6=-12-42=-54$.
 :::
 
-::: esempio Annullare un'azione ¦ Undoing an action
+::: esempio Inversa di uno scorrimento ¦ Inverse of a shear
 Lo scorrimento $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ sposta ogni punto verso destra del doppio della sua altezza. Quale matrice lo annulla?
 @ The shear $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ moves every point to the right by twice its height. Which matrix undoes it?
 **A parole.** Per tornare indietro si sposta ogni punto verso sinistra della stessa quantità. L'altezza dei punti è rimasta uguale, quindi la quantità si legge ancora: $B=\begin{pmatrix}1&-2\\0&1\end{pmatrix}$.
@@ -163,21 +163,21 @@ Lo scorrimento $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ sposta ogni punto verso 
 :::
 
 # errori
-::: errore Moltiplicare posto per posto ¦ Multiplying place by place
+::: errore Prodotto elemento per elemento ¦ Element-wise product
 La somma di matrici si fa elemento per elemento, e viene spontaneo moltiplicare allo stesso modo. Per $R$ e $S$ si otterrebbe la matrice nulla, che manda tutto nell'origine: è chiaro che una rotazione seguita da uno specchio fa altro. Si moltiplica riga per colonna.
 @ Matrices are added element by element, and it comes naturally to multiply in the same way. For $R$ and $S$ we would get the zero matrix, which sends everything to the origin: clearly a rotation followed by a mirror does something else. We multiply row by column.
 :::
-::: errore Scrivere le azioni nell'ordine in cui si raccontano ¦ Writing the actions in the order they are told
+::: errore Ordine di scrittura delle composizioni ¦ Order of writing compositions
 «Prima $A$, poi $B$» si scrive $BA$. Chi scrive $AB$ calcola la sequenza opposta. Un rimedio semplice è immaginare il vettore a destra e chiedersi quale matrice lo tocca per prima.
 @ “First $A$, then $B$” is written $BA$. Whoever writes $AB$ computes the opposite sequence. A simple remedy is to imagine the vector on the right and ask which matrix touches it first.
 :::
-::: errore Pensare che il determinante si sommi ¦ Thinking that the determinant adds up
+::: errore Determinante di una somma ¦ Determinant of a sum
 Si ha $\det(BA)=\det B\,\det A$, e per la somma una regola simile manca. Con $A=B=I$ si ottiene $\det(A+B)=\det(2I)=4$, mentre $\det A+\det B=2$.
 @ We have $\det(BA)=\det B\,\det A$, and there is no similar rule for the sum. With $A=B=I$ we get $\det(A+B)=\det(2I)=4$, while $\det A+\det B=2$.
 :::
 
 # esercizi
-::: esercizio Leggere una matrice ¦ Reading a matrix [base]
+::: esercizio Interpretazione geometrica di una matrice ¦ Geometric interpretation of a matrix [base]
 Che cosa fa $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ alle due frecce e alle aree?
 @ What does $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ do to the two arrows and to areas?
 >>> soluzione
@@ -187,7 +187,7 @@ Che cosa fa $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ alle due frecce e alle
 **Le aree.** Il determinante è $3\cdot\tfrac13=1$: ogni area resta uguale, anche se la figura cambia forma.
 @ **The areas.** The determinant is $3\cdot\tfrac13=1$: every area stays the same, even though the figure changes shape.
 :::
-::: esercizio Due ordini a confronto ¦ Two orders compared [base]
+::: esercizio Prodotti di due scorrimenti ¦ Products of two shears [base]
 Calcola $AB$ e $BA$ con $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
 @ Calculate $AB$ and $BA$ with $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
 >>> soluzione
@@ -200,7 +200,7 @@ Calcola $AB$ e $BA$ con $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $B=\begin{pma
 **Il confronto.** Le due matrici sono diverse. Hanno lo stesso determinante, $2$, com'è inevitabile.
 @ **The comparison.** The two matrices are different. They have the same determinant, $2$, as is inevitable.
 :::
-::: esercizio Quattro quarti di giro ¦ Four quarter turns [medio]
+::: esercizio Potenze di una rotazione di 90 gradi ¦ Powers of a 90-degree rotation [medio]
 Con $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calcola $R^2$ e $R^4$. Quanto vale $R^{2026}$?
 @ With $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calculate $R^2$ and $R^4$. What is $R^{2026}$?
 >>> soluzione
@@ -213,7 +213,7 @@ Con $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calcola $R^2$ e $R^4$. Quanto vale
 **La potenza grande.** $2026=4\cdot 506+2$, quindi $R^{2026}=(R^4)^{506}R^2=-I$.
 @ **The large power.** $2026=4\cdot 506+2$, so $R^{2026}=(R^4)^{506}R^2=-I$.
 :::
-::: esercizio Matrici che si annullano ¦ Matrices that cancel out [medio]
+::: esercizio Divisori dello zero ¦ Zero divisors [medio]
 Trova due matrici $2\times 2$ diverse da zero il cui prodotto sia la matrice nulla. Perché con i numeri è impossibile?
 @ Find two non-zero $2\times 2$ matrices whose product is the zero matrix. Why is it impossible with numbers?
 >>> soluzione
@@ -226,7 +226,7 @@ Trova due matrici $2\times 2$ diverse da zero il cui prodotto sia la matrice nul
 **I numeri.** Un numero diverso da zero ha sempre un inverso, che permette di semplificare. Queste matrici hanno determinante nullo e sono prive di inversa.
 @ **Numbers.** A non-zero number always has an inverse, which allows cancelling. These matrices have zero determinant and have no inverse.
 :::
-::: esercizio Chi si scambia con tutti ¦ What commutes with everything [avanzato]
+::: esercizio Centro dell'algebra delle matrici ¦ Centre of the matrix algebra [avanzato]
 Quali matrici $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ soddisfano $CA=AC$ per ogni matrice $A$?
 @ Which matrices $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ satisfy $CA=AC$ for every matrix $A$?
 >>> soluzione
@@ -241,7 +241,7 @@ Quali matrici $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ soddisfano $CA=AC$ per og
 :::
 
 # domande
-::: domanda L'ordine delle azioni ¦ The order of the actions
+::: domanda Composizione nell'ordine richiesto ¦ Composition in the required order
 Si vuole prima raddoppiare le lunghezze orizzontali con $D$ e poi ruotare con $R$. Quale prodotto descrive la sequenza?
 @ We want first to double horizontal lengths with $D$ and then to rotate with $R$. Which product describes the sequence?
 (x) $RD$ | Agisce per prima la matrice a contatto con il vettore: in $RD\vect{x}$ è $D$.
@@ -251,7 +251,7 @@ Si vuole prima raddoppiare le lunghezze orizzontali con $D$ e poi ruotare con $R
 ( ) È indifferente, perché il determinante è lo stesso. | Il determinante dei due prodotti coincide, le matrici no: la figura finale è diversa.
 @ It makes no difference, because the determinant is the same. | The determinants of the two products coincide, the matrices do not: the final figure is different.
 :::
-::: domanda Determinante zero ¦ Zero determinant
+::: domanda Significato di un determinante nullo ¦ Meaning of a zero determinant
 Una matrice $2\times 2$ ha determinante zero. Quale affermazione è vera?
 @ A $2\times 2$ matrix has zero determinant. Which statement is true?
 ( ) È la matrice nulla. | La proiezione $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ ha determinante zero e lascia fermi tutti i punti dell'asse $x$.
@@ -261,7 +261,7 @@ Una matrice $2\times 2$ ha determinante zero. Quale affermazione è vera?
 ( ) Lascia ogni area uguale. | Per conservare le aree serve $\lvert\det A\rvert=1$.
 @ It leaves every area unchanged. | To preserve areas we need $\lvert\det A\rvert=1$.
 :::
-::: domanda Due specchi ¦ Two mirrors
+::: domanda Composizione di due riflessioni ¦ Composition of two reflections
 Si applicano due riflessioni una dopo l'altra. Che cosa si può dire del risultato?
 @ Two reflections are applied one after the other. What can be said of the result?
 ( ) È ancora una riflessione. | Una riflessione ha determinante $-1$, mentre qui il determinante è $(-1)(-1)=1$.

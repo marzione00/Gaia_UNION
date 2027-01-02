@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Su un dito solo ¦ On a single finger
+::: problema Punto di equilibrio di un vassoio ¦ Balance point of a tray
 Un cameriere tiene in equilibrio su un dito un vassoio a forma di mezzo disco. Dove deve appoggiarlo? Una regista deve sapere con quale probabilità due attori, che arrivano a caso nell'ora, si incrociano sul set. Un geofisico conosce la densità della Terra strato per strato e ne vuole la massa. Sono tre domande diverse?
 @ A waiter balances on one finger a tray shaped like half a disc. Where must he place the finger? A director wants to know with what probability two actors, arriving at random within the hour, will cross each other on the set. A geophysicist knows the density of the Earth layer by layer and wants its mass. Are these three different questions?
 :::
@@ -27,7 +27,7 @@ L'analogia fra massa e probabilità ha due limiti.
 @ A probability density can be greater than one at a point. Only the integrals are probabilities, and those lie between zero and one.
 
 # esperimento
-::: previsione Il dito sotto il vassoio ¦ The finger under the tray
+::: previsione Baricentro di un semidisco ¦ Centroid of a half disc
 Il vassoio è mezzo disco di raggio $30$ cm, uniforme. A quale distanza dal lato dritto sta il punto di equilibrio?
 @ The tray is half a disc of radius $30$ cm, uniform. How far from the straight side is the balance point?
 ( ) $15$ cm, a metà altezza
@@ -78,7 +78,7 @@ $$\bar y=\frac1{|D|}\iint_Dy\,dA=\frac1{|D|}\int_0^R\parte{h}{y}\cdot\parte{s}{2
 @ **Probability.** If two quantities have joint density $p(x,y)$, then $P\big((X,Y)\in D\big)=\iint_Dp\,dA$ and the mean of a function is $E[g(X,Y)]=\iint g\,p\,dA$.
 **Molte dimensioni.** Con $n$ divisioni per lato una griglia in $d$ dimensioni ha $n^d$ celle: con $d=10$ e $n=10$ sono dieci miliardi. Il metodo **Monte Carlo** lascia la griglia e sceglie $N$ punti a caso. La media dei valori di $f$, per il volume della regione, stima l'integrale con un errore che cala come $\tfrac1{\sqrt N}$ **in qualunque dimensione**. In due dimensioni è lento, in venti è spesso l'unica strada.
 @ **Many dimensions.** With $n$ divisions per side a grid in $d$ dimensions has $n^d$ cells: with $d=10$ and $n=10$ they are ten billion. The **Monte Carlo** method abandons the grid and chooses $N$ points at random. The mean of the values of $f$, times the volume of the region, estimates the integral with an error that falls like $\tfrac1{\sqrt N}$ **in any dimension**. In two dimensions it is slow, in twenty it is often the only way.
-::: approfondimento Una convalescenza e un solitario ¦ A convalescence and a game of patience
+::: approfondimento Origine del metodo Monte Carlo ¦ Origin of the Monte Carlo method
 Nel 1946 Stanisław Ulam, costretto a letto da una malattia, giocava a carte da solo e si chiese quale fosse la probabilità di riuscita di un solitario. Il conto delle combinazioni era disperato. Pensò allora di giocarne cento e contare. A Los Alamos lavorava su neutroni che attraversano la materia, un problema con molte variabili e integrali fuori portata: propose a John von Neumann di giocare a caso anche con i neutroni, sui primi calcolatori elettronici. Nicholas Metropolis suggerì il nome, pensando a uno zio di Ulam che chiedeva denaro in prestito perché «doveva proprio andare a Monte Carlo». Oggi lo stesso metodo dà il prezzo di prodotti finanziari, le dosi in radioterapia, la luce nei film d'animazione, dove ogni punto dell'immagine è un integrale su tutti i percorsi che un raggio può fare.
 @ In 1946 Stanisław Ulam, confined to bed by an illness, was playing patience and wondered what the probability of a game coming out was. Counting the combinations was hopeless. He then thought of playing a hundred games and counting. At Los Alamos he worked on neutrons crossing matter, a problem with many variables and integrals out of reach: he proposed to John von Neumann to play at random with neutrons too, on the first electronic computers. Nicholas Metropolis suggested the name, thinking of an uncle of Ulam's who borrowed money because he “just had to go to Monte Carlo”. Today the same method gives the price of financial products, the doses in radiotherapy, the light in animated films, where every point of the picture is an integral over all the paths a ray can take.
 :::
@@ -93,7 +93,7 @@ I due integrali centrali sono $M\bar x$ e $M\bar y$, che valgono zero perché l'
 @ **Pappus's theorem.** A region of area $A$ lying on one side of the $x$ axis turns about the axis. Every element $dA$ at height $y$ travels a circle of length $2\pi y$ and generates a volume $2\pi y\,dA$. Adding up, $V=2\pi\iint y\,dA=2\pi\bar y\cdot A$: the area times the road travelled by the centre of mass. $\square$
 
 # esempi
-::: esempio Chi arriva prima in fondo ¦ Which reaches the bottom first
+::: esempio Momenti d'inerzia e rotolamento ¦ Moments of inertia and rolling
 Un anello, un disco pieno e una sfera, con uguale massa e raggio, rotolano giù da una rampa. Chi vince?
 @ A ring, a solid disc and a ball, of equal mass and radius, roll down a ramp. Which wins?
 **L'anello.** Tutta la massa sta a distanza $R$: $I=MR^2$.
@@ -105,7 +105,7 @@ Un anello, un disco pieno e una sfera, con uguale massa e raggio, rotolano giù 
 **La gara.** L'accelerazione è $\tfrac{g\sin\alpha}{1+I/(MR^2)}$: la sfera ha $0{,}71\,g\sin\alpha$, il disco $0{,}67$, l'anello $0{,}5$. Massa e raggio si semplificano: conta soltanto come la massa è distribuita.
 @ **The race.** The acceleration is $\tfrac{g\sin\alpha}{1+I/(MR^2)}$: the ball has $0.71\,g\sin\alpha$, the disc $0.67$, the ring $0.5$. Mass and radius cancel: only the way the mass is distributed counts.
 :::
-::: esempio Incrociarsi sul set ¦ Crossing on the set
+::: esempio Probabilità di un incontro ¦ Probability of a meeting
 Due attori arrivano in istanti casuali e indipendenti fra le $9$ e le $10$, e ciascuno si ferma un quarto d'ora. Con quale probabilità si vedono?
 @ Two actors arrive at random and independent times between $9$ and $10$, and each stays a quarter of an hour. With what probability do they meet?
 **Il piano dei casi.** I due arrivi $x$, $y$ in ore sono un punto del quadrato $[0,1]^2$, con densità $1$.
@@ -141,21 +141,21 @@ Cento volte più punti, dieci volte più precisione. Il metodo dichiara da sé l
 @ A hundred times more points, ten times more precision. The method states its own uncertainty, and this is part of its worth.
 
 # errori
-::: errore Dividere per l'area quando la densità varia ¦ Dividing by the area when the density varies
+::: errore Baricentro con densità variabile ¦ Centre of mass with variable density
 Il baricentro ha al denominatore la **massa**. Area e massa si scambiano soltanto se il corpo è uniforme.
 @ The centre of mass has the **mass** in the denominator. Area and mass are interchangeable only if the body is uniform.
 :::
-::: errore Cercare il baricentro dentro il corpo ¦ Looking for the centre of mass inside the body
+::: errore Baricentro esterno al corpo ¦ Centre of mass outside the body
 In un anello o in un boomerang sta nel vuoto. È una media di posizioni, e una media può cadere dove manca ogni dato.
 @ In a ring or a boomerang it lies in empty space. It is an average of positions, and an average can fall where there are no data.
 :::
-::: errore Sommare momenti d'inerzia attorno ad assi diversi ¦ Adding moments of inertia about different axes
+::: errore Somma di momenti rispetto ad assi diversi ¦ Sum of moments about different axes
 I momenti si sommano se l'asse è lo stesso. Prima si portano tutti all'asse comune con il teorema degli assi paralleli.
 @ Moments add up if the axis is the same. First they are all brought to the common axis with the parallel axis theorem.
 :::
 
 # esercizi
-::: esercizio Il baricentro di un triangolo ¦ The centre of mass of a triangle [base]
+::: esercizio Baricentro di un triangolo ¦ Centroid of a triangle [base]
 Trova il baricentro della mensola uniforme di vertici $(0,0)$, $(3,0)$, $(0,3)$.
 @ Find the centre of mass of the uniform shelf with vertices $(0,0)$, $(3,0)$, $(0,3)$.
 >>> soluzione
@@ -168,7 +168,7 @@ Trova il baricentro della mensola uniforme di vertici $(0,0)$, $(3,0)$, $(0,3)$.
 **Il punto.** $\bar x=1$, e per simmetria $\bar y=1$: è la media dei tre vertici.
 @ **The point.** $\bar x=1$, and by symmetry $\bar y=1$: it is the average of the three vertices.
 :::
-::: esercizio Un appuntamento più stretto ¦ A tighter appointment [base]
+::: esercizio Incontro con attesa di dieci minuti ¦ Meeting with a ten-minute wait [base]
 Rifai il conto dei due attori se ciascuno aspetta dieci minuti.
 @ Redo the calculation of the two actors if each waits ten minutes.
 >>> soluzione
@@ -178,7 +178,7 @@ Rifai il conto dei due attori se ciascuno aspetta dieci minuti.
 **La probabilità.** $1-\left(\tfrac56\right)^2=\tfrac{11}{36}=0{,}31$. Dieci minuti sono un sesto dell'ora, e la probabilità è quasi un terzo: si può arrivare prima o dopo.
 @ **The probability.** $1-\left(\tfrac56\right)^2=\tfrac{11}{36}=0.31$. Ten minutes are a sixth of the hour, and the probability is almost a third: one can arrive before or after.
 :::
-::: esercizio Una porta che gira ¦ A turning door [medio]
+::: esercizio Momento d'inerzia di una porta ¦ Moment of inertia of a door [medio]
 Una porta uniforme è larga $a$ e ha massa $M$. Trova il momento d'inerzia attorno ai cardini. Verificalo con il teorema degli assi paralleli, sapendo che attorno all'asse centrale è $\tfrac{Ma^2}{12}$.
 @ A uniform door has width $a$ and mass $M$. Find the moment of inertia about the hinges. Check it with the parallel axis theorem, knowing that about the central axis it is $\tfrac{Ma^2}{12}$.
 >>> soluzione
@@ -188,7 +188,7 @@ Una porta uniforme è larga $a$ e ha massa $M$. Trova il momento d'inerzia attor
 **La verifica.** $\tfrac{Ma^2}{12}+M\left(\tfrac a2\right)^2=\tfrac{Ma^2}{12}+\tfrac{3Ma^2}{12}=\tfrac{Ma^2}3$.
 @ **The check.** $\tfrac{Ma^2}{12}+M\left(\tfrac a2\right)^2=\tfrac{Ma^2}{12}+\tfrac{3Ma^2}{12}=\tfrac{Ma^2}3$.
 :::
-::: esercizio Pesare la Terra a gusci ¦ Weighing the Earth in shells [medio]
+::: esercizio Massa di un pianeta a densità variabile ¦ Mass of a planet of variable density [medio]
 Un modello grossolano dà alla Terra una densità che cala dal centro alla superficie: $\delta=13-10\,\tfrac\rho R$, in tonnellate al metro cubo. Trova la densità media.
 @ A rough model gives the Earth a density falling from the centre to the surface: $\delta=13-10\,\tfrac\rho R$, in tonnes per cubic metre. Find the average density.
 >>> soluzione
@@ -201,7 +201,7 @@ Un modello grossolano dà alla Terra una densità che cala dal centro alla super
 **Il confronto.** A metà raggio la densità è $8$. La media è più bassa perché i gusci esterni hanno molto più volume.
 @ **The comparison.** Half way out the density is $8$. The average is lower because the outer shells have much more volume.
 :::
-::: esercizio Una palla in dimensione qualunque ¦ A ball in any dimension [avanzato]
+::: esercizio Volume della palla in $d$ dimensioni ¦ Volume of the ball in $d$ dimensions [avanzato]
 Sia $V_d$ il volume della palla di raggio $1$ in $d$ dimensioni. Calcola in due modi $\int e^{-|\mathbf x|^2}$ su tutto lo spazio e ricava $V_5$. Quale parte del cubo di lato $2$ occupa quella palla?
 @ Let $V_d$ be the volume of the ball of radius $1$ in $d$ dimensions. Calculate in two ways $\int e^{-|\mathbf x|^2}$ over all space and obtain $V_5$. What part of the cube of side $2$ does that ball fill?
 >>> soluzione
@@ -219,7 +219,7 @@ Sia $V_d$ il volume della palla di raggio $1$ in $d$ dimensioni. Calcola in due 
 :::
 
 # domande
-::: domanda Il quoziente giusto ¦ The right quotient
+::: domanda Ascissa del baricentro ¦ Abscissa of the centre of mass
 Una lamina ha densità $\delta(x,y)$ variabile. L'ascissa del baricentro è:
 @ A plate has variable density $\delta(x,y)$. The $x$ coordinate of its centre of mass is:
 ( ) $\iint x\,dA$ diviso l'area | Vale se la densità è costante.
@@ -229,7 +229,7 @@ Una lamina ha densità $\delta(x,y)$ variabile. L'ascissa del baricentro è:
 ( ) $\iint x\,\delta\,dA$ diviso l'area | Al denominatore serve la massa totale.
 @ $\iint x\,\delta\,dA$ divided by the area | The denominator needs the total mass.
 :::
-::: domanda Una pattinatrice ¦ A skater
+::: domanda Momento d'inerzia di una pattinatrice ¦ Moment of inertia of a skater
 Una pattinatrice in rotazione stringe le braccia al corpo. Il suo momento d'inerzia:
 @ A spinning skater pulls her arms in. Her moment of inertia:
 ( ) Resta uguale, perché la massa è la stessa. | Conta anche dove sta la massa.
@@ -239,7 +239,7 @@ Una pattinatrice in rotazione stringe le braccia al corpo. Il suo momento d'iner
 (x) Cala, perché la massa si avvicina all'asse. | Ogni elemento pesa con il quadrato della distanza.
 @ Falls, because the mass moves closer to the axis. | Every element weighs with the square of the distance.
 :::
-::: domanda Quando conviene il caso ¦ When chance pays
+::: domanda Integrali in molte variabili ¦ Integrals in many variables
 Per un integrale in $12$ variabili si preferisce Monte Carlo a una griglia perché:
 @ For an integral in $12$ variables we prefer Monte Carlo to a grid because:
 ( ) Dà il valore esatto. | Dà una stima con la sua incertezza.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un rimedio che peggiora
+::: problema Aumento degli errori di segno
 Il codice con tre qubit ripara gli scambi. Un rovescio del segno, $Z$, su uno qualunque dei tre porta $\alpha\ket{000}+\beta\ket{111}$ in $\alpha\ket{000}-\beta\ket{111}$, e nessuna domanda se ne accorge. I qubit esposti sono tre, e il danno è tre volte più probabile. E poi ci sono le rotazioni di ogni angolo, le cadute di energia, i qubit persi. Serve un codice per ognuno?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio si sceglie un tipo di errore e si toccano i qubit. Le luci dentro i blocchi confrontano le cifre dei vicini, le due a destra confrontano i segni di due blocchi.
 
-::: previsione Il colpevole introvabile
+::: previsione Degenerazione degli errori di segno
 Una $Z$ colpisce il qubit $7$. Le domande sanno dire quale dei tre qubit del primo blocco è stato colpito?
 ( ) Sì, con le luci dentro il blocco.
 ( ) Sì, con le due luci a destra.
@@ -98,7 +98,7 @@ Un codice con cinque qubit esiste, e riempie lo spazio esattamente. I nove di Sh
 3. Una $Y$ accende entrambi i tipi di domande, e si ripara da sola con i due passi.
 :::
 
-::: approfondimento Un articolo di quattro pagine
+::: approfondimento Origine dei codici quantistici
 Nel $1995$ l'algoritmo di Shor aveva un anno, e molti lo consideravano un esercizio elegante: il rumore avrebbe distrutto ogni calcolo prima della fine. Rolf Landauer proponeva di aggiungere agli articoli sull'argomento un'avvertenza: l'apparato aveva poche speranze di funzionare. Lo stesso Shor rispose con lo schema dei nove qubit. L'anno dopo Andrew Steane ne trovò uno con sette, e altri due gruppi quello con cinque. In meno di un anno una fisica ritenuta fragile era diventata, almeno sulla carta, riparabile.
 :::
 
@@ -114,7 +114,7 @@ Nel $1995$ l'algoritmo di Shor aveva un anno, e molti lo consideravano un eserci
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una Y sul qubit quattro
+::: esempio Sindrome e correzione di $Y_4$
 Scrivi le otto risposte e il rimedio per $Y_4$.
 
 **La parte $X$.** Il qubit $4$ è in mezzo al secondo blocco: risposte $00\ 11\ 00$.
@@ -124,7 +124,7 @@ Scrivi le otto risposte e il rimedio per $Y_4$.
 **Il rimedio.** $X_4$, e $Z$ su un qubit del secondo blocco, per esempio $Z_5$. L'errore $Y_4$ e il rimedio insieme fanno $Z_4Z_5$, che su $\tfrac{\ket{000}\pm\ket{111}}{\sqrt2}$ non ha effetto.
 :::
 
-::: esempio Un qubit rubato
+::: esempio Perdita di un qubit
 Qualcuno toglie il qubit $4$ e ne mette al suo posto uno qualunque, senza dirlo. Il dato si salva?
 
 **Il rumore.** Sostituire un qubit con uno a caso equivale ad applicare $I$, $X$, $Y$ o $Z$ con probabilità $\tfrac14$ ciascuno.
@@ -134,7 +134,7 @@ Qualcuno toglie il qubit $4$ e ne mette al suo posto uno qualunque, senza dirlo.
 **La lettura.** Se si può perdere un qubit intero, nessun qubit da solo contiene informazione sul dato: la sua [matrice densità](unit:matrici-densita-e-canali-2) è $\tfrac12I$ per ogni $\alpha$ e $\beta$.
 :::
 
-::: esempio Quanto conviene
+::: esempio Convenienza del codice a nove qubit
 Ogni qubit subisce un errore con probabilità $p$, che è $X$, $Y$ o $Z$ alla pari. Le coppie di errori possibili sono $36\cdot9=324$, e $144$ ingannano il codice. Quanto vale l'errore finale per $p=1\%$?
 
 **Il conto.** Una coppia precisa di errori ha probabilità $\bigl(\tfrac p3\bigr)^2$: in tutto $144\cdot\tfrac{p^2}9=16p^2$.
@@ -195,21 +195,21 @@ Uno scambio e un segno insieme, su qubit diversi, si riparano sempre: i due tipi
 
 ## Gli errori tipici {#errori}
 
-::: errore Aspettarsi di conoscere l'errore
+::: errore Identificazione univoca dell'errore
 Il codice restituisce il dato giusto. Il nome del guasto, a volte, resta sconosciuto. Errori diversi con lo stesso effetto condividono la sindrome e il rimedio. Un codice così si dice *degenere*, ed è un vantaggio.
 :::
 
-::: errore Pensare che nove qubit resistano a nove errori
+::: errore Numero di errori correggibili
 Il codice ripara **un** errore qualunque. Alcune coppie si riparano per fortuna, altre no. Per resistere a due errori qualunque serve un codice più grande.
 :::
 
-::: errore Correggere una volta sola
+::: errore Correzione eseguita una sola volta
 La correzione ripara gli errori avvenuti fino a quel momento, e un secondo dopo ne arrivano altri. Le domande si ripetono di continuo, per tutto il calcolo, e bisogna farle prima che gli errori diventino due.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere le luci [base]
+::: esercizio Interpretazione di una sindrome completa [base]
 Le risposte sono $00\ 00\ 01$ dentro i blocchi e $00$ fra i blocchi. Quale rimedio applichi?
 >>> soluzione
 **Il blocco.** Il terzo, con i qubit $2,1,0$: $2$ e $1$ uguali, $1$ e $0$ diversi.
@@ -217,7 +217,7 @@ Le risposte sono $00\ 00\ 01$ dentro i blocchi e $00$ fra i blocchi. Quale rimed
 **Il rimedio.** $X_0$. Nessun segno da correggere.
 :::
 
-::: esercizio Un segno nel terzo blocco [base]
+::: esercizio Errore di segno nel terzo blocco [base]
 Avviene $Z_2$. Quali luci si accendono? Quale rimedio?
 >>> soluzione
 **Le luci.** Nessuna dentro i blocchi. Fra i blocchi: primo e secondo uguali, secondo e terzo diversi, cioè $01$.
@@ -225,7 +225,7 @@ Avviene $Z_2$. Quali luci si accendono? Quale rimedio?
 **Il rimedio.** Una $Z$ su $2$, su $1$ o su $0$: l'effetto è lo stesso.
 :::
 
-::: esercizio Il conto delle dimensioni [medio]
+::: esercizio Limite quantistico di Hamming [medio]
 Verifica la disuguaglianza $2(1+3n)\le2^n$ per $n=3,4,5,7$. Quante sindromi restano inutilizzate con sette qubit?
 >>> soluzione
 **I casi.** $n=3$: $20>8$. $n=4$: $26>16$. $n=5$: $32=32$. $n=7$: $44<128$.
@@ -233,7 +233,7 @@ Verifica la disuguaglianza $2(1+3n)\le2^n$ per $n=3,4,5,7$. Quante sindromi rest
 **Le sindromi.** Con sette qubit e un dato ci sono $\tfrac{128}2=64$ sindromi, e gli errori singoli ne usano $22$. Le altre $42$ corrispondono a coppie, uno scambio e un segno, che si riparano lo stesso.
 :::
 
-::: esercizio Una rotazione qualunque [medio]
+::: esercizio Correzione di una porta $S$ indesiderata [medio]
 Il qubit $3$ subisce $S=\begin{pmatrix}1&0\\0&i\end{pmatrix}$. Scrivila come $aI+dZ$. Con quale probabilità le domande segnalano un errore?
 >>> soluzione
 **I coefficienti.** $a+d=1$ e $a-d=i$: $a=\tfrac{1+i}2$, $d=\tfrac{1-i}2$.
@@ -241,7 +241,7 @@ Il qubit $3$ subisce $S=\begin{pmatrix}1&0\\0&i\end{pmatrix}$. Scrivila come $aI
 **La probabilità.** $|d|^2=\tfrac12$. Metà delle volte la misura annulla $S$, metà la completa in $Z$, che si ripara. Uno spostamento di fase di un quarto di giro è sparito in ogni caso.
 :::
 
-::: esercizio Comandare il dato protetto [avanzato]
+::: esercizio Operatori logici del codice [avanzato]
 Dimostra che $\bar Z=X_8X_7X_6$ e $\bar X=Z_8Z_5Z_2$ agiscono sul qubit logico come $Z$ e $X$, commutano con tutte le domande e fra loro anticommutano.
 >>> soluzione
 **L'azione.** $X_8X_7X_6$ vale $+1$ su $\ket{0_L}$ e $-1$ su $\ket{1_L}$: è $Z$. $Z_8Z_5Z_2$ rovescia il segno di tutti e tre i blocchi, e scambia $\ket{0_L}$ con $\ket{1_L}$: è $X$.
@@ -253,21 +253,21 @@ Dimostra che $\bar Z=X_8X_7X_6$ e $\bar X=Z_8Z_5Z_2$ agiscono sul qubit logico c
 
 ## Hai capito? {#domande}
 
-::: domanda Quanti tipi di errore
+::: domanda Discretizzazione degli errori continui
 Un qubit può essere girato di qualunque angolo, perdere energia, sparire. Quanti tipi di errore deve saper riparare un codice?
 ( ) Tre, uno per ogni asse, con tre codici separati. | Riparati $X$ e $Z$, $Y$ si ripara da sola.
 (x) Due, scambio e segno. | $Y$ è il loro prodotto, e tutto il resto una combinazione.
 ( ) Infiniti, uno per ogni angolo. | Ogni errore è una combinazione di quattro, e la misura ne sceglie una.
 :::
 
-::: domanda Due segni nello stesso blocco
+::: domanda Coppia di errori di segno nello stesso blocco
 Avvengono $Z_8$ e $Z_7$. Che cosa fa il codice?
 ( ) Segnala un errore e lo ripara male. | Nessuna luce si accende: i due segni si annullano.
 (x) Non vede nulla, e il dato è intatto. | $Z_8Z_7$ è proprio una delle domande: lo stato protetto non la sente.
 ( ) Non vede nulla, e il dato è rovinato. | Il dato è intatto, perché il segno del blocco è tornato quello di prima.
 :::
 
-::: domanda Il prezzo della protezione
+::: domanda Soglia di convenienza
 Il codice con nove qubit ha un errore finale di circa $16p^2$. Quando peggiora le cose?
 ( ) Quando $p$ è molto piccolo, perché la protezione è inutile. | Proprio lì il guadagno è più grande.
 ( ) Mai: più qubit vuol dire più protezione. | I qubit in più sono anche bersagli in più.

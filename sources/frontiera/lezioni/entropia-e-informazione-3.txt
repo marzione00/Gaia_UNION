@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un sensore che quasi sempre tace ¦ A sensor that is almost always silent
+::: problema Codifica di una sorgente sbilanciata ¦ Coding of an unbalanced source
 Un sensore trasmette ogni secondo una cifra: $0$ se va tutto bene, $1$ se c'è un'anomalia, che capita una volta su dieci. La batteria si consuma a ogni bit trasmesso. Si può raccontare la stessa storia, senza perdere un solo valore, con metà dei bit?
 @ A sensor transmits one digit every second: $0$ if all is well, $1$ if there is an anomaly, which happens one time in ten. The battery drains with every bit transmitted. Can the same story be told, without losing a single value, with half the bits?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Morse treats letters one by one. We gain more by using the links between neighbouring letters, for example the U that almost always follows the Q.
 
 # esperimento
-::: previsione Senza separatori ¦ Without separators
+::: previsione Riconoscimento di un codice prefisso ¦ Recognition of a prefix code
 Quattro simboli, quattro codici possibili. Quale si legge senza ambiguità e senza separatori, appena arriva l'ultima cifra di ogni parola?
 @ Four symbols, four possible codes. Which one can be read without ambiguity and without separators, as soon as the last digit of each word arrives?
 ( ) $0,\ 1,\ 00,\ 11$
@@ -100,7 +100,7 @@ Il codice migliore si costruisce con l'**algoritmo di Huffman**.
 @ | $4$ symbols | $16$ | $0.493$ |
 | limite | infinite | $0{,}469$ |
 @ | limit | infinite | $0.469$ |
-::: approfondimento Quasi tutto accade in pochi casi ¦ Almost everything happens in few cases
+::: approfondimento Insieme tipico ¦ Typical set
 Mille letture del sensore hanno $2^{1000}$ sequenze possibili. Quelle che si vedono davvero contengono circa cento anomalie, e ciascuna ha probabilità vicina a $2^{-469}$: la legge dei grandi numeri, applicata alla sorpresa media, garantisce che $\tfrac1n\log_2\tfrac1{P(x_1,\dots,x_n)}$ si avvicina a $H$. Le sequenze «tipiche» sono quindi circa $2^{469}$, una parte minuscola del totale, e insieme raccolgono quasi tutta la probabilità. Numerarle richiede circa $469$ cifre. Questa è la ragione profonda del teorema: comprimere significa numerare soltanto ciò che accade. L'osservazione vale per ogni sorgente e prepara il terreno alla teoria dei canali disturbati.
 @ A thousand readings of the sensor have $2^{1000}$ possible sequences. Those really seen contain about a hundred anomalies, and each has probability close to $2^{-469}$: the law of large numbers, applied to the mean surprise, guarantees that $\tfrac1n\log_2\tfrac1{P(x_1,\dots,x_n)}$ approaches $H$. The “typical” sequences are therefore about $2^{469}$, a tiny part of the total, and together they collect almost all the probability. Numbering them requires about $469$ digits. This is the deep reason for the theorem: compressing means numbering only what happens. The observation holds for every source and prepares the ground for the theory of noisy channels.
 :::
@@ -114,7 +114,7 @@ Mille letture del sensore hanno $2^{1000}$ sequenze possibili. Quelle che si ved
 @ **The upper bound.** Choose $\ell_i$ equal to $\log_2\tfrac1{p_i}$ rounded up. We have $2^{-\ell_i}\le p_i$, hence Kraft is satisfied, and $\ell_i<\log_2\tfrac1{p_i}+1$ gives $L<H+1$. For a block of $n$ independent symbols the entropy is $nH$: the cost is less than $nH+1$, and dividing by $n$ we conclude. $\square$
 
 # esempi
-::: esempio Huffman a mano ¦ Huffman by hand
+::: esempio Costruzione di un codice di Huffman ¦ Construction of a Huffman code
 Cinque simboli A, B, C, D, E con probabilità $0{,}4$, $0{,}2$, $0{,}2$, $0{,}1$, $0{,}1$.
 @ Five symbols A, B, C, D, E with probabilities $0.4$, $0.2$, $0.2$, $0.1$, $0.1$.
 **Prima unione.** D ed E formano un nodo da $0{,}2$. Restano $0{,}4$, $0{,}2$, $0{,}2$, $0{,}2$.
@@ -126,7 +126,7 @@ Cinque simboli A, B, C, D, E con probabilità $0{,}4$, $0{,}2$, $0{,}2$, $0{,}1$
 **Le parità.** Con altre scelte fra nodi uguali l'albero cambia forma, per esempio A con una cifra sola, e la media resta $2{,}2$.
 @ **The ties.** With other choices between equal nodes the tree changes shape, for example A with a single digit, and the mean stays $2.2$.
 :::
-::: esempio Il sensore a coppie ¦ The sensor in pairs
+::: esempio Codifica a blocchi di due letture ¦ Block coding of two readings
 Codificare le letture due alla volta.
 @ Code the readings two at a time.
 **Le probabilità.** $00$: $0{,}81$; $01$ e $10$: $0{,}09$ ciascuna; $11$: $0{,}01$.
@@ -136,7 +136,7 @@ Codificare le letture due alla volta.
 **La spesa.** $0{,}81+0{,}18+0{,}27+0{,}03=1{,}29$ bit per coppia, $0{,}645$ per lettura. La batteria dura una volta e mezza tanto.
 @ **The cost.** $0.81+0.18+0.27+0.03=1.29$ bits per pair, $0.645$ per reading. The battery lasts one and a half times as long.
 :::
-::: esempio Comprimere tutto è impossibile ¦ Compressing everything is impossible
+::: esempio Impossibilità della compressione universale ¦ Impossibility of universal compression
 Un programma promette di accorciare qualunque file, senza perdite. Perché mente?
 @ A program promises to shorten any file, without losses. Why is it lying?
 **Il conto.** I file di $n$ bit sono $2^n$. Quelli più corti sono $1+2+\dots+2^{n-1}=2^n-1$: ne manca uno.
@@ -183,21 +183,21 @@ La funzione usa un piccolo trucco: ogni unione aggiunge una cifra a tutte le par
 @ The function uses a small trick: every join adds one digit to all the words below, so the mean length is the sum of the probabilities of the internal nodes. The descent is irregular: blocks of six do better than blocks of seven or eight, because their probabilities fall closer to powers of one half. All the values stay above $H$.
 
 # errori
-::: errore Dare parole corte senza controllare lo spazio ¦ Giving short words without checking the space
+::: errore Disuguaglianza di Kraft trascurata ¦ Neglected Kraft inequality
 Lunghezze $1$, $2$, $2$, $3$ sembrano convenienti, e $\tfrac12+\tfrac14+\tfrac14+\tfrac18>1$: un codice prefisso così è impossibile. Conviene verificare Kraft prima di cercare le parole.
 @ Lengths $1$, $2$, $2$, $3$ look convenient, and $\tfrac12+\tfrac14+\tfrac14+\tfrac18>1$: such a prefix code is impossible. It is best to check Kraft before looking for the words.
 :::
-::: errore Dimenticare che il lettore deve conoscere il codice ¦ Forgetting that the reader must know the code
+::: errore Costo della trasmissione del codice ¦ Cost of transmitting the code
 Chi riceve ha bisogno dell'albero, o di un modo per ricostruirlo. Per un messaggio di venti caratteri la descrizione dell'albero può costare più del risparmio.
 @ The receiver needs the tree, or a way to rebuild it. For a message of twenty characters the description of the tree can cost more than the saving.
 :::
-::: errore Confrontare con l'entropia sbagliata ¦ Comparing with the wrong entropy
+::: errore Riferimento errato per l'entropia ¦ Wrong reference entropy
 L'entropia delle singole lettere dell'inglese è poco più di $4$ bit. I programmi migliori scendono sotto i $2$ bit per lettera, perché sfruttano parole e contesto. Il limite riguarda l'entropia della sorgente intera, legami compresi.
 @ The entropy of the single letters of English is a little over $4$ bits. The best programs go below $2$ bits per letter, because they exploit words and context. The limit concerns the entropy of the whole source, links included.
 :::
 
 # esercizi
-::: esercizio Leggere un messaggio ¦ Reading a message [base]
+::: esercizio Decodifica di un messaggio ¦ Decoding of a message [base]
 Con A $=0$, B $=10$, C $=110$, D $=111$, leggi $0101100111$. Quante cifre servirebbero con un codice a lunghezza fissa?
 @ With A $=0$, B $=10$, C $=110$, D $=111$, read $0101100111$. How many digits would a fixed-length code need?
 >>> soluzione
@@ -207,7 +207,7 @@ Con A $=0$, B $=10$, C $=110$, D $=111$, leggi $0101100111$. Quante cifre servir
 **Il confronto.** Dieci cifre in entrambi i casi. Il risparmio compare quando le A sono frequenti; qui sono due su cinque.
 @ **The comparison.** Ten digits in both cases. The saving appears when the As are frequent; here they are two out of five.
 :::
-::: esercizio Lunghezze possibili ¦ Possible lengths [base]
+::: esercizio Lunghezze compatibili con un codice prefisso ¦ Lengths compatible with a prefix code [base]
 Per quali di questi elenchi di lunghezze esiste un codice prefisso? $(1,2,3,3)$; $(2,2,2,3,3)$; $(1,2,2,3)$; $(2,2,3,3)$. Quale spreca spazio?
 @ For which of these lists of lengths is there a prefix code? $(1,2,3,3)$; $(2,2,2,3,3)$; $(1,2,2,3)$; $(2,2,3,3)$. Which one wastes space?
 >>> soluzione
@@ -217,7 +217,7 @@ Per quali di questi elenchi di lunghezze esiste un codice prefisso? $(1,2,3,3)$;
 **La lettura.** Il terzo è impossibile. Il quarto esiste e lascia libero un quarto dell'albero: si può accorciare qualche parola, per esempio fino a $(2,2,2,2)$.
 @ **The reading.** The third is impossible. The fourth exists and leaves a quarter of the tree free: some words can be shortened, for example down to $(2,2,2,2)$.
 :::
-::: esercizio Un altro albero ¦ Another tree [medio]
+::: esercizio Codice di Huffman per quattro simboli ¦ Huffman code for four symbols [medio]
 Costruisci il codice di Huffman per $0{,}3$, $0{,}3$, $0{,}2$, $0{,}1$, $0{,}1$ e confronta la lunghezza media con l'entropia, $2{,}171$ bit.
 @ Build Huffman's code for $0.3$, $0.3$, $0.2$, $0.1$, $0.1$ and compare the mean length with the entropy, $2.171$ bits.
 >>> soluzione
@@ -230,7 +230,7 @@ Costruisci il codice di Huffman per $0{,}3$, $0{,}3$, $0{,}2$, $0{,}1$, $0{,}1$ 
 **Le lunghezze.** $2$, $2$, $2$, $3$, $3$.
 @ **The lengths.** $2$, $2$, $2$, $3$, $3$.
 :::
-::: esercizio Il codice sbagliato ¦ The wrong code [medio]
+::: esercizio Costo di un codice non adatto ¦ Cost of a mismatched code [medio]
 Il codice $0$, $10$, $110$, $111$ è perfetto per probabilità $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. Lo si usa per quattro simboli equiprobabili. Quanto costa? Collega lo spreco alla divergenza.
 @ The code $0$, $10$, $110$, $111$ is perfect for probabilities $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. It is used for four equally likely symbols. What does it cost? Link the waste to the divergence.
 >>> soluzione
@@ -240,7 +240,7 @@ Il codice $0$, $10$, $110$, $111$ è perfetto per probabilità $\tfrac12$, $\tfr
 **La divergenza.** Con $p$ uniforme e $q$ la legge del codice, $H(p,q)=2{,}25$ e $D(p\,\|\,q)=0{,}25$: ogni bit di divergenza è un bit scritto in più per simbolo.
 @ **The divergence.** With $p$ uniform and $q$ the distribution of the code, $H(p,q)=2.25$ and $D(p\,\|\,q)=0.25$: every bit of divergence is one more bit written per symbol.
 :::
-::: esercizio Quanto devono essere lunghi i blocchi ¦ How long the blocks must be [avanzato]
+::: esercizio Lunghezza dei blocchi per una spesa assegnata ¦ Block length for a given cost [avanzato]
 Per il sensore, quale $n$ garantisce una spesa entro $0{,}01$ bit dall'entropia? Quante parole avrebbe la tabella di Huffman? Come si evita di scriverla?
 @ For the sensor, which $n$ guarantees a cost within $0.01$ bits of the entropy? How many words would Huffman's table have? How do we avoid writing it?
 >>> soluzione
@@ -258,7 +258,7 @@ Per il sensore, quale $n$ garantisce una spesa entro $0{,}01$ bit dall'entropia?
 :::
 
 # domande
-::: domanda Sotto il limite ¦ Below the limit
+::: domanda Limite inferiore della compressione ¦ Lower limit of compression
 Una sorgente ha entropia $2{,}1$ bit per simbolo. Qualcuno dice di comprimerla senza perdite a $1{,}8$ bit per simbolo, in media, su messaggi lunghissimi. Che cosa rispondi?
 @ A source has entropy $2.1$ bits per symbol. Someone claims to compress it without losses to $1.8$ bits per symbol, on average, over extremely long messages. What do you answer?
 (x) È impossibile, oppure l'entropia è stata calcolata ignorando i legami fra i simboli. | Il limite vale per l'entropia vera della sorgente, che può essere più bassa di quella dei simboli presi uno a uno.
@@ -268,7 +268,7 @@ Una sorgente ha entropia $2{,}1$ bit per simbolo. Qualcuno dice di comprimerla s
 ( ) È possibile con messaggi più lunghi. | La garanzia vale per ogni lunghezza.
 @ It is possible with longer messages. | The guarantee holds for every length.
 :::
-::: domanda La parola più corta ¦ The shortest word
+::: domanda Spazio occupato da una parola breve ¦ Space taken by a short codeword
 In un codice prefisso con dieci simboli si usa la parola $1$. Che cosa ne segue?
 @ In a prefix code with ten symbols the word $1$ is used. What follows?
 ( ) Il codice è impossibile. | È possibile, purché le altre parole trovino posto.
@@ -278,7 +278,7 @@ In un codice prefisso con dieci simboli si usa la parola $1$. Che cosa ne segue?
 ( ) Il codice è il migliore possibile. | Conviene soltanto se quel simbolo ha probabilità alta, circa un mezzo.
 @ The code is the best possible. | It pays only if that symbol has a high probability, about one half.
 :::
-::: domanda Comprimere due volte ¦ Compressing twice
+::: domanda Compressione ripetuta ¦ Repeated compression
 Perché comprimere di nuovo un archivio già compresso serve a poco?
 @ Why is it of little use to compress an already compressed archive again?
 ( ) Perché il programma riconosce il formato e si ferma. | Il motivo riguarda il contenuto, qualunque sia il programma.

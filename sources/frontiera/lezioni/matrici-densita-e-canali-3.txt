@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un cavo capriccioso ¦ A capricious cable
+::: problema Trasmissione con errori casuali ¦ Transmission with random errors
 Un cavo trasporta qubit. Una volta su dieci, senza avvertire, applica una $X$ e scambia $\ket0$ con $\ket1$. Chi spedisce zeri e uni trova un errore ogni dieci. Un'amica spedisce $\ket+$ e $\ket-$, e giura che il cavo è perfetto. Ha ragione?
 @ A cable carries qubits. One time in ten, without warning, it applies an $X$ and swaps $\ket0$ with $\ket1$. Whoever sends zeros and ones finds one error in ten. A friend sends $\ket+$ and $\ket-$, and swears the cable is perfect. Is she right?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio si sceglie un rumore, la probabilità del guasto e quante volte di fila agisce. Il contorno verde è l'immagine della sfera, la freccia gialla l'immagine dello stato scelto.
 @ In the laboratory a noise is chosen, with the probability of the fault and how many times in a row it acts. The green outline is the image of the sphere, the yellow arrow the image of the chosen state.
-::: previsione Dieci piccoli guasti ¦ Ten small faults
+::: previsione Composizione di dieci canali ¦ Composition of ten channels
 Il segno fra $\ket0$ e $\ket1$ si rovescia con probabilità $10\%$, per dieci volte di fila. Quanto resta della freccia di $\ket+$?
 @ The sign between $\ket0$ and $\ket1$ is reversed with probability $10\%$, ten times in a row. How much is left of the arrow of $\ket+$?
 ( ) Zero: dieci volte il dieci per cento fa cento.
@@ -103,7 +103,7 @@ Lo scambio al $10\%$ ha $F\approx93{,}3\%$. Anche una perdita al $13{,}3\%$ ha l
 :::
 **Le forme proibite.** Per i rumori che lasciano fermo il centro le tre lunghezze devono soddisfare $|k_x\pm k_y|\le|1\pm k_z|$. La frittella $(1,1,0)$ è esclusa: $2\le1$ è falso. È escluso anche $(-1,-1,-1)$, la macchina che rovescerebbe **ogni** stato nel suo opposto.
 @ **The forbidden shapes.** For noises that leave the centre fixed the three lengths must satisfy $|k_x\pm k_y|\le|1\pm k_z|$. The pancake $(1,1,0)$ is excluded: $2\le1$ is false. Also excluded is $(-1,-1,-1)$, the machine that would turn **every** state into its opposite.
-::: approfondimento Fotografare un rumore sconosciuto ¦ Photographing an unknown noise
+::: approfondimento Tomografia di processo ¦ Process tomography
 Davanti a una porta vera non si sa quale rumore l'accompagni. Lo si può ricostruire: si preparano quattro stati, come $\ket0$, $\ket1$, $\ket+$ e quello lungo $y$, si fanno passare, e di ognuno si misurano le tre medie. Dodici numeri fissano tutto, tre per lo spostamento e nove per la deformazione. Con due qubit i numeri sono $240$, con tre $4032$: il metodo, che si chiama tomografia di processo, diventa presto impraticabile. Per questo le macchine si valutano con prove più furbe, che danno un numero solo e che vedremo nella [stazione sulle piattaforme](unit:piattaforme-fisiche-4).
 @ Faced with a real gate one does not know which noise accompanies it. It can be reconstructed: prepare four states, such as $\ket0$, $\ket1$, $\ket+$ and the one along $y$, send them through, and for each measure the three means. Twelve numbers fix everything, three for the shift and nine for the deformation. With two qubits the numbers are $240$, with three $4032$: the method, called process tomography, soon becomes impractical. That is why machines are assessed with cleverer tests, which give a single number and which we shall see in the [station on platforms](unit:piattaforme-fisiche-4).
 :::
@@ -119,7 +119,7 @@ Davanti a una porta vera non si sa quale rumore l'accompagni. Lo si può ricostr
 @ **The average fidelity.** A pure state $\vect r$ comes out equal to itself with probability $\tfrac{1+\vect r\cdot(T\vect r+\vect t)}2$. Over the sphere the average of $\vect r\cdot\vect t$ is zero, that of $x^2$, $y^2$, $z^2$ is $\tfrac13$: what remains is $\tfrac12+\tfrac{k_x+k_y+k_z}6$. $\square$
 
 # esempi
-::: esempio Il cavo del problema ¦ The cable of the problem
+::: esempio Canale di scambio al $10\%$ ¦ $10\%$ bit-flip channel
 Scambio al $10\%$. Trova che cosa esce per $\ket0$, per $\ket+$ e per lo stato a $60°$ dalla verticale.
 @ Flip at $10\%$. Find what comes out for $\ket0$, for $\ket+$ and for the state $60°$ from the vertical.
 **I fattori.** $(1;0{,}8;0{,}8)$.
@@ -129,7 +129,7 @@ Scambio al $10\%$. Trova che cosa esce per $\ket0$, per $\ket+$ e per lo stato a
 **La lettura.** L'amica del problema ha trovato la direzione protetta. Un codice correttore, come vedremo, costruisce una direzione protetta anche quando la natura non ne offre.
 @ **The reading.** The friend in the problem found the protected direction. A correcting code, as we shall see, builds a protected direction even when nature offers none.
 :::
-::: esempio Una misura che nessuno legge ¦ A measurement nobody reads
+::: esempio Misura non registrata come canale ¦ Unrecorded measurement as a channel
 Qualcuno misura il qubit nella base $0,1$ e butta il risultato. Che rumore è?
 @ Someone measures the qubit in the basis $0,1$ and throws away the result. What noise is it?
 **Gli operatori.** $K_0=\ket0\bra0$ e $K_1=\ket1\bra1$: $\rho$ perde gli elementi fuori dalla diagonale.
@@ -139,7 +139,7 @@ Qualcuno misura il qubit nella base $0,1$ e butta il risultato. Che rumore è?
 **La lettura.** Due storie diverse, una spia che guarda e un segno che cambia a caso, producono lo stesso canale. Anche i rumori, come le miscele, hanno molte ricette.
 @ **The reading.** Two different stories, a spy who looks and a sign that changes at random, produce the same channel. Noises too, like mixtures, have many recipes.
 :::
-::: esempio Tre guasti dello stesso peso? ¦ Three faults of the same weight?
+::: esempio Confronto fra tre canali ¦ Comparison of three channels
 Confronta la fedeltà media di scambio, perdita e caduta, tutti con probabilità $10\%$.
 @ Compare the average fidelity of flip, loss and decay, all with probability $10\%$.
 **Lo scambio.** $\tfrac12+\tfrac{1+0{,}8+0{,}8}6\approx0{,}933$.
@@ -203,21 +203,21 @@ Soltanto la caduta sposta il centro: verso $\ket0$, perché è l'unico di questi
 @ Only the decay moves the centre: towards $\ket0$, because it is the only one of these noises that prefers one state.
 
 # errori
-::: errore Sommare le probabilità dei guasti ¦ Adding the probabilities of the faults
+::: errore Somma delle probabilità di errore ¦ Sum of the error probabilities
 Dieci guasti al $10\%$ non portano al $100\%$. I fattori si moltiplicano, e il risultato si avvicina al caso senza raggiungerlo.
 @ Ten faults at $10\%$ do not lead to $100\%$. The factors multiply, and the result approaches chance without reaching it.
 :::
-::: errore Provare una macchina con zeri e uni ¦ Testing a machine with zeros and ones
+::: errore Collaudo con i soli stati di base ¦ Testing with basis states only
 Il rumore del segno lascia passare $\ket0$ e $\ket1$ senza un graffio, e distrugge ogni sovrapposizione. Un collaudo nella sola base $0,1$ lo dichiara assente.
 @ The sign noise lets $\ket0$ and $\ket1$ through without a scratch, and destroys every superposition. A test in the basis $0,1$ alone declares it absent.
 :::
-::: errore Credere che ogni rumore renda più confusi ¦ Believing that every noise makes things more confused
+::: errore Aumento di entropia attribuito a ogni canale ¦ Increase of entropy attributed to every channel
 Uno stato al centro della palla, dopo molte cadute, è $\ket0$, puro. Perdere energia mette ordine: è il modo più semplice di preparare un qubit, basta aspettare. Il prezzo è che $\ket1$ e ogni altro stato finiscono nello stesso punto.
 @ A state at the centre of the ball, after many decays, is $\ket0$, pure. Losing energy creates order: it is the simplest way of preparing a qubit, one just has to wait. The price is that $\ket1$ and every other state end up at the same point.
 :::
 
 # esercizi
-::: esercizio I tre fattori ¦ The three factors [base]
+::: esercizio Canale di inversione del segno ¦ Phase-flip channel [base]
 Il segno si rovescia con probabilità $15\%$. Dove finisce lo stato $(0{,}6;0;0{,}8)$? Con quale probabilità si legge $0$?
 @ The sign is reversed with probability $15\%$. Where does the state $(0.6,0,0.8)$ end up? With what probability is $0$ read?
 >>> soluzione
@@ -227,7 +227,7 @@ Il segno si rovescia con probabilità $15\%$. Dove finisce lo stato $(0{,}6;0;0{
 **La lettura.** $\tfrac{1{,}8}2=0{,}9$, come prima del rumore.
 @ **The reading.** $\tfrac{1.8}2=0.9$, as before the noise.
 :::
-::: esercizio Quante volte ¦ How many times [base]
+::: esercizio Numero di porte prima della depolarizzazione ¦ Number of gates before depolarisation [base]
 Una porta perde lo stato con probabilità $1\%$. Dopo quante porte la freccia è lunga la metà?
 @ A gate loses the state with probability $1\%$. After how many gates is the arrow half as long?
 >>> soluzione
@@ -237,7 +237,7 @@ Una porta perde lo stato con probabilità $1\%$. Dopo quante porte la freccia è
 **Il numero.** $n=\tfrac{\ln0{,}5}{\ln0{,}99}\approx69$.
 @ **The number.** $n=\tfrac{\ln0.5}{\ln0.99}\approx69$.
 :::
-::: esercizio L'ordine conta ¦ The order matters [medio]
+::: esercizio Composizione di canali diversi ¦ Composition of different channels [medio]
 Uno scambio al $10\%$ e una caduta con $\gamma=0{,}2$ agiscono uno dopo l'altro su $\ket1$. Calcola $z$ alla fine nei due ordini.
 @ A flip at $10\%$ and a decay with $\gamma=0.2$ act one after the other on $\ket1$. Compute the final $z$ in the two orders.
 >>> soluzione
@@ -250,7 +250,7 @@ Uno scambio al $10\%$ e una caduta con $\gamma=0{,}2$ agiscono uno dopo l'altro 
 **Perché.** Lo spostamento $+0{,}2$ viene accorciato dallo scambio soltanto se è già avvenuto. Fra rumori che lasciano fermo il centro, con gli stessi assi, l'ordine è indifferente.
 @ **Why.** The shift $+0.2$ is shortened by the flip only if it has already happened. Among noises that leave the centre fixed, with the same axes, the order is indifferent.
 :::
-::: esercizio Un rumore da una porta ¦ A noise from a gate [medio]
+::: esercizio Canale da un'interazione con l'ambiente ¦ Channel from an interaction with the environment [medio]
 Un qubit esterno è in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ e comanda un CNOT sul tuo qubit. Poi si perde. Dimostra che subisci uno scambio con probabilità $p$.
 @ An outside qubit is in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ and controls a CNOT on your qubit. Then it is lost. Prove that you undergo a flip with probability $p$.
 >>> soluzione
@@ -260,7 +260,7 @@ Un qubit esterno è in $\sqrt{1-p}\,\ket0+\sqrt p\,\ket1$ e comanda un CNOT sul 
 **La somma.** Dimenticando l'esterno: $(1-p)\ket\psi\bra\psi+p\,X\ket\psi\bra\psi X$. Gli operatori sono $\sqrt{1-p}\,I$ e $\sqrt p\,X$. $\square$
 @ **The sum.** Forgetting the outside: $(1-p)\ket\psi\bra\psi+p\,X\ket\psi\bra\psi X$. The operators are $\sqrt{1-p}\,I$ and $\sqrt p\,X$. $\square$
 :::
-::: esercizio La macchina impossibile ¦ The impossible machine [avanzato]
+::: esercizio Inversione universale e positività completa ¦ Universal inversion and complete positivity [avanzato]
 Una macchina che porta ogni stato nel suo opposto avrebbe fattori $(-1,-1,-1)$. Mescolando $X$, $Y$ e $Z$ con uguale probabilità, quali fattori si ottengono? Con quale probabilità lo stato in uscita è l'opposto di quello in entrata?
 @ A machine that takes every state to its opposite would have factors $(-1,-1,-1)$. Mixing $X$, $Y$ and $Z$ with equal probability, what factors are obtained? With what probability is the outgoing state the opposite of the incoming one?
 >>> soluzione
@@ -275,7 +275,7 @@ Una macchina che porta ogni stato nel suo opposto avrebbe fattori $(-1,-1,-1)$. 
 :::
 
 # domande
-::: domanda Un segno a caso ¦ A random sign
+::: domanda Canale con probabilità un mezzo ¦ Channel with probability one half
 Il segno fra $\ket0$ e $\ket1$ si rovescia con probabilità $\tfrac12$. Che cosa resta di $\ket+$?
 @ The sign between $\ket0$ and $\ket1$ is reversed with probability $\tfrac12$. What remains of $\ket+$?
 ( ) $\ket+$ metà delle volte, quindi metà della freccia. | Le altre volte è $\ket-$, che punta dalla parte opposta e cancella.
@@ -285,7 +285,7 @@ Il segno fra $\ket0$ e $\ket1$ si rovescia con probabilità $\tfrac12$. Che cosa
 ( ) Uno zero, perché il segno è sparito. | $z$ resta nullo: lo stato è al centro.
 @ A zero, because the sign has disappeared. | $z$ stays zero: the state is at the centre.
 :::
-::: domanda Dove scrivere un bit ¦ Where to write a bit
+::: domanda Base di codifica ottimale ¦ Optimal encoding basis
 Un cavo ha fattori $(0{,}3;0{,}3;0{,}95)$. Devi mandare un bit ordinario. Quali stati usi?
 @ A cable has factors $(0.3,0.3,0.95)$. You must send an ordinary bit. Which states do you use?
 ( ) È uguale: conta la fedeltà media. | La fedeltà media tace sulla direzione, ed è la direzione che decide.
@@ -295,7 +295,7 @@ Un cavo ha fattori $(0{,}3;0{,}3;0{,}95)$. Devi mandare un bit ordinario. Quali 
 ( ) $\ket+$ e $\ket-$. | Lungo $x$ la distanza scende a $0{,}6$.
 @ $\ket+$ and $\ket-$. | Along $x$ the distance falls to $0.6$.
 :::
-::: domanda Uno scambio certo ¦ A certain flip
+::: domanda Errore certo e canale reversibile ¦ Certain error and reversible channel
 Il cavo applica $X$ con probabilità $100\%$. Quanto è rumoroso?
 @ The cable applies $X$ with probability $100\%$. How noisy is it?
 ( ) È il peggiore possibile. | Il peggiore è al $50\%$, dove due direzioni si annullano.

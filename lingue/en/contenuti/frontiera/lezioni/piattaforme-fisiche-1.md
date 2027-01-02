@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A refrigerator and a table
+::: problema Operating temperature of two technologies
 A processor made of superconducting circuits works at twenty thousandths of a degree above absolute zero, inside a refrigerator as tall as a person. In another laboratory single charged atoms do the same calculations on a table, in an apparatus at room temperature. Why does one need the cold and the other not?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory on the left are the two levels, the heat drawn on the same scale as the jump and ten copies of the qubit. On the right the share found in $\ket1$ by itself, as the temperature varies.
 
-::: previsione Heating without end
+::: previsione High-temperature limit
 A two-level system is heated more and more. What does the share of qubits in $\ket1$ tend to?
 ( ) To $100\%$: heat pushes everything up.
 (x) To $50\%$.
@@ -91,7 +91,7 @@ The third and the fourth pull in opposite directions. To last long a qubit must 
 | ion or atom | two hyperfine levels | $6.8$–$12.6$ GHz | vacuum, trap or tweezers |
 | photon | two paths or two polarizations | $193$ THz | light guides on a chip |
 
-::: approfondimento Why the atom ignores the heat
+::: approfondimento Insensitivity of atoms to thermal radiation
 The heat of a room is light, mostly infrared, with very little energy at frequencies of a few gigahertz. The two hyperfine levels of an atom, moreover, talk to that radiation extremely weakly: left to themselves they would pass from one to the other in thousands of years. The temperature of the room therefore counts for little. What counts is that of the **motion** of the atom, because an atom that jiggles sees the lasers differently from one instant to the next. That is why ions and atoms are cooled all the same, with light, down to millionths of a degree, while the walls of the apparatus stay lukewarm.
 :::
 
@@ -105,7 +105,7 @@ The heat of a room is light, mostly infrared, with very little energy at frequen
 
 ## Worked examples {#esempi}
 
-::: esempio A hundred qubits ready
+::: esempio Initial state of a hundred qubits
 A chip at $5$ gigahertz sits in a refrigerator at $20$ millikelvin, but the qubits, warmed by the cables, behave as if they were at $50$. How often do a hundred qubits all start from $\ket0$?
 
 **The ratio.** $48\cdot\tfrac5{50}=4.8$: $p\approx0.82\%$.
@@ -115,7 +115,7 @@ A chip at $5$ gigahertz sits in a refrigerator at $20$ millikelvin, but the qubi
 **The remedy.** Reading and correcting before starting. At the stated cold, with $p\approx6\cdot10^{-6}$, as in the lesson on [Rabi oscillations](unit:osservabili-e-autovalori-4), the problem would vanish.
 :::
 
-::: esempio Preparing an atom with light
+::: esempio Optical pumping
 An atom starts at random between $\ket0$ and $\ket1$. At each pumping cycle whatever is in $\ket1$ reaches $\ket0$ one time in three. How many cycles are needed to err less than once in a hundred thousand?
 
 **The condition.** $\tfrac12\bigl(\tfrac23\bigr)^n<10^{-5}$.
@@ -125,7 +125,7 @@ An atom starts at random between $\ket0$ and $\ket1$. At each pumping cycle what
 **The reading.** The state has become more ordered without cooling anything. The disorder has gone out with the light scattered in all directions.
 :::
 
-::: esempio Choosing the frequency
+::: esempio Operating frequency for a spin
 A spin in a field of one tesla has $f=28$ gigahertz, and the jump is proportional to the field. We want to work at one kelvin, where refrigerators are far more powerful. How often is the spin wrong? What field would be needed for one per cent?
 
 **At one tesla.** $48\cdot\tfrac{28}{1000}\approx1.34$: $p\approx21\%$.
@@ -176,21 +176,21 @@ Halving the temperature doubles the exponent: going from a share of one per cent
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that everyone needs the cold
+::: errore Low temperature believed necessary for every technology
 The cold of the circuits serves two purposes: it makes the metal superconducting and leaves the level $\ket1$ empty. An isolated atom needs neither.
 :::
 
-::: errore Taking the temperature of the refrigerator
+::: errore Qubit temperature and cryostat temperature
 The thermometer is on the copper plate. The qubit is connected to cables that come from outside, and its share in $\ket1$ often corresponds to a higher temperature. It is measured on the qubit.
 :::
 
-::: errore Confusing preparing with correcting
+::: errore Confusion between preparation and correction
 Preparing the initial state removes the starting errors. Those that come during the computation require something else, and waiting in the cold would make them worse: it would erase the data as well.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Six gigahertz [base]
+::: esercizio Thermal population at $30$ millikelvin [base]
 A qubit of $6$ gigahertz is at $30$ millikelvin. What is $\tfrac{hf}{kT}$? With what probability is it in $\ket1$?
 >>> soluzione
 **The ratio.** $48\cdot\tfrac6{30}=9.6$.
@@ -198,7 +198,7 @@ A qubit of $6$ gigahertz is at $30$ millikelvin. What is $\tfrac{hf}{kT}$? With 
 **The probability.** $\tfrac1{1+e^{9.6}}\approx6.8\cdot10^{-5}$.
 :::
 
-::: esercizio A quantum thermometer [base]
+::: esercizio Effective temperature of a qubit [base]
 A qubit of $5$ gigahertz is found in $\ket1$ in $1\%$ of cases, after a long wait. At what temperature is it?
 >>> soluzione
 **The exponent.** $e^{hf/kT}=99$, so $\tfrac{hf}{kT}\approx4.6$.
@@ -206,7 +206,7 @@ A qubit of $5$ gigahertz is found in $\ket1$ in $1\%$ of cases, after a long wai
 **The temperature.** $\tfrac{48\cdot5}{4.6}\approx52$ millikelvin.
 :::
 
-::: esercizio Reading and correcting [medio]
+::: esercizio Preparation by measurement [medio]
 A qubit is in $\ket1$ in $2\%$ of cases. It is read, with a reading error of $0.5\%$ in both directions, and if $1$ comes out a perfect $X$ is applied. With what probability is it in $\ket1$ at the end?
 >>> soluzione
 **If it was in $\ket1$.** It stays in $\ket1$ if the reading errs: $0.02\cdot0.005=0.0001$.
@@ -216,7 +216,7 @@ A qubit is in $\ket1$ in $2\%$ of cases. It is read, with a reading error of $0.
 **In all.** $0.5\%$: what remains is the reading error, whatever the initial share was. A second confirming reading lowers it further.
 :::
 
-::: esercizio Which requirement is missing? [medio]
+::: esercizio DiVincenzo criteria [medio]
 Three proposals: a) a coin on a table, heads or tails; b) a spring with infinitely many equally spaced levels; c) the spin of a nucleus that ignores everything, including our pulses. Which of the five conditions do they violate?
 >>> soluzione
 **The coin.** The third: struck without pause by air and light, it loses all agreement between heads and tails instantly.
@@ -226,7 +226,7 @@ Three proposals: a) a coin on a table, heads or tails; b) a spring with infinite
 **The nucleus.** The fourth and the fifth: it lasts very long, and nobody can make a gate with it or read it.
 :::
 
-::: esercizio Heat shortens T₁ too [avanzato]
+::: esercizio Relaxation time and temperature [avanzato]
 With $n=\tfrac1{e^{hf/kT}-1}$, the rates are $\Gamma_\downarrow=\Gamma(n+1)$ and $\Gamma_\uparrow=\Gamma n$. Find $\tfrac1{T_1}$ and the final value of $z$. What does a $T_1$ of $100$ microseconds become when $kT=hf$?
 >>> soluzione
 **The equation.** $\dot p=\Gamma_\uparrow(1-p)-\Gamma_\downarrow p$: equilibrium is approached at the rate $\Gamma_\uparrow+\Gamma_\downarrow=\Gamma(2n+1)$.
@@ -238,21 +238,21 @@ With $n=\tfrac1{e^{hf/kT}-1}$, the rates are $\Gamma_\downarrow=\Gamma(n+1)$ and
 
 ## Did you get it? {#domande}
 
-::: domanda What decides
+::: domanda Ratio between frequency and temperature
 Two qubits, one of $5$ and one of $10$ gigahertz, are in two refrigerators. The first is at $20$ millikelvin, the second at $40$. Which starts wrong more often?
 (x) They go wrong equally often. | What counts is the ratio $\tfrac{hf}{kT}$, which is the same.
 ( ) The second, because it is warmer. | Its step is also double.
 ( ) The first, because the step is lower. | It is also colder.
 :::
 
-::: domanda An ion in the warmth
+::: domanda Preparation of an ion at room temperature
 The two levels of an ion are $8$ gigahertz apart, and the apparatus is at room temperature. How is $\ket0$ obtained?
 ( ) It is superfluous: an isolated ion is always in $\ket0$. | Isolated means that it stays as it is, whatever state it has.
 ( ) By waiting for it to cool by itself. | In equilibrium with the room it would be half and half.
 (x) With a laser that excites only what is in $\ket1$, repeated until all are in $\ket0$. | Whatever arrives in $\ket0$ stops seeing the light.
 :::
 
-::: domanda The compromise
+::: domanda Trade-off between isolation and control
 Why would a perfectly isolated qubit be useless?
 (x) Because gates and reading go through the same contact that brings the noise. | Without contact nobody can command it.
 ( ) Because it would have more than two levels. | The number of levels is decided by the system, isolated or not.

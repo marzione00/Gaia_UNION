@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Dividing by a matrix
+::: problema Matrix equation and inverse
 With numbers the equation $5x=20$ is solved by dividing by $5$. A linear system has the same look, $A\vect{x}=\vect{b}$. Can we “divide by $A$”? Which rules of the algebra of numbers remain true for matrices, and which fall?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione When the square disappears
+::: previsione Vanishing of the determinant
 The matrix $\begin{pmatrix}2&1\\1&d\end{pmatrix}$ has a variable $d$. For which value of $d$ does the unit square reduce to a segment?
 ( ) $d=0$
 (x) $d=\tfrac12$
@@ -95,7 +95,7 @@ All the others follow from these three. The most used say how the determinant be
 | two equal rows, or a zero row | it equals $0$ |
 | triangular matrix | it is the product of the elements on the diagonal |
 
-::: approfondimento A formula with all the permutations
+::: approfondimento Leibniz formula
 The three properties also yield an explicit formula. For a $3\times 3$ matrix it is a sum of six products, each with one element per row and one per column: three with a plus sign and three with a minus sign, according to the number of swaps needed to put the columns back in order. For $n$ rows the terms are $n!$, one for each permutation. With $n=4$ there are $24$, with $n=10$ already more than three million. The formula is useful for reasoning: it shows that the determinant depends continuously on the elements, and that a matrix of whole numbers has a whole determinant. For calculation the moves on rows are used.
 :::
 
@@ -119,7 +119,7 @@ With $\operatorname{rg}A=n$ every system $A\vect{x}=\vect{e}_j$ has a unique sol
 
 ## Worked examples {#esempi}
 
-::: esempio An inverse and a system
+::: esempio Inverse and solution of a system
 Find the inverse of $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ and solve $A\vect{x}=(1,4)$.
 
 **The determinant.** $3\cdot 2-5\cdot 1=1$.
@@ -129,7 +129,7 @@ Find the inverse of $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ and solve $A\vect{x
 **The solution.** $\vect{x}=A^{-1}(1,4)=(2-20,\;-1+12)=(-18,11)$. Check: $-54+55=1$ and $-18+22=4$.
 :::
 
-::: esempio A three by three determinant with moves
+::: esempio Determinant by elementary operations
 Calculate $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
 
 **The moves.** $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3-R_1$ preserve the determinant and give the rows $(0,1,2)$ and $(0,-2,-2)$. With $R_3\leftarrow R_3+2R_2$ the third becomes $(0,0,2)$.
@@ -137,7 +137,7 @@ Calculate $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
 **The reading.** The matrix is triangular, with $1$, $1$, $2$ on the diagonal: the determinant is $2$. The solid built on the three rows has volume $2$.
 :::
 
-::: esempio The inverse of a product
+::: esempio Inverse of a composition
 If $A$ and $B$ are invertible, what is the inverse of $BA$?
 
 **The reasoning.** Whoever has put on socks and then shoes takes off the shoes first. To undo “first $A$, then $B$” we undo $B$ first: the candidate is $A^{-1}B^{-1}$.
@@ -145,7 +145,7 @@ If $A$ and $B$ are invertible, what is the inverse of $BA$?
 **The verification.** $(A^{-1}B^{-1})(BA)=A^{-1}(B^{-1}B)A=A^{-1}IA=I$.
 :::
 
-::: esempio A matrix that counts paths
+::: esempio Powers of the adjacency matrix
 Three mountain huts are linked by paths: from the first one goes to the second and to the third, from the second to the third, from the third to the first. In how many ways can one go from one hut to another in exactly two stages?
 
 **The table.** Write $1$ in row $i$, column $j$, when a path goes from $i$ to $j$: $A=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$.
@@ -159,21 +159,21 @@ $$A^2=\begin{pmatrix}1&0&1\\1&0&0\\0&1&1\end{pmatrix}.$$
 
 ## Common mistakes {#errori}
 
-::: errore Cancelling without permission
+::: errore Cancellation of a non-invertible factor
 From $AB=AC$ we conclude $B=C$ only if $A$ is invertible, multiplying on the left by $A^{-1}$. With $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ the matrices $B=\begin{pmatrix}1&1\\2&2\end{pmatrix}$ and $C=\begin{pmatrix}1&1\\5&7\end{pmatrix}$ give the same product.
 :::
 
-::: errore Expanding the square as with numbers
+::: errore Square of a sum of matrices
 $(A+B)^2$ is $A^2+AB+BA+B^2$. The two middle terms merge into $2AB$ only when the matrices commute.
 :::
 
-::: errore Taking out a factor only once
+::: errore Determinant of a scalar multiple
 Multiplying the whole matrix by $k$ means multiplying every row by $k$. Hence $\det(kA)=k^n\det A$: for a doubled $3\times 3$ matrix the determinant becomes eight times larger, like the volume of a cube with a doubled edge.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Compatible sizes [base]
+::: esercizio Dimensions compatible with the product [base]
 $A$ is $2\times 3$, $B$ is $3\times 4$, $C$ is $4\times 2$. Which products of two matrices exist and what are their sizes?
 >>> soluzione
 **The rule.** The columns of the first must be as many as the rows of the second.
@@ -183,7 +183,7 @@ $A$ is $2\times 3$, $B$ is $3\times 4$, $C$ is $4\times 2$. Which products of tw
 **The others.** $BA$, $CB$, $AC$ require equal numbers where there are different ones: $4$ and $2$, $2$ and $3$, $3$ and $4$.
 :::
 
-::: esercizio Invertible or not [base]
+::: esercizio Invertibility as a parameter varies [base]
 For which $k$ is the matrix $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ invertible?
 >>> soluzione
 **The determinant.** $k^2-4$.
@@ -191,7 +191,7 @@ For which $k$ is the matrix $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ invertible?
 **The condition.** It vanishes for $k=2$ and $k=-2$. For every other value the matrix is invertible.
 :::
 
-::: esercizio Determinants without calculation [medio]
+::: esercizio Properties of the determinant [medio]
 We know that $\det A=5$, with $A$ of size $3\times 3$. Find $\det(2A)$, $\det(A^2)$, $\det(A^{-1})$ and the determinant of the matrix obtained by swapping the first two rows of $A$.
 >>> soluzione
 **The double.** Three doubled rows: $2^3\cdot 5=40$.
@@ -203,7 +203,7 @@ We know that $\det A=5$, with $A$ of size $3\times 3$. Find $\det(2A)$, $\det(A^
 **The swap.** The sign changes: $-5$.
 :::
 
-::: esercizio A matrix that satisfies an equation [medio]
+::: esercizio Inverse from a polynomial equation [medio]
 The matrix $A$ satisfies $A^2-3A+I=0$. Show that it is invertible and write $A^{-1}$ without knowing $A$.
 >>> soluzione
 **Isolating the identity.** $I=3A-A^2=A(3I-A)$.
@@ -213,7 +213,7 @@ The matrix $A$ satisfies $A^2-3A+I=0$. Show that it is invertible and write $A^{
 **An example.** $\begin{pmatrix}1&1\\1&2\end{pmatrix}$ has trace $3$ and determinant $1$, and satisfies the equation. Its inverse is $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$, which is exactly $3I-A$.
 :::
 
-::: esercizio A determinant that remembers the roots [avanzato]
+::: esercizio Vandermonde determinant [avanzato]
 Show that $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(c-b)$.
 >>> soluzione
 **The moves.** Subtracting the first row from the others: $(0,\;b-a,\;b^2-a^2)$ and $(0,\;c-a,\;c^2-a^2)$. The determinant is the same.
@@ -227,21 +227,21 @@ Show that $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(
 
 ## Did you get it? {#domande}
 
-::: domanda On the correct side
+::: domanda Position of the inverse in the product
 $A$ is invertible and $AX=B$. What is $X$?
 (x) $A^{-1}B$ | We multiply on the left: $A^{-1}AX=X$, and on the right $A^{-1}B$ remains.
 ( ) $BA^{-1}$ | It would be the solution of $XA=B$. Multiplying on the right, $A$ stays trapped to the left of $X$.
 ( ) $\dfrac{B}{A}$ | The notation is ambiguous, because it confuses $A^{-1}B$ with $BA^{-1}$, which are usually different.
 :::
 
-::: domanda Proportional rows
+::: domanda Determinant with proportional rows
 In a $4\times 4$ matrix the third row is twice the first. What follows?
 ( ) The determinant equals $2$. | Taking out the $2$ leaves two equal rows, and the determinant is $2\cdot 0$.
 ( ) The determinant is positive. | The sign is out of the question here, because the value is zero.
 (x) The matrix has no inverse. | With $R_3\leftarrow R_3-2R_1$ a zero row appears: zero determinant and rank less than $4$.
 :::
 
-::: domanda Sum and inverse
+::: domanda Invertibility of a sum
 $A$ and $B$ are invertible. What is true of $A+B$?
 ( ) It is invertible, with inverse $A^{-1}+B^{-1}$. | Even with numbers $\tfrac12+\tfrac13$ is different from $\tfrac15$.
 (x) It may have no inverse. | With $B=-A$ the sum is the zero matrix, although $A$ and $-A$ are both invertible.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro carte sul tavolo
+::: problema Selezione di Wason
 Ogni carta ha una lettera su una faccia e un numero sull'altra. Si vedono $\mathsf E$, $\mathsf K$, $4$, $7$. Qualcuno afferma: «se su una faccia c'è una vocale, sull'altra c'è un numero pari». Quali carte bisogna voltare per scoprire se ha ragione?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La strada bagnata
+::: previsione Affermazione del conseguente
 «Se piove, la strada è bagnata. La strada è bagnata. Quindi piove.» Il ragionamento è valido?
 ( ) Sì, perché la pioggia bagna la strada.
 (x) No, perché la strada può essere bagnata per un altro motivo.
@@ -80,7 +80,7 @@ Il disegno contiene tutto. Essere nel cerchio piccolo garantisce di essere nel g
 
 In $p\to q$ si dice che $p$ è **sufficiente** per $q$, e che $q$ è **necessaria** per $p$. Avere vent'anni è sufficiente per essere maggiorenni; essere maggiorenni è necessario per averne venti. Quando valgono sia $p\to q$ sia $q\to p$ si scrive $p\leftrightarrow q$, «$p$ se e solo se $q$», e ciascuna è necessaria e sufficiente per l'altra: i due cerchi coincidono.
 
-::: approfondimento La regola del bar
+::: approfondimento Contesto e ragionamento condizionale
 Lo stesso gioco cambia volto se le carte rappresentano clienti: su una faccia la bevanda, sull'altra l'età. La regola è «se uno beve birra, ha almeno diciotto anni». Si vedono birra, aranciata, $25$, $16$. Quasi tutti controllano chi beve birra e chi ha sedici anni, cioè le carte giuste. La struttura è identica a quella di Wason, eppure la percentuale di risposte corrette sale da meno del dieci a oltre il settanta. Gli psicologi discutono ancora il motivo: abitudine a certe regole, oppure una capacità speciale di scoprire chi imbroglia. Per chi studia logica la lezione pratica è un'altra. Quando un «se» astratto confonde, conviene tradurlo in una regola con un trasgressore, e chiedersi dove il trasgressore potrebbe nascondersi.
 :::
 
@@ -92,7 +92,7 @@ Lo stesso gioco cambia volto se le carte rappresentano clienti: su una faccia la
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un bando da leggere bene
+::: esempio Condizione necessaria in un bando
 «Chi ottiene la borsa ha una media di almeno $27$.» Anna ha $29$, Bruno ha $25$, Carla ha ottenuto la borsa. Che cosa si può concludere?
 
 **La forma.** $p$: ottiene la borsa; $q$: media almeno $27$. La frase è $p\to q$.
@@ -104,7 +104,7 @@ Lo stesso gioco cambia volto se le carte rappresentano clienti: su una faccia la
 **Anna.** Vale $q$, e niente ne segue. La media è una condizione necessaria; il bando può chiedere altro.
 :::
 
-::: esempio Una diagnosi troppo rapida
+::: esempio Diagnosi da un sintomo
 «Se il disco è guasto, il computer non parte. Il computer non parte. Quindi il disco è guasto.»
 
 **La forma.** Da $p\to q$ e $q$ si passa a $p$: si afferma il conseguente.
@@ -114,7 +114,7 @@ Lo stesso gioco cambia volto se le carte rappresentano clienti: su una faccia la
 **Che cosa resta.** Il sintomo rende il guasto più probabile di prima, e il teorema di Bayes misura di quanto. La logica certifica soltanto le certezze.
 :::
 
-::: esempio Due regole in fila
+::: esempio Transitività dell'implicazione
 «Se il server è spento, la pagina non si apre. Se la pagina non si apre, arriva un avviso.» Oggi nessun avviso. Il server è acceso?
 
 **La catena.** Da $p\to q$ e $q\to r$ segue $p\to r$: server spento, allora avviso.
@@ -149,21 +149,21 @@ Il controllo è completo perché i mondi sono quattro. Con frasi che parlano di 
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere una frase con la sua conversa
+::: errore Confusione fra implicazione e conversa
 «Tutti i quadrati sono rettangoli» e «tutti i rettangoli sono quadrati» hanno le stesse parole e significati diversi. Prima di usare un teorema conviene chiedersi quale delle due direzioni sia stata dimostrata.
 :::
 
-::: errore Scambiare valido per vero
+::: errore Validità confusa con verità
 «Tutti i numeri primi sono dispari, $2$ è primo, quindi $2$ è dispari» è un ragionamento valido con una premessa falsa. La validità riguarda il passaggio; la verità della conclusione richiede anche premesse vere.
 :::
 
-::: errore Leggere un nesso di causa dentro la freccia
+::: errore Implicazione letta come causa
 $p\to q$ dice in quali mondi ci si può trovare, e tace sul perché. «Se il barometro scende, arriva il brutto tempo» può essere una regola affidabile; premere la lancetta con un dito lascia il cielo com'era.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tradurre in frecce [base]
+::: esercizio Traduzione in forma condizionale [base]
 Scrivi nella forma $p\to q$: «si entra solo con il biglietto»; «basta la tessera per avere lo sconto»; «per superare l'esame è necessario consegnare il progetto».
 >>> soluzione
 **La prima.** Se uno entra, allora ha il biglietto. «Solo con» introduce la condizione necessaria, che va dopo la freccia.
@@ -173,7 +173,7 @@ Scrivi nella forma $p\to q$: «si entra solo con il biglietto»; «basta la tess
 **La terza.** Se uno supera l'esame, allora ha consegnato il progetto.
 :::
 
-::: esercizio Quattro forme di una frase [base]
+::: esercizio Conversa, inversa e contronominale [base]
 Scrivi conversa, inversa e contronominale di «se un numero termina per $0$, è divisibile per $5$», e di' quali sono vere.
 >>> soluzione
 **Conversa.** Se è divisibile per $5$, termina per $0$: falsa, per esempio $15$.
@@ -183,7 +183,7 @@ Scrivi conversa, inversa e contronominale di «se un numero termina per $0$, è 
 **Contronominale.** Se è impossibile dividerlo per $5$, l'ultima cifra è diversa da $0$: vera, come la diretta.
 :::
 
-::: esercizio Le carte del corriere [medio]
+::: esercizio Verifica di una regola con il minor numero di controlli [medio]
 Regola: «se un pacco è fragile, porta l'etichetta rossa». Si vedono quattro schede, ciascuna con il contenuto su una faccia e l'etichetta sull'altra: vetro (fragile), libri (robusti), etichetta rossa, etichetta blu. Quali si voltano?
 >>> soluzione
 **Il trasgressore.** È un pacco fragile con un'etichetta diversa dalla rossa.
@@ -193,7 +193,7 @@ Regola: «se un pacco è fragile, porta l'etichetta rossa». Si vedono quattro s
 **Le altre.** I libri possono avere qualunque etichetta, e un'etichetta rossa su un pacco robusto rispetta la regola.
 :::
 
-::: esercizio Necessario, sufficiente [medio]
+::: esercizio Condizioni necessarie e sufficienti [medio]
 Per un numero intero $n$ di' se la condizione è necessaria, sufficiente, entrambe o nessuna delle due perché $n$ sia divisibile per $6$: $n$ è pari; $n$ è divisibile per $12$; $n$ è pari e divisibile per $3$; $n$ è maggiore di $6$.
 >>> soluzione
 **Pari.** Necessaria, perché i multipli di $6$ sono pari; insufficiente, per esempio $4$.
@@ -205,7 +205,7 @@ Per un numero intero $n$ di' se la condizione è necessaria, sufficiente, entram
 **Maggiore di $6$.** Nessuna delle due: $7$ è maggiore e resta escluso, $6$ è multiplo di se stesso.
 :::
 
-::: esercizio Le tre scatole [avanzato]
+::: esercizio Iscrizioni e deduzione per casi [avanzato]
 Una scatola contiene l'oro, le altre due sono vuote. Sulla prima è scritto «l'oro è qui», sulla seconda «l'oro non è qui», sulla terza «l'oro non è nella prima». Una sola scritta è vera. Dov'è l'oro?
 >>> soluzione
 **L'osservazione chiave.** La prima e la terza scritta si negano a vicenda: una delle due è vera, e una falsa, in ogni mondo.
@@ -217,21 +217,21 @@ Una scatola contiene l'oro, le altre due sono vuote. Sulla prima è scritto «l'
 
 ## Hai capito? {#domande}
 
-::: domanda La frase equivalente
+::: domanda Equivalenza con la contronominale
 «Se una funzione è derivabile, è continua.» Quale frase dice la stessa cosa?
 ( ) Se è continua, è derivabile. | È la conversa, e il valore assoluto nello zero la smentisce.
 (x) Se è discontinua, è priva di derivata. | È la contronominale.
 ( ) Se è priva di derivata, è discontinua. | È l'inversa, equivalente alla conversa.
 :::
 
-::: domanda Che cosa smentisce una regola
+::: domanda Confutazione di un'implicazione
 Un regolamento dice: «se l'allarme suona, si evacua». Quale fatto lo viola?
 ( ) Si evacua senza che l'allarme suoni. | La regola tace sui casi senza allarme.
 (x) L'allarme suona e tutti restano. | Premessa vera e conclusione falsa: l'unico modo di violare un «se».
 ( ) L'allarme tace e tutti restano. | Qui la regola è rispettata.
 :::
 
-::: domanda Valido e vero
+::: domanda Ragionamento valido con conclusione falsa
 Un ragionamento valido porta a una conclusione falsa. Che cosa se ne ricava?
 (x) Almeno una premessa è falsa. | È la contronominale di «premesse tutte vere, allora conclusione vera».
 ( ) Tutte le premesse sono false. | Ne basta una.

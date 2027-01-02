@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four numbers are too many
+::: problema Real parameters of a state
 The state of a qubit is $\alpha\ket{0}+\beta\ket{1}$, with $\alpha$ and $\beta$ complex. A complex number has a real part and an imaginary part, so altogether four real numbers are needed. How many of these can really be obtained from experiments? And how do we draw the set of all states?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the lab the slider $\theta$ moves the state from the north pole to the south pole, the slider $\varphi$ makes it turn around the vertical axis. The bars show the probabilities of three different measurements.
 
-::: previsione Half and half
+::: previsione States with equiprobable outcomes
 How many different states give $0$ and $1$ with the same probability, when we measure along $z$?
 ( ) None: the qubit is always closer to one of the two.
 ( ) One.
@@ -119,7 +119,7 @@ The argument confirms the initial count: of four real numbers one is fixed by no
 
 The range of $\tfrac{\theta}{2}$ explains the halving: to go through all the states a quarter of a turn in the plane of the amplitudes is enough, and on the sphere it becomes half a turn, from the north pole to the south pole.
 
-::: approfondimento What happens with two qubits
+::: approfondimento Degrees of freedom of two qubits
 The sphere describes **one** qubit. A state of two qubits has four complex amplitudes, that is, eight real numbers; once normalisation and the global phase are removed six are left. Two spheres with two angles each would supply only four. The two missing numbers describe the bond between the qubits, called **entanglement**, which no pair of points can represent.
 
 With $n$ qubits the independent real numbers are $2\cdot 2^n-2$. For ten qubits they are $2046$, for fifty more than two million billion. The picture of the sphere should therefore be used for what it is: a complete representation of an isolated qubit, and a starting point for understanding the gates that act on one qubit at a time.
@@ -127,7 +127,7 @@ With $n$ qubits the independent real numbers are $2\cdot 2^n-2$. For ten qubits 
 
 ## Worked examples {#esempi}
 
-::: esempio From the amplitudes to the point
+::: esempio Coordinates on the sphere from the amplitudes
 Find the point of the sphere for the state $\ket{\psi}=\tfrac{1}{\sqrt2}\ket{0}+\tfrac{1+i}{2}\ket{1}$.
 
 **The check.** $|\alpha|^2=\tfrac12$ and $|\beta|^2=\tfrac{1+1}{4}=\tfrac12$. The sum is $1$.
@@ -139,7 +139,7 @@ Find the point of the sphere for the state $\ket{\psi}=\tfrac{1}{\sqrt2}\ket{0}+
 **The point.** $\left(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2},0\right)$, halfway between $\ket{+}$ and $\ket{i}$. It is the state obtained from $\ket{+}$ with the $T$ gate.
 :::
 
-::: esempio Removing the global phase
+::: esempio Removal of the global phase
 Which state is $\tfrac{1}{\sqrt2}\left(i\ket{0}+\ket{1}\right)$?
 
 **Factoring out.** The first amplitude must become real and positive. We factor out $i$, remembering that $\tfrac{1}{i}=-i$:
@@ -151,7 +151,7 @@ $$\tfrac{1}{\sqrt2}\left(i\ket{0}+\ket{1}\right)=i\cdot\tfrac{1}{\sqrt2}\left(\k
 **The danger.** Reading the coefficient $i$ in haste we would have answered $\ket{i}$, the opposite point. The phase that counts is that of $\beta$ **with respect to** $\alpha$.
 :::
 
-::: esempio A program for the point
+::: esempio Numerical computation of the coordinates
 The coordinates are obtained from the amplitudes without going through the angles: $x=2\,\mathrm{Re}(\bar\alpha\beta)$, $y=2\,\mathrm{Im}(\bar\alpha\beta)$, $z=|\alpha|^2-|\beta|^2$.
 
 ```python From the amplitudes to the point of the sphere
@@ -186,21 +186,21 @@ The program also suggests a way of proceeding in the opposite direction. Anyone 
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting that the angle is halved
+::: errore Omission of the half angle
 The state with $\theta=90°$ has amplitudes $\cos 45°$ and $\sin 45°$. Anyone who writes $\cos 90°\ket{0}+\sin 90°\ket{1}$ obtains $\ket{1}$, which is at the south pole. The whole angle belongs to the sphere, half of it belongs to the amplitudes.
 :::
 
-::: errore Confusing the two phases
+::: errore Confusion between global and relative phase
 $-\ket{1}$ and $\ket{1}$ are the same state: the sign is a global phase. $\ket{0}-\ket{1}$ and $\ket{0}+\ket{1}$, normalised, are different states, even orthogonal: the sign is a relative phase. Before concluding it pays to ask whether the factor multiplies the whole state or a part of it.
 :::
 
-::: errore Forgetting the conjugate
+::: errore Omission of the conjugate
 In the inner product the amplitudes of the first vector must be conjugated. Without the conjugate $\ket{i}$ would have length $\tfrac12+\tfrac{i^2}{2}=0$. With the conjugate we have $\tfrac12+\tfrac{(-i)(i)}{2}=1$, as it must be.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A point on the meridian [base]
+::: esercizio Angles and coordinates of a real state [base]
 Find $\theta$, $\varphi$ and the coordinates of the state $\tfrac{\sqrt3}{2}\ket{0}+\tfrac12\ket{1}$. What is the probability of measuring $0$?
 >>> soluzione
 **The angle $\theta$.** $\cos\tfrac{\theta}{2}=\tfrac{\sqrt3}{2}$, so $\tfrac{\theta}{2}=30°$ and $\theta=60°$.
@@ -212,7 +212,7 @@ Find $\theta$, $\varphi$ and the coordinates of the state $\tfrac{\sqrt3}{2}\ket
 **The probability.** $\left(\tfrac{\sqrt3}{2}\right)^2=\tfrac34$. We also find it from the height: $\tfrac{1+z}{2}=\tfrac{1+1/2}{2}=\tfrac34$.
 :::
 
-::: esercizio The same state? [base]
+::: esercizio Equivalence up to a phase [base]
 Establish whether $\tfrac{1}{\sqrt2}(\ket{0}+i\ket{1})$ and $\tfrac{1}{\sqrt2}(i\ket{0}-\ket{1})$ describe the same physical state.
 >>> soluzione
 **Factoring out.** In the second we factor out $i$. Since $-1=i\cdot i$, we have $i\ket{0}-\ket{1}=i(\ket{0}+i\ket{1})$.
@@ -220,7 +220,7 @@ Establish whether $\tfrac{1}{\sqrt2}(\ket{0}+i\ket{1})$ and $\tfrac{1}{\sqrt2}(i
 **The answer.** The second vector is $i$ times the first. The factor $i=e^{i\pi/2}$ is a global phase: the state is the same, $\ket{i}$.
 :::
 
-::: esercizio From the point to the amplitudes [medio]
+::: esercizio Amplitudes from the coordinates [medio]
 A state has coordinates $\left(0,-\tfrac{\sqrt3}{2},-\tfrac12\right)$. Find the angles, the amplitudes and the probability of measuring $0$.
 >>> soluzione
 **The angle $\theta$.** $\cos\theta=-\tfrac12$, so $\theta=120°$ and $\tfrac{\theta}{2}=60°$.
@@ -232,7 +232,7 @@ A state has coordinates $\left(0,-\tfrac{\sqrt3}{2},-\tfrac12\right)$. Find the 
 **The probability.** $\left(\tfrac12\right)^2=\tfrac14$, equal to $\tfrac{1+z}{2}=\tfrac{1-1/2}{2}$.
 :::
 
-::: esercizio Rotations around the vertical axis [medio]
+::: esercizio Rotations about the vertical axis [medio]
 Apply $S$ to $\ket{+}$, then $S$ again. How many $T$ gates are needed to go from $\ket{+}$ to $\ket{-}$, and how many to return to the starting point? What do these gates do to the probabilities along $z$?
 >>> soluzione
 **The $S$ gate.** It multiplies the amplitude of $\ket{1}$ by $i$: $\ket{+}$ becomes $\tfrac{1}{\sqrt2}(\ket{0}+i\ket{1})=\ket{i}$, a quarter of a turn.
@@ -244,7 +244,7 @@ Apply $S$ to $\ket{+}$, then $S$ again. How many $T$ gates are needed to go from
 **The probabilities.** They stay the same, because the height of the point is preserved. A phase gate changes what will be seen in other measurements.
 :::
 
-::: esercizio Opposite points [avanzato]
+::: esercizio Orthogonality of antipodal points [avanzato]
 Prove that two states represented by opposite points of the sphere are orthogonal.
 >>> soluzione
 **The opposite point.** If the first has angles $\theta$ and $\varphi$, the opposite one has $\theta'=\pi-\theta$ and $\varphi'=\varphi+\pi$.
@@ -259,21 +259,21 @@ $$\cos\tfrac{\theta}{2}\sin\tfrac{\theta}{2}-e^{-i\varphi}e^{i\varphi}\sin\tfrac
 
 ## Did you get it? {#domande}
 
-::: domanda A sign in front of everything
+::: domanda Unobservability of the global sign
 Someone hands over a qubit in the state $\ket{+}$ or in the state $-\ket{+}$. Which measurement lets us know which of the two?
 ( ) The measurement along $x$. | It gives the same certain result in both cases.
 ( ) An $H$ gate followed by the measurement along $z$. | We obtain $\ket{0}$ or $-\ket{0}$, and the measurement gives $0$ in both cases.
 (x) None. | The sign multiplies the whole state: it is a global phase, and every probability stays the same.
 :::
 
-::: domanda The role of height
+::: domanda Meaning of the vertical coordinate
 A point of the sphere moves along a parallel, that is, at constant $\theta$. What changes?
 ( ) The probabilities of $0$ and $1$ in the measurement along $z$. | They depend on $\theta$ only, which stays constant.
 (x) The relative phase, and with it the results of the measurements along $x$ and along $y$. | Moving along a parallel means changing $\varphi$.
 ( ) Nothing observable. | It would be so if the global phase changed. The relative phase shows up in the other measurements.
 :::
 
-::: domanda Distance on the sphere
+::: domanda Pairs of states distinguishable with certainty
 Which pair of states can be told apart with certainty by a single measurement?
 ( ) $\ket{0}$ and $\ket{+}$ | On the sphere they are $90°$ apart. Their overlap $|\braket{0}{+}|^2$ is $\tfrac12$: sometimes they are confused.
 (x) $\ket{i}$ and $\ket{-i}$ | They are opposite points, hence orthogonal: the measurement along $y$ always separates them.

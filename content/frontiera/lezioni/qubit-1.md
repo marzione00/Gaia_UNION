@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due lanci che danno certezza
+::: problema Certezza prodotta da due operazioni casuali
 Si prende una moneta con la faccia $0$ in alto e la si lancia: esce $0$ oppure $1$, ciascuno metà delle volte. La si lancia ancora: di nuovo metà e metà. Un qubit può subire un'operazione, chiamata $H$, che si comporta come il lancio: dopo una $H$ la misura dà $0$ metà delle volte. Dopo **due** $H$ consecutive la misura dà $0$ **sempre**. Com'è possibile?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 Il laboratorio contiene un qubit che parte nello stato $\ket{0}$. La scrittura $\ket{0}$, che si legge «ket zero», è il nome dello stato in cui la misura dà certamente $0$; allo stesso modo $\ket{1}$ dà certamente $1$.
 
-::: previsione Due volte la stessa operazione
+::: previsione Doppia applicazione della porta di Hadamard
 Applichiamo $H$ due volte e poi misuriamo mille volte, ripreparando il qubit ogni volta. Quante volte uscirà $1$?
 ( ) Circa $500$.
 ( ) Circa $250$.
@@ -118,7 +118,7 @@ La dimostrazione usa un'ipotesi sola: dopo il primo passaggio il valore **è** $
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dalle ampiezze alle probabilità
+::: esempio Probabilità dalle ampiezze
 Un qubit si trova nello stato $\ket{\psi}=0{,}6\ket{0}+0{,}8\,i\ket{1}$. Quali sono le probabilità dei due risultati?
 
 **Il controllo.** Il modulo di $0{,}6$ è $0{,}6$, quello di $0{,}8\,i$ è $0{,}8$. La somma dei quadrati è $0{,}36+0{,}64=1$: lo stato è scritto correttamente.
@@ -128,7 +128,7 @@ Un qubit si trova nello stato $\ket{\psi}=0{,}6\ket{0}+0{,}8\,i\ket{1}$. Quali s
 **L'errore da evitare.** Il quadrato di $0{,}8\,i$ è $-0{,}64$, un numero negativo che come probabilità è privo di senso. Si prende il quadrato del **modulo**.
 :::
 
-::: esempio H su una sovrapposizione qualunque
+::: esempio Porta di Hadamard su uno stato generico
 Applicare $H$ allo stato $0{,}6\ket{0}+0{,}8\ket{1}$ e confrontare le probabilità prima e dopo.
 
 **Il calcolo.** Si applica $H$ a ciascun termine:
@@ -140,7 +140,7 @@ $$0{,}6\,\frac{\ket{0}+\ket{1}}{\sqrt2}+0{,}8\,\frac{\ket{0}-\ket{1}}{\sqrt2}=\f
 **La lettura.** Verso $\ket{0}$ i contributi $0{,}6$ e $0{,}8$ si sommano; verso $\ket{1}$ si sottraggono e quasi si annullano. Con lo stato $0{,}6\ket{0}-0{,}8\ket{1}$, che ha le stesse probabilità iniziali, i ruoli si scambierebbero.
 :::
 
-::: esempio Guardare in mezzo
+::: esempio Misura intermedia e perdita dell'interferenza
 Simuliamo tre esperimenti: una sola $H$; due $H$ di fila; due $H$ con una misura nel mezzo.
 
 ```python Tre esperimenti con un qubit
@@ -178,21 +178,21 @@ misura nel mezzo: 0.5
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire che il qubit è zero e uno insieme
+::: errore Qubit descritto come zero e uno insieme
 La frase circola molto e porta fuori strada. Lo stato $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ è uno stato preciso, diverso da entrambi. Lo prova il fatto che, applicando $H$ e misurando, dà sempre $0$: su quella domanda la sua risposta è sicura.
 :::
 
-::: errore Trattare le ampiezze come probabilità
+::: errore Ampiezze trattate come probabilità
 Un'ampiezza $\tfrac{1}{\sqrt2}\approx 0{,}71$ dà probabilità $0{,}5$. Le ampiezze si sommano prima di elevare al quadrato, le probabilità dopo. Invertire i due passaggi cancella l'interferenza: $\left(\tfrac12-\tfrac12\right)^2=0$, mentre $\left(\tfrac12\right)^2+\left(\tfrac12\right)^2=\tfrac12$.
 :::
 
-::: errore Credere che la misura si limiti a leggere
+::: errore Misura intesa come semplice lettura
 Una misura restituisce $0$ oppure $1$ e cambia lo stato. Ripeterla subito dà lo stesso risultato della prima volta, e le ampiezze originali sono perdute. Da un solo qubit è quindi impossibile ricavare $\alpha$ e $\beta$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Normalizzare [base]
+::: esercizio Normalizzazione di uno stato [base]
 Le ampiezze di uno stato sono proporzionali a $3$ e a $4i$. Scrivi lo stato in modo corretto e calcola le probabilità.
 >>> soluzione
 **La lunghezza.** $|3|^2+|4i|^2=9+16=25$. Si divide per $\sqrt{25}=5$.
@@ -202,7 +202,7 @@ Le ampiezze di uno stato sono proporzionali a $3$ e a $4i$. Scrivi lo stato in m
 **Le probabilità.** $\tfrac{9}{25}=0{,}36$ per $0$ e $\tfrac{16}{25}=0{,}64$ per $1$.
 :::
 
-::: esercizio Quale segno conta [base]
+::: esercizio Segno relativo e segno globale [base]
 Applica $H$ a $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ e a $\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$. Che cosa danno le misure prima e dopo?
 >>> soluzione
 **Prima.** In entrambi i casi le probabilità sono $\tfrac12$ e $\tfrac12$: una misura immediata è incapace di distinguere i due stati.
@@ -214,7 +214,7 @@ Applica $H$ a $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ e a $\tfrac{1}{\sqrt2}(\ket{0
 **La conclusione.** La porta $H$ traduce una differenza di segno in una differenza di risultato.
 :::
 
-::: esercizio Un segno nel mezzo [medio]
+::: esercizio Inversione di segno fra due porte di Hadamard [medio]
 La porta $Z$ lascia $\ket{0}$ com'è e cambia segno a $\ket{1}$. Calcola $H\,Z\,H\ket{0}$, applicando le porte da destra a sinistra, e $H\,Z\,H\ket{1}$. Quale operazione nota risulta?
 >>> soluzione
 **Da $\ket{0}$.** $H\ket{0}=\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$. Con $Z$ diventa $\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$. Con $H$ diventa $\ket{1}$.
@@ -224,7 +224,7 @@ La porta $Z$ lascia $\ket{0}$ com'è e cambia segno a $\ket{1}$. Calcola $H\,Z\,
 **Il nome.** La sequenza scambia $\ket{0}$ e $\ket{1}$. È la porta $X$, l'analogo della negazione logica: $HZH=X$.
 :::
 
-::: esercizio Una misura fra due porte [medio]
+::: esercizio Misura non registrata fra due porte [medio]
 Fra le due $H$ si misura il qubit, senza guardare il risultato. Calcola la probabilità di ottenere $0$ alla fine e confrontala con il caso senza misura.
 >>> soluzione
 **Dopo la misura intermedia.** Il qubit è in $\ket{0}$ con probabilità $\tfrac12$, in $\ket{1}$ con probabilità $\tfrac12$.
@@ -236,7 +236,7 @@ Fra le due $H$ si misura il qubit, senza guardare il risultato. Calcola la proba
 **Il punto.** Che qualcuno legga il risultato è ininfluente. Conta che l'informazione sulla strada percorsa sia stata registrata da qualche parte.
 :::
 
-::: esercizio Una fase qualunque [avanzato]
+::: esercizio Interferenza con una fase arbitraria [avanzato]
 La porta $P(\varphi)$ lascia $\ket{0}$ com'è e moltiplica l'ampiezza di $\ket{1}$ per $e^{i\varphi}$. Calcola la probabilità di ottenere $0$ dopo $H$, $P(\varphi)$, $H$, partendo da $\ket{0}$. Controlla i casi $\varphi=0$, $\pi$, $\tfrac{\pi}{2}$.
 >>> soluzione
 **Prima della seconda $H$.** Lo stato è $\tfrac{1}{\sqrt2}(\ket{0}+e^{i\varphi}\ket{1})$.
@@ -252,21 +252,21 @@ La porta $P(\varphi)$ lascia $\ket{0}$ com'è e moltiplica l'ampiezza di $\ket{1
 
 ## Hai capito? {#domande}
 
-::: domanda Due stati, stesse probabilità
+::: domanda Stati distinti con le stesse probabilità
 Gli stati $\tfrac{1}{\sqrt2}(\ket{0}+\ket{1})$ e $\tfrac{1}{\sqrt2}(\ket{0}-\ket{1})$ danno le stesse probabilità in una misura immediata. Sono lo stesso stato?
 ( ) Sì, perché contano soltanto le probabilità. | Contano le probabilità di **tutte** le misure possibili. Dopo una $H$ i due stati danno risultati opposti.
 (x) No: esiste un'operazione dopo la quale si comportano in modo diverso. | Basta una $H$ prima della misura: il primo dà sempre $0$, il secondo sempre $1$.
 ( ) Dipende da quante volte si misura. | Con misure immediate, per quante se ne facciano, le frequenze restano uguali. Serve cambiare domanda.
 :::
 
-::: domanda Che cosa rende possibile la certezza
+::: domanda Cancellazione delle ampiezze
 Perché dopo due $H$ il risultato $1$ è impossibile?
 ( ) Perché la seconda $H$ annulla la prima come un interruttore riporta la luce spenta. | L'effetto complessivo è questo, ma la spiegazione resta fuori: anche un lancio di moneta potrebbe pretenderlo, e la dimostrazione mostra che gli è vietato.
 (x) Perché le due strade che portano a $\ket{1}$ hanno ampiezze opposte. | I contributi $+\tfrac12$ e $-\tfrac12$ si annullano. Le probabilità, che sono sempre positive, resterebbero.
 ( ) Perché il qubit era in $\ket{0}$ anche fra le due porte. | Fra le due porte una misura darebbe $1$ metà delle volte.
 :::
 
-::: domanda Quanto si impara da una misura
+::: domanda Informazione ricavata da una misura singola
 Si riceve un solo qubit in uno stato sconosciuto e lo si misura: esce $0$. Che cosa si può affermare dello stato di partenza?
 ( ) Era $\ket{0}$. | Molti stati danno $0$ con probabilità maggiore di zero.
 ( ) Aveva $|\alpha|^2=\tfrac12$. | Una singola prova lascia ignota la probabilità.

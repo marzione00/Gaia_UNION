@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The safe that answers even or odd
+::: problema Secret string and parity answers
 A safe contains a secret number $a$ of $n$ bits. You can show it a number $x$, and it answers with a single bit: how many of the places that are on in $x$ are on in $a$ too, even or odd? How many questions are needed to know $a$?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 The laboratory keeps a secret of four bits. On the left the ordinary questions are asked, choosing $x$ and looking at the answer: the list of secrets still possible gets shorter. Then we ask once with the quantum machine.
 
-::: previsione Halving each time
+::: previsione Information in a binary answer
 The possible secrets are $16$. With well-chosen ordinary questions, how many are left after three answers?
 ( ) None, with a little luck.
 ( ) One, if the $x$ are chosen well.
@@ -79,7 +79,7 @@ The two explanations speak of the same circuit. The first suggests $2^n$ simulta
 
 **An extra constant.** If $f(x)=a\cdot x\oplus b$, the bit $b$ adds a common sign. The reading is still $a$, and $b$ stays unknown. With one ordinary question at $x=0$ we find that too.
 
-::: approfondimento Learning with wrong answers
+::: approfondimento Parity with noisy answers
 If the safe errs now and then, the ordinary problem becomes very hard: rebuilding $a$ from parities of random questions, some of them false, is the basis of ciphers designed to resist quantum machines too. Whoever can question the box in superposition, on the other hand, still manages with few questions, because the errors leave a large amplitude on $\ket a$ anyway. The difference lies in the **mode of access**: a collection of answers already written on paper cannot be questioned in superposition.
 :::
 
@@ -93,7 +93,7 @@ If the safe errs now and then, the ordinary problem becomes very hard: rebuildin
 
 ## Worked examples {#esempi}
 
-::: esempio Three bits by hand
+::: esempio Execution on three bits
 The secret is $a=110$. Write the signs after the box and check the amplitudes of $\ket{110}$ and $\ket{100}$.
 
 **The signs.** $a\cdot x=x_2\oplus x_1$: minus for $010,011,100,101$, plus for $000,001,110,111$.
@@ -103,7 +103,7 @@ The secret is $a=110$. Write the signs after the box and check the amplitudes of
 **Towards $100$.** The last $H$ change the sign of the $x$ with $x_2=1$. The products are $+,+,-,-,+,+,-,-$: average $0$.
 :::
 
-::: esempio Any ordinary questions
+::: esempio Classical reconstruction of the string
 For a secret of three bits you have the answers $f(110)=1$, $f(011)=1$, $f(111)=0$. What is $a$?
 
 **The equations.** $a_2\oplus a_1=1$, $a_1\oplus a_0=1$, $a_2\oplus a_1\oplus a_0=0$.
@@ -113,7 +113,7 @@ For a secret of three bits you have the answers $f(110)=1$, $f(011)=1$, $f(111)=
 **The reading.** What matters is that the questions are independent, that is that none is the sum without carry of the others. It is the usual [linear system](unit:sistemi-lineari-3), with only two digits.
 :::
 
-::: esempio How big the circuit is
+::: esempio Circuit size for $100$ bits
 A secret of $100$ bits has $50$ places on. How many gates does the quantum circuit have? And how many are needed, in all, by someone asking ordinary questions with the same box?
 
 **Quantum.** $101$ gates $H$ before, $100$ after, one $X$, $50$ CNOT: $252$ gates.
@@ -161,21 +161,21 @@ The box receives the secret and the other steps do not: the program `Read` finds
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the H on the output
+::: errore Hadamard gates omitted on the output
 With the output in $\ket1$ the box entangles inputs and output. After the last $H$ we read $a$ half of the time, and $0\cdots0$ the other half. The program seems to fail intermittently, and the cause is a missing gate.
 :::
 
-::: errore Applying the method to any function
+::: errore Application to non-linear functions
 The reading is a secret only if $f$ is a parity. For a different function various strings come out, with the probabilities of the Walsh transform, and none is “the” answer.
 :::
 
-::: errore Reading the secret in the wrong order
+::: errore Order of the bits in the reading
 Qubit $0$ carries the least significant bit. Qiskit's counts write it on the right, Q# lists put it first. With a palindromic secret such as $1001$ the error goes unnoticed: it is wise to try with an asymmetric one.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Parity by hand [base]
+::: esercizio Computation of parities [base]
 The secret is $a=1011$. What is $f$ for $x=1111$, $x=0110$, $x=1010$?
 >>> soluzione
 **The shared places.** $1111$: three, so $1$. $0110$: only one, so $1$. $1010$: two, so $0$.
@@ -183,7 +183,7 @@ The secret is $a=1011$. What is $f$ for $x=1111$, $x=0110$, $x=1010$?
 **A check.** $1111\oplus0110=1001$, and $f(1001)=1\oplus1=0$: the shared places are in fact two.
 :::
 
-::: esercizio Drawing the box [base]
+::: esercizio Circuit of the parity oracle [base]
 Which CNOT gates make up the box of $a=10010$, with the output on qubit $u$? And the box of $f(x)=a\cdot x\oplus1$?
 >>> soluzione
 **The parity.** The bits that are on are in positions $4$ and $1$: $\mathrm{CNOT}_{4,u}$ and $\mathrm{CNOT}_{1,u}$, in any order.
@@ -191,7 +191,7 @@ Which CNOT gates make up the box of $a=10010$, with the output on qubit $u$? And
 **With the constant.** We add an $X$ on the output. On $\ket-$ it only produces a common sign, and the reading is still $10010$.
 :::
 
-::: esercizio One of two secrets [medio]
+::: esercizio Discrimination between two strings [medio]
 You know that the six-bit secret is either $a=110100$ or $b=011100$. How many ordinary questions suffice? Which $x$ are suitable?
 >>> soluzione
 **The difference.** $a\oplus b=101000$. The two answers differ if $x\cdot(a\oplus b)=1$.
@@ -201,7 +201,7 @@ You know that the six-bit secret is either $a=110100$ or $b=011100$. How many or
 **The count.** One question is enough. The limit of $n$ questions holds when all the $2^n$ secrets are possible.
 :::
 
-::: esercizio A box that sleeps [medio]
+::: esercizio Oracle inactive with a given probability [medio]
 With probability $q=0.3$ the box does not act at all. What do we read in that case? How many runs are needed, for a nonzero secret, for the probability of never having read it to fall below $1\%$?
 >>> soluzione
 **If it sleeps.** The $H$ cancel and we read $0\cdots0$.
@@ -211,7 +211,7 @@ With probability $q=0.3$ the box does not act at all. What do we read in that ca
 **The rule.** As soon as a nonzero string comes out, that is the secret. If only zeros come out, either the secret is zero or the box has slept every time.
 :::
 
-::: esercizio Seven bits out of eight? [avanzato]
+::: esercizio Reconstruction from random queries [avanzato]
 An ordinary method asks $k$ questions about a secret of $n$ bits chosen at random and then declares a string. Prove that it guesses with probability at most $2^{k-n}$. What is it for $n=8$ and $k=7$?
 >>> soluzione
 **A fixed strategy.** Each sequence of answers leads to one declaration. The sequences are at most $2^k$, and so at most $2^k$ secrets are declared correctly.
@@ -223,21 +223,21 @@ An ordinary method asks $k$ questions about a secret of $n$ bits chosen at rando
 
 ## Did you get it? {#domande}
 
-::: domanda The role of the H
+::: domanda Role of the Hadamard gates
 In the explanation with the CNOT gates, what do the $H$ gates do?
 (x) They swap the roles of control and target in every CNOT. | The output, which is $1$, switches on the right wires.
 ( ) They correct the errors of the box. | A box that errs gives wrong readings.
 ( ) They try all the possible secrets. | The secrets are in the box, and the inputs are other numbers.
 :::
 
-::: domanda A hidden constant
+::: domanda Effect of an additive constant
 For $f(x)=a\cdot x\oplus1$ the algorithm gives the reading $a$. Where does the $1$ end up?
 ( ) In an error, which shows up half of the time. | The reading is $a$ every time.
 ( ) On the output qubit, which can be read. | The output is in $\ket-$ in any case.
 (x) In a minus sign in front of the whole state. | A common phase is invisible.
 :::
 
-::: domanda One question, n bits
+::: domanda Comparison of received bits and queries
 An ordinary answer carries one bit. How can a single run of the box reveal $n$?
 ( ) The machine secretly runs the box $n$ times. | It runs it only once.
 (x) The box acts on $n+1$ qubits, and the sign that comes back to the inputs involves many together. | The $n$ inputs are read, instead of the single output bit.

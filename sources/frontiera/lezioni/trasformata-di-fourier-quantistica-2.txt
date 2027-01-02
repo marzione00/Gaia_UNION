@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Sedici lancette o quattro? ¦ Sixteen hands or four?
+::: problema Descrizione compatta di uno stato trasformato ¦ Compact description of a transformed state
 Lo stato $\mathrm{QFT}\ket3$ su quattro qubit ha sedici termini, ciascuno con la propria fase: sedici lancette, che avanzano di $\tfrac3{16}$ di giro da un termine all'altro. Per descriverlo servono davvero sedici numeri? E per costruirlo, sedici porte?
 @ The state $\mathrm{QFT}\ket3$ on four qubits has sixteen terms, each with its own phase: sixteen hands, advancing by $\tfrac3{16}$ of a turn from one term to the next. Are sixteen numbers really needed to describe it? And sixteen gates to build it?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio in alto ci sono le sedici fasi di $\mathrm{QFT}\ket x$, una per termine. In basso le quattro lancette dei qubit. Scegliendo un termine $y$ si accendono in arancio le lancette dei qubit che in $y$ valgono $1$.
 @ In the laboratory at the top there are the sixteen phases of $\mathrm{QFT}\ket x$, one per term. At the bottom the four hands of the qubits. Choosing a term $y$ lights up in orange the hands of the qubits that are $1$ in $y$.
-::: previsione La ruota più veloce ¦ The fastest wheel
+::: previsione Fase del qubit più significativo ¦ Phase of the most significant qubit
 Il qubit $3$ ha una lancetta che può stare in due sole posizioni, $0$ e $\tfrac12$ giro. Da che cosa dipende?
 @ Qubit $3$ has a hand that can be in only two positions, $0$ and $\tfrac12$ turn. What does it depend on?
 ( ) Dal bit più alto di $x$.
@@ -89,7 +89,7 @@ Per ogni $x$ lo stato $\mathrm{QFT}\ket x$ è un prodotto di $n$ qubit. Il qubit
 @ **The comparison with the H.** $H^{\otimes n}\ket x$ too is a product, with hands that can only be at $0$ and at $\tfrac12$: qubit $k$ looks at the bit $x_k$ alone. In the Fourier transform qubit $k$ looks at the last $n-k$ bits of $x$ all together, with decreasing weights. It is what allows it to feel a shift among integers, where there are carries.
 **Attenzione alle sovrapposizioni.** Il prodotto vale per un singolo $\ket x$. La trasformata di una sovrapposizione è una somma di prodotti, e in generale è intrecciata: un ritmo diventa un pettine, che non si scrive come qubit separati.
 @ **Beware of superpositions.** The product holds for a single $\ket x$. The transform of a superposition is a sum of products, and in general it is entangled: a rhythm becomes a comb, which cannot be written as separate qubits.
-::: approfondimento Due volte, quattro volte ¦ Twice, four times
+::: approfondimento Potenze della trasformata ¦ Powers of the transform
 Applicando la trasformata due volte si ottiene $\ket x\to\ket{-x}$, dove $-x$ è $N-x$ e lo zero resta fermo: il registro viene letto a rovescio. Quattro applicazioni riportano alla partenza. Una matrice con $\mathrm{QFT}^4=I$ può avere soltanto quattro autovalori, $1,-1,i,-i$. La trasformata di Fourier è quindi una specie di quarto di giro, che porta dalle posizioni alle frequenze, dalle frequenze alle posizioni cambiate di segno, e così via.
 @ Applying the transform twice gives $\ket x\to\ket{-x}$, where $-x$ is $N-x$ and zero stays still: the register is read backwards. Four applications lead back to the start. A matrix with $\mathrm{QFT}^4=I$ can have only four eigenvalues, $1,-1,i,-i$. The Fourier transform is thus a kind of quarter turn, which leads from positions to frequencies, from frequencies to positions with the sign changed, and so on.
 :::
@@ -106,7 +106,7 @@ Ogni fattore riguarda un qubit solo: vale $1$ se $y_k=0$, e $e^{2\pi i\,x2^k/2^n
 @ **Twice.** The amplitude of $\ket z$ in $\mathrm{QFT}^2\ket x$ is $\tfrac1N\sum_y\omega^{xy}\omega^{yz}=\tfrac1N\sum_y\omega^{(x+z)y}$, which is $1$ if $x+z$ is a multiple of $N$ and zero otherwise: $z=N-x$, or $z=0$ if $x=0$. $\square$
 
 # esempi
-::: esempio Le lancette di undici ¦ The hands of eleven
+::: esempio Fasi dei qubit per $x=11$ ¦ Phases of the qubits for $x=11$
 $x=11=1011_2$ su quattro qubit. Scrivi le quattro lancette.
 @ $x=11=1011_2$ on four qubits. Write the four hands.
 **Qubit 0.** $\tfrac{11}{16}=0{,}1011_2$.
@@ -118,7 +118,7 @@ $x=11=1011_2$ su quattro qubit. Scrivi le quattro lancette.
 **La lettura.** Da una lancetta alla successiva cade il bit più a sinistra. Le lancette di $11$ e di $3$ coincidono sui qubit $1$, $2$ e $3$: i due numeri differiscono per il bit che pesa $8$, e lo vede soltanto il qubit $0$.
 @ **The reading.** From one hand to the next the leftmost bit drops. The hands of $11$ and of $3$ coincide on qubits $1$, $2$ and $3$: the two numbers differ in the bit of weight $8$, and only qubit $0$ sees it.
 :::
-::: esempio Una fase, sommando ¦ A phase, by adding
+::: esempio Calcolo di una singola fase ¦ Computation of a single phase
 Per $x=3$ trova la fase del termine $\ket{1010}$ di $\mathrm{QFT}\ket3$ in due modi.
 @ For $x=3$ find the phase of the term $\ket{1010}$ of $\mathrm{QFT}\ket3$ in two ways.
 **Con la definizione.** $y=10$: $\tfrac{3\cdot10}{16}=\tfrac{30}{16}=1+\tfrac78$. La fase è $\tfrac78$ di giro.
@@ -128,7 +128,7 @@ Per $x=3$ trova la fase del termine $\ket{1010}$ di $\mathrm{QFT}\ket3$ in due m
 **La lettura.** Il secondo modo usa due addendi già pronti, e funziona allo stesso modo per qualunque termine.
 @ **The reading.** The second way uses two addends already available, and works in the same way for any term.
 :::
-::: esempio Quanto occupa la matrice ¦ How much room the matrix takes
+::: esempio Memoria occupata dalla matrice ¦ Memory occupied by the matrix
 La matrice della trasformata su $20$ qubit ha $2^{20}$ righe e altrettante colonne. Quanta memoria serve per scriverla? E per la forma a prodotto di una colonna?
 @ The matrix of the transform on $20$ qubits has $2^{20}$ rows and as many columns. How much memory is needed to write it? And for the product form of a column?
 **La matrice.** $2^{40}\approx1{,}1\cdot10^{12}$ numeri complessi da $16$ byte: quasi $18$ mila miliardi di byte.
@@ -176,21 +176,21 @@ La matrice scritta con la definizione, il prodotto di lancette e la porta pronta
 @ The matrix written from the definition, the product of hands and the ready-made Qiskit gate coincide. The last but one line confirms that two transforms take $3$ to $16-3$.
 
 # errori
-::: errore Credere che la trasformata intrecci sempre ¦ Believing that the transform always entangles
+::: errore Intreccio attribuito a ogni trasformata ¦ Entanglement attributed to every transform
 Da un $\ket x$ solo escono qubit indipendenti. L'intreccio compare quando in entrata c'è una sovrapposizione, e in quel caso il circuito lo crea o lo scioglie.
 @ From a single $\ket x$ independent qubits come out. Entanglement appears when there is a superposition at the input, and in that case the circuit creates or dissolves it.
 :::
-::: errore Scambiare QFT e inversa ¦ Swapping QFT and inverse
+::: errore Confusione fra trasformata e inversa ¦ Confusion between transform and inverse
 Differiscono per il verso delle lancette. Sulle letture di un ritmo la differenza sparisce, perché le probabilità sono uguali; quando invece si vuole ritrovare $x$ da $\mathrm{QFT}\ket x$ la trasformata sbagliata dà $N-x$.
 @ They differ in the direction of the hands. On the readings of a rhythm the difference disappears, because the probabilities are the same; when on the other hand we want to recover $x$ from $\mathrm{QFT}\ket x$ the wrong transform gives $N-x$.
 :::
-::: errore Numerare i qubit al contrario ¦ Numbering the qubits backwards
+::: errore Numerazione inversa dei qubit ¦ Reverse numbering of the qubits
 Il qubit $0$ porta tutti i bit di $x$, il più alto soltanto l'ultimo. Libri e programmi usano ordini diversi: conviene provare con $x=1$ e guardare quale qubit ha la lancetta a mezzo giro.
 @ Qubit $0$ carries all the bits of $x$, the highest one only the last. Books and programs use different orders: it is wise to try with $x=1$ and look at which qubit has its hand at half a turn.
 :::
 
 # esercizi
-::: esercizio Una colonna di quattro ¦ A column of four [base]
+::: esercizio Trasformata su quattro posti ¦ Transform on four places [base]
 Scrivi $\mathrm{QFT}_4\ket2$ e riconosci i due qubit che lo compongono.
 @ Write $\mathrm{QFT}_4\ket2$ and recognise the two qubits that make it up.
 >>> soluzione
@@ -200,7 +200,7 @@ Scrivi $\mathrm{QFT}_4\ket2$ e riconosci i due qubit che lo compongono.
 **I qubit.** Il qubit $0$ ha lancetta $\tfrac24=\tfrac12$: $\ket-$. Il qubit $1$ ha $\tfrac44=1$, cioè zero: $\ket+$. Il prodotto è $\ket+\ket-$.
 @ **The qubits.** Qubit $0$ has hand $\tfrac24=\tfrac12$: $\ket-$. Qubit $1$ has $\tfrac44=1$, that is zero: $\ket+$. The product is $\ket+\ket-$.
 :::
-::: esercizio Dalle lancette al numero ¦ From the hands to the number [base]
+::: esercizio Ricostruzione del numero dalle fasi ¦ Reconstruction of the number from the phases [base]
 Su quattro qubit le lancette sono, dal qubit $3$ al qubit $0$: $0$, $\tfrac12$, $\tfrac14$, $\tfrac58$. Quanto vale $x$?
 @ On four qubits the hands are, from qubit $3$ to qubit $0$: $0$, $\tfrac12$, $\tfrac14$, $\tfrac58$. What is $x$?
 >>> soluzione
@@ -210,7 +210,7 @@ Su quattro qubit le lancette sono, dal qubit $3$ al qubit $0$: $0$, $\tfrac12$, 
 **Il controllo.** $\tfrac{20}{16}\to\tfrac14$, $\tfrac{40}{16}\to\tfrac12$, $\tfrac{80}{16}\to0$. Le altre lancette ripetono parti della prima.
 @ **The check.** $\tfrac{20}{16}\to\tfrac14$, $\tfrac{40}{16}\to\tfrac12$, $\tfrac{80}{16}\to0$. The other hands repeat parts of the first.
 :::
-::: esercizio Quando coincidono ¦ When they coincide [medio]
+::: esercizio Coincidenza con la trasformata di Hadamard ¦ Coincidence with the Hadamard transform [medio]
 Trova un $x\neq0$ per cui $\mathrm{QFT}\ket x$ è uguale a $H^{\otimes n}$ applicata a un numero della base. Quale numero?
 @ Find an $x\neq0$ for which $\mathrm{QFT}\ket x$ is equal to $H^{\otimes n}$ applied to a number of the basis. Which number?
 >>> soluzione
@@ -223,7 +223,7 @@ Trova un $x\neq0$ per cui $\mathrm{QFT}\ket x$ è uguale a $H^{\otimes n}$ appli
 **Il numero.** Solo il qubit $0$ è in $\ket-$: è $H^{\otimes n}\ket{0\cdots01}$. La trasformata di $\ket{10\cdots0}$ e le $H$ su $\ket{0\cdots01}$ danno lo stesso stato, a segni alterni.
 @ **The number.** Only qubit $0$ is in $\ket-$: it is $H^{\otimes n}\ket{0\cdots01}$. The transform of $\ket{10\cdots0}$ and the $H$ on $\ket{0\cdots01}$ give the same state, with alternating signs.
 :::
-::: esercizio Il circuito che legge ¦ The circuit that reads [medio]
+::: esercizio Lettura della trasformata un qubit alla volta ¦ Reading the transform one qubit at a time [medio]
 Hai molte copie di $\mathrm{QFT}\ket x$ e puoi misurare un qubit alla volta, ciascuno nella base $\ket+,\ket-$. Quale bit di $x$ si trova con certezza misurando il qubit $n-1$? Perché con gli altri serve qualcosa in più?
 @ You have many copies of $\mathrm{QFT}\ket x$ and can measure one qubit at a time, each in the basis $\ket+,\ket-$. Which bit of $x$ is found with certainty by measuring qubit $n-1$? Why is something more needed with the others?
 >>> soluzione
@@ -236,7 +236,7 @@ Hai molte copie di $\mathrm{QFT}\ket x$ e puoi misurare un qubit alla volta, cia
 **Il rimedio.** Conoscendo già $x_0$, si gira la lancetta indietro di $\tfrac{x_0}4$: resta $0{,}x_1$, e la misura è di nuovo certa. Continuando così si legge tutto $x$, una cifra per volta.
 @ **The remedy.** Knowing $x_0$ already, we turn the hand back by $\tfrac{x_0}4$: $0.x_1$ is left, and the measurement is certain again. Going on like this the whole of $x$ is read, one digit at a time.
 :::
-::: esercizio Quattro autovalori ¦ Four eigenvalues [avanzato]
+::: esercizio Autovalori della trasformata ¦ Eigenvalues of the transform [avanzato]
 Dimostra che $\mathrm{QFT}^4=I$ e che gli autovalori sono fra $1,-1,i,-i$. Per $N=2$ quali compaiono?
 @ Prove that $\mathrm{QFT}^4=I$ and that the eigenvalues are among $1,-1,i,-i$. For $N=2$ which appear?
 >>> soluzione
@@ -251,7 +251,7 @@ Dimostra che $\mathrm{QFT}^4=I$ e che gli autovalori sono fra $1,-1,i,-i$. Per $
 :::
 
 # domande
-::: domanda Una colonna della matrice ¦ A column of the matrix
+::: domanda Numero di angoli indipendenti ¦ Number of independent angles
 Perché per descrivere $\mathrm{QFT}\ket x$ bastano $n$ angoli?
 @ Why are $n$ angles enough to describe $\mathrm{QFT}\ket x$?
 (x) Perché la fase di ogni termine è la somma delle lancette dei suoi qubit accesi. | Lo stato è un prodotto di $n$ qubit.
@@ -261,7 +261,7 @@ Perché per descrivere $\mathrm{QFT}\ket x$ bastano $n$ angoli?
 ( ) Perché dopo la misura restano $n$ bit. | La forma a prodotto vale prima di qualunque misura.
 @ Because after the measurement $n$ bits are left. | The product form holds before any measurement.
 :::
-::: domanda Cambiare un bit ¦ Changing a bit
+::: domanda Dipendenza delle fasi dal bit più alto ¦ Dependence of the phases on the highest bit
 Cambi il bit **più alto** di $x$. Quali lancette di $\mathrm{QFT}\ket x$ si muovono?
 @ You change the **highest** bit of $x$. Which hands of $\mathrm{QFT}\ket x$ move?
 (x) Soltanto quella del qubit $0$, di mezzo giro. | Le altre fanno giri interi in più.
@@ -271,7 +271,7 @@ Cambi il bit **più alto** di $x$. Quali lancette di $\mathrm{QFT}\ket x$ si muo
 ( ) Tutte, di quantità diverse. | Accade cambiando il bit più basso.
 @ All of them, by different amounts. | This happens when the lowest bit changes.
 :::
-::: domanda La trasformata sbagliata ¦ The wrong transform
+::: domanda Doppia applicazione della trasformata ¦ Double application of the transform
 A $\mathrm{QFT}\ket5$, su quattro qubit, applichi di nuovo la QFT invece dell'inversa. Che cosa leggi?
 @ To $\mathrm{QFT}\ket5$, on four qubits, you apply the QFT again instead of the inverse. What do you read?
 (x) $11$. | Due trasformate portano $x$ in $16-x$.

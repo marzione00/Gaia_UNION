@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due onde e due monete ¦ Two waves and two coins
+::: problema Interferenza e sistemi composti ¦ Interference and composite systems
 Due altoparlanti emettono la stessa nota. In un punto della stanza il suono è forte, un passo più in là quasi sparisce. Sommando soltanto due intensità positive questo è impossibile. Che tipo di numeri descrive un'onda? Seconda questione: due monete truccate si lanciano insieme. Quanti numeri servono per descrivere tutte le possibilità, e bastano sempre i due numeri delle singole monete?
 @ Two loudspeakers emit the same note. At one point of the room the sound is loud, one step further it almost disappears. By adding only two positive intensities this is impossible. What kind of numbers describes a wave? Second question: two biased coins are tossed together. How many numbers are needed to describe all the possibilities, and are the two numbers of the single coins always enough?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A clock hand moves in ticks and in one sense. A complex number can have any angle, and its length can change.
 
 # esperimento
-::: previsione Una tabella che si può spiegare? ¦ A table that can be explained?
+::: previsione Distribuzione congiunta non fattorizzabile ¦ Non-factorisable joint distribution
 Due monete danno questi risultati: testa-testa metà delle volte, croce-croce l'altra metà, gli altri due mai. Si può descrivere la tabella $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ assegnando a ciascuna moneta le proprie probabilità e moltiplicando?
 @ Two coins give these results: heads-heads half of the time, tails-tails the other half, the other two never. Can the table $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ be described by giving each coin its own probabilities and multiplying?
 ( ) Sì, con $\tfrac12$ e $\tfrac12$ per ciascuna.
@@ -94,7 +94,7 @@ Un vettore $(c_{11},c_{12},c_{21},c_{22})$ è un prodotto $\vect{a}\otimes\vect{
 :::
 La condizione è un determinante nullo: la tabella $2\times 2$ dei $c_{ij}$ ha rango al massimo $1$.
 @ The condition is a zero determinant: the $2\times 2$ table of the $c_{ij}$ has rank at most $1$.
-::: approfondimento Perché la natura usa numeri con una direzione ¦ Why nature uses numbers with a direction
+::: approfondimento Origine e uso dei numeri complessi ¦ Origin and use of complex numbers
 I numeri complessi nacquero nel Cinquecento come artificio per risolvere equazioni di terzo grado, e per secoli furono chiamati immaginari con un certo sospetto. L'elettrotecnica li adottò perché una corrente alternata ha un'ampiezza e un ritardo, proprio come una freccia ha lunghezza e angolo. In questi casi sono una comodità: si potrebbe lavorare con seni e coseni. Nella meccanica quantistica hanno un ruolo più profondo. Gli stati di un sistema si descrivono con ampiezze complesse, le probabilità sono i quadrati dei moduli, e le fasi, invisibili quando si guarda un'ampiezza sola, decidono che cosa accade quando più ampiezze si sommano.
 @ Complex numbers were born in the sixteenth century as a device for solving equations of third degree, and for centuries they were called imaginary with a certain suspicion. Electrical engineering adopted them because an alternating current has an amplitude and a delay, just as an arrow has length and angle. In these cases they are a convenience: we could work with sines and cosines. In quantum mechanics they have a deeper role. The states of a system are described by complex amplitudes, probabilities are the squares of the moduli, and the phases, invisible when we look at a single amplitude, decide what happens when several amplitudes are added.
 :::
@@ -108,7 +108,7 @@ Viceversa, supponiamo $c_{11}c_{22}=c_{12}c_{21}$. Se la tabella è tutta nulla 
 @ Conversely, suppose $c_{11}c_{22}=c_{12}c_{21}$. If the table is all zero it is enough to take $\vect{a}=\vect{0}$. Otherwise one row is non-zero, say the first, $(c_{11},c_{12})$: we call it $\vect{b}$. The zero determinant says that the second row is a multiple $k$ of the first, so $c_{2j}=kb_j$. With $\vect{a}=(1,k)$ we have $c_{ij}=a_ib_j$. If the first row is zero and the second is not, we take $\vect{a}=(0,1)$ and $\vect{b}$ equal to the second row. $\square$
 
 # esempi
-::: esempio Due altoparlanti ¦ Two loudspeakers
+::: esempio Somma di due onde sfasate ¦ Sum of two waves out of phase
 In un punto le due onde arrivano con ampiezza $1$ e una differenza di fase $\theta$. Quanto è forte il suono per $\theta=0°$, $90°$, $180°$?
 @ At one point the two waves arrive with amplitude $1$ and a phase difference $\theta$. How loud is the sound for $\theta=0°$, $90°$, $180°$?
 **La somma.** $1+e^{i\theta}$, con intensità $|1+e^{i\theta}|^2=(1+\cos\theta)^2+\sin^2\theta=2+2\cos\theta$.
@@ -118,7 +118,7 @@ In un punto le due onde arrivano con ampiezza $1$ e una differenza di fase $\the
 **La lettura.** In media sui punti della stanza si trova $2$, la somma delle intensità. L'interferenza sposta l'energia da un posto all'altro, senza crearla.
 @ **The reading.** On average over the points of the room we find $2$, the sum of the intensities. Interference moves energy from one place to another, without creating it.
 :::
-::: esempio Moltiplicare con le frecce ¦ Multiplying with arrows
+::: esempio Potenza in forma polare ¦ Power in polar form
 Calcolare $(1+i)^8$.
 @ Calculate $(1+i)^8$.
 **La forma polare.** $|1+i|=\sqrt2$ e l'angolo è $45°$: $1+i=\sqrt2\,e^{i\pi/4}$.
@@ -128,7 +128,7 @@ Calcolare $(1+i)^8$.
 **Il controllo.** $(1+i)^2=2i$, $(2i)^2=-4$, $(-4)^2=16$.
 @ **The check.** $(1+i)^2=2i$, $(2i)^2=-4$, $(-4)^2=16$.
 :::
-::: esempio Una moneta e un dado a tre facce ¦ A coin and a three-sided die
+::: esempio Distribuzione congiunta di moneta e dado ¦ Joint distribution of a coin and a die
 La moneta ha probabilità $(0{,}6;\;0{,}4)$, il dado $(0{,}5;\;0{,}3;\;0{,}2)$. Scrivere la descrizione della coppia, se si ignorano.
 @ The coin has probabilities $(0.6;\;0.4)$, the die $(0.5;\;0.3;\;0.2)$. Write the description of the pair, if they ignore each other.
 **Il prodotto.** $(0{,}30;\;0{,}18;\;0{,}12;\;0{,}20;\;0{,}12;\;0{,}08)$: sei numeri, con somma $1$.
@@ -140,21 +140,21 @@ La moneta ha probabilità $(0{,}6;\;0{,}4)$, il dado $(0{,}5;\;0{,}3;\;0{,}2)$. 
 :::
 
 # errori
-::: errore Sommare i moduli al posto dei numeri ¦ Adding the moduli instead of the numbers
+::: errore Somma dei moduli ¦ Sum of the moduli
 $|z+w|$ è in generale minore di $|z|+|w|$. Con $z=1$ e $w=-1$ la somma è nulla, mentre i moduli danno $2$. La differenza è tutta l'interferenza.
 @ $|z+w|$ is in general smaller than $|z|+|w|$. With $z=1$ and $w=-1$ the sum is zero, while the moduli give $2$. The difference is the whole of interference.
 :::
-::: errore Sommare le dimensioni di due sistemi ¦ Adding the dimensions of two systems
+::: errore Somma delle dimensioni di due sistemi ¦ Sum of the dimensions of two systems
 Tre bit hanno $2\cdot2\cdot2=8$ configurazioni. Chi pensa a $6$ sta contando i cassetti, mentre servono le combinazioni di ciò che contengono.
 @ Three bits have $2\cdot2\cdot2=8$ configurations. Whoever thinks of $6$ is counting the drawers, while what we need is the combinations of what they contain.
 :::
-::: errore Scambiare l'ordine dei fattori ¦ Swapping the order of the factors
+::: errore Ordine dei fattori nel prodotto tensoriale ¦ Order of the factors in the tensor product
 $(1,2)\otimes(3,4)=(3,4,6,8)$ e $(3,4)\otimes(1,2)=(3,6,4,8)$. I numeri sono gli stessi e stanno in posti diversi: bisogna decidere all'inizio quale sistema viene per primo.
 @ $(1,2)\otimes(3,4)=(3,4,6,8)$ and $(3,4)\otimes(1,2)=(3,6,4,8)$. The numbers are the same and are in different places: we must decide at the start which system comes first.
 :::
 
 # esercizi
-::: esercizio Operazioni di base ¦ Basic operations [base]
+::: esercizio Operazioni elementari fra numeri complessi ¦ Elementary operations on complex numbers [base]
 Con $z=3+4i$ e $w=1-2i$ calcola $z+w$, $zw$, $|z|$ e $\tfrac zw$.
 @ With $z=3+4i$ and $w=1-2i$ calculate $z+w$, $zw$, $|z|$ and $\tfrac zw$.
 >>> soluzione
@@ -167,7 +167,7 @@ Con $z=3+4i$ e $w=1-2i$ calcola $z+w$, $zw$, $|z|$ e $\tfrac zw$.
 **Il quoziente.** Si moltiplica sopra e sotto per $\bar w=1+2i$: $\tfrac{(3+4i)(1+2i)}{5}=\tfrac{3+6i+4i-8}{5}=-1+2i$.
 @ **The quotient.** We multiply above and below by $\bar w=1+2i$: $\tfrac{(3+4i)(1+2i)}{5}=\tfrac{3+6i+4i-8}{5}=-1+2i$.
 :::
-::: esercizio Un prodotto tensoriale ¦ A tensor product [base]
+::: esercizio Calcolo di un prodotto tensoriale ¦ Computation of a tensor product [base]
 Calcola $(2,-1)\otimes(1,0,3)$ e indica la dimensione.
 @ Calculate $(2,-1)\otimes(1,0,3)$ and state the dimension.
 >>> soluzione
@@ -177,7 +177,7 @@ Calcola $(2,-1)\otimes(1,0,3)$ e indica la dimensione.
 **La dimensione.** $2\cdot3=6$.
 @ **The dimension.** $2\cdot3=6$.
 :::
-::: esercizio Prodotto o no? ¦ Product or not? [medio]
+::: esercizio Riconoscimento di vettori prodotto ¦ Recognition of product vectors [medio]
 Quali di questi vettori sono prodotti: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? Trova i fattori quando esistono.
 @ Which of these vectors are products: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? Find the factors when they exist.
 >>> soluzione
@@ -190,7 +190,7 @@ Quali di questi vettori sono prodotti: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? 
 **Il terzo.** $0=0$: sì. $(0,1)\otimes(5,-5)$.
 @ **The third.** $0=0$: yes. $(0,1)\otimes(5,-5)$.
 :::
-::: esercizio Le radici dell'unità ¦ The roots of unity [medio]
+::: esercizio Radici quarte dell'unità ¦ Fourth roots of unity [medio]
 Trova i quattro numeri complessi con $z^4=1$ e calcola la loro somma. Che cosa cambia con $z^n=1$?
 @ Find the four complex numbers with $z^4=1$ and calculate their sum. What changes with $z^n=1$?
 >>> soluzione
@@ -203,7 +203,7 @@ Trova i quattro numeri complessi con $z^4=1$ e calcola la loro somma. Che cosa c
 **In generale.** Con $\omega=e^{2\pi i/n}$ le soluzioni sono $1,\omega,\dots,\omega^{n-1}$, i vertici di un poligono regolare. La somma $S$ soddisfa $\omega S=S$, perché moltiplicare per $\omega$ le permuta, e con $\omega\neq1$ si ha $S=0$.
 @ **In general.** With $\omega=e^{2\pi i/n}$ the solutions are $1,\omega,\dots,\omega^{n-1}$, the vertices of a regular polygon. The sum $S$ satisfies $\omega S=S$, because multiplying by $\omega$ permutes them, and with $\omega\neq1$ we get $S=0$.
 :::
-::: esercizio Quanti sono i prodotti ¦ How many products there are [avanzato]
+::: esercizio Parametri dei vettori prodotto ¦ Parameters of product vectors [avanzato]
 Un vettore di $\mathbb{C}^4$ è descritto da quattro numeri complessi. Quanti numeri complessi liberi servono per descrivere un prodotto $\vect{a}\otimes\vect{b}$ con $\vect{a},\vect{b}$ in $\mathbb{C}^2$? E per $n$ sistemi a due stati?
 @ A vector of $\mathbb{C}^4$ is described by four complex numbers. How many free complex numbers are needed to describe a product $\vect{a}\otimes\vect{b}$ with $\vect{a},\vect{b}$ in $\mathbb{C}^2$? And for $n$ two-state systems?
 >>> soluzione
@@ -221,7 +221,7 @@ Un vettore di $\mathbb{C}^4$ è descritto da quattro numeri complessi. Quanti nu
 :::
 
 # domande
-::: domanda Una lunghezza che resta ¦ A length that stays
+::: domanda Invarianza del modulo per rotazione ¦ Invariance of the modulus under rotation
 Si moltiplica un numero complesso per $e^{i\theta}$. Che cosa cambia?
 @ A complex number is multiplied by $e^{i\theta}$. What changes?
 ( ) La lunghezza della freccia. | $|e^{i\theta}|=\sqrt{\cos^2\theta+\sin^2\theta}=1$, quindi il modulo resta uguale.
@@ -231,7 +231,7 @@ Si moltiplica un numero complesso per $e^{i\theta}$. Che cosa cambia?
 ( ) Niente. | Accade soltanto quando $\theta$ è un multiplo di $360°$.
 @ Nothing. | This happens only when $\theta$ is a multiple of $360°$.
 :::
-::: domanda Dieci sistemi ¦ Ten systems
+::: domanda Dimensione di dieci sistemi uniti ¦ Dimension of ten joined systems
 Si uniscono dieci sistemi, ciascuno con tre stati. Che dimensione ha lo spazio complessivo?
 @ Ten systems are joined, each with three states. What is the dimension of the overall space?
 ( ) $30$ | È la somma, che vale quando si affiancano liste.
@@ -241,7 +241,7 @@ Si uniscono dieci sistemi, ciascuno con tre stati. Che dimensione ha lo spazio c
 (x) $59\,049$ | $3^{10}$: ogni sistema triplica le combinazioni.
 @ $59\,049$ | $3^{10}$: every system triples the combinations.
 :::
-::: domanda Parti uguali, insiemi diversi ¦ Equal parts, different wholes
+::: domanda Marginali uguali e distribuzioni diverse ¦ Equal marginals and different distributions
 Due coppie di monete hanno le stesse probabilità per ogni singola moneta. Le due coppie si comportano allo stesso modo?
 @ Two pairs of coins have the same probabilities for every single coin. Do the two pairs behave in the same way?
 ( ) Sì, perché le parti determinano l'insieme. | Le parti dicono soltanto le somme per righe e per colonne della tabella.

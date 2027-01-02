@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un tavolo che traballa ¦ A wobbly table
+::: problema Equilibrio di un tavolo a quattro gambe ¦ Balance of a four-legged table
 Un tavolo quadrato con quattro gambe uguali traballa su un pavimento irregolare. Prima di cercare un cartoncino, prova a ruotarlo. Entro un quarto di giro c'è sempre una posizione in cui tutte le gambe toccano terra. Come si può esserne certi senza conoscere il pavimento?
 @ A square table with four equal legs wobbles on an uneven floor. Before looking for a piece of card, try turning it. Within a quarter of a turn there is always a position in which all the legs touch the ground. How can we be certain without knowing the floor?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The walk takes place on the real line. Among fractions alone we go from $x^2<2$ to $x^2>2$ without ever touching $x^2=2$: completeness is needed.
 
 # esperimento
-::: previsione Due temperature uguali ¦ Two equal temperatures
+::: previsione Temperature uguali in punti antipodali ¦ Equal temperatures at antipodal points
 Lungo l'equatore, in questo istante, esistono due punti diametralmente opposti con la stessa temperatura?
 @ Along the equator, at this instant, are there two diametrically opposite points with the same temperature?
 ( ) È possibile, per coincidenza.
@@ -86,7 +86,7 @@ Ogni ipotesi è necessaria, e la tabella mostra che cosa si perde.
 @ | continuity, for the maximum | $x-\lfloor x\rfloor$ on $[0,1]$ | it approaches $1$ and drops back to $0$ |
 Dal teorema degli zeri discende un risultato sui punti fissi: una funzione continua da $[a,b]$ in $[a,b]$ ne ha almeno uno. Basta applicare il teorema a $g(x)=f(x)-x$, che è positiva o nulla in $a$ e negativa o nulla in $b$. Le contrazioni ne avevano uno solo e un metodo per trovarlo; qui si sa soltanto che c'è.
 @ From the zero theorem follows a result on fixed points: a continuous function from $[a,b]$ to $[a,b]$ has at least one. It is enough to apply the theorem to $g(x)=f(x)-x$, which is positive or zero at $a$ and negative or zero at $b$. Contractions had a single one and a method for finding it; here we know only that it is there.
-::: approfondimento L'asino indeciso ¦ The undecided donkey
+::: approfondimento Paradosso di Buridano ¦ Buridan's paradox
 La continuità ha anche un risvolto scomodo. Un dispositivo deve decidere fra due uscite, $0$ e $1$, in base a un ingresso che varia con continuità, e deve farlo entro un tempo fissato. Se il suo stato dopo quel tempo dipende in modo continuo dall'ingresso, e per ingressi bassi vale $0$, per ingressi alti $1$, allora esiste un ingresso per cui vale $\tfrac12$: il dispositivo è ancora indeciso. Gli ingegneri elettronici conoscono il fenomeno con il nome di metastabilità, e lo incontrano ogni volta che un segnale arriva nell'istante in cui un circuito lo sta leggendo. Eliminarlo è impossibile. Si può renderlo raro, aspettando un po' di più: la probabilità di restare indecisi si dimezza a ogni breve attesa. È la versione moderna dell'asino di Buridano, fermo fra due mucchi di fieno identici.
 @ Continuity also has an awkward side. A device must decide between two outputs, $0$ and $1$, on the basis of an input that varies continuously, and must do so within a fixed time. If its state after that time depends continuously on the input, and for low inputs it is $0$, for high inputs $1$, then there is an input for which it is $\tfrac12$: the device is still undecided. Electronic engineers know the phenomenon by the name of metastability, and meet it every time a signal arrives at the instant when a circuit is reading it. Eliminating it is impossible. It can be made rare, by waiting a little longer: the probability of remaining undecided halves with every short wait. It is the modern version of Buridan's donkey, standing still between two identical heaps of hay.
 :::
@@ -100,7 +100,7 @@ La continuità ha anche un risvolto scomodo. Un dispositivo deve decidere fra du
 @ **The table.** Keep two opposite legs on the ground, and let $h(\theta)$ be the height of the other two above the floor, counted with sign, when the table is turned by $\theta$. After a quarter of a turn the pairs swap roles and the sign is reversed. If the floor is continuous and not too steep, $h$ varies continuously, and somewhere it is zero. $\square$
 
 # esempi
-::: esempio Isolare le soluzioni ¦ Isolating the solutions
+::: esempio Separazione delle soluzioni di un'equazione ¦ Isolation of the solutions of an equation
 Quante soluzioni ha $e^x=3x$, e dove stanno?
 @ How many solutions does $e^x=3x$ have, and where are they?
 **I segni.** $f(x)=e^x-3x$: $f(0)=1$, $f(1)\approx-0{,}28$, $f(2)\approx1{,}39$.
@@ -110,7 +110,7 @@ Quante soluzioni ha $e^x=3x$, e dove stanno?
 **Al più due.** $e^x$ è una curva che piega sempre verso l'alto, e una retta la taglia al massimo in due punti. La bisezione dà $0{,}6191$ e $1{,}5121$.
 @ **At most two.** $e^x$ is a curve that always bends upwards, and a line cuts it in at most two points. Bisection gives $0.6191$ and $1.5121$.
 :::
-::: esempio Dividere una torta storta ¦ Dividing a crooked cake
+::: esempio Bisezione di un'area ¦ Bisection of an area
 Una torta ha forma irregolare. Esiste sempre un taglio diritto verticale che la divide in due parti di area uguale? E in una direzione qualsiasi?
 @ A cake has an irregular shape. Is there always a straight vertical cut that divides it into two parts of equal area? And in any direction?
 **La grandezza che varia.** $A(x)$, l'area a sinistra del taglio in $x$: passa da $0$ all'area totale $T$.
@@ -120,7 +120,7 @@ Una torta ha forma irregolare. Esiste sempre un taglio diritto verticale che la 
 **La conclusione.** Per qualche $x$ vale $\tfrac T2$. Lo stesso in ogni direzione, e con un ragionamento in più si possono dividere a metà due torte con un taglio solo.
 @ **The conclusion.** For some $x$ it is $\tfrac T2$. The same in every direction, and with one more argument two cakes can be halved with a single cut.
 :::
-::: esempio Una soglia che crea ingiustizie ¦ A threshold that creates unfairness
+::: esempio Effetti di una soglia discontinua ¦ Effects of a discontinuous threshold
 Un'agevolazione da $1000$ euro spetta a chi guadagna fino a $20\,000$ euro. Che cosa accade vicino alla soglia, e come si corregge?
 @ A benefit of $1000$ euros is due to those who earn up to $20\,000$ euros. What happens near the threshold, and how is it corrected?
 **Il salto.** Chi guadagna $20\,001$ euro ne ha $999$ in meno di chi ne guadagna $20\,000$: il reddito finale è discontinuo e, attraversando la soglia, scende.
@@ -164,21 +164,21 @@ Con una griglia troppo larga due soluzioni vicine si nascondono a vicenda. Nessu
 @ With a grid that is too coarse two nearby solutions hide each other. No grid guarantees that all of them have been found: for that a study of the function is needed, with the derivatives of the next station.
 
 # errori
-::: errore Dedurre che mancano zeri da due segni uguali ¦ Deducing that there are no zeros from two equal signs
+::: errore Segni uguali e assenza di zeri ¦ Equal signs and absence of zeros
 $x^2-1$ è positiva in $-2$ e in $2$, e si annulla due volte. Il teorema funziona in un verso solo.
 @ $x^2-1$ is positive at $-2$ and at $2$, and vanishes twice. The theorem works in one direction only.
 :::
-::: errore Applicare il teorema a una funzione che esplode ¦ Applying the theorem to a function that blows up
+::: errore Teorema applicato a una funzione discontinua ¦ Theorem applied to a discontinuous function
 $\tfrac1x$ è negativa in $-1$ e positiva in $1$, senza alcuno zero. La bisezione si fermerebbe vicino a $0$ annunciando una soluzione falsa: conviene controllare che $|f|$ sia piccolo.
 @ $\tfrac1x$ is negative at $-1$ and positive at $1$, and has no zeros. Bisection would stop near $0$ announcing a false solution: it is best to check that $|f|$ is small.
 :::
-::: errore Cercare il massimo dove può mancare ¦ Looking for the maximum where it may be missing
+::: errore Massimo su un dominio non compatto ¦ Maximum on a non-compact domain
 Su un intervallo aperto o illimitato l'esistenza va verificata. Un programma di ottimizzazione che insegue $\arctan x$ corre verso destra per sempre.
 @ On an open or unbounded interval existence must be checked. An optimisation program chasing $\arctan x$ runs to the right forever.
 :::
 
 # esercizi
-::: esercizio Dove cambia segno ¦ Where the sign changes [base]
+::: esercizio Esistenza di uno zero e passi di bisezione ¦ Existence of a zero and bisection steps [base]
 Dimostra che $x^5+x-3$ ha uno zero fra $1$ e $2$. Quanti passi di bisezione servono per tre decimali?
 @ Prove that $x^5+x-3$ has a zero between $1$ and $2$. How many bisection steps are needed for three decimals?
 >>> soluzione
@@ -188,7 +188,7 @@ Dimostra che $x^5+x-3$ ha uno zero fra $1$ e $2$. Quanti passi di bisezione serv
 **I passi.** $2^{-n}<0{,}0005$ dà $n=11$.
 @ **The steps.** $2^{-n}<0.0005$ gives $n=11$.
 :::
-::: esercizio Massimo e minimo ¦ Maximum and minimum [base]
+::: esercizio Esistenza di massimo e minimo ¦ Existence of maximum and minimum [base]
 Quali funzioni hanno massimo sull'intervallo indicato? $x^2$ su $[-1,2]$; $\tfrac1x$ su $(0,1]$; $x^2$ su $(-1,2)$; $\sin x$ su $\mathbb R$.
 @ Which functions have a maximum on the given interval? $x^2$ on $[-1,2]$; $\tfrac1x$ on $(0,1]$; $x^2$ on $(-1,2)$; $\sin x$ on $\mathbb R$.
 >>> soluzione
@@ -198,7 +198,7 @@ Quali funzioni hanno massimo sull'intervallo indicato? $x^2$ su $[-1,2]$; $\tfra
 **No.** $\tfrac1x$ è illimitata. $x^2$ su $(-1,2)$ si avvicina a $4$ senza raggiungerlo.
 @ **No.** $\tfrac1x$ is unbounded. $x^2$ on $(-1,2)$ approaches $4$ without reaching it.
 :::
-::: esercizio Grado dispari ¦ Odd degree [medio]
+::: esercizio Zeri dei polinomi di grado dispari ¦ Zeros of polynomials of odd degree [medio]
 Dimostra che ogni polinomio reale di grado dispari ha almeno uno zero reale. Perché per il grado pari è falso?
 @ Prove that every real polynomial of odd degree has at least one real zero. Why is it false for even degree?
 >>> soluzione
@@ -211,7 +211,7 @@ Dimostra che ogni polinomio reale di grado dispari ha almeno uno zero reale. Per
 **Il grado pari.** I due infiniti hanno lo stesso segno: $x^2+1$ resta sopra l'asse.
 @ **Even degree.** The two infinities have the same sign: $x^2+1$ stays above the axis.
 :::
-::: esercizio Un tratto lungo un'ora ¦ A stretch lasting one hour [medio]
+::: esercizio Corda universale applicata a una corsa ¦ Universal chord applied to a run [medio]
 Un corridore percorre $24$ km in due ore. Dimostra che esiste un'ora esatta di corsa in cui ha percorso esattamente $12$ km.
 @ A runner covers $24$ km in two hours. Prove that there is an exact hour of running in which exactly $12$ km were covered.
 >>> soluzione
@@ -224,7 +224,7 @@ Un corridore percorre $24$ km in due ore. Dimostra che esiste un'ora esatta di c
 **La conclusione.** $g$ è continua, quindi vale $12$ in qualche istante.
 @ **The conclusion.** $g$ is continuous, hence it is $12$ at some instant.
 :::
-::: esercizio Invertire una funzione ¦ Inverting a function [avanzato]
+::: esercizio Monotonia di una funzione continua iniettiva ¦ Monotonicity of a continuous injective function [avanzato]
 $f$ è continua e iniettiva su $[a,b]$. Dimostra che è strettamente monotona, e che l'inversa è continua.
 @ $f$ is continuous and injective on $[a,b]$. Prove that it is strictly monotonic, and that the inverse is continuous.
 >>> soluzione
@@ -242,7 +242,7 @@ $f$ è continua e iniettiva su $[a,b]$. Dimostra che è strettamente monotona, e
 :::
 
 # domande
-::: domanda Leggere due segni ¦ Reading two signs
+::: domanda Conclusioni da un cambio di segno ¦ Conclusions from a change of sign
 $f$ è continua, $f(0)=3$ e $f(5)=-1$. Quale affermazione è certa?
 @ $f$ is continuous, $f(0)=3$ and $f(5)=-1$. Which statement is certain?
 ( ) $f$ ha un solo zero fra $0$ e $5$. | Ne ha almeno uno; possono essere tre, o infiniti.
@@ -252,7 +252,7 @@ $f$ è continua, $f(0)=3$ e $f(5)=-1$. Quale affermazione è certa?
 (x) $f$ assume il valore $2$ da qualche parte. | $2$ sta fra $-1$ e $3$.
 @ $f$ takes the value $2$ somewhere. | $2$ lies between $-1$ and $3$.
 :::
-::: domanda Un massimo che manca ¦ A missing maximum
+::: domanda Assenza di massimo su un intervallo aperto ¦ Absence of a maximum on an open interval
 Perché $f(x)=x$ su $(0,1)$ è priva di massimo?
 @ Why does $f(x)=x$ on $(0,1)$ have no maximum?
 (x) L'estremo $1$ è escluso dall'intervallo. | I valori si avvicinano a $1$ e nessun punto lo realizza.
@@ -262,7 +262,7 @@ Perché $f(x)=x$ su $(0,1)$ è priva di massimo?
 ( ) È discontinua. | È continua: a mancare è l'ipotesi sull'intervallo.
 @ It is discontinuous. | It is continuous: what is missing is the assumption on the interval.
 :::
-::: domanda Il risultato di un programma ¦ The result of a program
+::: domanda Bisezione applicata a una funzione con asintoto ¦ Bisection applied to a function with an asymptote
 La bisezione restituisce $x=1{,}5708$ per la funzione $\tan x$ fra $1$ e $2$. È uno zero?
 @ Bisection returns $x=1.5708$ for the function $\tan x$ between $1$ and $2$. Is it a zero?
 ( ) Sì, perché il segno cambia. | Cambia attraverso un asintoto: la continuità manca.

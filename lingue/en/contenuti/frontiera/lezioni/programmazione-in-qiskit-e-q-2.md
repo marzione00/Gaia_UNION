@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two colleagues, two answers
+::: problema Opposite conventions on qubit order
 Two colleagues write the same circuit on three qubits: an $X$ on qubit $0$, and then everything is measured. One uses Qiskit and reads `001`. The other uses Q# and reads `[One, Zero, Zero]`. Has one of them made a mistake?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory a circuit is written in three languages. The chosen gate lights up in the drawing and in the line that produces it.
 
-::: previsione The controller first?
+::: previsione Order of the arguments of a CNOT
 For a CNOT controlled by qubit $1$ on qubit $0$, which language writes the target first?
 ( ) Qiskit.
 ( ) Q#.
@@ -90,7 +90,7 @@ Measuring a qubit and then applying $U$ to another one if the outcome is $1$ giv
 
 The law leaves a choice. With the quantum control one saves the wait for the measurement; with the classical decision one saves a two-qubit gate, and the two qubits can be kilometres apart.
 
-::: approfondimento Giving the qubits back clean
+::: approfondimento Release of the ancilla qubits
 In Q# the qubits taken with `use` last until the end of the block, and must be given back at $\ket0$: otherwise the program stops with an error. It is the rule of [compute and undo](unit:porte-a-piu-qubit-3) turned into a check by the language. The construct `within { … } apply { … }` writes the undoing part by itself.
 :::
 
@@ -106,7 +106,7 @@ In Q# the qubits taken with `use` last until the end of the block, and must be g
 
 ## Worked examples {#esempi}
 
-::: esempio Reading a count
+::: esempio Interpretation of a count string
 A circuit on four qubits, run a thousand times in Qiskit, gives `{'0110': 740, '1001': 260}`. With what frequency is qubit $1$ equal to $1$? And qubit $3$?
 
 **The positions.** In $0110$ one reads $q_3q_2q_1q_0$: $q_3=0$, $q_2=1$, $q_1=1$, $q_0=0$.
@@ -118,7 +118,7 @@ A circuit on four qubits, run a thousand times in Qiskit, gives `{'0110': 740, '
 **The reading.** Whoever read from the left would answer $74\%$ and $26\%$ for qubits $1$ and $0$, and by chance the first number would be right. A test with an asymmetric string, such as $0001$, removes all doubt.
 :::
 
-::: esempio Waiting or controlling
+::: esempio Classical control and quantum control
 A correction depends on a measurement. Measuring and deciding takes $1.5$ microseconds, and meanwhile the other qubit loses its state with a characteristic time of $100$ microseconds. A controlled gate errs with probability $0.5\%$. Which is better?
 
 **The wait.** $1-e^{-1.5/100}\approx1.5\%$.
@@ -128,7 +128,7 @@ A correction depends on a measurement. Measuring and deciding takes $1.5$ micros
 **The reading.** With these numbers the quantum control is better, if the two qubits are neighbours. If two swaps, that is six two-qubit gates, are needed to bring them together, the result is reversed.
 :::
 
-::: esempio A die with three coins
+::: esempio Generation of a uniform number
 Three qubits with an $H$ each give a number from $0$ to $7$. You want a number from $1$ to $6$, all with the same probability.
 
 **The idea.** If $0$ or $7$ comes up one starts again. In Q# it is a loop `repeat { … } until (1 <= x and x <= 6);`.
@@ -212,21 +212,21 @@ The OpenQASM text also explains what the gate `cs` is, with two CNOTs and three 
 
 ## Common mistakes {#errori}
 
-::: errore Reversing the qubits instead of the digits
+::: errore Reversal of the qubits instead of the reading
 If a string looks backwards, one corrects the reading. Whoever adds swaps to the circuit to “straighten it” pays three CNOTs per pair, and introduces real errors.
 :::
 
-::: errore Assigning a qubit to another variable
+::: errore Assignment mistaken for a copy
 `let copy = q[0];` creates a second name for the same qubit. The state is still a single one, and a gate applied to `copy` is seen from `q[0]`. An unknown state cannot be duplicated in any language.
 :::
 
-::: errore Copying a three-year-old program
+::: errore Use of obsolete instructions
 These languages change quickly: commands very common in guides, such as `execute` in Qiskit, have been removed. The programs on this page were run with Qiskit $2.6$ and with the package `qdk` $1.35$. With other versions one looks at the documentation first.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three ways of writing [base]
+::: esercizio State and strings in two conventions [base]
 On four qubits $X$ is applied to qubits $0$ and $2$. Which string does Qiskit give? Which list does Q# give? Which number do they represent?
 >>> soluzione
 **Qiskit.** $q_3q_2q_1q_0=0101$.
@@ -236,7 +236,7 @@ On four qubits $X$ is applied to qubits $0$ and $2$. Which string does Qiskit gi
 **The number.** $1+4=5$, in both cases.
 :::
 
-::: esercizio From Q# to Qiskit [base]
+::: esercizio Translation from Q# to Qiskit [base]
 Translate: `H(q[0]); Controlled S([q[0]], q[1]); Adjoint T(q[1]); CNOT(q[1], q[0]);`
 >>> soluzione
 **The lines.** `qc.h(0)`, `qc.cs(0, 1)`, `qc.tdg(1)`, `qc.cx(1, 0)`.
@@ -244,7 +244,7 @@ Translate: `H(q[0]); Controlled S([q[0]], q[1]); Adjoint T(q[1]); CNOT(q[1], q[0
 **The remark.** In `Controlled S` the controls are in square brackets: they are a list, and there can be more than one.
 :::
 
-::: esercizio Crossed bits [medio]
+::: esercizio Crossed mapping between qubits and bits [medio]
 In Qiskit you write `qc.x(0)` and then `qc.measure([0, 1], [1, 0])` on a circuit with two qubits and two bits. Which string do you read? And with `qc.measure([0, 1], [0, 1])`?
 >>> soluzione
 **The crossed bits.** Qubit $0$, which is $1$, ends up in bit $1$; qubit $1$ in bit $0$. The string is $c_1c_0=10$.
@@ -252,7 +252,7 @@ In Qiskit you write `qc.x(0)` and then `qc.measure([0, 1], [1, 0])` on a circuit
 **The straight bits.** $c_1c_0=01$. The string lists the **classical bits**, and follows the qubits only if the measurement connects them in order.
 :::
 
-::: esercizio How many attempts [medio]
+::: esercizio Mean number of attempts [medio]
 You want a uniform number from $0$ to $4$ with three qubits, repeating until the outcome is good. How many attempts are needed on average? With what probability are more than three needed?
 >>> soluzione
 **The mean.** An attempt succeeds with probability $\tfrac58$: on average $\tfrac85=1.6$.
@@ -260,7 +260,7 @@ You want a uniform number from $0$ to $4$ with three qubits, repeating until the
 **More than three.** The first three all fail: $\bigl(\tfrac38\bigr)^3\approx5.3\%$.
 :::
 
-::: esercizio Postponing the measurements [avanzato]
+::: esercizio Deferred measurements in teleportation [avanzato]
 In the program that transports a state, replace the two decisions with controlled gates and put all the measurements at the end. Which gates are needed? Which purpose of the protocol is lost?
 >>> soluzione
 **The gates.** In place of the first decision `CNOT(middle, arrival)`, in place of the second `CZ(data, arrival)`.
@@ -272,21 +272,21 @@ In the program that transports a state, replace the two decisions with controlle
 
 ## Did you get it? {#domande}
 
-::: domanda A string from another program
+::: domanda Ambiguity of a published string
 An article reports the outcome `100` for three qubits, without saying which is the first. What do you do?
 ( ) It makes no difference, because the qubits are alike. | The circuit treats them differently.
 ( ) I read from the left, as one reads a text. | It is one of the two habits, and it could be the other.
 (x) I look for a case with a known answer to understand which order they use. | An $X$ on a single qubit is enough to decide it.
 :::
 
-::: domanda Inside or outside the circuit
+::: domanda Construction-time and run-time conditions
 In a Qiskit program the line `if n > 3: qc.h(0)` and the block `with qc.if_test((0, 1)): qc.h(0)` look alike. What distinguishes them?
 ( ) Nothing: they are two ways of writing the same thing. | The first looks at a Python number, the second at a measured bit.
 (x) The first decides during construction, the second at every run. | With the first the circuit has or lacks the gate, once and for all.
 ( ) The second is just slower. | The difference concerns when the decision is made.
 :::
 
-::: domanda An inverse of your own gate
+::: domanda Automatic inverse of an operation
 You have written in Q# an operation `Prepare` of twenty lines, made only of gates, and declared invertible. How do you get the one that undoes it?
 ( ) I measure everything and start again. | A measurement erases the state, and undoing is something else.
 ( ) I rewrite the twenty lines in reverse, with the inverse gates. | It works, and it is work the language does by itself.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'incasso di domani ¦ Tomorrow's takings
+::: problema Somma di un numero casuale di addendi ¦ Sum of a random number of addends
 In un negozio entrano in media quaranta clienti al giorno, qualche volta venticinque e qualche volta cinquantacinque. Ognuno spende in media quindici euro, con grandi differenze. Quanto si incasserà domani, e con quale incertezza?
 @ Forty customers a day enter a shop on average, sometimes twenty-five and sometimes fifty-five. Each spends fifteen euros on average, with large differences. How much will be taken tomorrow, and with what uncertainty?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The cook assumes that one more guest eats like the others. If when it is crowded everyone spends less, the conditional calculation must take this into account.
 
 # esperimento
-::: previsione Dove sta l'incertezza ¦ Where the uncertainty lies
+::: previsione Contributi alla varianza di un incasso ¦ Contributions to the variance of takings
 I clienti sono di Poisson con media $40$; ogni spesa ha media $15$ euro e deviazione $20$. Da dove viene la maggior parte della varianza dell'incasso?
 @ The customers are Poisson with mean $40$; each purchase has mean $15$ euros and standard deviation $20$. Where does most of the variance of the takings come from?
 ( ) Dal numero dei clienti, quasi per intero.
@@ -90,7 +90,7 @@ Per la legge della somma di due variabili indipendenti si percorrono tutti i mod
 @ | distribution of a sum | convolution, with independence |
 | quantità che dipende da un'altra incerta | condizionare, poi mediare |
 @ | quantity that depends on another uncertain one | condition, then average |
-::: approfondimento Il triangolo dei due dadi ¦ The triangle of the two dice
+::: approfondimento Convoluzione ¦ Convolution
 La somma di due dadi ha un profilo a triangolo, da due a dodici con il massimo a sette: è la convoluzione di due rettangoli. Aggiungendo un terzo dado il profilo si arrotonda, con dieci è una campana quasi perfetta. Ogni convoluzione smussa gli angoli, e questa è una prima spiegazione della normale, che le convoluzioni lasciano di forma invariata. La stessa operazione sfoca una fotografia, dove ogni punto viene distribuito sui vicini, e riverbera un suono in una cattedrale. Nelle reti neurali che analizzano le immagini i pesi della convoluzione si imparano dai dati, e il nome del metodo è rimasto quello.
 @ The sum of two dice has a triangular profile, from two to twelve with its peak at seven: it is the convolution of two rectangles. Adding a third die the profile rounds off, with ten it is an almost perfect bell. Every convolution smooths the corners, and this is a first explanation of the normal, whose shape convolutions leave unchanged. The same operation blurs a photograph, where every point is spread over its neighbours, and makes a sound reverberate in a cathedral. In the neural networks that analyse images the weights of the convolution are learned from the data, and the name of the method has stayed the same.
 :::
@@ -104,7 +104,7 @@ La somma di due dadi ha un profilo a triangolo, da due a dodici con il massimo a
 @ **The line.** With centred variables the error is $E((Y-bX)^2)=\sigma_Y^2-2b\operatorname{Cov}(X,Y)+b^2\sigma_X^2$, a parabola in $b$ with its minimum at $b=\tfrac{\operatorname{Cov}(X,Y)}{\sigma_X^2}=\rho\tfrac{\sigma_Y}{\sigma_X}$. Substituting, the minimum equals $\sigma_Y^2-\rho^2\sigma_Y^2$. $\square$
 
 # esempi
-::: esempio Il negozio, per intero ¦ The shop, in full
+::: esempio Media e varianza di una somma casuale ¦ Mean and variance of a random sum
 Clienti di Poisson con media $40$, spesa di media $15$ e deviazione $20$. Quanto è probabile incassare meno di $300$ euro, se l'incasso è circa normale?
 @ Customers Poisson with mean $40$, purchases with mean $15$ and standard deviation $20$. How likely are takings below $300$ euros, if the takings are roughly normal?
 **La media.** $40\cdot 15=600$.
@@ -114,7 +114,7 @@ Clienti di Poisson con media $40$, spesa di media $15$ e deviazione $20$. Quanto
 **La probabilità.** $z=\tfrac{300-600}{158}\approx -1{,}90$, e $\Phi(-1{,}90)\approx 0{,}029$: un giorno su trentacinque.
 @ **The probability.** $z=\tfrac{300-600}{158}\approx -1.90$, and $\Phi(-1.90)\approx 0.029$: one day in thirty-five.
 :::
-::: esempio Una previsione in unità vere ¦ A prediction in true units
+::: esempio Previsione lineare del peso ¦ Linear prediction of weight
 In un gruppo la statura ha media $175$ cm e deviazione $7$; il peso ha media $72$ kg e deviazione $10$; la correlazione è $0{,}5$. Quale peso si prevede per una persona di $189$ cm?
 @ In a group height has mean $175$ cm and standard deviation $7$; weight has mean $72$ kg and standard deviation $10$; the correlation is $0.5$. What weight is predicted for a person of $189$ cm?
 **La pendenza.** $0{,}5\cdot\tfrac{10}7\approx 0{,}714$ kg per centimetro.
@@ -124,7 +124,7 @@ In un gruppo la statura ha media $175$ cm e deviazione $7$; il peso ha media $72
 **Al contrario.** Per una persona di $82$ kg si prevedono $175+0{,}5\cdot 0{,}7\cdot 10=178{,}5$ cm. Le due rette sono diverse, perché rispondono a domande diverse.
 @ **In reverse.** For a person of $82$ kg we predict $175+0.5\cdot 0.7\cdot 10=178.5$ cm. The two lines are different, because they answer different questions.
 :::
-::: esempio La somma di due uniformi ¦ The sum of two uniforms
+::: esempio Densità della somma di due uniformi ¦ Density of the sum of two uniforms
 $X$ e $Y$ sono uniformi fra $0$ e $1$, indipendenti. Trovare la densità di $S=X+Y$ e $P(S\le 0{,}5)$.
 @ $X$ and $Y$ are uniform between $0$ and $1$, independent. Find the density of $S=X+Y$ and $P(S\le 0.5)$.
 **La convoluzione.** Per $s\le 1$, $x$ può andare da $0$ a $s$: $f(s)=s$. Per $s$ fra $1$ e $2$, $x$ va da $s-1$ a $1$: $f(s)=2-s$.
@@ -167,21 +167,21 @@ La media e la deviazione tornano. Sotto i trecento euro la simulazione trova cir
 @ The mean and the standard deviation agree. Below three hundred euros the simulation finds about two days in a hundred, the bell predicted almost three: with such different purchases the distribution is slightly asymmetric, and the tail on the left is shorter.
 
 # errori
-::: errore Trattare il numero dei termini come fisso ¦ Treating the number of terms as fixed
+::: errore Numero di addendi trattato come costante ¦ Number of addends treated as constant
 $\operatorname{Var}(S)=E(N)\sigma^2$ dimentica che anche $N$ varia. Nel negozio darebbe una deviazione di $126$ euro al posto di $158$.
 @ $\operatorname{Var}(S)=E(N)\sigma^2$ forgets that $N$ varies too. In the shop it would give a standard deviation of $126$ euros instead of $158$.
 :::
-::: errore Rovesciare la retta di previsione ¦ Inverting the prediction line
+::: errore Inversione della retta di previsione ¦ Inversion of the prediction line
 Risolvere $\hat y=a+bx$ rispetto a $x$ per prevedere $X$ da $Y$ dà una retta troppo ripida. Si scambiano i ruoli nella formula, e la pendenza diventa $\rho\tfrac{\sigma_X}{\sigma_Y}$.
 @ Solving $\hat y=a+bx$ for $x$ to predict $X$ from $Y$ gives a line that is too steep. We swap the roles in the formula, and the slope becomes $\rho\tfrac{\sigma_X}{\sigma_Y}$.
 :::
-::: errore Sommare le densità per avere la densità della somma ¦ Adding the densities to get the density of the sum
+::: errore Somma delle densità ¦ Sum of the densities
 $f_X+f_Y$ ha area due e descrive un'altra cosa. La densità di $X+Y$ è la convoluzione.
 @ $f_X+f_Y$ has area two and describes something else. The density of $X+Y$ is the convolution.
 :::
 
 # esercizi
-::: esercizio Tre dadi e una moneta ¦ Three dice and a coin [base]
+::: esercizio Media e varianza di un esperimento in due stadi ¦ Mean and variance of a two-stage experiment [base]
 Si lancia una moneta: con testa si lanciano tre dadi, con croce uno solo. Quanto vale in media il punteggio totale?
 @ A coin is tossed: with heads three dice are thrown, with tails only one. What is the mean total score?
 >>> soluzione
@@ -191,7 +191,7 @@ Si lancia una moneta: con testa si lanciano tre dadi, con croce uno solo. Quanto
 **La media.** $\tfrac{10{,}5+3{,}5}2=7$, cioè due dadi in media per $3{,}5$.
 @ **The mean.** $\tfrac{10.5+3.5}2=7$, that is two dice on average times $3.5$.
 :::
-::: esercizio Prevedere con una retta ¦ Predicting with a line [base]
+::: esercizio Retta di previsione ed errore residuo ¦ Prediction line and residual error [base]
 $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0{,}75$. Scrivi la retta di previsione di $Y$ e l'errore tipico. Quanto si prevede per $X=14$?
 @ $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0.75$. Write the prediction line for $Y$ and the typical error. What is predicted for $X=14$?
 >>> soluzione
@@ -201,7 +201,7 @@ $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0{,}75$. Scrivi la retta
 **La previsione.** $62$, con errore $8\sqrt{1-0{,}5625}\approx 5{,}3$.
 @ **The prediction.** $62$, with error $8\sqrt{1-0.5625}\approx 5.3$.
 :::
-::: esercizio Un numero di guasti incerto ¦ An uncertain number of failures [medio]
+::: esercizio Costo mensile di riparazioni casuali ¦ Monthly cost of random repairs [medio]
 In un mese i guasti sono di Poisson con media $5$. Ogni riparazione costa in media $200$ euro con deviazione $100$. Calcola media e deviazione della spesa mensile.
 @ In a month the failures are Poisson with mean $5$. Every repair costs $200$ euros on average with standard deviation $100$. Calculate the mean and standard deviation of the monthly expense.
 >>> soluzione
@@ -214,7 +214,7 @@ In un mese i guasti sono di Poisson con media $5$. Ogni riparazione costa in med
 **La deviazione.** $500$ euro. Qui domina il numero dei guasti: quattro quinti della varianza.
 @ **The standard deviation.** $500$ euros. Here the number of failures dominates: four fifths of the variance.
 :::
-::: esercizio Il topo e le tre porte ¦ The mouse and the three doors [medio]
+::: esercizio Tempo medio di uscita da un labirinto ¦ Mean escape time from a maze [medio]
 Un topo sceglie a caso fra tre porte. La prima porta fuori dopo $2$ minuti; la seconda lo riporta al punto di partenza dopo $3$; la terza dopo $5$. Ogni volta sceglie di nuovo a caso. Quanto impiega in media a uscire?
 @ A mouse chooses at random among three doors. The first leads out after $2$ minutes; the second brings it back to the starting point after $3$; the third after $5$. Each time it chooses again at random. How long does it take on average to get out?
 >>> soluzione
@@ -227,7 +227,7 @@ Un topo sceglie a caso fra tre porte. La prima porta fuori dopo $2$ minuti; la s
 **Il controllo.** In media fa tre scelte, ciascuna lunga in media $\tfrac{10}3$ minuti.
 @ **The check.** On average it makes three choices, each taking $\tfrac{10}3$ minutes on average.
 :::
-::: esercizio Due rette, una correlazione ¦ Two lines, one correlation [avanzato]
+::: esercizio Pendenze delle due rette di regressione ¦ Slopes of the two regression lines [avanzato]
 Per la stessa nuvola la retta che prevede $Y$ da $X$ ha pendenza $b=1{,}2$, e quella che prevede $X$ da $Y$ ha pendenza $b'=0{,}3$. Ricava la correlazione e il rapporto fra le deviazioni standard. Può esistere una nuvola con $b=2$ e $b'=1$?
 @ For the same cloud the line that predicts $Y$ from $X$ has slope $b=1.2$, and the one that predicts $X$ from $Y$ has slope $b'=0.3$. Find the correlation and the ratio between the standard deviations. Can there be a cloud with $b=2$ and $b'=1$?
 >>> soluzione
@@ -242,7 +242,7 @@ Per la stessa nuvola la retta che prevede $Y$ da $X$ ha pendenza $b=1{,}2$, e qu
 :::
 
 # domande
-::: domanda Le due parti della varianza ¦ The two parts of the variance
+::: domanda Scomposizione della varianza ¦ Decomposition of the variance
 $Y$ dipende da $X$. Se conoscessi $X$ con certezza ogni volta, quale parte di $\operatorname{Var}(Y)$ resterebbe?
 @ $Y$ depends on $X$. If you knew $X$ with certainty every time, which part of $\operatorname{Var}(Y)$ would remain?
 ( ) $\operatorname{Var}\big(E(Y\mid X)\big)$. | È la parte che sparisce, perché viene dall'ignoranza di $X$.
@@ -252,7 +252,7 @@ $Y$ dipende da $X$. Se conoscessi $X$ con certezza ogni volta, quale parte di $\
 ( ) Nessuna. | Sarebbe così soltanto se $Y$ fosse una funzione di $X$.
 @ None. | This would be so only if $Y$ were a function of $X$.
 :::
-::: domanda Correlazione zero ¦ Zero correlation
+::: domanda Previsione con correlazione nulla ¦ Prediction with zero correlation
 Se $\rho=0$, la retta di previsione migliore è:
 @ If $\rho=0$, the best prediction line is:
 ( ) Verticale. | La pendenza è $\rho\tfrac{\sigma_Y}{\sigma_X}=0$.
@@ -262,7 +262,7 @@ Se $\rho=0$, la retta di previsione migliore è:
 (x) Orizzontale, all'altezza della media di $Y$. | Senza legame lineare si prevede la media, con errore $\sigma_Y$.
 @ Horizontal, at the height of the mean of $Y$. | Without a linear link we predict the mean, with error $\sigma_Y$.
 :::
-::: domanda Clienti più regolari ¦ More regular customers
+::: domanda Effetto di un numero fisso di clienti ¦ Effect of a fixed number of customers
 Il negozio passa agli appuntamenti: i clienti sono esattamente $40$ ogni giorno, con le stesse spese. La varianza dell'incasso:
 @ The shop moves to appointments: the customers are exactly $40$ every day, with the same purchases. The variance of the takings:
 (x) Scende da $25\,000$ a $16\,000$. | Sparisce il termine $\operatorname{Var}(N)\mu^2$.

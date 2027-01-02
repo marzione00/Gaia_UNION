@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Uguali o diverse? ¦ Equal or different?
+::: problema Confronto fra i due valori di una funzione ¦ Comparison of the two values of a function
 Una scatola chiusa calcola una funzione $f$ che prende un bit e restituisce un bit. Il calcolo dura un'ora. Ti interessa una cosa soltanto: $f(0)$ e $f(1)$ sono uguali oppure diversi? Con una macchina ordinaria servono due ore, perché vanno calcolati entrambi. Si può fare in una?
 @ A closed box computes a function $f$ that takes one bit and returns one bit. The computation lasts an hour. You care about one thing only: are $f(0)$ and $f(1)$ equal or different? With an ordinary machine two hours are needed, because both must be computed. Can it be done in one?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la scatola $U_f$ sta in mezzo al circuito. Il qubit $1$ porta l'ingresso, il qubit $0$ l'uscita. Si scelgono i due valori di $f$ e si avanza un tempo alla volta: i dischetti mostrano le quattro ampiezze, con il loro segno.
 @ In the laboratory the box $U_f$ stands in the middle of the circuit. Qubit $1$ carries the input, qubit $0$ the output. The two values of $f$ are chosen and we advance one time step at a time: the discs show the four amplitudes, with their sign.
-::: previsione Che cosa si legge ¦ What is read
+::: previsione Lettura per la funzione identità ¦ Reading for the identity function
 La scatola calcola $f(x)=x$. Dopo la scatola e l'ultima $H$ si misura il qubit $1$. Che cosa esce?
 @ The box computes $f(x)=x$. After the box and the last $H$ qubit $1$ is measured. What comes out?
 ( ) $0$ o $1$ alla pari, perché l'ingresso era una sovrapposizione.
@@ -86,7 +86,7 @@ Il segno davanti allo stato finale vale $(-1)^{f(0)}$. Sarebbe l'informazione ma
 @ The sign in front of the final state is $(-1)^{f(0)}$. It would be the missing information, and it sits exactly where a measurement cannot see it.
 **Quanto vale il vantaggio.** Una scatola reversibile si costruisce [calcolando e poi disfacendo](unit:porte-a-piu-qubit-3), quindi contiene circa il doppio delle porte del programma ordinario. Una domanda quantistica costa allora quanto due ordinarie, e in questo caso il guadagno pratico è nullo. Il risultato conta per un'altra ragione: dimostra che il numero di domande può scendere sotto un limite che per le macchine ordinarie è invalicabile. Nelle prossime lezioni la distanza cresce fino a diventare enorme.
 @ **What the advantage is worth.** A reversible box is built by [computing and then undoing](unit:porte-a-piu-qubit-3), so it contains about twice the gates of the ordinary program. One quantum question then costs as much as two ordinary ones, and in this case the practical gain is nil. The result matters for another reason: it proves that the number of questions can fall below a limit that ordinary machines cannot cross. In the next lessons the distance grows until it becomes enormous.
-::: approfondimento La versione del 1985 ¦ The 1985 version
+::: approfondimento Formulazione originale di Deutsch ¦ Deutsch's original formulation
 Nell'articolo originale di Deutsch l'uscita partiva da $\ket0$, e il metodo rispondeva soltanto metà delle volte. Quando rispondeva, la risposta era certa; nell'altra metà bisognava ricominciare. La forma con $\ket-$, che riesce sempre, comparve nel 1998 in un lavoro di Cleve, Ekert, Macchiavello e Mosca. In tredici anni la macchina è rimasta la stessa ed è cambiato lo stato di partenza di un qubit.
 @ In Deutsch's original paper the output started from $\ket0$, and the method answered only half of the time. When it answered, the answer was certain; in the other half one had to start again. The form with $\ket-$, which always succeeds, appeared in 1998 in a work by Cleve, Ekert, Macchiavello and Mosca. In thirteen years the machine stayed the same and the starting state of one qubit changed.
 :::
@@ -103,7 +103,7 @@ La frazione è $\ket+$ se le risposte sono uguali e $\ket-$ se sono diverse. L'u
 @ **Why $f(0)$ stays hidden.** The two final states of $f$ and of $1-f$ differ by a sign in front of everything. A [common phase](unit:qubit-2) leaves all probabilities the same, whatever the measurement: no procedure applied afterwards can tell them apart. $\square$
 
 # esempi
-::: esempio La scatola che nega, passo per passo ¦ The box that negates, step by step
+::: esempio Esecuzione con la funzione negazione ¦ Execution with the negation function
 Segui i due qubit per $f(x)=1-x$.
 @ Follow the two qubits for $f(x)=1-x$.
 **La preparazione.** $X$ sull'uscita, poi $H$ su entrambi: $\ket+\ket-$.
@@ -113,7 +113,7 @@ Segui i due qubit per $f(x)=1-x$.
 **L'ultima H.** $-\ket1$. Si legge $1$: le risposte sono diverse.
 @ **The last H.** $-\ket1$. We read $1$: the answers are different.
 :::
-::: esempio Due copie di un archivio ¦ Two copies of an archive
+::: esempio Confronto fra due copie di un archivio ¦ Comparison of two copies of an archive
 Un archivio è conservato in due copie, e un programma calcola un bit di controllo per ciascuna: $f(0)$ per la prima, $f(1)$ per la seconda. Vuoi sapere se i bit coincidono. Che cosa deve saper fare la scatola quantistica?
 @ An archive is kept in two copies, and a program computes a check bit for each: $f(0)$ for the first, $f(1)$ for the second. You want to know whether the bits coincide. What must the quantum box be able to do?
 **La scatola.** Deve leggere la copia indicata dal qubit di ingresso, anche quando questo è in $\ket+$. Entrambi gli archivi devono quindi essere raggiungibili da porte quantistiche.
@@ -123,7 +123,7 @@ Un archivio è conservato in due copie, e un programma calcola un bit di control
 **La lettura.** Contare le domande è onesto quando la scatola costa molto più di tutto il resto. Qui il costo vero sta nel rendere quantistico l'accesso ai dati.
 @ **The reading.** Counting the questions is honest when the box costs far more than everything else. Here the real cost lies in making the access to the data quantum.
 :::
-::: esempio Un qubit che si può riusare ¦ A qubit that can be reused
+::: esempio Riuso del qubit di uscita ¦ Reuse of the output qubit
 Devi confrontare le risposte di due scatole diverse, $f$ e $g$. Quanti qubit di uscita servono?
 @ You must compare the answers of two different boxes, $f$ and $g$. How many output qubits are needed?
 **Dopo la prima scatola.** L'uscita è ancora in $\ket-$, separata dall'ingresso.
@@ -166,21 +166,21 @@ La colonna di $P(1)$ separa le funzioni bilanciate dalle costanti. L'ultima colo
 @ The column of $P(1)$ separates balanced functions from constant ones. The last column, which the simulator can print because it knows the state, tells $f$ from $1-f$: on a real machine it is out of reach.
 
 # errori
-::: errore Credere che la macchina abbia calcolato i due valori ¦ Believing that the machine has computed the two values
+::: errore Calcolo simultaneo dei due valori ¦ Simultaneous computation of the two values
 Se li avesse calcolati, qualcuno potrebbe leggerli. Lo stato dopo la scatola contiene due segni, e dei due si riesce a estrarre soltanto il confronto. Chi legge troppo presto trova un ingresso a caso e basta.
 @ If it had computed them, someone could read them. The state after the box contains two signs, and of the two only the comparison can be extracted. Whoever reads too early finds a random input and nothing else.
 :::
-::: errore Dimenticare la X sull'uscita ¦ Forgetting the X on the output
+::: errore Preparazione omessa del qubit di uscita ¦ Omitted preparation of the output qubit
 Senza $X$ l'uscita va in $\ket+$, che la scatola lascia sempre identico: nessun segno, e si legge $0$ per tutte e quattro le funzioni. Il programma funziona, e risponde «uguali» a qualunque domanda.
 @ Without $X$ the output goes to $\ket+$, which the box always leaves identical: no sign, and we read $0$ for all four functions. The program runs, and answers “equal” to any question.
 :::
-::: errore Misurare l'uscita invece dell'ingresso ¦ Measuring the output instead of the input
+::: errore Misura del qubit di uscita ¦ Measurement of the output qubit
 L'uscita finisce in $\ket-$ in tutti i casi, e letta dà $0$ o $1$ a caso. La risposta è comparsa sul filo che, nella descrizione ordinaria, la scatola lascia com'è.
 @ The output ends in $\ket-$ in all cases, and when read it gives $0$ or $1$ at random. The answer has appeared on the wire that, in the ordinary description, the box leaves as it is.
 :::
 
 # esercizi
-::: esercizio La costante uno ¦ The constant one [base]
+::: esercizio Evoluzione per la funzione costante ¦ Evolution for the constant function [base]
 Scrivi lo stato dei due qubit dopo ogni tempo per $f=1$. Che cosa si legge, e quale segno resta davanti?
 @ Write the state of the two qubits after each time step for $f=1$. What is read, and which sign is left in front?
 >>> soluzione
@@ -193,7 +193,7 @@ Scrivi lo stato dei due qubit dopo ogni tempo per $f=1$. Che cosa si legge, e qu
 **Alla fine.** $-\ket0\ket-$: si legge $0$, con un segno meno davanti a tutto che nessuno vedrà.
 @ **At the end.** $-\ket0\ket-$: we read $0$, with a minus sign in front of everything that nobody will see.
 :::
-::: esercizio Costruire le scatole ¦ Building the boxes [base]
+::: esercizio Circuiti delle quattro funzioni ¦ Circuits of the four functions [base]
 Scrivi per ciascuna delle quattro funzioni un circuito di sole $X$ e CNOT che realizza $U_f$, con l'ingresso sul qubit $1$. Quante porte servono al più?
 @ For each of the four functions write a circuit of $X$ and CNOT only that realises $U_f$, with the input on qubit $1$. How many gates are needed at most?
 >>> soluzione
@@ -206,7 +206,7 @@ Scrivi per ciascuna delle quattro funzioni un circuito di sole $X$ e CNOT che re
 **Al più.** Due porte. Chi vede il circuito conosce già la risposta: il problema ha senso quando la scatola è chiusa, o quando capirla costa più che eseguirla.
 @ **At most.** Two gates. Whoever sees the circuit already knows the answer: the problem makes sense when the box is closed, or when understanding it costs more than running it.
 :::
-::: esercizio Con l'uscita a zero ¦ With the output at zero [medio]
+::: esercizio Uscita preparata in $\ket0$ ¦ Output prepared in $\ket0$ [medio]
 Prepara l'uscita in $\ket0$ e l'ingresso in $\ket+$, usa la scatola una volta, applica $H$ all'ingresso e misuralo. Con quale probabilità si legge $1$ per una funzione costante? E per una bilanciata? Quando la lettura è una prova certa?
 @ Prepare the output in $\ket0$ and the input in $\ket+$, use the box once, apply $H$ to the input and measure it. With what probability do we read $1$ for a constant function? And for a balanced one? When is the reading a certain proof?
 >>> soluzione
@@ -219,7 +219,7 @@ Prepara l'uscita in $\ket0$ e l'ingresso in $\ket+$, usa la scatola una volta, a
 **La prova.** Un $1$ dimostra che le risposte sono diverse. Uno $0$ lascia il dubbio, e si ricomincia. Con $\ket-$ in uscita il dubbio scompare.
 @ **The proof.** A $1$ proves that the answers are different. A $0$ leaves the doubt, and one starts again. With $\ket-$ at the output the doubt disappears.
 :::
-::: esercizio Una scatola capricciosa ¦ A fickle box [medio]
+::: esercizio Oracolo con errori casuali ¦ Oracle with random errors [medio]
 Una scatola calcola $f(x)=x$, e ogni volta con probabilità $q$ dimentica di agire e lascia tutto com'è. Con quale probabilità l'algoritmo dà la risposta corretta? Con $q=0{,}2$, la maggioranza su tre esecuzioni sbaglia meno dell'$11\%$ delle volte?
 @ A box computes $f(x)=x$, and each time with probability $q$ it forgets to act and leaves everything as it is. With what probability does the algorithm give the correct answer? With $q=0.2$, does the majority out of three runs err less than $11\%$ of the time?
 >>> soluzione
@@ -232,7 +232,7 @@ Una scatola calcola $f(x)=x$, e ogni volta con probabilità $q$ dimentica di agi
 **La risposta.** Tre ripetizioni bastano: il $10{,}4\%$ sta sotto l'$11\%$.
 @ **The answer.** Three repetitions are enough: $10.4\%$ is below $11\%$.
 :::
-::: esercizio Quattro valori, due domande ¦ Four values, two questions [avanzato]
+::: esercizio Parità di quattro valori ¦ Parity of four values [avanzato]
 $f$ prende due bit e restituisce un bit. Vuoi sapere se la somma $f(00)+f(01)+f(10)+f(11)$ è pari o dispari. Trova un metodo che usa la scatola due volte, e spiega quante domande servono a una macchina ordinaria.
 @ $f$ takes two bits and returns one bit. You want to know whether the sum $f(00)+f(01)+f(10)+f(11)$ is even or odd. Find a method that uses the box twice, and explain how many questions an ordinary machine needs.
 >>> soluzione
@@ -247,7 +247,7 @@ $f$ prende due bit e restituisce un bit. Vuoi sapere se la somma $f(00)+f(01)+f(
 :::
 
 # domande
-::: domanda Che cosa si è imparato ¦ What has been learned
+::: domanda Informazione ottenuta dalla lettura ¦ Information obtained from the reading
 Hai eseguito l'algoritmo e hai letto $0$. Quale affermazione è giustificata?
 @ You have run the algorithm and read $0$. Which statement is justified?
 ( ) $f(0)=f(1)=0$, perché si è letto $0$. | Il numero letto è il confronto, $f(0)\oplus f(1)$.
@@ -257,7 +257,7 @@ Hai eseguito l'algoritmo e hai letto $0$. Quale affermazione è giustificata?
 (x) $f(0)$ e $f(1)$ sono uguali, e il loro valore resta ignoto. | $f=0$ e $f=1$ danno la stessa lettura.
 @ $f(0)$ and $f(1)$ are equal, and their value stays unknown. | $f=0$ and $f=1$ give the same reading.
 :::
-::: domanda A che serve l'ultima H ¦ What the last H is for
+::: domanda Funzione dell'ultima porta di Hadamard ¦ Function of the last Hadamard gate
 Togli l'ultima $H$ e misuri l'ingresso. Che cosa succede?
 @ You remove the last $H$ and measure the input. What happens?
 ( ) Si legge il valore di $f$ in un ingresso a caso. | I valori sono finiti nei segni, e l'uscita è sempre $\ket-$.
@@ -267,7 +267,7 @@ Togli l'ultima $H$ e misuri l'ingresso. Che cosa succede?
 ( ) Si legge ancora la risposta giusta. | I segni sono presenti, e le probabilità sono tutte uguali.
 @ We still read the right answer. | The signs are present, and the probabilities are all equal.
 :::
-::: domanda Il conto delle domande ¦ Counting the questions
+::: domanda Criterio del numero di interrogazioni ¦ Criterion of the number of queries
 Perché si contano le domande alla scatola invece delle porte?
 @ Why do we count the questions to the box instead of the gates?
 ( ) Perché le porte $H$ sono gratuite. | Costano anche loro, e si contano a parte.

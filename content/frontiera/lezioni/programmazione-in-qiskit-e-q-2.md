@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due colleghi, due risposte
+::: problema Convenzioni opposte sull'ordine dei qubit
 Due colleghi scrivono lo stesso circuito su tre qubit: una $X$ sul qubit $0$, e poi si misura tutto. Uno usa Qiskit e legge `001`. L'altra usa Q# e legge `[One, Zero, Zero]`. Uno dei due ha sbagliato?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio un circuito è scritto in tre linguaggi. La porta scelta si accende nel disegno e nella riga che la produce.
 
-::: previsione Prima chi comanda?
+::: previsione Ordine degli argomenti di un CNOT
 Per un CNOT comandato dal qubit $1$ sul qubit $0$, quale linguaggio scrive per primo il bersaglio?
 ( ) Qiskit.
 ( ) Q#.
@@ -90,7 +90,7 @@ Misurare un qubit e poi applicare $U$ a un altro se l'esito è $1$ dà le stesse
 
 La legge lascia scegliere. Con il controllo quantistico si risparmia l'attesa della misura; con la decisione classica si risparmia una porta doppia, e i due qubit possono stare a chilometri di distanza.
 
-::: approfondimento Restituire i qubit puliti
+::: approfondimento Rilascio dei qubit ausiliari
 In Q# i qubit presi con `use` durano fino alla fine del blocco, e vanno restituiti a $\ket0$: altrimenti il programma si ferma con un errore. È la regola del [calcolare e disfare](unit:porte-a-piu-qubit-3) trasformata in un controllo del linguaggio. La costruzione `within { … } apply { … }` scrive da sola la parte che disfa.
 :::
 
@@ -106,7 +106,7 @@ In Q# i qubit presi con `use` durano fino alla fine del blocco, e vanno restitui
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere un conteggio
+::: esempio Interpretazione di una stringa di conteggio
 Un circuito su quattro qubit, eseguito mille volte in Qiskit, dà `{'0110': 740, '1001': 260}`. Con quale frequenza il qubit $1$ vale $1$? E il qubit $3$?
 
 **Le posizioni.** In $0110$ si legge $q_3q_2q_1q_0$: $q_3=0$, $q_2=1$, $q_1=1$, $q_0=0$.
@@ -118,7 +118,7 @@ Un circuito su quattro qubit, eseguito mille volte in Qiskit, dà `{'0110': 740,
 **La lettura.** Chi leggesse da sinistra risponderebbe $74\%$ e $26\%$ per i qubit $1$ e $0$, e per caso il primo numero sarebbe giusto. Un collaudo con una stringa asimmetrica, come $0001$, toglie ogni dubbio.
 :::
 
-::: esempio Aspettare o controllare
+::: esempio Controllo classico e controllo quantistico
 Una correzione dipende da una misura. Misurare e decidere dura $1{,}5$ microsecondi, e intanto l'altro qubit perde lo stato con un tempo caratteristico di $100$ microsecondi. Una porta controllata sbaglia con probabilità $0{,}5\%$. Che cosa conviene?
 
 **L'attesa.** $1-e^{-1{,}5/100}\approx1{,}5\%$.
@@ -128,7 +128,7 @@ Una correzione dipende da una misura. Misurare e decidere dura $1{,}5$ microseco
 **La lettura.** Con questi numeri conviene il controllo quantistico, se i due qubit sono vicini. Se per avvicinarli servono due scambi, cioè sei porte doppie, il conto si rovescia.
 :::
 
-::: esempio Un dado con tre monete
+::: esempio Generazione di un numero uniforme
 Tre qubit con una $H$ ciascuno danno un numero da $0$ a $7$. Vuoi un numero da $1$ a $6$, tutti con la stessa probabilità.
 
 **L'idea.** Se esce $0$ o $7$ si ricomincia. In Q# è un ciclo `repeat { … } until (1 <= x and x <= 6);`.
@@ -212,21 +212,21 @@ Il testo in OpenQASM spiega anche che cosa sia la porta `cs`, con due CNOT e tre
 
 ## Gli errori tipici {#errori}
 
-::: errore Rovesciare i qubit invece delle cifre
+::: errore Inversione dei qubit al posto della lettura
 Se una stringa sembra al contrario, si corregge la lettura. Chi aggiunge scambi al circuito per «raddrizzarla» paga tre CNOT per coppia, e introduce errori veri.
 :::
 
-::: errore Assegnare un qubit a un'altra variabile
+::: errore Assegnazione scambiata per copia
 `let copia = q[0];` crea un secondo nome per lo stesso qubit. Lo stato resta uno solo, e una porta applicata a `copia` si vede da `q[0]`. Uno stato sconosciuto non si duplica in nessun linguaggio.
 :::
 
-::: errore Copiare un programma vecchio di tre anni
+::: errore Uso di istruzioni obsolete
 Questi linguaggi cambiano in fretta: comandi molto diffusi nelle guide, come `execute` in Qiskit, sono stati tolti. I programmi di questa pagina sono stati eseguiti con Qiskit $2.6$ e con il pacchetto `qdk` $1.35$. Con altre versioni si guarda prima la documentazione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre scritture [base]
+::: esercizio Stato e stringhe in due convenzioni [base]
 Su quattro qubit si applica $X$ ai qubit $0$ e $2$. Che stringa dà Qiskit? Che elenco dà Q#? Quale numero rappresentano?
 >>> soluzione
 **Qiskit.** $q_3q_2q_1q_0=0101$.
@@ -236,7 +236,7 @@ Su quattro qubit si applica $X$ ai qubit $0$ e $2$. Che stringa dà Qiskit? Che 
 **Il numero.** $1+4=5$, in entrambi i casi.
 :::
 
-::: esercizio Da Q# a Qiskit [base]
+::: esercizio Traduzione da Q# a Qiskit [base]
 Traduci: `H(q[0]); Controlled S([q[0]], q[1]); Adjoint T(q[1]); CNOT(q[1], q[0]);`
 >>> soluzione
 **Le righe.** `qc.h(0)`, `qc.cs(0, 1)`, `qc.tdg(1)`, `qc.cx(1, 0)`.
@@ -244,7 +244,7 @@ Traduci: `H(q[0]); Controlled S([q[0]], q[1]); Adjoint T(q[1]); CNOT(q[1], q[0])
 **L'osservazione.** In `Controlled S` i controlli stanno fra parentesi quadre: sono un elenco, e possono essere più di uno.
 :::
 
-::: esercizio Bit incrociati [medio]
+::: esercizio Corrispondenza incrociata fra qubit e bit [medio]
 In Qiskit scrivi `qc.x(0)` e poi `qc.measure([0, 1], [1, 0])` su un circuito con due qubit e due bit. Quale stringa leggi? E con `qc.measure([0, 1], [0, 1])`?
 >>> soluzione
 **I bit incrociati.** Il qubit $0$, che vale $1$, finisce nel bit $1$; il qubit $1$ nel bit $0$. La stringa è $c_1c_0=10$.
@@ -252,7 +252,7 @@ In Qiskit scrivi `qc.x(0)` e poi `qc.measure([0, 1], [1, 0])` su un circuito con
 **I bit diritti.** $c_1c_0=01$. La stringa elenca i **bit classici**, e segue i qubit solo se la misura li collega in ordine.
 :::
 
-::: esercizio Quanti tentativi [medio]
+::: esercizio Numero medio di tentativi [medio]
 Vuoi un numero uniforme da $0$ a $4$ con tre qubit, ripetendo finché l'esito è buono. Quanti tentativi servono in media? Con quale probabilità ne servono più di tre?
 >>> soluzione
 **La media.** Un tentativo riesce con probabilità $\tfrac58$: in media $\tfrac85=1{,}6$.
@@ -260,7 +260,7 @@ Vuoi un numero uniforme da $0$ a $4$ con tre qubit, ripetendo finché l'esito è
 **Più di tre.** I primi tre falliscono tutti: $\bigl(\tfrac38\bigr)^3\approx5{,}3\%$.
 :::
 
-::: esercizio Rimandare le misure [avanzato]
+::: esercizio Misure differite nel teletrasporto [avanzato]
 Nel programma che trasporta uno stato, sostituisci le due decisioni con porte controllate e metti tutte le misure alla fine. Quali porte servono? Quale scopo del protocollo va perduto?
 >>> soluzione
 **Le porte.** Al posto della prima decisione `CNOT(mezzo, arrivo)`, al posto della seconda `CZ(dato, arrivo)`.
@@ -272,21 +272,21 @@ Nel programma che trasporta uno stato, sostituisci le due decisioni con porte co
 
 ## Hai capito? {#domande}
 
-::: domanda Una stringa da un altro programma
+::: domanda Ambiguità di una stringa pubblicata
 Un articolo riporta l'esito `100` per tre qubit, senza dire quale sia il primo. Che cosa fai?
 ( ) È indifferente, perché i qubit sono uguali. | Il circuito li tratta in modo diverso.
 ( ) Leggo da sinistra, come si legge un testo. | È una delle due abitudini, e potrebbe essere l'altra.
 (x) Cerco un caso con risposta nota per capire quale ordine usano. | Una $X$ su un solo qubit basta a deciderlo.
 :::
 
-::: domanda Dentro o fuori dal circuito
+::: domanda Condizioni di costruzione e di esecuzione
 In un programma Qiskit la riga `if n > 3: qc.h(0)` e il blocco `with qc.if_test((0, 1)): qc.h(0)` sembrano simili. Che cosa li distingue?
 ( ) Nulla: sono due modi di scrivere la stessa cosa. | La prima guarda un numero di Python, il secondo un bit misurato.
 (x) La prima decide mentre si costruisce, il secondo a ogni esecuzione. | Con la prima il circuito ha o non ha la porta, una volta per tutte.
 ( ) Il secondo è solo più lento. | La differenza riguarda quando si decide.
 :::
 
-::: domanda Una porta inversa della tua
+::: domanda Inversa automatica di un'operazione
 Hai scritto in Q# un'operazione `Prepara` di venti righe, fatta soltanto di porte, e dichiarata invertibile. Come ottieni quella che disfa?
 ( ) Misuro tutto e ricomincio. | Una misura cancella lo stato, e disfare è un'altra cosa.
 ( ) Riscrivo le venti righe al contrario, con le porte inverse. | Funziona, ed è lavoro che il linguaggio fa da solo.

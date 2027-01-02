@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A banknote that nobody can forge
+::: problema Wiesner's quantum banknote
 Around $1970$ a student, Stephen Wiesner, imagined a banknote with twenty photons trapped inside. The bank chooses the polarization of each at random among four, and writes the list next to the serial number. Whoever checks it at the bank, knowing the list, verifies every photon. The forger has the banknote in hand and all the time in the world. Why can they not make two?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The copier of the laboratory is a controlled gate: the qubit to be copied is the control, a qubit in $\ket0$ is the blank sheet.
 
-::: previsione Copying the exact half
+::: previsione Copy of a superposition
 On $\ket0$ and $\ket1$ it is perfect. It is given $\ket+=\tfrac{\ket0+\ket1}{\sqrt2}$. With what probability does the result pass the test “are you two copies of $\ket+$”?
 ( ) $100\%$
 ( ) $25\%$
@@ -88,7 +88,7 @@ The prohibition concerns **unknown** states. It pays to separate three situation
 
 The first type of question is cheap, the second expensive. A good quantum algorithm is built so that the answer comes out whole, with high probability, in a few trials; reading the amplitudes one by one would cost as much as having no quantum computer.
 
-::: approfondimento The best possible copy
+::: approfondimento Optimal approximate cloning
 If the perfect copy is forbidden, how close can one get? Vladimír Bužek and Mark Hillery found in $1996$ a machine that treats all states in the same way: each of the two copies passes the test with probability $\tfrac56$, and it was later proved that nothing better is possible. It is enough to interest a spy, and too little to go unnoticed.
 :::
 
@@ -106,7 +106,7 @@ The number $z=\braket\psi\varphi$ satisfies $z=z^2$, so it is $0$ or $1$. The ar
 
 ## Worked examples {#esempi}
 
-::: esempio The forger at work
+::: esempio Success probability of a forgery
 Each photon of the banknote is in one of the four states $\ket0,\ket1,\ket+,\ket-$. The forger measures it in the basis $\ket0,\ket1$, and puts into **two** banknotes two photons in the state that came out. With what probability do both pass the check on that photon? And on twenty?
 
 **If the basis was the right one** the two copies are perfect: $1$.
@@ -118,7 +118,7 @@ Each photon of the banknote is in one of the four states $\ket0,\ket1,\ket+,\ket
 **The reading.** With the best strategy one reaches $\tfrac34$ per photon, and a few dozen more photons are enough to be safe again.
 :::
 
-::: esempio An algorithm that succeeds one time in four
+::: esempio Repetition of a verifiable algorithm
 A circuit gives the right answer, which can be checked, with probability $0.25$. How many runs are needed for the probability of never having seen it to fall below one in a thousand?
 
 **The sum.** $0.75^n<0.001$ gives $n>\tfrac{\ln0.001}{\ln0.75}\approx 24.01$: $25$ runs.
@@ -126,7 +126,7 @@ A circuit gives the right answer, which can be checked, with probability $0.25$.
 **The reading.** Going from one in a thousand to one in a million costs another $24$ runs. The risk falls exponentially, the work grows linearly.
 :::
 
-::: esempio Seeing a small difference
+::: esempio Number of trials for a small deviation
 A circuit should give $1$ in $50\%$ of cases, and is suspected of giving $51\%$. How many runs are needed for the difference to be three typical errors? And to tell $50\%$ from $50.1\%$?
 
 **The first.** We need $\varepsilon=\tfrac{0.01}3$, so $n=\tfrac{0.25}{\varepsilon^2}=\tfrac{0.25\cdot9}{0.0001}=22\,500$.
@@ -169,21 +169,21 @@ With ten photons the forger succeeds one time in a hundred. The bank can make fr
 
 ## Common mistakes {#errori}
 
-::: errore “Then one cannot even repeat an experiment”
+::: errore Repeatability of experiments denied by the theorem
 Repeating means following the recipe again. The prohibition concerns whoever receives a state and does not know its recipe.
 :::
 
-::: errore Using a controlled gate as a copy
+::: errore Controlled gate used as a copier
 $C_{10}$ copies the **configurations**, and this is why it misleads. On a superposition it produces entanglement: the first qubit, alone, behaves from then on like a coin, and an interference planned for later disappears.
 :::
 
-::: errore Adding trials to correct a systematic error
+::: errore Systematic error and number of trials
 Repeating reduces the random error. If the gate always turns by $91°$ instead of $90°$, a million trials give the wrong value with great precision.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Seeing a rare outcome [base]
+::: esercizio Observation of a rare outcome [base]
 An outcome has probability $0.02$. How many trials are needed to see it at least once with probability $95\%$?
 >>> soluzione
 **The condition.** $0.98^n<0.05$.
@@ -191,7 +191,7 @@ An outcome has probability $0.02$. How many trials are needed to see it at least
 **The sum.** $n>\tfrac{\ln0.05}{\ln0.98}\approx 148.3$: $149$ trials. Rule of thumb: about $\tfrac3p$.
 :::
 
-::: esercizio The copier on another state [base]
+::: esercizio Action of the controlled gate on a superposition [base]
 Apply the controlled gate to $\bigl(0.6\ket0+0.8\ket1\bigr)\ket0$. Write the result and the state of two true copies, and compute the probability that the first passes the test.
 >>> soluzione
 **Obtained.** $0.6\ket{00}+0.8\ket{11}$.
@@ -201,7 +201,7 @@ Apply the controlled gate to $\bigl(0.6\ket0+0.8\ket1\bigr)\ket0$. Write the res
 **The test.** $(0.6\cdot0.36+0.8\cdot0.64)^2=0.728^2\approx 0.53$.
 :::
 
-::: esercizio A quotation for the laboratory [medio]
+::: esercizio Cost of single-qubit tomography [medio]
 To reconstruct the state of a qubit three axes are measured, and a typical error of $0.01$ on each probability is wanted. How many preparations are needed, in the worst case? Each preparation takes $200$ microseconds: how long is needed? And for an error of $0.001$?
 >>> soluzione
 **The preparations.** $3\cdot\tfrac1{4\cdot0.01^2}=3\cdot2500=7500$.
@@ -211,7 +211,7 @@ To reconstruct the state of a qubit three axes are measured, and a typical error
 **Ten times more precise** costs a hundred times more: two and a half minutes.
 :::
 
-::: esercizio Voting by majority [medio]
+::: esercizio Amplification by majority vote [medio]
 A yes-or-no answer is right with probability $\tfrac23$, and cannot be verified. With three runs and a majority vote, how often does one guess right? With five? Why would $\tfrac12$ be a disaster?
 >>> soluzione
 **With three.** $\left(\tfrac23\right)^3+3\left(\tfrac23\right)^2\tfrac13=\tfrac8{27}+\tfrac{12}{27}=\tfrac{20}{27}\approx 74\%$.
@@ -221,7 +221,7 @@ A yes-or-no answer is right with probability $\tfrac23$, and cannot be verified.
 **With $\tfrac12$** the vote stays a coin for any number of trials. An advantage is needed, even a small one, provided it is fixed.
 :::
 
-::: esercizio Erasing is just as forbidden [avanzato]
+::: esercizio No-deleting theorem [avanzato]
 You have two copies of the same unknown state and would like a gate that resets one: $\ket\psi\ket\psi\to\ket\psi\ket0$. Show that this is impossible for all states. How does this fit with the fact that a qubit can always be brought back to $\ket0$ by measuring it?
 >>> soluzione
 **The impossibility.** It would be the inverse of cloning. With inner products: $z^2=z$ for every pair of states, that is $z=0$ or $z=1$.
@@ -231,21 +231,21 @@ You have two copies of the same unknown state and would like a gate that resets 
 
 ## Did you get it? {#domande}
 
-::: domanda A backup copy
+::: domanda Saving the state of a computation
 A programmer wants to save the state of a quantum computation halfway, to be able to restart from there in case of failure. What can be done?
 ( ) Copy it with controlled gates onto other qubits. | It would produce entanglement, and spoil the interference that follows.
 ( ) Measure it and write down the result. | A single configuration would be left.
 (x) Redo the computation from the start, or protect it with an error-correcting code. | Codes spread the state over several qubits without making copies.
 :::
 
-::: domanda What can be copied
+::: domanda Sets of cloneable states
 A machine copies $\ket+$ and $\ket-$ perfectly. What will it do to $\ket0$?
 (x) It produces an entangled pair. | $\ket0$ is a combination of $\ket+$ and $\ket-$, and linearity decides the rest.
 ( ) It gets stuck. | A gate always gives a result.
 ( ) It copies it, because $\ket0$ is simpler. | For this machine $\ket0$ is a superposition.
 :::
 
-::: domanda Double precision
+::: domanda Trials needed for twice the precision
 To estimate a probability you used $10\,000$ trials. How many are needed to halve the error?
 (x) $40\,000$ | The error falls as one over the square root of $n$.
 ( ) $100\,000\,000$ | It would reduce the error a hundred times.

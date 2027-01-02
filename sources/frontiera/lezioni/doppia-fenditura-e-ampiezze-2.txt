@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La macchia nera della bolla ¦ The black patch of the bubble
+::: problema Interferenza nelle lamine sottili ¦ Interference in thin films
 Una bolla di sapone diventa sottile in cima, e un attimo prima di scoppiare lì compare una macchia nera. L'acqua saponata c'è ancora: la bolla è intera. Eppure in quel punto non riflette più nulla. Ognuna delle due facce della pellicola, da sola, riflette il $2\%$ della luce. Come fanno due specchi deboli, messi insieme, a diventare nessuno specchio?
 @ A soap bubble grows thin at the top, and a moment before bursting a black patch appears there. The soapy water is still there: the bubble is whole. And yet at that point it no longer reflects anything. Each of the two faces of the film, alone, reflects $2\%$ of the light. How can two weak mirrors, put together, become no mirror at all?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Ogni strada ha una freccia della stessa lunghezza, e ognuna è girata di un angolo $\varphi$ rispetto alla precedente. Le lunghezze sono scelte in modo che, con le frecce tutte allineate, la probabilità sia $1$.
 @ Each path has an arrow of the same length, and each is turned by an angle $\varphi$ with respect to the previous one. The lengths are chosen so that, with all the arrows aligned, the probability is $1$.
-::: previsione Tre strade a un terzo di giro ¦ Three paths a third of a turn apart
+::: previsione Tre ampiezze sfasate di 120 gradi ¦ Three amplitudes 120 degrees apart
 Le strade sono tre, e la fase fra una e la seguente è $120°$. Da sola, ogni strada darebbe $\tfrac19$. Quanto danno insieme?
 @ There are three paths, and the phase between one and the next is $120°$. Alone, each path would give $\tfrac19$. What do they give together?
 = ( ) $\tfrac13$
@@ -88,7 +88,7 @@ La fase di una strada lunga $\ell$ è $\varphi=2\pi\tfrac\ell\lambda$: un giro p
 = | $N=8$ | $1$ | $0$ | $0$ | $45°$ |
 **Fasi in disordine.** Se le fasi cambiano a caso da una prova all'altra, le frecce formano una passeggiata senza meta. In media il quadrato della distanza è la somma dei quadrati dei passi, cioè la somma delle probabilità. Le regole della probabilità ordinaria tornano da sole, ogni volta che le fasi vengono rimescolate. Questo è il mondo di ogni giorno.
 @ **Phases in disorder.** If the phases change at random from one run to the next, the arrows form an aimless walk. On average the square of the distance is the sum of the squares of the steps, that is the sum of the probabilities. The rules of ordinary probability come back by themselves, whenever the phases are shuffled. This is the everyday world.
-::: approfondimento Quale strada è la più breve? ¦ Which path is the shortest?
+::: approfondimento Principio del tempo minimo ¦ Principle of least time
 Fra una lampada e l'occhio la luce ha infinite strade, comprese quelle che fanno giri assurdi. Attorno alla strada più rapida, però, quelle vicine hanno quasi la stessa durata, e quindi quasi la stessa fase: le frecce si allineano. Lontano da lì strade vicine hanno fasi molto diverse, e le frecce girano in tondo. Resta il contributo della strada più rapida e delle sue vicine. Che la luce «scelga» il percorso più veloce, come diceva Fermat, è il risultato di questa somma.
 @ Between a lamp and the eye light has infinitely many paths, including those that make absurd detours. Around the fastest path, however, the nearby ones take almost the same time, and so have almost the same phase: the arrows line up. Far from there nearby paths have very different phases, and the arrows go round in circles. What remains is the contribution of the fastest path and its neighbours. That light “chooses” the quickest route, as Fermat said, is the result of this sum.
 :::
@@ -105,7 +105,7 @@ Se le fasi sono indipendenti e uniformi sul cerchio, ogni coseno ha media zero. 
 @ **The soap film.** The reflection at the front face goes from air to water and adds half a turn; the one at the back face goes from water to air and adds nothing. The second path crosses the thickness $e$ twice, where the wavelength is $\tfrac\lambda n$, and accumulates $\delta=\tfrac{4\pi ne}\lambda$. With two arrows of length $r$ and the minus sign of the first, $P=r^2|e^{i\delta}-1|^2=4r^2\sin^2\tfrac\delta2$. As $e$ tends to zero so does $P$. $\square$
 
 # esempi
-::: esempio La bolla, con i numeri ¦ The bubble, with numbers
+::: esempio Riflessione di una lamina d'acqua saponata ¦ Reflection from a soap film
 Ogni faccia riflette il $2\%$, e l'acqua ha indice $n=1{,}33$. Quanta luce verde, $\lambda=550$ nanometri, può tornare indietro al massimo? Per quale spessore? E per quale ne torna zero?
 @ Each face reflects $2\%$, and water has index $n=1.33$. How much green light, $\lambda=550$ nanometres, can come back at most? For what thickness? And for what thickness does none come back?
 **Il massimo.** Le due frecce sono lunghe $r=\sqrt{0{,}02}\approx0{,}141$. Allineate danno $(2r)^2=4\cdot0{,}02=0{,}08$: l'$8\%$, il doppio della somma.
@@ -115,7 +115,7 @@ Ogni faccia riflette il $2\%$, e l'acqua ha indice $n=1{,}33$. Quanta luce verde
 **Gli zeri.** Per $e=\tfrac\lambda{2n}\approx207$ nanometri, e per $e$ vicino a zero. Nel secondo caso si spengono tutti i colori insieme: è la macchia nera.
 @ **The zeros.** For $e=\tfrac\lambda{2n}\approx207$ nanometres, and for $e$ close to zero. In the second case all the colours go dark together: it is the black patch.
 :::
-::: esempio Due tappe, due finali ¦ Two stages, two endings
+::: esempio Ampiezze lungo percorsi con una tappa intermedia ¦ Amplitudes along paths with an intermediate stop
 Da una sorgente si raggiungono due stazioni con ampiezze $0{,}6$ e $0{,}8$. Dalla prima si va al finale $X$ con ampiezza $0{,}8$ e al finale $Y$ con $0{,}6$; dalla seconda a $X$ con $-0{,}6$ e a $Y$ con $0{,}8$. Quanto sono probabili i due finali? E se una spia annota la stazione?
 @ From a source two stations are reached with amplitudes $0.6$ and $0.8$. From the first one goes to ending $X$ with amplitude $0.8$ and to ending $Y$ with $0.6$; from the second to $X$ with $-0.6$ and to $Y$ with $0.8$. How probable are the two endings? And if a spy notes the station?
 **Senza spia.** Per $X$: $0{,}6\cdot0{,}8-0{,}8\cdot0{,}6=0$. Per $Y$: $0{,}6\cdot0{,}6+0{,}8\cdot0{,}8=1$. Si arriva sempre in $Y$.
@@ -125,7 +125,7 @@ Da una sorgente si raggiungono due stazioni con ampiezze $0{,}6$ e $0{,}8$. Dall
 **La lettura.** Nel primo caso si sono moltiplicate due matrici, nel secondo si sono moltiplicate le tabelle dei quadrati. Danno risultati diversi perché il quadrato di una somma è diverso dalla somma dei quadrati.
 @ **The reading.** In the first case two matrices were multiplied, in the second the tables of the squares. They give different results because the square of a sum differs from the sum of the squares.
 :::
-::: esempio I colori di un disco ¦ The colours of a disc
+::: esempio Diffrazione da un compact disc ¦ Diffraction from a compact disc
 Le piste di un compact disc distano $1{,}6$ micrometri. A quale angolo dalla perpendicolare si rinforzano tutte, per la luce rossa di $650$ nanometri e per quella blu di $450$?
 @ The tracks of a compact disc are $1.6$ micrometres apart. At what angle from the perpendicular do they all reinforce each other, for red light of $650$ nanometres and for blue light of $450$?
 **La condizione.** Piste vicine hanno strade che differiscono di $g\sin\vartheta$, con $g=1{,}6\ \mu\text{m}$. Le frecce si allineano quando la differenza vale $\lambda$.
@@ -163,21 +163,21 @@ A $5$ nanometri la pellicola è nera per tutti i colori. A $100$ li riflette qua
 @ At $5$ nanometres the film is black for every colour. At $100$ it reflects almost all of them, and looks white. At $170$ blue is missing and red comes back, at $200$ green is missing, at $245$ red is missing: the tints of a bubble are white light from which one colour has been taken away.
 
 # errori
-::: errore Elevare al quadrato troppo presto ¦ Squaring too soon
+::: errore Quadrato calcolato prima della somma ¦ Squaring before summing
 Calcolare la probabilità di ogni strada e poi sommare è la terza regola, che vale per finali distinguibili. Prima di fare il conto conviene chiedersi: potrei sapere, guardando ovunque, quale strada è stata percorsa? Se la risposta è no, si sommano le ampiezze.
 @ Calculating the probability of each path and then adding is the third rule, which holds for endings that can be told apart. Before doing the sum it pays to ask: could I know, by looking everywhere, which path was taken? If the answer is no, the amplitudes are added.
 :::
-::: errore Sommare le lunghezze delle frecce ¦ Adding the lengths of the arrows
+::: errore Somma dei moduli al posto delle ampiezze ¦ Adding moduli instead of amplitudes
 Due frecce lunghe $0{,}3$ e $0{,}4$ possono dare una somma di qualunque lunghezza fra $0{,}1$ e $0{,}7$. A metà strada, se sono perpendicolari, dà $0{,}5$: lì la probabilità coincide con quella ordinaria.
 @ Two arrows of length $0.3$ and $0.4$ can give a sum of any length between $0.1$ and $0.7$. If they are perpendicular it gives $0.5$: there the probability coincides with the ordinary one.
 :::
-::: errore Dove finisce la luce che manca? ¦ Where does the missing light go?
+::: errore Conservazione della luce in un minimo ¦ Conservation of light at a minimum
 Quando la pellicola riflette lo $0\%$, tutta la luce passa oltre. L'interferenza sposta la probabilità da un finale all'altro, e la somma su tutti i finali resta $1$. Un conto che dà un totale diverso ha dimenticato una strada o un segno.
 @ When the film reflects $0\%$, all the light goes through. Interference moves probability from one ending to another, and the sum over all the endings stays $1$. A calculation giving a different total has forgotten a path or a sign.
 :::
 
 # esercizi
-::: esercizio Due frecce ¦ Two arrows [base]
+::: esercizio Probabilità di due ampiezze sfasate ¦ Probability from two amplitudes out of phase [base]
 Due strade hanno ampiezze di modulo $0{,}3$ ciascuna. Quanto vale la probabilità se la fase fra le due è $0°$, $90°$, $180°$? In quale caso coincide con quella ordinaria?
 @ Two paths have amplitudes of modulus $0.3$ each. What is the probability if the phase between the two is $0°$, $90°$, $180°$? In which case does it coincide with the ordinary one?
 >>> soluzione
@@ -187,7 +187,7 @@ Due strade hanno ampiezze di modulo $0{,}3$ ciascuna. Quanto vale la probabilit�
 **A $90°$**, per Pitagora, $P=0{,}3^2+0{,}3^2=0{,}18$: è il valore ordinario.
 @ **At $90°$**, by Pythagoras, $P=0.3^2+0.3^2=0.18$: it is the ordinary value.
 :::
-::: esercizio Quante strade ci sono? ¦ How many paths are there? [base]
+::: esercizio Numero di percorsi attraverso due pareti ¦ Number of paths through two walls [base]
 Fra la sorgente e lo schermo si mettono due pareti, la prima con due fenditure e la seconda con tre. Quante strade portano a un punto dello schermo? Quanti prodotti di ampiezze servono, se ogni strada ha tre tappe? E con dieci pareti da due fenditure?
 @ Between the source and the screen two walls are placed, the first with two slits and the second with three. How many paths lead to a point of the screen? How many amplitudes are multiplied along each path? And how many paths are there with ten walls of two slits?
 >>> soluzione
@@ -197,7 +197,7 @@ Fra la sorgente e lo schermo si mettono due pareti, la prima con due fenditure e
 **Con dieci pareti** le strade sono $2^{10}=1024$. Il prodotto di matrici evita di elencarle: tiene due numeri per volta, uno per fenditura.
 @ **With ten walls** the paths are $2^{10}=1024$. The product of matrices avoids listing them: it keeps two numbers at a time, one per slit.
 :::
-::: esercizio Occhiali senza riflessi ¦ Glasses without reflections [medio]
+::: esercizio Strato antiriflesso ¦ Antireflection coating [medio]
 Su una lente si deposita uno strato di indice $1{,}38$, compreso fra quello dell'aria e quello del vetro. Le due riflessioni aggiungono entrambe mezzo giro. Quale spessore minimo spegne i riflessi verdi, $\lambda=550$ nanometri? Perché le lenti trattate hanno un riflesso violaceo?
 @ On a lens a layer is deposited with index $1.38$, between that of air and that of glass. The two reflections both add half a turn. What minimum thickness turns off green reflections, $\lambda=550$ nanometres? Why do treated lenses have a purplish reflection?
 >>> soluzione
@@ -210,7 +210,7 @@ Su una lente si deposita uno strato di indice $1{,}38$, compreso fra quello dell
 **Il colore.** Per il rosso e per il blu l'annullamento è incompleto. Insieme danno il viola.
 @ **The colour.** For red and for blue the cancellation is incomplete. Together they give purple.
 :::
-::: esercizio Cento lampadine o un laser ¦ A hundred bulbs or a laser [medio]
+::: esercizio Sorgenti coerenti e incoerenti ¦ Coherent and incoherent sources [medio]
 Cento sorgenti uguali mandano ciascuna un'ampiezza di modulo $a$ sullo stesso punto. Quanto è intensa la luce, rispetto a una sola, se le fasi sono tutte uguali? E se cambiano a caso? Che cosa accade altrove, nel primo caso?
 @ A hundred equal sources each send an amplitude of modulus $a$ to the same point. How intense is the light, compared with a single one, if the phases are all equal? And if they change at random? What happens elsewhere, in the first case?
 >>> soluzione
@@ -223,7 +223,7 @@ Cento sorgenti uguali mandano ciascuna un'ampiezza di modulo $a$ sullo stesso pu
 **Altrove** la luce manca: l'energia totale è la stessa, concentrata in un'area cento volte più piccola. È ciò che rende sottile un raggio laser.
 @ **Elsewhere** light is missing: the total energy is the same, concentrated in an area a hundred times smaller. This is what makes a laser beam thin.
 :::
-::: esercizio Due strade dentro una matrice ¦ Two paths inside a matrix [avanzato]
+::: esercizio Ampiezze composte con il prodotto di matrici ¦ Amplitudes composed by matrix product [avanzato]
 Un apparato trasforma le ampiezze di due stazioni con $M=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$. Partendo dalla prima stazione, calcola la probabilità di trovarsi nella seconda dopo un apparato e dopo due. Confrontala, per $\alpha=30°$, con quella che si otterrebbe registrando la stazione fra i due. Per quale numero di apparati si arriva alla seconda con certezza?
 @ An apparatus transforms the amplitudes of two stations with $M=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$. Starting from the first station, compute the probability of being in the second after one apparatus and after two. Compare it, for $\alpha=30°$, with the one obtained by recording the station between the two. For what number of apparatuses is the second reached with certainty?
 >>> soluzione
@@ -238,7 +238,7 @@ Un apparato trasforma le ampiezze di due stazioni con $M=\begin{pmatrix}\cos\alp
 :::
 
 # domande
-::: domanda Che cosa si somma? ¦ What is added?
+::: domanda Grandezza sommata fra percorsi alternativi ¦ Quantity added over alternative paths
 Un fotone può arrivare a un rivelatore per due strade di pari lunghezza. Su una delle due un filtro gli cambia la polarizzazione, che il rivelatore ignora. Come si calcola la probabilità?
 @ A photon can reach a detector along two paths of equal length. On one of the two a filter changes its polarization, which the detector ignores. How is the probability calculated?
 (x) Sommando le probabilità, se le due polarizzazioni sono perpendicolari. | I due finali si potrebbero distinguere con un altro strumento.
@@ -248,7 +248,7 @@ Un fotone può arrivare a un rivelatore per due strade di pari lunghezza. Su una
 ( ) Sommando le ampiezze, perché il rivelatore non distingue. | La polarizzazione porta la traccia, anche se quel rivelatore la ignora.
 @ By adding the amplitudes, because the detector does not distinguish. | The polarization carries the trace, even if that detector ignores it.
 :::
-::: domanda Più strade, meno luce ¦ More paths, less light
+::: domanda Attenuazione prodotta da una terza strada ¦ Dimming caused by a third path
 Con due strade aperte un punto è illuminato. Se ne apre una terza e diventa buio. È possibile?
 @ With two paths open a point is lit. A third is opened and it goes dark. Is this possible?
 ( ) No, una strada in più aggiunge sempre probabilità. | Vale per finali distinguibili.
@@ -258,7 +258,7 @@ Con due strade aperte un punto è illuminato. Se ne apre una terza e diventa bui
 (x) Sì, se la terza freccia riporta le prime due alla partenza. | Accade con tre frecce uguali a $120°$.
 @ Yes, if the third arrow brings the first two back to the start. | It happens with three equal arrows at $120°$.
 :::
-::: domanda Il mondo di ogni giorno ¦ The everyday world
+::: domanda Assenza di interferenza fra lampadine ordinarie ¦ Absence of interference between ordinary bulbs
 Perché due lampadine sullo stesso muro non fanno strisce?
 @ Why do two light bulbs on the same wall make no stripes?
 (x) Perché la fase fra le due cambia di continuo, e in media le strisce si cancellano. | Resta la somma delle due luci.

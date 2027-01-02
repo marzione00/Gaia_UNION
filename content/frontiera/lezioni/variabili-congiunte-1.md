@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema I figli dei giganti
+::: problema Regressione verso la media
 Un padre molto alto ha figli alti, in media meno di lui. Un padre molto basso ha figli bassi, in media meno di lui. Francis Galton lo notò a fine Ottocento e ne fu turbato: se ogni generazione torna verso la statura media, fra qualche secolo saremo tutti uguali?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un padre due deviazioni sopra la media
+::: previsione Previsione da un valore estremo
 Le stature sono misurate in deviazioni standard dalla media. Il legame fra padri e figli, detto correlazione, è circa $0{,}5$. Un padre sta due deviazioni sopra la media. Quanto ci si aspetta dal figlio?
 ( ) Due deviazioni sopra la media.
 (x) Una deviazione sopra la media.
@@ -80,7 +80,7 @@ Le parole «margine» e «marginale» vengono proprio da qui: nei registri si sc
 
 Con questi numeri il ritardo medio è di $6{,}5$ minuti. Nei giorni di pioggia sale a $13{,}3$, negli altri scende a $3{,}6$. Le ultime due domande della tabella usano la stessa casella con denominatori diversi: è il teorema di Bayes, disegnato.
 
-::: approfondimento Il ritorno verso la media, fuori dalla genetica
+::: approfondimento Regressione verso la media in altri ambiti
 Il fenomeno di Galton compare ovunque due misure siano legate in modo imperfetto. Gli istruttori di volo raccontavano che un rimprovero dopo una manovra pessima funzionava, e una lode dopo una ottima peggiorava la successiva. Daniel Kahneman fece notare che sarebbe accaduto anche in silenzio: una manovra pessima è in parte sfortuna, e la successiva è di solito migliore. Lo stesso inganno riguarda la squadra che licenzia l'allenatore nel momento peggiore, il paziente che prende un rimedio quando sta malissimo, gli incroci in cui si installa un semaforo dopo un anno di molti incidenti. Per attribuire il miglioramento all'intervento serve un gruppo di confronto, scelto allo stesso modo e lasciato stare.
 :::
 
@@ -92,7 +92,7 @@ Il fenomeno di Galton compare ovunque due misure siano legate in modo imperfetto
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere la tabella nei due versi
+::: esempio Probabilità condizionate per righe e per colonne
 Le caselle sono: senza pioggia $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$, per ritardi di $0$, $10$, $20$ minuti. Il treno arriva con venti minuti di ritardo. Quanto è probabile che piova?
 
 **La colonna.** $0{,}05+0{,}15=0{,}20$.
@@ -102,7 +102,7 @@ Le caselle sono: senza pioggia $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05
 **Il confronto.** Un treno puntuale porta invece la probabilità di pioggia a $\tfrac{0{,}05}{0{,}55}\approx 0{,}09$. Il ritardo informa sul tempo, e il tempo sul ritardo.
 :::
 
-::: esempio Il primo dado e la somma
+::: esempio Legge congiunta di un dado e di una somma
 Si lanciano due dadi; $X$ è il primo punteggio, $S$ la somma. Come cambia la legge di $S$ se $X=5$? E sapendo che $S=10$, quanto può valere $X$?
 
 **Dato il primo.** $S=5+$ secondo dado: uniforme da $6$ a $11$, con media $8{,}5$ al posto di $7$.
@@ -112,7 +112,7 @@ Si lanciano due dadi; $X$ è il primo punteggio, $S$ la somma. Come cambia la le
 **Un caso speciale.** Per $S=7$ tutti i valori di $X$ restano ugualmente probabili: sapere che la somma è sette è inutile per indovinare il primo dado.
 :::
 
-::: esempio Le stesse ombre
+::: esempio Marginali uguali e congiunte diverse
 Due monete eque. Nel primo esperimento si lanciano separatamente; nel secondo sono incollate, e danno sempre la stessa faccia. Che cosa distingue le due tabelle?
 
 **Separate.** Quattro caselle da $\tfrac14$.
@@ -124,21 +124,21 @@ Due monete eque. Nel primo esperimento si lanciano separatamente; nel secondo so
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che i margini bastino
+::: errore Congiunta dedotta dalle marginali
 Conoscere quanti fumano e quanti si ammalano dice poco su quanti fumatori si ammalano. Il legame sta nelle caselle.
 :::
 
-::: errore Leggere il ritorno verso la media come una forza
+::: errore Regressione verso la media letta come causa
 Niente spinge i figli verso la media. Un valore eccezionale contiene di solito un po' di fortuna, e la fortuna si ripete raramente.
 :::
 
-::: errore Condizionare dividendo per il margine sbagliato
+::: errore Condizionamento sul margine sbagliato
 «Piove, quanto ritardo?» divide per il totale della riga; «è in ritardo, piove?» per il totale della colonna. Dopo aver diviso, i numeri della riga o della colonna devono sommare a uno.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Completare la tabella [base]
+::: esercizio Completamento di una tabella congiunta [base]
 $X$ e $Y$ valgono $0$ o $1$. $P(X=0,Y=0)=0{,}4$, $P(X=0)=0{,}6$, $P(Y=0)=0{,}5$. Trova le altre caselle e $P(Y=1\mid X=1)$.
 >>> soluzione
 **Le caselle.** $(0,1)$: $0{,}2$. $(1,0)$: $0{,}1$. $(1,1)$: $0{,}3$.
@@ -146,7 +146,7 @@ $X$ e $Y$ valgono $0$ o $1$. $P(X=0,Y=0)=0{,}4$, $P(X=0)=0{,}6$, $P(Y=0)=0{,}5$.
 **La condizionata.** $\tfrac{0{,}3}{0{,}4}=0{,}75$.
 :::
 
-::: esercizio Il ritardo medio [base]
+::: esercizio Media condizionata dalla tabella [base]
 Con la tabella della pioggia calcola il ritardo medio nei giorni di pioggia e in quelli asciutti.
 >>> soluzione
 **Con pioggia.** $\tfrac{10\cdot 0{,}10+20\cdot 0{,}15}{0{,}30}=\tfrac{4}{0{,}3}\approx 13{,}3$ minuti.
@@ -154,7 +154,7 @@ Con la tabella della pioggia calcola il ritardo medio nei giorni di pioggia e in
 **Senza.** $\tfrac{10\cdot 0{,}15+20\cdot 0{,}05}{0{,}70}=\tfrac{2{,}5}{0{,}7}\approx 3{,}6$ minuti.
 :::
 
-::: esercizio Minimo e massimo [medio]
+::: esercizio Legge congiunta di minimo e massimo [medio]
 Si lanciano due dadi; $A$ è il minore e $B$ il maggiore dei punteggi. Quanto vale $P(A=2,B=5)$? E $P(A=3,B=3)$? Quanto vale la legge di $A$ dato $B=2$?
 >>> soluzione
 **Punteggi diversi.** $(2,5)$ e $(5,2)$: $\tfrac2{36}$.
@@ -164,7 +164,7 @@ Si lanciano due dadi; $A$ è il minore e $B$ il maggiore dei punteggi. Quanto va
 **Dato $B=2$.** Le coppie sono $(1,2)$, $(2,1)$, $(2,2)$: $A=1$ con probabilità $\tfrac23$, $A=2$ con $\tfrac13$.
 :::
 
-::: esercizio Il secondo esame [medio]
+::: esercizio Previsione di un secondo voto [medio]
 In un corso i voti di due prove hanno correlazione $0{,}6$ e le stesse media, $24$, e deviazione, $3$. Uno studente ha preso $30$ alla prima. Quale voto ci si aspetta alla seconda, con quale deviazione standard?
 >>> soluzione
 **In deviazioni.** $\tfrac{30-24}3=2$; la previsione è $0{,}6\cdot 2=1{,}2$ deviazioni.
@@ -174,7 +174,7 @@ In un corso i voti di due prove hanno correlazione $0{,}6$ e le stesse media, $2
 **La dispersione.** $3\sqrt{1-0{,}36}=2{,}4$. Un $27$ alla seconda prova sarebbe del tutto ordinario, senza che lo studente abbia smesso di studiare.
 :::
 
-::: esercizio Quante tabelle possibili [avanzato]
+::: esercizio Congiunte compatibili con due marginali [avanzato]
 $X$ e $Y$ valgono $0$ o $1$, ciascuna con probabilità $\tfrac12$. Descrivi tutte le tabelle congiunte possibili con un solo parametro. Quali valori sono ammessi, e a che cosa corrispondono gli estremi?
 >>> soluzione
 **Il parametro.** Sia $t=P(X=1,Y=1)$. I margini obbligano le altre caselle: $P(1,0)=P(0,1)=\tfrac12-t$ e $P(0,0)=t$.
@@ -188,21 +188,21 @@ $X$ e $Y$ valgono $0$ o $1$, ciascuna con probabilità $\tfrac12$. Descrivi tutt
 
 ## Hai capito? {#domande}
 
-::: domanda Dalle ombre alla nuvola
+::: domanda Limiti dell'informazione marginale
 Conosci le distribuzioni di $X$ e di $Y$, separatamente. Che cosa puoi ricavare?
 ( ) La tabella congiunta. | Molte tabelle hanno gli stessi margini.
 (x) $E(X+Y)$. | La media della somma usa soltanto i margini, qualunque sia il legame.
 ( ) Se sono indipendenti. | L'indipendenza si legge nelle caselle.
 :::
 
-::: domanda Il campione dell'anno
+::: domanda Prestazione eccezionale e stagione successiva
 Un atleta ha una stagione straordinaria e quella dopo è buona, meno della precedente. La spiegazione più semplice?
 ( ) La fama lo ha distratto. | È possibile, e per sostenerlo serve un confronto con atleti che hanno avuto stagioni simili.
 ( ) È in declino. | Un declino si vede su molte stagioni.
 (x) Una stagione straordinaria contiene anche fortuna, che si ripete raramente. | È il ritorno verso la media, atteso con ogni correlazione minore di uno.
 :::
 
-::: domanda Righe che si somigliano
+::: domanda Indipendenza dalle righe normalizzate
 In una tabella congiunta tutte le righe, divise per il proprio margine, sono identiche. Che cosa significa?
 (x) Conoscere $X$ è inutile per prevedere $Y$. | La legge condizionata è la stessa per ogni $x$: le variabili sono indipendenti.
 ( ) $X$ e $Y$ hanno la stessa legge. | Le due leggi possono essere diversissime.

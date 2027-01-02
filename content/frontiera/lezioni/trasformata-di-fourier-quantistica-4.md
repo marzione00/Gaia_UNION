@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sommare senza riporti
+::: problema Addizione tramite fasi
 Per sommare due numeri si parte dalle unità e si portano avanti i riporti. Un addizionatore quantistico fatto così ha bisogno di qubit in più per tenerli, e di disfare tutto alla fine. Si può aggiungere $6$ a un registro senza scrivere nessun riporto, e senza un solo qubit di servizio?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la prima riga mostra le lancette di $x$, la seconda di quanto si gira ognuna per aggiungere $b$, la terza il risultato. I qubit vanno dal $3$ al $0$, da sinistra a destra.
 
-::: previsione Oltre il quindici
+::: previsione Aritmetica modulo la dimensione
 Con quattro qubit $x=12$, e aggiungi $b=7$. Che numero segnano le lancette alla fine?
 ( ) $19$.
 (x) $3$.
@@ -81,7 +81,7 @@ Per aggiungere un numero noto $b$ a un registro di $n$ qubit bastano la $\mathrm
 Una lettura dopo la trasformata dà una frequenza $y$ con probabilità $|\hat a_y|^2$. Le ampiezze $\hat a_y$, le loro fasi e l'elenco completo delle frequenze restano nello stato. Per stimare una sola probabilità con errore $\varepsilon$ servono circa $\tfrac1{\varepsilon^2}$ preparazioni.
 :::
 
-::: approfondimento Periodi in gruppi più strani
+::: approfondimento Sottogruppi nascosti
 Simon cerca un periodo fra stringhe di bit, Shor fra numeri interi, e in entrambi i casi l'ordine in cui si sommano due spostamenti è indifferente. Lo stesso problema si può porre per le permutazioni, dove l'ordine conta. Una soluzione veloce direbbe se due reti sono la stessa disegnata in modo diverso. Decenni di tentativi non l'hanno trovata, e la trasformata di Fourier da sola, in quel caso, si è dimostrata insufficiente. Il confine fra periodi facili e difficili è uno dei temi aperti della materia.
 :::
 
@@ -95,7 +95,7 @@ Simon cerca un periodo fra stringhe di bit, Shor fra numeri interi, e in entramb
 
 ## Esempi svolti {#esempi}
 
-::: esempio Cinque più sei
+::: esempio Somma di cinque e sei
 Quattro qubit, $x=5$, $b=6$. Controlla la lancetta del qubit $1$ e quella del qubit $0$.
 
 **Qubit 1.** Parte da $\tfrac{10}{16}=\tfrac58$, gira di $\tfrac{12}{16}=\tfrac34$: $\tfrac{11}8$, cioè $\tfrac38$. Per $x+b=11$ deve essere $\tfrac{22}{16}=1+\tfrac38$: giusto.
@@ -105,7 +105,7 @@ Quattro qubit, $x=5$, $b=6$. Controlla la lancetta del qubit $1$ e quella del qu
 **La lettura.** Il riporto della somma in colonna è diventato il giro intero che si butta via.
 :::
 
-::: esempio Passo sei in sessantaquattro posti
+::: esempio Periodo non divisore della lunghezza
 Un ritmo di passo $6$ in un registro di $64$ posti dà la lettura $53$. Qual è il passo, sapendo che è al più $8$?
 
 **La frazione.** $\tfrac{53}{64}=0{,}828125$.
@@ -115,7 +115,7 @@ Un ritmo di passo $6$ in un registro di $64$ posti dà la lettura $53$. Qual è 
 **La lettura.** Il passo è $6$. $64=8^2$ è proprio la lunghezza che garantisce un solo candidato.
 :::
 
-::: esempio Quando conviene la somma con le fasi
+::: esempio Convenienza delle addizioni ripetute
 Vuoi sommare venti numeri noti, uno dopo l'altro, a un registro di $32$ qubit. Quante porte, traducendo una volta sola?
 
 **La traduzione.** $\tfrac{32\cdot33}2=528$ porte all'andata e $528$ al ritorno.
@@ -173,21 +173,21 @@ Il costrutto `within … apply` traduce, gira le lancette e ritraduce. Un numero
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere le lancette senza ritradurre
+::: errore Trasformata inversa omessa
 Dopo le rotazioni il risultato è nelle fasi. Misurando subito si ottengono bit a caso, ciascuno $0$ o $1$ alla pari. Serve la trasformata inversa.
 :::
 
-::: errore Usare un registro lungo quanto il periodo
+::: errore Registro troppo corto per il periodo
 Con $N\approx r$ i picchi distano circa un posto e si confondono. Serve $N\ge r^2$, cioè il doppio dei bit: è la ragione per cui nell'algoritmo di Shor il registro di controllo è lungo il doppio del numero da scomporre.
 :::
 
-::: errore Aspettarsi una compressione dei dati
+::: errore Trasformata intesa come compressione
 Un registro di $30$ qubit ha un miliardo di ampiezze trasformate, e una lettura consegna $30$ bit. Per immagini e suoni serve l'elenco intero, e la trasformata veloce ordinaria resta lo strumento giusto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Aggiungere uno [base]
+::: esercizio Incremento unitario [base]
 Di quanto girano le quattro lancette per aggiungere $1$ su quattro qubit? E per togliere $1$?
 >>> soluzione
 **Aggiungere.** Il qubit $k$ gira di $\tfrac{2^k}{16}$: $\tfrac1{16},\tfrac18,\tfrac14,\tfrac12$ dal qubit $0$ al qubit $3$, cioè $\sqrt T$, $T$, $S$, $Z$.
@@ -195,7 +195,7 @@ Di quanto girano le quattro lancette per aggiungere $1$ su quattro qubit? E per 
 **Togliere.** Gli stessi angoli al contrario. Per il qubit $3$ mezzo giro è uguale nei due versi.
 :::
 
-::: esercizio Raddoppiare [base]
+::: esercizio Raddoppio con una costante [base]
 Su quattro qubit, quale $b$ bisogna aggiungere a $x=6$ per avere $12$? E a $x=11$ per avere $22$? Che cosa si legge nel secondo caso?
 >>> soluzione
 **I numeri.** $b=6$ e $b=11$.
@@ -203,7 +203,7 @@ Su quattro qubit, quale $b$ bisogna aggiungere a $x=6$ per avere $12$? E a $x=11
 **La lettura.** $22-16=6$. Serve un quinto qubit per non perdere il riporto finale.
 :::
 
-::: esercizio Riconoscere il passo [medio]
+::: esercizio Periodo da una lettura in $256$ posti [medio]
 Un registro di $256$ posti contiene un ritmo di passo al più $16$. Escono le letture $98$ e $118$. Quale passo spiega entrambe?
 >>> soluzione
 **La prima.** $\tfrac{98}{256}\approx0{,}3828$. Entro $\tfrac1{512}\approx0{,}002$ c'è $\tfrac5{13}\approx0{,}3846$.
@@ -213,7 +213,7 @@ Un registro di $256$ posti contiene un ritmo di passo al più $16$. Escono le le
 **Il passo.** $13$. Il registro ha $16^2$ posti, quindi ogni lettura vicina a un picco indica una frazione sola.
 :::
 
-::: esercizio Una somma controllata [medio]
+::: esercizio Addizione controllata [medio]
 Vuoi aggiungere $b$ soltanto se un qubit $c$ vale $1$. Quali porte vanno controllate, e quali possono restare libere?
 >>> soluzione
 **Le rotazioni.** Vanno controllate le $n$ porte $P$: se $c=0$ nessuna lancetta gira.
@@ -223,7 +223,7 @@ Vuoi aggiungere $b$ soltanto se un qubit $c$ vale $1$. Quali porte vanno control
 **Il risparmio.** $n$ porte controllate invece di circa $n^2$. È la mossa che rende praticabile l'aritmetica dentro l'algoritmo di Shor.
 :::
 
-::: esercizio Uno spostamento in un colpo [avanzato]
+::: esercizio Ricerca di una traslazione nascosta [avanzato]
 Una scatola, con l'uscita in uno stato opportuno, applica $\ket x\to e^{2\pi i\,sx/N}\ket x$, dove $s$ è un intero nascosto. Trova $s$ con una sola domanda, e dimostra che la risposta è certa.
 >>> soluzione
 **La preparazione.** $H$ su tutti i qubit: $\tfrac1{\sqrt N}\sum_x\ket x$.
@@ -235,21 +235,21 @@ Una scatola, con l'uscita in uno stato opportuno, applica $\ket x\to e^{2\pi i\,
 
 ## Hai capito? {#domande}
 
-::: domanda Dove sono i riporti
+::: domanda Trattamento implicito dei riporti
 Nell'addizionatore con le fasi nessun qubit tiene i riporti. Dove finiscono?
 ( ) In un qubit di servizio nascosto nella trasformata. | La trasformata agisce soltanto sui qubit del registro.
 ( ) Si perdono: la somma è approssimata. | È esatta, modulo $N$.
 (x) Nei giri interi delle lancette e nella trasformata inversa, che ricompone le cifre. | Un angolo oltre un giro ricomincia da capo.
 :::
 
-::: domanda La lunghezza del registro
+::: domanda Dimensione del registro e periodo massimo
 Cerchi un periodo che può arrivare a mille. Quanti qubit dai al registro da trasformare?
 ( ) Mille, uno per ogni valore possibile. | Un registro di mille qubit ha $2^{1000}$ posti: molto più del necessario.
 (x) Venti, perché servono circa $1000^2$ posti. | Così una lettura individua una sola frazione.
 ( ) Dieci, perché $2^{10}=1024$. | I picchi disterebbero circa un posto.
 :::
 
-::: domanda Lo spettro di un suono
+::: domanda Spettro di un segnale assegnato
 Un collega vuole usare la $\mathrm{QFT}$ per calcolare più in fretta lo spettro di una registrazione. Qual è l'obiezione principale?
 ( ) La $\mathrm{QFT}$ è meno precisa. | La precisione è la stessa; manca il modo di leggere il risultato.
 (x) Caricare i campioni nello stato e leggere tutte le frequenze costa più della trasformata ordinaria. | Il circuito nel mezzo è veloce, l'ingresso e l'uscita no.

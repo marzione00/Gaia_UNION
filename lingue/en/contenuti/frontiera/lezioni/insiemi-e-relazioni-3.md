@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The hotel that is always full
+::: problema Hilbert's hotel
 A hotel has one room for every natural number, $0,1,2,3,\dots$, and they are all occupied. A new guest arrives. Can they be accommodated without sending anyone away? And what if an infinite party arrives?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The fractions
+::: previsione Countability of the rationals
 Between two neighbouring natural numbers there are infinitely many fractions. The positive fractions are:
 ( ) Many more than the naturals.
 (x) As many as the naturals.
@@ -86,7 +86,7 @@ The sequences of $0$ and $1$ are therefore **more** than the natural numbers, an
 
 The comparison carries a message for computer science. The functions from $\mathbb N$ to $\{0,1\}$ are as many as the sequences of $0$ and $1$, that is more than countable. Programs are countable. Almost all functions therefore have no program that computes them, and the argument proves it without exhibiting a single one.
 
-::: approfondimento What lies between the two infinities
+::: approfondimento Continuum hypothesis
 Between $\mathbb N$ and $\mathbb R$ is there a set of intermediate size? Cantor was convinced there is not, and tried in vain to prove it for years: it is the **continuum hypothesis**, the first on the list of problems that Hilbert presented in 1900. The answer came in two stages and surprised everyone. Kurt Gödel showed around 1940 that from the usual axioms of set theory it is impossible to refute it. Paul Cohen showed in 1963 that it is also impossible to prove it. The hypothesis or its negation can be added as an axiom, and in both cases the theory remains consistent, if it was so before. The situation recalls the parallel postulate: accepting or denying it gives different geometries, all legitimate. Whether there is a reason to prefer one of the two roads is a discussion still open.
 :::
 
@@ -98,7 +98,7 @@ Between $\mathbb N$ and $\mathbb R$ is there a set of intermediate size? Cantor 
 
 ## Worked examples {#esempi}
 
-::: esempio A line for the pairs
+::: esempio Enumeration of the pairs
 Find the place of the pair $(3,2)$ in the line $(0,0)$; $(0,1),(1,0)$; $(0,2),(1,1),(2,0)$; $\dots$
 
 **The diagonal.** Sum $3+2=5$. Before it are the diagonals of sum $0,1,2,3,4$, with $1+2+3+4+5=15$ pairs.
@@ -108,7 +108,7 @@ Find the place of the pair $(3,2)$ in the line $(0,0)$; $(0,1),(1,0)$; $(0,2),(1
 **The place.** Counting from zero, $15+3=18$. In general $\dfrac{(a+b)(a+b+1)}2+a$, a bijective formula between $\mathbb N\times\mathbb N$ and $\mathbb N$.
 :::
 
-::: esempio A segment and a line
+::: esempio Equinumerosity of segment and line
 Does the interval $(0,1)$ have as many points as the whole real line?
 
 **A function.** $f(x)=\tan\!\big(\pi(x-\tfrac12)\big)$ grows from $-\infty$ to $+\infty$ as $x$ goes from $0$ to $1$.
@@ -118,7 +118,7 @@ Does the interval $(0,1)$ have as many points as the whole real line?
 **The conclusion.** $|(0,1)|=|\mathbb R|$. Length and cardinality measure different things.
 :::
 
-::: esempio Numbers that nobody can name
+::: esempio Definable numbers
 How many real numbers can be described by a sentence or by a program?
 
 **The descriptions.** They are texts, hence countable.
@@ -153,21 +153,21 @@ The formula is by Neil Calkin and Herbert Wilf, from 2000, in Moshe Newman's ver
 
 ## Common mistakes {#errori}
 
-::: errore Concluding from a pairing that fails
+::: errore Conclusion from a failed correspondence
 The function $n\mapsto 2n$, seen from $\mathbb N$ to $\mathbb N$, leaves out the odd numbers, and this says something only about that function. $|A|<|B|$ requires that **every** function from $A$ to $B$ miss someone.
 :::
 
-::: errore Adding the missing number to the list
+::: errore Addition of the diagonal element to the list
 "Once the missing sequence is found, put it at the head of the list." The new list has its own diagonal and its own missing sequence. The argument strikes any list, including the corrected one.
 :::
 
-::: errore Applying the diagonal to the fractions
+::: errore Diagonal argument applied to the rationals
 From the list of fractions in decimal form the diagonal produces a number outside the list, and nothing strange: that number is irrational. The argument proves something when the new sequence belongs to the set believed to be listed.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Lining up [base]
+::: esercizio Bijections with the naturals [base]
 Find a one-to-one correspondence between $\mathbb N$ and: the odd numbers; the multiples of $5$; the integers $\mathbb Z$.
 >>> soluzione
 **Odd numbers and multiples.** $n\mapsto 2n+1$ and $n\mapsto 5n$.
@@ -175,7 +175,7 @@ Find a one-to-one correspondence between $\mathbb N$ and: the odd numbers; the m
 **The integers.** $0,1,-1,2,-2,\dots$: $n\mapsto\tfrac{n+1}2$ if $n$ is odd, $n\mapsto-\tfrac n2$ if it is even.
 :::
 
-::: esercizio The hotel and two parties [base]
+::: esercizio Union of two countable sets [base]
 Two infinite parties, $a_0,a_1,\dots$ and $b_0,b_1,\dots$, arrive at the full hotel. Assign the rooms.
 >>> soluzione
 **The guests already there.** From room $n$ to room $3n$.
@@ -183,7 +183,7 @@ Two infinite parties, $a_0,a_1,\dots$ and $b_0,b_1,\dots$, arrive at the full ho
 **The new ones.** $a_n$ in $3n+1$, $b_n$ in $3n+2$. Every room has a single guest, because every number has a single remainder on division by $3$.
 :::
 
-::: esercizio Countable or not [medio]
+::: esercizio Classification of infinite sets [medio]
 Say whether these are countable: the passwords of any length; the **finite** sets of natural numbers; all the sets of natural numbers; the points of the plane with rational coordinates.
 >>> soluzione
 **The passwords.** Yes: finite texts over a finite alphabet.
@@ -195,7 +195,7 @@ Say whether these are countable: the passwords of any length; the **finite** set
 **The rational points.** Yes: $\mathbb Q\times\mathbb Q$ is made of pairs of elements of a countable set, and it is traversed by diagonals.
 :::
 
-::: esercizio Disjoint circles [medio]
+::: esercizio Families of disjoint discs [medio]
 In the plane some disks are drawn, no two of which share a point. Can they be more than countable?
 >>> soluzione
 **A representative.** Every disk contains a point with rational coordinates, because the rationals are dense.
@@ -205,7 +205,7 @@ In the plane some disks are drawn, no two of which share a point. Can they be mo
 **The contrast.** With circumferences, without their interior, the answer changes: those with the same centre and any radius are as many as the reals.
 :::
 
-::: esercizio Increasing functions [avanzato]
+::: esercizio Uncountability of the increasing functions [avanzato]
 Prove that the functions $f:\mathbb N\to\mathbb N$ are more than countable, using the diagonal. Then show that so are even just the increasing ones.
 >>> soluzione
 **The list and the new function.** Given a list $f_0,f_1,f_2,\dots$, let $g(n)=f_n(n)+1$. $g$ differs from $f_n$ at $n$, for every $n$.
@@ -217,21 +217,21 @@ Prove that the functions $f:\mathbb N\to\mathbb N$ are more than countable, usin
 
 ## Did you get it? {#domande}
 
-::: domanda What the list proves
+::: domanda Requirements of an enumeration
 To prove that a set is countable we must:
 ( ) Show that it is infinite. | So are the reals.
 (x) Describe a line in which every element has a place. | It is a surjective function from $\mathbb N$.
 ( ) Calculate how many elements it has. | With infinite sets we compare, without counting.
 :::
 
-::: domanda A wrong line
+::: domanda Incomplete enumeration of the integers
 Someone lists the integers like this: first all the positives, $1,2,3,\dots$, then zero, then the negatives. What is wrong?
 (x) Zero and the negatives are left without a place. | The positives take all the places: the ordinal number of zero is missing.
 ( ) Nothing, we get there sooner or later. | Before zero there are infinitely many numbers.
 ( ) The integers are more than countable. | By alternating the signs the line works.
 :::
 
-::: domanda A consequence of Cantor's theorem
+::: domanda Absence of a greatest cardinality
 Is there a set larger than all others?
 ( ) Yes, $\mathbb R$. | $\mathcal P(\mathbb R)$ has greater cardinality.
 ( ) Yes, the set of all sets. | It should contain its own subsets, which are more: the next lesson derives a paradox from it.

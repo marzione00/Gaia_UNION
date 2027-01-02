@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto si somigliano due testi
+::: problema Somiglianza fra documenti
 Un motore di ricerca descrive ogni documento con un vettore: una componente per parola, con il numero di volte in cui compare. Un testo breve e uno lungo sullo stesso argomento hanno vettori di lunghezza molto diversa. Come si misura la somiglianza senza farsi ingannare dalla lunghezza?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Coordinate a costo zero
+::: previsione Coordinate in una base ortonormale
 La base $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$, $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$ è fatta di vettori lunghi uno e perpendicolari. Quali sono le coordinate di $\vect{x}=(5,10)$?
 ( ) $(5,10)$, perché i vettori sono lunghi uno.
 (x) $(11,2)$
@@ -93,7 +93,7 @@ I vettori ortogonali a tutto $U$ formano a loro volta un sottospazio, il **compl
 
 L'ultima riga è quella che conta di più nelle applicazioni. Chi approssima un segnale con dieci onde ortogonali e poi ne aggiunge un'undicesima calcola un numero solo, e tiene gli altri dieci.
 
-::: approfondimento Angoli fra funzioni
+::: approfondimento Prodotto scalare fra funzioni
 La definizione di prodotto scalare si estende alle funzioni, sostituendo la somma con un integrale: $f\cdot g=\int_a^b f(x)g(x)\,dx$. Le proprietà richieste valgono ancora, quindi valgono la disuguaglianza di Cauchy e Schwarz, il teorema di Pitagora e la formula della proiezione. Sull'intervallo da $0$ a $2\pi$ le funzioni $\sin x,\sin 2x,\sin 3x,\dots$ sono a due a due ortogonali: ogni nota è perpendicolare a tutte le altre. L'analisi di un suono nelle sue frequenze è una proiezione su queste direzioni, e i suoi coefficienti si calcolano uno per volta.
 :::
 
@@ -111,7 +111,7 @@ Moltiplicando per $\lVert\vect{u}\rVert^2$ e prendendo la radice si ha la tesi. 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due recensioni
+::: esempio Somiglianza del coseno fra due testi
 Si contano le parole «trama», «attori», «musica». Prima recensione $(2,1,0)$, seconda $(6,3,1)$, terza $(0,1,4)$. Quale delle ultime due somiglia di più alla prima?
 
 **Con la seconda.** Prodotto $12+3=15$, lunghezze $\sqrt5$ e $\sqrt{46}$: $\cos\theta=\tfrac{15}{\sqrt{230}}\approx 0{,}989$, un angolo di circa $8{,}5°$.
@@ -121,7 +121,7 @@ Si contano le parole «trama», «attori», «musica». Prima recensione $(2,1,0
 **Perché l'angolo.** Con le distanze la terza sembrerebbe la più vicina: $\sqrt{4+0+16}\approx 4{,}5$ contro $\sqrt{16+4+1}\approx 4{,}6$. La seconda è lunga, e la distanza la penalizza. L'angolo guarda le proporzioni.
 :::
 
-::: esempio Proiettare su un piano
+::: esempio Proiezione su un piano
 Proiettare $\vect{b}=(1,5,3)$ sul piano generato da $\vect{a}_1=(1,1,0)$ e $\vect{a}_2=(1,-1,1)$.
 
 **Sono ortogonali.** $1-1+0=0$. Basta dividere per le lunghezze al quadrato, $2$ e $3$, senza introdurre radici.
@@ -131,7 +131,7 @@ Proiettare $\vect{b}=(1,5,3)$ sul piano generato da $\vect{a}_1=(1,1,0)$ e $\vec
 **Il punto.** $3(1,1,0)-\tfrac13(1,-1,1)=\left(\tfrac83,\tfrac{10}3,-\tfrac13\right)$. L'errore è $\left(-\tfrac53,\tfrac53,\tfrac{10}3\right)=\tfrac53(-1,1,2)$, ortogonale a entrambi.
 :::
 
-::: esempio Una matrice che si inverte da sola
+::: esempio Verifica di una matrice ortogonale
 Verificare che $Q=\tfrac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ è ortogonale e risolvere $Q\vect{x}=(3,6,9)$.
 
 **Le colonne.** Lunghezza al quadrato $\tfrac{4+4+1}{9}=1$ per ognuna. Prodotti: $-2+4-2=0$, $4-2-2=0$, $-2-2+4=0$.
@@ -141,7 +141,7 @@ Verificare che $Q=\tfrac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ è
 **Il controllo.** Le lunghezze si conservano: $9+36+81=126$ e $9+81+36=126$.
 :::
 
-::: esempio La correlazione è un coseno
+::: esempio Correlazione come coseno
 Tre studenti hanno studiato $1,2,3$ ore e preso $2,3,7$ punti in una prova. Quanto vanno insieme le due serie?
 
 **Togliere la media.** Conta lo scostamento dal valore tipico, quindi si sottraggono le medie $2$ e $4$: $\vect{u}=(-1,0,1)$ e $\vect{v}=(-2,-1,3)$. In termini di vettori si è tolta la proiezione su $(1,1,1)$.
@@ -153,21 +153,21 @@ Tre studenti hanno studiato $1,2,3$ ore e preso $2,3,7$ punti in una prova. Quan
 
 ## Gli errori tipici {#errori}
 
-::: errore Sommare le proiezioni su direzioni storte
+::: errore Somma di proiezioni su direzioni oblique
 La formula a somma richiede direzioni ortogonali. Con $(1,0)$ e $(1,1)$ e $\vect{b}=(1,1)$ la somma delle due proiezioni è $(1,0)+(1,1)=(2,1)$, mentre il punto più vicino a $\vect{b}$ nel piano è $\vect{b}$ stesso.
 :::
 
-::: errore Chiamare ortogonale una matrice con colonne soltanto perpendicolari
+::: errore Colonne perpendicolari non normalizzate
 Per avere $Q^{-1}=Q^{\mathsf T}$ le colonne devono anche essere lunghe uno. Il nome è tradizionale e un po' ingannevole.
 :::
 
-::: errore Pensare che l'ortogonalità si trasmetta
+::: errore Transitività attribuita all'ortogonalità
 Se $\vect{u}\perp\vect{v}$ e $\vect{v}\perp\vect{w}$, nulla si può dire di $\vect{u}$ e $\vect{w}$: nel piano sarebbero addirittura paralleli.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un angolo nello spazio [base]
+::: esercizio Angoli nello spazio [base]
 Trova l'angolo fra $(1,2,2)$ e $(2,1,-2)$, e quello fra $(1,1,0)$ e $(0,1,1)$.
 >>> soluzione
 **Il primo.** $2+2-4=0$: sono perpendicolari.
@@ -175,7 +175,7 @@ Trova l'angolo fra $(1,2,2)$ e $(2,1,-2)$, e quello fra $(1,1,0)$ e $(0,1,1)$.
 **Il secondo.** $\cos\theta=\tfrac{1}{\sqrt2\sqrt2}=\tfrac12$, quindi $60°$.
 :::
 
-::: esercizio Coordinate in una base ortonormale [base]
+::: esercizio Coordinate tramite prodotti scalari [base]
 Con $\vect{q}_1=\tfrac{1}{\sqrt2}(1,1)$ e $\vect{q}_2=\tfrac{1}{\sqrt2}(1,-1)$, trova le coordinate di $(7,1)$ e controlla la lunghezza.
 >>> soluzione
 **Le coordinate.** $\tfrac{8}{\sqrt2}=4\sqrt2$ e $\tfrac{6}{\sqrt2}=3\sqrt2$.
@@ -183,7 +183,7 @@ Con $\vect{q}_1=\tfrac{1}{\sqrt2}(1,1)$ e $\vect{q}_2=\tfrac{1}{\sqrt2}(1,-1)$, 
 **La lunghezza.** $32+18=50=49+1$.
 :::
 
-::: esercizio Il complemento di un piano [medio]
+::: esercizio Complemento ortogonale di un piano [medio]
 Trova $U^{\perp}$ per $U=\operatorname{span}\{(1,2,-1),(2,1,1)\}$ e dividi $(3,0,3)$ in una parte in $U$ e una in $U^{\perp}$.
 >>> soluzione
 **Il complemento.** $x+2y-z=0$ e $2x+y+z=0$. Sommando, $3x+3y=0$, quindi $y=-x$ e $z=-x$: la retta di $\vect{n}=(1,-1,-1)$.
@@ -193,7 +193,7 @@ Trova $U^{\perp}$ per $U=\operatorname{span}\{(1,2,-1),(2,1,1)\}$ e dividi $(3,0
 **La conclusione.** $(3,0,3)$ sta già in $U$. Infatti $-(1,2,-1)+2(2,1,1)=(3,0,3)$.
 :::
 
-::: esercizio Lunghezza di una somma [medio]
+::: esercizio Lunghezza di una somma di vettori [medio]
 $\lVert\vect{u}\rVert=3$, $\lVert\vect{v}\rVert=4$. Fra quali valori può variare $\lVert\vect{u}+\vect{v}\rVert$? Quanto vale se $\vect{u}\cdot\vect{v}=6$?
 >>> soluzione
 **Lo sviluppo.** $\lVert\vect{u}+\vect{v}\rVert^2=9+2\,\vect{u}\cdot\vect{v}+16$.
@@ -203,7 +203,7 @@ $\lVert\vect{u}\rVert=3$, $\lVert\vect{v}\rVert=4$. Fra quali valori può variar
 **Il caso dato.** $25+12=37$, lunghezza $\sqrt{37}\approx 6{,}08$. L'angolo ha coseno $\tfrac{6}{12}$, cioè $60°$.
 :::
 
-::: esercizio Quanti vettori ad angolo ottuso [avanzato]
+::: esercizio Numero massimo di vettori ad angolo ottuso [avanzato]
 Dimostra che in $\mathbb{R}^2$ si possono avere tre vettori con angoli a due a due maggiori di $90°$, e che quattro sono troppi.
 >>> soluzione
 **Tre.** Le direzioni a $0°$, $120°$, $240°$ formano a due a due angoli di $120°$.
@@ -215,21 +215,21 @@ Dimostra che in $\mathbb{R}^2$ si possono avere tre vettori con angoli a due a d
 
 ## Hai capito? {#domande}
 
-::: domanda Un coseno impossibile
+::: domanda Disuguaglianza di Cauchy-Schwarz
 Un programma calcola $\tfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\lVert\vect{v}\rVert}=1{,}3$. Che cosa si deduce?
 ( ) Che i due vettori sono molto simili. | Il massimo è $1$, raggiunto dai vettori con la stessa direzione e lo stesso verso.
 (x) Che c'è un errore nel calcolo. | Cauchy e Schwarz vietano valori maggiori di $1$ in ogni dimensione.
 ( ) Che la dimensione è maggiore di tre. | La disuguaglianza vale per ogni dimensione.
 :::
 
-::: domanda Aggiungere una direzione
+::: domanda Aggiunta di una direzione ortonormale
 Hai approssimato $\vect{b}$ con la proiezione su $\vect{q}_1,\vect{q}_2$, ortonormali. Aggiungi $\vect{q}_3$, ortonormale agli altri. Che cosa cambia?
 ( ) Tutti i coefficienti vanno ricalcolati. | Accadrebbe con direzioni storte.
 (x) Si aggiunge $(\vect{q}_3\cdot\vect{b})\vect{q}_3$, e l'errore diminuisce o resta uguale. | Il quadrato dell'errore cala esattamente di $(\vect{q}_3\cdot\vect{b})^2$.
 ( ) L'errore può aumentare. | Un sottospazio più grande contiene il punto di prima, quindi il migliore è almeno altrettanto buono.
 :::
 
-::: domanda Una matrice ortogonale
+::: domanda Proprietà di una matrice ortogonale
 $Q$ è ortogonale. Quale affermazione è falsa?
 ( ) $\lVert Q\vect{x}\rVert=\lVert\vect{x}\rVert$ | È vera: $(Q\vect{x})\cdot(Q\vect{x})=\vect{x}^{\mathsf T}Q^{\mathsf T}Q\vect{x}=\vect{x}\cdot\vect{x}$.
 ( ) $\det Q=\pm1$ | È vera: da $Q^{\mathsf T}Q=I$ segue $(\det Q)^2=1$.

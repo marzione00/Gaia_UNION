@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due strade per lo stesso numero ¦ Two roads to the same number
+::: problema Costo di due algoritmi per il determinante ¦ Cost of two algorithms for the determinant
 Un programma calcola il determinante di una matrice $20\times 20$ sviluppandolo lungo la prima riga, come si impara nei primi esercizi. Un altro usa l'eliminazione. Il primo, su un calcolatore che esegue un miliardo di moltiplicazioni al secondo, impiegherebbe circa settantasette anni. Il secondo finisce in qualche milionesimo di secondo. Com'è possibile, se il risultato è lo stesso?
 @ A program calculates the determinant of a $20\times 20$ matrix by expanding it along the first row, as one learns in the first exercises. Another uses elimination. The first, on a computer that performs one billion multiplications per second, would take about seventy-seven years. The second finishes in a few millionths of a second. How is that possible, if the result is the same?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Per trovare un'inversa si affianca alla matrice l'identità e si eseguono le mosse sull'intera tabella. Quando a sinistra compare l'identità, a destra c'è l'inversa.
 @ To find an inverse we place the identity beside the matrix and carry out the moves on the whole table. When the identity appears on the left, the inverse is on the right.
-::: previsione Che cosa resta a destra ¦ What is left on the right
+::: previsione Metodo di Gauss-Jordan ¦ Gauss-Jordan method
 La tabella di partenza è $(A\mid I)$ con $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$. Quale numero comparirà in basso a destra, alla fine?
 @ The starting table is $(A\mid I)$ with $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$. Which number will appear at the bottom right, in the end?
 ( ) $\tfrac13$, l'inverso di $3$.
@@ -97,7 +97,7 @@ Se $\det A\neq 0$, la soluzione di $A\vect{x}=\vect{b}$ ha componenti $x_j=\dfra
 :::
 La regola di Cramer è elegante e lenta: chiede $n+1$ determinanti dove l'eliminazione risolve tutto con il lavoro di uno solo. Vale la pena di usarla con sistemi $2\times 2$, con coefficienti letterali, oppure quando interessa una sola incognita.
 @ Cramer's rule is elegant and slow: it asks for $n+1$ determinants where elimination solves everything with the work of one. It is worth using with $2\times 2$ systems, with literal coefficients, or when only one unknown is of interest.
-::: approfondimento Quasi mai serve davvero l'inversa ¦ The inverse is hardly ever really needed
+::: approfondimento Inversa esplicita e soluzione di sistemi ¦ Explicit inverse and solution of systems
 Per risolvere $A\vect{x}=\vect{b}$ viene spontaneo calcolare $A^{-1}$ e poi moltiplicare. Con i numeri conviene evitarlo: trovare l'inversa costa circa tre volte l'eliminazione, e gli arrotondamenti si accumulano di più. I programmi di calcolo hanno per questo una funzione apposita, che risolve il sistema senza passare per l'inversa. L'inversa resta utile nei ragionamenti, e quando interessano proprio i suoi elementi, per esempio per sapere quanto cambia ogni incognita al variare di ogni termine noto.
 @ To solve $A\vect{x}=\vect{b}$ it seems natural to calculate $A^{-1}$ and then multiply. With numbers it is best avoided: finding the inverse costs about three times as much as elimination, and rounding errors accumulate more. For this reason numerical programs have a dedicated function, which solves the system without going through the inverse. The inverse remains useful in reasoning, and when its elements are precisely what we want, for example to know how much each unknown changes as each constant term varies.
 :::
@@ -112,7 +112,7 @@ dove $\vect{a}_k$ sta al posto $j$. Se $k\neq j$ la colonna $\vect{a}_k$ compare
 @ **The expansion along the first row, for $n=3$.** The determinant is linear in the first row, which is $a(1,0,0)+b(0,1,0)+c(0,0,1)$. It is thus enough to know it when the first row is one of these three. With $(1,0,0)$, moves on the other rows clear the elements of the first column below the $1$: what remains is the determinant of the $2\times 2$ part at the bottom right, that is $ei-fh$. With $(0,1,0)$ we first swap the first two columns, and the sign changes: $-(di-fg)$. With $(0,0,1)$ two swaps are needed, and the sign becomes positive again: $dh-eg$. Adding with the coefficients $a$, $b$, $c$ gives the formula. $\square$
 
 # esempi
-::: esempio Lo stesso determinante in due modi ¦ The same determinant in two ways
+::: esempio Determinante per sviluppo e per eliminazione ¦ Determinant by expansion and by elimination
 Calcolare $\det A$ con $A=\begin{pmatrix}2&0&1\\1&3&-1\\4&2&5\end{pmatrix}$.
 @ Calculate $\det A$ with $A=\begin{pmatrix}2&0&1\\1&3&-1\\4&2&5\end{pmatrix}$.
 **Con lo sviluppo.** Lungo la prima riga, dove c'è uno zero: $2(3\cdot 5-(-1)\cdot 2)-0+1(1\cdot 2-3\cdot 4)=2\cdot 17-10=24$.
@@ -122,7 +122,7 @@ Calcolare $\det A$ con $A=\begin{pmatrix}2&0&1\\1&3&-1\\4&2&5\end{pmatrix}$.
 **Il prodotto dei pivot.** $-(1\cdot(-6)\cdot 4)=24$. I due conti si confermano a vicenda.
 @ **The product of the pivots.** $-(1\cdot(-6)\cdot 4)=24$. The two calculations confirm each other.
 :::
-::: esempio Un'inversa tre per tre ¦ A three by three inverse
+::: esempio Inversa di una matrice di ordine tre ¦ Inverse of a matrix of order three
 Invertire $A=\begin{pmatrix}1&1&0\\0&1&1\\1&0&2\end{pmatrix}$ con il metodo di Gauss-Jordan.
 @ Invert $A=\begin{pmatrix}1&1&0\\0&1&1\\1&0&2\end{pmatrix}$ with the Gauss-Jordan method.
 **La discesa.** Si parte da $(A\mid I)$. Con $R_3\leftarrow R_3-R_1$ e poi $R_3\leftarrow R_3+R_2$:
@@ -134,7 +134,7 @@ $$A^{-1}=\frac13\begin{pmatrix}2&-2&1\\1&2&-1\\-1&1&1\end{pmatrix}.$$
 **Il controllo.** Prima riga di $A$ per le tre colonne: $\tfrac13(2+1,\;-2+2,\;1-1)=(1,0,0)$. Le altre due righe tornano allo stesso modo. Il determinante è il prodotto dei pivot, $1\cdot 1\cdot 3=3$, e spiega il denominatore.
 @ **The check.** First row of $A$ times the three columns: $\tfrac13(2+1,\;-2+2,\;1-1)=(1,0,0)$. The other two rows agree in the same way. The determinant is the product of the pivots, $1\cdot 1\cdot 3=3$, and explains the denominator.
 :::
-::: esempio Una sola incognita, con lettere ¦ A single unknown, with letters
+::: esempio Regola di Cramer con parametri ¦ Cramer's rule with parameters
 Un partitore elettrico dà il sistema $(R_1+R_2)i_1-R_2i_2=E$, $-R_2i_1+(R_2+R_3)i_2=0$. Interessa soltanto la corrente $i_2$.
 @ An electrical divider gives the system $(R_1+R_2)i_1-R_2i_2=E$, $-R_2i_1+(R_2+R_3)i_2=0$. Only the current $i_2$ is of interest.
 **Il determinante.** $(R_1+R_2)(R_2+R_3)-R_2^2=R_1R_2+R_1R_3+R_2R_3$. È una somma di prodotti di resistenze, quindi è sempre positivo: il circuito ha una soluzione unica qualunque siano i valori.
@@ -192,21 +192,21 @@ for n in (3, 6, 8):
 ```
 
 # errori
-::: errore Dimenticare la scacchiera dei segni ¦ Forgetting the chessboard of signs
+::: errore Segni dei cofattori ¦ Signs of the cofactors
 Nello sviluppo lungo la prima riga il secondo addendo ha il segno meno. Sommando i tre prodotti con segno più, per la matrice identica con le prime due righe scambiate si trova $1$ al posto di $-1$.
 @ In the expansion along the first row the second term has a minus sign. Adding the three products with a plus sign, for the identity matrix with its first two rows swapped we find $1$ instead of $-1$.
 :::
-::: errore Usare la regola di Sarrus oltre l'ordine tre ¦ Using the rule of Sarrus beyond order three
+::: errore Regola di Sarrus oltre l'ordine tre ¦ Rule of Sarrus beyond order three
 Lo schema con le diagonali, che si ripete copiando le prime due colonne, vale soltanto per le matrici $3\times 3$. Per una $4\times 4$ gli addendi sono $24$, e le diagonali ne danno $8$.
 @ The scheme with the diagonals, which is repeated by copying the first two columns, holds only for $3\times 3$ matrices. For a $4\times 4$ matrix there are $24$ terms, and the diagonals give $8$.
 :::
-::: errore Moltiplicare una riga senza tenerne conto ¦ Multiplying a row without keeping account
+::: errore Riga moltiplicata senza compensazione ¦ Row multiplied without compensation
 Per evitare le frazioni si scrive spesso $R_2\leftarrow 3R_2-R_1$. La mossa è lecita per risolvere un sistema, mentre il determinante si moltiplica per $3$, e alla fine bisogna dividere. La mossa neutra è $R_2\leftarrow R_2-kR_1$.
 @ To avoid fractions one often writes $R_2\leftarrow 3R_2-R_1$. The move is allowed when solving a system, while the determinant is multiplied by $3$, and at the end we must divide. The neutral move is $R_2\leftarrow R_2-kR_1$.
 :::
 
 # esercizi
-::: esercizio Scegliere la riga giusta ¦ Choosing the right row [base]
+::: esercizio Scelta della riga per lo sviluppo ¦ Choice of the row for the expansion [base]
 Calcola $\det\begin{pmatrix}4&7&-2\\0&3&0\\1&5&6\end{pmatrix}$.
 @ Calculate $\det\begin{pmatrix}4&7&-2\\0&3&0\\1&5&6\end{pmatrix}$.
 >>> soluzione
@@ -219,7 +219,7 @@ Calcola $\det\begin{pmatrix}4&7&-2\\0&3&0\\1&5&6\end{pmatrix}$.
 **Il conto.** $3\,(4\cdot 6-(-2)\cdot 1)=3\cdot 26=78$.
 @ **The calculation.** $3\,(4\cdot 6-(-2)\cdot 1)=3\cdot 26=78$.
 :::
-::: esercizio Cramer in due incognite ¦ Cramer with two unknowns [base]
+::: esercizio Regola di Cramer in due incognite ¦ Cramer's rule in two unknowns [base]
 Risolvi con la regola di Cramer $3x+2y=7$, $x-4y=-7$.
 @ Solve with Cramer's rule $3x+2y=7$, $x-4y=-7$.
 >>> soluzione
@@ -232,7 +232,7 @@ Risolvi con la regola di Cramer $3x+2y=7$, $x-4y=-7$.
 **La soluzione.** $x=1$, $y=2$. Controllo: $3+4=7$ e $1-8=-7$.
 @ **The solution.** $x=1$, $y=2$. Check: $3+4=7$ and $1-8=-7$.
 :::
-::: esercizio Un determinante quattro per quattro ¦ A four by four determinant [medio]
+::: esercizio Determinante di ordine quattro ¦ Determinant of order four [medio]
 Calcola $\det\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&1&3&2\\1&2&1&4\end{pmatrix}$ con l'eliminazione.
 @ Calculate $\det\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&1&3&2\\1&2&1&4\end{pmatrix}$ by elimination.
 >>> soluzione
@@ -248,7 +248,7 @@ Calcola $\det\begin{pmatrix}1&2&0&1\\2&4&1&1\\0&1&3&2\\1&2&1&4\end{pmatrix}$ con
 **Il risultato.** Pivot $1$, $1$, $1$, $4$ e uno scambio: $\det=-4$.
 @ **The result.** Pivots $1$, $1$, $1$, $4$ and one swap: $\det=-4$.
 :::
-::: esercizio Un'inversa con un parametro ¦ An inverse with a parameter [medio]
+::: esercizio Inversa di una matrice con parametro ¦ Inverse of a matrix with a parameter [medio]
 Per quali $t$ la matrice $A=\begin{pmatrix}1&t\\t&1\end{pmatrix}$ è invertibile? Scrivi l'inversa e spiega che cosa succede quando $t$ si avvicina a $1$.
 @ For which $t$ is the matrix $A=\begin{pmatrix}1&t\\t&1\end{pmatrix}$ invertible? Write the inverse and explain what happens as $t$ approaches $1$.
 >>> soluzione
@@ -261,7 +261,7 @@ Per quali $t$ la matrice $A=\begin{pmatrix}1&t\\t&1\end{pmatrix}$ è invertibile
 **Vicino a $1$.** Per $t=0{,}99$ il fattore davanti è circa $50$: un piccolo errore sui termini noti viene ingrandito. Il sistema è ancora risolubile, e si dice **mal condizionato**.
 @ **Near $1$.** For $t=0.99$ the factor in front is about $50$: a small error in the constant terms is magnified. The system can still be solved, and it is called **ill-conditioned**.
 :::
-::: esercizio Una matrice che cresce ¦ A growing matrix [avanzato]
+::: esercizio Determinante di una matrice tridiagonale ¦ Determinant of a tridiagonal matrix [avanzato]
 Sia $D_n$ il determinante della matrice $n\times n$ con $2$ sulla diagonale, $-1$ subito sopra e subito sotto, $0$ altrove. Trova una relazione fra $D_n$, $D_{n-1}$, $D_{n-2}$ e calcola $D_n$.
 @ Let $D_n$ be the determinant of the $n\times n$ matrix with $2$ on the diagonal, $-1$ just above and just below, $0$ elsewhere. Find a relation among $D_n$, $D_{n-1}$, $D_{n-2}$ and calculate $D_n$.
 >>> soluzione
@@ -279,7 +279,7 @@ Sia $D_n$ il determinante della matrice $n\times n$ con $2$ sulla diagonale, $-1
 :::
 
 # domande
-::: domanda Il metodo adatto ¦ The right method
+::: domanda Scelta del metodo per matrici grandi ¦ Choice of the method for large matrices
 Serve il determinante di una matrice $50\times 50$ di numeri decimali. Come conviene calcolarlo?
 @ We need the determinant of a $50\times 50$ matrix of decimal numbers. How is it best calculated?
 ( ) Con lo sviluppo lungo la riga che ha più zeri. | Anche con qualche zero il numero di addendi resta enorme: $50!$ ha $65$ cifre.
@@ -289,7 +289,7 @@ Serve il determinante di una matrice $50\times 50$ di numeri decimali. Come conv
 ( ) Con la regola di Cramer. | Cramer serve per i sistemi e chiede a sua volta di calcolare determinanti.
 @ With Cramer's rule. | Cramer is for systems and itself requires calculating determinants.
 :::
-::: domanda Il conto degli scambi ¦ Counting the swaps
+::: domanda Segno del determinante e scambi di righe ¦ Sign of the determinant and row exchanges
 Nell'eliminazione sono serviti tre scambi, e i pivot sono $2$, $-1$, $3$. Quanto vale il determinante?
 @ Elimination needed three swaps, and the pivots are $2$, $-1$, $3$. What is the determinant?
 ( ) $-6$ | È il prodotto dei pivot. Tre scambi cambiano segno tre volte, quindi una volta in tutto.
@@ -299,7 +299,7 @@ Nell'eliminazione sono serviti tre scambi, e i pivot sono $2$, $-1$, $3$. Quanto
 ( ) $4$ | I pivot si moltiplicano; $4$ è la loro somma.
 @ $4$ | The pivots are multiplied; $4$ is their sum.
 :::
-::: domanda La tabella affiancata ¦ The side-by-side table
+::: domanda Riduzione di una matrice singolare ¦ Reduction of a singular matrix
 Riducendo $(A\mid I)$ a sinistra compare una riga di zeri. Che cosa significa?
 @ While reducing $(A\mid I)$ a row of zeros appears on the left. What does it mean?
 ( ) Che c'è stato un errore di calcolo. | Può succedere senza alcun errore: è il modo in cui il procedimento segnala un rango minore di $n$.

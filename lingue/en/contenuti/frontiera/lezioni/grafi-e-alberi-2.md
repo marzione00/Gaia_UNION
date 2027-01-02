@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Twenty towns to be connected
+::: problema Connected network with the fewest edges
 Twenty mountain towns have no roads. We want to build **as few roads as possible**, each between two towns, so that from every town every other can be reached, possibly passing through intermediate towns. How many are needed? And does it depend on how they are chosen?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many roads
+::: previsione Number of edges of a tree
 What is the smallest number of roads that connects the twenty towns?
 ( ) $10$, one for every two towns.
 (x) $19$
@@ -94,7 +94,7 @@ For a graph with $n$ nodes the following statements are equivalent.
 
 Inside every connected graph there is a tree that touches all its nodes: remove an edge from a cycle, then from another, until the cycles run out. It is called a **spanning tree**, and it is the skeleton of the network.
 
-::: approfondimento Drawing without crossings
+::: approfondimento Planar graphs and Euler's formula
 A graph is **planar** if it can be drawn without the edges cutting one another. The drawing divides the sheet into $f$ regions, counting the outer one too. Euler found that for a connected graph $n-m+f=2$ always holds. With trees we see why. A tree has $m=n-1$ and a single region: $n-(n-1)+1=2$. Every added edge closes a cycle and cuts a region in two: $m$ and $f$ grow together, and the total remains $2$. It holds for solids too, where a cube has $8-12+6=2$. The formula has a practical consequence: a printed circuit on a single layer can realise only planar graphs, and with $n\ge3$ nodes those have at most $3n-6$ edges. Five components all connected to one another ask for $10$, one more than the $9$ allowed: a second layer is needed.
 :::
 
@@ -110,7 +110,7 @@ A graph is **planar** if it can be drawn without the edges cutting one another. 
 
 ## Worked examples {#esempi}
 
-::: esempio Triangles and three-step tours
+::: esempio Walks from the adjacency matrix
 The graph of the reading has the edges $12,13,23,34,45$. How many two-step walks start from $3$ and return to $3$? How many triangles does it contain?
 
 **There and back.** $(A^2)_{33}=1+1+0+1+0=3$. They are $3\,1\,3$, $3\,2\,3$, $3\,4\,3$: on the diagonal of $A^2$ we read the degrees.
@@ -120,7 +120,7 @@ The graph of the reading has the edges $12,13,23,34,45$. How many two-step walks
 **The triangles.** Every triangle is travelled starting from three nodes and in two directions, hence it counts six times: there is $1$. In social networks the same count measures how much friends are friends with one another.
 :::
 
-::: esempio Why propane is $\mathrm{C_3H_8}$
+::: esempio Tree structure of the alkanes
 In alkanes the atoms form a tree. Every carbon has four bonds, every hydrogen one. How many hydrogens are there with $c$ carbon atoms?
 
 **The nodes and the edges.** The nodes are $c+h$. In a tree the edges are $c+h-1$.
@@ -173,21 +173,21 @@ The components go down from five to three, then the third edge closes the triang
 
 ## Common mistakes {#errori}
 
-::: errore Deducing the tree from the number of edges alone
+::: errore Tree inferred from the number of edges
 A triangle and an isolated node have $n=4$, $m=3=n-1$. The count is right, and yet there is a cycle and one node is cut off. Besides the number one of the other two properties is needed.
 :::
 
-::: errore Counting walks as paths
+::: errore Walks counted as paths
 $A^k$ also counts whoever retraces their steps. In the graph of the example $(A^3)_{34}=4$, and yet there is only one path from $3$ to $4$. Counting the paths without repetitions is much harder, and no power of a matrix does it.
 :::
 
-::: errore Believing that a network without waste is the best
+::: errore Efficiency confused with robustness
 In a tree every failure isolates someone. Power grids and network links keep some extra edges on purpose: the cycles are the spare road.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the table to the drawing [base]
+::: esercizio Graph from an adjacency matrix [base]
 An adjacency matrix has the rows $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1$, $\;1\,0\,1\,0$. Find the degrees, the number of edges and the drawing. Is it a tree? Is it bipartite?
 >>> soluzione
 **The numbers.** Every row adds up to $2$: degrees $2,2,2,2$ and $\tfrac82=4$ edges.
@@ -197,7 +197,7 @@ An adjacency matrix has the rows $0\,1\,0\,1$, $\;1\,0\,1\,0$, $\;0\,1\,0\,1$, $
 **The answers.** It has a cycle and $4>3$ edges: the condition for a tree fails. The cycle is even: the teams are $\{1,3\}$ and $\{2,4\}$.
 :::
 
-::: esercizio Forests [base]
+::: esercizio Forests and connected components [base]
 A network of $30$ computers is made of $4$ separate parts, all without cycles. How many cables does it have? How many are missing, at least, to connect everything? How many more cables could be added afterwards, at most?
 >>> soluzione
 **The cables.** $m=n-c=26$.
@@ -207,7 +207,7 @@ A network of $30$ computers is made of $4$ separate parts, all without cycles. H
 **The maximum.** The complete graph has $\binom{30}2=435$ edges. After laying $29$, $406$ remain.
 :::
 
-::: esercizio Counting the leaves [medio]
+::: esercizio Number of leaves of a tree [medio]
 A tree has three nodes of degree $4$, two of degree $2$, and all the others are leaves. How many leaves does it have? Then prove that every tree with at least two nodes has at least two leaves.
 >>> soluzione
 **The count.** With $\ell$ leaves the nodes are $5+\ell$. The sum of the degrees is $12+4+\ell=2(5+\ell-1)$, hence $16+\ell=8+2\ell$ and $\ell=8$.
@@ -215,7 +215,7 @@ A tree has three nodes of degree $4$, two of degree $2$, and all the others are 
 **In general.** The sum of the degrees is $2n-2$. If at most one node had degree $1$, the others would have at least $2$ and the sum would be at least $2(n-1)+1=2n-1$. Too much. $\square$
 :::
 
-::: esercizio The chess knight [medio]
+::: esercizio Knight's moves and bipartite graphs [medio]
 The knight moves two squares in one direction and one in the other. Can it visit all the squares of a $5\times5$ board, each once, and with the last move return to the starting one?
 >>> soluzione
 **The graph.** The nodes are the $25$ squares, the edges the moves. Every move changes colour: the graph is bipartite, with white and black squares.
@@ -225,7 +225,7 @@ The knight moves two squares in one direction and one in the other. Can it visit
 **What remains possible.** An open tour, ending elsewhere: on $5\times5$ it exists, starting from a square of the more numerous colour.
 :::
 
-::: esercizio Three houses and three utilities [avanzato]
+::: esercizio Non-planarity of $K_{3,3}$ [avanzato]
 Three houses must each be connected to water, electricity and gas, without the pipes crossing. Prove that in the plane it is impossible, using $n-m+f=2$.
 >>> soluzione
 **The numbers.** $n=6$, $m=9$. If the drawing existed, it would have $f=2-6+9=5$ regions.
@@ -239,21 +239,21 @@ Three houses must each be connected to water, electricity and gas, without the p
 
 ## Did you get it? {#domande}
 
-::: domanda Adding an edge
+::: domanda Addition of an edge to a tree
 An edge is added to a tree between two nodes already present. How many cycles appear?
 ( ) None, if the nodes are far apart. | Between two nodes of a tree there is always a path, near or far.
 (x) Exactly one. | The path between the two nodes was unique, and the new edge closes it.
 ( ) It depends on the degree of the two nodes. | The degree is irrelevant: what counts is how many paths joined them.
 :::
 
-::: domanda An entry of $A^2$
+::: domanda Interpretation of an entry of $A^2$
 In a network of friendships $(A^2)_{ij}=4$ with $i\neq j$. What does it mean?
 (x) $i$ and $j$ have four friends in common. | Every two-step walk goes through a friend of both.
 ( ) $i$ and $j$ have been friends for four years. | The matrix knows only who is adjacent to whom.
 ( ) The distance between $i$ and $j$ is four. | The distance is at most two, because two steps are enough.
 :::
 
-::: domanda Recognising a tree
+::: domanda Conditions that characterise a tree
 A graph has $50$ nodes and $49$ edges. What can be concluded?
 ( ) It is a tree. | It could have a cycle on one side and an isolated node on the other.
 ( ) It is connected. | It holds only if we know there are no cycles.

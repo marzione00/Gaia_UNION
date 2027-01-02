@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dieci cifre con dieci qubit ¦ Ten digits with ten qubits
+::: problema Cifre binarie di una fase ¦ Binary digits of a phase
 Con la [prova di Hadamard](unit:stima-di-fase-1) una cifra decimale in più costa cento volte più esecuzioni. Per dieci cifre binarie ne servirebbero decine di migliaia, ciascuna con una risposta incerta. Si può leggere la fase come si legge un numero, tutte le cifre insieme e una volta sola?
 @ With the [Hadamard test](unit:stima-di-fase-1) one more decimal digit costs a hundred times more runs. For ten binary digits tens of thousands would be needed, each with an uncertain answer. Can the phase be read as a number is read, all the digits together and only once?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la fase ha quattro cifre binarie, lette dall'ultima alla prima. La lancetta grigia è quella grezza, dopo la potenza della porta; quella colorata è la stessa dopo aver tolto le cifre già note.
 @ In the laboratory the phase has four binary digits, read from the last to the first. The grey hand is the raw one, after the power of the gate; the coloured one is the same after removing the digits already known.
-::: previsione Perché dall'ultima ¦ Why from the last
+::: previsione Ordine di lettura delle cifre ¦ Order of reading of the digits
 Perché si comincia dalla cifra meno importante?
 @ Why do we start from the least important digit?
 ( ) Perché costa meno porte delle altre.
@@ -81,7 +81,7 @@ $$2^{j-1}\varphi\;\to\;\parte{g}{0{,}c_jc_{j+1}\dots c_t}\;\xrightarrow{\ \text{
 :::
 **Il costo delle potenze.** Nella legge la porta agisce $2^t-1$ volte: ogni cifra in più raddoppia il lavoro. Per una porta qualunque è inevitabile. In alcuni casi, però, $U^{2^k}$ si ottiene **senza** ripetere $U$. Se $U$ moltiplica per $a$ modulo $N$, allora $U^{2^k}$ moltiplica per $a^{2^k}$, un numero che un calcolatore ordinario trova con $k$ elevamenti al quadrato. Il costo di ogni potenza è lo stesso, e il lavoro cresce come $t$ invece che come $2^t$. È la ragione per cui l'algoritmo di Shor è veloce.
 @ **The cost of the powers.** In the law the gate acts $2^t-1$ times: each extra digit doubles the work. For an arbitrary gate this is unavoidable. In some cases, however, $U^{2^k}$ is obtained **without** repeating $U$. If $U$ multiplies by $a$ modulo $N$, then $U^{2^k}$ multiplies by $a^{2^k}$, a number that an ordinary computer finds with $k$ squarings. The cost of each power is the same, and the work grows as $t$ instead of $2^t$. This is why Shor's algorithm is fast.
-::: approfondimento Un limite che viene dalla fisica ¦ A limit that comes from physics
+::: approfondimento Limite di Heisenberg ¦ Heisenberg limit
 Con $M$ usi della porta la fase si conosce con un errore di circa $\tfrac1M$. È il massimo possibile, perché due porte le cui fasi differiscono di $\delta$, usate $M$ volte in qualunque ordine, portano a stati che distano al più $2\pi M\delta$. È un caso della relazione fra tempo ed energia: per distinguere due energie vicine serve un tempo lungo. La prova di Hadamard ripetuta arriva a $\tfrac1{\sqrt M}$; la stima di fase raggiunge il limite.
 @ With $M$ uses of the gate the phase is known with an error of about $\tfrac1M$. It is the best possible, because two gates whose phases differ by $\delta$, used $M$ times in any order, lead to states at most $2\pi M\delta$ apart. It is a case of the relation between time and energy: to tell two nearby energies apart a long time is needed. The repeated Hadamard test reaches $\tfrac1{\sqrt M}$; phase estimation reaches the limit.
 :::
@@ -93,7 +93,7 @@ Con $M$ usi della porta la fase si conosce con un errore di circa $\tfrac1M$. È
 @ **One digit at a time.** Let $\varphi=0.c_1\dots c_t$. Multiplying by $2^{j-1}$ moves the point by $j-1$ places, and the whole part is a number of turns: $0.c_jc_{j+1}\dots c_t$ is left. The digits $c_{j+1},\dots,c_t$ have already been read, and are worth $\tfrac{c_{j+1}}4+\tfrac{c_{j+2}}8+\cdots$: a single rotation removes them. $\tfrac{c_j}2$ is left, and $H$ takes the hand at $0$ to $\ket0$, the one at half a turn to $\ket1$. $\square$
 
 # esempi
-::: esempio Undici sedicesimi, giro per giro ¦ Eleven sixteenths, round by round
+::: esempio Lettura iterativa di $\tfrac{11}{16}$ ¦ Iterative reading of $\tfrac{11}{16}$
 $\varphi=\tfrac{11}{16}=0{,}1011_2$. Segui le quattro letture.
 @ $\varphi=\tfrac{11}{16}=0.1011_2$. Follow the four readings.
 **Otto porte.** $8\varphi=5+\tfrac12$: lancetta a $\tfrac12$, cifra $1$.
@@ -105,7 +105,7 @@ $\varphi=\tfrac{11}{16}=0{,}1011_2$. Segui le quattro letture.
 **Una porta.** $\varphi=\tfrac{11}{16}$. Si toglie $\tfrac04+\tfrac18+\tfrac1{16}=\tfrac3{16}$: resta $\tfrac12$, cifra $1$. Il numero è $0{,}1011_2$.
 @ **One gate.** $\varphi=\tfrac{11}{16}$. We remove $\tfrac04+\tfrac18+\tfrac1{16}=\tfrac3{16}$: $\tfrac12$ is left, digit $1$. The number is $0.1011_2$.
 :::
-::: esempio Riconoscere una porta ¦ Recognising a gate
+::: esempio Discriminazione fra $S$ e $T$ ¦ Discrimination between $S$ and $T$
 Una scatola contiene $S$ oppure $T$. Quanti qubit di controllo servono per dire quale, con una sola esecuzione?
 @ A box contains $S$ or $T$. How many control qubits are needed to tell which, with a single run?
 **Le fasi.** Sullo stato proprio $\ket1$: $\tfrac14=0{,}010_2$ e $\tfrac18=0{,}001_2$.
@@ -115,7 +115,7 @@ Una scatola contiene $S$ oppure $T$. Quanti qubit di controllo servono per dire 
 **Con meno.** L'ultima cifra distingue già i due casi: con $U^4$ la $S$ dà un giro intero, la $T$ mezzo giro. Un solo controllo e quattro usi.
 @ **With less.** The last digit already tells the two cases apart: with $U^4$ the $S$ gives a whole turn, the $T$ half a turn. A single control and four uses.
 :::
-::: esempio Il prezzo di dodici cifre ¦ The price of twelve digits
+::: esempio Numero di porte per dodici cifre ¦ Number of gates for twelve digits
 Vuoi dodici cifre binarie di una fase. Quante porte $U$ servono? Quante ne servirebbero con la prova di Hadamard ripetuta, per lo stesso errore?
 @ You want twelve binary digits of a phase. How many gates $U$ are needed? How many would the repeated Hadamard test need, for the same error?
 **La stima.** $2^{12}-1=4095$.
@@ -169,21 +169,21 @@ La variabile `nota` tiene il valore delle cifre già lette. A ogni giro si dimez
 @ The variable `known` holds the value of the digits already read. At each round it is halved, because those digits shift by one place after the point.
 
 # errori
-::: errore Assegnare le potenze ai qubit sbagliati ¦ Assigning the powers to the wrong qubits
+::: errore Potenze assegnate ai qubit sbagliati ¦ Powers assigned to the wrong qubits
 Il controllo di peso $2^k$ deve comandare $U^{2^k}$. Con l'ordine rovesciato la trasformata inversa riceve le lancette scambiate, e la lettura non è nemmeno il numero a rovescio.
 @ The control of weight $2^k$ must command $U^{2^k}$. With the order reversed the inverse transform receives the hands swapped, and the reading is not even the number backwards.
 :::
-::: errore Usare la trasformata diretta alla fine ¦ Using the direct transform at the end
+::: errore Trasformata diretta al posto dell'inversa ¦ Direct transform in place of the inverse
 Le potenze controllate hanno già prodotto $\mathrm{QFT}\ket x$. Serve l'inversa; con la diretta si legge $2^t-x$, che è la fase $1-\varphi$.
 @ The controlled powers have already produced $\mathrm{QFT}\ket x$. The inverse is needed; with the direct one we read $2^t-x$, which is the phase $1-\varphi$.
 :::
-::: errore Contare i qubit e dimenticare le porte ¦ Counting the qubits and forgetting the gates
+::: errore Qubit contati senza le porte ¦ Qubits counted without the gates
 Venti cifre chiedono venti controlli, o uno solo riusato, e un milione di applicazioni di $U$. Il registro è la parte economica.
 @ Twenty digits ask for twenty controls, or a single one reused, and a million applications of $U$. The register is the cheap part.
 :::
 
 # esercizi
-::: esercizio Dalla lettura alla fase ¦ From the reading to the phase [base]
+::: esercizio Fase da una lettura di cinque bit ¦ Phase from a five-bit reading [base]
 Con cinque controlli si legge $10100$. Quanto vale $\varphi$? Quante volte ha agito la porta?
 @ With five controls we read $10100$. What is $\varphi$? How many times has the gate acted?
 >>> soluzione
@@ -193,7 +193,7 @@ Con cinque controlli si legge $10100$. Quanto vale $\varphi$? Quante volte ha ag
 **Le porte.** $2^5-1=31$. Le due ultime cifre sono zero: tre controlli bastavano.
 @ **The gates.** $2^5-1=31$. The last two digits are zero: three controls were enough.
 :::
-::: esercizio Le lancette prima della trasformata ¦ The hands before the transform [base]
+::: esercizio Stato dei controlli prima della trasformata ¦ State of the controls before the transform [base]
 Per $\varphi=\tfrac38$ e $t=3$ scrivi le tre lancette dei controlli. Quale stato è, prima della trasformata inversa?
 @ For $\varphi=\tfrac38$ and $t=3$ write the three hands of the controls. Which state is it, before the inverse transform?
 >>> soluzione
@@ -203,7 +203,7 @@ Per $\varphi=\tfrac38$ e $t=3$ scrivi le tre lancette dei controlli. Quale stato
 **Lo stato.** $\mathrm{QFT}\ket3$ su tre qubit: si leggerà $011$.
 @ **The state.** $\mathrm{QFT}\ket3$ on three qubits: we shall read $011$.
 :::
-::: esercizio Una cifra sbagliata ¦ A wrong digit [medio]
+::: esercizio Propagazione di una cifra errata ¦ Propagation of a wrong digit [medio]
 $\varphi=0{,}1011_2$, letta una cifra alla volta. Il primo giro sbaglia, e dà $0$ al posto di $1$. Che lancetta corretta vede il secondo giro? Con quale probabilità legge $1$?
 @ $\varphi=0.1011_2$, read one digit at a time. The first round errs, and gives $0$ instead of $1$. Which corrected hand does the second round see? With what probability does it read $1$?
 >>> soluzione
@@ -216,7 +216,7 @@ $\varphi=0{,}1011_2$, letta una cifra alla volta. Il primo giro sbaglia, e dà $
 **La lettura.** Un errore iniziale si propaga. Nella pratica si ripete più volte il primo giro, e si prende la maggioranza.
 @ **The reading.** An initial error propagates. In practice the first round is repeated several times, and the majority is taken.
 :::
-::: esercizio Potenze gratis e potenze care ¦ Free powers and expensive powers [medio]
+::: esercizio Costo delle potenze di una porta ¦ Cost of the powers of a gate [medio]
 Per $20$ cifre confronta il numero di porte in due casi: $U$ è un circuito da $1000$ porte senza scorciatoie; $U$ è una moltiplicazione modulo $N$, e ogni potenza $U^{2^k}$ costa $1000$ porte.
 @ For $20$ digits compare the number of gates in two cases: $U$ is a circuit of $1000$ gates with no shortcuts; $U$ is a multiplication modulo $N$, and every power $U^{2^k}$ costs $1000$ gates.
 >>> soluzione
@@ -229,7 +229,7 @@ Per $20$ cifre confronta il numero di porte in due casi: $U$ è un circuito da $
 **La lettura.** Il vantaggio enorme di Shor sta qui: sapere elevare al quadrato un numero prima di accendere la macchina quantistica.
 @ **The reading.** Shor's enormous advantage lies here: being able to square a number before switching on the quantum machine.
 :::
-::: esercizio Il limite di un su M ¦ The limit of one over M [avanzato]
+::: esercizio Limite inferiore al numero di applicazioni ¦ Lower bound on the number of applications [avanzato]
 Due porte $U$ e $V$ hanno su $\ket u$ fasi $\varphi$ e $\varphi+\delta$, e coincidono altrove. Dimostra che un circuito che le usa $M$ volte porta a stati distanti al più $2\pi M\delta$. Che cosa ne segue per chi vuole distinguerle?
 @ Two gates $U$ and $V$ have on $\ket u$ phases $\varphi$ and $\varphi+\delta$, and coincide elsewhere. Prove that a circuit that uses them $M$ times leads to states at most $2\pi M\delta$ apart. What follows for someone who wants to tell them apart?
 >>> soluzione
@@ -244,7 +244,7 @@ Due porte $U$ e $V$ hanno su $\ket u$ fasi $\varphi$ e $\varphi+\delta$, e coinc
 :::
 
 # domande
-::: domanda Che cosa scrive la trasformata inversa ¦ What the inverse transform writes
+::: domanda Funzione della trasformata inversa ¦ Function of the inverse transform
 Prima della trasformata inversa la fase è già nel registro dei controlli. Perché la si applica?
 @ Before the inverse transform the phase is already in the register of the controls. Why do we apply it?
 ( ) Per separare i controlli dal bersaglio. | Sono già separati, perché $\ket u$ è uno stato proprio.
@@ -254,7 +254,7 @@ Prima della trasformata inversa la fase è già nel registro dei controlli. Perc
 (x) Perché le lancette diventino cifre leggibili. | Porta $\mathrm{QFT}\ket x$ in $\ket x$.
 @ So that the hands become readable digits. | It takes $\mathrm{QFT}\ket x$ to $\ket x$.
 :::
-::: domanda Una cifra in più ¦ One more digit
+::: domanda Costo di un qubit di controllo in più ¦ Cost of one more control qubit
 Aggiungi un qubit di controllo. Che cosa cambia nel numero di applicazioni di $U$, senza scorciatoie?
 @ You add a control qubit. What changes in the number of applications of $U$, without shortcuts?
 ( ) Aumenta di una. | Il nuovo controllo comanda $2^t$ applicazioni.
@@ -264,7 +264,7 @@ Aggiungi un qubit di controllo. Che cosa cambia nel numero di applicazioni di $U
 ( ) Resta uguale, e le esecuzioni raddoppiano. | L'esecuzione è una sola, e diventa più lunga.
 @ It stays the same, and the runs double. | There is a single run, and it becomes longer.
 :::
-::: domanda Un solo controllo ¦ A single control
+::: domanda Riuso di un solo qubit di controllo ¦ Reuse of a single control qubit
 Quando si può usare un solo qubit di controllo al posto di $t$?
 @ When can a single control qubit be used in place of $t$?
 (x) Quando la macchina può leggere un qubit a metà circuito e decidere la rotazione successiva. | Le cifre lette sostituiscono i controlli della trasformata.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A sequence too long to write
+::: problema Periodic state and sequence of powers
 To factor a number of six hundred digits [it is enough to know the period](unit:algoritmo-di-shor-1) of the powers of a base. The period may have almost six hundred digits too: no memory could contain the list of the powers, and no lifetime would be enough to go through it. How is the distance between two repetitions found without seeing even one?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory $n=21$ and the base is $2$, with period $6$. At the top there are the exponents left after reading the second register, at the bottom the probabilities of reading the first after the transform.
 
-::: previsione The notch changes
+::: previsione Invariance of the period under the reading
 You repeat the reading of the second register, and a different value comes out. What changes in the drawing below?
 ( ) The peaks move by as much as the comb has moved.
 ( ) The number of peaks changes.
@@ -78,7 +78,7 @@ With $Q\ge n^2$ a reading of the first register is, with probability at least $4
 
 In this guise one sees where the speed comes from: the powers $U^{2^k}$ all cost the same, because the ordinary computer has already prepared the constants.
 
-::: approfondimento The reading that can be omitted
+::: approfondimento Optional intermediate reading
 The reading of the second register helps to reason, and the circuit can do without it. If nobody reads it, the first register is in a mixture of combs with different starts, and each gives the same peaks. The final statistics are identical. The first register can be reduced too: reading the digits one at a time, as in the [estimation with a single control](unit:stima-di-fase-2), its $t$ qubits become one, reused $t$ times. The count of the qubits is then dominated by the second register and by the space for multiplying.
 :::
 
@@ -96,7 +96,7 @@ $U$ takes $\ket{a^j}$ to $\ket{a^{j+1}}$. Renaming the index we collect a factor
 
 ## Worked examples {#esempi}
 
-::: esempio Fifteen, from beginning to end
+::: esempio Complete execution for $n=15$
 $n=15$, $a=7$, eight qubits in the first register. The second register gives $4$. What is left, and what can be read?
 
 **The comb.** The powers of $7$ are $1,7,4,13,1,\dots$: the value $4$ comes out for $x=2,6,10,\dots,254$, that is $64$ exponents.
@@ -106,7 +106,7 @@ $n=15$, $a=7$, eight qubits in the first register. The second register gives $4$
 **The reading.** $\tfrac{64}{256}=\tfrac14$ and $\tfrac{192}{256}=\tfrac34$ give $r=4$. With $128$ we have $\tfrac12$, and with $0$ nothing: half of the runs are enough.
 :::
 
-::: esempio The constants to prepare
+::: esempio Constants of the controlled multiplications
 For $n=21$, $a=2$ and nine control qubits, write the numbers $a^{2^k}\bmod21$.
 
 **The first.** $2$, $4$, $16$, then $16^2=256\equiv4$.
@@ -116,7 +116,7 @@ For $n=21$, $a=2$ and nine control qubits, write the numbers $a^{2^k}\bmod21$.
 **The reading.** Eight squarings, by hand. For a key of $2048$ bits they are a few thousand, and a phone does them in an instant.
 :::
 
-::: esempio How many qubits, by the book
+::: esempio Number of qubits for $2048$ bits
 A key has $2048$ bits. How many qubits are needed with the recipe of this lesson?
 
 **The first register.** $Q\ge n^2$ asks for $4096$ qubits.
@@ -173,21 +173,21 @@ With $15$ the circuit reduces to five controlled swaps, because the powers of $2
 
 ## Common mistakes {#errori}
 
-::: errore Reading the first register at once
+::: errore Premature reading of the first register
 After the raising to a power we would read a random exponent and its power. It is what one gets with a die and a calculator.
 :::
 
-::: errore Leaving traces in the service qubits
+::: errore Residue in the ancilla qubits
 Multiplications use extra qubits for the carries. If at the end they contain something that depends on $x$, the exponents stop interfering and the comb is not seen. They must be [undone](unit:porte-a-piu-qubit-3) after each multiplication.
 :::
 
-::: errore Starting with the second register at zero
+::: errore Second register initialised to zero
 For multiplication zero is a dead point: $a\cdot0=0$, and no power appears. The register starts from $1$, that is from $a^0$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Another value [base]
+::: esercizio Exponents compatible with a reading [base]
 In the case $n=15$, $a=7$ the second register gives $13$. Which exponents are left? Do the possible final readings change?
 >>> soluzione
 **The exponents.** $7^3\equiv13$: $3,7,11,\dots,255$ are left.
@@ -195,7 +195,7 @@ In the case $n=15$, $a=7$ the second register gives $13$. Which exponents are le
 **The readings.** Still $0,64,128,192$ with probability $\tfrac14$. The start $3$ has ended up in the phases.
 :::
 
-::: esercizio How many teeth [base]
+::: esercizio Number of terms of the periodic state [base]
 With $n=21$, $a=2$ and $Q=512$ the second register gives $8$. How many exponents are left? Near which readings are the peaks?
 >>> soluzione
 **The teeth.** $2^3=8$: $x=3,9,15,\dots,507$, that is $85$ exponents.
@@ -211,7 +211,7 @@ A number has $b$ bits. The first register has $2b$, and a controlled modular mul
 **Twice the bits.** Eight times. With the best known ordinary method, going from $1024$ to $2048$ bits multiplies the work by about a billion.
 :::
 
-::: esercizio Half a period inside the state [medio]
+::: esercizio Translation by half a period [medio]
 The period is even. After reading the second register you apply to the first a single $H$, on the least significant qubit, and read it. What do you learn? Why is it not enough?
 >>> soluzione
 **The state.** With $r$ even the exponents $x_0+jr$ all have the same parity: qubit $0$ is in $\ket0$ or in $\ket1$, separate from the others.
@@ -221,7 +221,7 @@ The period is even. After reading the second register you apply to the first a s
 **The lesson.** The period concerns the relations among all the terms. A transformation involving the whole register is needed.
 :::
 
-::: esercizio Multiplication is a gate [avanzato]
+::: esercizio Unitarity of modular multiplication [avanzato]
 Prove that $\ket y\to\ket{ay\bmod n}$ is an allowed transformation if $a$ has no factors in common with $n$, and that it is not otherwise. What is done with the configurations $y\ge n$?
 >>> soluzione
 **With $a$ invertible.** If $ay\equiv az$, multiplying by $a^{-1}$ we have $y\equiv z$: the function swaps the remainders with one another without overlapping. It is a permutation of the configurations, hence unitary.
@@ -233,21 +233,21 @@ Prove that $\ket y\to\ket{ay\bmod n}$ is an allowed transformation if $a$ has no
 
 ## Did you get it? {#domande}
 
-::: domanda The role of the intermediate reading
+::: domanda Function of the intermediate reading
 After the raising to a power the second register is read. What is obtained?
 (x) A first register with equally spaced exponents, at distance $r$. | They are those that give the same power.
 ( ) The period. | We get a random power, which alone says little.
 ( ) The exponent corresponding to that power. | Many are left, all together.
 :::
 
-::: domanda Where the speed comes from
+::: domanda Exponentiation by repeated squaring
 A register of $4096$ controls commands powers up to $a^{2^{4095}}$. Why is the circuit not endlessly long?
 ( ) Because the machine runs all the powers together. | The multiplications are $4096$, one after the other.
 ( ) Because the high powers are always $1$. | It happens for $15$, and for large numbers almost never.
 (x) Because each power is a single multiplication by a constant computed beforehand. | Repeated squaring finds it on an ordinary computer.
 :::
 
-::: domanda Two different runs
+::: domanda Variability between runs
 In two runs the second register gives different values, and the first gives $85$ and $341$. Can they be used together?
 (x) Yes: both are close to multiples of $\tfrac Qr$. | The position of the peaks depends only on the period.
 ( ) No: the combs were different. | The step was the same, and the start disappears from the probabilities.

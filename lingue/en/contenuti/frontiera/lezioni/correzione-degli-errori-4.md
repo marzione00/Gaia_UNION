@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Growing without drowning
+::: problema Scalability of codes
 In the lesson on [Shor's algorithm](unit:algoritmo-di-shor-4) thousands of qubits were needed with errors around one in ten billion. Today's qubits err once in a thousand. The code with seven reaches two in a hundred thousand, and to go lower the distance must be increased. But the questions grow longer, involve distant qubits, and every extra gate brings further errors. Can one grow at will without the remedy becoming the problem?
 :::
 
@@ -87,7 +87,7 @@ The exponent is the minimum number of errors that deceive the code. Below the th
 3. The physical qubits are $2d^2-1$. Multiply by the logical qubits of the computation.
 :::
 
-::: approfondimento From paper to the laboratories
+::: approfondimento Experimental realisations
 At the end of $2024$ the Google group showed three surfaces on the same type of circuit, with distance $3$, $5$ and $7$: the error fell each time by $2.14$. The largest, with $101$ qubits, erred in $0.14\%$ of the rounds, and the data lived $2.4$ times longer than the best of its components. In the same series a line of qubits protected from flips only, $29$ long, met about once an hour a collective failure, which no model of independent errors foresees. It is a reminder: the theory assumes scattered errors, and nature at times sends them in groups.
 
 Other codes save qubits by asking for longer connections. In $2024$ an IBM group described a **low-density** code that hosts twelve logical qubits, at distance $12$, in $288$ physical qubits: with surfaces, for equal protection, nearly three thousand would be needed. Each question stays short, six qubits, and some of them are far away. Atoms and ions, which can be moved, are natural candidates.
@@ -103,7 +103,7 @@ Other codes save qubits by asking for longer connections. In $2024$ an IBM group
 
 ## Worked examples {#esempi}
 
-::: esempio Three distances compared
+::: esempio Logical error at three distances
 With perfect questions, the error of the data is this. Where does growing pay?
 
 | $p$ | $d=3$ | $d=5$ | $d=7$ |
@@ -120,7 +120,7 @@ With perfect questions, the error of the data is this. Where does growing pay?
 **The reading.** Far from the threshold the same technology, a little better, yields much more. Halving $p$ is worth doubling $\Lambda$.
 :::
 
-::: esempio The estimate
+::: esempio Distance for a given logical error
 At distance $7$ the error per round is $1.43\cdot10^{-3}$, with $\Lambda=2.14$. What distance leads to one in a million? How many qubits? And with $\Lambda=4$?
 
 **The steps.** One must divide by $1430$. $2.14^9\simeq941$ is too little, $2.14^{10}\simeq2014$ is enough: ten steps, $d=27$.
@@ -130,7 +130,7 @@ At distance $7$ the error per round is $1.43\cdot10^{-3}$, with $\Lambda=2.14$. 
 **A better $\Lambda$.** $4^5=1024$, $4^6=4096$: six steps, $d=19$, $721$ qubits. With the same target the machine is halved.
 :::
 
-::: esempio The bill for RSA
+::: esempio Physical qubits for RSA-$2048$
 A computation asks for $6200$ logical qubits. With $1457$ physical qubits each, how many are they in all? Why do published estimates reach twenty million or fall below a million?
 
 **The product.** $6200\cdot1457\simeq9$ million.
@@ -209,21 +209,21 @@ The table of remedies has a row for each combination of lights: $4096$ for dista
 
 ## Common mistakes {#errori}
 
-::: errore More qubits, more protection
+::: errore Protection growing with the qubits
 It holds only below the threshold. Above it, each added qubit brings more errors than it helps to find. The first question to ask of an announcement is how large $\Lambda$ is, and whether it exceeds one.
 :::
 
-::: errore Believing that the decoder finds the true error
+::: errore True error and equivalent correction
 It finds a short explanation, often different from the true one. If the two differ by a loop, the data is safe all the same. What counts is the crossing, and the path makes no difference.
 :::
 
-::: errore Comparing errors and forgetting time
+::: errore Neglected duration of the correction cycle
 An error is given per round of questions. A round lasts a millionth of a second in superconducting circuits, and fractions of a second in ions. A machine with errors ten times smaller and rounds a hundred thousand times slower may lose the race, or win it: it depends on the computation.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the surface [base]
+::: esercizio Parameters of a surface [base]
 How many qubits, how many questions and how many repairable errors does a surface of distance $9$ have?
 >>> soluzione
 **The qubits.** $81$ for the data and $80$ service ones, one per question: $161$.
@@ -231,7 +231,7 @@ How many qubits, how many questions and how many repairable errors does a surfac
 **The errors.** Any $\tfrac{9-1}2=4$.
 :::
 
-::: esercizio A single light [base]
+::: esercizio Isolated syndrome in the lattice [base]
 A single light goes on, in the middle of the surface. What happened? What remedy does the decoder propose?
 >>> soluzione
 **The error.** A chain has two ends. If only one is seen, the other is on the top or bottom edge.
@@ -239,7 +239,7 @@ A single light goes on, in the middle of the surface. What happened? What remedy
 **The remedy.** The shortest chain from the light to the nearest edge.
 :::
 
-::: esercizio Reading an experiment [medio]
+::: esercizio Error suppression factor [medio]
 With distance $3$, $5$ and $7$ errors per round of $5.5\cdot10^{-4}$, $3.8\cdot10^{-5}$ and $5\cdot10^{-6}$ are measured. What is $\Lambda$ in the two steps? What error do you expect at distance $9$, with the same factor as in the last step?
 >>> soluzione
 **The steps.** $\tfrac{5.5\cdot10^{-4}}{3.8\cdot10^{-5}}\simeq14$ and $\tfrac{3.8\cdot10^{-5}}{5\cdot10^{-6}}\simeq8$.
@@ -249,7 +249,7 @@ With distance $3$, $5$ and $7$ errors per round of $5.5\cdot10^{-4}$, $3.8\cdot1
 **The caution.** The factor falls from one step to the next. It may be an uncertainty of the measurement, or the first sign of errors the code does not know about.
 :::
 
-::: esercizio The first term [medio]
+::: esercizio Leading term of the logical error [medio]
 At distance $3$, $18$ pairs of errors out of $36$ deceive, at distance $5$, $292$ triples out of $2300$ do. With $p=1\%$, estimate the two final errors and their ratio.
 >>> soluzione
 **The two values.** $18\cdot10^{-4}=0.18\%$ and $292\cdot10^{-6}=0.029\%$. The full count gives $0.17\%$ and $0.027\%$.
@@ -257,7 +257,7 @@ At distance $3$, $18$ pairs of errors out of $36$ deceive, at distance $5$, $292
 **The ratio.** About $6$: it is $\Lambda$ at this probability. With $p=0.1\%$ it would be about $62$.
 :::
 
-::: esercizio Holding a computation together [avanzato]
+::: esercizio Distance required for a long computation [avanzato]
 A computation uses $1000$ logical qubits for $10^9$ rounds. What error per qubit and per round leaves a success probability of at least $\tfrac12$? What distance is needed with $\varepsilon_7=1.43\cdot10^{-3}$ and $\Lambda=4$? How many physical qubits?
 >>> soluzione
 **The error.** The chances of erring are $10^{12}$. $e^{-10^{12}\varepsilon}\ge\tfrac12$ requires $\varepsilon\le7\cdot10^{-13}$.
@@ -269,21 +269,21 @@ A computation uses $1000$ logical qubits for $10^9$ rounds. What error per qubit
 
 ## Did you get it? {#domande}
 
-::: domanda What the decoder sees
+::: domanda Information available to the decoder
 A chain of four $X$s, entirely inside the surface, lights how many lights?
 ( ) Four, one per error. | The tiles between two errors count two, and stay off.
 (x) Two, at the ends. | Where the chain passes, the parity is even.
 ( ) None, because four is even. | Each tile counts its own neighbours: those at the ends find one.
 :::
 
-::: domanda Above the threshold
+::: domanda Behaviour above the threshold
 A group builds surfaces of distance $3$, $5$ and $7$, and finds errors of $3\%$, $3.3\%$ and $3.6\%$. What do you advise?
 ( ) Repeat the questions less often. | The errors would have more time to accumulate.
 (x) Improve gates and measurements before growing. | They are slightly above the threshold: a small improvement of the components reverses the trend.
 ( ) Move to distance $9$. | With $\Lambda<1$ the next will be worse.
 :::
 
-::: domanda Where one saves
+::: domanda Strategies for reducing the physical qubits
 To reduce the physical qubits of a computation, which of these advances helps least?
 (x) A roomier refrigerator. | It lets one put in more of them, and the number needed stays the same.
 ( ) Codes that protect several qubits together. | Twelve logical qubits in $288$ physical ones, against thousands.

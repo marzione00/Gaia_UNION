@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una tabella da raccontare in una riga
+::: problema Sintesi di una tabella di vendite
 Una tabella contiene le vendite di cento prodotti in cinquanta negozi: cinquemila numeri. Chi la guarda intuisce che gran parte si spiega così: ci sono negozi grandi e piccoli, e prodotti richiesti e poco richiesti. Bastano allora cinquanta numeri per i negozi e cento per i prodotti. Come si trova la migliore descrizione di questo tipo, e quanto si perde accontentandosi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il primo strato
+::: previsione Migliore approssimazione di rango uno
 Si vuole approssimare $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ con una matrice di rango $1$. Quale strato è il migliore?
 ( ) $\begin{pmatrix}0&0\\4&5\end{pmatrix}$, la riga con i numeri più grandi.
 ( ) $\begin{pmatrix}3&0\\4&0\end{pmatrix}$, la prima colonna.
@@ -82,7 +82,7 @@ Sia $A_k=\sum_{i=1}^{k}\sigma_i\vect{u}_i\vect{v}_i^{\mathsf T}$ la somma dei pr
 
 La quota $\tfrac{\sigma_1^2+\dots+\sigma_k^2}{\sigma_1^2+\dots+\sigma_r^2}$ dice quanta parte della matrice, in somma di quadrati, è spiegata dai primi $k$ strati.
 
-::: approfondimento Una teoria nata cinque volte
+::: approfondimento Storia della decomposizione
 La decomposizione fu scoperta separatamente da Beltrami nel 1873, da Jordan nel 1874, e poi da Sylvester, Schmidt e Weyl, ognuno partendo da un problema diverso: forme bilineari, equazioni integrali, disuguaglianze fra autovalori. Eckart e Young, nel 1936, la usarono per la psicologia, cercando di riassumere tabelle di punteggi. Restò uno strumento teorico finché negli anni Sessanta Golub, Kahan e Reinsch trovarono un modo stabile di calcolarla. Da allora compare nella compressione delle immagini, nei motori di ricerca, nella genetica, nella visione dei robot. È un caso frequente in matematica: un'idea è pronta da un secolo quando arriva il calcolatore capace di usarla.
 :::
 
@@ -98,7 +98,7 @@ Quindi $\lVert A-B\rVert\ge\sigma_{k+1}$, e $A_k$ raggiunge il minimo. Il caso d
 
 ## Esempi svolti {#esempi}
 
-::: esempio Scomporre una matrice due per due
+::: esempio Decomposizione di una matrice di ordine due
 Scrivere $U$, $\Sigma$, $V$ e gli strati di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 
 **Gli ingredienti.** $\sigma_1=3\sqrt5$, $\sigma_2=\sqrt5$; $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$, $\vect{v}_2=\tfrac1{\sqrt2}(1,-1)$; $\vect{u}_1=\tfrac1{\sqrt{10}}(1,3)$, $\vect{u}_2=\tfrac1{\sqrt{10}}(3,-1)$.
@@ -108,7 +108,7 @@ Scrivere $U$, $\Sigma$, $V$ e gli strati di $A=\begin{pmatrix}3&0\\4&5\end{pmatr
 **La somma.** $\begin{pmatrix}1{,}5+1{,}5&1{,}5-1{,}5\\4{,}5-0{,}5&4{,}5+0{,}5\end{pmatrix}=\begin{pmatrix}3&0\\4&5\end{pmatrix}$. Il primo strato spiega $\tfrac{45}{50}=90\%$ della somma dei quadrati.
 :::
 
-::: esempio Tre negozi e due prodotti
+::: esempio Matrice di rango uno
 Le vendite sono $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, negozi in riga e prodotti in colonna. Trovare la decomposizione.
 
 **L'osservazione.** La seconda colonna è il doppio della prima: rango $1$, un solo strato. $A=(2,1,3)^{\mathsf T}(1,2)$.
@@ -118,7 +118,7 @@ Le vendite sono $A=\begin{pmatrix}2&4\\1&2\\3&6\end{pmatrix}$, negozi in riga e 
 **Il controllo.** La somma dei quadrati di $A$ è $4+16+1+4+9+36=70$. I negozi stanno come $2:1:3$, i prodotti come $1:2$, e sei numeri si riducono a cinque. Con tabelle grandi il risparmio diventa enorme.
 :::
 
-::: esempio Quanto si perde
+::: esempio Errore di un troncamento
 Una matrice $100\times 50$ ha valori singolari $80,\,20,\,5,\,2$ e poi soltanto valori minori di $0{,}1$. Quanti strati servono per spiegare il $99\%$ della somma dei quadrati, e quanti numeri occorre conservare?
 
 **La somma.** $6400+400+25+4=6829$; i restanti $46$ valori aggiungono meno di $0{,}5$.
@@ -130,21 +130,21 @@ Una matrice $100\times 50$ ha valori singolari $80,\,20,\,5,\,2$ e poi soltanto 
 
 ## Gli errori tipici {#errori}
 
-::: errore Scrivere $V$ al posto di $V^{\mathsf T}$
+::: errore Omissione della trasposizione di $V$
 Nel prodotto compare $V^{\mathsf T}$, con i vettori singolari destri in riga. Molti programmi restituiscono direttamente la trasposta: conviene controllare moltiplicando i tre fattori.
 :::
 
-::: errore Scegliere i segni di $\vect{u}_i$ e $\vect{v}_i$ ognuno per conto suo
+::: errore Segni indipendenti dei vettori singolari
 Cambiando segno a entrambi lo strato resta uguale; cambiandolo a uno solo lo strato si rovescia. Per questo si calcola $\vect{u}_i=\tfrac1{\sigma_i}A\vect{v}_i$, senza cercarlo a parte.
 :::
 
-::: errore Leggere un significato in ogni strato
+::: errore Significato attribuito a ogni componente
 Gli strati sono i migliori per ridurre l'errore, e la perpendicolarità li obbliga a contenere segni misti. Il primo ha spesso un'interpretazione chiara, i successivi sono correzioni, che possono mescolare più cause.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Uno strato solo [base]
+::: esercizio Decomposizione di una matrice singolare [base]
 Trova la decomposizione di $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
 >>> soluzione
 **Il prodotto.** $(2,1)^{\mathsf T}(1,1)$: rango $1$.
@@ -154,7 +154,7 @@ Trova la decomposizione di $\begin{pmatrix}2&2\\1&1\end{pmatrix}$.
 **I vettori.** $\vect{u}_1=\tfrac1{\sqrt5}(2,1)$, $\vect{v}_1=\tfrac1{\sqrt2}(1,1)$; $\sigma_2=0$.
 :::
 
-::: esercizio Dalle quote agli strati [base]
+::: esercizio Quota conservata dalle prime componenti [base]
 I valori singolari sono $12,\,5,\,1$. Quanta parte della somma dei quadrati spiegano i primi due strati, e quanto vale $\lVert A-A_2\rVert_F$?
 >>> soluzione
 **La quota.** $\tfrac{144+25}{170}\approx 99{,}4\%$.
@@ -162,7 +162,7 @@ I valori singolari sono $12,\,5,\,1$. Quanta parte della somma dei quadrati spie
 **L'errore.** Resta soltanto $\sigma_3$: vale $1$.
 :::
 
-::: esercizio Una decomposizione completa [medio]
+::: esercizio Decomposizione completa [medio]
 Scrivi la decomposizione di $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e la migliore approssimazione di rango $1$.
 >>> soluzione
 **A destra.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$: $\sigma_1=2\sqrt2$ con $\tfrac1{\sqrt2}(1,1)$, $\sigma_2=\sqrt2$ con $\tfrac1{\sqrt2}(1,-1)$.
@@ -172,7 +172,7 @@ Scrivi la decomposizione di $A=\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e la migli
 **Il primo strato.** $2\sqrt2\,(1,0)^{\mathsf T}\tfrac1{\sqrt2}(1,1)=\begin{pmatrix}2&2\\0&0\end{pmatrix}$. Qui il migliore strato è proprio la prima riga, perché le due righe sono perpendicolari.
 :::
 
-::: esercizio Matrici ortogonali e simmetriche [medio]
+::: esercizio Casi ortogonale e simmetrico [medio]
 Descrivi la decomposizione ai valori singolari di una matrice ortogonale $Q$ e di una simmetrica con autovalori $5$ e $-2$.
 >>> soluzione
 **L'ortogonale.** $Q=Q\,I\,I^{\mathsf T}$: tutti i valori singolari sono $1$. Nessuno strato è più importante degli altri.
@@ -180,7 +180,7 @@ Descrivi la decomposizione ai valori singolari di una matrice ortogonale $Q$ e d
 **La simmetrica.** $A=5\vect{q}_1\vect{q}_1^{\mathsf T}-2\vect{q}_2\vect{q}_2^{\mathsf T}$. I valori singolari devono essere positivi: $5$ e $2$, con $\vect{u}_2=-\vect{q}_2$ e $\vect{v}_2=\vect{q}_2$.
 :::
 
-::: esercizio La distanza dalla singolarità [avanzato]
+::: esercizio Distanza dalla matrice singolare più vicina [avanzato]
 $A$ è quadrata e invertibile. Quanto è grande, come minimo, una modifica $E$ che rende $A+E$ priva di inversa? Applica il risultato a $\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 >>> soluzione
 **La traduzione.** $A+E$ è priva di inversa quando ha rango al massimo $n-1$. Si cerca la distanza di $A$ dalle matrici di quel rango.
@@ -194,21 +194,21 @@ $A$ è quadrata e invertibile. Quanto è grande, come minimo, una modifica $E$ c
 
 ## Hai capito? {#domande}
 
-::: domanda Il rango dai valori singolari
+::: domanda Rango dai valori singolari
 Una matrice $5\times 3$ ha valori singolari $7,\,2,\,0$. Qual è il rango, e quanto misura il nucleo?
 (x) Rango $2$, nucleo di dimensione $1$. | Due valori diversi da zero, e $3-2=1$.
 ( ) Rango $3$, nucleo nullo. | Lo zero conta come una direzione perduta.
 ( ) Rango $2$, nucleo di dimensione $3$. | Il nucleo sta nello spazio di partenza, che ha dimensione $3$; $5-2=3$ è la dimensione del nucleo di $A^{\mathsf T}$.
 :::
 
-::: domanda Aggiungere uno strato
+::: domanda Aumento del rango di un'approssimazione
 Hai già calcolato $A_3$ e vuoi $A_4$. Che cosa devi fare?
 ( ) Ricalcolare i primi tre strati. | Gli strati sono perpendicolari e restano gli stessi.
 (x) Sommare $\sigma_4\vect{u}_4\vect{v}_4^{\mathsf T}$. | Il quadrato dell'errore diminuisce esattamente di $\sigma_4^2$.
 ( ) Cercare la migliore matrice di rango $4$ provando molte combinazioni. | Il teorema dà la risposta senza tentativi.
 :::
 
-::: domanda Valori tutti simili
+::: domanda Valori singolari quasi uguali
 I valori singolari di una matrice sono $10{,}2;\;10{,}1;\;9{,}9;\;9{,}8$. Che cosa si può dire della compressione?
 ( ) Due strati bastano, perché i valori sono grandi. | Conta il confronto fra loro: due strati spiegano circa metà.
 ( ) Il rango è $1$. | Il rango è $4$, perché quattro valori sono diversi da zero.

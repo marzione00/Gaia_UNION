@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un esponente di trecento cifre ¦ An exponent of three hundred digits
+::: problema Potenze con esponenti molto grandi ¦ Powers with very large exponents
 Ogni volta che un browser apre una pagina protetta, un calcolatore eleva un numero di trecento cifre a un esponente di trecento cifre, modulo un altro numero altrettanto lungo. Moltiplicare tante volte quanto dice l'esponente richiederebbe più tempo dell'età dell'universo, su qualunque macchina. Eppure la pagina compare in un istante. Come?
 @ Every time a browser opens a secure page, a computer raises a number of three hundred digits to an exponent of three hundred digits, modulo another equally long number. Multiplying as many times as the exponent says would take longer than the age of the universe, on any machine. And yet the page appears in an instant. How?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Scales give the weight, and from the weight we go back to the standard weights used. From the result of a modular power, going back to the exponent is a problem for which no fast method is known, and part of cryptography rests on this asymmetry.
 
 # esperimento
-::: previsione Quante moltiplicazioni ¦ How many multiplications
+::: previsione Costo dell'esponenziazione veloce ¦ Cost of fast exponentiation
 Per calcolare $3^{1000}$ modulo $7$, riducendo a ogni passo, quante moltiplicazioni servono al massimo con il metodo dei quadrati?
 @ To calculate $3^{1000}$ modulo $7$, reducing at every step, how many multiplications are needed at most with the method of squares?
 ( ) $999$
@@ -89,7 +89,7 @@ Se $m$ e $n$ sono primi fra loro, per ogni coppia di resti $r,s$ esiste un solo 
 :::
 Per trovare $x$ si parte dalla prima condizione, $x=r+mk$, e la si mette nella seconda: $mk\equiv s-r\pmod n$, una congruenza che si risolve con l'inverso di $m$. Un numero diventa così un elenco di resti piccoli, e somme e prodotti si fanno su ciascun resto separatamente, anche su macchine diverse.
 @ To find $x$ start from the first condition, $x=r+mk$, and put it in the second: $mk\equiv s-r\pmod n$, a congruence solved with the inverse of $m$. A number thus becomes a list of small remainders, and sums and products are done on each remainder separately, even on different machines.
-::: approfondimento Riconoscere un primo senza scomporlo ¦ Recognising a prime without factoring it
+::: approfondimento Test di primalità di Fermat ¦ Fermat primality test
 Il teorema di Fermat, letto al contrario, è un rivelatore. Se $2^{n-1}$ è diverso da $1$ modulo $n$, allora $n$ è composto, e lo si sa senza conoscerne alcun divisore. Se il risultato è $1$, $n$ è sospettato di essere primo, senza certezza: $341=11\cdot31$ supera la prova con base $2$ e la fallisce con base $3$. Esistono numeri che ingannano tutte le basi prime con essi, i numeri di Carmichael, il più piccolo dei quali è $561=3\cdot11\cdot17$. Una versione rafforzata della prova, dovuta a Gary Miller e Michael Rabin, elimina il difetto: per ogni $n$ composto almeno tre quarti delle basi lo smascherano. Dopo quaranta basi scelte a caso la probabilità di essere ingannati è minore di $4^{-40}$, molto più piccola di quella di un guasto del calcolatore. I numeri primi della crittografia si trovano così, provando numeri a caso. Nel 2002 tre ricercatori indiani, Agrawal, Kayal e Saxena, trovarono anche un metodo rapido e privo di qualunque incertezza.
 @ Fermat's theorem, read backwards, is a detector. If $2^{n-1}$ is different from $1$ modulo $n$, then $n$ is composite, and we know it without knowing any of its divisors. If the result is $1$, $n$ is suspected of being prime, without certainty: $341=11\cdot31$ passes the test with base $2$ and fails it with base $3$. There are numbers that deceive all the bases coprime to them, the Carmichael numbers, the smallest of which is $561=3\cdot11\cdot17$. A strengthened version of the test, due to Gary Miller and Michael Rabin, removes the defect: for every composite $n$ at least three quarters of the bases unmask it. After forty bases chosen at random the probability of being deceived is less than $4^{-40}$, much smaller than that of a computer fault. The prime numbers of cryptography are found this way, by trying numbers at random. In 2002 three Indian researchers, Agrawal, Kayal and Saxena, also found a method that is fast and free of any uncertainty.
 :::
@@ -103,7 +103,7 @@ Il teorema di Fermat, letto al contrario, è un rivelatore. Se $2^{n-1}$ è dive
 @ **The product for $\varphi$.** In the same correspondence $x$ is coprime to $mn$ if and only if its two remainders are coprime to $m$ and to $n$: $\varphi(mn)=\varphi(m)\varphi(n)$. $\square$
 
 # esempi
-::: esempio Le ultime due cifre ¦ The last two digits
+::: esempio Ultime due cifre di una potenza ¦ Last two digits of a power
 Trovare le ultime due cifre di $7^{222}$.
 @ Find the last two digits of $7^{222}$.
 **Il modulo.** $100$, con $\varphi(100)=100\cdot\tfrac12\cdot\tfrac45=40$. Quindi $7^{40}\equiv1$ e $7^{222}\equiv7^{22}$.
@@ -113,7 +113,7 @@ Trovare le ultime due cifre di $7^{222}$.
 **Il risultato.** $49$.
 @ **The result.** $49$.
 :::
-::: esempio Il problema di Sunzi ¦ Sunzi's problem
+::: esempio Problema di Sunzi ¦ Sunzi's problem
 Un testo cinese di circa sedici secoli fa chiede un numero che diviso per $3$ dia resto $2$, per $5$ resto $3$, per $7$ resto $2$.
 @ A Chinese text of about sixteen centuries ago asks for a number that divided by $3$ leaves remainder $2$, by $5$ remainder $3$, by $7$ remainder $2$.
 **Primo e terzo insieme.** Resto $2$ sia per $3$ sia per $7$: $x=2+21k$.
@@ -123,7 +123,7 @@ Un testo cinese di circa sedici secoli fa chiede un numero che diviso per $3$ di
 **La soluzione.** $x=23$, e tutte le altre a distanza $105$: $128,233,\dots$
 @ **The solution.** $x=23$, and all the others at distance $105$: $128,233,\dots$
 :::
-::: esempio Un composto smascherato ¦ A composite unmasked
+::: esempio Composto rivelato dal test di Fermat ¦ Composite revealed by the Fermat test
 $91$ è primo?
 @ Is $91$ prime?
 **La prova.** Si calcola $2^{90}$ modulo $91$. In binario $90=1011010$.
@@ -173,21 +173,21 @@ Fra i numeri sotto diecimila la base $2$ si lascia ingannare ventidue volte, e t
 @ Among the numbers below ten thousand base $2$ is deceived twenty-two times, and three bases together very few. For large numbers chosen at random deceptions are even rarer.
 
 # errori
-::: errore Ridurre l'esponente modulo $n$ ¦ Reducing the exponent modulo $n$
+::: errore Esponente ridotto modulo $n$ ¦ Exponent reduced modulo $n$
 Modulo $7$ l'esponente si riduce modulo $6$. Con $3^{1000}$, usare $1000\equiv6\pmod7$ darebbe $3^6\equiv1$ al posto di $4$.
 @ Modulo $7$ the exponent is reduced modulo $6$. With $3^{1000}$, using $1000\equiv6\pmod7$ would give $3^6\equiv1$ instead of $4$.
 :::
-::: errore Applicare Eulero senza controllare ¦ Applying Euler without checking
+::: errore Teorema di Eulero senza coprimalità ¦ Euler's theorem without coprimality
 $6^{\varphi(20)}=6^8\equiv16\pmod{20}$, e il teorema prometterebbe $1$. L'ipotesi è che base e modulo siano primi fra loro.
 @ $6^{\varphi(20)}=6^8\equiv16\pmod{20}$, and the theorem would promise $1$. The hypothesis is that base and modulus are coprime.
 :::
-::: errore Prendere la prova di Fermat per una certezza ¦ Taking Fermat's test for a certainty
+::: errore Certezza attribuita al test di Fermat ¦ Certainty attributed to the Fermat test
 Un risultato diverso da $1$ dimostra che il numero è composto. Un risultato uguale a $1$ è un indizio, che si rafforza cambiando base.
 @ A result different from $1$ proves that the number is composite. A result equal to $1$ is a clue, which is strengthened by changing base.
 :::
 
 # esercizi
-::: esercizio Potenze rapide ¦ Fast powers [base]
+::: esercizio Esponenziazione per quadrati ¦ Exponentiation by squaring [base]
 Calcola $5^{11}$ modulo $13$ con i quadrati, e $2^{100}$ modulo $11$ con il teorema di Fermat.
 @ Calculate $5^{11}$ modulo $13$ with squares, and $2^{100}$ modulo $11$ with Fermat's theorem.
 >>> soluzione
@@ -200,7 +200,7 @@ Calcola $5^{11}$ modulo $13$ con i quadrati, e $2^{100}$ modulo $11$ con il teor
 **La seconda.** $2^{10}\equiv1$, quindi $2^{100}\equiv1$.
 @ **The second.** $2^{10}\equiv1$, hence $2^{100}\equiv1$.
 :::
-::: esercizio La funzione di Eulero ¦ Euler's function [base]
+::: esercizio Valori della funzione di Eulero ¦ Values of Euler's function [base]
 Calcola $\varphi(12)$, $\varphi(35)$ e $\varphi(1000)$. Per $12$ elenca i numeri contati.
 @ Calculate $\varphi(12)$, $\varphi(35)$ and $\varphi(1000)$. For $12$ list the numbers counted.
 >>> soluzione
@@ -210,7 +210,7 @@ Calcola $\varphi(12)$, $\varphi(35)$ e $\varphi(1000)$. Per $12$ elenca i numeri
 **Gli altri.** $\varphi(35)=4\cdot6=24$; $\varphi(1000)=1000\cdot\tfrac12\cdot\tfrac45=400$.
 @ **The others.** $\varphi(35)=4\cdot6=24$; $\varphi(1000)=1000\cdot\tfrac12\cdot\tfrac45=400$.
 :::
-::: esercizio Il cestino di uova ¦ The basket of eggs [medio]
+::: esercizio Sistema di tre congruenze ¦ System of three congruences [medio]
 Prendendo le uova a $3$ a $3$ ne avanza $1$, a $4$ a $4$ ne avanzano $2$, a $5$ a $5$ ne avanzano $3$. Quante sono, se sono meno di $100$?
 @ Taking the eggs $3$ at a time $1$ is left over, $4$ at a time $2$ are left over, $5$ at a time $3$ are left over. How many are there, if they are fewer than $100$?
 >>> soluzione
@@ -223,7 +223,7 @@ Prendendo le uova a $3$ a $3$ ne avanza $1$, a $4$ a $4$ ne avanzano $2$, a $5$ 
 **Il controllo.** $58=19\cdot3+1=14\cdot4+2=11\cdot5+3$.
 @ **The check.** $58=19\cdot3+1=14\cdot4+2=11\cdot5+3$.
 :::
-::: esercizio L'inverso con una potenza ¦ The inverse with a power [medio]
+::: esercizio Inverso con il teorema di Fermat ¦ Inverse by Fermat's theorem [medio]
 Dimostra che per $p$ primo e $a\not\equiv0$ l'inverso di $a$ è $a^{p-2}$. Usalo per trovare l'inverso di $3$ modulo $17$, e confronta con Euclide.
 @ Prove that for $p$ prime and $a\not\equiv0$ the inverse of $a$ is $a^{p-2}$. Use it to find the inverse of $3$ modulo $17$, and compare with Euclid.
 >>> soluzione
@@ -236,7 +236,7 @@ Dimostra che per $p$ primo e $a\not\equiv0$ l'inverso di $a$ è $a^{p-2}$. Usalo
 **Euclide.** $17=5\cdot3+2$, $3=1\cdot2+1$: $1=3-2=3-(17-5\cdot3)=6\cdot3-17$. Ancora $6$.
 @ **Euclid.** $17=5\cdot3+2$, $3=1\cdot2+1$: $1=3-2=3-(17-5\cdot3)=6\cdot3-17$. Again $6$.
 :::
-::: esercizio Il teorema di Wilson ¦ Wilson's theorem [avanzato]
+::: esercizio Teorema di Wilson ¦ Wilson's theorem [avanzato]
 Dimostra che per $p$ primo $(p-1)!\equiv-1\pmod p$. Che cosa accade se $n>4$ è composto?
 @ Prove that for $p$ prime $(p-1)!\equiv-1\pmod p$. What happens if $n>4$ is composite?
 >>> soluzione
@@ -254,7 +254,7 @@ Dimostra che per $p$ primo $(p-1)!\equiv-1\pmod p$. Che cosa accade se $n>4$ è 
 :::
 
 # domande
-::: domanda Un esponente grande ¦ A large exponent
+::: domanda Riduzione di un esponente grande ¦ Reduction of a large exponent
 $10^{602}$ modulo $7$ è uguale a:
 @ $10^{602}$ modulo $7$ equals:
 ( ) $10^0$, perché $602=86\cdot7$. | Gli esponenti si riducono modulo $6$.
@@ -264,7 +264,7 @@ $10^{602}$ modulo $7$ è uguale a:
 ( ) $3$, perché $10\equiv3$. | La base si riduce così, e l'esponente resta da trattare.
 @ $3$, because $10\equiv3$. | The base is reduced like this, and the exponent remains to be dealt with.
 :::
-::: domanda Il risultato della prova ¦ The result of the test
+::: domanda Interpretazione di un test di Fermat ¦ Interpretation of a Fermat test
 Per un certo $n$ si trova $2^{n-1}\equiv5\pmod n$. Allora:
 @ For a certain $n$ we find $2^{n-1}\equiv5\pmod n$. Then:
 ( ) $n$ è primo. | Per un primo dispari il risultato sarebbe $1$.
@@ -274,7 +274,7 @@ Per un certo $n$ si trova $2^{n-1}\equiv5\pmod n$. Allora:
 (x) $n$ è composto. | È la contronominale del teorema di Fermat.
 @ $n$ is composite. | It is the contrapositive of Fermat's theorem.
 :::
-::: domanda Ricostruire dai resti ¦ Rebuilding from the remainders
+::: domanda Moduli non coprimi ¦ Non-coprime moduli
 Di un numero si conoscono i resti modulo $4$ e modulo $6$. Il teorema cinese garantisce che sia individuato modulo $24$?
 @ We know the remainders of a number modulo $4$ and modulo $6$. Does the Chinese theorem guarantee that it is determined modulo $24$?
 ( ) Sì, $4\cdot6=24$. | Il teorema chiede moduli primi fra loro.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Equal or different?
+::: problema Comparison of the two values of a function
 A closed box computes a function $f$ that takes one bit and returns one bit. The computation lasts an hour. You care about one thing only: are $f(0)$ and $f(1)$ equal or different? With an ordinary machine two hours are needed, because both must be computed. Can it be done in one?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the box $U_f$ stands in the middle of the circuit. Qubit $1$ carries the input, qubit $0$ the output. The two values of $f$ are chosen and we advance one time step at a time: the discs show the four amplitudes, with their sign.
 
-::: previsione What is read
+::: previsione Reading for the identity function
 The box computes $f(x)=x$. After the box and the last $H$ qubit $1$ is measured. What comes out?
 ( ) $0$ or $1$ evenly, because the input was a superposition.
 ( ) Always $0$.
@@ -83,7 +83,7 @@ The sign in front of the final state is $(-1)^{f(0)}$. It would be the missing i
 
 **What the advantage is worth.** A reversible box is built by [computing and then undoing](unit:porte-a-piu-qubit-3), so it contains about twice the gates of the ordinary program. One quantum question then costs as much as two ordinary ones, and in this case the practical gain is nil. The result matters for another reason: it proves that the number of questions can fall below a limit that ordinary machines cannot cross. In the next lessons the distance grows until it becomes enormous.
 
-::: approfondimento The 1985 version
+::: approfondimento Deutsch's original formulation
 In Deutsch's original paper the output started from $\ket0$, and the method answered only half of the time. When it answered, the answer was certain; in the other half one had to start again. The form with $\ket-$, which always succeeds, appeared in 1998 in a work by Cleve, Ekert, Macchiavello and Mosca. In thirteen years the machine stayed the same and the starting state of one qubit changed.
 :::
 
@@ -101,7 +101,7 @@ The fraction is $\ket+$ if the answers are equal and $\ket-$ if they are differe
 
 ## Worked examples {#esempi}
 
-::: esempio The box that negates, step by step
+::: esempio Execution with the negation function
 Follow the two qubits for $f(x)=1-x$.
 
 **The preparation.** $X$ on the output, then $H$ on both: $\ket+\ket-$.
@@ -111,7 +111,7 @@ Follow the two qubits for $f(x)=1-x$.
 **The last H.** $-\ket1$. We read $1$: the answers are different.
 :::
 
-::: esempio Two copies of an archive
+::: esempio Comparison of two copies of an archive
 An archive is kept in two copies, and a program computes a check bit for each: $f(0)$ for the first, $f(1)$ for the second. You want to know whether the bits coincide. What must the quantum box be able to do?
 
 **The box.** It must read the copy indicated by the input qubit, even when this is in $\ket+$. Both archives must therefore be reachable by quantum gates.
@@ -121,7 +121,7 @@ An archive is kept in two copies, and a program computes a check bit for each: $
 **The reading.** Counting the questions is honest when the box costs far more than everything else. Here the real cost lies in making the access to the data quantum.
 :::
 
-::: esempio A qubit that can be reused
+::: esempio Reuse of the output qubit
 You must compare the answers of two different boxes, $f$ and $g$. How many output qubits are needed?
 
 **After the first box.** The output is still in $\ket-$, separate from the input.
@@ -165,21 +165,21 @@ The column of $P(1)$ separates balanced functions from constant ones. The last c
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the machine has computed the two values
+::: errore Simultaneous computation of the two values
 If it had computed them, someone could read them. The state after the box contains two signs, and of the two only the comparison can be extracted. Whoever reads too early finds a random input and nothing else.
 :::
 
-::: errore Forgetting the X on the output
+::: errore Omitted preparation of the output qubit
 Without $X$ the output goes to $\ket+$, which the box always leaves identical: no sign, and we read $0$ for all four functions. The program runs, and answers “equal” to any question.
 :::
 
-::: errore Measuring the output instead of the input
+::: errore Measurement of the output qubit
 The output ends in $\ket-$ in all cases, and when read it gives $0$ or $1$ at random. The answer has appeared on the wire that, in the ordinary description, the box leaves as it is.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The constant one [base]
+::: esercizio Evolution for the constant function [base]
 Write the state of the two qubits after each time step for $f=1$. What is read, and which sign is left in front?
 >>> soluzione
 **Up to the box.** $\ket0\ket0\to\ket0\ket1\to\ket+\ket-$.
@@ -189,7 +189,7 @@ Write the state of the two qubits after each time step for $f=1$. What is read, 
 **At the end.** $-\ket0\ket-$: we read $0$, with a minus sign in front of everything that nobody will see.
 :::
 
-::: esercizio Building the boxes [base]
+::: esercizio Circuits of the four functions [base]
 For each of the four functions write a circuit of $X$ and CNOT only that realises $U_f$, with the input on qubit $1$. How many gates are needed at most?
 >>> soluzione
 **The constant ones.** $f=0$: no gate. $f=1$: one $X$ on the output, whatever the input.
@@ -199,7 +199,7 @@ For each of the four functions write a circuit of $X$ and CNOT only that realise
 **At most.** Two gates. Whoever sees the circuit already knows the answer: the problem makes sense when the box is closed, or when understanding it costs more than running it.
 :::
 
-::: esercizio With the output at zero [medio]
+::: esercizio Output prepared in $\ket0$ [medio]
 Prepare the output in $\ket0$ and the input in $\ket+$, use the box once, apply $H$ to the input and measure it. With what probability do we read $1$ for a constant function? And for a balanced one? When is the reading a certain proof?
 >>> soluzione
 **Constant.** The output is the same for the two terms: the input stays $\ket+$ and we always read $0$.
@@ -209,7 +209,7 @@ Prepare the output in $\ket0$ and the input in $\ket+$, use the box once, apply 
 **The proof.** A $1$ proves that the answers are different. A $0$ leaves the doubt, and one starts again. With $\ket-$ at the output the doubt disappears.
 :::
 
-::: esercizio A fickle box [medio]
+::: esercizio Oracle with random errors [medio]
 A box computes $f(x)=x$, and each time with probability $q$ it forgets to act and leaves everything as it is. With what probability does the algorithm give the correct answer? With $q=0.2$, does the majority out of three runs err less than $11\%$ of the time?
 >>> soluzione
 **Once.** If the box sleeps, it behaves like $f=0$ and we read $0$. The answer is correct with probability $1-q$.
@@ -219,7 +219,7 @@ A box computes $f(x)=x$, and each time with probability $q$ it forgets to act an
 **The answer.** Three repetitions are enough: $10.4\%$ is below $11\%$.
 :::
 
-::: esercizio Four values, two questions [avanzato]
+::: esercizio Parity of four values [avanzato]
 $f$ takes two bits and returns one bit. You want to know whether the sum $f(00)+f(01)+f(10)+f(11)$ is even or odd. Find a method that uses the box twice, and explain how many questions an ordinary machine needs.
 >>> soluzione
 **Two comparisons.** Fixing the first bit at $0$ we have a function of a single bit: Deutsch's algorithm gives $f(00)\oplus f(01)$ with one question. With the first bit at $1$ it gives $f(10)\oplus f(11)$.
@@ -231,21 +231,21 @@ $f$ takes two bits and returns one bit. You want to know whether the sum $f(00)+
 
 ## Did you get it? {#domande}
 
-::: domanda What has been learned
+::: domanda Information obtained from the reading
 You have run the algorithm and read $0$. Which statement is justified?
 ( ) $f(0)=f(1)=0$, because we read $0$. | The number read is the comparison, $f(0)\oplus f(1)$.
 ( ) $f(0)=0$. | $f=1$ gives the reading $0$ as well.
 (x) $f(0)$ and $f(1)$ are equal, and their value stays unknown. | $f=0$ and $f=1$ give the same reading.
 :::
 
-::: domanda What the last H is for
+::: domanda Function of the last Hadamard gate
 You remove the last $H$ and measure the input. What happens?
 ( ) We read the value of $f$ at a random input. | The values have ended up in the signs, and the output is always $\ket-$.
 (x) We read $0$ or $1$ evenly, whatever $f$ is. | $\ket+$ and $\ket-$ give the same probabilities.
 ( ) We still read the right answer. | The signs are present, and the probabilities are all equal.
 :::
 
-::: domanda Counting the questions
+::: domanda Criterion of the number of queries
 Why do we count the questions to the box instead of the gates?
 ( ) Because the $H$ gates are free. | They cost too, and are counted separately.
 ( ) Because the box contains a single gate. | It may contain millions.

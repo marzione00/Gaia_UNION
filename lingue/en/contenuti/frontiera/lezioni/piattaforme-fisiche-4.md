@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two press releases
+::: problema Comparison of two processors
 The first announces a processor with a thousand qubits. The second has ninety-eight, and insists on a number with many nines: $99.921\%$. You must run a program with a hundred qubits and a thousand gates. Which machine do you choose, and what is missing from the two press releases in order to decide?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory a layered circuit: in each layer all the qubits make a gate alone and then one in a pair. The curve is the share of runs that finish without a single fault.
 
-::: previsione A thousand gates
+::: previsione Fraction of error-free runs
 A hundred qubits, twenty layers, gates between two qubits that fail once in a thousand, everything else perfect. How many runs finish clean?
 ( ) $99.9\%$
 ( ) $90\%$
@@ -100,7 +100,7 @@ The table will age quickly. The way of reading it stays: width, error, connectio
 
 **One number for everything.** The **quantum volume** tries square circuits, $n$ qubits by $n$ layers of random gates, and looks for the largest that succeeds. If it succeeds up to $n$, the volume is $2^n$. It is an honest test because it tries everything together, and has the limit of being square: it is silent on programs that are narrow and long, or wide and short.
 
-::: approfondimento Removing the noise afterwards
+::: approfondimento Error mitigation
 If the clean runs are few, the result is still buried in the average. One can try to extract it: the circuit is repeated increasing the noise on purpose, for example replacing one gate with three, and the curve is extended backwards to zero noise. It is called error **mitigation**. It works on short circuits, and has a price: if the clean share is $P$, the repetitions grow as $\tfrac1{P^2}$. With $P=15\%$ they are about fifty times as many, with $P=0.7\%$ twenty thousand. Error correction, which works **during** the computation, serves to get out of this spiral.
 :::
 
@@ -114,7 +114,7 @@ If the clean runs are few, the result is still buried in the average. One can tr
 
 ## Worked examples {#esempi}
 
-::: esempio Forty qubits, twenty layers
+::: esempio Choice of the machine for a circuit
 Compare the first two machines of the table on a circuit with $40$ qubits and $20$ layers, with the errors of the laboratory.
 
 **The operations.** $800$ single gates, $400$ in pairs, $40$ readings.
@@ -126,7 +126,7 @@ Compare the first two machines of the table on a circuit with $40$ qubits and $2
 **And the time.** The circuits make a layer in a tenth of a microsecond, the ions in times thousands of times longer. Even repeating five times as much, the former finish much earlier.
 :::
 
-::: esempio The error from two points
+::: esempio Mean error from two lengths
 In a test with random gates one returns to $\ket0$ in $93\%$ of cases after $50$ gates and in $78\%$ after $200$. How much does a gate err? And the reading?
 
 **The rhythm.** Subtract $\tfrac12$: $0.43$ and $0.28$. Over $150$ gates the factor is $0.651$, that is $0.99714$ per gate.
@@ -136,7 +136,7 @@ In a test with random gates one returns to $\ket0$ in $93\%$ of cases after $50$
 **The start.** $A=\tfrac{0.43}{0.99714^{50}}\approx0.496$: preparation and reading, together, err by about $0.4\%$.
 :::
 
-::: esempio How large is the square
+::: esempio Quantum volume
 The quantum volume test is passed when the clean share is at least $48\%$. Each layer has $\tfrac n2$ generic gates, each worth three native gates. What $n$ is reached with an error of $7.9\cdot10^{-4}$? And of $3.3\cdot10^{-3}$?
 
 **The equation.** $\tfrac32n^2\varepsilon=\ln\tfrac1{0.48}\approx0.73$.
@@ -200,21 +200,21 @@ The noise in the program has a direction, the reading error is five times larger
 
 ## Common mistakes {#errori}
 
-::: errore Counting the qubits
+::: errore Number of qubits as the only measure
 “A thousand qubits beat a hundred.” It depends on how many can be used in the same circuit before an error is almost certain. With gates at one per cent, a hundred qubits hold a single layer.
 :::
 
-::: errore Comparing different fidelities
+::: errore Non-comparable fidelities
 A fidelity for one-qubit gates, one for two-qubit gates, one for the whole circuit, a **logical** one, that is after correction: they are four different things, and a headline calls them all “fidelity”.
 :::
 
-::: errore Trusting the average of isolated gates
+::: errore Errors measured on isolated gates
 A pair that works alone errs less than together with all the others. The useful data are those measured with all the gates on at the same time.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Five hundred gates [base]
+::: esercizio Expected errors in five hundred gates [base]
 A circuit has $500$ gates with error $0.2\%$. How many errors do you expect? How many runs finish clean?
 >>> soluzione
 **The expected errors.** $500\cdot0.002=1$.
@@ -222,7 +222,7 @@ A circuit has $500$ gates with error $0.2\%$. How many errors do you expect? How
 **The share.** $e^{-1}\approx37\%$.
 :::
 
-::: esercizio A hundred readings [base]
+::: esercizio Simultaneous reading of a hundred qubits [base]
 A hundred qubits are read with an error of $1\%$ each. How often are the hundred answers all right? And with an error of $0.05\%$?
 >>> soluzione
 **One per cent.** $0.99^{100}\approx37\%$.
@@ -230,7 +230,7 @@ A hundred qubits are read with an error of $1\%$ each. How often are the hundred
 **For $0.05\%$.** $0.9995^{100}\approx95\%$.
 :::
 
-::: esercizio The cost of the connections [medio]
+::: esercizio Cost of limited connectivity [medio]
 A circuit requires $200$ gates between arbitrary pairs. Machine A makes them directly with error $0.2\%$. Machine B has error $0.1\%$, and each gate requires on average two swaps, three gates each. Which is better?
 >>> soluzione
 **The first.** $200\cdot0.002=0.4$ errors: $P\approx67\%$.
@@ -240,7 +240,7 @@ A circuit requires $200$ gates between arbitrary pairs. Machine A makes them dir
 **The reading.** Connections are worth as much as an error seven times smaller.
 :::
 
-::: esercizio Three points on a curve [medio]
+::: esercizio Estimate of the decay from three points [medio]
 A test gives returns $0.97$ for $m=1$, $0.83$ for $m=100$. Estimate $r$. What return do you predict for $m=300$?
 >>> soluzione
 **The rhythm.** $\tfrac{0.33}{0.47}\approx0.702$ in $99$ gates: $0.99643$ per gate, $r\approx1.8\cdot10^{-3}$.
@@ -248,7 +248,7 @@ A test gives returns $0.97$ for $m=1$, $0.83$ for $m=100$. Estimate $r$. What re
 **The prediction.** $0.5+0.33\cdot0.99643^{200}\approx0.5+0.33\cdot0.489\approx0.66$.
 :::
 
-::: esercizio The price of mitigation [avanzato]
+::: esercizio Statistical cost of mitigation [avanzato]
 A true mean $\mu$, between $-1$ and $1$, arrives reduced to $P\mu$, because the faulty runs give zero on average. The result is divided by $P$. Prove that for the same precision $\tfrac1{P^2}$ times more repetitions are needed, and find how they grow with the number of gates.
 >>> soluzione
 **The error of the mean.** With $N$ runs worth $\pm1$ the mean has a deviation of at most $\tfrac1{\sqrt N}$, [as for every count](unit:programmazione-in-qiskit-e-q-3).
@@ -260,21 +260,21 @@ A true mean $\mu$, between $-1$ and $1$, arrives reduced to $P\mu$, because the 
 
 ## Did you get it? {#domande}
 
-::: domanda Nines upon nines
+::: domanda Effect of a higher fidelity
 A machine goes from a fidelity of $99.5\%$ to one of $99.95\%$. How much longer can programs be?
 (x) Ten times. | The error falls from $0.5\%$ to $0.05\%$, and the possible gates are about its inverse.
 ( ) About twice. | They would double with a halved error.
 ( ) By $0.45\%$, the difference between the two numbers. | What counts is what is missing to a hundred, which has fallen tenfold.
 :::
 
-::: domanda Why random gates
+::: domanda Rationale of random sequences
 Why is the error measured with long series of gates drawn at random, instead of with a single gate?
 (x) To bring out the error of the gate from that of the reading, and average over all directions. | The first accumulates with $m$, the second appears once.
 ( ) To warm the chip up to the working temperature. | The temperature is regulated elsewhere.
 ( ) To test the machine with useful programs. | The paths return to the starting point: they compute nothing.
 :::
 
-::: domanda The worst item
+::: domanda Dominant contribution to the error
 On a circuit the expected errors are $0.3$ for single gates, $1.3$ for pairs, $0.3$ for readings. You have funds to halve one of them. Which?
 ( ) The readings, because they come at the end. | The order is indifferent: what counts is the sum.
 (x) The two-qubit gates. | One goes from $1.9$ to $1.25$ errors, and the clean share almost doubles.

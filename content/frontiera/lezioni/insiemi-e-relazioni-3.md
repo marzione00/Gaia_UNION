@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'albergo sempre pieno
+::: problema Albergo di Hilbert
 Un albergo ha una stanza per ogni numero naturale, $0,1,2,3,\dots$, e sono tutte occupate. Arriva un nuovo ospite. Si può sistemare senza mandare via nessuno? E se arriva una comitiva infinita?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Le frazioni
+::: previsione Numerabilità dei razionali
 Fra due numeri naturali vicini ci sono infinite frazioni. Le frazioni positive sono:
 ( ) Molte di più dei naturali.
 (x) Tante quante i naturali.
@@ -86,7 +86,7 @@ Le successioni di $0$ e $1$ sono dunque **più** dei numeri naturali, e lo stess
 
 Il confronto porta un messaggio per l'informatica. Le funzioni da $\mathbb N$ a $\{0,1\}$ sono tante quante le successioni di $0$ e $1$, cioè più che numerabili. I programmi sono numerabili. Quasi tutte le funzioni sono quindi prive di un programma che le calcoli, e il ragionamento lo dimostra senza esibirne nemmeno una.
 
-::: approfondimento Che cosa c'è fra i due infiniti
+::: approfondimento Ipotesi del continuo
 Fra $\mathbb N$ e $\mathbb R$ esiste un insieme di grandezza intermedia? Cantor era convinto di no, e cercò invano di dimostrarlo per anni: è l'**ipotesi del continuo**, la prima dell'elenco di problemi che Hilbert presentò nel 1900. La risposta arrivò in due tempi e sorprese tutti. Kurt Gödel mostrò intorno al 1940 che dagli assiomi usuali della teoria degli insiemi è impossibile smentirla. Paul Cohen mostrò nel 1963 che è impossibile anche dimostrarla. Si può aggiungere come assioma l'ipotesi o la sua negazione, e in entrambi i casi la teoria resta coerente, se lo era prima. La situazione ricorda il postulato delle parallele: accettarlo o negarlo dà geometrie diverse, tutte legittime. Se esista una ragione per preferire una delle due strade è una discussione ancora aperta.
 :::
 
@@ -98,7 +98,7 @@ Fra $\mathbb N$ e $\mathbb R$ esiste un insieme di grandezza intermedia? Cantor 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una fila per le coppie
+::: esempio Enumerazione delle coppie
 Trovare il posto della coppia $(3,2)$ nella fila $(0,0)$; $(0,1),(1,0)$; $(0,2),(1,1),(2,0)$; $\dots$
 
 **La diagonale.** Somma $3+2=5$. Prima ci sono le diagonali di somma $0,1,2,3,4$, con $1+2+3+4+5=15$ coppie.
@@ -108,7 +108,7 @@ Trovare il posto della coppia $(3,2)$ nella fila $(0,0)$; $(0,1),(1,0)$; $(0,2),
 **Il posto.** Contando da zero, $15+3=18$. In generale $\dfrac{(a+b)(a+b+1)}2+a$, una formula biunivoca fra $\mathbb N\times\mathbb N$ e $\mathbb N$.
 :::
 
-::: esempio Un segmento e una retta
+::: esempio Equipotenza fra segmento e retta
 L'intervallo $(0,1)$ ha tanti punti quanti l'intera retta reale?
 
 **Una funzione.** $f(x)=\tan\!\big(\pi(x-\tfrac12)\big)$ cresce da $-\infty$ a $+\infty$ mentre $x$ va da $0$ a $1$.
@@ -118,7 +118,7 @@ L'intervallo $(0,1)$ ha tanti punti quanti l'intera retta reale?
 **La conclusione.** $|(0,1)|=|\mathbb R|$. Lunghezza e cardinalità misurano cose diverse.
 :::
 
-::: esempio Numeri che nessuno può nominare
+::: esempio Numeri definibili
 Quanti numeri reali si possono descrivere con una frase o con un programma?
 
 **Le descrizioni.** Sono testi, quindi numerabili.
@@ -153,21 +153,21 @@ La formula è di Neil Calkin e Herbert Wilf, del 2000, nella versione di Moshe N
 
 ## Gli errori tipici {#errori}
 
-::: errore Concludere da un accoppiamento che fallisce
+::: errore Conclusione da una corrispondenza fallita
 La funzione $n\mapsto 2n$, vista da $\mathbb N$ a $\mathbb N$, lascia fuori i dispari, e questo dice qualcosa soltanto di quella funzione. $|A|<|B|$ richiede che **ogni** funzione da $A$ a $B$ manchi qualcuno.
 :::
 
-::: errore Aggiungere alla lista il numero mancante
+::: errore Aggiunta dell'elemento diagonale all'elenco
 «Trovata la successione che manca, la si mette in testa all'elenco.» Il nuovo elenco ha la sua diagonale e la sua successione mancante. L'argomento colpisce qualunque elenco, compreso quello corretto.
 :::
 
-::: errore Applicare la diagonale alle frazioni
+::: errore Argomento diagonale applicato ai razionali
 Dall'elenco delle frazioni in forma decimale la diagonale produce un numero fuori dall'elenco, e niente di strano: quel numero è irrazionale. Il ragionamento prova qualcosa quando la successione nuova appartiene all'insieme che si credeva elencato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Mettere in fila [base]
+::: esercizio Corrispondenze biunivoche con i naturali [base]
 Trova una corrispondenza biunivoca fra $\mathbb N$ e: i numeri dispari; i multipli di $5$; gli interi $\mathbb Z$.
 >>> soluzione
 **Dispari e multipli.** $n\mapsto 2n+1$ e $n\mapsto 5n$.
@@ -175,7 +175,7 @@ Trova una corrispondenza biunivoca fra $\mathbb N$ e: i numeri dispari; i multip
 **Gli interi.** $0,1,-1,2,-2,\dots$: $n\mapsto\tfrac{n+1}2$ se $n$ è dispari, $n\mapsto-\tfrac n2$ se è pari.
 :::
 
-::: esercizio L'albergo e due comitive [base]
+::: esercizio Unione di due insiemi numerabili [base]
 Nell'albergo pieno arrivano due comitive infinite, $a_0,a_1,\dots$ e $b_0,b_1,\dots$ Assegna le stanze.
 >>> soluzione
 **Gli ospiti presenti.** Dalla stanza $n$ alla $3n$.
@@ -183,7 +183,7 @@ Nell'albergo pieno arrivano due comitive infinite, $a_0,a_1,\dots$ e $b_0,b_1,\d
 **I nuovi.** $a_n$ nella $3n+1$, $b_n$ nella $3n+2$. Ogni stanza ha un solo ospite, perché ogni numero ha un solo resto nella divisione per $3$.
 :::
 
-::: esercizio Numerabile o no [medio]
+::: esercizio Classificazione di insiemi infiniti [medio]
 Di' se sono numerabili: le password di lunghezza qualsiasi; gli insiemi **finiti** di numeri naturali; tutti gli insiemi di numeri naturali; i punti del piano con coordinate razionali.
 >>> soluzione
 **Le password.** Sì: testi finiti su un alfabeto finito.
@@ -195,7 +195,7 @@ Di' se sono numerabili: le password di lunghezza qualsiasi; gli insiemi **finiti
 **I punti razionali.** Sì: $\mathbb Q\times\mathbb Q$ è fatto di coppie di elementi numerabili, e si percorre per diagonali.
 :::
 
-::: esercizio Cerchi disgiunti [medio]
+::: esercizio Famiglie di dischi disgiunti [medio]
 Nel piano sono disegnati dei dischi, a due a due senza punti in comune. Possono essere più che numerabili?
 >>> soluzione
 **Un rappresentante.** Ogni disco contiene un punto con coordinate razionali, perché i razionali sono fitti.
@@ -205,7 +205,7 @@ Nel piano sono disegnati dei dischi, a due a due senza punti in comune. Possono 
 **Il contrasto.** Con le circonferenze, prive dell'interno, la risposta cambia: quelle con lo stesso centro e raggio qualsiasi sono tante quante i reali.
 :::
 
-::: esercizio Funzioni crescenti [avanzato]
+::: esercizio Non numerabilità delle funzioni crescenti [avanzato]
 Dimostra che le funzioni $f:\mathbb N\to\mathbb N$ sono più che numerabili, usando la diagonale. Poi mostra che lo sono anche soltanto quelle crescenti.
 >>> soluzione
 **L'elenco e la funzione nuova.** Dato un elenco $f_0,f_1,f_2,\dots$, sia $g(n)=f_n(n)+1$. $g$ differisce da $f_n$ in $n$, per ogni $n$.
@@ -217,21 +217,21 @@ Dimostra che le funzioni $f:\mathbb N\to\mathbb N$ sono più che numerabili, usa
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa prova l'elenco
+::: domanda Requisiti di un'enumerazione
 Per dimostrare che un insieme è numerabile bisogna:
 ( ) Mostrare che è infinito. | Anche i reali lo sono.
 (x) Descrivere una fila in cui ogni elemento ha un posto. | È una funzione suriettiva da $\mathbb N$.
 ( ) Calcolare quanti elementi ha. | Con insiemi infiniti si confronta, senza contare.
 :::
 
-::: domanda Una fila sbagliata
+::: domanda Enumerazione incompleta degli interi
 Qualcuno elenca gli interi così: prima tutti i positivi, $1,2,3,\dots$, poi lo zero, poi i negativi. Che cosa non va?
 (x) Lo zero e i negativi restano senza un posto. | I positivi occupano tutti i posti: il numero d'ordine dello zero manca.
 ( ) Niente, prima o poi ci si arriva. | Prima dello zero ci sono infiniti numeri.
 ( ) Gli interi sono più che numerabili. | Alternando i segni la fila riesce.
 :::
 
-::: domanda Una conseguenza del teorema di Cantor
+::: domanda Assenza di una cardinalità massima
 Esiste un insieme più grande di tutti?
 ( ) Sì, $\mathbb R$. | $\mathcal P(\mathbb R)$ ha cardinalità maggiore.
 ( ) Sì, l'insieme di tutti gli insiemi. | Dovrebbe contenere le proprie parti, che sono di più: la prossima lezione ne ricava un paradosso.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Città e campagna
+::: problema Migrazione fra città e campagna
 In una regione di un milione e mezzo di abitanti, ogni anno il $10\%$ di chi vive in città si trasferisce in campagna e il $20\%$ di chi vive in campagna si trasferisce in città. All'inizio ci sono $600$ mila persone in città e $900$ mila in campagna.
 
 Le due popolazioni si stabilizzano? Su quali valori? E in quanto tempo?
@@ -37,7 +37,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Che cosa decide la velocità
+::: previsione Autovalore che regola la convergenza
 La matrice $T$ ha due autovalori, $1$ e $0{,}7$. Quale numero stabilisce in quanto tempo le popolazioni si assestano?
 ( ) L'autovalore $1$, perché è il più grande.
 (x) L'autovalore $0{,}7$.
@@ -107,7 +107,7 @@ Il teorema garantisce che nessun pezzo esploda e che almeno uno resti. Perché l
 
 ## Esempi svolti {#esempi}
 
-::: esempio Città e campagna, risolto
+::: esempio Evoluzione ed equilibrio di una popolazione
 Trovare la popolazione dopo $n$ anni e quella di equilibrio.
 
 **L'equilibrio.** L'autospazio di $1$ è la retta di $(2,1)$. La popolazione totale resta $1500$, quindi l'equilibrio è il multiplo di $(2,1)$ con somma $1500$: $\vect{e}=(1000,500)$.
@@ -121,7 +121,7 @@ Trovare la popolazione dopo $n$ anni e quella di equilibrio.
 **Quanto tempo serve.** Dopo $10$ anni $0{,}7^{10}\approx 0{,}0282$, e la città ha circa $989$ mila abitanti: a $11$ mila dall'equilibrio.
 :::
 
-::: esempio Quali pagine contano di più
+::: esempio Importanza di tre pagine web
 Tre pagine web si citano così: A rimanda a B e a C, B rimanda a C, C rimanda ad A. Un visitatore segue ogni volta un collegamento a caso. In quale pagina passa più tempo?
 
 **La matrice.** Ogni pagina divide la propria importanza in parti uguali fra quelle che cita. Le colonne sono le pagine di partenza, nell'ordine A, B, C:
@@ -156,7 +156,7 @@ C 0.4
 L'algoritmo PageRank, con cui nacque il motore di ricerca Google, applica questa idea a miliardi di pagine, con una correzione che si vede nell'ultimo esercizio.
 :::
 
-::: esempio Due masse e tre molle
+::: esempio Modi di vibrazione di due masse
 Due masse uguali $m$ sono in fila fra due pareti, legate da tre molle di costante $k$. Se $x_1$ e $x_2$ sono gli spostamenti dalla posizione di riposo, le [leggi delle oscillazioni](unit:physics-16) danno $m\ddot{x}_1=-2kx_1+kx_2$ e $m\ddot{x}_2=kx_1-2kx_2$. Quali oscillazioni hanno una frequenza sola?
 
 **In forma di matrice.** Con $K=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ il sistema è $m\ddot{\vect{x}}=-kK\vect{x}$.
@@ -170,21 +170,21 @@ Due masse uguali $m$ sono in fila fra due pareti, legate da tre molle di costant
 
 ## Gli errori tipici {#errori}
 
-::: errore «L'equilibrio dipende da come si parte»
+::: errore Equilibrio dipendente dallo stato iniziale
 Se all'inizio quasi tutti vivono in campagna, sembra naturale che la campagna conservi un vantaggio. La formula lo smentisce: l'effetto della partenza sta nel termine con $0{,}7^n$, che si spegne. Del punto di partenza resta soltanto il totale degli abitanti.
 :::
 
-::: errore Guardare il segno al posto del modulo
+::: errore Segno considerato al posto del modulo
 Fra $0{,}9$ e $-1{,}1$ il numero più grande è il primo, ma il pezzo che prevale è il secondo: $(-1{,}1)^n$ cresce in valore assoluto e cambia segno a ogni passo, mentre $0{,}9^n$ si spegne. Per il comportamento a lungo andare conta $\lvert\lambda\rvert$.
 :::
 
-::: errore «$0{,}99$ è praticamente $1$»
+::: errore Autovalori prossimi a uno
 Dopo un passo la differenza è trascurabile. Dopo $100$ passi $0{,}99^{100}\approx 0{,}37$, dopo $1000$ passi rimane meno di un ventimillesimo. Nei sistemi che si ripetono molte volte la distanza da $1$ è l'informazione più importante, anche quando è piccola.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trovare l'equilibrio [base]
+::: esercizio Distribuzione stazionaria di due stazioni [base]
 Un servizio ha due stazioni di biciclette. Ogni giorno metà delle biciclette di A va in B e un quarto di quelle di B va in A. Come si dividono a lungo andare $120$ biciclette?
 >>> soluzione
 **La matrice.** Con A per prima, le colonne sono $(0{,}5;\;0{,}5)$ e $(0{,}25;\;0{,}75)$: $T=\begin{pmatrix}0{,}5&0{,}25\\0{,}5&0{,}75\end{pmatrix}$.
@@ -196,7 +196,7 @@ Un servizio ha due stazioni di biciclette. Ogni giorno metà delle biciclette di
 **La velocità.** La traccia è $1{,}25$, quindi l'altro autovalore è $0{,}25$. La distanza dall'equilibrio si riduce a un quarto ogni giorno.
 :::
 
-::: esercizio Quattro destini [base]
+::: esercizio Classificazione dei comportamenti asintotici [base]
 Descrivi il comportamento a lungo andare di un sistema $2\times 2$ con autovalori: $0{,}5$ e $0{,}9$; $1$ e $-0{,}3$; $1{,}02$ e $0{,}4$; $0{,}6\pm 0{,}8i$.
 >>> soluzione
 **Primo.** Entrambi i moduli sono minori di $1$: lo stato tende a zero, e nell'ultimo tratto segue la direzione di $0{,}9$, che si spegne più lentamente.
@@ -208,7 +208,7 @@ Descrivi il comportamento a lungo andare di un sistema $2\times 2$ con autovalor
 **Quarto.** Il modulo è $\sqrt{0{,}36+0{,}64}=1$. Lo stato gira senza spegnersi e senza crescere.
 :::
 
-::: esercizio Una formula per Fibonacci [medio]
+::: esercizio Formula chiusa per i numeri di Fibonacci [medio]
 La successione $0,1,1,2,3,5,8,\dots$ soddisfa $F_{n+1}=F_n+F_{n-1}$. Scrivila con una matrice e trova una formula per $F_n$.
 >>> soluzione
 **La matrice.** Lo stato è la coppia $(F_{n+1},F_n)$. Il passo successivo è $(F_{n+1}+F_n,\;F_{n+1})$, quindi la matrice è $\begin{pmatrix}1&1\\1&0\end{pmatrix}$.
@@ -220,7 +220,7 @@ La successione $0,1,1,2,3,5,8,\dots$ soddisfa $F_{n+1}=F_n+F_{n-1}$. Scrivila co
 **La formula.** Leggendo la seconda coordinata, $F_n=\dfrac{\varphi^n-\psi^n}{\sqrt5}$. Il termine con $\psi$ si spegne, quindi $F_n$ è l'intero più vicino a $\varphi^n/\sqrt5$. Per $n=12$ si ottiene $144{,}001$, e infatti $F_{12}=144$.
 :::
 
-::: esercizio Una popolazione con due età [medio]
+::: esercizio Popolazione strutturata per età [medio]
 Ogni anno una giovane genera in media una figlia e un'adulta ne genera quattro; metà delle giovani diventa adulta, e le adulte vivono un anno. La matrice è $L=\begin{pmatrix}1&4\\\tfrac12&0\end{pmatrix}$. Come cresce la popolazione e con quale rapporto fra le età?
 >>> soluzione
 **Gli autovalori.** Traccia $1$, determinante $-2$: $\lambda^2-\lambda-2=(\lambda-2)(\lambda+1)$, quindi $2$ e $-1$.
@@ -232,7 +232,7 @@ Ogni anno una giovane genera in media una figlia e un'adulta ne genera quattro; 
 **Il termine che oscilla.** L'autovalore $-1$ aggiunge una correzione che si ribalta ogni anno senza crescere. Rispetto a $2^n$ diventa presto trascurabile.
 :::
 
-::: esercizio La correzione di PageRank [avanzato]
+::: esercizio Matrice di Google [avanzato]
 Sia $S$ una matrice stocastica $N\times N$ e sia $J$ la matrice con tutti i numeri uguali a $1$. PageRank usa $G=0{,}85\,S+\frac{0{,}15}{N}J$: ogni tanto il visitatore salta su una pagina a caso. Dimostra che ogni autovettore di $S$ con autovalore $\lambda\neq 1$ è autovettore di $G$ con autovalore $0{,}85\,\lambda$. Perché questo aiuta il calcolo?
 >>> soluzione
 **La somma delle coordinate.** Sia $S\vect{v}=\lambda\vect{v}$ e sia $s$ la somma delle coordinate di $\vect{v}$. Le colonne di $S$ hanno somma $1$, quindi anche $S\vect{v}$ ha somma $s$. D'altra parte $\lambda\vect{v}$ ha somma $\lambda s$.
@@ -246,21 +246,21 @@ Sia $S$ una matrice stocastica $N\times N$ e sia $J$ la matrice con tutti i nume
 
 ## Hai capito? {#domande}
 
-::: domanda Chi arriva prima
+::: domanda Confronto fra velocità di convergenza
 Due sistemi hanno un equilibrio. Il primo ha autovalori $1$ e $0{,}2$, il secondo $1$ e $0{,}95$. Quale lo raggiunge prima?
 (x) Il primo. | La distanza dall'equilibrio si riduce al $20\%$ a ogni passo nel primo, al $95\%$ nel secondo.
 ( ) Il secondo, perché $0{,}95$ è più vicino a $1$. | Un autovalore vicino a $1$ significa che quel pezzo dura a lungo, quindi l'equilibrio tarda.
 ( ) Insieme, perché hanno in comune l'autovalore $1$. | L'autovalore $1$ dice che l'equilibrio esiste. La velocità dipende dall'altro.
 :::
 
-::: domanda Un segno meno
+::: domanda Autovalore dominante negativo
 Un sistema ha autovalori $0{,}9$ e $-0{,}95$, e lo stato iniziale ha un pezzo lungo ciascun autovettore. Che cosa accade dopo molti passi?
 ( ) Lo stato cresce, perché $0{,}9$ e $0{,}95$ sono vicini a $1$. | Vicini a $1$, e comunque minori: entrambi i pezzi si spengono.
 ( ) Lo stato si allinea al primo autovettore, perché $0{,}9$ è l'unico autovalore positivo. | A decidere è il modulo, e $0{,}95$ è maggiore di $0{,}9$.
 (x) Lo stato si spegne, allineandosi al secondo autovettore e cambiando verso a ogni passo. | $(-0{,}95)^n$ si spegne più lentamente di $0{,}9^n$, e il suo segno si alterna.
 :::
 
-::: domanda Il significato di un autovettore
+::: domanda Interpretazione dell'autovettore stazionario
 Nell'esempio delle pagine web, che cosa rappresenta l'autovettore con autovalore $1$?
 ( ) Il numero di collegamenti che ogni pagina riceve. | B e A ricevono entrambe un collegamento solo, e hanno pesi diversi. Conta anche da chi arriva il collegamento.
 (x) La divisione dei visitatori che si riproduce uguale a ogni passo. | L'uguaglianza $S\vect{e}=\vect{e}$ dice proprio questo: dopo un altro passo la divisione è la stessa.

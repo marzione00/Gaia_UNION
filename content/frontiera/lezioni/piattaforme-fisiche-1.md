@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un frigorifero e un tavolo
+::: problema Temperatura di lavoro di due tecnologie
 Un processore a circuiti superconduttori lavora a venti millesimi di grado sopra lo zero assoluto, dentro un frigorifero alto come una persona. In un altro laboratorio singoli atomi carichi fanno gli stessi calcoli sopra un tavolo, in un apparecchio a temperatura ambiente. Perché uno ha bisogno del freddo e l'altro no?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio a sinistra ci sono i due livelli, il calore disegnato alla stessa scala del salto e dieci copie del qubit. A destra la quota che si trova in $\ket1$ da sola, al variare della temperatura.
 
-::: previsione Scaldare senza fine
+::: previsione Limite di alta temperatura
 Si scalda sempre di più un sistema a due livelli. A che cosa tende la quota di qubit in $\ket1$?
 ( ) Al $100\%$: il calore spinge tutti in alto.
 (x) Al $50\%$.
@@ -91,7 +91,7 @@ La terza e la quarta tirano in direzioni opposte. Per durare a lungo un qubit de
 | ione o atomo | due livelli iperfini | $6{,}8$–$12{,}6$ GHz | vuoto, trappola o pinzette |
 | fotone | due cammini o due polarizzazioni | $193$ THz | guide di luce su un chip |
 
-::: approfondimento Perché l'atomo ignora il caldo
+::: approfondimento Insensibilità degli atomi alla radiazione termica
 Il calore di una stanza è luce, soprattutto infrarossa, con pochissima energia alle frequenze di qualche gigahertz. I due livelli iperfini di un atomo, inoltre, si parlano con quella radiazione in modo debolissimo: lasciati a sé stessi passerebbero da uno all'altro in migliaia di anni. La temperatura della stanza conta quindi poco. Conta quella del **movimento** dell'atomo, perché un atomo che si agita vede i laser in modo diverso da un istante all'altro. Per questo ioni e atomi si raffreddano lo stesso, con la luce, fino a milionesimi di grado, mentre le pareti dell'apparecchio restano tiepide.
 :::
 
@@ -105,7 +105,7 @@ Il calore di una stanza è luce, soprattutto infrarossa, con pochissima energia 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Cento qubit pronti
+::: esempio Stato iniziale di cento qubit
 Un chip da $5$ gigahertz sta in un frigorifero a $20$ millikelvin, ma i qubit, scaldati dai cavi, si comportano come se fossero a $50$. Quanto spesso cento qubit partono tutti da $\ket0$?
 
 **Il rapporto.** $48\cdot\tfrac5{50}=4{,}8$: $p\approx0{,}82\%$.
@@ -115,7 +115,7 @@ Un chip da $5$ gigahertz sta in un frigorifero a $20$ millikelvin, ma i qubit, s
 **Il rimedio.** Leggere e correggere prima di cominciare. Al freddo dichiarato, con $p\approx6\cdot10^{-6}$, come nella lezione sulle [oscillazioni di Rabi](unit:osservabili-e-autovalori-4), il problema sparirebbe.
 :::
 
-::: esempio Preparare un atomo con la luce
+::: esempio Pompaggio ottico
 Un atomo parte a caso fra $\ket0$ e $\ket1$. A ogni ciclo di pompaggio chi è in $\ket1$ arriva in $\ket0$ una volta su tre. Quanti cicli servono per sbagliare meno di una volta su centomila?
 
 **La condizione.** $\tfrac12\bigl(\tfrac23\bigr)^n<10^{-5}$.
@@ -125,7 +125,7 @@ Un atomo parte a caso fra $\ket0$ e $\ket1$. A ogni ciclo di pompaggio chi è in
 **La lettura.** Lo stato si è fatto più ordinato senza raffreddare nulla. Il disordine è uscito con la luce sparsa in tutte le direzioni.
 :::
 
-::: esempio Scegliere la frequenza
+::: esempio Frequenza di lavoro per uno spin
 Uno spin in un campo di un tesla ha $f=28$ gigahertz, e il salto è proporzionale al campo. Si vuole lavorare a un kelvin, dove i frigoriferi sono molto più potenti. Quanto spesso lo spin è sbagliato? Quale campo servirebbe per l'uno per cento?
 
 **A un tesla.** $48\cdot\tfrac{28}{1000}\approx1{,}34$: $p\approx21\%$.
@@ -176,21 +176,21 @@ Dimezzare la temperatura raddoppia l'esponente: passare da una quota dell'uno pe
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che il freddo serva a tutti
+::: errore Basse temperature ritenute necessarie a ogni tecnologia
 Il freddo dei circuiti serve a due cose: rende superconduttore il metallo e lascia vuoto il livello $\ket1$. Un atomo isolato non ha bisogno né dell'una né dell'altra.
 :::
 
-::: errore Prendere la temperatura del frigorifero
+::: errore Temperatura del qubit e temperatura del criostato
 Il termometro sta sulla piastra di rame. Il qubit è collegato a cavi che arrivano da fuori, e la sua quota in $\ket1$ corrisponde spesso a una temperatura più alta. La si misura sul qubit.
 :::
 
-::: errore Confondere preparare e correggere
+::: errore Confusione fra preparazione e correzione
 Preparare lo stato iniziale toglie gli errori di partenza. Quelli che arrivano durante il calcolo chiedono altro, e l'attesa al freddo li peggiorerebbe: cancellerebbe anche il dato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Sei gigahertz [base]
+::: esercizio Popolazione termica a $30$ millikelvin [base]
 Un qubit da $6$ gigahertz sta a $30$ millikelvin. Quanto vale $\tfrac{hf}{kT}$? Con quale probabilità è in $\ket1$?
 >>> soluzione
 **Il rapporto.** $48\cdot\tfrac6{30}=9{,}6$.
@@ -198,7 +198,7 @@ Un qubit da $6$ gigahertz sta a $30$ millikelvin. Quanto vale $\tfrac{hf}{kT}$? 
 **La probabilità.** $\tfrac1{1+e^{9{,}6}}\approx6{,}8\cdot10^{-5}$.
 :::
 
-::: esercizio Un termometro quantistico [base]
+::: esercizio Temperatura efficace di un qubit [base]
 Un qubit da $5$ gigahertz si trova in $\ket1$ nell'$1\%$ dei casi, dopo una lunga attesa. A quale temperatura è?
 >>> soluzione
 **L'esponente.** $e^{hf/kT}=99$, quindi $\tfrac{hf}{kT}\approx4{,}6$.
@@ -206,7 +206,7 @@ Un qubit da $5$ gigahertz si trova in $\ket1$ nell'$1\%$ dei casi, dopo una lung
 **La temperatura.** $\tfrac{48\cdot5}{4{,}6}\approx52$ millikelvin.
 :::
 
-::: esercizio Leggere e correggere [medio]
+::: esercizio Preparazione tramite misura [medio]
 Un qubit è in $\ket1$ nel $2\%$ dei casi. Lo si legge, con un errore di lettura dello $0{,}5\%$ in entrambi i versi, e se esce $1$ si applica una $X$ perfetta. Con quale probabilità alla fine è in $\ket1$?
 >>> soluzione
 **Chi era in $\ket1$.** Resta in $\ket1$ se la lettura sbaglia: $0{,}02\cdot0{,}005=0{,}0001$.
@@ -216,7 +216,7 @@ Un qubit è in $\ket1$ nel $2\%$ dei casi. Lo si legge, con un errore di lettura
 **In tutto.** $0{,}5\%$: resta l'errore di lettura, qualunque fosse la quota di partenza. Una seconda lettura che conferma lo abbassa ancora.
 :::
 
-::: esercizio Quale richiesta manca? [medio]
+::: esercizio Criteri di DiVincenzo [medio]
 Tre proposte: a) una moneta su un tavolo, testa o croce; b) una molla con infiniti livelli equidistanti; c) lo spin di un nucleo che ignora tutto, compresi i nostri impulsi. Quale delle cinque condizioni violano?
 >>> soluzione
 **La moneta.** La terza: urtata senza sosta dall'aria e dalla luce, perde ogni accordo fra testa e croce all'istante.
@@ -226,7 +226,7 @@ Tre proposte: a) una moneta su un tavolo, testa o croce; b) una molla con infini
 **Il nucleo.** La quarta e la quinta: dura moltissimo, e nessuno può farci una porta o leggerlo.
 :::
 
-::: esercizio Il caldo accorcia anche T₁ [avanzato]
+::: esercizio Tempo di rilassamento e temperatura [avanzato]
 Con $n=\tfrac1{e^{hf/kT}-1}$, i ritmi sono $\Gamma_\downarrow=\Gamma(n+1)$ e $\Gamma_\uparrow=\Gamma n$. Trova $\tfrac1{T_1}$ e il valore finale di $z$. Quanto diventa un $T_1$ di $100$ microsecondi quando $kT=hf$?
 >>> soluzione
 **L'equazione.** $\dot p=\Gamma_\uparrow(1-p)-\Gamma_\downarrow p$: si va verso l'equilibrio con ritmo $\Gamma_\uparrow+\Gamma_\downarrow=\Gamma(2n+1)$.
@@ -238,21 +238,21 @@ Con $n=\tfrac1{e^{hf/kT}-1}$, i ritmi sono $\Gamma_\downarrow=\Gamma(n+1)$ e $\G
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa decide
+::: domanda Rapporto fra frequenza e temperatura
 Due qubit, uno da $5$ e uno da $10$ gigahertz, sono in due frigoriferi. Il primo è a $20$ millikelvin, il secondo a $40$. Quale parte più spesso sbagliato?
 (x) Sbagliano allo stesso modo. | Conta il rapporto $\tfrac{hf}{kT}$, che è lo stesso.
 ( ) Il secondo, perché è più caldo. | Il suo gradino è anche doppio.
 ( ) Il primo, perché il gradino è più basso. | È anche più freddo.
 :::
 
-::: domanda Uno ione al caldo
+::: domanda Preparazione di uno ione a temperatura ambiente
 I due livelli di uno ione distano $8$ gigahertz, e l'apparecchio è a temperatura ambiente. Come si ottiene $\ket0$?
 ( ) È superfluo: uno ione isolato è sempre in $\ket0$. | Isolato vuol dire che resta com'è, qualunque stato abbia.
 ( ) Aspettando che si raffreddi da solo. | All'equilibrio con la stanza sarebbe a metà e metà.
 (x) Con un laser che eccita soltanto chi è in $\ket1$, ripetuto finché tutti sono in $\ket0$. | Chi arriva in $\ket0$ smette di vedere la luce.
 :::
 
-::: domanda Il compromesso
+::: domanda Compromesso fra isolamento e controllo
 Perché un qubit perfettamente isolato sarebbe inutile?
 (x) Perché le porte e la lettura passano per lo stesso contatto che porta il rumore. | Senza contatto nessuno può comandarlo.
 ( ) Perché avrebbe più di due livelli. | Il numero di livelli lo decide il sistema, isolato o no.

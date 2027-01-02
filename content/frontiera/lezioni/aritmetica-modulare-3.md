@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un esponente di trecento cifre
+::: problema Potenze con esponenti molto grandi
 Ogni volta che un browser apre una pagina protetta, un calcolatore eleva un numero di trecento cifre a un esponente di trecento cifre, modulo un altro numero altrettanto lungo. Moltiplicare tante volte quanto dice l'esponente richiederebbe più tempo dell'età dell'universo, su qualunque macchina. Eppure la pagina compare in un istante. Come?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quante moltiplicazioni
+::: previsione Costo dell'esponenziazione veloce
 Per calcolare $3^{1000}$ modulo $7$, riducendo a ogni passo, quante moltiplicazioni servono al massimo con il metodo dei quadrati?
 ( ) $999$
 ( ) Circa $500$
@@ -85,7 +85,7 @@ Se $m$ e $n$ sono primi fra loro, per ogni coppia di resti $r,s$ esiste un solo 
 
 Per trovare $x$ si parte dalla prima condizione, $x=r+mk$, e la si mette nella seconda: $mk\equiv s-r\pmod n$, una congruenza che si risolve con l'inverso di $m$. Un numero diventa così un elenco di resti piccoli, e somme e prodotti si fanno su ciascun resto separatamente, anche su macchine diverse.
 
-::: approfondimento Riconoscere un primo senza scomporlo
+::: approfondimento Test di primalità di Fermat
 Il teorema di Fermat, letto al contrario, è un rivelatore. Se $2^{n-1}$ è diverso da $1$ modulo $n$, allora $n$ è composto, e lo si sa senza conoscerne alcun divisore. Se il risultato è $1$, $n$ è sospettato di essere primo, senza certezza: $341=11\cdot31$ supera la prova con base $2$ e la fallisce con base $3$. Esistono numeri che ingannano tutte le basi prime con essi, i numeri di Carmichael, il più piccolo dei quali è $561=3\cdot11\cdot17$. Una versione rafforzata della prova, dovuta a Gary Miller e Michael Rabin, elimina il difetto: per ogni $n$ composto almeno tre quarti delle basi lo smascherano. Dopo quaranta basi scelte a caso la probabilità di essere ingannati è minore di $4^{-40}$, molto più piccola di quella di un guasto del calcolatore. I numeri primi della crittografia si trovano così, provando numeri a caso. Nel 2002 tre ricercatori indiani, Agrawal, Kayal e Saxena, trovarono anche un metodo rapido e privo di qualunque incertezza.
 :::
 
@@ -99,7 +99,7 @@ Il teorema di Fermat, letto al contrario, è un rivelatore. Se $2^{n-1}$ è dive
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le ultime due cifre
+::: esempio Ultime due cifre di una potenza
 Trovare le ultime due cifre di $7^{222}$.
 
 **Il modulo.** $100$, con $\varphi(100)=100\cdot\tfrac12\cdot\tfrac45=40$. Quindi $7^{40}\equiv1$ e $7^{222}\equiv7^{22}$.
@@ -109,7 +109,7 @@ Trovare le ultime due cifre di $7^{222}$.
 **Il risultato.** $49$.
 :::
 
-::: esempio Il problema di Sunzi
+::: esempio Problema di Sunzi
 Un testo cinese di circa sedici secoli fa chiede un numero che diviso per $3$ dia resto $2$, per $5$ resto $3$, per $7$ resto $2$.
 
 **Primo e terzo insieme.** Resto $2$ sia per $3$ sia per $7$: $x=2+21k$.
@@ -119,7 +119,7 @@ Un testo cinese di circa sedici secoli fa chiede un numero che diviso per $3$ di
 **La soluzione.** $x=23$, e tutte le altre a distanza $105$: $128,233,\dots$
 :::
 
-::: esempio Un composto smascherato
+::: esempio Composto rivelato dal test di Fermat
 $91$ è primo?
 
 **La prova.** Si calcola $2^{90}$ modulo $91$. In binario $90=1011010$.
@@ -170,21 +170,21 @@ Fra i numeri sotto diecimila la base $2$ si lascia ingannare ventidue volte, e t
 
 ## Gli errori tipici {#errori}
 
-::: errore Ridurre l'esponente modulo $n$
+::: errore Esponente ridotto modulo $n$
 Modulo $7$ l'esponente si riduce modulo $6$. Con $3^{1000}$, usare $1000\equiv6\pmod7$ darebbe $3^6\equiv1$ al posto di $4$.
 :::
 
-::: errore Applicare Eulero senza controllare
+::: errore Teorema di Eulero senza coprimalità
 $6^{\varphi(20)}=6^8\equiv16\pmod{20}$, e il teorema prometterebbe $1$. L'ipotesi è che base e modulo siano primi fra loro.
 :::
 
-::: errore Prendere la prova di Fermat per una certezza
+::: errore Certezza attribuita al test di Fermat
 Un risultato diverso da $1$ dimostra che il numero è composto. Un risultato uguale a $1$ è un indizio, che si rafforza cambiando base.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Potenze rapide [base]
+::: esercizio Esponenziazione per quadrati [base]
 Calcola $5^{11}$ modulo $13$ con i quadrati, e $2^{100}$ modulo $11$ con il teorema di Fermat.
 >>> soluzione
 **I quadrati.** $5^2=25\equiv12$, $5^4\equiv144\equiv1$, $5^8\equiv1$.
@@ -194,7 +194,7 @@ Calcola $5^{11}$ modulo $13$ con i quadrati, e $2^{100}$ modulo $11$ con il teor
 **La seconda.** $2^{10}\equiv1$, quindi $2^{100}\equiv1$.
 :::
 
-::: esercizio La funzione di Eulero [base]
+::: esercizio Valori della funzione di Eulero [base]
 Calcola $\varphi(12)$, $\varphi(35)$ e $\varphi(1000)$. Per $12$ elenca i numeri contati.
 >>> soluzione
 **Dodici.** $1,5,7,11$: $4$. Con la formula $12\cdot\tfrac12\cdot\tfrac23=4$.
@@ -202,7 +202,7 @@ Calcola $\varphi(12)$, $\varphi(35)$ e $\varphi(1000)$. Per $12$ elenca i numeri
 **Gli altri.** $\varphi(35)=4\cdot6=24$; $\varphi(1000)=1000\cdot\tfrac12\cdot\tfrac45=400$.
 :::
 
-::: esercizio Il cestino di uova [medio]
+::: esercizio Sistema di tre congruenze [medio]
 Prendendo le uova a $3$ a $3$ ne avanza $1$, a $4$ a $4$ ne avanzano $2$, a $5$ a $5$ ne avanzano $3$. Quante sono, se sono meno di $100$?
 >>> soluzione
 **Un'osservazione.** In tutti i casi ne mancano $2$: $x+2$ è multiplo di $3$, di $4$ e di $5$.
@@ -212,7 +212,7 @@ Prendendo le uova a $3$ a $3$ ne avanza $1$, a $4$ a $4$ ne avanzano $2$, a $5$ 
 **Il controllo.** $58=19\cdot3+1=14\cdot4+2=11\cdot5+3$.
 :::
 
-::: esercizio L'inverso con una potenza [medio]
+::: esercizio Inverso con il teorema di Fermat [medio]
 Dimostra che per $p$ primo e $a\not\equiv0$ l'inverso di $a$ è $a^{p-2}$. Usalo per trovare l'inverso di $3$ modulo $17$, e confronta con Euclide.
 >>> soluzione
 **La ragione.** $a\cdot a^{p-2}=a^{p-1}\equiv1$. $\square$
@@ -222,7 +222,7 @@ Dimostra che per $p$ primo e $a\not\equiv0$ l'inverso di $a$ è $a^{p-2}$. Usalo
 **Euclide.** $17=5\cdot3+2$, $3=1\cdot2+1$: $1=3-2=3-(17-5\cdot3)=6\cdot3-17$. Ancora $6$.
 :::
 
-::: esercizio Il teorema di Wilson [avanzato]
+::: esercizio Teorema di Wilson [avanzato]
 Dimostra che per $p$ primo $(p-1)!\equiv-1\pmod p$. Che cosa accade se $n>4$ è composto?
 >>> soluzione
 **Le coppie.** Fra $1$ e $p-1$ ogni numero ha il suo inverso. Se i due sono diversi, nel prodotto si cancellano.
@@ -236,21 +236,21 @@ Dimostra che per $p$ primo $(p-1)!\equiv-1\pmod p$. Che cosa accade se $n>4$ è 
 
 ## Hai capito? {#domande}
 
-::: domanda Un esponente grande
+::: domanda Riduzione di un esponente grande
 $10^{602}$ modulo $7$ è uguale a:
 ( ) $10^0$, perché $602=86\cdot7$. | Gli esponenti si riducono modulo $6$.
 (x) $10^2\equiv2$, perché $602\equiv2\pmod6$. | Per il teorema di Fermat $10^6\equiv1$.
 ( ) $3$, perché $10\equiv3$. | La base si riduce così, e l'esponente resta da trattare.
 :::
 
-::: domanda Il risultato della prova
+::: domanda Interpretazione di un test di Fermat
 Per un certo $n$ si trova $2^{n-1}\equiv5\pmod n$. Allora:
 ( ) $n$ è primo. | Per un primo dispari il risultato sarebbe $1$.
 ( ) $n$ è divisibile per $5$. | La prova tace sui divisori.
 (x) $n$ è composto. | È la contronominale del teorema di Fermat.
 :::
 
-::: domanda Ricostruire dai resti
+::: domanda Moduli non coprimi
 Di un numero si conoscono i resti modulo $4$ e modulo $6$. Il teorema cinese garantisce che sia individuato modulo $24$?
 ( ) Sì, $4\cdot6=24$. | Il teorema chiede moduli primi fra loro.
 (x) No, $4$ e $6$ hanno un divisore comune. | I resti $1$ e $1$ vanno bene sia per $1$ sia per $13$; altri resti, come $0$ e $1$, sono impossibili.

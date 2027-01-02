@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto si somigliano due testi ¦ How similar two texts are
+::: problema Somiglianza fra documenti ¦ Similarity between documents
 Un motore di ricerca descrive ogni documento con un vettore: una componente per parola, con il numero di volte in cui compare. Un testo breve e uno lungo sullo stesso argomento hanno vettori di lunghezza molto diversa. Come si misura la somiglianza senza farsi ingannare dalla lunghezza?
 @ A search engine describes every document with a vector: one component per word, with the number of times it appears. A short text and a long one on the same subject have vectors of very different length. How do we measure similarity without being deceived by length?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A sound system has few knobs. A space of functions can have infinitely many orthogonal directions, and all the rules of this lesson continue to hold.
 
 # esperimento
-::: previsione Coordinate a costo zero ¦ Coordinates at no cost
+::: previsione Coordinate in una base ortonormale ¦ Coordinates in an orthonormal basis
 La base $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$, $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$ è fatta di vettori lunghi uno e perpendicolari. Quali sono le coordinate di $\vect{x}=(5,10)$?
 @ The basis $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$, $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$ is made of perpendicular vectors of length one. What are the coordinates of $\vect{x}=(5,10)$?
 ( ) $(5,10)$, perché i vettori sono lunghi uno.
@@ -102,7 +102,7 @@ I vettori ortogonali a tutto $U$ formano a loro volta un sottospazio, il **compl
 @ | adding a vector to the basis | all the coordinates change | the old ones stay |
 L'ultima riga è quella che conta di più nelle applicazioni. Chi approssima un segnale con dieci onde ortogonali e poi ne aggiunge un'undicesima calcola un numero solo, e tiene gli altri dieci.
 @ The last row is the one that matters most in applications. Whoever approximates a signal with ten orthogonal waves and then adds an eleventh calculates a single number, and keeps the other ten.
-::: approfondimento Angoli fra funzioni ¦ Angles between functions
+::: approfondimento Prodotto scalare fra funzioni ¦ Inner product of functions
 La definizione di prodotto scalare si estende alle funzioni, sostituendo la somma con un integrale: $f\cdot g=\int_a^b f(x)g(x)\,dx$. Le proprietà richieste valgono ancora, quindi valgono la disuguaglianza di Cauchy e Schwarz, il teorema di Pitagora e la formula della proiezione. Sull'intervallo da $0$ a $2\pi$ le funzioni $\sin x,\sin 2x,\sin 3x,\dots$ sono a due a due ortogonali: ogni nota è perpendicolare a tutte le altre. L'analisi di un suono nelle sue frequenze è una proiezione su queste direzioni, e i suoi coefficienti si calcolano uno per volta.
 @ The definition of the dot product extends to functions, replacing the sum with an integral: $f\cdot g=\int_a^b f(x)g(x)\,dx$. The required properties still hold, so the Cauchy-Schwarz inequality, Pythagoras' theorem and the projection formula hold too. On the interval from $0$ to $2\pi$ the functions $\sin x,\sin 2x,\sin 3x,\dots$ are pairwise orthogonal: every note is perpendicular to all the others. The analysis of a sound into its frequencies is a projection onto these directions, and its coefficients are calculated one at a time.
 :::
@@ -119,7 +119,7 @@ Moltiplicando per $\lVert\vect{u}\rVert^2$ e prendendo la radice si ha la tesi. 
 @ **Non-zero orthogonal vectors are independent.** If $c_1\vect{v}_1+\dots+c_k\vect{v}_k=\vect{0}$, taking the dot product with $\vect{v}_j$ leaves $c_j\lVert\vect{v}_j\rVert^2=0$, so $c_j=0$. $\square$
 
 # esempi
-::: esempio Due recensioni ¦ Two reviews
+::: esempio Somiglianza del coseno fra due testi ¦ Cosine similarity of two texts
 Si contano le parole «trama», «attori», «musica». Prima recensione $(2,1,0)$, seconda $(6,3,1)$, terza $(0,1,4)$. Quale delle ultime due somiglia di più alla prima?
 @ We count the words “plot”, “actors”, “music”. First review $(2,1,0)$, second $(6,3,1)$, third $(0,1,4)$. Which of the last two is more similar to the first?
 **Con la seconda.** Prodotto $12+3=15$, lunghezze $\sqrt5$ e $\sqrt{46}$: $\cos\theta=\tfrac{15}{\sqrt{230}}\approx 0{,}989$, un angolo di circa $8{,}5°$.
@@ -129,7 +129,7 @@ Si contano le parole «trama», «attori», «musica». Prima recensione $(2,1,0
 **Perché l'angolo.** Con le distanze la terza sembrerebbe la più vicina: $\sqrt{4+0+16}\approx 4{,}5$ contro $\sqrt{16+4+1}\approx 4{,}6$. La seconda è lunga, e la distanza la penalizza. L'angolo guarda le proporzioni.
 @ **Why the angle.** With distances the third would seem the nearest: $\sqrt{4+0+16}\approx 4.5$ against $\sqrt{16+4+1}\approx 4.6$. The second is long, and distance penalises it. The angle looks at the proportions.
 :::
-::: esempio Proiettare su un piano ¦ Projecting onto a plane
+::: esempio Proiezione su un piano ¦ Projection onto a plane
 Proiettare $\vect{b}=(1,5,3)$ sul piano generato da $\vect{a}_1=(1,1,0)$ e $\vect{a}_2=(1,-1,1)$.
 @ Project $\vect{b}=(1,5,3)$ onto the plane generated by $\vect{a}_1=(1,1,0)$ and $\vect{a}_2=(1,-1,1)$.
 **Sono ortogonali.** $1-1+0=0$. Basta dividere per le lunghezze al quadrato, $2$ e $3$, senza introdurre radici.
@@ -139,7 +139,7 @@ Proiettare $\vect{b}=(1,5,3)$ sul piano generato da $\vect{a}_1=(1,1,0)$ e $\vec
 **Il punto.** $3(1,1,0)-\tfrac13(1,-1,1)=\left(\tfrac83,\tfrac{10}3,-\tfrac13\right)$. L'errore è $\left(-\tfrac53,\tfrac53,\tfrac{10}3\right)=\tfrac53(-1,1,2)$, ortogonale a entrambi.
 @ **The point.** $3(1,1,0)-\tfrac13(1,-1,1)=\left(\tfrac83,\tfrac{10}3,-\tfrac13\right)$. The error is $\left(-\tfrac53,\tfrac53,\tfrac{10}3\right)=\tfrac53(-1,1,2)$, orthogonal to both.
 :::
-::: esempio Una matrice che si inverte da sola ¦ A matrix that inverts by itself
+::: esempio Verifica di una matrice ortogonale ¦ Verification of an orthogonal matrix
 Verificare che $Q=\tfrac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ è ortogonale e risolvere $Q\vect{x}=(3,6,9)$.
 @ Verify that $Q=\tfrac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ is orthogonal and solve $Q\vect{x}=(3,6,9)$.
 **Le colonne.** Lunghezza al quadrato $\tfrac{4+4+1}{9}=1$ per ognuna. Prodotti: $-2+4-2=0$, $4-2-2=0$, $-2-2+4=0$.
@@ -150,7 +150,7 @@ Verificare che $Q=\tfrac13\begin{pmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{pmatrix}$ è
 @ **The check.** Lengths are preserved: $9+36+81=126$ and $9+81+36=126$.
 :::
 
-::: esempio La correlazione è un coseno ¦ Correlation is a cosine
+::: esempio Correlazione come coseno ¦ Correlation as a cosine
 Tre studenti hanno studiato $1,2,3$ ore e preso $2,3,7$ punti in una prova. Quanto vanno insieme le due serie?
 @ Three students studied for $1,2,3$ hours and scored $2,3,7$ points in a test. How much do the two series go together?
 **Togliere la media.** Conta lo scostamento dal valore tipico, quindi si sottraggono le medie $2$ e $4$: $\vect{u}=(-1,0,1)$ e $\vect{v}=(-2,-1,3)$. In termini di vettori si è tolta la proiezione su $(1,1,1)$.
@@ -162,21 +162,21 @@ Tre studenti hanno studiato $1,2,3$ ore e preso $2,3,7$ punti in una prova. Quan
 :::
 
 # errori
-::: errore Sommare le proiezioni su direzioni storte ¦ Adding the projections onto slanted directions
+::: errore Somma di proiezioni su direzioni oblique ¦ Sum of projections on oblique directions
 La formula a somma richiede direzioni ortogonali. Con $(1,0)$ e $(1,1)$ e $\vect{b}=(1,1)$ la somma delle due proiezioni è $(1,0)+(1,1)=(2,1)$, mentre il punto più vicino a $\vect{b}$ nel piano è $\vect{b}$ stesso.
 @ The sum formula requires orthogonal directions. With $(1,0)$ and $(1,1)$ and $\vect{b}=(1,1)$ the sum of the two projections is $(1,0)+(1,1)=(2,1)$, while the point of the plane nearest to $\vect{b}$ is $\vect{b}$ itself.
 :::
-::: errore Chiamare ortogonale una matrice con colonne soltanto perpendicolari ¦ Calling orthogonal a matrix whose columns are only perpendicular
+::: errore Colonne perpendicolari non normalizzate ¦ Perpendicular columns not normalised
 Per avere $Q^{-1}=Q^{\mathsf T}$ le colonne devono anche essere lunghe uno. Il nome è tradizionale e un po' ingannevole.
 @ To have $Q^{-1}=Q^{\mathsf T}$ the columns must also have length one. The name is traditional and a little misleading.
 :::
-::: errore Pensare che l'ortogonalità si trasmetta ¦ Thinking that orthogonality is passed on
+::: errore Transitività attribuita all'ortogonalità ¦ Transitivity attributed to orthogonality
 Se $\vect{u}\perp\vect{v}$ e $\vect{v}\perp\vect{w}$, nulla si può dire di $\vect{u}$ e $\vect{w}$: nel piano sarebbero addirittura paralleli.
 @ If $\vect{u}\perp\vect{v}$ and $\vect{v}\perp\vect{w}$, nothing can be said about $\vect{u}$ and $\vect{w}$: in the plane they would even be parallel.
 :::
 
 # esercizi
-::: esercizio Un angolo nello spazio ¦ An angle in space [base]
+::: esercizio Angoli nello spazio ¦ Angles in space [base]
 Trova l'angolo fra $(1,2,2)$ e $(2,1,-2)$, e quello fra $(1,1,0)$ e $(0,1,1)$.
 @ Find the angle between $(1,2,2)$ and $(2,1,-2)$, and that between $(1,1,0)$ and $(0,1,1)$.
 >>> soluzione
@@ -186,7 +186,7 @@ Trova l'angolo fra $(1,2,2)$ e $(2,1,-2)$, e quello fra $(1,1,0)$ e $(0,1,1)$.
 **Il secondo.** $\cos\theta=\tfrac{1}{\sqrt2\sqrt2}=\tfrac12$, quindi $60°$.
 @ **The second.** $\cos\theta=\tfrac{1}{\sqrt2\sqrt2}=\tfrac12$, so $60°$.
 :::
-::: esercizio Coordinate in una base ortonormale ¦ Coordinates in an orthonormal basis [base]
+::: esercizio Coordinate tramite prodotti scalari ¦ Coordinates by inner products [base]
 Con $\vect{q}_1=\tfrac{1}{\sqrt2}(1,1)$ e $\vect{q}_2=\tfrac{1}{\sqrt2}(1,-1)$, trova le coordinate di $(7,1)$ e controlla la lunghezza.
 @ With $\vect{q}_1=\tfrac{1}{\sqrt2}(1,1)$ and $\vect{q}_2=\tfrac{1}{\sqrt2}(1,-1)$, find the coordinates of $(7,1)$ and check the length.
 >>> soluzione
@@ -196,7 +196,7 @@ Con $\vect{q}_1=\tfrac{1}{\sqrt2}(1,1)$ e $\vect{q}_2=\tfrac{1}{\sqrt2}(1,-1)$, 
 **La lunghezza.** $32+18=50=49+1$.
 @ **The length.** $32+18=50=49+1$.
 :::
-::: esercizio Il complemento di un piano ¦ The complement of a plane [medio]
+::: esercizio Complemento ortogonale di un piano ¦ Orthogonal complement of a plane [medio]
 Trova $U^{\perp}$ per $U=\operatorname{span}\{(1,2,-1),(2,1,1)\}$ e dividi $(3,0,3)$ in una parte in $U$ e una in $U^{\perp}$.
 @ Find $U^{\perp}$ for $U=\operatorname{span}\{(1,2,-1),(2,1,1)\}$ and split $(3,0,3)$ into a part in $U$ and a part in $U^{\perp}$.
 >>> soluzione
@@ -209,7 +209,7 @@ Trova $U^{\perp}$ per $U=\operatorname{span}\{(1,2,-1),(2,1,1)\}$ e dividi $(3,0
 **La conclusione.** $(3,0,3)$ sta già in $U$. Infatti $-(1,2,-1)+2(2,1,1)=(3,0,3)$.
 @ **The conclusion.** $(3,0,3)$ already lies in $U$. Indeed $-(1,2,-1)+2(2,1,1)=(3,0,3)$.
 :::
-::: esercizio Lunghezza di una somma ¦ Length of a sum [medio]
+::: esercizio Lunghezza di una somma di vettori ¦ Length of a sum of vectors [medio]
 $\lVert\vect{u}\rVert=3$, $\lVert\vect{v}\rVert=4$. Fra quali valori può variare $\lVert\vect{u}+\vect{v}\rVert$? Quanto vale se $\vect{u}\cdot\vect{v}=6$?
 @ $\lVert\vect{u}\rVert=3$, $\lVert\vect{v}\rVert=4$. Between which values can $\lVert\vect{u}+\vect{v}\rVert$ vary? What is it if $\vect{u}\cdot\vect{v}=6$?
 >>> soluzione
@@ -222,7 +222,7 @@ $\lVert\vect{u}\rVert=3$, $\lVert\vect{v}\rVert=4$. Fra quali valori può variar
 **Il caso dato.** $25+12=37$, lunghezza $\sqrt{37}\approx 6{,}08$. L'angolo ha coseno $\tfrac{6}{12}$, cioè $60°$.
 @ **The given case.** $25+12=37$, length $\sqrt{37}\approx 6.08$. The angle has cosine $\tfrac{6}{12}$, that is $60°$.
 :::
-::: esercizio Quanti vettori ad angolo ottuso ¦ How many vectors at an obtuse angle [avanzato]
+::: esercizio Numero massimo di vettori ad angolo ottuso ¦ Maximum number of vectors at obtuse angles [avanzato]
 Dimostra che in $\mathbb{R}^2$ si possono avere tre vettori con angoli a due a due maggiori di $90°$, e che quattro sono troppi.
 @ Prove that in $\mathbb{R}^2$ there can be three vectors with pairwise angles greater than $90°$, and that four are too many.
 >>> soluzione
@@ -237,7 +237,7 @@ Dimostra che in $\mathbb{R}^2$ si possono avere tre vettori con angoli a due a d
 :::
 
 # domande
-::: domanda Un coseno impossibile ¦ An impossible cosine
+::: domanda Disuguaglianza di Cauchy-Schwarz ¦ Cauchy-Schwarz inequality
 Un programma calcola $\tfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\lVert\vect{v}\rVert}=1{,}3$. Che cosa si deduce?
 @ A program calculates $\tfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\lVert\vect{v}\rVert}=1.3$. What do we deduce?
 ( ) Che i due vettori sono molto simili. | Il massimo è $1$, raggiunto dai vettori con la stessa direzione e lo stesso verso.
@@ -247,7 +247,7 @@ Un programma calcola $\tfrac{\vect{u}\cdot\vect{v}}{\lVert\vect{u}\rVert\lVert\v
 ( ) Che la dimensione è maggiore di tre. | La disuguaglianza vale per ogni dimensione.
 @ That the dimension is greater than three. | The inequality holds for every dimension.
 :::
-::: domanda Aggiungere una direzione ¦ Adding a direction
+::: domanda Aggiunta di una direzione ortonormale ¦ Addition of an orthonormal direction
 Hai approssimato $\vect{b}$ con la proiezione su $\vect{q}_1,\vect{q}_2$, ortonormali. Aggiungi $\vect{q}_3$, ortonormale agli altri. Che cosa cambia?
 @ You approximated $\vect{b}$ with its projection onto the orthonormal $\vect{q}_1,\vect{q}_2$. You add $\vect{q}_3$, orthonormal to the others. What changes?
 ( ) Tutti i coefficienti vanno ricalcolati. | Accadrebbe con direzioni storte.
@@ -257,7 +257,7 @@ Hai approssimato $\vect{b}$ con la proiezione su $\vect{q}_1,\vect{q}_2$, ortono
 ( ) L'errore può aumentare. | Un sottospazio più grande contiene il punto di prima, quindi il migliore è almeno altrettanto buono.
 @ The error may increase. | A larger subspace contains the previous point, so the best one is at least as good.
 :::
-::: domanda Una matrice ortogonale ¦ An orthogonal matrix
+::: domanda Proprietà di una matrice ortogonale ¦ Properties of an orthogonal matrix
 $Q$ è ortogonale. Quale affermazione è falsa?
 @ $Q$ is orthogonal. Which statement is false?
 ( ) $\lVert Q\vect{x}\rVert=\lVert\vect{x}\rVert$ | È vera: $(Q\vect{x})\cdot(Q\vect{x})=\vect{x}^{\mathsf T}Q^{\mathsf T}Q\vect{x}=\vect{x}\cdot\vect{x}$.

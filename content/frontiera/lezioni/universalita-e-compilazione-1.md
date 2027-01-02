@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due pulsanti
+::: problema Approssimazione con un insieme finito di porte
 Una macchina ha due pulsanti per ogni qubit: $H$ e $T$. Nessun cursore, nessun angolo da regolare. Il tuo programma chiede un giro di $20°$ attorno a $z$. Premendo i due pulsanti in un ordine qualunque, quante volte vuoi, puoi ottenerlo?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio i puntini sulla sfera sono i luoghi in cui le parole finora disponibili mandano $\ket+$. Il cerchio vuoto è l'arrivo voluto. A destra si legge quanto manca, con la parola migliore, al crescere delle lettere $T$.
 
-::: previsione Quante porte con dieci T?
+::: previsione Crescita del numero di porte ottenibili
 Senza $T$ le porte diverse sono $24$. Con al più dieci lettere $T$ quante diventano?
 ( ) $240$.
 ( ) $1024$.
@@ -89,7 +89,7 @@ $$\parte{t}{t}\approx3\log_2\frac1{\parte{e}{\varepsilon}}$$
 
 Il fattore $3$ si capisce contando. Le porte a un qubit formano uno spazio con tre dimensioni. Per coprirlo con palline di raggio $\varepsilon$ ne servono circa $\tfrac1{\varepsilon^3}$, e con $t$ lettere $T$ si hanno circa $2^t$ porte. Uguagliando, $2^t\approx\varepsilon^{-3}$. Un giro con precisione di un milionesimo costa circa $60$ lettere $T$, uno con precisione di un decimiliardesimo circa $100$. La lunghezza cresce con il logaritmo, e per questo il conto resta abbordabile.
 
-::: approfondimento Trovare la parola giusta
+::: approfondimento Algoritmi di sintesi
 Sapere che la parola esiste è diverso dal trovarla. Provarle tutte raddoppia il lavoro a ogni lettera. Robert Solovay e Alexei Kitaev mostrarono negli anni Novanta che si può costruire in fretta, correggendo una prima parola con un'altra, a prezzo di una lunghezza maggiore. Dal $2014$ il metodo di Neil Ross e Peter Selinger, che usa la teoria dei numeri, trova per i giri attorno a $z$ parole quasi più corte possibile, con $3\log_2\tfrac1\varepsilon$ lettere $T$ nel caso tipico, in una frazione di secondo.
 :::
 
@@ -107,7 +107,7 @@ Se $\theta$ fosse una frazione di giro, $e^{i\theta/2}$ sarebbe una radice dell'
 
 ## Esempi svolti {#esempi}
 
-::: esempio Ventiquattro porte
+::: esempio Gruppo di Clifford su un qubit
 Con $H$ e $S=TT$ soltanto, quante porte diverse si ottengono? Perché proprio $24$?
 
 **Che cosa conservano.** $H$ e $S$ mandano i tre assi $x$, $y$, $z$ negli stessi tre assi, magari capovolti.
@@ -117,7 +117,7 @@ Con $H$ e $S=TT$ soltanto, quante porte diverse si ottengono? Perché proprio $2
 **La lettura.** Senza $T$ ci si muove fra gli spigoli di un cubo, e il resto della sfera è irraggiungibile. Una sola lettera in più rompe la gabbia.
 :::
 
-::: esempio Quanto conviene contare gli scatti?
+::: esempio Ritorni vicini all'identità
 Ripetendo $HT$, quando si torna vicino alla partenza per la prima volta a meno di $1°$?
 
 **Gli avvicinamenti.** Dopo $5$ scatti si è a $23°$, dopo $12$ a $16{,}8°$, dopo $17$ a $6{,}2°$, dopo $46$ a $4{,}4°$, dopo $63$ a $1{,}8°$, dopo $172$ a $0{,}75°$.
@@ -127,7 +127,7 @@ Ripetendo $HT$, quando si torna vicino alla partenza per la prima volta a meno d
 **La lettura.** La dimostrazione con la lancetta prova che la strada esiste. Per percorrerla si usa un'altra mappa.
 :::
 
-::: esempio Il preventivo di un algoritmo
+::: esempio Conteggio delle porte $T$ di un programma
 Un programma contiene $1000$ giri di angoli diversi, e si vuole un errore complessivo sotto l'$1\%$. Quante $T$ servono, all'incirca?
 
 **La precisione di ciascuno.** Le distanze si sommano al più: basta $\varepsilon=\tfrac{0{,}01}{1000}=10^{-5}$ per ogni giro.
@@ -193,21 +193,21 @@ La colonna «porte» segue la formula $24\,(3\cdot2^t-2)$. Il bersaglio è il gi
 
 ## Gli errori tipici {#errori}
 
-::: errore Aspettarsi la porta esatta
+::: errore Esattezza attesa da un insieme finito
 Un insieme finito di porte costruisce soltanto porte che si possono elencare. Il giro di $20°$ resta sempre un poco più in là. Nessun esperimento può accorgersene, se la distanza è molto più piccola degli altri errori della macchina.
 :::
 
-::: errore Credere che H e S bastino
+::: errore Universalità attribuita a $H$ e $S$
 Sono comodissime, e insieme fanno $24$ porte in tutto. Aggiungendo CNOT si ottengono molti stati intrecciati, e il calcolatore che ne risulta si può imitare in fretta con uno ordinario.
 :::
 
-::: errore Confondere l'esistenza con la convenienza
+::: errore Universalità confusa con efficienza
 Universale vuol dire che ogni porta si può avvicinare. Per una porta qualunque su molti qubit il circuito può essere lungo in modo smisurato, come mostra la [prossima lezione](unit:universalita-e-compilazione-2).
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Porte esatte [base]
+::: esercizio Rotazioni rappresentabili esattamente [base]
 Quali di questi giri attorno a $z$ si scrivono esattamente con $H$ e $T$, e con quante $T$: $90°$, $135°$, $180°$, $225°$? Puoi usare $S$ e $Z$ come se fossero gratuite.
 >>> soluzione
 **Multipli di novanta.** $90°$ è $S$, $180°$ è $Z$: nessuna $T$.
@@ -215,7 +215,7 @@ Quali di questi giri attorno a $z$ si scrivono esattamente con $H$ e $T$, e con 
 **Gli altri due.** $135°=90°+45°$: $S$ e una $T$. $225°=180°+45°$: $Z$ e una $T$. Una $T$ ciascuno.
 :::
 
-::: esercizio Contare le parole [base]
+::: esercizio Conteggio delle porte con poche $T$ [base]
 Quante porte si hanno con al più $5$ lettere $T$? Quante con **esattamente** $5$?
 >>> soluzione
 **Al più cinque.** $24\,(3\cdot32-2)=24\cdot94=2256$.
@@ -223,7 +223,7 @@ Quante porte si hanno con al più $5$ lettere $T$? Quante con **esattamente** $5
 **Esattamente cinque.** Si tolgono quelle con al più quattro: $24\,(3\cdot16-2)=1104$. Restano $1152$, più di metà del totale.
 :::
 
-::: esercizio Quanto pesa una cifra [medio]
+::: esercizio Costo di una cifra di precisione [medio]
 Un giro è stato approssimato con precisione $10^{-4}$. Quante $T$ in più servono, nel caso tipico, per aggiungere una cifra decimale? E per passare a $10^{-12}$?
 >>> soluzione
 **Una cifra.** $3\log_210\approx3\cdot3{,}32\approx10$.
@@ -231,7 +231,7 @@ Un giro è stato approssimato con precisione $10^{-4}$. Quante $T$ in più servo
 **Otto cifre.** Circa $80$ in più, da $40$ a $120$. La precisione è cresciuta di cento milioni di volte, il costo è triplicato.
 :::
 
-::: esercizio Un cubo e i suoi giri [medio]
+::: esercizio Rotazioni del cubo [medio]
 Quale giro del cubo è la porta «$H$ e poi $S$»? Quante volte va ripetuta per tornare alla partenza?
 >>> soluzione
 **Gli assi.** $H$ porta $z$ in $x$, $x$ in $z$ e $y$ in $-y$. $S$ porta poi $x$ in $y$ e $y$ in $-x$. In fila: $z\to x\to y$, $x\to z\to z$, $y\to-y\to x$.
@@ -241,7 +241,7 @@ Quale giro del cubo è la porta «$H$ e poi $S$»? Quante volte va ripetuta per 
 **Le ripetizioni.** Tre.
 :::
 
-::: esercizio Perché serve il logaritmo [avanzato]
+::: esercizio Limite inferiore alla lunghezza delle parole [avanzato]
 Qualcuno propone un alfabeto con $10$ porte e parole lunghe al più $L$. Mostra che, qualunque sia l'alfabeto, per raggiungere ogni porta con precisione $\varepsilon$ serve $L$ almeno proporzionale a $\log\tfrac1\varepsilon$. Che cosa succede con $n$ qubit?
 >>> soluzione
 **Le parole.** Sono al più $10^{L+1}$.
@@ -255,21 +255,21 @@ Qualcuno propone un alfabeto con $10$ porte e parole lunghe al più $L$. Mostra 
 
 ## Hai capito? {#domande}
 
-::: domanda Una precisione più alta
+::: domanda Lunghezza e precisione richiesta
 Per approssimare un giro mille volte meglio, di quanto si allunga la parola nel caso tipico?
 (x) Di circa trenta lettere $T$. | $3\log_21000\approx30$.
 ( ) Resta uguale, scegliendo le lettere giuste. | Con un numero fisso di lettere le porte sono in numero finito.
 ( ) Diventa mille volte più lunga. | Succede contando gli scatti di una sola lancetta.
 :::
 
-::: domanda La lettera che apre la gabbia
+::: domanda Ruolo della porta $T$ nell'universalità
 Perché aggiungere $T$ a $\{H,S\}$ cambia tutto, mentre aggiungere $X$ non cambia niente?
 ( ) Perché $T$ agisce su due qubit. | Agisce su uno, come $X$.
 (x) Perché $X$ è già una parola di $H$ e $S$, e $T$ porta fuori dai giri del cubo. | $X=HSSH$; un giro di $45°$ lascia gli assi a metà strada.
 ( ) Perché $X$ è una porta classica. | Anche il CNOT lo è, e a più qubit è indispensabile.
 :::
 
-::: domanda Il giro di venti gradi
+::: domanda Errore complessivo di una sostituzione
 Un programma sostituisce un giro di $20°$ con una parola a distanza $10^{-6}$. Di quanto può cambiare, al più, la probabilità di una lettura?
 ( ) Di un millesimo di miliardesimo. | È il quadrato della distanza, che riguarda un altro confronto.
 (x) Di circa due milionesimi. | Al più il doppio della distanza.

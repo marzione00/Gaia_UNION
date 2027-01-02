@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A training that crawls
+::: problema Slow convergence and different scales
 A model with only two parameters is trained with gradient descent. In the first ten steps the error collapses, then for seven hundred steps it hardly falls. The two parameters have different units: one measures age in years, the other income in euros. After rescaling the data the same program finishes in twenty steps. What has changed in the landscape?
 :::
 
@@ -31,7 +31,7 @@ The analogy of the ball has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A valley ten times narrower
+::: previsione Effect of the condition number
 On a bowl with curvatures $1$ and $10$ a well-tuned descent takes about $70$ steps for a certain precision. With curvatures $1$ and $100$ it takes about:
 ( ) $70$, because the step adapts
 ( ) $140$
@@ -79,7 +79,7 @@ Newton makes any quadratic valley round and arrives in one step. The price is a 
 
 **What to make small.** The function to be minimised is a declaration of intent. In models that learn from data a term penalising large parameters is often added, $E+\alpha\sum w_i^2$: we give up some precision on the known data in exchange for more stable answers on new ones. The term also improves the conditioning, because it adds $2\alpha$ to every eigenvalue of the Hessian.
 
-::: approfondimento When a measure becomes a target
+::: approfondimento Goodhart's law
 A celebrated nail factory of Soviet cartoons, rewarded for the number of pieces, produced tiny pins; rewarded for weight, a single enormous nail. The economist Charles Goodhart formulated in 1975 the observation that bears his name: a statistical regularity tends to collapse when it is used for control. Whoever optimises knows why. The minimum of a function is found by exploiting everything the function forgot to say. An algorithm that maximises the minutes spent on an application finds the minutes, and is silent about the rest. Before choosing the method, then, it pays to ask: if this quantity became perfect, would I be happy? What would get worse meanwhile? The answers become constraints, and the constraints have a multiplier that says how much they cost.
 :::
 
@@ -91,7 +91,7 @@ A celebrated nail factory of Soviet cartoons, rewarded for the number of pieces,
 
 ## Worked examples {#esempi}
 
-::: esempio How many steps are needed
+::: esempio Estimate of the number of steps
 With $\kappa=100$, how many steps of well-tuned descent reduce the error a million times?
 
 **The factor.** $\tfrac{99}{101}=0.9802$ per step.
@@ -101,7 +101,7 @@ With $\kappa=100$, how many steps of well-tuned descent reduce the error a milli
 **The rule.** For large $\kappa$ the number of steps is about $\tfrac\kappa2\ln\tfrac1\varepsilon$. Rescaling the data, which can take $\kappa$ from $100$ to $2$, is worth more than a computer fifty times faster.
 :::
 
-::: esempio Dosing a fertiliser
+::: esempio Optimal dose of a fertiliser
 A field yields $R=40+0.8x-0.004x^2$ quintals with $x$ kilos of fertiliser. Wheat is worth $25$ euros per quintal, fertiliser $2$ euros per kilo, and beyond $80$ kilos the ground water suffers. How much should be used?
 
 **Maximising the yield.** $0.8-0.008x=0$: $100$ kilos. It is the answer to the wrong question.
@@ -141,21 +141,21 @@ Multiplying $\kappa$ by ten the first column is multiplied by ten, the second by
 
 ## Common mistakes {#errori}
 
-::: errore Blaming the model when the units are at fault
+::: errore Slowness attributed to the model
 If one variable goes from $0$ to $1$ and another from $0$ to $100\,000$, the valley is extremely narrow. Before changing algorithm we bring the variables to the same scale.
 :::
 
-::: errore Stopping when the value stops falling
+::: errore Stopping based on the value alone
 A plateau looks like an arrival. We check the length of the gradient, and when possible restart from other points.
 :::
 
-::: errore Optimising an uncertain function to the last decimal
+::: errore Accuracy beyond that of the data
 If the data have an error of $5\%$, finding the minimum to six digits is wasted effort. Near the bottom the function is flat: slightly different solutions are worth almost the same, and we can choose among them with other criteria.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The allowed step [base]
+::: esercizio Maximum admissible step [base]
 For $f=3x^2+\tfrac12y^2$ find the Hessian, $\kappa$, the largest step and the best one.
 >>> soluzione
 **The Hessian.** Diagonal, with $6$ and $1$: $\kappa=6$.
@@ -163,7 +163,7 @@ For $f=3x^2+\tfrac12y^2$ find the Hessian, $\kappa$, the largest step and the be
 **The steps.** Convergence for $\eta<\tfrac13$. The best is $\tfrac27=0.286$, with factor $\tfrac57$ at every step.
 :::
 
-::: esercizio One step of Newton [base]
+::: esercizio Newton step in two variables [base]
 For $f=x^2+xy+2y^2-7y$ take a Newton step from $(0,0)$. Why is it the last one?
 >>> soluzione
 **The data.** $\nabla f(0,0)=(0,-7)$, $H=\begin{pmatrix}2&1\\1&4\end{pmatrix}$, $\det H=7$.
@@ -173,7 +173,7 @@ For $f=x^2+xy+2y^2-7y$ take a Newton step from $(0,0)$. Why is it the last one?
 **The arrival.** At $(-1,2)$: $f_x=-2+2=0$, $f_y=-1+8-7=0$. $f$ is quadratic, and its second order expansion is itself.
 :::
 
-::: esercizio Rescaling [medio]
+::: esercizio Preconditioning by rescaling [medio]
 $f(x,y)=\tfrac12x^2+\tfrac12\cdot10\,000\,y^2$. Which change of variable makes it round? How many steps are saved, roughly, to reduce the error a thousand times?
 >>> soluzione
 **The change.** $u=100y$: $f=\tfrac12(x^2+u^2)$, with $\kappa=1$.
@@ -183,7 +183,7 @@ $f(x,y)=\tfrac12x^2+\tfrac12\cdot10\,000\,y^2$. Which change of variable makes i
 **The steps after.** With $\eta=1$ just one. In practice the narrow directions rarely coincide with the axes, and a rotation is needed: it is principal component analysis.
 :::
 
-::: esercizio Penalising the parameters [medio]
+::: esercizio Quadratic regularisation [medio]
 For two almost equal data points the error is $E=(w_1+w_2-2)^2+(w_1+1.01w_2-2.02)^2$. Find the minimum without a penalty, and explain why $E+0.1(w_1^2+w_2^2)$ gives a more reliable answer.
 >>> soluzione
 **Without a penalty.** The two squares vanish together: $0.01w_2=0.02$, $w_2=2$, $w_1=0$. If the second datum were $2.00$ we would have $w_2=0$, $w_1=2$: an error of $1\%$ turns the solution upside down.
@@ -193,7 +193,7 @@ For two almost equal data points the error is $E=(w_1+w_2-2)^2+(w_1+1.01w_2-2.02
 **With the penalty.** The eigenvalues become about $8.2$ and $0.2$, $\kappa\approx41$. The solution is close to $w_1\approx w_2\approx0.98$, and changes little if the data change little.
 :::
 
-::: esercizio A gradient made of samples [avanzato]
+::: esercizio Stochastic gradient [avanzato]
 $f(x)=\tfrac1n\sum_{i=1}^n\tfrac12(x-a_i)^2$. At every step we choose an $a_i$ at random and do $x\leftarrow x-\eta(x-a_i)$. Show that on average the step is the right one and find how much $x$ fluctuates in the long run, if the $a_i$ have variance $\sigma^2$.
 >>> soluzione
 **The mean.** The mean of $x-a_i$ is $x-\bar a=f'(x)$: the estimate is unbiased.
@@ -205,21 +205,21 @@ $f(x)=\tfrac1n\sum_{i=1}^n\tfrac12(x-a_i)^2$. At every step we choose an $a_i$ a
 
 ## Did you get it? {#domande}
 
-::: domanda What kappa says
+::: domanda Interpretation of the conditioning
 Two problems have $\kappa=2$ and $\kappa=2000$. What do we predict?
 ( ) The second has many local minima. | $\kappa$ describes the shape of the bowl, and here there is only one.
 (x) Plain descent on the second is about a thousand times slower. | The number of steps grows in proportion to $\kappa$.
 ( ) The second has more variables. | With only two variables $\kappa$ can be as large as we like.
 :::
 
-::: domanda What momentum is for
+::: domanda Function of the momentum term
 In a narrow valley momentum helps because:
 ( ) It finds the direction of the eigenvector. | It calculates no eigenvector: it uses only past gradients.
 ( ) It makes the steps shorter. | Along the axis it lengthens them.
 (x) The sideways bounces offset each other and the progress accumulates. | Adding the recent steps leaves what they have in common.
 :::
 
-::: domanda The minimum reached
+::: domanda Formal objective and real objective
 A delivery algorithm minimises kilometres and finds a plan in which one driver works fourteen hours. What went wrong?
 ( ) The algorithm stopped in a local minimum. | It may have found the best of all, according to what it was asked.
 (x) A constraint on the hours was missing. | The function was silent about what matters, and the optimum took advantage of it.

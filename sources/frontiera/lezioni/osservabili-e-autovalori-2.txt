@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un due che nessuno legge ¦ A two that nobody reads
+::: problema Valori misurabili di una matrice assegnata ¦ Measurable values of a given matrix
 Il manuale di uno strumento contiene solo questa tabella: $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$. Prepari il qubit in $\ket0$, e lo strumento non scrive mai $2$. Scrive $2{,}41$ oppure $-0{,}41$, il primo sei volte su sette. Dopo un migliaio di prove fai la media, e trovi $2$. Che cosa c'è scritto davvero nella tabella?
 @ The manual of an instrument contains only this table: $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$. You prepare the qubit in $\ket0$, and the instrument never writes $2$. It writes $2.41$ or $-0.41$, the first six times out of seven. After a thousand trials you take the mean, and find $2$. What is really written in the table?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Il laboratorio contiene la grandezza del problema. Il suo asse sta a $45°$ sulla sfera, e i valori sono $1\pm\sqrt2$.
 @ The laboratory contains the quantity of the problem. Its axis is at $45°$ on the sphere, and the values are $1\pm\sqrt2$.
-::: previsione La media su $\ket1$ ¦ The mean on $\ket1$
+::: previsione Media sul secondo stato di base ¦ Mean on the second basis state
 Su $\ket0$ la media è $2$. Quanto vale su $\ket1$, cioè con lo stato a $180°$?
 @ On $\ket0$ the mean is $2$. What is it on $\ket1$, that is with the state at $180°$?
 = ( ) $-2$
@@ -108,7 +108,7 @@ Per la matrice del problema $m=1$ e $\vers r=(1,0,1)$, lungo $\sqrt2$: valori $1
 @ For the matrix of the problem $m=1$ and $\vers r=(1,0,1)$, of length $\sqrt2$: values $1\pm\sqrt2$, axis halfway between $x$ and $z$.
 **Più qubit.** Una grandezza su un registro è una matrice hermitiana più grande. $Z\otimes Z$ moltiplica i segni dei due qubit: vale $+1$ su $\ket{00}$ e $\ket{11}$, $-1$ sulle altre due. È la domanda sulla parità della stazione precedente, scritta con un numero.
 @ **More qubits.** A quantity on a register is a larger Hermitian matrix. $Z\otimes Z$ multiplies the signs of the two qubits: it is $+1$ on $\ket{00}$ and $\ket{11}$, $-1$ on the other two. It is the question about parity of the previous station, written with a number.
-::: approfondimento Le matrici prima dei vettori ¦ Matrices before vectors
+::: approfondimento Meccanica delle matrici ¦ Matrix mechanics
 Nell'estate del $1925$ Werner Heisenberg, su un'isola del mare del Nord per sfuggire al polline, cercò una fisica fatta soltanto di quantità osservabili: le frequenze e le intensità della luce emessa dagli atomi. Ne ricavò tabelle di numeri con una regola di moltiplicazione insolita, in cui l'ordine contava. Max Born riconobbe che erano matrici, un argomento che pochi fisici avevano studiato. La descrizione con gli stati arrivò l'anno dopo, con Schrödinger, e si dimostrò equivalente.
 @ In the summer of $1925$ Werner Heisenberg, on an island of the North Sea to escape the pollen, looked for a physics made only of observable quantities: the frequencies and intensities of the light emitted by atoms. He obtained tables of numbers with an unusual multiplication rule, in which the order mattered. Max Born recognized that they were matrices, a subject few physicists had studied. The description with states came the following year, with Schrödinger, and turned out to be equivalent.
 :::
@@ -124,7 +124,7 @@ Nell'estate del $1925$ Werner Heisenberg, su un'isola del mare del Nord per sfug
 @ **The deviation.** $\langle(A-m)^2\rangle=|\vers r|^2$ on any state, and $\langle A-m\rangle=\vers r\cdot\vers n$. The difference between the first and the square of the second is $(\Delta A)^2$. $\square$
 
 # esempi
-::: esempio Il manuale, letto per intero ¦ The manual, read in full
+::: esempio Valori, assi e probabilità di una matrice ¦ Values, axes and probabilities of a matrix
 Per $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$ e lo stato $\ket0$, ricava valori, probabilità, media e deviazione.
 @ For $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$ and the state $\ket0$, derive values, probabilities, mean and deviation.
 **I valori.** $1\pm\sqrt2$: $2{,}414$ e $-0{,}414$.
@@ -134,7 +134,7 @@ Per $A=\begin{pmatrix}2&1\\1&0\end{pmatrix}$ e lo stato $\ket0$, ricava valori, 
 **La media.** $0{,}854\cdot2{,}414-0{,}146\cdot0{,}414\approx 2{,}00$, uguale all'elemento in alto a sinistra. **La deviazione.** $\sqrt{2-1}=1$.
 @ **The mean.** $0.854\cdot2.414-0.146\cdot0.414\approx 2.00$, equal to the top left entry. **The deviation.** $\sqrt{2-1}=1$.
 :::
-::: esempio Una media che si annulla e una che resta ¦ A mean that vanishes and one that stays
+::: esempio Correlazioni in uno stato di Bell ¦ Correlations in a Bell state
 Due qubit sono in $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Calcola le medie di $Z\otimes I$, di $I\otimes Z$ e di $Z\otimes Z$.
 @ Two qubits are in $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Compute the means of $Z\otimes I$, of $I\otimes Z$ and of $Z\otimes Z$.
 **Il primo qubit.** $+1$ su $\ket{00}$ e $-1$ su $\ket{11}$, alla pari: media $0$. Lo stesso per il secondo.
@@ -144,7 +144,7 @@ Due qubit sono in $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Calcola le medie di $Z\ot
 **La lettura.** Lo stato è un autostato della domanda sulla coppia, mentre le domande sui singoli hanno la massima incertezza. Il prodotto delle medie, $0\cdot0$, è diverso dalla media del prodotto: è la firma di un legame.
 @ **The reading.** The state is an eigenstate of the question about the pair, while the questions about the single qubits have the greatest uncertainty. The product of the means, $0\cdot0$, differs from the mean of the product: this is the signature of a bond.
 :::
-::: esempio Misurare $X$ con uno strumento per $Z$ ¦ Measuring $X$ with an instrument for $Z$
+::: esempio Cambio di base prima della misura ¦ Change of basis before the measurement
 Un laboratorio ha solo la porta di misura. Come ottiene la media di $X$ su uno stato $\ket\psi$?
 @ A laboratory has only the measurement gate. How does it obtain the mean of $X$ on a state $\ket\psi$?
 **L'identità.** $HZH=X$, come si verifica moltiplicando. Quindi $\bra\psi X\ket\psi=\bra\psi HZH\ket\psi$, cioè la media di $Z$ sullo stato $H\ket\psi$.
@@ -187,21 +187,21 @@ Le due colonne centrali sono la media calcolata con la matrice e con la sfera. L
 @ The two central columns are the mean computed with the matrix and with the sphere. The last is the probability of the higher value.
 
 # errori
-::: errore Applicare la matrice per «fare» la misura ¦ Applying the matrix to “do” the measurement
+::: errore Applicazione della matrice scambiata per misura ¦ Applying the matrix mistaken for measuring
 $A\ket\psi$ non è lo stato dopo la misura, e spesso ha lunghezza diversa da $1$. La misura proietta su un autovettore a caso, con le sue probabilità. La matrice serve a calcolare medie, valori e assi.
 @ $A\ket\psi$ is not the state after the measurement, and often has length different from $1$. The measurement projects onto an eigenvector at random, with its probabilities. The matrix serves to compute means, values and axes.
 :::
-::: errore Leggere i valori sulla diagonale ¦ Reading the values on the diagonal
+::: errore Elementi diagonali letti come valori ¦ Diagonal entries read as values
 Sulla diagonale ci sono le **medie** sugli stati di base. Coincidono con i valori possibili solo quando la matrice è diagonale, come $Z$. Per $X$ la diagonale è zero e i valori sono $\pm1$.
 @ On the diagonal are the **means** on the basis states. They coincide with the possible values only when the matrix is diagonal, like $Z$. For $X$ the diagonal is zero and the values are $\pm1$.
 :::
-::: errore Sommare gli autovalori ¦ Adding the eigenvalues
+::: errore Somma degli autovalori di matrici diverse ¦ Sum of the eigenvalues of different matrices
 I valori di $X+Z$ sono $\pm\sqrt2$, mentre le somme dei valori sarebbero $-2$, $0$ e $2$. Le **medie** si sommano sempre, i valori delle singole letture no: $X$, $Z$ e $X+Z$ sono tre domande diverse.
 @ The values of $X+Z$ are $\pm\sqrt2$, while the sums of the values would be $-2$, $0$ and $2$. The **means** always add up, the values of the single readings do not: $X$, $Z$ and $X+Z$ are three different questions.
 :::
 
 # esercizi
-::: esercizio Una matrice diagonale ¦ A diagonal matrix [base]
+::: esercizio Grandezza diagonale ¦ Diagonal observable [base]
 Per $A=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$ trova valori, asse e media sullo stato $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$.
 @ For $A=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$ find values, axis and mean on the state $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$.
 >>> soluzione
@@ -211,7 +211,7 @@ Per $A=\begin{pmatrix}3&0\\0&-1\end{pmatrix}$ trova valori, asse e media sullo s
 **La media.** $\tfrac34\cdot3-\tfrac14\cdot1=2$.
 @ **The mean.** $\tfrac34\cdot3-\tfrac14\cdot1=2$.
 :::
-::: esercizio Costruire una domanda sì o no ¦ Building a yes-or-no question [base]
+::: esercizio Proiettore come grandezza a due valori ¦ Projector as a two-valued observable [base]
 Scrivi la matrice della grandezza che vale $1$ su $\ket+$ e $0$ su $\ket-$. Quanto vale la sua media su $\ket0$, e che cosa significa?
 @ Write the matrix of the quantity that is $1$ on $\ket+$ and $0$ on $\ket-$. What is its mean on $\ket0$, and what does it mean?
 >>> soluzione
@@ -221,7 +221,7 @@ Scrivi la matrice della grandezza che vale $1$ su $\ket+$ e $0$ su $\ket-$. Quan
 **La media** su $\ket0$ è l'elemento in alto a sinistra, $\tfrac12$. Per una grandezza che vale $0$ o $1$ la media è la probabilità dell'uno: ogni proiettore è una grandezza.
 @ **The mean** on $\ket0$ is the top left entry, $\tfrac12$. For a quantity that is $0$ or $1$ the mean is the probability of the one: every projector is a quantity.
 :::
-::: esercizio Con i numeri complessi ¦ With complex numbers [medio]
+::: esercizio Matrice hermitiana con elementi complessi ¦ Hermitian matrix with complex entries [medio]
 Per $A=\begin{pmatrix}1&2-i\\2+i&3\end{pmatrix}$ trova $m$, $\vers r$, i valori possibili e le medie su $\ket0$, $\ket1$ e $\ket+$.
 @ For $A=\begin{pmatrix}1&2-i\\2+i&3\end{pmatrix}$ find $m$, $\vers r$, the possible values and the means on $\ket0$, $\ket1$ and $\ket+$.
 >>> soluzione
@@ -234,7 +234,7 @@ Per $A=\begin{pmatrix}1&2-i\\2+i&3\end{pmatrix}$ trova $m$, $\vers r$, i valori 
 **Le medie.** $1$, $3$ e, su $\ket+$, $m+r_x=4$, cioè metà della somma degli elementi.
 @ **The means.** $1$, $3$ and, on $\ket+$, $m+r_x=4$, that is half the sum of the entries.
 :::
-::: esercizio L'energia di un legame ¦ The energy of a bond [medio]
+::: esercizio Energia di una coppia di spin ¦ Energy of a pair of spins [medio]
 Due spin hanno energia $E=J\,Z\otimes Z$, con $J>0$. Quali valori può dare la misura? Quali stati di base hanno l'energia più bassa? Se si aggiunge un campo, $E=J\,Z\otimes Z+B\,(Z\otimes I+I\otimes Z)$, quanto vale l'energia dei quattro stati di base? Per quale $B>0$ cambia lo stato più basso?
 @ Two spins have energy $E=J\,Z\otimes Z$, with $J>0$. What values can the measurement give? Which basis states have the lowest energy? If a field is added, $E=J\,Z\otimes Z+B\,(Z\otimes I+I\otimes Z)$, what is the energy of the four basis states? For what $B>0$ does the lowest state change?
 >>> soluzione
@@ -247,7 +247,7 @@ Due spin hanno energia $E=J\,Z\otimes Z$, con $J>0$. Quali valori può dare la m
 **Il cambio.** $J-2B<-J$ quando $B>J$: il campo vince sul legame e allinea gli spin.
 @ **The change.** $J-2B<-J$ when $B>J$: the field beats the bond and aligns the spins.
 :::
-::: esercizio Medie sempre reali ¦ Means that are always real [avanzato]
+::: esercizio Realtà delle medie ¦ Reality of the means [avanzato]
 Dimostra che $\bra\psi A\ket\psi$ è reale per ogni $\ket\psi$ se $A$ è hermitiana. Poi calcola $\bra\psi N\ket\psi$ per $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ e $\ket\psi=\tfrac{\ket0+i\ket1}{\sqrt2}$. Perché $N$ non può essere una grandezza?
 @ Prove that $\bra\psi A\ket\psi$ is real for every $\ket\psi$ if $A$ is Hermitian. Then compute $\bra\psi N\ket\psi$ for $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $\ket\psi=\tfrac{\ket0+i\ket1}{\sqrt2}$. Why can $N$ not be a quantity?
 >>> soluzione
@@ -262,7 +262,7 @@ Dimostra che $\bra\psi A\ket\psi$ è reale per ogni $\ket\psi$ se $A$ è hermiti
 :::
 
 # domande
-::: domanda Che cosa dice la diagonale ¦ What the diagonal says
+::: domanda Significato di un elemento diagonale ¦ Meaning of a diagonal entry
 Una matrice hermitiana ha in alto a sinistra il numero $5$. Che cosa significa?
 @ A Hermitian matrix has the number $5$ at the top left. What does it mean?
 ( ) Che $5$ è uno dei valori possibili. | I valori possibili sono gli autovalori.
@@ -272,7 +272,7 @@ Una matrice hermitiana ha in alto a sinistra il numero $5$. Che cosa significa?
 ( ) Che su $\ket0$ lo strumento legge sempre $5$. | Vale solo se $\ket0$ è un autovettore.
 @ That on $\ket0$ the instrument always reads $5$. | This holds only if $\ket0$ is an eigenvector.
 :::
-::: domanda Due matrici, una domanda ¦ Two matrices, one question
+::: domanda Grandezze con gli stessi autovettori ¦ Observables with the same eigenvectors
 $Z$ e $3Z+7I$ interrogano il qubit in modo diverso?
 @ Do $Z$ and $3Z+7I$ question the qubit differently?
 ( ) Sì, la seconda disturba di più. | Lo stato finale è lo stesso.
@@ -282,7 +282,7 @@ $Z$ e $3Z+7I$ interrogano il qubit in modo diverso?
 ( ) Sì, gli assi sono diversi. | Entrambe hanno autovettori $\ket0$ e $\ket1$.
 @ Yes, the axes are different. | Both have eigenvectors $\ket0$ and $\ket1$.
 :::
-::: domanda Media senza autovalori ¦ Mean without eigenvalues
+::: domanda Calcolo diretto della media ¦ Direct computation of the mean
 Vuoi soltanto la media di una grandezza su uno stato noto, con una matrice $1000\times1000$. Che cosa conviene calcolare?
 @ You want only the mean of a quantity on a known state, with a $1000\times1000$ matrix. What is it best to compute?
 ( ) L'autovalore più grande. | È il valore massimo possibile, la media è un'altra cosa.

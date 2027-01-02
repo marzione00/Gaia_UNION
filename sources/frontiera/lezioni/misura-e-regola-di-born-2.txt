@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Ruotare la luce con dei buchi ¦ Rotating light with holes
+::: problema Trasmissione attraverso filtri successivi ¦ Transmission through successive filters
 La luce che esce da uno schermo è polarizzata in verticale, e la vorresti orizzontale. Hai soltanto filtri polarizzatori, che sanno fare una cosa sola: togliere luce. Un filtro orizzontale la toglie tutta. Con un filtro a $45°$ davanti ne passa un quarto. Quanti filtri servono per ruotarla di $90°$ perdendone meno del dieci per cento?
 @ The light coming out of a screen is polarized vertically, and you would like it horizontal. You have only polarizing filters, which can do just one thing: take light away. A horizontal filter takes it all away. With a filter at $45°$ in front a quarter gets through. How many filters are needed to rotate it by $90°$ losing less than ten per cent?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Fotoni polarizzati a $0°$ incontrano filtri a $30°$, $60°$ e $90°$, in quest'ordine.
 @ Photons polarized at $0°$ meet filters at $30°$, $60°$ and $90°$, in this order.
-::: previsione Tre filtri invece di due ¦ Three filters instead of two
+::: previsione Inserimento di un filtro intermedio ¦ Insertion of an intermediate filter
 Con due filtri, a $45°$ e a $90°$, esce il $25\%$ dei fotoni. Con i tre filtri quanti ne escono?
 @ With two filters, at $45°$ and at $90°$, $25\%$ of the photons come out. With the three filters how many come out?
 ( ) Meno del $25\%$, perché c'è un ostacolo in più.
@@ -92,7 +92,7 @@ Per la base $\ket+,\ket-$ la porta è $H$. Per la polarizzazione inclinata di $\
 = $$p_k=\bra\psi P_k\ket\psi,\qquad \ket\psi\ \longrightarrow\ \frac{P_k\ket\psi}{\sqrt{p_k}},\qquad \sum_kP_k=I.$$
 Ora un proiettore può anche avere rango maggiore di uno, cioè proiettare su un piano intero. Misurare il qubit di sinistra di una coppia significa usare $P_0=\ket0\bra0\otimes I$ e $P_1=\ket1\bra1\otimes I$: sono i due mucchi di carte. Una domanda così è meno indiscreta, e lascia intatto tutto ciò che non chiede.
 @ Now a projector may also have rank greater than one, that is project onto a whole plane. Measuring the left qubit of a pair means using $P_0=\ket0\bra0\otimes I$ and $P_1=\ket1\bra1\otimes I$: these are the two piles of cards. Such a question is less indiscreet, and leaves intact everything it does not ask.
-::: approfondimento Una nota a piè di pagina ¦ A footnote
+::: approfondimento Origine storica della regola ¦ Historical origin of the rule
 Max Born propose nel $1926$ che la funzione d'onda desse la probabilità di un urto. Nel testo scrisse che la probabilità era l'ampiezza stessa. In una nota aggiunta mentre correggeva le bozze precisò: il suo quadrato. Quella nota gli valse il premio Nobel del $1954$. Trent'anni dopo l'articolo di Born, Andrew Gleason dimostrò che, dalle tre dimensioni in su, il quadrato è l'unica regola che assegna probabilità coerenti a tutte le basi.
 @ Max Born proposed in $1926$ that the wave function gave the probability of a collision. In the text he wrote that the probability was the amplitude itself. In a note added while correcting the proofs he specified: its square. That note earned him the Nobel prize of $1954$. Thirty years after Born's article, Andrew Gleason proved that, from three dimensions up, the square is the only rule that assigns consistent probabilities to all bases.
 :::
@@ -106,7 +106,7 @@ Max Born propose nel $1926$ che la funzione d'onda desse la probabilità di un u
 @ **Equal steps are the best.** With two filters at the angles $x$ and $90°$, the share that passes is $\cos^2x\,\cos^2(90°-x)=\tfrac14\sin^22x$, largest for $x=45°$. In a longer row, if two consecutive steps were different, moving the filter between them halfway would let more light through, by the same calculation: $\cos a\cos b=\tfrac{\cos(a+b)+\cos(a-b)}2$ grows as $a$ and $b$ get closer. So in the best row the steps are all equal. $\square$
 
 # esempi
-::: esempio La stessa moneta, due domande ¦ The same coin, two questions
+::: esempio Probabilità in due basi ¦ Probabilities in two bases
 Lo stato è $\ket\psi=0{,}6\ket0+0{,}8\ket1$. Quali sono le probabilità nella base $\ket0,\ket1$? E nella base $\ket+,\ket-$? E se il segno del secondo termine fosse meno?
 @ The state is $\ket\psi=0.6\ket0+0.8\ket1$. What are the probabilities in the basis $\ket0,\ket1$? And in the basis $\ket+,\ket-$? And if the sign of the second term were minus?
 **Prima base.** $0{,}36$ e $0{,}64$: molta incertezza.
@@ -116,7 +116,7 @@ Lo stato è $\ket\psi=0{,}6\ket0+0{,}8\ket1$. Quali sono le probabilità nella b
 **Con il segno meno.** Nella prima base nulla cambia. Nella seconda $p_+=\tfrac{0{,}04}2=0{,}02$: la risposta si capovolge.
 @ **With the minus sign.** In the first basis nothing changes. In the second $p_+=\tfrac{0.04}2=0.02$: the answer is turned upside down.
 :::
-::: esempio Occhiali da sole davanti a uno schermo ¦ Sunglasses in front of a screen
+::: esempio Lenti polarizzate davanti a uno schermo ¦ Polarised lenses in front of a screen
 Gli occhiali polarizzati lasciano passare la luce verticale. Uno schermo emette luce polarizzata a $45°$, un altro luce orizzontale. Quanta ne arriva agli occhi? E inclinando la testa di $20°$ davanti al secondo?
 @ Polarized sunglasses let vertical light through. One screen emits light polarized at $45°$, another horizontal light. How much reaches the eyes? And on tilting the head by $20°$ in front of the second?
 **Il primo.** $\cos^245°=50\%$: lo schermo si vede, più scuro.
@@ -126,7 +126,7 @@ Gli occhiali polarizzati lasciano passare la luce verticale. Uno schermo emette 
 **La lettura.** Per questo alcuni schermi da usare all'aperto emettono luce a $45°$: restano leggibili con gli occhiali in verticale e in orizzontale.
 @ **The reading.** This is why some screens meant for outdoors emit light at $45°$: they stay readable with sunglasses both upright and sideways.
 :::
-::: esempio Una domanda sulla parità ¦ A question about parity
+::: esempio Misura della parità di due qubit ¦ Parity measurement of two qubits
 Due qubit sono in $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+\ket{11}\bigr)$. Si chiede soltanto se le due cifre sono uguali, senza chiedere quali sono. Con quale probabilità la risposta è sì, e che cosa resta?
 @ Two qubits are in $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+\ket{11}\bigr)$. We ask only whether the two digits are equal, without asking what they are. With what probability is the answer yes, and what is left?
 **Il proiettore.** $P=\ket{00}\bra{00}+\ket{11}\bra{11}$ tiene due configurazioni: $\tfrac14+\tfrac14=\tfrac12$.
@@ -168,21 +168,21 @@ Ogni filtro dimentica la direzione di prima: nel programma basta una riga, `dire
 @ Every filter forgets the former direction: in the program one line is enough, `direction = filter_`. It is the step “the state becomes the answer” written in Python.
 
 # errori
-::: errore Elevare al quadrato prima di proiettare ¦ Squaring before projecting
+::: errore Quadrato calcolato prima della proiezione ¦ Squaring before projecting
 Dalle probabilità $0{,}36$ e $0{,}64$ nella base $\ket0,\ket1$ è impossibile ricavare quelle nella base $\ket+,\ket-$: servono le ampiezze, con i segni. L'esempio dà $98\%$ oppure $2\%$ secondo il segno.
 @ From the probabilities $0.36$ and $0.64$ in the basis $\ket0,\ket1$ it is impossible to derive those in the basis $\ket+,\ket-$: the amplitudes are needed, with their signs. The example gives $98\%$ or $2\%$ depending on the sign.
 :::
-::: errore Confondere l'angolo della luce e quello della sfera ¦ Confusing the angle of light with that of the sphere
+::: errore Angolo di polarizzazione e angolo di Bloch ¦ Polarisation angle and Bloch angle
 Due polarizzazioni perpendicolari formano $90°$ nello spazio e $180°$ sulla sfera di Bloch. Nella formula $\cos^2\vartheta$ l'angolo è quello fra i vettori; con l'angolo sulla sfera si scrive $\cos^2\tfrac\theta2$.
 @ Two perpendicular polarizations form $90°$ in space and $180°$ on the Bloch sphere. In the formula $\cos^2\vartheta$ the angle is the one between the vectors; with the angle on the sphere we write $\cos^2\tfrac\theta2$.
 :::
-::: errore Credere che un filtro lasci passare i fotoni «già giusti» ¦ Believing that a filter lets through the photons that are “already right”
+::: errore Filtro inteso come selezione ¦ Filter understood as a selection
 Se fosse una selezione, dopo un filtro a $45°$ nessuno di quelli verticali potrebbe superarne uno orizzontale. Invece ne passa metà. Il filtro dà una direzione nuova a chi lo attraversa.
 @ If it were a selection, after a filter at $45°$ none of the vertical ones could pass a horizontal one. Instead half pass. The filter gives a new direction to whatever crosses it.
 :::
 
 # esercizi
-::: esercizio Uno su cinque ¦ One in five [base]
+::: esercizio Probabilità nella base di Hadamard ¦ Probabilities in the Hadamard basis [base]
 Lo stato è $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Calcola le probabilità nella base $\ket0,\ket1$ e nella base $\ket+,\ket-$. Quale delle due domande ha la risposta più prevedibile?
 @ The state is $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Compute the probabilities in the basis $\ket0,\ket1$ and in the basis $\ket+,\ket-$. Which of the two questions has the more predictable answer?
 >>> soluzione
@@ -195,7 +195,7 @@ Lo stato è $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Calcola le probabilità n
 **Il confronto.** La seconda: si indovina nove volte su dieci contro otto.
 @ **The comparison.** The second: one guesses right nine times out of ten against eight.
 :::
-::: esercizio Quattro filtri ¦ Four filters [base]
+::: esercizio Trasmissione attraverso quattro filtri ¦ Transmission through four filters [base]
 Fotoni a $0°$ attraversano filtri a $20°$, $40°$, $60°$ e $90°$. Quale passaggio ne ferma di più? Quanti ne escono, in percentuale?
 @ Photons at $0°$ cross filters at $20°$, $40°$, $60°$ and $90°$. Which step stops the most? How many come out, as a percentage?
 >>> soluzione
@@ -205,7 +205,7 @@ Fotoni a $0°$ attraversano filtri a $20°$, $40°$, $60°$ e $90°$. Quale pass
 **In uscita.** $0{,}883^3\cdot0{,}75\approx 0{,}516$, il $52\%$. Con quattro passi uguali di $22{,}5°$ sarebbe $53\%$.
 @ **At the exit.** $0.883^3\cdot0.75\approx 0.516$, $52\%$. With four equal steps of $22.5°$ it would be $53\%$.
 :::
-::: esercizio Un proiettore scritto per esteso ¦ A projector written out [medio]
+::: esercizio Matrice di un proiettore ¦ Matrix of a projector [medio]
 Scrivi la matrice $P=\ket+\bra+$, verifica che $P^2=P$, applicala a $\ket0$ e ricava da lì probabilità e stato finale. Che cosa dà $I-P$?
 @ Write the matrix $P=\ket+\bra+$, check that $P^2=P$, apply it to $\ket0$ and derive from it the probability and the final state. What does $I-P$ give?
 >>> soluzione
@@ -218,7 +218,7 @@ Scrivi la matrice $P=\ket+\bra+$, verifica che $P^2=P$, applicala a $\ket0$ e ri
 **$I-P$** è $\ket-\bra-$, il proiettore dell'altra risposta.
 @ **$I-P$** is $\ket-\bra-$, the projector of the other answer.
 :::
-::: esercizio Tre risposte ¦ Three answers [medio]
+::: esercizio Misura di un sistema a tre livelli ¦ Measurement of a three-level system [medio]
 Un sistema con tre stati di base è in $\tfrac13(2,-1,2)$. Si misura nella base $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt2}(1,-1,0)$, $(0,0,1)$. Verifica che è una base ortonormale e calcola le tre probabilità.
 @ A system with three basis states is in $\tfrac13(2,-1,2)$. It is measured in the basis $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt2}(1,-1,0)$, $(0,0,1)$. Check that it is an orthonormal basis and compute the three probabilities.
 >>> soluzione
@@ -231,7 +231,7 @@ Un sistema con tre stati di base è in $\tfrac13(2,-1,2)$. Si misura nella base 
 **Le probabilità.** $\tfrac1{18}$, $\tfrac9{18}$, $\tfrac49=\tfrac8{18}$. La somma è $1$.
 @ **The probabilities.** $\tfrac1{18}$, $\tfrac9{18}$, $\tfrac49=\tfrac8{18}$. The sum is $1$.
 :::
-::: esercizio Un circuito per la parità ¦ A circuit for parity [avanzato]
+::: esercizio Circuito per la misura della parità ¦ Circuit for the parity measurement [avanzato]
 Ai due qubit dell'esempio se ne aggiunge un terzo, a destra, nello stato $\ket0$. Si applicano due porte controllate con bersaglio il terzo, una con controllo il primo e una con controllo il secondo, e si misura solo il terzo. Mostra che la risposta è la parità, e che gli altri due restano nello stato previsto dal proiettore. Perché misurare i due qubit e poi confrontare le risposte è diverso?
 @ To the two qubits of the example a third is added, on the right, in the state $\ket0$. Two controlled gates are applied with the third as target, one with the first as control and one with the second, and only the third is measured. Show that the answer is the parity, and that the other two stay in the state predicted by the projector. Why is measuring the two qubits and then comparing the answers different?
 >>> soluzione
@@ -246,7 +246,7 @@ Ai due qubit dell'esempio se ne aggiunge un terzo, a destra, nello stato $\ket0$
 :::
 
 # domande
-::: domanda Togliere un ostacolo ¦ Removing an obstacle
+::: domanda Rimozione del filtro intermedio ¦ Removal of the intermediate filter
 Luce verticale attraversa un filtro a $45°$ e uno orizzontale. Si toglie il primo. Che cosa accade alla luce in uscita?
 @ Vertical light crosses a filter at $45°$ and a horizontal one. The first is removed. What happens to the outgoing light?
 ( ) Raddoppia, perché il filtro a $45°$ ne fermava metà. | Quel filtro fermava metà della luce, e rendeva passabile l'altra metà.
@@ -256,7 +256,7 @@ Luce verticale attraversa un filtro a $45°$ e uno orizzontale. Si toglie il pri
 ( ) Resta la stessa. | Da un quarto si passa a zero.
 @ It stays the same. | It goes from a quarter to zero.
 :::
-::: domanda Due basi per lo stesso stato ¦ Two bases for the same state
+::: domanda Informazione incompleta da una sola base ¦ Incomplete information from a single basis
 Uno stato dà $50\%$ e $50\%$ nella base $\ket0,\ket1$. Che cosa darà nella base $\ket+,\ket-$?
 @ A state gives $50\%$ and $50\%$ in the basis $\ket0,\ket1$. What will it give in the basis $\ket+,\ket-$?
 ( ) Ancora $50\%$ e $50\%$. | Vale per $\ket i$, e altri stati danno risposte diverse.
@@ -266,7 +266,7 @@ Uno stato dà $50\%$ e $50\%$ nella base $\ket0,\ket1$. Che cosa darà nella bas
 ( ) Certamente $\ket+$. | Vale per $\ket+$, e $\ket-$ dà il contrario.
 @ Certainly $\ket+$. | It holds for $\ket+$, and $\ket-$ gives the opposite.
 :::
-::: domanda Chiedere meno ¦ Asking less
+::: domanda Proiettori di rango maggiore di uno ¦ Projectors of rank greater than one
 Un proiettore ha rango $2$ su uno spazio di dimensione $4$. Se la risposta è quella, che cosa si sa dello stato dopo?
 @ A projector has rank $2$ on a space of dimension $4$. If that is the answer, what is known about the state afterwards?
 ( ) È completamente determinato dalla risposta. | Vale per un proiettore di rango $1$.

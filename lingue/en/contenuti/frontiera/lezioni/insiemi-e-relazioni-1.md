@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two lists to compare
+::: problema Comparison of two lists
 An association has two files: $40\,000$ addresses of those who receive the magazine, $25\,000$ of those who have paid the fee. Both contain repetitions and are in random order. Who receives the magazine without having paid?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many subsets
+::: previsione Number of subsets
 A pizzeria offers $10$ toppings, and each may be added or not. How many different pizzas can be ordered, including the plain one?
 ( ) $20$
 ( ) $100$
@@ -86,7 +86,7 @@ If $A$ has $m$ elements and $B$ has $n$, then $|A\times B|=m\cdot n$ and $|\math
 
 The symbols $\in$ and $\subseteq$ are often confused, and it is worth pausing. $\in$ links an element to its set, $\subseteq$ two sets. For $A=\{1,2\}$ it is true that $1\in A$ and $\{1\}\subseteq A$; $1\subseteq A$ and $\{1\}\in A$ are wrong sentences. For $B=\{1,\{1\}\}$, on the other hand, both are true: $\{1\}\in B$ because $\{1\}$ is one of the two elements, and $\{1\}\subseteq B$ because $1$ is the other.
 
-::: approfondimento Building numbers out of the empty set
+::: approfondimento Set-theoretic construction of the naturals
 Can mathematics be done with sets alone? Yes, and the natural numbers are the first step. John von Neumann proposed calling the empty set $0$, and every number the set of those that precede it: $1=\{0\}=\{\varnothing\}$, $2=\{0,1\}$, $3=\{0,1,2\}$. The number $n$ thus has exactly $n$ elements, and $m<n$ means $m\in n$. The ordered pair too is obtained from sets: $(a,b)=\{\{a\},\{a,b\}\}$, a trick of Kuratowski's, lets us recognise who comes first. Then come the integers, the fractions, the reals, the functions. Nobody thinks of $7$ as a set of sets while shopping. The construction serves another purpose: it shows that, if set theory is free of contradictions, so is everything that is built on top of it.
 :::
 
@@ -100,7 +100,7 @@ Can mathematics be done with sets alone? Yes, and the natural numbers are the fi
 
 ## Worked examples {#esempi}
 
-::: esempio The two files
+::: esempio Operations on two address lists
 Magazine: $R=\{\text{ada},\text{bo},\text{cy},\text{dan}\}$. Fee: $Q=\{\text{bo},\text{dan},\text{eva}\}$.
 
 **Who receives without paying.** $R\setminus Q=\{\text{ada},\text{cy}\}$.
@@ -110,7 +110,7 @@ Magazine: $R=\{\text{ada},\text{bo},\text{cy},\text{dan}\}$. Fee: $Q=\{\text{bo}
 **The check.** $|R\setminus Q|+|Q\setminus R|+|R\cap Q|=2+1+2=5=|R\cup Q|$: the three zones are disjoint and together make up the union.
 :::
 
-::: esempio Solutions of a system
+::: esempio Intersection of two conditions
 Solve $x^2>4$ and $x<5$ among the real numbers.
 
 **Two sets.** $A=(-\infty,-2)\cup(2,+\infty)$, $B=(-\infty,5)$.
@@ -120,7 +120,7 @@ Solve $x^2>4$ and $x<5$ among the real numbers.
 **With "or".** The set would be $A\cup B=\mathbb R$: every number satisfies at least one of the two.
 :::
 
-::: esempio Permissions in a system
+::: esempio Permission profiles
 A file can be read, written, executed. How many permission profiles exist, and how are they written?
 
 **The subsets.** Of $\{r,w,x\}$ there are $2^3=8$.
@@ -157,21 +157,21 @@ The second line has checked $16\cdot 16=256$ pairs of sets. The third shows the 
 
 ## Common mistakes {#errori}
 
-::: errore Confusing $\in$ with $\subseteq$
+::: errore Membership confused with inclusion
 $\varnothing\subseteq\{1,2\}$ is true, $\varnothing\in\{1,2\}$ is false: the elements are $1$ and $2$. In $\mathcal P(\{1,2\})$, on the other hand, $\varnothing$ is an element.
 :::
 
-::: errore Counting the intersection twice
+::: errore Double counting of the intersection
 If $30$ students take the Python course and $25$ the Java one, those enrolled in at least one of the two are $55$ only if nobody takes both. The correct formula removes the duplicates, and the station on combinatorics extends it to many sets.
 :::
 
-::: errore Forgetting the ambient set
+::: errore Neglected universal set
 "The complement of the even numbers" is the odd numbers if we speak of integers, and a crowd of other numbers if we speak of reals. $A^c$ makes sense after declaring $U$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Operations [base]
+::: esercizio Operations on sets of integers [base]
 With $U=\{1,\dots,10\}$, $A=\{2,4,6,8,10\}$, $B=\{3,6,9\}$, write $A\cap B$, $A\cup B$, $A\setminus B$ and $(A\cup B)^c$.
 >>> soluzione
 **The first two.** $\{6\}$ and $\{2,3,4,6,8,9,10\}$.
@@ -179,7 +179,7 @@ With $U=\{1,\dots,10\}$, $A=\{2,4,6,8,10\}$, $B=\{3,6,9\}$, write $A\cap B$, $A\
 **The others.** $\{2,4,8,10\}$ and $\{1,5,7\}$, the numbers coprime to $6$.
 :::
 
-::: esercizio True or false [base]
+::: esercizio Membership and inclusion in a set of sets [base]
 For $S=\{\varnothing,1,\{1,2\}\}$ say whether these are true: $\varnothing\in S$; $\varnothing\subseteq S$; $\{1\}\in S$; $\{1\}\subseteq S$; $2\in S$.
 >>> soluzione
 **True.** $\varnothing\in S$, because it is listed; $\varnothing\subseteq S$, always; $\{1\}\subseteq S$, because $1\in S$.
@@ -187,7 +187,7 @@ For $S=\{\varnothing,1,\{1,2\}\}$ say whether these are true: $\varnothing\in S$
 **False.** $\{1\}\in S$: the elements are $\varnothing$, $1$ and $\{1,2\}$. $2\in S$: the $2$ is inside an element, one level further down.
 :::
 
-::: esercizio A difference to rewrite [medio]
+::: esercizio Difference with respect to a union [medio]
 Prove that $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$. Then find the formula for $A\setminus(B\cap C)$.
 >>> soluzione
 **Translate.** $x\in A\land\lnot(x\in B\lor x\in C)$.
@@ -197,7 +197,7 @@ Prove that $A\setminus(B\cup C)=(A\setminus B)\cap(A\setminus C)$. Then find the
 **The other.** In the same way $A\setminus(B\cap C)=(A\setminus B)\cup(A\setminus C)$: under subtraction, the operations are swapped.
 :::
 
-::: esercizio Counting products and power sets [medio]
+::: esercizio Cardinality of products and power sets [medio]
 $A$ has $3$ elements and $B$ has $4$. How many elements do $A\times B$, $\mathcal P(A\times B)$, $\mathcal P(A)\times\mathcal P(B)$ have? How many subsets of $B$ contain a fixed element $b$?
 >>> soluzione
 **The counts.** $12$; $2^{12}=4096$; $8\cdot 16=128$.
@@ -205,7 +205,7 @@ $A$ has $3$ elements and $B$ has $4$. How many elements do $A\times B$, $\mathca
 **With $b$ fixed.** The other three remain to be decided: $2^3=8$, half of $16$. Every subset without $b$ has its twin with $b$.
 :::
 
-::: esercizio The symmetric difference [avanzato]
+::: esercizio Symmetric difference [avanzato]
 Set $A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$. Prove that $A\,\triangle\,B=\varnothing$ if and only if $A=B$, and solve $A\,\triangle\,X=B$ for the unknown $X$.
 >>> soluzione
 **In logic.** $x\in A\,\triangle\,B$ is equivalent to $(x\in A)\oplus(x\in B)$: true when the two values are different.
@@ -219,21 +219,21 @@ Set $A\,\triangle\,B=(A\setminus B)\cup(B\setminus A)$. Prove that $A\,\triangle
 
 ## Did you get it? {#domande}
 
-::: domanda Equal sets
+::: domanda Extensional equality
 Which set is equal to $\{1,2,3\}$?
 (x) $\{3,1,2,1\}$ | Order and repetitions are irrelevant.
 ( ) $\{\{1\},\{2\},\{3\}\}$ | Its elements are three sets, each with one number.
 ( ) $\{1,2,3,\varnothing\}$ | It has one more element, the empty set.
 :::
 
-::: domanda Translating a request
+::: domanda Translation of a request into operations
 Which set gathers "the physics books that are neither on loan nor being restored"?
 ( ) $F\setminus(P\cap R)$ | It would remove only those on loan **and** being restored at once.
 (x) $F\setminus(P\cup R)$ | "Neither one nor the other" is outside the union.
 ( ) $(F\setminus P)\cup(F\setminus R)$ | It contains the books on loan and in good condition, which are out of place.
 :::
 
-::: domanda One more element
+::: domanda Doubling of the subsets
 By adding one element to a finite set, the number of its subsets:
 ( ) Increases by one. | The new element can be joined to each of the old subsets.
 ( ) Is squared. | That would happen by doubling the number of elements.

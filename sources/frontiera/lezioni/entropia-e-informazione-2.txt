@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto dice la pioggia sul treno ¦ How much the rain says about the train
+::: problema Informazione della pioggia sul ritardo ¦ Information of rain about the delay
 Piove tre giorni su dieci, e quando piove il treno tarda più spesso. Guardando fuori dalla finestra impari qualcosa sul ritardo. Quanto, in bit? E il ritardo del treno dice altrettanto sulla pioggia?
 @ It rains three days out of ten, and when it rains the train is late more often. Looking out of the window you learn something about the delay. How much, in bits? And does the delay of the train say as much about the rain?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ With three variables the drawing of the bars breaks down: there are triples in which every pair has zero overlap and the third variable is determined by the other two. The last exercise builds one.
 
 # esperimento
-::: previsione Due previsori ¦ Two forecasters
+::: previsione Confronto fra due previsori ¦ Comparison of two forecasters
 In una località c'è il sole nove giorni su dieci. Il previsore A dice sempre «$50\%$». Il previsore B dice sempre «$99{,}99\%$ sole». Chi viene sorpreso di più, in media, dai giorni che arrivano?
 @ In a certain place it is sunny nine days out of ten. Forecaster A always says “$50\%$”. Forecaster B always says “$99.99\%$ sun”. Who is surprised more, on average, by the days that come?
 ( ) A, che dice qualcosa di inutile.
@@ -90,7 +90,7 @@ Da questa riga discendono, scegliendo bene $p$ e $q$, le proprietà che si usano
 @ | $H(g(X))\le H(X)$ | reprocessing data creates no information |
 La divergenza somiglia a una distanza e si comporta in modo diverso: scambiando $p$ e $q$ il valore cambia. Per una moneta equa creduta $90/10$ vale $0{,}737$ bit; per una moneta $90/10$ creduta equa vale $0{,}531$.
 @ Divergence resembles a distance and behaves differently: swapping $p$ and $q$ changes the value. For a fair coin believed to be $90/10$ it is $0.737$ bits; for a $90/10$ coin believed to be fair it is $0.531$.
-::: approfondimento Cancellare un bit scalda ¦ Erasing a bit produces heat
+::: approfondimento Principio di Landauer ¦ Landauer's principle
 Nel 1961 Rolf Landauer osservò che dimenticare ha un prezzo fisico. Cancellare un bit di memoria riduce i possibili stati di un oggetto da due a uno, e quell'entropia deve finire nell'ambiente sotto forma di calore: almeno $kT\ln2$, cioè $2{,}9\cdot 10^{-21}$ joule a temperatura ambiente. I processori di oggi ne spendono migliaia di volte tanti per ogni operazione. Il limite è stato misurato in laboratorio nel 2012 su una singola particella. Le operazioni che si possono percorrere all'indietro sfuggono a questa tassa, almeno in linea di principio: è uno dei motivi per cui nel calcolo quantistico le porte sono tutte reversibili.
 @ In 1961 Rolf Landauer observed that forgetting has a physical price. Erasing a bit of memory reduces the possible states of an object from two to one, and that entropy must end up in the environment as heat: at least $kT\ln2$, that is $2.9\cdot 10^{-21}$ joules at room temperature. Today's processors spend thousands of times as much for every operation. The limit was measured in the laboratory in 2012 on a single particle. Operations that can be run backwards escape this tax, at least in principle: it is one of the reasons why in quantum computing the gates are all reversible.
 :::
@@ -106,7 +106,7 @@ Nel 1961 Rolf Landauer osservò che dimenticare ha un prezzo fisico. Cancellare 
 @ **Mutual information is a divergence.** Substituting the chain rule in the definition, $I(X;Y)=\sum P(x,y)\log_2\tfrac{P(x,y)}{P(x)P(y)}$: the waste of whoever treats two linked variables as independent. By Gibbs it is positive or zero, and the formula is symmetric in $X$ and $Y$. $\square$
 
 # esempi
-::: esempio La pioggia e il treno ¦ The rain and the train
+::: esempio Informazione mutua dalla tabella ¦ Mutual information from the table
 Senza pioggia le caselle sono $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$, per ritardi di $0$, $10$, $20$ minuti. Quanto dice la pioggia sul ritardo?
 @ Without rain the cells are $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0.15$, for delays of $0$, $10$, $20$ minutes. How much does the rain say about the delay?
 **I margini.** Pioggia $0{,}7$ e $0{,}3$: $H(X)=0{,}881$. Ritardi $0{,}55$, $0{,}25$, $0{,}20$: $H(Y)=1{,}439$.
@@ -116,7 +116,7 @@ Senza pioggia le caselle sono $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$
 **L'informazione.** $0{,}881+1{,}439-2{,}085=0{,}235$ bit. La finestra toglie un sesto dell'incertezza sul treno, e il treno dice altri $0{,}235$ bit sulla pioggia a chi sta in una stanza cieca.
 @ **The information.** $0.881+1.439-2.085=0.235$ bits. The window removes a sixth of the uncertainty about the train, and the train says the same $0.235$ bits about the rain to someone in a windowless room.
 :::
-::: esempio Una notizia che confonde ¦ News that confuses
+::: esempio Aumento dell'entropia dopo un'osservazione ¦ Increase of entropy after an observation
 Con gli stessi dati, l'incertezza sul ritardo può aumentare dopo aver guardato fuori?
 @ With the same data, can the uncertainty about the delay increase after looking outside?
 **Giorno asciutto.** Ritardi con probabilità $\tfrac57$, $\tfrac{3}{14}$, $\tfrac1{14}$: $1{,}095$ bit.
@@ -126,7 +126,7 @@ Con gli stessi dati, l'incertezza sul ritardo può aumentare dopo aver guardato 
 **La media.** $0{,}7\cdot 1{,}095+0{,}3\cdot 1{,}459=1{,}204$. Un singolo indizio può confondere le idee; in media gli indizi aiutano.
 @ **The mean.** $0.7\cdot 1.095+0.3\cdot 1.459=1.204$. A single clue can muddle things; on average clues help.
 :::
-::: esempio Un legame che la correlazione ignora ¦ A link that correlation ignores
+::: esempio Informazione mutua e correlazione nulla ¦ Mutual information and zero correlation
 $X$ vale $-1$, $0$ o $1$ con la stessa probabilità, e $Y=X^2$. Quanto valgono covarianza e informazione mutua?
 @ $X$ is $-1$, $0$ or $1$ with equal probability, and $Y=X^2$. What are the covariance and the mutual information?
 **La covarianza.** $E(X^3)-E(X)E(X^2)=0$.
@@ -160,21 +160,21 @@ print("⟦X e X quadro   ¦X and X squared⟧ ", round(⟦informazione¦informat
 ```
 
 # errori
-::: errore Dire che la divergenza è una distanza ¦ Saying that divergence is a distance
+::: errore Divergenza intesa come distanza ¦ Divergence understood as a distance
 Manca la simmetria, e manca la disuguaglianza triangolare. Prima di calcolarla va deciso chi è la verità e chi è il modello: $D(p\,\|\,q)$ fa la media secondo $p$.
 @ It lacks symmetry, and it lacks the triangle inequality. Before calculating it we must decide which one is the truth and which one is the model: $D(p\,\|\,q)$ averages according to $p$.
 :::
-::: errore Leggere l'informazione mutua come causa ¦ Reading mutual information as cause
+::: errore Informazione mutua letta come causa ¦ Mutual information read as a cause
 È simmetrica, quindi incapace di indicare un verso. Il ritardo del treno informa sulla pioggia senza provocarla.
 @ It is symmetric, hence unable to indicate a direction. The delay of the train informs about the rain without causing it.
 :::
-::: errore Assegnare probabilità zero per comodità ¦ Assigning zero probability for convenience
+::: errore Probabilità nulla in un modello ¦ Zero probability in a model
 Un evento mai visto nei dati può accadere domani. Un modello che gli dà zero paga un prezzo infinito; si usa un piccolo valore positivo, scelto con criterio.
 @ An event never seen in the data can happen tomorrow. A model that gives it zero pays an infinite price; we use a small positive value, chosen sensibly.
 :::
 
 # esercizi
-::: esercizio Due dadi e la loro somma ¦ Two dice and their sum [base]
+::: esercizio Informazione di un dado sulla somma ¦ Information of a die about the sum [base]
 L'entropia di un dado è $2{,}585$ bit, quella della somma di due dadi è $3{,}274$. Quanto vale l'entropia della coppia? Quanta incertezza resta sulla coppia, nota la somma?
 @ The entropy of one die is $2.585$ bits, that of the sum of two dice is $3.274$. What is the entropy of the pair? How much uncertainty remains about the pair, once the sum is known?
 >>> soluzione
@@ -184,7 +184,7 @@ L'entropia di un dado è $2{,}585$ bit, quella della somma di due dadi è $3{,}2
 **Il resto.** La somma dipende dalla coppia, quindi $H(\text{⟦coppia¦pair⟧}\mid S)=5{,}170-3{,}274=1{,}896$ bit.
 @ **The rest.** The sum depends on the pair, hence $H(\text{pair}\mid S)=5.170-3.274=1.896$ bits.
 :::
-::: esercizio Una moneta creduta truccata ¦ A coin believed to be biased [base]
+::: esercizio Divergenza fra due monete ¦ Divergence between two coins [base]
 Una moneta è equa e qualcuno la crede $\tfrac34$, $\tfrac14$. Quanto vale lo spreco?
 @ A coin is fair and someone believes it is $\tfrac34$, $\tfrac14$. What is the waste?
 >>> soluzione
@@ -194,7 +194,7 @@ Una moneta è equa e qualcuno la crede $\tfrac34$, $\tfrac14$. Quanto vale lo sp
 **Un uso.** Dopo cento lanci la spiegazione giusta è in media $2^{20{,}8}$ volte più credibile dell'altra, circa due milioni: la divergenza dice quanto in fretta i dati smascherano un modello.
 @ **A use.** After a hundred tosses the right explanation is on average $2^{20.8}$ times more credible than the other, about two million: divergence says how quickly data unmask a model.
 :::
-::: esercizio Un bit trasmesso male ¦ A badly transmitted bit [medio]
+::: esercizio Informazione mutua di un canale binario ¦ Mutual information of a binary channel [medio]
 $X$ è un bit equo. $Y$ è la copia ricevuta, sbagliata una volta su dieci. Quanto vale $I(X;Y)$? E se l'errore capita una volta su due?
 @ $X$ is a fair bit. $Y$ is the received copy, wrong one time in ten. What is $I(X;Y)$? And if the error happens one time in two?
 >>> soluzione
@@ -207,7 +207,7 @@ $X$ è un bit equo. $Y$ è la copia ricevuta, sbagliata una volta su dieci. Quan
 **Il caso estremo.** Con errore $\tfrac12$, $h=1$ e $I=0$: la copia è una moneta lanciata a parte.
 @ **The extreme case.** With error $\tfrac12$, $h=1$ and $I=0$: the copy is a coin tossed separately.
 :::
-::: esercizio Pari o dispari ¦ Even or odd [medio]
+::: esercizio Regola della catena per l'entropia ¦ Chain rule for entropy [medio]
 $X$ è uniforme fra $1$ e $8$, e $Y$ dice se è pari. Calcola $H(X)$, $H(Y)$, $I(X;Y)$ e $H(X\mid Y)$. Che cosa cambia se $Y$ dice se $X$ è uguale a $8$?
 @ $X$ is uniform between $1$ and $8$, and $Y$ says whether it is even. Calculate $H(X)$, $H(Y)$, $I(X;Y)$ and $H(X\mid Y)$. What changes if $Y$ says whether $X$ is equal to $8$?
 >>> soluzione
@@ -217,7 +217,7 @@ $X$ è uniforme fra $1$ e $8$, e $Y$ dice se è pari. Calcola $H(X)$, $H(Y)$, $I
 **È otto?** $H(Y)=h\!\left(\tfrac18\right)\approx 0{,}544$, $I=0{,}544$ e $H(X\mid Y)\approx 2{,}456$. Se $Y$ dipende da $X$, l'informazione è tutta l'entropia di $Y$.
 @ **Is it eight?** $H(Y)=h\!\left(\tfrac18\right)\approx 0.544$, $I=0.544$ and $H(X\mid Y)\approx 2.456$. If $Y$ depends on $X$, the information is the whole entropy of $Y$.
 :::
-::: esercizio Tre variabili, coppie mute ¦ Three variables, silent pairs [avanzato]
+::: esercizio Dipendenza a tre senza dipendenza a coppie ¦ Three-way dependence without pairwise dependence [avanzato]
 $X$ e $Y$ sono bit equi e indipendenti, e $Z$ vale $1$ quando sono diversi, $0$ quando sono uguali. Calcola $I(X;Y)$, $I(X;Z)$, $I(Y;Z)$ e l'informazione che la coppia $(X,Y)$ dà su $Z$. Quanto vale $I(X;Y)$ per chi conosce già $Z$?
 @ $X$ and $Y$ are fair and independent bits, and $Z$ is $1$ when they differ, $0$ when they are equal. Calculate $I(X;Y)$, $I(X;Z)$, $I(Y;Z)$ and the information that the pair $(X,Y)$ gives about $Z$. What is $I(X;Y)$ for someone who already knows $Z$?
 >>> soluzione
@@ -235,7 +235,7 @@ $X$ e $Y$ sono bit equi e indipendenti, e $Z$ vale $1$ quando sono diversi, $0$ 
 :::
 
 # domande
-::: domanda Informazione zero ¦ Zero information
+::: domanda Significato di un'informazione nulla ¦ Meaning of zero information
 $I(X;Y)=0$. Che cosa si può concludere?
 @ $I(X;Y)=0$. What can we conclude?
 ( ) Soltanto che la correlazione è zero. | La conclusione è più forte: esclude ogni tipo di legame.
@@ -245,7 +245,7 @@ $I(X;Y)=0$. Che cosa si può concludere?
 (x) Che $X$ e $Y$ sono indipendenti. | È il caso di uguaglianza nella disuguaglianza di Gibbs.
 @ That $X$ and $Y$ are independent. | It is the case of equality in Gibbs' inequality.
 :::
-::: domanda Elaborare i dati ¦ Processing the data
+::: domanda Disuguaglianza di elaborazione dei dati ¦ Data processing inequality
 Da una fotografia si ricava una versione ritoccata con un programma, senza usare altri dati. L'informazione sulla scena:
 @ From a photograph a retouched version is made with a program, using no other data. The information about the scene:
 (x) Può soltanto restare uguale o diminuire. | L'elaborazione rende più leggibile ciò che c'era già.
@@ -255,7 +255,7 @@ Da una fotografia si ricava una versione ritoccata con un programma, senza usare
 ( ) Aumenta soltanto se l'immagine cresce di dimensioni. | Più pixel calcolati dagli stessi pixel contengono la stessa informazione.
 @ Increases only if the image grows in size. | More pixels calculated from the same pixels contain the same information.
 :::
-::: domanda Scegliere un modello ¦ Choosing a model
+::: domanda Entropia incrociata e scelta del modello ¦ Cross-entropy and model choice
 Sugli stessi dati il modello A ha entropia incrociata $1{,}9$ bit, il modello B $1{,}6$. L'entropia vera è ignota. Quale ha la divergenza minore?
 @ On the same data model A has cross-entropy $1.9$ bits, model B $1.6$. The true entropy is unknown. Which has the smaller divergence?
 ( ) È impossibile dirlo senza l'entropia vera. | L'entropia vera è la stessa per entrambi e nella differenza si cancella.

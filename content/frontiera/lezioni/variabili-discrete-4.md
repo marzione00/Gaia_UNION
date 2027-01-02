@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Mille chiavi e mille cassetti
+::: problema Collisioni in una tabella hash
 Un programma sistema mille chiavi in mille cassetti. Per ogni chiave calcola un numero di cassetto con una regola che sembra casuale, e la mette lì. Quanti cassetti restano vuoti? Quante chiavi finiscono in compagnia?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione I cassetti vuoti
+::: previsione Frazione di cassetti vuoti
 Mille chiavi a caso in mille cassetti. Quanti restano vuoti, circa?
 ( ) Nessuno o pochissimi.
 ( ) Circa $100$.
@@ -79,7 +79,7 @@ Con dieci bit per parola e $k=7$ gli errori sono circa otto su mille: $\left(1-e
 | trasmissioni fino al successo | geometrica | $\tfrac1p$ |
 | posti per il traffico di punta | Poisson, coda | media più $2$ o $3$ radici della media |
 
-::: approfondimento Bombe a caso
+::: approfondimento Distribuzione delle bombe su Londra
 Durante i bombardamenti del 1944 molti londinesi erano convinti che i missili colpissero di preferenza certi quartieri. Dopo la guerra R. D. Clarke divise la zona sud della città in $576$ quadrati uguali e contò $537$ impatti, in media $0{,}93$ per quadrato. La legge di Poisson prevedeva $227$ quadrati intatti, $211$ colpiti una volta, $99$ due volte, $31$ tre volte e una decina di più; i conteggi furono $229$, $211$, $93$, $35$ e $8$. I grumi erano quelli del puro caso: i missili erano incapaci di mirare a un quartiere. L'occhio umano vede disegni nelle macchie casuali, e il confronto con una legge è il modo per difendersi.
 :::
 
@@ -93,7 +93,7 @@ Durante i bombardamenti del 1944 molti londinesi erano convinti che i missili co
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quante linee servono
+::: esempio Dimensionamento di un centralino
 A un centralino arrivano in media tre chiamate al minuto, e ognuna dura un minuto. Quante linee servono perché il traffico di un minuto le superi meno di una volta su cento?
 
 **La legge.** Poisson di media $3$: serve il più piccolo $c$ con $P(X\le c)\ge 0{,}99$.
@@ -103,7 +103,7 @@ A un centralino arrivano in media tre chiamate al minuto, e ognuna dura un minut
 **La lettura.** Con tre linee, tante quante la media, il traffico le supererebbe una volta su tre. Dimensionare sulla media è l'errore più comune.
 :::
 
-::: esempio Riprovare tre volte
+::: esempio Affidabilità con tentativi ripetuti
 Un messaggio arriva con probabilità $0{,}9$. Il programma riprova al massimo fino a tre invii. Quanto è probabile che fallisca del tutto, e quanti invii fa in media?
 
 **Il fallimento.** $0{,}1^3=0{,}001$.
@@ -113,7 +113,7 @@ Un messaggio arriva con probabilità $0{,}9$. Il programma riprova al massimo fi
 **La lettura.** Undici centesimi di traffico in più portano l'affidabilità da nove decimi a novecentonovantanove millesimi, se gli errori sono indipendenti. Se la rete è ferma, riprovare subito serve a poco: conviene aspettare sempre di più fra un tentativo e l'altro.
 :::
 
-::: esempio Impronte di file
+::: esempio Collisioni fra impronte di $64$ bit
 Un archivio identifica un miliardo di file con impronte di $64$ bit. Quanto è probabile che due file diversi abbiano la stessa impronta? E con $128$ bit?
 
 **Con 64.** $m=2^{64}\approx 1{,}8\cdot 10^{19}$ ed $\tfrac{n^2}{2m}\approx\tfrac{10^{18}}{3{,}7\cdot 10^{19}}\approx 0{,}027$: quasi tre casi su cento.
@@ -154,21 +154,21 @@ Nessuna parola memorizzata va persa, metà dei bit è accesa, e gli errori sono 
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimensionare sulla media
+::: errore Dimensionamento basato sulla media
 La media dice quanto lavoro arriva in un anno. Il servizio si inceppa nei minuti sopra la media, che sono quasi metà. Si progetta guardando la coda della distribuzione.
 :::
 
-::: errore Credere che il caso sia uniforme
+::: errore Uniformità attesa dal caso
 Una distribuzione senza grumi è sospetta. Il caso vero lascia vuoti e addensamenti, e la legge di Poisson dice quanti.
 :::
 
-::: errore Confondere le due collisioni
+::: errore Collisione con un elemento fissato e collisione qualunque
 Che un file fissato abbia un gemello fra $n$ è un evento di probabilità circa $\tfrac nm$. Che due qualsiasi coincidano ha probabilità circa $\tfrac{n^2}{2m}$, molto più grande.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Metà delle chiavi [base]
+::: esercizio Occupazione di metà dei cassetti [base]
 In $1000$ cassetti si mettono $500$ chiavi a caso. Quanti restano vuoti, in media? Quanti contengono esattamente una chiave?
 >>> soluzione
 **I vuoti.** Carico $0{,}5$: $1000\,e^{-0{,}5}\approx 607$.
@@ -176,7 +176,7 @@ In $1000$ cassetti si mettono $500$ chiavi a caso. Quanti restano vuoti, in medi
 **Con una chiave.** $1000\cdot 0{,}5\,e^{-0{,}5}\approx 303$.
 :::
 
-::: esercizio Cinque nove [base]
+::: esercizio Ridondanza per un'alta disponibilità [base]
 Un server è raggiungibile con probabilità $0{,}99$. Quanti server indipendenti servono perché almeno uno lo sia con probabilità $0{,}99999$?
 >>> soluzione
 **La condizione.** $0{,}01^k\le 0{,}00001$, cioè $10^{-2k}\le 10^{-5}$.
@@ -184,7 +184,7 @@ Un server è raggiungibile con probabilità $0{,}99$. Quanti server indipendenti
 **Il numero.** $k\ge 2{,}5$: tre server.
 :::
 
-::: esercizio Dimensionare un filtro [medio]
+::: esercizio Dimensionamento di un filtro di Bloom [medio]
 Con la scelta migliore di $k$ l'errore di un filtro di Bloom è $\left(\tfrac12\right)^k$ con $k=\tfrac mn\ln 2$. Quanti bit per parola servono per un errore dell'$1\%$? Quanta memoria per un milione di parole?
 >>> soluzione
 **Le regole.** $2^{-k}=0{,}01$: $k=\log_2 100\approx 6{,}64$.
@@ -194,7 +194,7 @@ Con la scelta migliore di $k$ l'errore di un filtro di Bloom è $\left(\tfrac12\
 **La memoria.** $9{,}6$ milioni di bit, circa $1{,}2$ megabyte, qualunque sia la lunghezza delle parole.
 :::
 
-::: esercizio Analisi di gruppo [medio]
+::: esercizio Analisi di campioni riuniti [medio]
 Una malattia colpisce due persone su cento. Si mescolano i campioni di dieci persone e si fa un'analisi sola; se è positiva si analizzano tutti e dieci. Quante analisi servono in media per gruppo?
 >>> soluzione
 **Il gruppo positivo.** $1-0{,}98^{10}\approx 0{,}183$.
@@ -204,7 +204,7 @@ Una malattia colpisce due persone su cento. Si mescolano i campioni di dieci per
 **La storia.** L'idea è di Robert Dorfman, che la propose nel 1943 per esaminare le reclute.
 :::
 
-::: esercizio Il gruppo migliore [avanzato]
+::: esercizio Dimensione ottimale di un gruppo [avanzato]
 Nel problema precedente, quale dimensione $g$ del gruppo rende minimo il numero medio di analisi per persona? Trova anche una regola approssimata per una frequenza $p$ piccola.
 >>> soluzione
 **La funzione.** $f(g)=\tfrac1g+1-(1-p)^g$.
@@ -218,21 +218,21 @@ Nel problema precedente, quale dimensione $g$ del gruppo rende minimo il numero 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa può sbagliare il filtro
+::: domanda Tipi di errore di un filtro di Bloom
 Un filtro di Bloom risponde che una parola è nuova. Che cosa si può concludere?
 (x) È nuova di sicuro. | Se fosse stata inserita, tutti i suoi bit sarebbero accesi, e un bit acceso resta acceso.
 ( ) È probabilmente nuova. | L'incertezza riguarda la risposta opposta, «già vista».
 ( ) Niente, perché il filtro può sbagliare. | Sbaglia in una sola direzione.
 :::
 
-::: domanda Raddoppiare i bit
+::: domanda Raddoppio della lunghezza dell'impronta
 Un'impronta passa da $32$ a $64$ bit. Il numero di oggetti sostenibile prima di una collisione probabile:
 ( ) Raddoppia. | Raddoppiano i bit; il numero di impronte possibili si eleva al quadrato.
 (x) Passa da circa $2^{16}$ a circa $2^{32}$. | È la radice del numero di impronte possibili.
 ( ) Passa da $2^{32}$ a $2^{64}$. | Queste sono le impronte possibili; la collisione arriva molto prima.
 :::
 
-::: domanda Tre linee per tre chiamate
+::: domanda Saturazione di un centralino
 Con una media di tre chiamate al minuto e tre linee, quanto spesso il traffico di un minuto supera le linee?
 ( ) Mai, perché la media è tre. | La media nasconde i minuti più affollati.
 ( ) Circa due volte su tre. | Questa è la probabilità di avere al massimo tre chiamate.

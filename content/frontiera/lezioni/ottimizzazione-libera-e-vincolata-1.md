@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una scatola con il minor cartone
+::: problema Scatola di superficie minima
 Serve una scatola senza coperchio che contenga $32$ litri. Lunghezza, larghezza e altezza si possono scegliere liberamente, e il volume ne lega una alle altre due. Quale forma usa meno cartone? Con una variabile si annullerebbe la derivata. Con due la superficie da minimizzare è un paesaggio, e bisogna trovarne il punto più basso.
 :::
 
@@ -31,7 +31,7 @@ L'analogia della goccia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Allungare il passo
+::: previsione Passo eccessivo nella discesa
 Si scende su $x^2+4y^2$ con passo $\eta=0{,}1$ e ci si avvicina al fondo. Triplicando il passo, $\eta=0{,}3$:
 ( ) si arriva tre volte prima
 ( ) si arriva nello stesso punto con meno precisione
@@ -84,7 +84,7 @@ I candidati a minimo globale sono tre famiglie: i punti critici interni, i punti
 | massimo | ovali chiuse | se ne va, in ogni direzione |
 | sella | si incrociano a X | si avvicina, poi scappa di lato |
 
-::: approfondimento Perché con mille variabili ci sono quasi solo selle
+::: approfondimento Punti di sella in molte variabili
 In un punto critico di una funzione di $n$ variabili la superficie può piegarsi in su o in giù in ognuna delle $n$ direzioni principali. Un minimo chiede che si pieghi in su in tutte. Se ogni segno fosse deciso da una moneta, la probabilità sarebbe $\tfrac1{2^n}$: con due variabili una su quattro, con venti una su un milione. Le funzioni vere hanno una struttura e le monete sono un'immagine rozza, ma il messaggio regge. Nelle reti neurali, dove $n$ si conta a milioni, chi temeva di restare intrappolato in minimi scadenti ha scoperto che gli ostacoli più comuni sono selle e lunghi altopiani quasi piatti. La buona notizia è che da una sella si esce: basta un po' di rumore, e i metodi che usano dati scelti a caso ne hanno in abbondanza.
 :::
 
@@ -96,7 +96,7 @@ In un punto critico di una funzione di $n$ variabili la superficie può piegarsi
 
 ## Esempi svolti {#esempi}
 
-::: esempio La scatola
+::: esempio Dimensioni ottimali di una scatola
 Volume $32$ dm³, base $x\times y$, altezza $z=\tfrac{32}{xy}$. Il cartone è $S=xy+2xz+2yz$.
 
 **La funzione.** Sostituendo $z$: $S(x,y)=xy+\tfrac{64}y+\tfrac{64}x$.
@@ -108,7 +108,7 @@ Volume $32$ dm³, base $x\times y$, altezza $z=\tfrac{32}{xy}$. Il cartone è $S
 **È un minimo?** Per $x$ o $y$ vicini a zero o molto grandi $S$ esplode, e il punto critico è unico: il valore più basso sta lì.
 :::
 
-::: esempio Il punto che accontenta tutti
+::: esempio Minimo della somma delle distanze al quadrato
 Dove mettere un magazzino che serve i negozi in $(0,0)$, $(6,0)$, $(0,9)$, rendendo minima la somma dei quadrati delle distanze?
 
 **La funzione.** $f=\sum\big((x-x_i)^2+(y-y_i)^2\big)$.
@@ -146,21 +146,21 @@ Dalle due partenze si arriva allo stesso punto, da cui i negozi si vedono sotto 
 
 ## Gli errori tipici {#errori}
 
-::: errore Fermarsi al gradiente zero
+::: errore Punto critico accettato come minimo
 $\nabla f=\mathbf0$ produce candidati. Per $x^2-y^2$ l'unico candidato è una sella, e un minimo manca del tutto.
 :::
 
-::: errore Dimenticare il bordo
+::: errore Bordo del dominio trascurato
 Su un dominio chiuso il minimo può stare sul bordo, con gradiente diverso da zero. La temperatura più bassa di una stanza è spesso alla finestra.
 :::
 
-::: errore Dividere e perdere soluzioni
+::: errore Soluzioni perse in una divisione
 In $2xy=0$, $x^2+y^2=1$, semplificare la prima per $x$ fa sparire i punti con $x=0$. Si fattorizza e si trattano i casi uno per uno.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Trovare i candidati [base]
+::: esercizio Ricerca dei punti critici [base]
 Trova i punti critici di $f=x^2+y^2-4x+6y$ e di $g=x^2+xy+y^2-3x$.
 >>> soluzione
 **La prima.** $2x-4=0$, $2y+6=0$: $(2,-3)$. Completando i quadrati, $f=(x-2)^2+(y+3)^2-13$: è un minimo.
@@ -168,7 +168,7 @@ Trova i punti critici di $f=x^2+y^2-4x+6y$ e di $g=x^2+xy+y^2-3x$.
 **La seconda.** $2x+y=3$, $x+2y=0$: $x=2$, $y=-1$.
 :::
 
-::: esercizio Un passo di discesa [base]
+::: esercizio Passi di discesa del gradiente [base]
 Per $f=x^2+4y^2$ parti da $(2,1)$ e fai due passi con $\eta=0{,}1$. Quanto vale $f$ ogni volta?
 >>> soluzione
 **La partenza.** $f=8$, $\nabla f=(4,8)$.
@@ -178,7 +178,7 @@ Per $f=x^2+4y^2$ parti da $(2,1)$ e fai due passi con $\eta=0{,}1$. Quanto vale 
 **Il secondo.** $(1{,}28;\,0{,}04)$, $f=1{,}64$. La direzione ripida si è già esaurita, quella dolce avanza piano.
 :::
 
-::: esercizio Due prodotti in concorrenza [medio]
+::: esercizio Prezzi ottimali di due prodotti [medio]
 Un'azienda vende due prodotti ai prezzi $p$ e $q$, con vendite $40-2p+q$ e $30+p-2q$. Quali prezzi rendono massimo il ricavo?
 >>> soluzione
 **Il ricavo.** $R=p(40-2p+q)+q(30+p-2q)=40p+30q-2p^2-2q^2+2pq$.
@@ -188,7 +188,7 @@ Un'azienda vende due prodotti ai prezzi $p$ e $q$, con vendite $40-2p+q$ e $30+p
 **Il massimo.** I termini quadratici tirano verso il basso in ogni direzione, e $R\approx617$.
 :::
 
-::: esercizio Candidati a coppie [medio]
+::: esercizio Punti critici di un polinomio separabile [medio]
 Trova i punti critici di $f=x^3-3x+y^3-12y$. Senza altri strumenti, quale può essere un minimo?
 >>> soluzione
 **Il sistema.** $3x^2=3$ e $3y^2=12$: $x=\pm1$, $y=\pm2$, quattro punti.
@@ -198,7 +198,7 @@ Trova i punti critici di $f=x^3-3x+y^3-12y$. Senza altri strumenti, quale può e
 **La risposta.** Minimo locale in $(1,2)$, massimo locale in $(-1,-2)$, due selle negli altri. Un minimo globale manca: per $x\to-\infty$ $f$ scende senza fine.
 :::
 
-::: esercizio Un solo candidato, e il massimo altrove [avanzato]
+::: esercizio Massimo locale unico e non globale [avanzato]
 Mostra che $f=3xe^y-x^3-e^{3y}$ ha un solo punto critico, che è un massimo locale, e che $f$ è illimitata verso l'alto. Con una variabile potrebbe succedere?
 >>> soluzione
 **Il sistema.** $f_x=3e^y-3x^2=0$, $f_y=3xe^y-3e^{3y}=0$. Dalla prima $e^y=x^2$; nella seconda $x\cdot x^2=x^6$, quindi $x=1$ (con $x=0$ escluso), $y=0$.
@@ -210,21 +210,21 @@ Mostra che $f=3xe^y-x^3-e^{3y}$ ha un solo punto critico, che è un massimo loca
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice il gradiente nullo
+::: domanda Conclusioni da un gradiente nullo
 In $P$ si ha $\nabla f=\mathbf0$. Si può affermare che:
 ( ) $P$ è un minimo o un massimo. | Potrebbe essere una sella.
 (x) Muovendosi di poco da $P$, il cambiamento di $f$ è di secondo ordine. | Il termine lineare manca, e comanda il quadratico.
 ( ) $f$ è costante attorno a $P$. | È costante soltanto al primo ordine.
 :::
 
-::: domanda La discesa che oscilla
+::: domanda Oscillazioni durante la discesa
 Durante una discesa il valore di $f$ sale e scende da un passo all'altro, e in media cresce. Che cosa provare?
 (x) Ridurre $\eta$. | I passi scavalcano la valle: più corti, scendono.
 ( ) Aumentare $\eta$ per arrivare prima. | Salterebbero ancora più lontano.
 ( ) Partire da un altro punto. | In questa conca il problema si ripeterebbe ovunque.
 :::
 
-::: domanda Dove cercare il minimo globale
+::: domanda Candidati al minimo globale
 $f$ è liscia su un disco chiuso. I candidati al minimo globale sono:
 ( ) I punti critici interni. | Manca il bordo, dove il gradiente può essere diverso da zero.
 ( ) I punti del bordo. | Mancano quelli interni.

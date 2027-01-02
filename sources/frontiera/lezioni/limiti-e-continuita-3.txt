@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una gara fra funzioni ¦ A race between functions
+::: problema Gerarchia degli infiniti ¦ Hierarchy of infinities
 Per $x$ grande, chi è più grande fra $x^{100}$ e $2^x$? Con $x=10$ la potenza vince di larghissima misura. Con $x=100$ vince ancora. Vincerà per sempre?
 @ For large $x$, which is greater, $x^{100}$ or $2^x$? With $x=10$ the power wins by an enormous margin. With $x=100$ it still wins. Will it win forever?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Neglecting is allowed in sums and quotients. If the dominant terms cancel one another, the neglected ones become the protagonists.
 
 # esperimento
-::: previsione Un coseno quasi uguale a uno ¦ A cosine almost equal to one
+::: previsione Ordine di infinitesimo di $1-\cos x$ ¦ Order of vanishing of $1-\cos x$
 Per $x$ piccolo $1-\cos x$ è piccolissimo. Quanto vale il limite di $\tfrac{1-\cos x}{x^2}$ per $x\to0$?
 @ For small $x$, $1-\cos x$ is extremely small. What is the limit of $\tfrac{1-\cos x}{x^2}$ for $x\to0$?
 ( ) $0$
@@ -100,7 +100,7 @@ Prima di applicare una mossa conviene fare una stima a occhio. Si sostituisce un
 @ Before applying a move it is best to make a rough estimate. We substitute a value near the point, for example $x=0.01$ or $x=1000$, and look at the order of magnitude of the result. The estimate proves nothing, and at once uncovers a wrong sign, a forgotten factor, an exponent out of place. Whoever programs can do it in one line; beware of cancellation, however, which for $x$ too small returns meaningless numbers.
 Gli stessi strumenti trovano gli **asintoti**. Se $f(x)\to L$ per $x\to+\infty$, la retta $y=L$ è un asintoto orizzontale. Se $f(x)-(mx+q)\to0$, la retta $y=mx+q$ è un asintoto obliquo, con $m=\lim\tfrac{f(x)}x$ e $q=\lim\left(f(x)-mx\right)$.
 @ The same tools find **asymptotes**. If $f(x)\to L$ for $x\to+\infty$, the line $y=L$ is a horizontal asymptote. If $f(x)-(mx+q)\to0$, the line $y=mx+q$ is a slant asymptote, with $m=\lim\tfrac{f(x)}x$ and $q=\lim\left(f(x)-mx\right)$.
-::: approfondimento Il numero di operazioni ¦ The number of operations
+::: approfondimento Notazione O grande ¦ Big O notation
 La notazione «O grande», parente stretta dell'«o piccolo», è la lingua con cui gli informatici confrontano gli algoritmi. $T(n)=O(g(n))$ significa che $T(n)\le C\,g(n)$ per qualche costante $C$ e per tutti gli $n$ abbastanza grandi. Si buttano via le costanti e i termini minori, che dipendono dalla macchina e dal programmatore, e si tiene l'andamento. Un ordinamento in $O(n\log n)$ batte uno in $O(n^2)$ per $n$ grande, qualunque sia il calcolatore. «Per $n$ grande» va preso sul serio: per liste di dieci elementi il metodo quadratico è spesso più rapido, e infatti le librerie di sistema passano dall'uno all'altro sotto una certa soglia. Il limite dice chi vince alla fine, e tace su quando.
 @ The “big-O” notation, a close relative of “little-o”, is the language with which computer scientists compare algorithms. $T(n)=O(g(n))$ means that $T(n)\le C\,g(n)$ for some constant $C$ and for all $n$ large enough. We throw away the constants and the minor terms, which depend on the machine and on the programmer, and keep the trend. A sort in $O(n\log n)$ beats one in $O(n^2)$ for large $n$, whatever the computer. “For large $n$” must be taken seriously: for lists of ten elements the quadratic method is often faster, and indeed system libraries switch from one to the other below a certain threshold. The limit says who wins in the end, and is silent about when.
 :::
@@ -114,7 +114,7 @@ La notazione «O grande», parente stretta dell'«o piccolo», è la lingua con 
 @ **The exponential beats powers.** For whole $n$ and $a=1+b$ with $b>0$, the expansion of the binomial contains the term $\tfrac{n(n-1)}2b^2$, hence $\tfrac n{a^n}\le\tfrac2{(n-1)b^2}\to0$. For $\tfrac{n^p}{a^n}$ we write $\left(\tfrac n{(a^{1/p})^n}\right)^p$ and apply the previous case. $\square$
 
 # esempi
-::: esempio Quattro mosse, quattro limiti ¦ Four moves, four limits
+::: esempio Quattro tecniche di calcolo ¦ Four computation techniques
 Calcolare $\lim_{x\to2}\tfrac{x^2-5x+6}{x^2-4}$, $\lim_{x\to0}\tfrac{\sqrt{1+x}-1}x$, $\lim_{x\to+\infty}\tfrac{2x^2-x}{5x^2+3}$ e $\lim_{x\to0}\tfrac{x\sin x}{1-\cos x}$.
 @ Calculate $\lim_{x\to2}\tfrac{x^2-5x+6}{x^2-4}$, $\lim_{x\to0}\tfrac{\sqrt{1+x}-1}x$, $\lim_{x\to+\infty}\tfrac{2x^2-x}{5x^2+3}$ and $\lim_{x\to0}\tfrac{x\sin x}{1-\cos x}$.
 **Scomporre.** $\tfrac{(x-2)(x-3)}{(x-2)(x+2)}=\tfrac{x-3}{x+2}\to-\tfrac14$.
@@ -126,7 +126,7 @@ Calcolare $\lim_{x\to2}\tfrac{x^2-5x+6}{x^2-4}$, $\lim_{x\to0}\tfrac{\sqrt{1+x}-
 **Equivalenti.** $\tfrac{x\cdot x}{x^2/2}\to2$.
 @ **Equivalents.** $\tfrac{x\cdot x}{x^2/2}\to2$.
 :::
-::: esempio Interessi a ogni istante ¦ Interest at every instant
+::: esempio Capitalizzazione continua ¦ Continuous compounding
 Un capitale rende il $5\%$ annuo, capitalizzato $n$ volte l'anno: dopo un anno si moltiplica per $\left(1+\tfrac{0{,}05}n\right)^n$. Che cosa accade per $n\to\infty$?
 @ A capital yields $5\%$ a year, compounded $n$ times a year: after a year it is multiplied by $\left(1+\tfrac{0.05}n\right)^n$. What happens for $n\to\infty$?
 **La forma.** $1^\infty$: si scrive $e^{n\ln(1+0{,}05/n)}$.
@@ -136,7 +136,7 @@ Un capitale rende il $5\%$ annuo, capitalizzato $n$ volte l'anno: dopo un anno s
 **Il risultato.** $e^{0{,}05}\approx1{,}05127$. Ogni mese darebbe $1{,}05116$: passare all'istante aggiunge un decimillesimo.
 @ **The result.** $e^{0.05}\approx1.05127$. Every month would give $1.05116$: going to the instant adds one ten-thousandth.
 :::
-::: esempio La dose e la risposta ¦ The dose and the response
+::: esempio Curva dose-risposta ¦ Dose-response curve
 La risposta di un organismo a una concentrazione $x$ si descrive spesso con $R(x)=\dfrac{R_0\,x^2}{K^2+x^2}$. Come si comporta per concentrazioni molto basse e molto alte?
 @ The response of an organism to a concentration $x$ is often described by $R(x)=\dfrac{R_0\,x^2}{K^2+x^2}$. How does it behave for very low and very high concentrations?
 **Concentrazioni basse.** Per $x\to0$ sotto comanda $K^2$: $R\sim\tfrac{R_0}{K^2}x^2$. Raddoppiando la dose la risposta quadruplica.
@@ -146,7 +146,7 @@ La risposta di un organismo a una concentrazione $x$ si descrive spesso con $R(x
 **Il punto di passaggio.** I due comportamenti si scambiano attorno a $x=K$, dove $R=\tfrac{R_0}2$. Due limiti e un valore bastano per disegnare la curva a mano.
 @ **The point of passage.** The two behaviours swap around $x=K$, where $R=\tfrac{R_0}2$. Two limits and one value are enough to draw the curve by hand.
 :::
-::: esempio Un asintoto obliquo ¦ A slant asymptote
+::: esempio Asintoto obliquo ¦ Oblique asymptote
 Trovare gli asintoti di $f(x)=\sqrt{x^2+4x}$ per $x\to+\infty$.
 @ Find the asymptotes of $f(x)=\sqrt{x^2+4x}$ for $x\to+\infty$.
 **La pendenza.** $\tfrac{f(x)}x=\sqrt{1+\tfrac4x}\to1$.
@@ -180,27 +180,27 @@ Lavorare con i logaritmi evita numeri di trecento cifre e trasforma la gara in u
 @ Working with logarithms avoids numbers of three hundred digits and turns the race into a comparison between $p\ln x$ and $x\ln2$.
 
 # errori
-::: errore Sostituire equivalenti dentro una differenza ¦ Replacing equivalents inside a difference
+::: errore Equivalenze asintotiche in una differenza ¦ Asymptotic equivalences in a difference
 $\tan x-\sin x$, con $\tan x\sim x$ e $\sin x\sim x$, darebbe $0$. Il valore vero è circa $\tfrac{x^3}2$. Nelle differenze i termini uguali spariscono e serve una precisione maggiore, che darà la formula di Taylor.
 @ $\tan x-\sin x$, with $\tan x\sim x$ and $\sin x\sim x$, would give $0$. The true value is about $\tfrac{x^3}2$. In differences the equal terms disappear and more precision is needed, which Taylor's formula will give.
 :::
-::: errore Semplificare soltanto una parte ¦ Simplifying only one part
+::: errore Semplificazione parziale e segno ¦ Partial simplification and sign
 In $\tfrac{x+\sqrt{x^2+1}}{x}$ per $x\to-\infty$ la radice vale circa $|x|=-x$, e il numeratore tende a zero: il limite è $0$. Chi scrive $\sqrt{x^2}=x$ ottiene $2$, che è il limite dall'altra parte. Con $x$ negativo i segni si controllano due volte.
 @ In $\tfrac{x+\sqrt{x^2+1}}{x}$ for $x\to-\infty$ the root is about $|x|=-x$, and the numerator tends to zero: the limit is $0$. Whoever writes $\sqrt{x^2}=x$ gets $2$, which is the limit on the other side. With negative $x$ the signs must be checked twice.
 :::
-::: errore Credere che uno elevato a infinito faccia uno ¦ Believing that one to the infinity is one
+::: errore Forma indeterminata $1^\infty$ ¦ Indeterminate form $1^\infty$
 $\left(1+\tfrac1n\right)^n\to e$, $\left(1+\tfrac1{n^2}\right)^n\to1$, $\left(1+\tfrac1{\sqrt n}\right)^n\to+\infty$. Base ed esponente gareggiano.
 @ $\left(1+\tfrac1n\right)^n\to e$, $\left(1+\tfrac1{n^2}\right)^n\to1$, $\left(1+\tfrac1{\sqrt n}\right)^n\to+\infty$. Base and exponent compete.
 :::
 Queste tre successioni mostrano perché la forma è chiamata indeterminata, come le altre della tabella: conoscere i due limiti separati, $1$ e $\infty$, lascia aperto qualunque risultato fra $1$ e infinito.
 @ These three sequences show why the form is called indeterminate, like the others in the table: knowing the two separate limits, $1$ and $\infty$, leaves open any result between $1$ and infinity.
-::: errore Usare un equivalente nel punto sbagliato ¦ Using an equivalent at the wrong point
+::: errore Equivalenza usata nel punto sbagliato ¦ Equivalence used at the wrong point
 $\sin x\sim x$ vale per $x\to0$. Per $x\to\pi$ il seno tende a zero e $x$ tende a $\pi$. Ogni equivalenza porta con sé il punto in cui è vera.
 @ $\sin x\sim x$ holds for $x\to0$. For $x\to\pi$ the sine tends to zero and $x$ tends to $\pi$. Every equivalence carries with it the point at which it is true.
 :::
 
 # esercizi
-::: esercizio Riscaldamento ¦ Warm-up [base]
+::: esercizio Limiti di funzioni razionali ¦ Limits of rational functions [base]
 Calcola $\lim_{x\to3}\tfrac{x^2-9}{x^2-2x-3}$, $\lim_{x\to+\infty}\tfrac{x^3+1}{x^2+x^4}$ e $\lim_{x\to0}\tfrac{e^{4x}-1}{\sin2x}$.
 @ Calculate $\lim_{x\to3}\tfrac{x^2-9}{x^2-2x-3}$, $\lim_{x\to+\infty}\tfrac{x^3+1}{x^2+x^4}$ and $\lim_{x\to0}\tfrac{e^{4x}-1}{\sin2x}$.
 >>> soluzione
@@ -210,7 +210,7 @@ Calcola $\lim_{x\to3}\tfrac{x^2-9}{x^2-2x-3}$, $\lim_{x\to+\infty}\tfrac{x^3+1}{
 **Gli altri.** $\tfrac{x^3}{x^4}\to0$. $\tfrac{4x}{2x}\to2$.
 @ **The others.** $\tfrac{x^3}{x^4}\to0$. $\tfrac{4x}{2x}\to2$.
 :::
-::: esercizio Ordinare per velocità ¦ Ordering by speed [base]
+::: esercizio Ordinamento per velocità di crescita ¦ Ordering by rate of growth [base]
 Metti in ordine di crescita, per $x\to+\infty$: $\sqrt x$, $1{,}01^x$, $\ln^5x$, $x^2$, $x\ln x$.
 @ Put in order of growth, for $x\to+\infty$: $\sqrt x$, $1.01^x$, $\ln^5x$, $x^2$, $x\ln x$.
 >>> soluzione
@@ -220,7 +220,7 @@ Metti in ordine di crescita, per $x\to+\infty$: $\sqrt x$, $1{,}01^x$, $\ln^5x$,
 **Una verifica.** Con $x=1000$ l'esponenziale vale circa $21\,000$ e $x^2$ un milione; con $x=10\,000$ l'esponenziale ha quarantaquattro cifre.
 @ **A check.** With $x=1000$ the exponential is about $21\,000$ and $x^2$ a million; with $x=10\,000$ the exponential has forty-four digits.
 :::
-::: esercizio Con la forma esponenziale ¦ With the exponential form [medio]
+::: esercizio Forme esponenziali indeterminate ¦ Indeterminate exponential forms [medio]
 Calcola $\lim_{x\to0}(1+3x)^{2/x}$ e $\lim_{x\to0^+}x^x$.
 @ Calculate $\lim_{x\to0}(1+3x)^{2/x}$ and $\lim_{x\to0^+}x^x$.
 >>> soluzione
@@ -230,7 +230,7 @@ Calcola $\lim_{x\to0}(1+3x)^{2/x}$ e $\lim_{x\to0^+}x^x$.
 **Il secondo.** $x^x=e^{x\ln x}$ e $x\ln x\to0$: il limite è $1$.
 @ **The second.** $x^x=e^{x\ln x}$ and $x\ln x\to0$: the limit is $1$.
 :::
-::: esercizio Trovare il parametro ¦ Finding the parameter [medio]
+::: esercizio Determinazione di un parametro ¦ Determination of a parameter [medio]
 Per quale $a$ si ha $\lim_{x\to0}\dfrac{\ln(1+ax)-\sin x}{x}=3$? Perché qui sostituire gli equivalenti è lecito?
 @ For which $a$ do we have $\lim_{x\to0}\dfrac{\ln(1+ax)-\sin x}{x}=3$? Why is replacing with equivalents allowed here?
 >>> soluzione
@@ -243,7 +243,7 @@ Per quale $a$ si ha $\lim_{x\to0}\dfrac{\ln(1+ax)-\sin x}{x}=3$? Perché qui sos
 **Il motivo.** I due limiti esistono separatamente, e la regola della differenza si applica. Con $a=1$ si otterrebbe $0$, e per sapere quanto velocemente servirebbe un termine in più.
 @ **The reason.** The two limits exist separately, and the rule for the difference applies. With $a=1$ we would get $0$, and to know how fast we would need one more term.
 :::
-::: esercizio Una frazione che inganna ¦ A deceptive fraction [avanzato]
+::: esercizio Infinitesimi di ordine superiore ¦ Infinitesimals of higher order [avanzato]
 Calcola $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ e $\lim_{x\to+\infty}\left(\sqrt[3]{x^3+6x^2}-x\right)$.
 @ Calculate $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ and $\lim_{x\to+\infty}\left(\sqrt[3]{x^3+6x^2}-x\right)$.
 >>> soluzione
@@ -258,7 +258,7 @@ Calcola $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$ e $\lim_{x\to+\infty}\left(\sqr
 :::
 
 # domande
-::: domanda Il termine che comanda ¦ The term in command
+::: domanda Termini dominanti di un quoziente ¦ Dominant terms of a quotient
 $\lim_{x\to+\infty}\dfrac{x+\sin x}{2x+\ln x}$ vale:
 @ $\lim_{x\to+\infty}\dfrac{x+\sin x}{2x+\ln x}$ is:
 ( ) Manca, perché il seno oscilla. | Oscilla fra $-1$ e $1$, e diviso per $x$ sparisce.
@@ -268,7 +268,7 @@ $\lim_{x\to+\infty}\dfrac{x+\sin x}{2x+\ln x}$ vale:
 ( ) $+\infty$ | Numeratore e denominatore crescono alla stessa velocità.
 @ $+\infty$ | Numerator and denominator grow at the same speed.
 :::
-::: domanda Una scorciatoia sbagliata ¦ A wrong shortcut
+::: domanda Sostituzione illecita di un equivalente ¦ Illegitimate substitution of an equivalent
 Per $\lim_{x\to0}\tfrac{e^x-1-x}{x^2}$ qualcuno sostituisce $e^x-1$ con $x$ e ottiene $0$. Che cosa non va?
 @ For $\lim_{x\to0}\tfrac{e^x-1-x}{x^2}$ someone replaces $e^x-1$ with $x$ and obtains $0$. What is wrong?
 ( ) $e^x-1\sim x$ è falsa. | È vera; è usata nel posto sbagliato.
@@ -278,7 +278,7 @@ Per $\lim_{x\to0}\tfrac{e^x-1-x}{x^2}$ qualcuno sostituisce $e^x-1$ con $x$ e ot
 (x) L'equivalente è usato in una differenza che cancella tutto. | Resta la parte trascurata, circa $\tfrac{x^2}2$: il limite è $\tfrac12$.
 @ The equivalent is used in a difference that cancels everything. | The neglected part remains, about $\tfrac{x^2}2$: the limit is $\tfrac12$.
 :::
-::: domanda Logaritmo contro radice ¦ Logarithm against root
+::: domanda Confronto fra logaritmo e radice ¦ Comparison of logarithm and root
 Quanto vale $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
 @ What is $\lim_{x\to+\infty}\dfrac{\ln x}{\sqrt x}$?
 (x) $0$ | Ogni potenza positiva, anche con esponente minuscolo, batte il logaritmo.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Misurare un terreno camminandoci intorno ¦ Measuring a field by walking around it
+::: problema Area di un poligono dalle coordinate ¦ Area of a polygon from the coordinates
 Un campo ha la forma di un poligono irregolare. Un rilevatore satellitare registra le coordinate dei vertici mentre qualcuno ne percorre il bordo. Come si ricava l'area dai soli vertici, senza dividere il campo in triangoli sul posto?
 @ A field has the shape of an irregular polygon. A satellite receiver records the coordinates of the vertices while someone walks along its edge. How do we get the area from the vertices alone, without dividing the field into triangles on the spot?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ If the edge crosses itself, as in a figure of eight, the two parts have opposite signs and cancel out: the result is no longer the area we see.
 
 # esperimento
-::: previsione Il verso del percorso ¦ The sense of the walk
+::: previsione Orientamento di un triangolo ¦ Orientation of a triangle
 Un triangolo ha vertici $A(0,0)$, $B(4,1)$, $C(1,3)$. Il determinante con colonne $B-A$ e $C-A$ vale $11$. Quanto vale quello con colonne $C-A$ e $B-A$, e che cosa dice sul triangolo?
 @ A triangle has vertices $A(0,0)$, $B(4,1)$, $C(1,3)$. The determinant with columns $B-A$ and $C-A$ equals $11$. What is the one with columns $C-A$ and $B-A$, and what does it say about the triangle?
 ( ) $11$: il triangolo è lo stesso.
@@ -92,7 +92,7 @@ La matrice $K$ a elementi interi ha un'inversa modulo $26$ esattamente quando $\
 La formula è la stessa dell'inversa $2\times 2$; cambia il significato di «dividere per il determinante», che qui vuol dire moltiplicare per il numero $d$ con $d\cdot\det K\equiv 1$.
 @ The formula is the same as for the $2\times 2$ inverse; what changes is the meaning of “dividing by the determinant”, which here means multiplying by the number $d$ with $d\cdot\det K\equiv 1$.
 
-::: approfondimento Lo stesso controllo, milioni di volte ¦ The same check, millions of times
+::: approfondimento Predicato di orientamento in geometria computazionale ¦ Orientation predicate in computational geometry
 La domanda «si gira a sinistra o a destra?» è il mattone della geometria al calcolatore. Con essa si decide se due segmenti si incrociano, se un punto sta dentro un poligono, quali punti di una nuvola formano il contorno esterno. Ogni risposta costa due moltiplicazioni e qualche sottrazione, senza angoli né radici. Il punto delicato è lo zero: con numeri arrotondati, tre punti quasi allineati possono dare un segno sbagliato, e un programma che si fida ciecamente finisce per costruire un contorno impossibile. Le librerie serie ricalcolano con numeri esatti quando il determinante è troppo piccolo per essere creduto.
 @ The question “do we turn left or right?” is the building block of computational geometry. With it we decide whether two segments cross, whether a point lies inside a polygon, which points of a cloud form the outer outline. Each answer costs two multiplications and a few subtractions, without angles or roots. The delicate point is zero: with rounded numbers, three almost aligned points can give the wrong sign, and a program that trusts it blindly ends up building an impossible outline. Serious libraries recalculate with exact numbers when the determinant is too small to be believed.
 :::
@@ -106,7 +106,7 @@ La domanda «si gira a sinistra o a destra?» è il mattone della geometria al c
 @ **The condition for deciphering.** If there is a whole matrix $L$ with $LK\equiv I$ modulo $26$, passing to determinants $\det L\det K\equiv 1$: so $\det K$ has an inverse modulo $26$, and a number has one only when it is coprime with $26$. Conversely, if $d\det K\equiv 1$, multiplying the matrix $d\begin{pmatrix}k_{22}&-k_{12}\\-k_{21}&k_{11}\end{pmatrix}$ by $K$ we find $d\det K\,I\equiv I$. $\square$
 
 # esempi
-::: esempio L'area di un campo ¦ The area of a field
+::: esempio Formula dell'area di Gauss ¦ Shoelace formula
 Un campo ha vertici, in decametri e in senso antiorario, $(1,1)$, $(7,2)$, $(8,6)$, $(4,8)$, $(2,5)$. Quanto è grande?
 @ A field has vertices, in decametres and anticlockwise, $(1,1)$, $(7,2)$, $(8,6)$, $(4,8)$, $(2,5)$. How large is it?
 **I lacci.** $1\cdot 2-7\cdot 1=-5$; $7\cdot 6-8\cdot 2=26$; $8\cdot 8-4\cdot 6=40$; $4\cdot 5-2\cdot 8=4$; $2\cdot 1-1\cdot 5=-3$.
@@ -116,7 +116,7 @@ Un campo ha vertici, in decametri e in senso antiorario, $(1,1)$, $(7,2)$, $(8,6
 **La lettura.** Due lacci sono negativi: corrispondono ai lati che, visti dall'origine, si percorrono in senso orario. Tolgono la zona fra l'origine e il campo, che gli altri tre avevano contato di troppo.
 @ **The reading.** Two laces are negative: they correspond to the sides that, seen from the origin, are walked clockwise. They remove the region between the origin and the field, which the other three had counted in excess.
 :::
-::: esempio Cifrare e decifrare una coppia ¦ Encrypting and decrypting a pair
+::: esempio Cifratura e decifratura di una coppia ¦ Encryption and decryption of a pair
 Con la chiave $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ si cifra «NO», cioè $(13,14)$ con $\text{A}=0$.
 @ With the key $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ we encrypt “NO”, that is $(13,14)$ with $\text{A}=0$.
 **Cifrare.** $K(13,14)=(39+42,\;26+70)=(81,96)$. I resti modulo $26$ sono $(3,18)$: si trasmette «DS».
@@ -126,7 +126,7 @@ Con la chiave $K=\begin{pmatrix}3&3\\2&5\end{pmatrix}$ si cifra «NO», cioè $(
 **Decifrare.** $K^{-1}(3,18)=(45+306,\;60+162)=(351,222)$, con resti $(13,14)$: di nuovo «NO».
 @ **Decrypting.** $K^{-1}(3,18)=(45+306,\;60+162)=(351,222)$, with remainders $(13,14)$: “NO” again.
 :::
-::: esempio La faccia che guarda verso di noi ¦ The face that looks at us
+::: esempio Eliminazione delle facce nascoste ¦ Back-face culling
 Un motore grafico registra i vertici di ogni triangolo in senso antiorario, visti da fuori. Sullo schermo un triangolo appare con vertici $(2,1)$, $(3,5)$, $(6,2)$ in quest'ordine. Va disegnato?
 @ A graphics engine records the vertices of every triangle anticlockwise, as seen from outside. On the screen a triangle appears with vertices $(2,1)$, $(3,5)$, $(6,2)$ in this order. Should it be drawn?
 **Il determinante.** I lati sono $(1,4)$ e $(4,1)$: $1\cdot 1-4\cdot 4=-15$.
@@ -163,21 +163,21 @@ print(c, hill(c, ⟦inversa¦inverse⟧(K)))
 ```
 
 # errori
-::: errore Elencare i vertici in disordine ¦ Listing the vertices out of order
+::: errore Ordine errato dei vertici ¦ Wrong order of the vertices
 La formula dei lacci segue il bordo. Scambiando due vertici consecutivi del campo si ottiene un percorso che si incrocia, e il numero che esce non è l'area di alcuna figura riconoscibile.
 @ The shoelace formula follows the edge. Swapping two consecutive vertices of the field gives a walk that crosses itself, and the number that comes out is not the area of any recognisable figure.
 :::
-::: errore Dimenticare la metà o il sesto ¦ Forgetting the half or the sixth
+::: errore Omissione del fattore numerico ¦ Omission of the numerical factor
 Il determinante misura parallelogrammi e parallelepipedi. Un triangolo è la metà del suo parallelogramma, un tetraedro un sesto del suo parallelepipedo.
 @ The determinant measures parallelograms and parallelepipeds. A triangle is half of its parallelogram, a tetrahedron one sixth of its parallelepiped.
 :::
-::: errore Credere sicuro il cifrario di Hill ¦ Believing the Hill cipher to be secure
+::: errore Sicurezza attribuita al cifrario di Hill ¦ Security attributed to the Hill cipher
 Chi conosce qualche coppia di testo in chiaro insieme alla sua versione cifrata ricava $K$ risolvendo un sistema lineare. La linearità, che rende comodo il calcolo, qui è il punto debole: i cifrari moderni inseriscono apposta passaggi che lineari non sono.
 @ Whoever knows a few pairs of plain text together with their encrypted version recovers $K$ by solving a linear system. Linearity, which makes the calculation convenient, is here the weak point: modern ciphers deliberately insert steps that are not linear.
 :::
 
 # esercizi
-::: esercizio Un triangolo ¦ A triangle [base]
+::: esercizio Area e orientamento di un triangolo ¦ Area and orientation of a triangle [base]
 Trova l'area del triangolo di vertici $(1,2)$, $(5,3)$, $(3,7)$ e il verso in cui è percorso.
 @ Find the area of the triangle with vertices $(1,2)$, $(5,3)$, $(3,7)$ and the sense in which it is walked.
 >>> soluzione
@@ -190,7 +190,7 @@ Trova l'area del triangolo di vertici $(1,2)$, $(5,3)$, $(3,7)$ e il verso in cu
 **Il risultato.** Area $9$, percorso antiorario.
 @ **The result.** Area $9$, anticlockwise walk.
 :::
-::: esercizio Tre punti in fila ¦ Three points in a row [base]
+::: esercizio Condizione di allineamento ¦ Collinearity condition [base]
 Per quale $k$ i punti $(1,1)$, $(4,3)$, $(10,k)$ sono allineati?
 @ For which $k$ are the points $(1,1)$, $(4,3)$, $(10,k)$ aligned?
 >>> soluzione
@@ -200,7 +200,7 @@ Per quale $k$ i punti $(1,1)$, $(4,3)$, $(10,k)$ sono allineati?
 **La condizione.** Si annulla quando $k-1=6$, cioè $k=7$. Infatti da un punto all'altro si sale di $2$ ogni $3$.
 @ **The condition.** It vanishes when $k-1=6$, that is $k=7$. Indeed from one point to the next we rise by $2$ every $3$.
 :::
-::: esercizio Il volume di un tetraedro ¦ The volume of a tetrahedron [medio]
+::: esercizio Volume di un tetraedro dal determinante ¦ Volume of a tetrahedron from the determinant [medio]
 Calcola il volume del tetraedro di vertici $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
 @ Calculate the volume of the tetrahedron with vertices $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,0,4)$.
 >>> soluzione
@@ -213,7 +213,7 @@ Calcola il volume del tetraedro di vertici $(0,0,0)$, $(2,1,0)$, $(0,3,1)$, $(1,
 **Il volume.** Un sesto: $\tfrac{25}{6}\approx 4{,}17$.
 @ **The volume.** One sixth: $\tfrac{25}{6}\approx 4.17$.
 :::
-::: esercizio Chiavi buone e chiavi cattive ¦ Good keys and bad keys [medio]
+::: esercizio Invertibilità della chiave modulo $26$ ¦ Invertibility of the key modulo $26$ [medio]
 Quali di queste matrici possono servire da chiave per il cifrario di Hill con $26$ lettere: $\begin{pmatrix}2&1\\3&4\end{pmatrix}$, $\begin{pmatrix}1&2\\3&1\end{pmatrix}$, $\begin{pmatrix}5&2\\1&3\end{pmatrix}$, $\begin{pmatrix}4&2\\3&5\end{pmatrix}$?
 @ Which of these matrices can serve as a key for the Hill cipher with $26$ letters: $\begin{pmatrix}2&1\\3&4\end{pmatrix}$, $\begin{pmatrix}1&2\\3&1\end{pmatrix}$, $\begin{pmatrix}5&2\\1&3\end{pmatrix}$, $\begin{pmatrix}4&2\\3&5\end{pmatrix}$?
 >>> soluzione
@@ -226,7 +226,7 @@ Quali di queste matrici possono servire da chiave per il cifrario di Hill con $2
 **La conclusione.** Le prime due vanno bene. Con le altre due testi diversi darebbero la stessa cifra, benché come matrici di numeri reali siano entrambe invertibili.
 @ **The conclusion.** The first two are fine. With the other two, different texts would give the same encryption, although as matrices of real numbers both are invertible.
 :::
-::: esercizio Ricavare la chiave ¦ Recovering the key [avanzato]
+::: esercizio Attacco con testo in chiaro noto ¦ Known-plaintext attack [avanzato]
 Un messaggio cifrato con Hill manda $(1,0)$ in $(7,2)$ e $(3,1)$ in $(0,11)$, modulo $26$. Trova la chiave e controlla che si possa decifrare.
 @ A message encrypted with Hill sends $(1,0)$ to $(7,2)$ and $(3,1)$ to $(0,11)$, modulo $26$. Find the key and check that it can be deciphered.
 >>> soluzione
@@ -244,7 +244,7 @@ Un messaggio cifrato con Hill manda $(1,0)$ in $(7,2)$ e $(3,1)$ in $(0,11)$, mo
 :::
 
 # domande
-::: domanda Un'area negativa ¦ A negative area
+::: domanda Significato di un'area negativa ¦ Meaning of a negative area
 La formula dei lacci applicata a un poligono semplice dà $-12$. Che cosa significa?
 @ The shoelace formula applied to a simple polygon gives $-12$. What does it mean?
 ( ) Uno dei vertici è stato letto male. | Il segno dipende dal verso in cui sono elencati i vertici, e un poligono letto bene può darlo negativo.
@@ -254,7 +254,7 @@ La formula dei lacci applicata a un poligono semplice dà $-12$. Che cosa signif
 ( ) L'origine è fuori dal poligono. | La posizione dell'origine è indifferente: i contributi esterni si cancellano comunque.
 @ The origin is outside the polygon. | The position of the origin is irrelevant: the outer contributions cancel anyway.
 :::
-::: domanda Una trasformazione dell'area ¦ A transformation of the area
+::: domanda Trasformazione delle aree ¦ Transformation of areas
 Una figura di area $6$ viene trasformata con una matrice di determinante $-\tfrac12$. Che cosa si ottiene?
 @ A figure of area $6$ is transformed with a matrix of determinant $-\tfrac12$. What do we get?
 ( ) Una figura di area $5{,}5$. | Il determinante moltiplica le aree, quindi la differenza non c'entra.
@@ -264,7 +264,7 @@ Una figura di area $6$ viene trasformata con una matrice di determinante $-\tfra
 (x) Una figura di area $3$, ribaltata. | L'area si moltiplica per $\left|-\tfrac12\right|$, e il segno meno indica lo specchio.
 @ A figure of area $3$, flipped. | The area is multiplied by $\left|-\tfrac12\right|$, and the minus sign indicates the mirror.
 :::
-::: domanda Due aritmetiche ¦ Two arithmetics
+::: domanda Invertibilità sui reali e modulo $26$ ¦ Invertibility over the reals and modulo $26$
 Una matrice intera ha determinante $2$. Quale affermazione è corretta?
 @ A whole matrix has determinant $2$. Which statement is correct?
 (x) Ha un'inversa con numeri reali e nessuna modulo $26$. | $2$ è diverso da zero, e però ha un divisore in comune con $26$.

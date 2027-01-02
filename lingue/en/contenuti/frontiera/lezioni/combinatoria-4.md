@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Testing everything is impossible
+::: problema Pairwise combinatorial testing
 A program has ten options, each on or off. Faults almost always arise from the encounter of **two** options. Testing all the configurations takes $1024$ trials. How many are enough to see every combination of every pair of options at least once?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The flush and the straight
+::: previsione Comparison of flush and straight
 In poker, with five cards from a deck of $52$, a **flush** (five cards of the same suit) beats a **straight** (five consecutive values). For what reason?
 ( ) It is a convention.
 (x) The flush is about twice as rare.
@@ -85,7 +85,7 @@ Two different columns have different triples, of the same size: each has a row t
 
 **Networks.** Among $n$ computers the possible direct links are $\binom n2$, and every subset of links is a different network: $2^{\binom n2}$. With $5$ nodes they are $1024$, with $10$ more than $35$ trillion. A version $4$ Internet address has $32$ bits; if the first $24$ are fixed, the nodes are distinguished by the last $8$: $2^8=256$ addresses, two of which are reserved.
 
-::: approfondimento A deck never seen before
+::: approfondimento Number of orderings of a deck
 The orderings of a deck of $52$ cards are $52!$, about $8\cdot10^{67}$. If since the origin of the universe ten billion people had shuffled one deck per second, they would have seen about $4\cdot10^{27}$ orderings, an entirely negligible part. A well-shuffled deck is therefore, almost certainly, in an order that has never existed. "Well shuffled" is the delicate expression. Persi Diaconis, a mathematician and magician, studied with David Bayer the usual shuffle, the one that divides the deck in two and interleaves it. After one shuffle the reachable orders are only $2^{52}-52$, a drop in the ocean. Their calculation showed that about seven shuffles are needed for the deck to become almost uniform, and that the passage from order to disorder happens abruptly. Here too the reasoning begins by counting: how many orders can be reached, and in how many ways each.
 :::
 
@@ -97,7 +97,7 @@ The orderings of a deck of $52$ cards are $52!$, about $8\cdot10^{67}$. If since
 
 ## Worked examples {#esempi}
 
-::: esempio How much a rule costs
+::: esempio Effect of a rule on passwords
 Passwords of $8$ characters from $26$ lower-case letters, $26$ upper-case letters and $10$ digits, with at least one character of each type.
 
 **All.** $62^8\approx2.18\cdot10^{14}$.
@@ -107,7 +107,7 @@ Passwords of $8$ characters from $26$ lower-case letters, $26$ upper-case letter
 **The balance.** For passwords chosen at random the rule removes about half a bit of security, $\log_2 0.73\approx-0.45$. It adds some when people, left free, would use only lower-case letters. One extra character is worth almost six bits.
 :::
 
-::: esempio A sample inspection
+::: esempio Quality control by sampling
 In a batch of $100$ pieces $5$ are defective. $10$ are checked at random. With what probability do they all pass?
 
 **The ratio.** $\binom{95}{10}/\binom{100}{10}$.
@@ -117,7 +117,7 @@ In a batch of $100$ pieces $5$ are defective. $10$ are checked at random. With w
 **The reading.** More than half of the time the sample is clean and the batch is not. To go below $10\%$ takes $37$ checks.
 :::
 
-::: esempio Six numbers out of ninety
+::: esempio Combinations of six numbers out of ninety
 A combination of six numbers between $1$ and $90$.
 
 **How many.** $\binom{90}6=622\,614\,630$.
@@ -161,21 +161,21 @@ The last line gathers the hands with five different values: nothing, straights, 
 
 ## Common mistakes {#errori}
 
-::: errore Using different criteria above and below
+::: errore Different criteria for favourable and possible cases
 Two aces in two cards: $\tfrac{4\cdot3}{\binom{52}2}$ puts lines above and groups below, and doubles the probability. The correct ratios are $\tfrac{4\cdot3}{52\cdot51}$ and $\tfrac{\binom42}{\binom{52}2}$, both $\tfrac1{221}$.
 :::
 
-::: errore Believing that an "overdue" number is more probable
+::: errore Memory attributed to the draws
 Every draw starts afresh. The possible combinations are the same as yesterday, and the urn has no memory.
 :::
 
-::: errore Taking "all the pairs" for "all the cases"
+::: errore Pair coverage mistaken for full coverage
 Six trials discover the faults due to one or two options. A fault that requires three together may escape, and to look for it longer tables are needed.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Hands with aces [base]
+::: esercizio Probability of aces in a hand [base]
 With five cards from a deck of $52$, with what probability is there at least one ace? And with what exactly two?
 >>> soluzione
 **At least one.** $1-\binom{48}5/\binom{52}5=1-\tfrac{1\,712\,304}{2\,598\,960}\approx0.341$.
@@ -183,7 +183,7 @@ With five cards from a deck of $52$, with what probability is there at least one
 **Exactly two.** $\binom42\binom{48}3/\binom{52}5=\tfrac{6\cdot17\,296}{2\,598\,960}\approx0.040$.
 :::
 
-::: esercizio Addresses [base]
+::: esercizio Addresses in a subnet [base]
 In a network with the first $20$ bits fixed out of $32$, how many addresses remain? Into how many subnets of $256$ addresses can it be divided?
 >>> soluzione
 **The addresses.** $2^{12}=4096$.
@@ -191,7 +191,7 @@ In a network with the first $20$ bits fixed out of $32$, how many addresses rema
 **The subnets.** A subnet uses $8$ bits; $4$ remain to distinguish them: $2^4=16$, and indeed $16\cdot256=4096$.
 :::
 
-::: esercizio Three of a kind dealt [medio]
+::: esercizio Counting a three of a kind [medio]
 Justify the count of three of a kind, $13\binom43\binom{12}2\cdot4^2$. Why is writing $13\binom43\cdot48\cdot44$ wrong, and by how much?
 >>> soluzione
 **The construction.** The value of the three, $13$; its suits, $\binom43$; two other different values, $\binom{12}2$; a suit for each, $4^2$.
@@ -201,7 +201,7 @@ Justify the count of three of a kind, $13\binom43\binom{12}2\cdot4^2$. Why is wr
 **Why $44$ rather than $47$.** The second loose card must also avoid the value of the first, otherwise we have a full house.
 :::
 
-::: esercizio How many networks linked to a hub [medio]
+::: esercizio Number of networks connected to a centre [medio]
 Among $6$ computers, how many sets of links are there in all? In how many is a fixed computer linked to all the others? In how many is it isolated?
 >>> soluzione
 **In all.** $\binom62=15$ possible links, $2^{15}=32\,768$ networks.
@@ -211,7 +211,7 @@ Among $6$ computers, how many sets of links are there in all? In how many is a f
 **Isolated.** Here too five are fixed, all absent: $1024$. Every network of the first type has its twin in the second.
 :::
 
-::: esercizio Four trials [avanzato]
+::: esercizio Construction of a pairwise test [avanzato]
 Build $4$ trials that cover all the encounters of pairs among $3$ options. Then prove that fewer than $4$ is impossible, and that with $4$ the options are at most $3$.
 >>> soluzione
 **The construction.** Rows $000$, $011$, $101$, $110$: the third digit is the $\oplus$ of the first two. In every pair of columns the four encounters appear once.
@@ -225,21 +225,21 @@ Build $4$ trials that cover all the encounters of pairs among $3$ options. Then 
 
 ## Did you get it? {#domande}
 
-::: domanda Equally possible outcomes
+::: domanda Equiprobability of the outcomes
 With two dice the possible sums are eleven, from $2$ to $12$. Why is the probability of $7$ different from $\tfrac1{11}$?
 (x) The sums have a different number of pairs that produce them. | $7$ has six out of $36$.
 ( ) Dice are imperfect. | The argument holds for perfect dice.
 ( ) $7$ is in the middle, and central values always come out more. | It is true here, and the reason lies in the count of the pairs.
 :::
 
-::: domanda One more rule
+::: domanda Password constraint and security
 A site forbids passwords that contain repeated letters. For passwords chosen at random, the possibilities:
 ( ) Increase, because the rule makes them more varied. | The variety of a single password is another matter from their number.
 ( ) Stay the same. | Some were accepted and are now excluded.
 (x) Decrease. | Every prohibition removes elements from the set.
 :::
 
-::: domanda How many trials
+::: domanda Pairs covered by eight tests
 With eight trials the construction of the lesson covers the pairs among at most:
 ( ) $28$ options | It is $\binom82$, the number of pairs among eight rows.
 (x) $35$ options | $\binom74$: four $1$s chosen among the seven rows after the first.

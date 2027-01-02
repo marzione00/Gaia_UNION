@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quattro gelati in apparenza uguali
+::: problema Ordine e ripetizione in una scelta
 Una gelateria ha $10$ gusti. Si vuole un gelato con $3$ palline. Quanti gelati diversi esistono?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Più grande, più scelte?
+::: previsione Massimo del coefficiente binomiale
 Fra $20$ persone si sceglie un gruppo. Di quale grandezza ci sono più gruppi possibili?
 ( ) $19$, perché è il più numeroso.
 (x) $10$
@@ -84,7 +84,7 @@ Quando i gruppi da formare sono più di due si usa il **coefficiente multinomial
 
 Per calcolare $\binom nk$ a mano conviene scrivere $k$ fattori sopra e $k$ sotto, partendo da $n$ e da $k$, e semplificare prima di moltiplicare: $\binom{12}4=\tfrac{12\cdot11\cdot10\cdot9}{4\cdot3\cdot2\cdot1}=495$. Se $k$ è più di metà di $n$ si usa la simmetria.
 
-::: approfondimento Un triangolo con molti nomi
+::: approfondimento Storia del triangolo aritmetico
 In Italia il triangolo porta il nome di Niccolò Fontana, detto Tartaglia, che lo pubblicò nel Cinquecento. In Francia e nei paesi di lingua inglese è di Blaise Pascal, che nel Seicento ne fece un trattato e lo usò per i problemi di gioco. In Iran è di Omar Khayyam, matematico e poeta dell'undicesimo secolo; in Cina di Yang Hui, che nel Duecento lo attribuiva a un autore ancora precedente, Jia Xian. In India la regola per costruirlo compare in commenti medievali a un antico testo sulla metrica dei versi. Lo stesso oggetto è stato trovato più volte perché più domande vi conducono: estrarre radici, contare i ritmi di una poesia, sviluppare una potenza, dividere la posta di una partita interrotta. È un buon indizio dell'importanza di un'idea matematica.
 :::
 
@@ -98,7 +98,7 @@ In Italia il triangolo porta il nome di Niccolò Fontana, detto Tartaglia, che l
 
 ## Esempi svolti {#esempi}
 
-::: esempio I quattro gelati
+::: esempio Quattro conteggi per tre palline
 $n=10$ gusti, $k=3$ palline.
 
 **Cono, gusti anche ripetuti.** $10^3=1000$.
@@ -110,7 +110,7 @@ $n=10$ gusti, $k=3$ palline.
 **Coppetta, gusti anche ripetuti.** $\binom{12}3=220$. Il controllo: tre gusti diversi $120$, uno doppio e uno singolo $10\cdot9=90$, tre uguali $10$. La somma fa $220$.
 :::
 
-::: esempio Una commissione
+::: esempio Composizione di una commissione
 Da $8$ docenti e $12$ studenti si forma una commissione con $2$ docenti e $3$ studenti, uno dei quali fa da portavoce.
 
 **I docenti.** Senza ordine: $\binom82=28$.
@@ -120,7 +120,7 @@ Da $8$ docenti e $12$ studenti si forma una commissione con $2$ docenti e $3$ st
 **Il totale.** $28\cdot660=18\,480$. Due strade con lo stesso risultato sono il miglior controllo.
 :::
 
-::: esempio Soluzioni di un'equazione
+::: esempio Soluzioni intere di un'equazione
 Quante terne di numeri naturali soddisfano $x+y+z=10$? E se ciascuno deve essere almeno $1$?
 
 **Palline e sbarre.** Dieci unità, due sbarre: $\binom{12}2=66$.
@@ -166,21 +166,21 @@ Le funzioni di `itertools` hanno un nome per ciascuna casella, e `math.comb` cal
 
 ## Gli errori tipici {#errori}
 
-::: errore Applicare la formula prima delle due domande
+::: errore Formula scelta senza analizzare il problema
 «Tre premi a $20$ concorrenti» può voler dire tre premi uguali, tre premi diversi, premi cumulabili. Le risposte vanno da $1140$ a $8000$. Prima si scrive un esempio di esito, poi si scambiano due elementi e si guarda se è cambiato.
 :::
 
-::: errore Dividere $n^k$ per $k!$
+::: errore Fattoriale usato con ripetizioni
 Per la coppetta con ripetizioni verrebbe $\tfrac{1000}6$. Le classi sono diseguali: tre gusti diversi si riordinano in $6$ modi, tre uguali in uno. Servono palline e sbarre.
 :::
 
-::: errore Dimenticare i termini misti in una potenza
+::: errore Termini misti omessi in una potenza
 $(a+b)^2=a^2+b^2$ perde $2ab$. Con $a=b=1$ si vede subito: $4$ da una parte, $2$ dall'altra.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Riconoscere la casella [base]
+::: esercizio Classificazione dei problemi di scelta [base]
 Per ognuno di' se l'ordine conta e se si può ripetere, poi calcola: il podio di una gara fra $12$; un ambo fra $90$ numeri; una combinazione di $4$ cifre per una valigia; $5$ paste da un vassoio di $4$ tipi.
 >>> soluzione
 **Podio.** Ordine sì, ripetizione no: $12\cdot11\cdot10=1320$.
@@ -192,7 +192,7 @@ Per ognuno di' se l'ordine conta e se si può ripetere, poi calcola: il podio di
 **Paste.** Ordine no, ripetizione sì: $\binom{4+5-1}5=56$.
 :::
 
-::: esercizio Sviluppare una potenza [base]
+::: esercizio Coefficienti di una potenza di binomio [base]
 Scrivi $(x+2)^4$ e trova il coefficiente di $x^3$ in $(1+2x)^7$.
 >>> soluzione
 **La prima.** Riga $1,4,6,4,1$: $x^4+8x^3+24x^2+32x+16$.
@@ -200,7 +200,7 @@ Scrivi $(x+2)^4$ e trova il coefficiente di $x^3$ in $(1+2x)^7$.
 **La seconda.** $\binom73\cdot2^3=35\cdot8=280$.
 :::
 
-::: esercizio Percorsi con una tappa [medio]
+::: esercizio Percorsi con una tappa obbligata [medio]
 Si va da $(0,0)$ a $(7,5)$ con passi di uno verso destra o verso l'alto. Quanti percorsi? Quanti passano per $(4,2)$? Quanti lo evitano?
 >>> soluzione
 **Tutti.** $\binom{12}5=792$.
@@ -210,7 +210,7 @@ Si va da $(0,0)$ a $(7,5)$ con passi di uno verso destra o verso l'alto. Quanti 
 **Evitandola.** $792-300=492$.
 :::
 
-::: esercizio Libri sugli scaffali [medio]
+::: esercizio Ripartizione di libri su tre scaffali [medio]
 $9$ libri diversi vanno su tre scaffali, $4$ sul primo, $3$ sul secondo, $2$ sul terzo. Quanti modi, se conta soltanto quale libro sta su quale scaffale? E se conta anche l'ordine sullo scaffale?
 >>> soluzione
 **Soltanto lo scaffale.** $\dfrac{9!}{4!\,3!\,2!}=\dfrac{362\,880}{288}=1260$.
@@ -218,7 +218,7 @@ $9$ libri diversi vanno su tre scaffali, $4$ sul primo, $3$ sul secondo, $2$ sul
 **Anche l'ordine.** Si torna a $9!=362\,880$: basta mettere i libri in fila e tagliare dopo il quarto e il settimo.
 :::
 
-::: esercizio Lontani fra loro [avanzato]
+::: esercizio Scelte senza elementi adiacenti [avanzato]
 In quanti modi si scelgono $k$ sedie da una fila di $n$ in modo che due scelte non siano mai vicine? Applica il risultato a $n=10$, $k=3$, e somma su tutti i $k$ per $n=5$.
 >>> soluzione
 **Si parte dalle vuote.** Le sedie vuote sono $n-k$, in fila. Lasciano $n-k+1$ spazi, estremi compresi.
@@ -232,21 +232,21 @@ In quanti modi si scelgono $k$ sedie da una fila di $n$ in modo che due scelte n
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa conta il coefficiente
+::: domanda Significato di $\binom{15}4$
 $\binom{15}4$ è il numero di:
 ( ) Classifiche dei primi quattro fra $15$. | In una classifica l'ordine conta: $15\cdot14\cdot13\cdot12$.
 (x) Gruppi di quattro persone fra $15$. | Nessun ruolo e nessuna ripetizione.
 ( ) Codici di $4$ lettere con un alfabeto di $15$. | Le lettere possono ripetersi: $15^4$.
 :::
 
-::: domanda Simmetria
+::: domanda Simmetria dei coefficienti binomiali
 Perché $\binom{100}{98}=\binom{100}2$?
 (x) Scegliere $98$ elementi equivale a scegliere i $2$ esclusi. | Fra le due scelte c'è una corrispondenza biunivoca.
 ( ) È una coincidenza dei numeri grandi. | Vale per ogni $n$ e $k$.
 ( ) Perché $98!$ è quasi uguale a $100!$. | $100!$ è $9900$ volte più grande.
 :::
 
-::: domanda Palline e sbarre
+::: domanda Distribuzione di oggetti identici
 Sei caramelle uguali si distribuiscono fra tre bambini, qualcuno può restare senza. I modi sono:
 ( ) $3^6=729$ | Andrebbe bene con sei caramelle tutte diverse.
 ( ) $\binom63=20$ | Sceglie tre caramelle fra sei: è un'altra domanda.

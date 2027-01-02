@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three questions, a single answer
+::: problema Common applications of the decomposition
 A black and white photograph of one thousand rows by eight hundred columns contains eight hundred thousand numbers: how many are really needed? A film service knows few ratings for each user: how does it guess the missing ones? A program solves a linear system and returns a number with sixteen digits: how many are true?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One hundredth of a difference
+::: previsione Sensitivity of an ill-conditioned system
 The system $3x+2.5y=5.5$, $2.5x+2y=4.5$ has solution $(1,1)$. The first constant term is measured again and turns out to be $5.51$. How much does the solution change?
 ( ) By about one hundredth.
 ( ) By about two thousandths, the same relative variation as the data.
@@ -85,7 +85,7 @@ A rule of thumb: solving a system with $\kappa\approx 10^p$ we lose about $p$ de
 
 When inversion is dangerous we give up part of the result. **Truncating** means ignoring the layers with $\sigma_i$ below a threshold. **Regularising** means replacing $\tfrac1{\sigma_i}$ with $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$: for large $\sigma_i$ almost nothing changes, for small $\sigma_i$ the factor fades out gently.
 
-::: approfondimento Bringing a photograph back into focus
+::: approfondimento Deblurring of an image
 A blurred photo is the sharp image multiplied by a matrix, which replaces every point with an average of its neighbours. Knowing the movement the matrix is known, and its inverse would seem to be enough. The result of that inverse is a sea of shapeless dots. Blurring erases fine details almost entirely, that is it has tiny singular values in those directions, and the way back enlarges them together with the noise of the sensor. With regularisation we obtain an image sharper than the photo and less sharp than the original. The Hubble telescope, launched with a defective mirror in 1990, was used for three years with techniques of this family, while waiting for the repair.
 :::
 
@@ -99,7 +99,7 @@ A blurred photo is the sharp image multiplied by a matrix, which replaces every 
 
 ## Worked examples {#esempi}
 
-::: esempio A lighter photograph
+::: esempio Compression of an image
 For a photo of $1000\times 800$ pixels we store $50$ layers. How much do we save?
 
 **The calculation.** $50\cdot(1000+800+1)=90\,050$ numbers instead of $800\,000$: about $11\%$.
@@ -109,7 +109,7 @@ For a photo of $1000\times 800$ pixels we store $50$ layers. How much do we save
 **When it works.** Large uniform areas and horizontal or vertical lines require few layers. A sharp diagonal requires very many, because every row differs from the others. The common image formats use other bases, designed for the eye and more economical.
 :::
 
-::: esempio Guessing a rating
+::: esempio Prediction of a rating
 Two tendencies, adventure and romance. Three films contain them as follows: $(1;\,0)$, $(0.8;\,0.2)$, $(0;\,1)$. A user gave $2$ to the first film and $4$ to the third. What rating would she give to the second?
 
 **The tastes.** The first and third films are “pure”, so her taste vector is $(2,4)$.
@@ -119,7 +119,7 @@ Two tendencies, adventure and romance. Three films contain them as follows: $(1;
 **The reality.** Nobody knows the tendencies in advance, and the table has more empty cells than full ones. We look for $F$ and $G$ that reproduce the known ratings well, and in that case the decomposition must be replaced by a procedure that ignores the gaps. The idea of low rank remains the engine of it all. A risk remains too: a system that proposes only what resembles the past gradually narrows the view.
 :::
 
-::: esempio Giving up a direction
+::: esempio Truncation of an unstable direction
 For the system of the experiment, with the value $5.51$, compare the exact solution and the one with a single layer.
 
 **The exact one.** $(0.92;\;1.10)$, very sensitive to the data.
@@ -196,21 +196,21 @@ The first layer catches only the two prevailing directions, the third already sh
 
 ## Common mistakes {#errori}
 
-::: errore Judging from the determinant
+::: errore Conditioning judged from the determinant
 $0.1\,I$ in dimension $20$ has determinant $10^{-20}$ and condition number $1$: it can be inverted without any risk. The matrix of the experiment has determinant $-0.25$ and condition number $102$.
 :::
 
-::: errore Trusting the check by substitution
+::: errore Check by substitution
 With an ill-conditioned matrix a very wrong solution can satisfy the equations almost perfectly. In the example two solutions that differ by about two tenths give constant terms equal to within about one hundredth.
 :::
 
-::: errore Blaming the program
+::: errore Conditioning attributed to the algorithm
 The conditioning belongs to the problem. A perfect algorithm, with imprecise data, would give the same uncertainty. To improve we need other measurements, chosen so that the rows of the matrix point in clearly different directions.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The conditioning of a diagonal matrix [base]
+::: esercizio Condition number of simple matrices [base]
 Calculate $\kappa$ for $\begin{pmatrix}100&0\\0&0.5\end{pmatrix}$ and for a rotation.
 >>> soluzione
 **The diagonal one.** $\tfrac{100}{0.5}=200$.
@@ -218,7 +218,7 @@ Calculate $\kappa$ for $\begin{pmatrix}100&0\\0&0.5\end{pmatrix}$ and for a rota
 **The rotation.** All the singular values are $1$, so $\kappa=1$. Rotations preserve errors without enlarging them, which is why reliable algorithms use them gladly.
 :::
 
-::: esercizio How many numbers to store [base]
+::: esercizio Advantageous number of layers [base]
 An image is $600\times 400$. How many layers can be stored using at most one fifth of the original numbers?
 >>> soluzione
 **The limit.** $\tfrac{240\,000}5=48\,000$ numbers.
@@ -226,7 +226,7 @@ An image is $600\times 400$. How many layers can be stored using at most one fif
 **The layers.** Each requires $1001$: $\tfrac{48\,000}{1001}\approx 47.95$, so $47$.
 :::
 
-::: esercizio Lost digits [medio]
+::: esercizio Loss of significant digits [medio]
 The data of a system have six reliable digits and $\kappa\approx 3\cdot10^4$. How many digits of the solution are credible? And if we go through the normal equations in a calculation with six digits?
 >>> soluzione
 **The loss.** $\log_{10}(3\cdot10^4)\approx 4.5$: one or two digits remain.
@@ -234,7 +234,7 @@ The data of a system have six reliable digits and $\kappa\approx 3\cdot10^4$. Ho
 **With the normal equations.** $\kappa^2\approx 9\cdot10^8$: nine digits are lost out of six, that is the result is worthless.
 :::
 
-::: esercizio Regularising [medio]
+::: esercizio Tikhonov regularisation [medio]
 With $\sigma_1=10$, $\sigma_2=0.01$ and $\alpha=0.01$ compare $\tfrac1{\sigma_i}$ and $\tfrac{\sigma_i}{\sigma_i^2+\alpha}$.
 >>> soluzione
 **The first.** $0.1$ against $\tfrac{10}{100.01}\approx 0.09999$: no practical difference.
@@ -244,7 +244,7 @@ With $\sigma_1=10$, $\sigma_2=0.01$ and $\alpha=0.01$ compare $\tfrac1{\sigma_i}
 **The transition.** The changeover happens around $\sigma=\sqrt\alpha=0.1$, which thus acts as a soft threshold.
 :::
 
-::: esercizio Well chosen measurements [avanzato]
+::: esercizio Optimal choice of two measurements [avanzato]
 We can measure two combinations $\cos\theta_i\,x+\sin\theta_i\,y$ with $\theta_1=0$ and $\theta_2=\theta$ to be chosen. For which $\theta$ is the conditioning best, and what is it in general?
 >>> soluzione
 **The matrix.** $A=\begin{pmatrix}1&0\\\cos\theta&\sin\theta\end{pmatrix}$, $AA^{\mathsf T}=\begin{pmatrix}1&\cos\theta\\\cos\theta&1\end{pmatrix}$.
@@ -258,21 +258,21 @@ We can measure two combinations $\cos\theta_i\,x+\sin\theta_i\,y$ with $\theta_1
 
 ## Did you get it? {#domande}
 
-::: domanda A list of values
+::: domanda Decay of the singular values and compression
 The singular values of a $100\times 100$ matrix are $1,\,\tfrac12,\,\tfrac14,\,\tfrac18,\dots$, each half of the previous one. What can we say?
 ( ) It is easy to compress and to invert. | Inversion requires dividing by $2^{-99}$: with sixteen digits it is hopeless.
 (x) It is easy to compress and terrible to invert. | Few layers are enough, and $\kappa=2^{99}$.
 ( ) It is hard to compress and easy to invert. | That would be the case with all similar values.
 :::
 
-::: domanda Multiplying by a thousand
+::: domanda Scale invariance of the conditioning
 All the equations of a system are multiplied by $1000$. What happens to $\kappa$?
 (x) It stays the same. | All the singular values grow by the same factor, and the ratio is preserved.
 ( ) It grows a thousand times. | $\sigma_1$ grows, and so does $\sigma_n$.
 ( ) It decreases, because the numbers are larger. | The size of the numbers is irrelevant: what counts is their ratio.
 :::
 
-::: domanda Who named the factors
+::: domanda Interpretation of latent factors
 In a recommendation system the third latent factor has high values for very different films. What do we conclude?
 ( ) That the calculation is wrong. | The factor reduces the error on the ratings, and can do so without having a name.
 (x) That a factor can mix several tendencies. | The method looks for orthogonal directions useful for rebuilding the data; the interpretation is our addition.

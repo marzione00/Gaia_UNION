@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Colpi di tamburo a caso
+::: problema Periodo con origine sconosciuta
 Un tamburo batte sempre con lo stesso intervallo: per esempio ai secondi $3,10,17,24,\dots$ Puoi ascoltare un solo colpo, scelto a caso, e poi la registrazione viene cancellata. Ne arriva un'altra con lo stesso passo e un inizio diverso, e anche lì senti un colpo solo. Dopo quante registrazioni conosci il passo?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio il registro ha $5$ qubit, cioè $32$ posti. In alto ci sono le probabilità di leggere ogni posto prima della trasformata, in basso dopo. I cursori cambiano il passo del ritmo e la sua prima battuta.
 
-::: previsione Spostare la prima battuta
+::: previsione Invarianza delle letture per traslazione
 Il passo è $4$. Sposti la prima battuta da $1$ a $2$. Che cosa accade ai picchi in basso?
 ( ) Si spostano di uno anche loro.
 ( ) Si spostano di $8$.
@@ -83,7 +83,7 @@ Se $r$ divide $N$, uno stato con ampiezze uguali nei posti $x_0,x_0+r,x_0+2r,\do
 
 **Se $r$ non divide $N$.** I picchi cadono vicino ai multipli di $\tfrac Nr$, che ora sono frazionari, e si allargano sulle colonne accanto. Con un registro abbastanza lungo restano stretti, e dalla lettura si risale al passo con una frazione. È ciò che accade nell'algoritmo di Shor.
 
-::: approfondimento Perché le fasi girano
+::: approfondimento Autostati della traslazione
 Gli stati $\mathrm{QFT}\ket x$ hanno una proprietà che li distingue da tutti gli altri: spostando il registro di un posto, $\ket y\to\ket{y+1}$ con l'ultimo che torna al primo, ciascuno di essi resta uguale a sé stesso a meno di una fase, $e^{-2\pi ix/N}$. Sono gli stati fermi dello spostamento. Un ritmo è uno stato che resta identico spostandolo di $r$ posti: scritto con questi stati contiene soltanto quelli per cui $r$ spostamenti fanno un numero intero di giri. Quelli sono i picchi.
 :::
 
@@ -99,7 +99,7 @@ Le lancette avanzano di $\varphi=\tfrac ym$, e $m\varphi=y$ è intero: la somma 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sedici posti, passo quattro
+::: esempio Periodo quattro in sedici posti
 Il registro ha $N=16$ posti e lo stato è $\tfrac12\bigl(\ket3+\ket7+\ket{11}+\ket{15}\bigr)$. Che cosa si legge dopo la trasformata?
 
 **I picchi.** $\tfrac Nr=4$: le letture possibili sono $0$, $4$, $8$, $12$, ognuna con probabilità $\tfrac14$.
@@ -109,7 +109,7 @@ Il registro ha $N=16$ posti e lo stato è $\tfrac12\bigl(\ket3+\ket7+\ket{11}+\k
 **La lettura.** Uscendo $12$ e poi $8$, il massimo comun divisore fra $12$, $8$ e $16$ è $4$, e il passo è $\tfrac{16}4=4$.
 :::
 
-::: esempio Una lettura sfortunata
+::: esempio Periodo ridotto da un divisore comune
 Il passo è $r=8$ in un registro di $N=64$ posti. Le letture sono multipli di $8$. Quali, da sole, rivelano $r$?
 
 **Il conto.** Dalla lettura $8k$ si calcola $\tfrac{8k}{64}=\tfrac k8$ e si riduce la frazione. Il denominatore è $8$ se $k$ è dispari.
@@ -119,7 +119,7 @@ Il passo è $r=8$ in un registro di $N=64$ posti. Le letture sono multipli di $8
 **Il rimedio.** Due letture. Il minimo comune multiplo dei due denominatori è $8$ se almeno un $k$ è dispari: tre volte su quattro.
 :::
 
-::: esempio Quanto lavoro
+::: esempio Costo della trasformata classica
 Un registro di $30$ qubit ha un miliardo di ampiezze. Quante operazioni fa un calcolatore ordinario per trasformarle? Quante porte servono alla macchina quantistica?
 
 **L'ordinario.** Con l'algoritmo veloce circa $N\log_2N=2^{30}\cdot30\approx3{,}2\cdot10^{10}$ operazioni.
@@ -170,21 +170,21 @@ Con inizio $0$ e con inizio $5$ le letture sono identiche. Con passo $6$ i picch
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere di ottenere la trasformata di un elenco
+::: errore Accesso atteso a tutte le ampiezze
 Lo stato trasformato contiene tutte le ampiezze, e se ne legge una configurazione sola. Per ricostruire lo spettro di un suono servirebbero milioni di preparazioni, e prima ancora un modo per caricare il suono nelle ampiezze.
 :::
 
-::: errore Confondere la lettura con il passo
+::: errore Lettura confusa con il periodo
 La lettura è un multiplo di $\tfrac Nr$. Con $N=64$ e lettura $24$ il passo si ricava riducendo $\tfrac{24}{64}=\tfrac38$: è $8$, o un suo multiplo.
 :::
 
-::: errore Trasformare uno stato già letto
+::: errore Trasformata dopo la misura
 Se si misura prima, resta $\ket x$ e basta. La sua trasformata ha tutte le probabilità uguali a $\tfrac1N$, e il ritmo è perduto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dove cadono i picchi [base]
+::: esercizio Posizione dei massimi [base]
 $N=128$, passo $r=16$, inizio $9$. Quali letture sono possibili, e con quale probabilità?
 >>> soluzione
 **La distanza.** $\tfrac{128}{16}=8$: letture $0,8,16,\dots,120$.
@@ -192,7 +192,7 @@ $N=128$, passo $r=16$, inizio $9$. Quali letture sono possibili, e con quale pro
 **Le probabilità.** Sono $16$ letture con probabilità $\tfrac1{16}$. L'inizio $9$ non compare.
 :::
 
-::: esercizio Tre letture [base]
+::: esercizio Periodo da tre letture [base]
 Con $N=256$ escono $96$, $160$ e $32$. Qual è il passo più probabile?
 >>> soluzione
 **Il divisore comune.** $\operatorname{MCD}(96,160,32,256)=32$.
@@ -200,7 +200,7 @@ Con $N=256$ escono $96$, $160$ e $32$. Qual è il passo più probabile?
 **Il passo.** $\tfrac{256}{32}=8$. Potrebbe essere anche un multiplo di $8$, se le letture fossero state tutte sfortunate; un'altra lettura lo chiarisce.
 :::
 
-::: esercizio Quante letture sono buone [medio]
+::: esercizio Frazione di letture utili [medio]
 Una lettura $k\tfrac Nr$ rivela $r$ da sola se $k$ e $r$ non hanno fattori comuni. Quanto vale la probabilità per $r=7$, $r=12$ e $r=16$?
 >>> soluzione
 **Sette.** Vanno bene $1,\dots,6$: $\tfrac67\approx86\%$.
@@ -210,7 +210,7 @@ Una lettura $k\tfrac Nr$ rivela $r$ da sola se $k$ e $r$ non hanno fattori comun
 **Sedici.** I dispari: $\tfrac8{16}=50\%$. Conta quanti fattori primi diversi ha $r$, e quanto sono piccoli.
 :::
 
-::: esercizio Un ritmo con due battute [medio]
+::: esercizio Sovrapposizione di due posizioni [medio]
 Lo stato è $\tfrac1{\sqrt2}\bigl(\ket0+\ket d\bigr)$ in un registro di $N$ posti. Calcola la probabilità della lettura $y$. Che cosa si legge per $d=\tfrac N2$?
 >>> soluzione
 **L'ampiezza.** $\tfrac1{\sqrt{2N}}\bigl(1+e^{2\pi i\,dy/N}\bigr)$.
@@ -220,7 +220,7 @@ Lo stato è $\tfrac1{\sqrt2}\bigl(\ket0+\ket d\bigr)$ in un registro di $N$ post
 **Con $d=\tfrac N2$.** $\cos^2\tfrac{\pi y}2$ vale $1$ per $y$ pari e $0$ per $y$ dispari: escono soltanto i pari.
 :::
 
-::: esercizio Lo spostamento e le fasi [avanzato]
+::: esercizio Traslazione e fasi [avanzato]
 Dimostra che spostare uno stato qualunque di $s$ posti, $\ket x\to\ket{x+s}$ con ritorno da capo, moltiplica l'ampiezza trasformata di $\ket y$ per $e^{2\pi i\,sy/N}$. Che cosa ne segue per le probabilità?
 >>> soluzione
 **Il conto.** Se le ampiezze sono $a_x$, quelle spostate valgono $a_{x-s}$. L'ampiezza trasformata è $\tfrac1{\sqrt N}\sum_xa_{x-s}e^{2\pi i\,xy/N}$.
@@ -232,21 +232,21 @@ Dimostra che spostare uno stato qualunque di $s$ posti, $\ket x\to\ket{x+s}$ con
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa sparisce
+::: domanda Informazione perduta sull'origine
 Quale informazione sul ritmo va perduta leggendo dopo la trasformata?
 ( ) Il passo. | Il passo decide dove stanno i picchi.
 (x) La posizione della prima battuta. | Finisce nelle fasi, che le probabilità ignorano.
 ( ) Nessuna: la trasformata si può invertire. | Si può invertire finché nessuno misura.
 :::
 
-::: domanda Un ritmo più fitto
+::: domanda Distanza fra i massimi e periodo
 Il passo del ritmo si dimezza. Che cosa accade ai picchi?
 ( ) Restano gli stessi, più alti. | Cambia anche il posto in cui stanno.
 ( ) Raddoppiano, a distanza dimezzata. | È quello che accade alle battute.
 (x) Diventano la metà, a distanza doppia. | La distanza è $\tfrac Nr$, e le letture possibili sono $r$.
 :::
 
-::: domanda Il confronto con il calcolatore
+::: domanda Natura del vantaggio quantistico
 In che senso la trasformata quantistica è più veloce di quella ordinaria?
 (x) Trasforma le ampiezze di uno stato con pochissime porte, e ne offre una lettura a caso. | Serve quando una lettura basta, come per trovare un passo.
 ( ) In nessuno, perché servono comunque $N$ porte. | Ne bastano circa $\tfrac{n^2}2$.

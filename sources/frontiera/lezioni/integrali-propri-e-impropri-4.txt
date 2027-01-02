@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il prezzo dell'infinito ¦ The price of infinity
+::: problema Lavoro su una distanza infinita ¦ Work over an infinite distance
 Un razzo deve allontanarsi dalla Terra senza più tornare. La gravità lo tira sempre, a qualunque distanza, e la strada è infinita: il lavoro da fare è una somma di infiniti contributi positivi. Eppure alla partenza basta una velocità di $11{,}2$ chilometri al secondo. Come può una spesa che continua per sempre avere un totale finito?
 @ A rocket must move away from the Earth and never return. Gravity always pulls it, at any distance, and the road is infinite: the work to be done is a sum of infinitely many positive contributions. And yet at departure a speed of $11.2$ kilometres per second is enough. How can an expense that goes on for ever have a finite total?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ Paint has a minimum thickness, that of a molecule. Mathematical area can be as thin as we like.
 
 # esperimento
-::: previsione Un milione di passi ¦ A million steps
+::: previsione Divergenza logaritmica ¦ Logarithmic divergence
 L'area sotto $\tfrac1x$ da $1$ a $1\,000\,000$ vale circa:
 @ The area under $\tfrac1x$ from $1$ to $1\,000\,000$ is about:
 ( ) $1$
@@ -87,7 +87,7 @@ Un integrale con più difficoltà si divide in pezzi con una difficoltà ciascun
 @ An integral with several difficulties is divided into pieces with one difficulty each, and every piece must converge. $\int_0^\infty\tfrac{dx}{\sqrt x\,(1+x)}$ is bad at both ends: near zero it resembles $x^{-1/2}$ and converges, far away it resembles $x^{-3/2}$ and converges. With the substitution $x=t^2$ we also find the value, $\pi$.
 Lo stesso confronto lega integrali e serie. Se $f$ è positiva e decrescente, $\sum f(n)$ e $\int_1^\infty f(x)\,dx$ convergono insieme o divergono insieme: le strisce larghe uno a destra stanno sotto la curva, quelle a sinistra sopra. Per questo $\sum\tfrac1n$ diverge come il logaritmo e $\sum\tfrac1{n^2}$ converge.
 @ The same comparison links integrals and series. If $f$ is positive and decreasing, $\sum f(n)$ and $\int_1^\infty f(x)\,dx$ converge together or diverge together: the strips of width one on the right lie below the curve, those on the left above. This is why $\sum\tfrac1n$ diverges like the logarithm and $\sum\tfrac1{n^2}$ converges.
-::: approfondimento La tromba di Torricelli ¦ Torricelli's trumpet
+::: approfondimento Solido di Torricelli ¦ Torricelli's solid
 Facendo ruotare $y=\tfrac1x$, per $x\ge1$, attorno all'asse si ottiene una tromba lunga all'infinito. Il suo volume è $\int_1^\infty\tfrac\pi{x^2}dx=\pi$; la sua superficie supera $2\pi\int_1^\infty\tfrac{dx}x$, che è infinita. Si può riempire di vernice e manca la vernice per dipingerla. Evangelista Torricelli scoprì il risultato nel 1641, e i filosofi ne furono turbati: Hobbes scrisse che per capirlo occorreva essere pazzi, più che logici o geometri. Il paradosso si scioglie guardando le unità: il volume si misura in metri cubi, la superficie in metri quadrati, e per dipingere si usa uno strato di spessore costante, che dopo un certo punto è più largo della tromba stessa.
 @ Rotating $y=\tfrac1x$, for $x\ge1$, around the axis gives an infinitely long trumpet. Its volume is $\int_1^\infty\tfrac\pi{x^2}dx=\pi$; its surface exceeds $2\pi\int_1^\infty\tfrac{dx}x$, which is infinite. It can be filled with paint and there is too little paint to cover it. Evangelista Torricelli discovered the result in 1641, and philosophers were troubled by it: Hobbes wrote that to understand it one had to be mad, rather than a logician or a geometer. The paradox dissolves by looking at the units: volume is measured in cubic metres, surface in square metres, and painting uses a layer of constant thickness, which beyond a certain point is wider than the trumpet itself.
 :::
@@ -101,7 +101,7 @@ Facendo ruotare $y=\tfrac1x$, per $x\ge1$, attorno all'asse si ottiene una tromb
 @ **The tail of the bell curve.** For $x\ge L$ we have $1\le\tfrac xL$, hence $\int_L^\infty e^{-x^2}dx\le\tfrac1L\int_L^\infty x\,e^{-x^2}dx=\tfrac{e^{-L^2}}{2L}$. For $L=5$ the ceiling is $1.4\cdot10^{-12}$: stopping there is enough for any use. $\square$
 
 # esempi
-::: esempio La velocità di fuga ¦ The escape velocity
+::: esempio Velocità di fuga ¦ Escape velocity
 Quanto lavoro serve per portare una massa $m$ dalla superficie della Terra, di raggio $R=6371$ km, infinitamente lontano?
 @ How much work is needed to take a mass $m$ from the surface of the Earth, of radius $R=6371$ km, infinitely far away?
 **L'integrale.** La forza a distanza $r$ è $mg\tfrac{R^2}{r^2}$, con $g=9{,}81$ m/s². $L=\int_R^\infty mg\tfrac{R^2}{r^2}\,dr=mgR^2\left[-\tfrac1r\right]_R^\infty=mgR$.
@@ -111,7 +111,7 @@ Quanto lavoro serve per portare una massa $m$ dalla superficie della Terra, di r
 **La velocità.** $\tfrac12mv^2=mgR$ dà $v=\sqrt{2gR}=11{,}2$ km/s, uguale per un sasso e per un'astronave. Il conto trascura l'aria, che per un lancio vero aggiunge una spesa consistente nei primi chilometri.
 @ **The speed.** $\tfrac12mv^2=mgR$ gives $v=\sqrt{2gR}=11.2$ km/s, the same for a stone and for a spaceship. The calculation neglects the air, which for a real launch adds a considerable expense in the first kilometres.
 :::
-::: esempio Quanto vive in media un atomo ¦ How long an atom lives on average
+::: esempio Vita media di un nucleo radioattivo ¦ Mean lifetime of a radioactive nucleus
 Un nucleo di carbonio 14 decade con densità di probabilità $\lambda e^{-\lambda t}$, e metà dei nuclei decade in $5730$ anni. Qual è la vita media?
 @ A carbon-14 nucleus decays with probability density $\lambda e^{-\lambda t}$, and half of the nuclei decay in $5730$ years. What is the mean life?
 **Il totale.** $\int_0^\infty\lambda e^{-\lambda t}dt=\big[-e^{-\lambda t}\big]_0^\infty=1$: prima o poi ogni nucleo decade.
@@ -121,7 +121,7 @@ Un nucleo di carbonio 14 decade con densità di probabilità $\lambda e^{-\lambd
 **Il numero.** Da $e^{-5730\lambda}=\tfrac12$ si ha $\tfrac1\lambda=\tfrac{5730}{\ln2}=8267$ anni, più della metà vita: i pochi nuclei longevi alzano la media.
 @ **The number.** From $e^{-5730\lambda}=\tfrac12$ we have $\tfrac1\lambda=\tfrac{5730}{\ln2}=8267$ years, more than the half-life: the few long-lived nuclei raise the mean.
 :::
-::: esempio Un confronto ben scelto ¦ A well-chosen comparison
+::: esempio Criterio del confronto ¦ Comparison test
 Converge $\int_1^\infty\tfrac{\sqrt x+3}{x^2+\sin x}\,dx$? E quanto pesa la coda dopo $x=10\,000$?
 @ Does $\int_1^\infty\tfrac{\sqrt x+3}{x^2+\sin x}\,dx$ converge? And how much does the tail after $x=10\,000$ weigh?
 **Il termine dominante.** Lontano il numeratore si comporta come $\sqrt x$, il denominatore come $x^2$: il rapporto con $x^{-3/2}$ tende a $1$. Poiché $\tfrac32>1$, converge.
@@ -154,21 +154,21 @@ Con $L=4$ le sette cifre scritte sono già tutte giuste. Il valore $\tfrac{\sqrt
 @ With $L=4$ the seven digits printed are already all correct. The value $\tfrac{\sqrt\pi}2$ is proved with double integrals, in one of the next stations.
 
 # errori
-::: errore «Tende a zero, quindi l'area è finita» ¦ “It tends to zero, so the area is finite”
+::: errore Integrando infinitesimo e convergenza ¦ Vanishing integrand and convergence
 $\tfrac1x$ tende a zero e la sua area è infinita. Andare a zero è necessario nei casi ordinari e resta insufficiente: conta la velocità.
 @ $\tfrac1x$ tends to zero and its area is infinite. Going to zero is necessary in ordinary cases and remains insufficient: the speed matters.
 :::
-::: errore Compensare due infiniti ¦ Balancing two infinities
+::: errore Compensazione di due infiniti ¦ Compensation of two infinities
 $\int_{-\infty}^\infty x\,dx$ sembra zero per simmetria. La definizione chiede che le due metà convergano ciascuna per conto suo, e qui entrambe divergono: l'integrale non esiste.
 @ $\int_{-\infty}^\infty x\,dx$ looks like zero by symmetry. The definition asks that the two halves converge each on its own, and here both diverge: the integral does not exist.
 :::
-::: errore Perdere un punto cattivo in mezzo ¦ Missing a bad point in the middle
+::: errore Singolarità interna trascurata ¦ Neglected interior singularity
 $\int_0^3\tfrac{dx}{(x-1)^2}$ è improprio in $x=1$, dentro l'intervallo. Si divide lì, e ciascun pezzo diverge. Gli estremi sono soltanto il primo posto in cui guardare.
 @ $\int_0^3\tfrac{dx}{(x-1)^2}$ is improper at $x=1$, inside the interval. We split there, and each piece diverges. The end points are only the first place to look.
 :::
 
 # esercizi
-::: esercizio Due calcoli diretti ¦ Two direct calculations [base]
+::: esercizio Calcolo di due integrali impropri ¦ Computation of two improper integrals [base]
 Calcola $\int_0^\infty e^{-3x}dx$ e $\int_0^1\tfrac{dx}{\sqrt x}$.
 @ Calculate $\int_0^\infty e^{-3x}dx$ and $\int_0^1\tfrac{dx}{\sqrt x}$.
 >>> soluzione
@@ -178,7 +178,7 @@ Calcola $\int_0^\infty e^{-3x}dx$ e $\int_0^1\tfrac{dx}{\sqrt x}$.
 **Il secondo.** $\big[2\sqrt x\big]_c^1=2-2\sqrt c\to2$ per $c\to0^+$.
 @ **The second.** $\big[2\sqrt x\big]_c^1=2-2\sqrt c\to2$ for $c\to0^+$.
 :::
-::: esercizio Converge o diverge ¦ Converges or diverges [base]
+::: esercizio Studio della convergenza ¦ Study of convergence [base]
 Decidi senza calcolare: $\int_1^\infty\tfrac{dx}{x^2+\sqrt x}$, $\int_1^\infty\tfrac{x}{x^2+5}\,dx$, $\int_0^1\tfrac{\cos x}{x^{1/3}}\,dx$.
 @ Decide without calculating: $\int_1^\infty\tfrac{dx}{x^2+\sqrt x}$, $\int_1^\infty\tfrac{x}{x^2+5}\,dx$, $\int_0^1\tfrac{\cos x}{x^{1/3}}\,dx$.
 >>> soluzione
@@ -191,7 +191,7 @@ Decidi senza calcolare: $\int_1^\infty\tfrac{dx}{x^2+\sqrt x}$, $\int_1^\infty\t
 **Il terzo.** Vicino a zero è come $x^{-1/3}$, con $p=\tfrac13<1$: converge.
 @ **The third.** Near zero it is like $x^{-1/3}$, with $p=\tfrac13<1$: it converges.
 :::
-::: esercizio L'energia di un condensatore ¦ The energy of a capacitor [medio]
+::: esercizio Energia dissipata da un condensatore ¦ Energy dissipated by a capacitor [medio]
 Un condensatore di capacità $C$, carico alla tensione $V$, si scarica su una resistenza $R$. La potenza dissipata è $P(t)=\tfrac{V^2}Re^{-2t/RC}$. Trova l'energia totale. Che ruolo ha $R$?
 @ A capacitor of capacitance $C$, charged to voltage $V$, discharges through a resistance $R$. The dissipated power is $P(t)=\tfrac{V^2}Re^{-2t/RC}$. Find the total energy. What is the role of $R$?
 >>> soluzione
@@ -201,7 +201,7 @@ Un condensatore di capacità $C$, carico alla tensione $V$, si scarica su una re
 **La lettura.** $R$ si cancella: decide in quanto tempo l'energia esce, mentre il totale era già scritto nella carica iniziale.
 @ **The reading.** $R$ cancels: it decides how long the energy takes to leave, while the total was already written in the initial charge.
 :::
-::: esercizio Il fattoriale come integrale ¦ The factorial as an integral [medio]
+::: esercizio Funzione Gamma e fattoriale ¦ Gamma function and factorial [medio]
 Mostra che $\Gamma_n=\int_0^\infty x^ne^{-x}dx$ soddisfa $\Gamma_n=n\,\Gamma_{n-1}$ e deduci $\Gamma_n=n!$.
 @ Show that $\Gamma_n=\int_0^\infty x^ne^{-x}dx$ satisfies $\Gamma_n=n\,\Gamma_{n-1}$ and deduce $\Gamma_n=n!$.
 >>> soluzione
@@ -214,7 +214,7 @@ Mostra che $\Gamma_n=\int_0^\infty x^ne^{-x}dx$ soddisfa $\Gamma_n=n\,\Gamma_{n-
 **Il guadagno.** L'integrale ha senso anche per $n=\tfrac12$: il fattoriale si estende ai numeri che stanno fra gli interi, e $\Gamma_{1/2}=\tfrac{\sqrt\pi}2$.
 @ **The gain.** The integral makes sense for $n=\tfrac12$ too: the factorial extends to the numbers between the integers, and $\Gamma_{1/2}=\tfrac{\sqrt\pi}2$.
 :::
-::: esercizio Convergere grazie ai segni ¦ Converging thanks to the signs [avanzato]
+::: esercizio Integrale di Dirichlet ¦ Dirichlet integral [avanzato]
 Dimostra per parti che $\int_1^\infty\tfrac{\sin x}x\,dx$ converge. Perché il confronto con $\tfrac1x$ da solo lascia la domanda aperta?
 @ Prove by parts that $\int_1^\infty\tfrac{\sin x}x\,dx$ converges. Why does the comparison with $\tfrac1x$ alone leave the question open?
 >>> soluzione
@@ -229,7 +229,7 @@ Dimostra per parti che $\int_1^\infty\tfrac{\sin x}x\,dx$ converge. Perché il c
 :::
 
 # domande
-::: domanda Un tetto finito ¦ A finite ceiling
+::: domanda Maggiorazione e valore dell'integrale ¦ Upper bound and value of the integral
 $0\le f(x)\le\tfrac5{x^3}$ per $x\ge1$, con $f$ continua. Che cosa si sa di $\int_1^\infty f(x)\,dx$?
 @ $0\le f(x)\le\tfrac5{x^3}$ for $x\ge1$, with $f$ continuous. What do we know about $\int_1^\infty f(x)\,dx$?
 ( ) Vale $\tfrac52$. | Quello è il valore del tetto, e l'integrale di $f$ può essere più piccolo.
@@ -239,7 +239,7 @@ $0\le f(x)\le\tfrac5{x^3}$ per $x\ge1$, con $f$ continua. Che cosa si sa di $\in
 ( ) Niente, finché manca una primitiva. | Il confronto serve proprio a farne a meno.
 @ Nothing, as long as there is no antiderivative. | The comparison serves precisely to do without one.
 :::
-::: domanda Vicino a zero ¦ Near zero
+::: domanda Divergenza vicino a zero ¦ Divergence near zero
 Quale di questi integrali fra $0$ e $1$ diverge?
 @ Which of these integrals between $0$ and $1$ diverges?
 ( ) $\int_0^1x^{-0{,}9}dx$ | $p=0{,}9<1$: converge a $10$.
@@ -249,7 +249,7 @@ Quale di questi integrali fra $0$ e $1$ diverge?
 ( ) $\int_0^1\ln x\,dx$ | Il logaritmo sale più piano di ogni potenza: vale $-1$.
 @ $\int_0^1\ln x\,dx$ | The logarithm grows more slowly than any power: it is $-1$.
 :::
-::: domanda La somma e l'area ¦ The sum and the area
+::: domanda Criterio dell'integrale ¦ Integral test
 Sapendo che $\int_2^\infty\tfrac{dx}{x\ln x}$ diverge, che cosa si conclude su $\sum_{n\ge2}\tfrac1{n\ln n}$?
 @ Knowing that $\int_2^\infty\tfrac{dx}{x\ln x}$ diverges, what do we conclude about $\sum_{n\ge2}\tfrac1{n\ln n}$?
 (x) Diverge anche la serie. | La funzione è positiva e decrescente: integrale e serie hanno lo stesso destino.

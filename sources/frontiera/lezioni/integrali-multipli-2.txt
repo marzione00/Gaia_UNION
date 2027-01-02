@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un prato fra il sentiero e il fiume ¦ A meadow between the path and the river
+::: problema Area di una regione fra due curve ¦ Area of a region between two curves
 Un prato è chiuso fra un sentiero dritto e un'ansa del fiume. La semina è più fitta verso est. Quanti semi servono? Le fette nord-sud hanno lunghezze tutte diverse, e gli estremi dell'integrale interno cambiano da una all'altra. E se si affettasse in direzione est-ovest?
 @ A meadow is enclosed between a straight path and a bend of the river. The sowing is denser towards the east. How many seeds are needed? The north-south slices all have different lengths, and the limits of the inner integral change from one to the next. What if we sliced in the east-west direction?
 :::
@@ -29,7 +29,7 @@ L'immagine della freccia ha due limiti.
 @ If the region has a hole or a dent, the arrow enters and leaves several times. Here too we cut it into simple parts.
 
 # esperimento
-::: previsione Girare la freccia ¦ Turning the arrow
+::: previsione Inversione dell'ordine di integrazione ¦ Reversal of the order of integration
 La regione sta fra $y=x^2$ e $y=x$, con $x$ da $0$ a $1$. Affettando in orizzontale, all'altezza $y$ la fetta va:
 @ The region lies between $y=x^2$ and $y=x$, with $x$ from $0$ to $1$. Slicing horizontally, at height $y$ the slice goes:
 ( ) da $x=y^2$ a $x=y$
@@ -93,7 +93,7 @@ Per invertire l'ordine si procede così.
 @ | in the direction in which the region is written in a single piece | the other direction needs two or three |
 | lungo la variabile che nell'integrando manca o è semplice | l'altra dà primitive introvabili |
 @ | along the variable that is missing or simple in the integrand | the other gives antiderivatives that cannot be found |
-::: approfondimento Il teorema di un esule ¦ An exile's theorem
+::: approfondimento Guido Fubini e il suo teorema ¦ Guido Fubini and his theorem
 Per le funzioni continue lo scambio dell'ordine era noto dal Settecento. Guido Fubini, veneziano, professore a Torino, nel 1907 lo dimostrò per una classe enormemente più vasta di funzioni, usando l'integrale che Lebesgue aveva appena inventato. L'ipotesi essenziale riguarda la grandezza: il volume di $|f|$ deve essere finito. Due anni dopo Leonida Tonelli aggiunse che per le funzioni positive si può sempre scambiare, e che se un ordine dà un numero finito lo dà anche l'altro. Insieme i due risultati sono il lasciapassare che i matematici usano ogni giorno, spesso senza nominarlo. Nel 1938 le leggi razziali tolsero a Fubini la cattedra. Emigrò negli Stati Uniti, all'Institute for Advanced Study di Princeton, e morì a New York nel 1943.
 @ For continuous functions the exchange of the order had been known since the eighteenth century. Guido Fubini, a Venetian, professor in Turin, proved it in 1907 for an enormously wider class of functions, using the integral that Lebesgue had just invented. The essential hypothesis concerns size: the volume of $|f|$ must be finite. Two years later Leonida Tonelli added that for positive functions the exchange is always allowed, and that if one order gives a finite number so does the other. Together the two results are the pass that mathematicians use every day, often without naming it. In 1938 the racial laws took Fubini's chair away from him. He emigrated to the United States, to the Institute for Advanced Study in Princeton, and died in New York in 1943.
 :::
@@ -110,7 +110,7 @@ perché fuori da $[g(x),h(x)]$ l'integrando è zero. $\square$
 @ because outside $[g(x),h(x)]$ the integrand is zero. $\square$
 
 # esempi
-::: esempio Fra parabola e retta ¦ Between parabola and line
+::: esempio Integrale fra parabola e retta ¦ Integral between parabola and line
 Calcolare $\iint_Dxy\,dA$ con $D$ fra $y=x^2$ e $y=x$.
 @ Calculate $\iint_Dxy\,dA$ with $D$ between $y=x^2$ and $y=x$.
 **Prima in $y$.** $\int_{x^2}^xxy\,dy=\tfrac x2(x^2-x^4)=\tfrac{x^3-x^5}2$.
@@ -120,7 +120,7 @@ Calcolare $\iint_Dxy\,dA$ con $D$ fra $y=x^2$ e $y=x$.
 **L'altro ordine.** $\int_y^{\sqrt y}xy\,dx=\tfrac y2(y-y^2)$, e $\int_0^1\tfrac{y^2-y^3}2\,dy=\tfrac12\left(\tfrac13-\tfrac14\right)=\tfrac1{24}$.
 @ **The other order.** $\int_y^{\sqrt y}xy\,dx=\tfrac y2(y-y^2)$, and $\int_0^1\tfrac{y^2-y^3}2\,dy=\tfrac12\left(\tfrac13-\tfrac14\right)=\tfrac1{24}$.
 :::
-::: esempio L'integrale impossibile ¦ The impossible integral
+::: esempio Integrale risolubile con lo scambio dell'ordine ¦ Integral solvable by exchanging the order
 Calcolare $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
 @ Calculate $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
 **Le disuguaglianze.** $y\le x\le1$, $0\le y\le1$: il triangolo sotto la retta $y=x$, chiuso da $x=1$.
@@ -130,7 +130,7 @@ Calcolare $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
 **Il conto.** $\big[\tfrac12e^{x^2}\big]_0^1=\tfrac{e-1}2=0{,}859$. Il fattore $x$, la lunghezza della fetta, è esattamente ciò che mancava alla sostituzione.
 @ **The calculation.** $\big[\tfrac12e^{x^2}\big]_0^1=\tfrac{e-1}2=0.859$. The factor $x$, the length of the slice, is exactly what the substitution was missing.
 :::
-::: esempio Due pezzi o uno ¦ Two pieces or one
+::: esempio Scelta dell'ordine su un triangolo ¦ Choice of the order on a triangle
 $D$ è il triangolo di vertici $(0,0)$, $(2,0)$, $(1,1)$. Calcolare $\iint_Dx\,dA$.
 @ $D$ is the triangle with vertices $(0,0)$, $(2,0)$, $(1,1)$. Calculate $\iint_Dx\,dA$.
 **In verticale.** Il bordo superiore è $y=x$ fino a $1$, poi $y=2-x$: due integrali, $\int_0^1x^2\,dx+\int_1^2x(2-x)\,dx=\tfrac13+\tfrac23=1$.
@@ -140,7 +140,7 @@ $D$ è il triangolo di vertici $(0,0)$, $(2,0)$, $(1,1)$. Calcolare $\iint_Dx\,d
 **Il controllo.** L'area è $1$, quindi la media di $x$ è $1$: la simmetria lo diceva già.
 @ **The check.** The area is $1$, so the average of $x$ is $1$: symmetry already said so.
 :::
-::: esempio Una piramide tagliata dagli assi ¦ A pyramid cut off by the axes
+::: esempio Volume di un tetraedro ¦ Volume of a tetrahedron
 Trovare il volume sotto il piano $\tfrac x2+\tfrac y3+\tfrac z4=1$ dove $x$, $y$ e $z$ sono tutte positive.
 @ Find the volume under the plane $\tfrac x2+\tfrac y3+\tfrac z4=1$ where $x$, $y$ and $z$ are all positive.
 **Il tetto e la base.** $z=4-2x-\tfrac43y$. Il tetto tocca terra sulla retta $\tfrac x2+\tfrac y3=1$, che chiude la base: $0\le y\le3-\tfrac32x$, $0\le x\le2$.
@@ -179,21 +179,21 @@ I due ordini danno lo stesso numero, come promette il teorema. Il calcolatore so
 @ The two orders give the same number, as the theorem promises. The computer adds up without needing antiderivatives, and to it one order is as good as the other. By hand the choice decides whether we get to the end.
 
 # errori
-::: errore Una variabile negli estremi esterni ¦ A variable in the outer limits
+::: errore Variabile negli estremi esterni ¦ Variable in the outer limits
 $\int_0^x\int_0^1f\,dy\,dx$ è privo di senso: il risultato conterrebbe $x$, che è già stata sommata. Gli estremi esterni sono numeri.
 @ $\int_0^x\int_0^1f\,dy\,dx$ is meaningless: the result would contain $x$, which has already been summed over. The outer limits are numbers.
 :::
-::: errore Scambiare gli estremi come su un rettangolo ¦ Exchanging the limits as on a rectangle
+::: errore Scambio meccanico degli estremi ¦ Mechanical exchange of the limits
 Da $\int_0^1\int_{x^2}^x$ passare a $\int_{x^2}^x\int_0^1$ è un errore di forma e di sostanza. Si torna al disegno e si descrive la regione da capo.
 @ Going from $\int_0^1\int_{x^2}^x$ to $\int_{x^2}^x\int_0^1$ is a mistake of form and of substance. We go back to the drawing and describe the region from scratch.
 :::
-::: errore Curve scritte nell'ordine sbagliato ¦ Curves written in the wrong order
+::: errore Ordine errato delle curve di bordo ¦ Wrong order of the boundary curves
 Fra $0$ e $1$ è $x^2\le x$: la retta sta sopra. Scambiandole l'integrale cambia segno. Un'area negativa è il segnale più comodo.
 @ Between $0$ and $1$ we have $x^2\le x$: the line lies above. Exchanging them the integral changes sign. A negative area is the handiest signal.
 :::
 
 # esercizi
-::: esercizio Un triangolo ¦ A triangle [base]
+::: esercizio Integrale su un triangolo ¦ Integral over a triangle [base]
 Calcola $\iint_Dx\,dA$ sul triangolo di vertici $(0,0)$, $(2,0)$, $(2,4)$.
 @ Calculate $\iint_Dx\,dA$ over the triangle with vertices $(0,0)$, $(2,0)$, $(2,4)$.
 >>> soluzione
@@ -206,7 +206,7 @@ Calcola $\iint_Dx\,dA$ sul triangolo di vertici $(0,0)$, $(2,0)$, $(2,4)$.
 **Il controllo.** L'area è $4$ e la media di $x$ è $\tfrac43$: due terzi della base, spostata verso il lato alto.
 @ **The check.** The area is $4$ and the average of $x$ is $\tfrac43$: two thirds of the base, shifted towards the tall side.
 :::
-::: esercizio Girare gli estremi ¦ Turning the limits round [base]
+::: esercizio Riscrittura degli estremi ¦ Rewriting the limits [base]
 Scrivi nell'altro ordine $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
 @ Write in the other order $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
 >>> soluzione
@@ -216,7 +216,7 @@ Scrivi nell'altro ordine $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
 **L'altra descrizione.** $0\le x\le2$, $0\le y\le x^2$: $\int_0^2\int_0^{x^2}f\,dy\,dx$.
 @ **The other description.** $0\le x\le2$, $0\le y\le x^2$: $\int_0^2\int_0^{x^2}f\,dy\,dx$.
 :::
-::: esercizio Un denominatore ostile ¦ A hostile denominator [medio]
+::: esercizio Integrale con denominatore $1+x^3$ ¦ Integral with denominator $1+x^3$ [medio]
 Usa l'esercizio precedente per calcolare $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}{1+x^3}$.
 @ Use the previous exercise to calculate $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}{1+x^3}$.
 >>> soluzione
@@ -226,7 +226,7 @@ Usa l'esercizio precedente per calcolare $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}
 **La sostituzione.** $u=1+x^3$: $\tfrac13\ln u\Big|_1^9=\tfrac{\ln9}3=0{,}732$.
 @ **The substitution.** $u=1+x^3$: $\tfrac13\ln u\Big|_1^9=\tfrac{\ln9}3=0.732$.
 :::
-::: esercizio La distanza media fra due numeri ¦ The average distance between two numbers [medio]
+::: esercizio Distanza media fra due numeri casuali ¦ Mean distance between two random numbers [medio]
 Si scelgono a caso due numeri fra $0$ e $1$. Quanto distano in media? Calcola $\iint_{[0,1]^2}|x-y|\,dA$.
 @ Two numbers between $0$ and $1$ are chosen at random. How far apart are they on average? Calculate $\iint_{[0,1]^2}|x-y|\,dA$.
 >>> soluzione
@@ -239,7 +239,7 @@ Si scelgono a caso due numeri fra $0$ e $1$. Quanto distano in media? Calcola $\
 **L'osservazione.** Il valore assoluto si toglie dividendo la regione dove l'espressione cambia segno.
 @ **The remark.** The absolute value is removed by dividing the region where the expression changes sign.
 :::
-::: esercizio Un integrale ordinario che ne nasconde uno doppio ¦ An ordinary integral hiding a double one [avanzato]
+::: esercizio Integrale di Frullani ¦ Frullani integral [avanzato]
 Calcola $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Suggerimento: l'integrando è $\int_1^3e^{-xy}\,dy$.
 @ Calculate $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Hint: the integrand is $\int_1^3e^{-xy}\,dy$.
 >>> soluzione
@@ -254,7 +254,7 @@ Calcola $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Suggerimento: l'
 :::
 
 # domande
-::: domanda Il pezzo mancante ¦ The missing piece
+::: domanda Estremo interno dopo lo scambio ¦ Inner limit after the exchange
 $\int_0^2\int_0^{4-2x}f\,dy\,dx$ si riscrive $\int_0^4\int_0^{?}f\,dx\,dy$. Al posto del punto interrogativo va:
 @ $\int_0^2\int_0^{4-2x}f\,dy\,dx$ is rewritten as $\int_0^4\int_0^{?}f\,dx\,dy$. In place of the question mark goes:
 ( ) $4-2y$ | È l'espressione di prima con la lettera cambiata, e descrive un'altra retta.
@@ -264,7 +264,7 @@ $\int_0^2\int_0^{4-2x}f\,dy\,dx$ si riscrive $\int_0^4\int_0^{?}f\,dx\,dy$. Al p
 ( ) $2$ | Così si coprirebbe tutto il rettangolo, il doppio del triangolo.
 @ $2$ | That would cover the whole rectangle, twice the triangle.
 :::
-::: domanda Che cosa può contenere una variabile ¦ What may contain a variable
+::: domanda Variabili ammesse negli estremi ¦ Variables allowed in the limits
 In $\iint_Df\,dA$ scritto come $\int\!\int f\,dx\,dy$, gli estremi dell'integrale interno possono contenere:
 @ In $\iint_Df\,dA$ written as $\int\!\int f\,dx\,dy$, the limits of the inner integral may contain:
 ( ) $x$ | È la variabile che si sta sommando: ai suoi estremi non può comparire.
@@ -274,7 +274,7 @@ In $\iint_Df\,dA$ scritto come $\int\!\int f\,dx\,dy$, gli estremi dell'integral
 ( ) Soltanto numeri. | Accade quando la regione è un rettangolo.
 @ Only numbers. | That happens when the region is a rectangle.
 :::
-::: domanda Che cosa misura uno ¦ What one measures
+::: domanda Area come integrale doppio ¦ Area as a double integral
 $\iint_D1\,dA$ con $D$ il disco di raggio $3$ vale:
 @ $\iint_D1\,dA$ with $D$ the disc of radius $3$ is:
 ( ) $1$ | Sarebbe la media della funzione.

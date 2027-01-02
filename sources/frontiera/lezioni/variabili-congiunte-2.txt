@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quanto sono legati? ¦ How closely are they linked?
+::: problema Misura di un legame lineare ¦ Measure of a linear relationship
 La pioggia e i ritardi vanno insieme. Anche l'altezza e il peso, il prezzo e la domanda, la temperatura e il consumo di gas. Quale di questi legami è più stretto? Servirebbe un numero che permetta di confrontarli, uguale per tutti anche se le unità sono minuti, chilogrammi ed euro.
 @ Rain and delays go together. So do height and weight, price and demand, temperature and gas consumption. Which of these links is tighter? We would need a number that allows us to compare them, the same for all even if the units are minutes, kilograms and euros.
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The product grows if we measure in centimetres instead of metres. For a comparable number we must divide by the typical amplitude of each, that is by the standard deviations.
 
 # esperimento
-::: previsione Un legame perfetto ¦ A perfect link
+::: previsione Dipendenza con correlazione nulla ¦ Dependence with zero correlation
 $X$ vale $-1$, $0$ o $1$ con la stessa probabilità, e $Y=X^2$. Quanto vale la loro correlazione?
 @ $X$ equals $-1$, $0$ or $1$ with the same probability, and $Y=X^2$. What is their correlation?
 ( ) $1$, perché $Y$ è determinata da $X$.
@@ -94,7 +94,7 @@ Una correlazione di $0{,}5$ sembra «metà», e riduce l'incertezza su $Y$ di po
 @ A correlation of $0.5$ looks like “half”, and reduces the uncertainty on $Y$ only a little: the conditional standard deviation is $\sqrt{0.75}\approx 0.87$ of the initial one.
 Per giudicare un legame conviene seguire un ordine. Prima si disegna la nuvola, che mostra curve, gruppi separati e valori isolati. Poi si calcola $\rho$, se la forma è ovale. Infine si guarda $\rho^2$, che dice quanta varianza di una variabile si spiega con l'altra.
 @ To judge a link it is best to follow an order. First we draw the cloud, which shows curves, separate groups and isolated values. Then we calculate $\rho$, if the shape is oval. Finally we look at $\rho^2$, which says how much of the variance of one variable is explained by the other.
-::: approfondimento La correlazione è un coseno ¦ Correlation is a cosine
+::: approfondimento Correlazione e prodotto scalare ¦ Correlation and inner product
 Trattiamo le variabili di media zero come vettori, con prodotto scalare $E(XY)$. La lunghezza di $X$ è allora $\sqrt{E(X^2)}=\sigma_X$, e $\rho=\tfrac{E(XY)}{\sigma_X\sigma_Y}$ è il coseno dell'angolo fra i due. Variabili scorrelate sono vettori perpendicolari, la varianza della somma è il teorema di Pitagora, e la previsione migliore di $Y$ con una retta è la proiezione su $X$. Tutta la geometria della stazione sull'ortogonalità si trasferisce senza cambiare una formula. Anche i minimi quadrati sono lo stesso calcolo: là i vettori erano elenchi di dati, qui sono variabili aleatorie. Il disegno spiega anche il limite della correlazione, che vede l'angolo fra due vettori ed è cieca alle funzioni curve di uno dei due.
 @ Let us treat variables with zero mean as vectors, with dot product $E(XY)$. The length of $X$ is then $\sqrt{E(X^2)}=\sigma_X$, and $\rho=\tfrac{E(XY)}{\sigma_X\sigma_Y}$ is the cosine of the angle between the two. Uncorrelated variables are perpendicular vectors, the variance of the sum is Pythagoras' theorem, and the best prediction of $Y$ with a straight line is the projection onto $X$. All the geometry of the station on orthogonality carries over without changing a formula. Least squares too are the same calculation: there the vectors were lists of data, here they are random variables. The picture also explains the limit of correlation, which sees the angle between two vectors and is blind to curved functions of one of them.
 :::
@@ -108,7 +108,7 @@ Trattiamo le variabili di media zero come vettori, con prodotto scalare $E(XY)$.
 @ **Correlation lies between $-1$ and $1$.** Let $U=\tfrac{X-E(X)}{\sigma_X}$ and $V=\tfrac{Y-E(Y)}{\sigma_Y}$, with variance one. Then $0\le\operatorname{Var}(U\pm V)=1+1\pm 2\rho$, that is $-1\le\rho\le 1$. If $\rho=1$ the variance of $U-V$ is zero, and $U=V$ with probability one: the points lie on a line. $\square$
 
 # esempi
-::: esempio La pioggia in numeri ¦ Rain in numbers
+::: esempio Covarianza di pioggia e ritardo ¦ Covariance of rain and delay
 Calcolare covarianza e correlazione per la tabella della pioggia: senza pioggia $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$.
 @ Calculate covariance and correlation for the rain table: without rain $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0.15$.
 **Le medie.** $E(X)=0{,}3$; $E(Y)=10\cdot 0{,}25+20\cdot 0{,}20=6{,}5$; $E(XY)=10\cdot 0{,}10+20\cdot 0{,}15=4$.
@@ -120,7 +120,7 @@ Calcolare covarianza e correlazione per la tabella della pioggia: senza pioggia 
 **La correlazione.** $\tfrac{2{,}05}{\sqrt{0{,}21\cdot 62{,}75}}\approx\tfrac{2{,}05}{3{,}63}\approx 0{,}565$.
 @ **The correlation.** $\tfrac{2.05}{\sqrt{0.21\cdot 62.75}}\approx\tfrac{2.05}{3.63}\approx 0.565$.
 :::
-::: esempio Somma e differenza ¦ Sum and difference
+::: esempio Somma e differenza di due dadi ¦ Sum and difference of two dice
 Si lanciano due dadi. Sia $S$ la somma e $D$ la differenza, primo meno secondo. Sono correlate? Sono indipendenti?
 @ Two dice are thrown. Let $S$ be the sum and $D$ the difference, first minus second. Are they correlated? Are they independent?
 **La covarianza.** $\operatorname{Cov}(X+Y,X-Y)=\operatorname{Var}(X)-\operatorname{Var}(Y)=0$.
@@ -130,7 +130,7 @@ Si lanciano due dadi. Sia $S$ la somma e $D$ la differenza, primo meno secondo. 
 **La lettura.** La correlazione zero dice che la somma è inutile per prevedere la differenza *con una retta*.
 @ **The reading.** Zero correlation says that the sum is useless for predicting the difference *with a straight line*.
 :::
-::: esempio Due investimenti ¦ Two investments
+::: esempio Diversificazione di un investimento ¦ Diversification of an investment
 Due titoli hanno entrambi rendimento medio $5\%$ e deviazione $10\%$. Si divide il denaro a metà. Quanto vale la deviazione del totale se la correlazione è $1$, $0$, $-0{,}5$?
 @ Two shares both have mean return $5\%$ and standard deviation $10\%$. The money is split in half. What is the standard deviation of the total if the correlation is $1$, $0$, $-0.5$?
 **La formula.** $\operatorname{Var}\!\left(\tfrac{X+Y}2\right)=\tfrac14\left(100+100+200\rho\right)=50(1+\rho)$, in punti percentuali al quadrato.
@@ -140,7 +140,7 @@ Due titoli hanno entrambi rendimento medio $5\%$ e deviazione $10\%$. Si divide 
 **La lettura.** Il rendimento medio resta $5\%$ in tutti i casi. Dividere riduce il rischio quanto più i titoli si ignorano, e nelle crisi le correlazioni tendono a salire proprio quando servirebbero basse.
 @ **The reading.** The mean return stays $5\%$ in all cases. Splitting reduces risk the more the shares ignore each other, and in crises correlations tend to rise just when we would need them low.
 :::
-::: esempio Verificare l'indipendenza ¦ Checking independence
+::: esempio Verifica di indipendenza su una tabella ¦ Independence check on a table
 Un sito registra se un visitatore arriva dal telefono ($X=1$) e se compra ($Y=1$). Su mille visite: $480$ dal telefono senza acquisto, $120$ dal telefono con acquisto, $320$ dal computer senza acquisto, $80$ dal computer con acquisto. Il dispositivo e l'acquisto sono legati?
 @ A site records whether a visitor arrives by phone ($X=1$) and whether they buy ($Y=1$). Out of a thousand visits: $480$ by phone without a purchase, $120$ by phone with a purchase, $320$ by computer without a purchase, $80$ by computer with a purchase. Are the device and the purchase linked?
 **I margini.** Telefono $0{,}6$; acquisto $0{,}2$.
@@ -154,21 +154,21 @@ Un sito registra se un visitatore arriva dal telefono ($X=1$) e se compra ($Y=1$
 :::
 
 # errori
-::: errore Concludere «indipendenti» da una correlazione nulla ¦ Concluding “independent” from a zero correlation
+::: errore Indipendenza dedotta da correlazione nulla ¦ Independence inferred from zero correlation
 $Y=X^2$ con $X$ simmetrica ha correlazione zero e dipendenza totale. Prima del numero conviene guardare la nuvola.
 @ $Y=X^2$ with $X$ symmetric has zero correlation and total dependence. Before the number it is best to look at the cloud.
 :::
-::: errore Confrontare covarianze con unità diverse ¦ Comparing covariances with different units
+::: errore Covarianze in unità diverse ¦ Covariances in different units
 Passando dai minuti ai secondi la covarianza della pioggia diventa $123$. La correlazione resta $0{,}565$.
 @ Going from minutes to seconds the covariance of the rain becomes $123$. The correlation stays $0.565$.
 :::
-::: errore Sommare varianze di variabili legate ¦ Adding the variances of linked variables
+::: errore Varianza di una somma di variabili dipendenti ¦ Variance of a sum of dependent variables
 $\operatorname{Var}(X+X)=4\operatorname{Var}(X)$, il doppio di quanto direbbe la somma semplice. Il termine $2\operatorname{Cov}$ va sempre controllato.
 @ $\operatorname{Var}(X+X)=4\operatorname{Var}(X)$, twice what the simple sum would say. The term $2\operatorname{Cov}$ must always be checked.
 :::
 
 # esercizi
-::: esercizio Una tabella due per due ¦ A two by two table [base]
+::: esercizio Covarianza di due variabili binarie ¦ Covariance of two binary variables [base]
 $X$ e $Y$ valgono $0$ o $1$, con $P(1,1)=0{,}3$, $P(1,0)=0{,}1$, $P(0,1)=0{,}2$, $P(0,0)=0{,}4$. Calcola covarianza e correlazione.
 @ $X$ and $Y$ equal $0$ or $1$, with $P(1,1)=0.3$, $P(1,0)=0.1$, $P(0,1)=0.2$, $P(0,0)=0.4$. Calculate covariance and correlation.
 >>> soluzione
@@ -178,7 +178,7 @@ $X$ e $Y$ valgono $0$ o $1$, con $P(1,1)=0{,}3$, $P(1,0)=0{,}1$, $P(0,1)=0{,}2$,
 **La correlazione.** $\tfrac{0{,}1}{\sqrt{0{,}24\cdot 0{,}25}}\approx 0{,}41$.
 @ **The correlation.** $\tfrac{0.1}{\sqrt{0.24\cdot 0.25}}\approx 0.41$.
 :::
-::: esercizio Tre varianze ¦ Three variances [base]
+::: esercizio Varianze di combinazioni lineari ¦ Variances of linear combinations [base]
 $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0{,}5$. Calcola $\operatorname{Var}(X+Y)$ e $\operatorname{Var}(X-Y)$.
 @ $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0.5$. Calculate $\operatorname{Var}(X+Y)$ and $\operatorname{Var}(X-Y)$.
 >>> soluzione
@@ -188,7 +188,7 @@ $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0{,}5$. Calcola $\op
 **Le varianze.** $4+9+6=19$ e $4+9-6=7$.
 @ **The variances.** $4+9+6=19$ and $4+9-6=7$.
 :::
-::: esercizio Ricostruire l'indipendenza ¦ Rebuilding independence [medio]
+::: esercizio Tabella congiunta sotto indipendenza ¦ Joint table under independence [medio]
 Una tabella ha righe con margini $0{,}2$, $0{,}8$ e colonne con margini $0{,}5$, $0{,}3$, $0{,}2$. Scrivi la tabella delle variabili indipendenti con questi margini. Quante caselle si possono cambiare liberamente senza toccare i margini?
 @ A table has rows with margins $0.2$, $0.8$ and columns with margins $0.5$, $0.3$, $0.2$. Write the table of independent variables with these margins. How many cells can be changed freely without touching the margins?
 >>> soluzione
@@ -198,7 +198,7 @@ Una tabella ha righe con margini $0{,}2$, $0{,}8$ e colonne con margini $0{,}5$,
 **La libertà.** Fissate due caselle della prima riga, le altre quattro sono obbligate: due. In generale $(r-1)(c-1)$, il numero di gradi di libertà del test chi quadrato.
 @ **The freedom.** Once two cells of the first row are fixed, the other four are forced: two. In general $(r-1)(c-1)$, the number of degrees of freedom of the chi-square test.
 :::
-::: esercizio La correlazione di un pezzo con il tutto ¦ The correlation of a part with the whole [medio]
+::: esercizio Correlazione fra un addendo e la somma ¦ Correlation between an addend and the sum [medio]
 $X_1,\dots,X_n$ sono indipendenti con la stessa varianza, e $S$ è la loro somma. Quanto vale la correlazione fra $X_1$ e $S$? Calcolala per $n=4$ e per $n=100$.
 @ $X_1,\dots,X_n$ are independent with the same variance, and $S$ is their sum. What is the correlation between $X_1$ and $S$? Calculate it for $n=4$ and for $n=100$.
 >>> soluzione
@@ -211,7 +211,7 @@ $X_1,\dots,X_n$ sono indipendenti con la stessa varianza, e $S$ è la loro somma
 **La lettura.** Ogni pezzo spiega $\tfrac1n$ della varianza del totale.
 @ **The reading.** Each part explains $\tfrac1n$ of the variance of the total.
 :::
-::: esercizio Scorrelate e indipendenti, a volte ¦ Uncorrelated and independent, sometimes [avanzato]
+::: esercizio Variabili binarie non correlate ¦ Uncorrelated binary variables [avanzato]
 Dimostra che se $X$ e $Y$ assumono soltanto i valori $0$ e $1$, covarianza zero implica indipendenza.
 @ Prove that if $X$ and $Y$ take only the values $0$ and $1$, zero covariance implies independence.
 >>> soluzione
@@ -226,7 +226,7 @@ Dimostra che se $X$ e $Y$ assumono soltanto i valori $0$ e $1$, covarianza zero 
 :::
 
 # domande
-::: domanda Cambiare segno ¦ Changing sign
+::: domanda Correlazione e cambio di segno ¦ Correlation and change of sign
 La correlazione fra $X$ e $Y$ è $0{,}6$. Quanto vale quella fra $-2X+5$ e $Y$?
 @ The correlation between $X$ and $Y$ is $0.6$. What is that between $-2X+5$ and $Y$?
 ( ) $-1{,}2$. | La correlazione resta fra $-1$ e $1$: il fattore $2$ si semplifica con la deviazione standard.
@@ -236,7 +236,7 @@ La correlazione fra $X$ e $Y$ è $0{,}6$. Quanto vale quella fra $-2X+5$ e $Y$?
 (x) $-0{,}6$. | Conta soltanto il segno del fattore; spostare di $5$ è indifferente.
 @ $-0.6$. | Only the sign of the factor counts; shifting by $5$ makes no difference.
 :::
-::: domanda Una nuvola a ferro di cavallo ¦ A horseshoe cloud
+::: domanda Correlazione di una relazione simmetrica ¦ Correlation of a symmetric relationship
 I punti di un grafico formano una U simmetrica. La correlazione è circa zero. Che cosa conviene concludere?
 @ The points of a plot form a symmetric U. The correlation is about zero. What should we conclude?
 (x) Il legame c'è ed è curvo. | La correlazione vede soltanto l'inclinazione complessiva, che qui è nulla.
@@ -246,7 +246,7 @@ I punti di un grafico formano una U simmetrica. La correlazione è circa zero. C
 ( ) I dati sono sbagliati. | Forme di questo tipo sono comuni, per esempio il consumo di energia al variare della temperatura.
 @ The data are wrong. | Shapes of this kind are common, for example energy consumption as temperature varies.
 :::
-::: domanda Varianza della somma ¦ Variance of the sum
+::: domanda Covarianza dalla varianza di una somma ¦ Covariance from the variance of a sum
 $X$ e $Y$ hanno varianza $1$, e $\operatorname{Var}(X+Y)=1$. Quanto vale la correlazione?
 @ $X$ and $Y$ have variance $1$, and $\operatorname{Var}(X+Y)=1$. What is the correlation?
 ( ) $0$. | Con correlazione zero la varianza della somma sarebbe $2$.

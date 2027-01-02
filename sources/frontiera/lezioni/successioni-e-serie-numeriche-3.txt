@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quando fermarsi ¦ When to stop
+::: problema Criterio di arresto per una serie ¦ Stopping criterion for a series
 Un programma calcola $e$ sommando $1+1+\tfrac12+\tfrac16+\tfrac1{24}+\dots$ Dopo quanti termini può fermarsi, con la garanzia di avere dieci cifre giuste? La stessa domanda, per $1+\tfrac14+\tfrac19+\tfrac1{16}+\dots$, ha una risposta molto diversa. Perché?
 @ A program calculates $e$ by adding $1+1+\tfrac12+\tfrac16+\tfrac1{24}+\dots$ After how many terms can it stop, with the guarantee of having ten correct digits? The same question, for $1+\tfrac14+\tfrac19+\tfrac1{16}+\dots$, has a very different answer. Why?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The comparison car must be chosen well. A wrong choice leaves us without an answer, and it is a defect of the comparison, which must be redone.
 
 # esperimento
-::: previsione Tre serie, dieci termini ¦ Three series, ten terms
+::: previsione Velocità di convergenza di tre serie ¦ Speed of convergence of three series
 Quale fra queste somme, fermata dopo dieci termini, è più vicina al suo valore finale?
 @ Which of these sums, stopped after ten terms, is closest to its final value?
 ( ) $\sum\tfrac1{n^2}$
@@ -100,7 +100,7 @@ Per orientarsi basta una scala di velocità. Per $n$ grande, $\ln n\ll n^p\ll c^
 @ To find our bearings a scale of speeds is enough. For large $n$, $\ln n\ll n^p\ll c^n\ll n!\ll n^n$, with $p>0$ and $c>1$: every quantity, divided by the next, tends to zero.
 Anche per le potenze il resto si stima in una riga. Per $\sum\tfrac1{n^p}$ con $p>1$, ciò che manca dopo il termine $n$ è circa $\dfrac1{(p-1)\,n^{p-1}}$. Con $p=2$ si trova $\tfrac1n$: per una cifra in più servono dieci volte più termini. Con $p=4$ si trova $\tfrac1{3n^3}$, e dieci volte più termini danno tre cifre. La differenza con una serie geometrica, dove ogni cifra costa un numero fisso di termini, è enorme, e spiega perché per calcolare si cercano serie con esponenziali o fattoriali.
 @ For powers too the remainder can be estimated in one line. For $\sum\tfrac1{n^p}$ with $p>1$, what is missing after term $n$ is about $\dfrac1{(p-1)\,n^{p-1}}$. With $p=2$ we find $\tfrac1n$: one more digit requires ten times more terms. With $p=4$ we find $\tfrac1{3n^3}$, and ten times more terms give three digits. The difference from a geometric series, where every digit costs a fixed number of terms, is enormous, and explains why for computing we look for series with exponentials or factorials.
-::: approfondimento Una somma che obbedisce all'ordine ¦ A sum that obeys the order
+::: approfondimento Riordinamento di una serie convergente ¦ Rearrangement of a convergent series
 $1-\tfrac12+\tfrac13-\tfrac14+\dots=\ln2\approx 0{,}693$. Gli stessi addendi, presi in un altro ordine, due positivi e un negativo alla volta, $1+\tfrac13-\tfrac12+\tfrac15+\tfrac17-\tfrac14+\dots$, danno $\tfrac32\ln2\approx 1{,}040$. Nessun termine è stato aggiunto o tolto. Bernhard Riemann dimostrò che una serie a convergenza semplice può essere riordinata in modo da dare qualunque somma si voglia: la parte positiva e la parte negativa sono entrambe infinite, e si può dosare quanto prendere dall'una e dall'altra. Con la convergenza assoluta il fenomeno sparisce. La proprietà commutativa, che sembra parte della natura dell'addizione, vale per somme finite e per serie assolutamente convergenti.
 @ $1-\tfrac12+\tfrac13-\tfrac14+\dots=\ln2\approx 0.693$. The same terms, taken in another order, two positive and one negative at a time, $1+\tfrac13-\tfrac12+\tfrac15+\tfrac17-\tfrac14+\dots$, give $\tfrac32\ln2\approx 1.040$. No term has been added or removed. Bernhard Riemann proved that a conditionally convergent series can be rearranged so as to give any sum we like: the positive part and the negative part are both infinite, and we can dose how much to take from each. With absolute convergence the phenomenon disappears. The commutative property, which seems part of the nature of addition, holds for finite sums and for absolutely convergent series.
 :::
@@ -114,7 +114,7 @@ $1-\tfrac12+\tfrac13-\tfrac14+\dots=\ln2\approx 0{,}693$. Gli stessi addendi, pr
 @ **Leibniz.** The sums in even positions and those in odd positions are one increasing and the other decreasing, each bounded by the other. Both converge, and their difference $b_{n+1}$ tends to zero, hence the limit is the same. It always lies between two consecutive sums, hence the estimate of the error. $\square$
 
 # esempi
-::: esempio Tre verdetti ¦ Three verdicts
+::: esempio Applicazione di tre criteri ¦ Application of three criteria
 Studiare $\sum\tfrac{n+3}{n^3+1}$, $\sum\tfrac{n^2}{3^n}$ e $\sum\tfrac{2n}{5n+1}$.
 @ Study $\sum\tfrac{n+3}{n^3+1}$, $\sum\tfrac{n^2}{3^n}$ and $\sum\tfrac{2n}{5n+1}$.
 **La prima.** Per $n$ grande somiglia a $\tfrac n{n^3}=\tfrac1{n^2}$, e il rapporto con $\tfrac1{n^2}$ tende a $1$: converge.
@@ -124,7 +124,7 @@ Studiare $\sum\tfrac{n+3}{n^3+1}$, $\sum\tfrac{n^2}{3^n}$ e $\sum\tfrac{2n}{5n+1
 **La terza.** Gli addendi tendono a $\tfrac25$: diverge.
 @ **The third.** The terms tend to $\tfrac25$: it diverges.
 :::
-::: esempio Segni che aiutano ¦ Signs that help
+::: esempio Serie a segni alterni ¦ Alternating series
 Studiare $\sum\dfrac{(-1)^n}{\sqrt n}$ e $\sum\dfrac{(-1)^n\,n}{n^3+1}$.
 @ Study $\sum\dfrac{(-1)^n}{\sqrt n}$ and $\sum\dfrac{(-1)^n\,n}{n^3+1}$.
 **I valori assoluti della prima.** $\tfrac1{\sqrt n}$ ha $p=\tfrac12$: diverge. La convergenza assoluta manca.
@@ -134,7 +134,7 @@ Studiare $\sum\dfrac{(-1)^n}{\sqrt n}$ e $\sum\dfrac{(-1)^n\,n}{n^3+1}$.
 **La seconda.** I valori assoluti somigliano a $\tfrac1{n^2}$: converge assolutamente, e Leibniz diventa superfluo.
 @ **The second.** The absolute values resemble $\tfrac1{n^2}$: it converges absolutely, and Leibniz becomes superfluous.
 :::
-::: esempio Dieci cifre di e ¦ Ten digits of e
+::: esempio Dieci cifre del numero $e$ ¦ Ten digits of the number $e$
 Quanti termini di $\sum\tfrac1{n!}$ servono perché l'errore sia minore di $10^{-10}$?
 @ How many terms of $\sum\tfrac1{n!}$ are needed for the error to be below $10^{-10}$?
 **Il resto.** Dopo $\tfrac1{n!}$, il primo termine trascurato è $\tfrac1{(n+1)!}$ e ogni successivo è al più $\tfrac1{n+2}$ volte il precedente.
@@ -144,7 +144,7 @@ Quanti termini di $\sum\tfrac1{n!}$ servono perché l'errore sia minore di $10^{
 **Il risultato.** Basta arrivare a $\tfrac1{13!}$: quattordici addendi.
 @ **The result.** It is enough to reach $\tfrac1{13!}$: fourteen terms.
 :::
-::: esempio Aggiustare una serie lenta ¦ Repairing a slow series
+::: esempio Correzione del resto con un integrale ¦ Correction of the remainder by an integral
 Calcolare $\sum\tfrac1{n^2}$ con dieci termini e un errore di un decimillesimo.
 @ Calculate $\sum\tfrac1{n^2}$ with ten terms and an error of one ten-thousandth.
 **La somma parziale.** $S_{10}\approx 1{,}5498$: ne manca parecchio, quasi un decimo.
@@ -179,21 +179,21 @@ for ⟦tolleranza¦tolerance⟧ in (1e-3, 1e-6, 1e-10):
 ```
 
 # errori
-::: errore Usare il rapporto con le potenze di n ¦ Using the ratio with powers of n
+::: errore Criterio del rapporto sulle potenze di $n$ ¦ Ratio test on powers of $n$
 Per $\tfrac1n$ e per $\tfrac1{n^2}$ il rapporto tende a $1$, e la prima diverge mentre la seconda converge. Quando il limite è $1$ si cambia criterio.
 @ For $\tfrac1n$ and for $\tfrac1{n^2}$ the ratio tends to $1$, and the first diverges while the second converges. When the limit is $1$ we change test.
 :::
-::: errore Confrontare dalla parte sbagliata ¦ Comparing on the wrong side
+::: errore Confronto nel verso inefficace ¦ Comparison in the ineffective direction
 Stare sotto una serie che diverge, o sopra una che converge, lascia tutto aperto. $\tfrac1{n^2}\le\tfrac1n$ è vero e inutile.
 @ Lying below a series that diverges, or above one that converges, leaves everything open. $\tfrac1{n^2}\le\tfrac1n$ is true and useless.
 :::
-::: errore Fermarsi quando un termine è piccolo ¦ Stopping when a term is small
+::: errore Termine piccolo scambiato per resto piccolo ¦ Small term mistaken for a small remainder
 Nella serie $\sum\tfrac1{n^2}$, quando il termine vale $10^{-6}$ l'errore è $10^{-3}$: mille volte di più. Il termine piccolo è una garanzia soltanto con una stima del resto.
 @ In the series $\sum\tfrac1{n^2}$, when the term is $10^{-6}$ the error is $10^{-3}$: a thousand times more. A small term is a guarantee only together with an estimate of the remainder.
 :::
 
 # esercizi
-::: esercizio Quattro serie ¦ Four series [base]
+::: esercizio Studio di quattro serie ¦ Study of four series [base]
 Converge o diverge? $\sum\tfrac1{\sqrt{n^3}}$; $\sum\tfrac{3^n}{n!}$; $\sum\tfrac{n}{n^2+4}$; $\sum\left(1+\tfrac1n\right)$.
 @ Does it converge or diverge? $\sum\tfrac1{\sqrt{n^3}}$; $\sum\tfrac{3^n}{n!}$; $\sum\tfrac{n}{n^2+4}$; $\sum\left(1+\tfrac1n\right)$.
 >>> soluzione
@@ -203,7 +203,7 @@ Converge o diverge? $\sum\tfrac1{\sqrt{n^3}}$; $\sum\tfrac{3^n}{n!}$; $\sum\tfra
 **Le altre.** Somiglia a $\tfrac1n$: diverge. Gli addendi tendono a $1$: diverge.
 @ **The others.** It resembles $\tfrac1n$: it diverges. The terms tend to $1$: it diverges.
 :::
-::: esercizio Un errore garantito ¦ A guaranteed error [base]
+::: esercizio Stima del resto per segni alterni ¦ Remainder estimate for alternating signs [base]
 Quanti termini di $1-\tfrac13+\tfrac15-\tfrac17+\dots=\tfrac\pi4$ servono per conoscere $\tfrac\pi4$ con errore minore di $0{,}001$?
 @ How many terms of $1-\tfrac13+\tfrac15-\tfrac17+\dots=\tfrac\pi4$ are needed to know $\tfrac\pi4$ with error below $0.001$?
 >>> soluzione
@@ -213,7 +213,7 @@ Quanti termini di $1-\tfrac13+\tfrac15-\tfrac17+\dots=\tfrac\pi4$ servono per co
 **La condizione.** $\tfrac1{2n+1}<0{,}001$ dà $n\ge500$. È una serie elegante e pessima per calcolare.
 @ **The condition.** $\tfrac1{2n+1}<0.001$ gives $n\ge500$. It is an elegant series and a dreadful one for computing.
 :::
-::: esercizio Con un parametro ¦ With a parameter [medio]
+::: esercizio Insieme di convergenza di una serie ¦ Convergence set of a series [medio]
 Per quali $x$ converge $\sum\dfrac{x^n}{n}$?
 @ For which $x$ does $\sum\dfrac{x^n}{n}$ converge?
 >>> soluzione
@@ -226,7 +226,7 @@ Per quali $x$ converge $\sum\dfrac{x^n}{n}$?
 **Il risultato.** $-1\le x<1$. Le serie di potenze si studiano tutte così.
 @ **The result.** $-1\le x<1$. All power series are studied in this way.
 :::
-::: esercizio Una somma utile ¦ A useful sum [medio]
+::: esercizio Serie aritmetico-geometrica ¦ Arithmetico-geometric series [medio]
 Calcola $\sum_{n=1}^\infty\dfrac n{2^n}$ scrivendola come somma di serie geometriche.
 @ Calculate $\sum_{n=1}^\infty\dfrac n{2^n}$ by writing it as a sum of geometric series.
 >>> soluzione
@@ -239,7 +239,7 @@ Calcola $\sum_{n=1}^\infty\dfrac n{2^n}$ scrivendola come somma di serie geometr
 **Il totale.** $1+\tfrac12+\tfrac14+\dots=2$: il numero medio di lanci per ottenere la prima testa.
 @ **The total.** $1+\tfrac12+\tfrac14+\dots=2$: the mean number of tosses to obtain the first heads.
 :::
-::: esercizio Al confine ¦ At the border [avanzato]
+::: esercizio Serie di Bertrand ¦ Bertrand series [avanzato]
 Studia $\sum\dfrac1{n(\ln n)^p}$, da $n=2$, raggruppando i termini per potenze di due.
 @ Study $\sum\dfrac1{n(\ln n)^p}$, from $n=2$, by grouping the terms by powers of two.
 >>> soluzione
@@ -254,7 +254,7 @@ Studia $\sum\dfrac1{n(\ln n)^p}$, da $n=2$, raggruppando i termini per potenze d
 :::
 
 # domande
-::: domanda Scegliere il criterio ¦ Choosing the test
+::: domanda Scelta del criterio ¦ Choice of the criterion
 Quale criterio conviene per $\sum\dfrac{n^5}{2^n}$?
 @ Which test is best for $\sum\dfrac{n^5}{2^n}$?
 ( ) Quello del termine. | Gli addendi tendono a zero, quindi tace.
@@ -264,7 +264,7 @@ Quale criterio conviene per $\sum\dfrac{n^5}{2^n}$?
 ( ) Leibniz. | Serve per i segni alterni, che qui mancano.
 @ Leibniz. | It is for alternating signs, which are absent here.
 :::
-::: domanda Sapere poco ¦ Knowing little
+::: domanda Confronto inconcludente con la serie armonica ¦ Inconclusive comparison with the harmonic series
 Per ogni $n$ si ha $0\le a_n\le\tfrac1n$. La serie $\sum a_n$:
 @ For every $n$ we have $0\le a_n\le\tfrac1n$. The series $\sum a_n$:
 ( ) Converge, perché $a_n\to0$. | Anche $a_n=\tfrac1n$ rispetta la condizione, e diverge.
@@ -274,7 +274,7 @@ Per ogni $n$ si ha $0\le a_n\le\tfrac1n$. La serie $\sum a_n$:
 (x) Può fare l'una o l'altra cosa. | Stare sotto una serie divergente lascia aperte entrambe le possibilità.
 @ Can do either. | Lying below a divergent series leaves both possibilities open.
 :::
-::: domanda Cambiare l'ordine ¦ Changing the order
+::: domanda Convergenza assoluta e riordinamento ¦ Absolute convergence and rearrangement
 Quando si può riordinare liberamente una serie senza cambiarne la somma?
 @ When can a series be freely rearranged without changing its sum?
 (x) Quando converge assolutamente. | In quel caso ciò che resta fuori è piccolo comunque lo si ordini.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A suspicious pair of gloves
+::: problema Correlations from shared instructions
 A factory ships a box to Ada, in Trieste, and one to Bruno, in Palermo. Ada opens hers and finds a right-hand glove: she knows at once that Bruno's is a left-hand one. No mystery, it was decided at the factory. With a pair of entangled qubits something very similar happens: if the two instruments are turned the same way, the answers are always equal. Was everything decided at the factory this time too?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The pair is $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Each instrument has a dial: the angle is the one on the sphere, in the plane containing the $z$ and $x$ axes.
 
-::: previsione Sixty degrees of difference
+::: previsione Agreement between rotated instruments
 With parallel instruments the answers are equal in $100\%$ of cases, with opposite instruments in $0\%$. If there are $60°$ between the two?
 ( ) $66.7\%$: sixty degrees are a third of the way.
 (x) $75\%$
@@ -91,7 +91,7 @@ With qubits the left-hand side is $50\%$, the right-hand side $2\cdot14.64\%\app
 
 Half against less than a third. The answers cannot all be written beforehand, unless one box knows which question is being asked of the other.
 
-::: approfondimento What must be given up
+::: approfondimento Assumptions of Bell's theorem
 Bell uses two reasonable assumptions. The first: the answers were determined before the question. The second: what Ada does has no instant influence on what happens at Bruno's. Together they give the inequality, and nature violates it. At least one of the two must be dropped, and physicists hold different opinions as to which. The experiment does not choose for them.
 :::
 
@@ -105,7 +105,7 @@ Bell uses two reasonable assumptions. The first: the answers were determined bef
 
 ## Worked examples {#esempi}
 
-::: esempio How many pairs to unmask the gloves?
+::: esempio Number of pairs for the test
 At $60°$ the qubits agree in $75\%$ of cases, the hidden arrows in $66.7\%$. How many pairs are needed for the difference to exceed three typical errors?
 
 **The error.** With $n$ pairs the frequency fluctuates by $\sqrt{\tfrac{0.75\cdot0.25}n}\approx\tfrac{0.433}{\sqrt n}$.
@@ -115,7 +115,7 @@ At $60°$ the qubits agree in $75\%$ of cases, the hidden arrows in $66.7\%$. Ho
 **The reading.** A few hundred pairs, if the source and the detectors are good. The hard part is having them good and far apart.
 :::
 
-::: esempio An attempted phone call
+::: esempio Impossibility of signalling
 Ada wants to send a bit to Bruno: for $0$ she measures along $z$, for $1$ along $x$. Bruno always measures along $z$. What does he see in the two cases?
 
 **Ada along $z$.** Bruno has $\ket0$ or $\ket1$, evenly: $+$ half of the time.
@@ -125,7 +125,7 @@ Ada wants to send a bit to Bruno: for $0$ she measures along $z$, for $1$ along 
 **The reading.** Two different stories, the same coin. If Bruno could copy his qubit, a thousand copies would tell the two cases apart: the ban on copying and the ban on telephoning hold each other up.
 :::
 
-::: esempio A less bound pair
+::: esempio Violation with partial entanglement
 With $\sqrt{0.9}\,\ket{00}+\sqrt{0.1}\,\ket{11}$, what is the correlation if the two instruments are both along $z$? And if they are both along $x$?
 
 **Along $z$.** Always equal: $E=1$, and Ada alone reads $+$ in $90\%$ of cases.
@@ -176,21 +176,21 @@ The last two lines contain the inequality of the three angles: on the left the d
 
 ## Common mistakes {#errori}
 
-::: errore Faster than light
+::: errore Correlation interpreted as a signal
 One often reads that on measuring one qubit the other “changes instantly”. What changes is what Ada can predict about Bruno. The frequencies Bruno observes stay identical, and to discover the correlation the two must exchange the results by ordinary means.
 :::
 
-::: errore Stopping at parallel instruments
+::: errore Comparison limited to parallel axes
 With parallel instruments gloves and qubits behave in the same way, and there seems to be nothing to explain. The whole difference is at the intermediate angles: Einstein, Podolsky and Rosen looked at the extreme cases, Bell at those in between.
 :::
 
-::: errore Using the same sign for all the Bell pairs
+::: errore Common sign for all Bell states
 With $\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ parallel instruments always give **opposite** answers, and $E=-\cos(\alpha-\beta)$. Many books use that pair: before comparing a sign check the state.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Reading two notebooks [base]
+::: esercizio Angle from the frequency of agreement [base]
 On $400$ pairs Ada and Bruno have equal answers $342$ times. What is the correlation? What angle, roughly, is there between the instruments, if the pair is that of the lesson?
 >>> soluzione
 **The correlation.** $\tfrac{342-58}{400}=0.71$.
@@ -198,7 +198,7 @@ On $400$ pairs Ada and Bruno have equal answers $342$ times. What is the correla
 **The angle.** $\arccos0.71\approx 45°$.
 :::
 
-::: esercizio Turning together [base]
+::: esercizio Invariance under common rotations [base]
 Ada is at $20°$ and Bruno at $110°$. With what probability are the answers equal? And if both add $35°$?
 >>> soluzione
 **The difference** is $90°$: $\tfrac{1+0}2=50\%$.
@@ -206,7 +206,7 @@ Ada is at $20°$ and Bruno at $110°$. With what probability are the answers equ
 **After the rotation** the difference is the same, and so is the probability.
 :::
 
-::: esercizio Three narrower angles [medio]
+::: esercizio Inequality with angles of 60 degrees [medio]
 Redo the inequality with the angles $0°$, $60°$ and $120°$. What are the two sides for the qubits? And for the hidden arrows?
 >>> soluzione
 **The qubits.** Different answers: $\tfrac{1-\cos60°}2=25\%$ and $\tfrac{1-\cos120°}2=75\%$. The inequality would require $75\%\le50\%$: violated.
@@ -214,7 +214,7 @@ Redo the inequality with the angles $0°$, $60°$ and $120°$. What are the two 
 **The arrows.** $\tfrac{60}{180}=33.3\%$ and $\tfrac{120}{180}=66.7\%$: $66.7\%\le66.7\%$, satisfied at the limit.
 :::
 
-::: esercizio A noisy source [medio]
+::: esercizio Noise threshold for the violation [medio]
 A source emits the right pair with probability $w$, and otherwise two qubits that answer at random. What is the correlation? For what $w$ does the inequality of the three angles, at $0°$, $60°$, $120°$, stop being violated?
 >>> soluzione
 **The correlation.** The random pairs have mean zero: $E=w\cos\theta$.
@@ -224,7 +224,7 @@ A source emits the right pair with probability $w$, and otherwise two qubits tha
 **A caution.** The argument of the three angles assumes answers that are always equal with parallel instruments, and with noise they no longer are. This is why real experiments use the version with four angles of the next lesson.
 :::
 
-::: esercizio The message that does not get through [avanzato]
+::: esercizio Proof of no signalling [avanzato]
 Ada applies any gate $U$ to her qubit, and Bruno measures in a basis $\ket{b_k}$. Starting from a table $M$, write the amplitudes after the gate and show that the probability of each of Bruno's answers stays the same. Where is it used that $U$ is unitary?
 >>> soluzione
 **The table** becomes $UM$. Bruno's answer $k$ selects the vector $M\bar b_k$, which becomes $UM\bar b_k$.
@@ -236,21 +236,21 @@ Ada applies any gate $U$ to her qubit, and Bruno measures in a basis $\ket{b_k}$
 
 ## Did you get it? {#domande}
 
-::: domanda What does Bruno notice?
+::: domanda Local statistics and distant choices
 Halfway through the series Ada stops measuring and goes home. How does Bruno's notebook change?
 (x) It stays as before, and goes on filling with $+$ and $-$ evenly. | His probabilities are independent of what Ada does.
 ( ) The answers all become the same. | Nothing fixes his qubit on one answer.
 ( ) The answers become more random. | They were already as random as can be.
 :::
 
-::: domanda The weak spot of the gloves
+::: domanda Insufficiency of two axes alone
 Why is comparing instruments at $0°$ and $90°$ alone not enough to rule out hidden instructions?
 ( ) Because more than two qubits are needed. | Two qubits and an intermediate angle are enough.
 ( ) Because at $90°$ the detectors are less precise. | Precision does not depend on the angle.
 (x) Because $100\%$, $50\%$ and $0\%$ are also obtained with hidden arrows. | The two curves coincide at $0°$, $90°$ and $180°$.
 :::
 
-::: domanda The order of the measurements
+::: domanda Time order of the measurements
 An astronaut rushing by sees Bruno measure before Ada. The probabilities of the answers, according to the astronaut?
 ( ) They are different, because Bruno chooses first. | The calculation is symmetric in the two.
 ( ) They are equal only with parallel instruments. | They hold for every angle.

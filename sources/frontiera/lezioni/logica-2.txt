@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il cancello della biblioteca ¦ The library gate
+::: problema Formalizzazione di un regolamento ¦ Formalisation of a regulation
 Il regolamento dice: «Il cancello si apre se il badge è valido e non è notte o c'è il custode». È notte, il custode è al suo posto, il tuo badge è scaduto. Il cancello si apre?
 @ The rules say: "The gate opens if the badge is valid and it is not night or the porter is there". It is night, the porter is at his post, your badge has expired. Does the gate open?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A block of flats has a finite number of doors, and the sentence is checked by trying them. On the integers the check is infinite, and the same sentence must be proved.
 
 # esperimento
-::: previsione Il contrario di «tutti» ¦ The opposite of "all"
+::: previsione Negazione di un'affermazione universale ¦ Negation of a universal statement
 Il professore dice: «Tutti gli studenti hanno superato l'esame». Quale frase è vera esattamente quando la sua è falsa?
 @ The professor says: "All the students passed the exam". Which sentence is true exactly when his is false?
 ( ) Nessuno studente ha superato l'esame.
@@ -91,7 +91,7 @@ $$\parte{r}{\forall x\,\exists y}\;R(x,y)\qquad\qquad\parte{c}{\exists y\,\foral
 :::
 Laboratorio e tavole hanno un costo che conviene conoscere. Con $n$ lettere le righe sono $2^n$: otto con tre lettere, più di un milione con venti. Le colonne possibili sono $2^{2^n}$, cioè sedici con due lettere. Tutte e sedici si costruiscono usando soltanto $\lnot$ e $\land$, perché $p\lor q\equiv\lnot(\lnot p\land\lnot q)$. Basta perfino un connettivo solo, $\lnot(p\land q)$, ed è il motivo per cui un intero processore si può costruire con un unico tipo di porta.
 @ Laboratory and tables have a cost worth knowing. With $n$ letters the rows are $2^n$: eight with three letters, more than a million with twenty. The possible columns are $2^{2^n}$, that is sixteen with two letters. All sixteen are built using only $\lnot$ and $\land$, because $p\lor q\equiv\lnot(\lnot p\land\lnot q)$. Even a single connective is enough, $\lnot(p\land q)$, and this is why an entire processor can be built with a single type of gate.
-::: approfondimento Vero a vuoto ¦ Vacuously true
+::: approfondimento Verità vacua ¦ Vacuous truth
 «Tutti i miei elicotteri sono rossi». Chi è privo di elicotteri dice la verità? In logica sì. La frase $\forall x\,\big(H(x)\to R(x)\big)$ si smentisce mostrando un elicottero di un altro colore, e mostrarlo è impossibile. Lo stesso vale per la gemella «tutti i miei elicotteri sono blu», e le due insieme vanno d'accordo: affermano soltanto che gli elicotteri sono zero. La convenzione sembra un cavillo e invece fa risparmiare eccezioni ovunque. Il programma che controlla se tutti gli elementi di un elenco sono positivi risponde di sì davanti all'elenco vuoto, e così l'elenco spezzato in due parti, una delle quali vuota, dà lo stesso risultato dell'elenco intero. Python fa proprio questo: `all([])` vale `True`, `any([])` vale `False`.
 @ "All my helicopters are red". Does someone who has no helicopters tell the truth? In logic, yes. The sentence $\forall x\,\big(H(x)\to R(x)\big)$ is refuted by showing a helicopter of another colour, and showing one is impossible. The same holds for its twin "all my helicopters are blue", and the two together are consistent: they only assert that there are zero helicopters. The convention looks like a quibble and instead saves exceptions everywhere. The program that checks whether all the elements of a list are positive answers yes when faced with the empty list, and so a list split into two parts, one of which is empty, gives the same result as the whole list. Python does exactly this: `all([])` is `True`, `any([])` is `False`.
 :::
@@ -105,7 +105,7 @@ Laboratorio e tavole hanno un costo che conviene conoscere. Con $n$ lettere le r
 @ **From $\exists y\,\forall x$ to $\forall x\,\exists y$.** Let $y_0$ be the element that works for everyone. Given any $x$, choose $y_0$ for it: $R(x,y_0)$ holds. Hence for every $x$ there exists a $y$. The opposite direction fails on the relation $x=y$ between two distinct elements: each has its own, and none works for both. $\square$
 
 # esempi
-::: esempio Una condizione da raddrizzare ¦ A condition to straighten out
+::: esempio Semplificazione di una condizione ¦ Simplification of a condition
 In un programma si legge: `if not (età < 18 or not iscritto)`. Riscriverla senza la negazione esterna.
 @ In a program we read: `if not (age < 18 or not enrolled)`. Rewrite it without the outer negation.
 **I pezzi.** $p$: età sotto $18$; $q$: iscritto. La condizione è $\lnot(p\lor\lnot q)$.
@@ -115,7 +115,7 @@ In un programma si legge: `if not (età < 18 or not iscritto)`. Riscriverla senz
 **Il risultato.** `if età >= 18 and iscritto`: maggiorenne e iscritto. La stessa macchina, scritta in modo leggibile.
 @ **The result.** `if age >= 18 and enrolled`: of age and enrolled. The same machine, written legibly.
 :::
-::: esempio Negare la definizione di limite ¦ Negating the definition of limit
+::: esempio Negazione della definizione di limite ¦ Negation of the definition of limit
 $a_n\to L$ significa $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\varepsilon$. Che cosa significa che $L$ è estraneo al limite?
 @ $a_n\to L$ means $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\varepsilon$. What does it mean that $L$ is not the limit?
 **La negazione attraversa.** $\exists\varepsilon>0\;\forall N\;\exists n>N\;\;|a_n-L|\ge\varepsilon$.
@@ -125,7 +125,7 @@ $a_n\to L$ significa $\forall\varepsilon>0\;\exists N\;\forall n>N\;\;|a_n-L|<\v
 **Un caso.** Per $(-1)^n$ e $L=1$: con $\varepsilon=1$ ogni $n$ dispari sta a distanza $2$, e di dispari ce ne sono oltre ogni $N$.
 @ **A case.** For $(-1)^n$ and $L=1$: with $\varepsilon=1$ every odd $n$ is at distance $2$, and there are odd numbers beyond every $N$.
 :::
-::: esempio Il più grande dei numeri ¦ The largest of numbers
+::: esempio Ordine dei quantificatori sui naturali ¦ Order of the quantifiers over the naturals
 Sui numeri naturali, $\forall x\,\exists y\;(y>x)$ e $\exists y\,\forall x\;(y>x)$ sono vere o false?
 @ On the natural numbers, are $\forall x\,\exists y\;(y>x)$ and $\exists y\,\forall x\;(y>x)$ true or false?
 **La prima.** Vera: dato $x$ si prende $y=x+1$. Il testimone cambia con $x$.
@@ -164,21 +164,21 @@ La seconda coppia è l'errore più comune: negando una «o» si dimentica di tra
 @ The second pair is the most common mistake: when negating an "or" we forget to turn it into an "and". The rows counted are eight because the letter $r$ is there too.
 
 # errori
-::: errore Negare una frase cambiandone soltanto l'inizio ¦ Negating a sentence by changing only its beginning
+::: errore Negazione limitata al quantificatore ¦ Negation limited to the quantifier
 La negazione di «ogni libro ha un errore» è «c'è un libro senza errori». «Ogni libro è senza errori» è un'altra affermazione, molto più forte.
 @ The negation of "every book has a mistake" is "there is a book without mistakes". "Every book is without mistakes" is another claim, much stronger.
 :::
-::: errore Leggere $\lor$ come un'alternativa secca ¦ Reading $\lor$ as a strict alternative
+::: errore Disgiunzione letta come esclusiva ¦ Disjunction read as exclusive
 «Sconto per chi ha meno di $18$ anni o è studente» vale anche per lo studente di sedici anni. L'alternativa che esclude ha un simbolo suo, $\oplus$, e va dichiarata.
 @ "Discount for those under $18$ or students" also applies to the sixteen-year-old student. The alternative that excludes has a symbol of its own, $\oplus$, and must be declared.
 :::
-::: errore Scambiare i quantificatori ¦ Swapping the quantifiers
+::: errore Scambio di quantificatori diversi ¦ Exchange of different quantifiers
 «Per ogni malattia esiste una cura» e «esiste una cura per ogni malattia» si distinguono a fatica nel parlato. Nella formula sono $\forall m\,\exists c$ e $\exists c\,\forall m$, e la seconda promette la medicina universale.
 @ "For every illness there is a cure" and "there is a cure for every illness" are hard to tell apart in speech. In the formula they are $\forall m\,\exists c$ and $\exists c\,\forall m$, and the second promises the universal medicine.
 :::
 
 # esercizi
-::: esercizio Il cancello, due volte ¦ The gate, twice [base]
+::: esercizio Due interpretazioni di una frase ambigua ¦ Two readings of an ambiguous sentence [base]
 Con $b$ badge valido, $n$ notte, $c$ custode, scrivi le due letture del regolamento e trova una riga in cui differiscono, diversa da quella del problema.
 @ With $b$ valid badge, $n$ night, $c$ porter, write the two readings of the rules and find a row in which they differ, different from the one in the problem.
 >>> soluzione
@@ -191,7 +191,7 @@ Con $b$ badge valido, $n$ notte, $c$ custode, scrivi le due letture del regolame
 **La riga.** Di giorno, custode presente, badge scaduto: $b$ falsa, $n$ falsa, $c$ vera.
 @ **The row.** By day, porter present, expired badge: $b$ false, $n$ false, $c$ true.
 :::
-::: esercizio Negare quattro frasi ¦ Negating four sentences [base]
+::: esercizio Negazione di proposizioni composte ¦ Negation of compound propositions [base]
 Nega: «piove e fa freddo»; «se studio passo l'esame»; «c'è un volo ogni giorno della settimana»; «esiste un numero primo pari».
 @ Negate: "it is raining and it is cold"; "if I study I pass the exam"; "there is a flight every day of the week"; "there is an even prime number".
 >>> soluzione
@@ -201,7 +201,7 @@ Nega: «piove e fa freddo»; «se studio passo l'esame»; «c'è un volo ogni gi
 **Le altre.** «C'è un giorno senza voli». «Tutti i numeri primi sono dispari», che è falsa per colpa del $2$.
 @ **The others.** "There is a day without flights". "All prime numbers are odd", which is false because of $2$.
 :::
-::: esercizio Tautologie ¦ Tautologies [medio]
+::: esercizio Riconoscimento delle tautologie ¦ Recognition of tautologies [medio]
 Quali sono tautologie? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to p)$; $\big((p\to q)\land p\big)\to q$.
 @ Which are tautologies? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to p)$; $\big((p\to q)\land p\big)\to q$.
 >>> soluzione
@@ -214,7 +214,7 @@ Quali sono tautologie? $p\lor\lnot p$; $(p\to q)\lor(q\to p)$; $(p\to q)\to(q\to
 **La terza.** Falsa con $p$ falsa e $q$ vera: è il passaggio da una frase alla conversa.
 @ **The third.** False with $p$ false and $q$ true: it is the step from a sentence to its converse.
 :::
-::: esercizio Tradurre con i quantificatori ¦ Translating with quantifiers [medio]
+::: esercizio Traduzione con due quantificatori ¦ Translation with two quantifiers [medio]
 Sia $A(x,y)$ «$x$ ammira $y$». Scrivi: «qualcuno è ammirato da tutti»; «ognuno ammira qualcuno»; «qualcuno non ammira nessuno». Poi nega la prima.
 @ Let $A(x,y)$ be "$x$ admires $y$". Write: "someone is admired by everyone"; "everyone admires someone"; "someone admires no one". Then negate the first.
 >>> soluzione
@@ -227,7 +227,7 @@ Sia $A(x,y)$ «$x$ ammira $y$». Scrivi: «qualcuno è ammirato da tutti»; «og
 **La negazione della prima.** $\forall y\,\exists x\,\lnot A(x,y)$: ogni persona ha almeno qualcuno che è lontano dall'ammirarla.
 @ **The negation of the first.** $\forall y\,\exists x\,\lnot A(x,y)$: every person has at least someone who does not admire them.
 :::
-::: esercizio Un connettivo per tutti ¦ One connective for all [avanzato]
+::: esercizio Completezza del connettivo di Sheffer ¦ Completeness of the Sheffer stroke [avanzato]
 Poni $p\mid q\equiv\lnot(p\land q)$. Scrivi $\lnot p$, $p\land q$ e $p\lor q$ usando soltanto $\mid$.
 @ Set $p\mid q\equiv\lnot(p\land q)$. Write $\lnot p$, $p\land q$ and $p\lor q$ using only $\mid$.
 >>> soluzione
@@ -245,7 +245,7 @@ Poni $p\mid q\equiv\lnot(p\land q)$. Scrivi $\lnot p$, $p\land q$ e $p\lor q$ us
 :::
 
 # domande
-::: domanda Una negazione da scegliere ¦ A negation to choose
+::: domanda Negazione di una frase quantificata ¦ Negation of a quantified sentence
 «Ogni utente ha una password lunga almeno dodici caratteri.» La negazione è:
 @ "Every user has a password at least twelve characters long." The negation is:
 ( ) Ogni utente ha una password più corta di dodici caratteri. | Troppo: per smentire «ogni» basta un caso.
@@ -255,7 +255,7 @@ Poni $p\mid q\equiv\lnot(p\land q)$. Scrivi $\lnot p$, $p\land q$ e $p\lor q$ us
 ( ) C'è un utente con una password di almeno dodici caratteri. | Il quantificatore è cambiato, la proprietà è rimasta com'era.
 @ There is a user with a password of at least twelve characters. | The quantifier has changed, the property has stayed as it was.
 :::
-::: domanda Quando la freccia è vera ¦ When the arrow is true
+::: domanda Valori di verità dell'implicazione ¦ Truth values of implication
 «Se il treno è in ritardo, il biglietto è rimborsato.» Il treno arriva puntuale e il biglietto non viene rimborsato. La frase è:
 @ "If the train is late, the ticket is refunded." The train arrives on time and the ticket is not refunded. The sentence is:
 ( ) Falsa. | Lo sarebbe con un ritardo senza rimborso.
@@ -265,7 +265,7 @@ Poni $p\mid q\equiv\lnot(p\land q)$. Scrivi $\lnot p$, $p\land q$ e $p\lor q$ us
 ( ) Né vera né falsa. | Ogni proposizione ha uno dei due valori, e la tavola dice quale.
 @ Neither true nor false. | Every proposition has one of the two values, and the table says which.
 :::
-::: domanda L'ordine dei quantificatori ¦ The order of quantifiers
+::: domanda Quantificatori sui numeri reali ¦ Quantifiers over the real numbers
 Sui numeri reali, quale frase è vera?
 @ On the real numbers, which sentence is true?
 ( ) $\exists y\,\forall x\;(x+y=0)$ | Servirebbe un solo opposto per tutti i numeri.

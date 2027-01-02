@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'isola dei cavalieri e dei furfanti
+::: problema Cavalieri e furfanti
 Sull'isola i cavalieri dicono sempre il vero e i furfanti sempre il falso. Ada dice: «Bruno e Carla sono dello stesso tipo». Bruno: «Almeno uno fra Ada e Carla è un furfante». Carla: «Ada è un cavaliere». Chi è chi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Sessanta interruttori
+::: previsione Crescita esponenziale dei casi
 Un programma prova un milione di combinazioni al secondo. Con $30$ interruttori impiega circa $18$ minuti a provarle tutte. Quanto impiega con $60$?
 ( ) Il doppio, $36$ minuti.
 ( ) Circa un giorno.
@@ -79,7 +79,7 @@ Delle otto assegnazioni se ne è guardata una intera, e quattro sono state scart
 
 Il verso contrario, dalla tavola alla formula, è altrettanto utile. Per ogni riga in cui l'uscita è vera si scrive la «e» dei letterali di quella riga, e si uniscono con «o»: è la **forma normale disgiuntiva**. Chi progetta un circuito parte di solito da lì: descrive in una tavola che cosa deve accadere, ne ricava la formula, e la semplifica per usare meno porte.
 
-::: approfondimento Dove si nascondono le formule difficili
+::: approfondimento Transizione di fase nella soddisfacibilità
 Si prendono a caso clausole di tre letterali su $n$ lettere. Con poche clausole una soluzione si trova subito, perché i vincoli sono larghi. Con moltissime si scopre presto che è impossibile soddisfarli. Le formule che fanno faticare i programmi stanno in mezzo, attorno a $4{,}27$ clausole per lettera, dove la probabilità di avere una soluzione crolla da quasi uno a quasi zero. Il passaggio diventa più brusco al crescere di $n$, come il ghiaccio che fonde a una temperatura precisa, e i fisici della materia disordinata hanno contribuito a studiarlo con i loro metodi. Le formule che nascono dalla pratica sono diverse da quelle casuali: hanno una struttura, e i programmi moderni la sfruttano per risolverne di enormi, con milioni di clausole, in pochi minuti. Resta la garanzia mancante: una formula piccola e cattiva può bloccarli per anni.
 :::
 
@@ -91,7 +91,7 @@ Si prendono a caso clausole di tre letterali su $n$ lettere. Con poche clausole 
 
 ## Esempi svolti {#esempi}
 
-::: esempio I furfanti, ragionando
+::: esempio Formalizzazione di tre dichiarazioni
 Le tre frasi del problema diventano $a\leftrightarrow(b\leftrightarrow c)$, $b\leftrightarrow(\lnot a\lor\lnot c)$, $c\leftrightarrow a$.
 
 **La più semplice prima.** La terza dice che $a$ e $c$ hanno lo stesso valore.
@@ -101,7 +101,7 @@ Le tre frasi del problema diventano $a\leftrightarrow(b\leftrightarrow c)$, $b\l
 **Caso $a$ e $c$ false.** La seconda dà $b$ vera. La prima chiede $b\leftrightarrow c$ falsa, e lo è. Soluzione unica: soltanto Bruno è un cavaliere.
 :::
 
-::: esempio Un voto a maggioranza
+::: esempio Circuito di maggioranza
 Tre sensori controllano una valvola, e si agisce quando almeno due sono d'accordo. Quale formula realizza il circuito?
 
 **La tavola.** L'uscita è vera in quattro righe su otto: tre con due sensori accesi, una con tutti e tre.
@@ -111,7 +111,7 @@ Tre sensori controllano una valvola, e si agisce quando almeno due sono d'accord
 **La semplificazione.** Ogni coppia accesa basta: $(a\land b)\lor(a\land c)\lor(b\land c)$. Cinque operazioni al posto di quattordici, e un sensore guasto da solo lascia l'uscita com'era.
 :::
 
-::: esempio Un orario di esami
+::: esempio Orario di esami come problema di vincoli
 Matematica e fisica hanno studenti in comune, e così fisica e informatica, matematica e informatica. Bastano due giornate?
 
 **Le lettere.** $m,f,i$: vera se l'esame è il primo giorno, falsa se è il secondo.
@@ -161,21 +161,21 @@ Il primo risultato conferma il ragionamento: le lettere $1$ e $3$, Ada e Carla, 
 
 ## Gli errori tipici {#errori}
 
-::: errore Tradurre ciò che uno dice con ciò che è
+::: errore Traduzione errata di una dichiarazione
 Se Ada dice $F$, la formula è $a\leftrightarrow F$. Scrivere soltanto $a\to F$ usa metà della regola, quella dei cavalieri, e lascia liberi i furfanti di dire il vero.
 :::
 
-::: errore Dimenticare un vincolo ovvio
+::: errore Vincolo implicito omesso
 Chi scrive l'orario sa che ogni esame va fatto. La formula lo ignora finché manca la clausola «giorno 1 o giorno 2 o giorno 3», e la soluzione più comoda diventa non fissare alcun esame. Una macchina risolve ciò che è scritto.
 :::
 
-::: errore Credere che insoddisfacibile voglia dire falso
+::: errore Insoddisfacibilità confusa con falsità
 Una formula può essere falsa con i valori di oggi e vera con altri. Insoddisfacibile significa falsa con **tutti** i valori, ed è un'informazione molto più forte: la negazione è una tautologia.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due abitanti [base]
+::: esercizio Deduzione su due abitanti [base]
 Ada dice: «Io sono un furfante oppure Bruno è un cavaliere». Che cosa sono?
 >>> soluzione
 **La formula.** $a\leftrightarrow(\lnot a\lor b)$.
@@ -185,7 +185,7 @@ Ada dice: «Io sono un furfante oppure Bruno è un cavaliere». Che cosa sono?
 **Caso $a$ vera.** Serve $\lnot a\lor b$ vera, quindi $b$ vera. Sono entrambi cavalieri.
 :::
 
-::: esercizio In forma di clausole [base]
+::: esercizio Forma normale congiuntiva [base]
 Porta in forma normale congiuntiva: $p\to(q\land r)$; $(p\lor q)\to r$.
 >>> soluzione
 **La prima.** $\lnot p\lor(q\land r)\equiv(\lnot p\lor q)\land(\lnot p\lor r)$.
@@ -193,7 +193,7 @@ Porta in forma normale congiuntiva: $p\to(q\land r)$; $(p\lor q)\to r$.
 **La seconda.** $\lnot(p\lor q)\lor r\equiv(\lnot p\land\lnot q)\lor r\equiv(\lnot p\lor r)\land(\lnot q\lor r)$.
 :::
 
-::: esercizio Una ricerca a mano [medio]
+::: esercizio Ricerca manuale di un'assegnazione [medio]
 Trova una soluzione di $(p\lor q)\land(\lnot p\lor r)\land(\lnot q\lor\lnot r)\land(p\lor\lnot r)$, partendo da $p$ vera. Poi di' se esistono soluzioni con $p$ falsa.
 >>> soluzione
 **Con $p$ vera.** Restano $r$ e $\lnot q\lor\lnot r$. La clausola unitaria obbliga $r$ vera, poi $q$ falsa. Soluzione: $p,r$ vere, $q$ falsa.
@@ -201,7 +201,7 @@ Trova una soluzione di $(p\lor q)\land(\lnot p\lor r)\land(\lnot q\lor\lnot r)\l
 **Con $p$ falsa.** Restano $q$, $\lnot q\lor\lnot r$, $\lnot r$: $q$ vera e $r$ falsa, tutto soddisfatto. Una seconda soluzione esiste.
 :::
 
-::: esercizio Dalla tavola al circuito [medio]
+::: esercizio Interruttori e disgiunzione esclusiva [medio]
 Una luce ha due interruttori: premendone uno qualsiasi cambia stato. È spenta quando entrambi sono in basso. Scrivi la tavola con $a,b$ vere per «in alto», la forma disgiuntiva, e il connettivo corrispondente.
 >>> soluzione
 **La tavola.** In basso entrambi: spenta. Uno solo in alto: accesa. Tutti e due in alto: spenta, perché la seconda pressione cambia ancora stato.
@@ -211,7 +211,7 @@ Una luce ha due interruttori: premendone uno qualsiasi cambia stato. È spenta q
 **Il connettivo.** $a\oplus b$. Con tre interruttori la stessa idea dà $a\oplus b\oplus c$.
 :::
 
-::: esercizio Un sudoku tascabile [avanzato]
+::: esercizio Sudoku come formula proposizionale [avanzato]
 Una griglia $2\times2$ va riempita con $1$ e $2$ in modo che righe e colonne abbiano numeri diversi. In alto a sinistra c'è $1$. Scrivi il problema come clausole, risolvilo, e conta lettere e clausole di un sudoku $9\times9$ usando una lettera per ogni terna riga, colonna, numero.
 >>> soluzione
 **Le lettere.** Con due soli numeri ne basta una per casella: $a,b$ sopra, $c,d$ sotto, vera se c'è $1$.
@@ -225,21 +225,21 @@ Una griglia $2\times2$ va riempita con $1$ e $2$ in modo che righe e colonne abb
 
 ## Hai capito? {#domande}
 
-::: domanda La clausola unitaria
+::: domanda Propagazione unitaria
 Durante una ricerca restano le clausole $\lnot q$, $p\lor q$, $\lnot p\lor r$. Che cosa se ne ricava senza tentativi?
 (x) $q$ falsa, $p$ vera, $r$ vera. | Ogni semplificazione produce una nuova clausola unitaria.
 ( ) Soltanto $q$ falsa. | Tolta $q$ dalla seconda resta $p$, che è unitaria.
 ( ) Che la formula è insoddisfacibile. | Nessuna clausola si svuota.
 :::
 
-::: domanda Che cosa dice l'isolano
+::: domanda Conclusione da una dichiarazione falsa
 Un abitante afferma $F$, e si sa che $F$ è falsa. Che cosa si conclude?
 ( ) Niente, potrebbe essersi sbagliato. | Sull'isola un cavaliere dice sempre il vero.
 ( ) È un cavaliere. | Un cavaliere afferma soltanto frasi vere.
 (x) È un furfante. | $a\leftrightarrow F$ con $F$ falsa dà $a$ falsa.
 :::
 
-::: domanda Una formula con molte lettere
+::: domanda Difficoltà effettiva e numero di variabili
 Per una formula con $300$ lettere un risolutore risponde in un secondo «insoddisfacibile». È credibile?
 ( ) No, dovrebbe provare $2^{300}$ righe. | Una mossa può scartarne una quantità enorme.
 (x) Sì, se i vicoli ciechi arrivano presto. | L'albero visitato può essere piccolissimo.

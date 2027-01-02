@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A hundred qubits in agreement
+::: problema GHZ state on a hundred qubits
 You want to put a hundred qubits in the state $\tfrac1{\sqrt2}(\ket{0\cdots0}+\ket{1\cdots1})$. The circuit has one $H$ and ninety-nine CNOTs. Drawing it by hand is tedious, and tomorrow one with two hundred will be needed. How does one write it once and for all?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the program can be modified. On the left the circuit it builds appears, on the right what is read by running it a thousand times.
 
-::: previsione A single number changed
+::: previsione Extension of the number of qubits
 The program has `QuantumCircuit(3)`, an $H$ on qubit $2$ and a loop of CNOTs going down from $2$ to $0$. If the line with the $H$ is removed, what is read?
 (x) Always $000$.
 ( ) $000$ and $111$, half and half.
@@ -85,7 +85,7 @@ $$(U_k\cdots U_2U_1)^{-1}=U_1^{-1}U_2^{-1}\cdots U_k^{-1}.$$
 
 It is the simplest way to test a circuit: run it, undo it and check that one is back at $\ket{0\cdots0}$.
 
-::: approfondimento Simulating with Python and simulating with a machine
+::: approfondimento Exact simulation and machine simulation
 `Statevector(qc)` computes all the amplitudes, and serves to understand. Every amplitude takes $16$ bytes: thirty qubits ask for $17$ gigabytes, forty for seventeen thousand. A real machine does the opposite: it accepts hundreds of qubits and returns only counts. A well-written program separates construction from execution, and the same circuit can be handed to one or to the other.
 :::
 
@@ -97,7 +97,7 @@ It is the simplest way to test a circuit: run it, undo it and check that one is 
 
 ## Worked examples {#esempi}
 
-::: esempio Reading a loop inside a loop
+::: esempio Number of gates in a nested loop
 How many gates does this program build, as a function of $n$?
 
 ```qiskit Two loops, one inside the other
@@ -126,7 +126,7 @@ for n in (3, 10, 100):
 **The reading.** Two nested loops, quadratic growth, as in [classical algorithms](unit:costo-degli-algoritmi-1). This circuit will come back: it is the skeleton of the quantum Fourier transform.
 :::
 
-::: esempio A function that returns a circuit
+::: esempio Function generating circuits
 Write a function that returns a circuit with $n$ data qubits and one answer qubit, number $n$, which receives the sum of the data modulo $2$.
 
 **The body.** `qc = QuantumCircuit(n + 1)`, then the loop `for q in range(n): qc.cx(q, n)`, finally `return qc`.
@@ -136,7 +136,7 @@ Write a function that returns a circuit with $n$ data qubits and one answer qubi
 **The reading.** Returning the circuit, instead of running it inside the function, allows it to be composed with others, inverted and its gates counted.
 :::
 
-::: esempio Compute, use, undo
+::: esempio Computation, use and inverse computation
 A circuit `forward` writes a result on the service qubits, a circuit `copy` uses it. Then one must [clean up](unit:porte-a-piu-qubit-3).
 
 **The line.** `qc = forward.compose(copy).compose(forward.inverse())`.
@@ -188,21 +188,21 @@ The drawing puts qubit $2$ at the top, as in all the figures of this galaxy. Wit
 
 ## Common mistakes {#errori}
 
-::: errore Asking a qubit while building
+::: errore Measurement used during construction
 In a line such as `if qc.measure(0, 0) == 1:` the command `measure` adds an item to the list, and no bit is read. The decision must be written inside the circuit, with the instructions of the next lesson.
 :::
 
-::: errore Swapping control and target
+::: errore Inversion of control and target
 In `cx(a, b)` the first is the control. Inverting them often gives a circuit that works on the configurations tried and fails on the others.
 :::
 
-::: errore Trusting a program that runs
+::: errore Correctness inferred from execution
 An index off by one almost always produces a valid circuit. Before moving to a hundred qubits one tries two and three, looks at the drawing and checks the amplitudes.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio What does it build? [base]
+::: esercizio Gates produced by a loop [base]
 Write the list of gates produced by `for k in range(3): qc.cx(k, k + 1)` on four qubits, and say what happens to $\ket{0001}$, with qubit $0$ on the right.
 >>> soluzione
 **The gates.** `cx(0, 1)`, `cx(1, 2)`, `cx(2, 3)`.
@@ -210,7 +210,7 @@ Write the list of gates produced by `for k in range(3): qc.cx(k, k + 1)` on four
 **The path.** $0001\to0011\to0111\to1111$: the value $1$ propagates along the chain.
 :::
 
-::: esercizio Writing the inverse [base]
+::: esercizio Inverse circuit in Qiskit [base]
 A circuit is built with `qc.h(1)`, `qc.t(1)`, `qc.cx(1, 0)`, `qc.s(0)`. Write by hand the lines of `qc.inverse()`.
 >>> soluzione
 **The order.** Start from the last one.
@@ -218,7 +218,7 @@ A circuit is built with `qc.h(1)`, `qc.t(1)`, `qc.cx(1, 0)`, `qc.s(0)`. Write by
 **The lines.** `qc.sdg(0)`, `qc.cx(1, 0)`, `qc.tdg(1)`, `qc.h(1)`. $H$ and CNOT are their own inverses.
 :::
 
-::: esercizio How many gates, how many columns [medio]
+::: esercizio Number of gates and depth [medio]
 The function that doubles is called with $n=20$. How many gates does it build? How many columns does it take? And the chain?
 >>> soluzione
 **The gates.** One $H$ and $19$ CNOTs in both cases: $20$.
@@ -228,7 +228,7 @@ The function that doubles is called with $n=20$. How many gates does it build? H
 **The chain.** $19$ columns plus one: $20$.
 :::
 
-::: esercizio Finding the mistake [medio]
+::: esercizio Detection of an index error [medio]
 The loop `for k in range(n): qc.swap(k, n - 1 - k)` should swap the qubits in symmetric positions, the first with the last and so on. With $n=4$ the circuit leaves everything as it was. Why? Correct it.
 >>> soluzione
 **The passes.** $k=0$ swaps $0$ and $3$; $k=1$ swaps $1$ and $2$; $k=2$ swaps $2$ and $1$ again; $k=3$ swaps $3$ and $0$ again.
@@ -238,7 +238,7 @@ The loop `for k in range(n): qc.swap(k, n - 1 - k)` should swap the qubits in sy
 **The correction.** `for k in range(n // 2):`.
 :::
 
-::: esercizio An adder written by a program [avanzato]
+::: esercizio Increment of a binary number [avanzato]
 You want to add $1$ to the number written on $n$ qubits, with qubit $0$ the least significant. Qubit $k$ flips when all those below it are $1$. Write the loop with `qc.mcx(controls, target)`, which is an $X$ with a list of controls. In which order do the qubits go?
 >>> soluzione
 **The rule.** Every qubit must look at the old values of those below. So one starts from the highest, while the others are still untouched.
@@ -252,21 +252,21 @@ You want to add $1$ to the number written on $n$ qubits, with qubit $0$ the leas
 
 ## Did you get it? {#domande}
 
-::: domanda When the qubits move
+::: domanda Construction and execution
 A program builds a circuit with a loop of a thousand passes and then runs it once. How many times is the loop executed by the quantum machine?
 ( ) A thousand. | The machine executes gates, and the loop is no longer there.
 ( ) Once. | Even once would be too many: the loop belongs to the program.
 (x) None: it receives the list already unrolled. | The loop took place in Python, during construction.
 :::
 
-::: domanda A variable for a qubit
+::: domanda Classical condition and controlled gate
 A student wants an $X$ to be added on qubit $0$ if qubit $1$ is $1$, without measuring anything. What do you advise?
 ( ) To build two circuits and choose the right one. | To choose one would have to know the value before starting.
 (x) `qc.cx(1, 0)`. | The decision belongs to the circuit, and a control takes it even in superposition.
 ( ) `if qc.data[1] == 1: qc.x(0)`. | That line looks at the list of instructions, which ignores the values.
 :::
 
-::: domanda Testing without knowing the answer
+::: domanda Limits of testing by inversion
 The circuit `qc.compose(qc.inverse())` always returns to $0\cdots0$. What does it prove?
 (x) Only that machine and tools work on that circuit. | To know whether it is the right one, cases with a known answer are needed.
 ( ) That `qc` does what you wanted. | A wrong circuit undoes itself perfectly too.

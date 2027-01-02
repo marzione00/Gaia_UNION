@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An almost invisible difference
+::: problema Difference of high order
 Near zero $\sin(\tan x)$ and $\tan(\sin x)$ look like the same function: at $x=0.3$ they are $0.304426$ and $0.304435$. Are they really different? If so, by how much, and which of the two is larger?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Who wins
+::: previsione Leading order of a sum
 Near zero, what remains of $e^x\cos x-1-x$?
 ( ) a term in $x^2$
 (x) a term in $x^3$
@@ -85,7 +85,7 @@ Two shortcuts save many calculations. The first is **parity**: if $f$ is even th
 
 The same reasoning completes the test that was silent in the station on derivatives. If at $c$ the derivatives vanish up to the $(n-1)$-th and $f^{(n)}(c)\neq0$, then $f(x)-f(c)\approx\tfrac{f^{(n)}(c)}{n!}(x-c)^n$. With $n$ even the sign is constant: a minimum if $f^{(n)}(c)>0$, a maximum if it is negative. With $n$ odd the sign changes: a horizontal inflection.
 
-::: approfondimento Why L'Hôpital's rule is slower
+::: approfondimento Comparison with L'Hôpital's rule
 L'Hôpital's rule calculates a $\tfrac00$ limit by differentiating numerator and denominator. It is an expansion done one rung at a time: every application removes a power of $x$ from both. For $\tfrac{x-\sin x}{x^3}$ three steps are needed, each with the check that the form is still indeterminate. With the expansion $\sin x=x-\tfrac{x^3}6+o(x^3)$ the result $\tfrac16$ is read off. When the functions are composite the difference becomes great: the derivatives get longer at every step, the polynomials get shorter. The rule bears the name of the marquis who published it in 1696, in the first textbook of differential calculus; it had been found by Johann Bernoulli, whom he paid for his lessons. It remains handy when the ratio is simple and the derivatives can be written at sight, as in $\tfrac{\ln x}{x-1}$ for $x\to1$; in the other cases it pays to ask first which power is in command, and the expansion says so at once.
 :::
 
@@ -99,7 +99,7 @@ By uniqueness, an expansion found by any means is Taylor's: calculating the deri
 
 ## Worked examples {#esempi}
 
-::: esempio A composite logarithm
+::: esempio Expansion of $\ln(\cos x)$
 Expand $\ln(\cos x)$ up to $x^4$.
 
 **The inner function.** $\cos x=1+u$ with $u=-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$, which at zero is $0$.
@@ -111,7 +111,7 @@ Expand $\ln(\cos x)$ up to $x^4$.
 **The check.** At $x=0.3$: $-0.045675$ against $-0.045692$.
 :::
 
-::: esempio A limit in three lines
+::: esempio Limit of a quotient of infinitesimals
 $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
 
 **The denominator.** $\tfrac{x^3}6+o(x^3)$: we work at order $3$.
@@ -121,7 +121,7 @@ $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
 **The ratio.** $\tfrac{1/3}{1/6}=2$. With the calculator, at $x=0.1$ we obtain $2.002$.
 :::
 
-::: esempio A difference between infinities
+::: esempio Indeterminate form $\infty-\infty$
 $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
 
 **Factoring.** $x\left(\sqrt{1+\tfrac1x}-1\right)$: the small quantity is $t=\tfrac1x$.
@@ -131,7 +131,7 @@ $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
 **The result.** $x\left(\tfrac1{2x}-\tfrac1{8x^2}+\dots\right)=\tfrac12-\tfrac1{8x}+\dots\to\tfrac12$. The second term tells how we get there: from below, with a gap that at $x=100$ is about one thousandth.
 :::
 
-::: esempio Which curve lies above
+::: esempio Local comparison of two functions
 Near zero, which is larger between $\cos x$ and $e^{-x^2/2}$?
 
 **The expansions.** $\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$; $e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8+o(x^4)$.
@@ -177,21 +177,21 @@ The two functions coincide up to $x^6$ and part at the seventh power: $\sin(\tan
 
 ## Common mistakes {#errori}
 
-::: errore Stopping too early
+::: errore Insufficient order of expansion
 In $\tfrac{x-\sin x}{x^3}$ putting $\sin x\approx x$ gives $\tfrac0{x^3}$ and seems to say zero. The information is in the term thrown away. Before substituting we look at the order of the denominator.
 :::
 
-::: errore Composing when g(0) is different from zero
+::: errore Composition with a non-zero initial value
 The expansion of $e^u$ at zero is for small $u$. For $e^{\cos x}$ we factor: $e\cdot e^{\cos x-1}$, and now the exponent tends to zero.
 :::
 
-::: errore Cancelling little o's
+::: errore Cancellation of little-o symbols
 $o(x^2)-o(x^2)$ remains $o(x^2)$. Each symbol stands for an unknown quantity: two different unknowns have an unknown difference.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Products and substitutions [base]
+::: esercizio Expansions of products and compositions [base]
 Expand up to $x^3$: $\dfrac{\sin x}{1-x}$ and $\sqrt{1+2x}$.
 >>> soluzione
 **The first.** $\left(x-\tfrac{x^3}6\right)(1+x+x^2)=x+x^2+\tfrac56x^3+o(x^3)$.
@@ -199,7 +199,7 @@ Expand up to $x^3$: $\dfrac{\sin x}{1-x}$ and $\sqrt{1+2x}$.
 **The second.** $\sqrt{1+u}=1+\tfrac u2-\tfrac{u^2}8+\tfrac{u^3}{16}$ with $u=2x$: $1+x-\tfrac{x^2}2+\tfrac{x^3}2$.
 :::
 
-::: esercizio Two limits [base]
+::: esercizio Limits with expansions of order two and three [base]
 Calculate $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ and $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$.
 >>> soluzione
 **The first.** $\dfrac{-x^2/2+o(x^2)}{x^2}\to-\dfrac12$.
@@ -207,7 +207,7 @@ Calculate $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ and $\lim_{x\to0}\dfrac{\tan x-\
 **The second.** $\tan x=x+\tfrac{x^3}3+o(x^3)$, hence $\tfrac13+\tfrac16=\tfrac12$.
 :::
 
-::: esercizio A power that tightens [medio]
+::: esercizio Indeterminate form $1^\infty$ by expansions [medio]
 Calculate $\lim_{x\to0}(\cos x)^{1/x^2}$.
 >>> soluzione
 **The logarithm.** $(\cos x)^{1/x^2}=e^{\ln(\cos x)/x^2}$.
@@ -217,7 +217,7 @@ Calculate $\lim_{x\to0}(\cos x)^{1/x^2}$.
 **The result.** $e^{-1/2}\approx0.6065$. At $x=0.1$ the calculator gives $0.6060$.
 :::
 
-::: esercizio What is there at zero [medio]
+::: esercizio Nature of a stationary point [medio]
 Decide whether at $0$ the function $f(x)=x^2-2+2\cos x$ has a maximum, a minimum or an inflection.
 >>> soluzione
 **The expansion.** $2\cos x=2-x^2+\tfrac{x^4}{12}+o(x^4)$, hence $f(x)=\tfrac{x^4}{12}+o(x^4)$.
@@ -225,7 +225,7 @@ Decide whether at $0$ the function $f(x)=x^2-2+2\cos x$ has a maximum, a minimum
 **The reading.** First power even and positive coefficient: a minimum, with $f(0)=0$. The second and third derivatives are zero, and the second derivative test was silent.
 :::
 
-::: esercizio How fast Newton is [avanzato]
+::: esercizio Quadratic convergence of Newton's method [avanzato]
 Let $f(r)=0$ with $f'(r)\neq0$, and $e_n=x_n-r$ the error of Newton's method. Expand $f$ and $f'$ around $r$ and show that $e_{n+1}\approx\dfrac{f''(r)}{2f'(r)}\,e_n^2$.
 >>> soluzione
 **The expansions.** With $e=e_n$: $f(x_n)=f'(r)e+\tfrac12f''(r)e^2+o(e^2)$, $f'(x_n)=f'(r)+f''(r)e+o(e)$.
@@ -237,21 +237,21 @@ Let $f(r)=0$ with $f'(r)\neq0$, and $e_n=x_n-r$ the error of Newton's method. Ex
 
 ## Did you get it? {#domande}
 
-::: domanda How far to expand
+::: domanda Choice of the order of expansion
 The denominator of a limit is $x\,(1-\cos x)$. To which order must the numerator be expanded?
 ( ) To the first. | $x$ is only one factor: the other starts from $x^2$.
 ( ) To the second. | That is the order of $1-\cos x$, and the factor $x$ is missing.
 (x) To the third. | $x\cdot\tfrac{x^2}2=\tfrac{x^3}2$: the terms up to $x^3$ are needed.
 :::
 
-::: domanda What is negligible
+::: domanda Negligible terms
 For $x\to0$ which of these quantities is $o(x^2)$?
 ( ) $5x^2$ | Divided by $x^2$ it gives $5$.
 (x) $1000\,x^3$ | Divided by $x^2$ it gives $1000x$, which tends to zero: the large factor is irrelevant.
 ( ) $x\sin x$ | It is equivalent to $x^2$.
 :::
 
-::: domanda Reading an expansion
+::: domanda Local behaviour from an expansion
 Around zero $f(x)=3-2x^5+o(x^5)$. At zero $f$ has:
 ( ) A maximum, because the coefficient is negative. | Parity matters too: $-2x^5$ is positive on the left and negative on the right.
 (x) An inflection point with horizontal tangent. | The first power present is odd: the function goes down before and after.

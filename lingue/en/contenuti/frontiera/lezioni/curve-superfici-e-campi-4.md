@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A paddle wheel laid in the water
+::: problema Local rotation of a current
 A river flows straight, fast in the middle and slow near the banks. We lay on the water a small paddle wheel with four blades, free to turn. No whirlpool in sight. Will it turn? And if we poured in a dye, would the stain spread or shrink?
 :::
 
@@ -31,7 +31,7 @@ The images of buildings and paddle wheels have two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The paddle wheel in the straight river
+::: previsione Curl of a straight flow
 The field $\mathbf F=(y,0)$ flows horizontally, the faster the larger $y$ is. A paddle wheel laid at $(0,1)$:
 ( ) is carried along without turning
 (x) is carried along and turns clockwise
@@ -88,7 +88,7 @@ Two identities come from the equality of mixed derivatives: $\operatorname{curl}
 
 $$T_t=\alpha\,(T_{xx}+T_{yy}+T_{zz}).$$
 
-::: approfondimento Twenty equations that became four
+::: approfondimento Maxwell's equations
 In 1865 James Clerk Maxwell published the theory of electromagnetism in twenty equations with twenty unknowns, component by component. Twenty years later Oliver Heaviside, a former telegraph operator, almost deaf and without a degree, rewrote them with divergence and curl. They became four: charges are sources of the electric field; the magnetic field has no sources; a changing magnetic field makes the electric one turn; currents and changing electric fields make the magnetic one turn. In empty space, applying the curl twice, out comes a wave travelling at $\tfrac1{\sqrt{\mu_0\varepsilon_0}}=299\,792$ kilometres per second. The two numbers under the root are measured in the laboratory with coils and capacitors, and the result is the speed of light. Maxwell concluded that light is a wave of those fields. A good notation, in this case, showed everybody what was already written.
 :::
 
@@ -106,7 +106,7 @@ that is the flux of $(0,0,R)$ through the upper face, with normal upwards, plus 
 
 ## Worked examples {#esempi}
 
-::: esempio How much we weigh underground
+::: esempio Gravity inside the Earth
 For gravity $\operatorname{div}\mathbf g=-4\pi G\delta$, with $\delta$ the density. Find $g$ inside a uniform planet of radius $R$.
 
 **The symmetry.** On a sphere of radius $\rho$ the field is radial and has the same strength everywhere: the flux is $-4\pi\rho^2g(\rho)$.
@@ -116,7 +116,7 @@ For gravity $\operatorname{div}\mathbf g=-4\pi G\delta$, with $\delta$ the densi
 **The meaning.** Half way to the centre we weigh half as much, at the centre nothing. The outer shells do not count, whatever their thickness: their attractions cancel.
 :::
 
-::: esempio A hurricane and the Earth's rotation
+::: esempio Circulation of a hurricane
 In a hurricane at latitude $20°$ the wind blows at $50$ m/s along a circle of radius $30$ km. What is the average curl of the air inside?
 
 **The circulation.** $2\pi r\,v$, divided by $\pi r^2$: $\tfrac{2v}r=\tfrac{100}{30\,000}=3.3\cdot10^{-3}$ per second.
@@ -148,21 +148,21 @@ The mean stays at $50$: what leaves one cell enters the next, and it is the dive
 
 ## Common mistakes {#errori}
 
-::: errore Looking for the curl in curved lines
+::: errore Curl inferred from the shape of the lines
 The straight current $(y,0)$ has curl $-1$, the whirlpool with the hole has zero curl. The paddle wheel decides, because it feels the differences between one blade and another.
 :::
 
-::: errore Applying the theorem where the field blows up
+::: errore Theorem applied around a singularity
 $\tfrac{\mathbf r}{|\mathbf r|^3}$ has zero divergence at every point where it exists, and flux $4\pi$ through every sphere around the origin. The source is concentrated precisely at the excluded point.
 :::
 
-::: errore Treating the divergence as a vector
+::: errore Divergence treated as a vector
 The divergence is a number, the curl in space is a vector. An expression such as “the curl of the divergence” is meaningless.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two calculations in the plane [base]
+::: esercizio Divergence and curl in the plane [base]
 For $\mathbf F=(x^2y,\;xy^2)$ find divergence and curl. Where is the field without rotation?
 >>> soluzione
 **The divergence.** $2xy+2xy=4xy$.
@@ -170,7 +170,7 @@ For $\mathbf F=(x^2y,\;xy^2)$ find divergence and curl. Where is the field witho
 **The curl.** $y^2-x^2$, zero on the two lines $y=\pm x$.
 :::
 
-::: esercizio A flux without integrating [base]
+::: esercizio Flux by the divergence theorem [base]
 Find the outward flux of $\mathbf F=(x,2y,3z)$ through the sphere of radius $2$.
 >>> soluzione
 **The divergence.** $1+2+3=6$, constant.
@@ -180,7 +180,7 @@ Find the outward flux of $\mathbf F=(x,2y,3z)$ through the sphere of radius $2$.
 **A memory.** With $(0,0,z)$ the divergence is $1$, and the flux is the volume: it is the coincidence found while studying surfaces.
 :::
 
-::: esercizio A field without sources and without vortices [medio]
+::: esercizio Harmonic field [medio]
 Show that $\mathbf F=\nabla(x^2-y^2)$ has zero divergence and zero curl. Which equation is satisfied by a potential whose gradient has zero divergence?
 >>> soluzione
 **The field.** $\mathbf F=(2x,-2y)$: divergence $2-2=0$, curl $0$.
@@ -190,7 +190,7 @@ Show that $\mathbf F=\nabla(x^2-y^2)$ has zero divergence and zero curl. Which e
 **The saddle.** $x^2-y^2$ is a saddle, and it has to be: the two curvatures add up to zero, so an interior maximum or minimum is ruled out.
 :::
 
-::: esercizio Weight in a real planet [medio]
+::: esercizio Gravity with variable density [medio]
 With the density $\delta=13-10\tfrac\rho R$ of the exercise on the Earth in shells, find $g$ half way to the centre, knowing that at the surface it is $9.81$ m/s².
 >>> soluzione
 **The mass inside.** $4\pi R^3\left(\tfrac{13}3x^3-\tfrac{10}4x^4\right)$ with $x=\tfrac\rho R$: for $x=\tfrac12$ it is $4\pi R^3\cdot0.385$, for $x=1$ it is $4\pi R^3\cdot1.833$.
@@ -200,7 +200,7 @@ With the density $\delta=13-10\tfrac\rho R$ of the exercise on the Earth in shel
 **The comparison.** A uniform planet would give $4.9$. The dense core keeps gravity high well below the surface.
 :::
 
-::: esercizio Heat spreading [avanzato]
+::: esercizio Heat kernel [avanzato]
 Check that $T(x,t)=\dfrac1{\sqrt{4\pi\alpha t}}\,e^{-x^2/4\alpha t}$ solves $T_t=\alpha T_{xx}$ and that the total heat is $1$ at every instant. How long does it take for the stain to double its width?
 >>> soluzione
 **The derivatives.** $T_x=-\tfrac x{2\alpha t}T$ and $T_{xx}=\left(\tfrac{x^2}{4\alpha^2t^2}-\tfrac1{2\alpha t}\right)T$. In $t$: $T_t=\left(\tfrac{x^2}{4\alpha t^2}-\tfrac1{2t}\right)T=\alpha T_{xx}$.
@@ -212,21 +212,21 @@ Check that $T(x,t)=\dfrac1{\sqrt{4\pi\alpha t}}\,e^{-x^2/4\alpha t}$ solves $T_t
 
 ## Did you get it? {#domande}
 
-::: domanda A box in the wind
+::: domanda Flux of a solenoidal field
 A field has zero divergence throughout a closed box. The total flux through the six faces:
 ( ) Is zero face by face. | A uniform wind enters through one face and leaves through the opposite one.
 (x) Is zero in total. | Everything that enters leaves.
 ( ) Depends on the shape of the box. | The theorem holds for every closed shape.
 :::
 
-::: domanda The sign of the curl
+::: domanda Interpretation of the sign of the curl
 At a point of the sea the curl of the current is $-0.2$ per second. A buoy with blades, there:
 ( ) Is pushed backwards. | The curl speaks of rotation, the push comes from the field itself.
 (x) Turns clockwise. | The minus sign indicates clockwise, at half that rate in radians.
 ( ) Sinks, because the water converges. | It is the divergence that says whether the water converges.
 :::
 
-::: domanda A gradient that turns
+::: domanda Curl of a gradient
 Somebody claims to have a field $\mathbf F=\nabla U$, with $U$ smooth, and circulation $3$ on a circle. What do we conclude?
 ( ) It is possible if the circle is large. | The size is irrelevant: on every closed curve we return to the same altitude.
 ( ) It is possible if $U$ has a saddle in the circle. | Around a saddle too the complete turn gives zero.

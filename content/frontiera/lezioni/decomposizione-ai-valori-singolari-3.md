@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Troppe soluzioni, o nessuna
+::: problema Sistemi sottodeterminati e incompatibili
 Tre motori spingono una piattaforma. Si conoscono due richieste: la spinta totale e la differenza fra il primo e il terzo. Le incognite sono tre, le equazioni due, e le soluzioni infinite. Quale scegliere? In un altro laboratorio ci sono cento misure per tre incognite, e nessuna soluzione esatta. Esiste una regola unica che dia la risposta più sensata in entrambi i casi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione La soluzione più corta
+::: previsione Soluzione di norma minima
 Il sistema $x+2y=5$, $2x+4y=10$ ha infinite soluzioni: $(5,0)$, $(3,1)$, $(1,2)$, $(-1,3)$, e tutti i punti di una retta. Qual è la più vicina all'origine?
 ( ) $(5,0)$, perché ha uno zero.
 (x) $(1,2)$
@@ -85,7 +85,7 @@ Fra tutti i vettori che rendono minima $\lVert A\vect{x}-\vect{b}\rVert$, $\vect
 
 Le quattro righe sono una formula sola, vista in circostanze diverse. Nei programmi di calcolo è una funzione pronta, e accetta una soglia sotto la quale i valori singolari vengono considerati nulli.
 
-::: approfondimento Trovare il primo strato senza polinomi
+::: approfondimento Metodo delle potenze
 Si parte da una freccia qualsiasi e si applica $A$, poi $A^{\mathsf T}$, poi si riporta la lunghezza a uno. Ripetendo, la componente lungo $\vect{v}_1$ cresce a ogni giro di un fattore $\sigma_1^2$, più di tutte le altre, e dopo poche decine di giri la freccia coincide con $\vect{v}_1$. Allora $\sigma_1=\lVert A\vect{v}_1\rVert$, si ricava $\vect{u}_1$, si toglie lo strato da $A$ e si ricomincia con il secondo. Il metodo è lento quando due valori singolari sono vicini, e ha un pregio notevole: chiede soltanto di moltiplicare $A$ per un vettore. Funziona quindi anche per matrici con miliardi di righe, quasi tutte vuote, che nessuna memoria potrebbe trasformare.
 :::
 
@@ -101,7 +101,7 @@ La seconda somma è fuori dal nostro controllo: è lo scarto inevitabile. La pri
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tutti i passi, per una matrice tre per due
+::: esempio Decomposizione di una matrice tre per due
 Decomporre $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$.
 
 **Autovalori.** $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $3$ con $\tfrac1{\sqrt2}(1,1)$ e $1$ con $\tfrac1{\sqrt2}(1,-1)$. Quindi $\sigma_1=\sqrt3$, $\sigma_2=1$.
@@ -111,7 +111,7 @@ Decomporre $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$.
 **Il controllo.** $\tfrac12\begin{pmatrix}1&1\\1&1\\2&2\end{pmatrix}+\tfrac12\begin{pmatrix}1&-1\\-1&1\\0&0\end{pmatrix}=A$.
 :::
 
-::: esempio Una matrice senza inversa
+::: esempio Pseudoinversa di una matrice singolare
 Trovare $A^+$ per $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ e usarla con $\vect{b}=(5,10)$ e con $\vect{b}=(5,0)$.
 
 **La decomposizione.** $A=(1,2)^{\mathsf T}(1,2)$: un solo strato, con $\sigma_1=5$ e $\vect{u}_1=\vect{v}_1=\tfrac1{\sqrt5}(1,2)$.
@@ -123,7 +123,7 @@ Trovare $A^+$ per $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ e usarla con $\vect{b
 **Secondo caso.** $A^+(5,0)=\left(\tfrac15,\tfrac25\right)$. Il sistema è impossibile; $A\vect{x}=(1,2)$ è la proiezione di $(5,0)$, e lo scarto $(4,-2)$ è perpendicolare a $(1,2)$.
 :::
 
-::: esempio I tre motori
+::: esempio Ripartizione di una spinta fra tre motori
 Si vuole $x_1+x_2+x_3=6$ e $x_1-x_3=2$ con la minima somma dei quadrati delle spinte.
 
 **Le righe.** $(1,1,1)$ e $(1,0,-1)$ sono ortogonali, con quadrati $3$ e $2$. La soluzione più corta è una loro combinazione.
@@ -133,7 +133,7 @@ Si vuole $x_1+x_2+x_3=6$ e $x_1-x_3=2$ con la minima somma dei quadrati delle sp
 **Un'alternativa.** $(4,0,2)$ soddisfa le stesse richieste e costa $20$. La differenza, $(1,-2,1)$, sta nel nucleo: motori che si contrastano, consumo senza effetto.
 :::
 
-::: esempio Una soglia per gli zeri incerti
+::: esempio Soglia per i valori singolari incerti
 Una matrice di misure ha valori singolari $8,\,3,\,0{,}002$, e i dati $\vect{b}$ sono noti con un errore di circa $0{,}01$. Le coordinate di $\vect{b}$ lungo gli assi sono $16,\,6,\,0{,}009$. Conviene usare tutti e tre gli strati?
 
 **Con tutti.** Le coordinate della soluzione sono $\tfrac{16}8=2$, $\tfrac63=2$ e $\tfrac{0{,}009}{0{,}002}=4{,}5$. La terza domina, e proviene da un dato più piccolo del proprio errore.
@@ -190,21 +190,21 @@ for A, b in (([[1, 0], [0, 1], [1, 1]], [1, 2, 6]),          # troppe equazioni
 
 ## Gli errori tipici {#errori}
 
-::: errore Invertire anche gli zeri
+::: errore Inversione dei valori nulli
 In $\Sigma^+$ i valori nulli restano nulli. Un programma che calcola $\tfrac1{\sigma_i}$ con $\sigma_i=10^{-17}$, uno zero sporcato dagli arrotondamenti, produce numeri enormi e privi di senso.
 :::
 
-::: errore Trattare $A^+$ come una vera inversa
+::: errore Pseudoinversa trattata come inversa
 $A^+A$ è la proiezione sullo spazio delle righe, $AA^+$ quella sullo spazio delle colonne. Sono l'identità soltanto quando quegli spazi riempiono tutto.
 :::
 
-::: errore Usare la regola del prodotto
+::: errore Regola del prodotto per la pseudoinversa
 In generale $(AB)^+\neq B^+A^+$. Con $A=\begin{pmatrix}1&0\end{pmatrix}$ e $B=\begin{pmatrix}1\\1\end{pmatrix}$ si ha $AB=1$, mentre $B^+A^+=\tfrac12$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Pseudoinverse immediate [base]
+::: esercizio Pseudoinverse elementari [base]
 Trova la pseudoinversa di $\begin{pmatrix}2&0\\0&0\end{pmatrix}$ e quella della colonna $\begin{pmatrix}3\\4\end{pmatrix}$.
 >>> soluzione
 **La diagonale.** Si inverte ciò che è diverso da zero: $\begin{pmatrix}\tfrac12&0\\0&0\end{pmatrix}$.
@@ -212,7 +212,7 @@ Trova la pseudoinversa di $\begin{pmatrix}2&0\\0&0\end{pmatrix}$ e quella della 
 **La colonna.** $\tfrac{\vect{a}^{\mathsf T}}{\vect{a}\cdot\vect{a}}=\tfrac1{25}\begin{pmatrix}3&4\end{pmatrix}$. Applicata a $\vect{b}$ dà $\tfrac{\vect{a}\cdot\vect{b}}{\vect{a}\cdot\vect{a}}$, il coefficiente della proiezione.
 :::
 
-::: esercizio La più corta fra infinite [base]
+::: esercizio Punto di un piano più vicino all'origine [base]
 Trova la soluzione di lunghezza minima di $x+2y+2z=18$.
 >>> soluzione
 **La direzione.** La riga $(1,2,2)$, con quadrato $9$.
@@ -220,7 +220,7 @@ Trova la soluzione di lunghezza minima di $x+2y+2z=18$.
 **La soluzione.** $\tfrac{18}9(1,2,2)=(2,4,4)$, lunga $6$. È il punto del piano più vicino all'origine.
 :::
 
-::: esercizio Tutta la decomposizione [medio]
+::: esercizio Decomposizione e pseudoinversa complete [medio]
 Decomponi $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ e scrivi $A^+$.
 >>> soluzione
 **A sinistra.** $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $\sigma_1=\sqrt3$ con $\tfrac1{\sqrt2}(1,1)$, $\sigma_2=1$ con $\tfrac1{\sqrt2}(1,-1)$.
@@ -232,7 +232,7 @@ Decomponi $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ e scrivi $A^+$.
 **Il controllo.** $AA^+=\tfrac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$.
 :::
 
-::: esercizio Dati contraddittori e incognite in eccesso [medio]
+::: esercizio Sistema incompatibile e sottodeterminato [medio]
 Trova $A^+\vect{b}$ per il sistema $x+y=1$, $x+y=5$.
 >>> soluzione
 **Lo strato.** $A=(1,1)^{\mathsf T}(1,1)$, $\sigma_1=2$, $\vect{u}_1=\vect{v}_1=\tfrac1{\sqrt2}(1,1)$, quindi $A^+=\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
@@ -242,7 +242,7 @@ Trova $A^+\vect{b}$ per il sistema $x+y=1$, $x+y=5$.
 **La lettura.** La somma ricostruita è $3$, la media fra $1$ e $5$: ecco il minimo scarto. E fra tutte le coppie con somma $3$, quella con numeri uguali è la più corta.
 :::
 
-::: esercizio Andata, ritorno, andata [avanzato]
+::: esercizio Identità di Moore-Penrose [avanzato]
 Dimostra che $AA^+A=A$ e $A^+AA^+=A^+$, usando gli strati.
 >>> soluzione
 **Il primo prodotto.** $A^+A=\sum_{i,j}\tfrac{\sigma_j}{\sigma_i}\vect{v}_i(\vect{u}_i^{\mathsf T}\vect{u}_j)\vect{v}_j^{\mathsf T}=\sum_i\vect{v}_i\vect{v}_i^{\mathsf T}$, perché $\vect{u}_i^{\mathsf T}\vect{u}_j=0$ per $i\neq j$.
@@ -256,21 +256,21 @@ Dimostra che $AA^+A=A$ e $A^+AA^+=A^+$, usando gli strati.
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa fa la pseudoinversa agli zeri
+::: domanda Valori singolari della pseudoinversa
 $A$ ha valori singolari $4,\,2,\,0$. Quali sono quelli di $A^+$?
 ( ) $\tfrac14,\,\tfrac12$ e infinito | Dividere per zero è vietato, e la definizione lo evita.
 (x) $\tfrac12,\,\tfrac14,\,0$ | Si invertono quelli positivi, lo zero resta zero.
 ( ) $4,\,2,\,0$ | Sarebbero quelli di $A^{\mathsf T}$.
 :::
 
-::: domanda Una soluzione più lunga
+::: domanda Confronto fra norme di soluzioni ottimali
 $\vect{x}^+=A^+\vect{b}$ e $\vect{z}$ sono entrambe soluzioni esatte di $A\vect{x}=\vect{b}$. Che angolo c'è fra $\vect{x}^+$ e $\vect{z}-\vect{x}^+$?
 ( ) Dipende da $\vect{z}$. | La differenza sta sempre nel nucleo, $\vect{x}^+$ sempre nello spazio delle righe.
 (x) Retto, se $\vect{z}\neq\vect{x}^+$. | Nucleo e spazio delle righe sono ortogonali, e per Pitagora $\vect{z}$ è più lunga.
 ( ) Nullo: sono paralleli. | Muovendosi in quella direzione si cambierebbe $A\vect{x}$.
 :::
 
-::: domanda Quale matrice simmetrica
+::: domanda Scelta fra $A^{\mathsf T}A$ e $AA^{\mathsf T}$
 $A$ è $2\times 100$. Quale conviene diagonalizzare?
 ( ) $A^{\mathsf T}A$, sempre. | È $100\times 100$, con $98$ autovalori nulli.
 (x) $AA^{\mathsf T}$ | È $2\times 2$, e ha gli stessi autovalori diversi da zero.

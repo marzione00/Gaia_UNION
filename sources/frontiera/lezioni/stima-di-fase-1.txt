@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una porta che sembra ferma ¦ A gate that seems still
+::: problema Misura della fase di un autostato ¦ Measurement of the phase of an eigenstate
 Un laboratorio ha costruito una porta $U$. Applicata a un certo stato $\ket u$ lo restituisce identico, a parte una fase: $U\ket u=e^{2\pi i\varphi}\ket u$. Le misure prima e dopo la porta danno gli stessi risultati, sempre. Come si scopre quanto vale $\varphi$?
 @ A laboratory has built a gate $U$. Applied to a certain state $\ket u$ it returns it identical, apart from a phase: $U\ket u=e^{2\pi i\varphi}\ket u$. The measurements before and after the gate give the same results, always. How do we find out the value of $\varphi$?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la porta ha una fase $\varphi$, misurata in giri. A sinistra la lancetta del controllo, a destra la probabilità di leggere $0$ per ogni fase possibile. La linea tratteggiata mostra tutte le fasi che danno la stessa probabilità.
 @ In the laboratory the gate has a phase $\varphi$, measured in turns. On the left the hand of the control, on the right the probability of reading $0$ for each possible phase. The dashed line shows all the phases that give the same probability.
-::: previsione Ripetere la porta ¦ Repeating the gate
+::: previsione Amplificazione della fase con le potenze ¦ Amplification of the phase by powers
 La fase vale $0{,}2$. Invece di applicare la porta una volta, la applichi quattro volte fra le due $H$. Che cosa si guadagna, e che cosa si perde?
 @ The phase is $0.2$. Instead of applying the gate once, you apply it four times between the two $H$. What is gained, and what is lost?
 ( ) La probabilità diventa quattro volte più grande.
@@ -85,7 +85,7 @@ lo stesso per ogni $\varphi$. Una cifra decimale in più costa cento volte più 
 @ **Repeating the gate.** Applying $U$ $m$ times within the same run, the control receives the phase $m\varphi$, and the error falls to $\tfrac1{2\pi m\sqrt n}$. For the same number of gates used, it is much better to lengthen the circuit than to repeat it: in one case the error falls as $\tfrac1m$, in the other as $\tfrac1{\sqrt n}$. The price is that only the part of $m\varphi$ after the point is read, and the whole turns are lost.
 La soluzione è combinare: potenze piccole per sapere dove si è, potenze grandi per vedere i dettagli. È la [prossima lezione](unit:stima-di-fase-2).
 @ The solution is to combine: small powers to know where we are, large powers to see the details. It is the [next lesson](unit:stima-di-fase-2).
-::: approfondimento Orologi veri ¦ Real clocks
+::: approfondimento Orologi atomici ¦ Atomic clocks
 Un orologio al cesio funziona così. Un impulso mette ogni atomo in una sovrapposizione di due livelli, come una $H$. L'atomo viaggia libero per circa mezzo secondo, e la fase fra i livelli gira oltre nove miliardi di volte al secondo. Un secondo impulso confronta quella fase con l'oscillatore del laboratorio, e la frazione di atomi trovati in un livello dice se l'oscillatore va corretto. Più lungo è il volo, più ripida è la curva: è la potenza $U^m$. Il metodo si deve a Norman Ramsey, e la definizione del secondo si appoggia a questa misura.
 @ A caesium clock works like this. A pulse puts each atom in a superposition of two levels, like an $H$. The atom flies free for about half a second, and the phase between the levels turns more than nine billion times per second. A second pulse compares that phase with the oscillator of the laboratory, and the fraction of atoms found in one level says whether the oscillator needs correcting. The longer the flight, the steeper the curve: it is the power $U^m$. The method is due to Norman Ramsey, and the definition of the second rests on this measurement.
 :::
@@ -100,7 +100,7 @@ perché i due ultimi termini sono coniugati. Con $S^\dagger$ prima dell'ultima $
 @ **The precision.** The share of zeros over $n$ trials has deviation $\sqrt{\tfrac{P(1-P)}n}$. With $P=\tfrac12(1+\cos2\pi\varphi)$ we have $P(1-P)=\tfrac14\sin^22\pi\varphi$, and the slope of the curve is $\bigl|\tfrac{dP}{d\varphi}\bigr|=\pi|\sin2\pi\varphi|$. Dividing the deviation by the slope the sine cancels: $\tfrac{|\sin|}{2\sqrt n}\cdot\tfrac1{\pi|\sin|}=\tfrac1{2\pi\sqrt n}$. Where the curve is flat the probability is close to $0$ or to $1$, and fluctuates less: the two effects compensate. $\square$
 
 # esempi
-::: esempio La fase di una T ¦ The phase of a T
+::: esempio Probabilità per la porta $T$ ¦ Probabilities for the $T$ gate
 La porta è $T$ e lo stato proprio è $\ket1$. Quali probabilità dà la prova, con e senza il quarto di giro?
 @ The gate is $T$ and the eigenstate is $\ket1$. Which probabilities does the test give, with and without the quarter turn?
 **La fase.** $T\ket1=e^{i\pi/4}\ket1$: $\varphi=\tfrac18$.
@@ -110,7 +110,7 @@ La porta è $T$ e lo stato proprio è $\ket1$. Quali probabilità dà la prova, 
 **La lettura.** La prima, da sola, è compatibile con $\tfrac18$ e con $\tfrac78$. La seconda con $\tfrac18$ e con $\tfrac38$. Insieme resta $\tfrac18$.
 @ **The reading.** The first, alone, is compatible with $\tfrac18$ and with $\tfrac78$. The second with $\tfrac18$ and with $\tfrac38$. Together $\tfrac18$ is left.
 :::
-::: esempio Tre cifre a caro prezzo ¦ Three digits at a high price
+::: esempio Costo di una precisione di un millesimo ¦ Cost of a precision of one thousandth
 Vuoi conoscere $\varphi$ con un errore tipico di un millesimo di giro. Quante esecuzioni servono con una porta sola? E con sedici porte in fila?
 @ You want to know $\varphi$ with a typical error of a thousandth of a turn. How many runs are needed with a single gate? And with sixteen gates in a row?
 **Una porta.** $\tfrac1{2\pi\sqrt n}=0{,}001$ dà $n=\bigl(\tfrac{1000}{2\pi}\bigr)^2\approx25\,300$.
@@ -120,7 +120,7 @@ Vuoi conoscere $\varphi$ con un errore tipico di un millesimo di giro. Quante es
 **La lettura.** Sedici volte meno porte. Restano però sedici intervalli possibili, e bisogna sapere già in quale ci si trova.
 @ **The reading.** Sixteen times fewer gates. But sixteen possible intervals remain, and one must already know which one we are in.
 :::
-::: esempio Uno stato qualunque ¦ An arbitrary state
+::: esempio Bersaglio in sovrapposizione di autostati ¦ Target in a superposition of eigenstates
 La porta è $Z$ e il bersaglio è $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$. Che cosa misura la prova di Hadamard?
 @ The gate is $Z$ and the target is $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$. What does the Hadamard test measure?
 **Il valore medio.** $\langle\psi|Z|\psi\rangle=\cos^2\tfrac\theta2-\sin^2\tfrac\theta2=\cos\theta$.
@@ -169,21 +169,21 @@ Ogni volta che le esecuzioni si moltiplicano per cento, si guadagna una cifra. L
 @ Each time the runs are multiplied by a hundred, one digit is gained. The last line shows the probabilities with the gate repeated: they are cosines of different angles, all of the same phase.
 
 # errori
-::: errore Cercare la fase misurando il bersaglio ¦ Looking for the phase by measuring the target
+::: errore Fase cercata sul bersaglio ¦ Phase sought on the target
 Il bersaglio esce identico in ogni caso. La fase è passata sul controllo, ed è quello che va letto.
 @ The target comes out identical in every case. The phase has passed to the control, and that is what must be read.
 :::
-::: errore Dimenticare la seconda fase possibile ¦ Forgetting the second possible phase
+::: errore Ambiguità di segno della fase ¦ Sign ambiguity of the phase
 $\varphi$ e $1-\varphi$ hanno lo stesso coseno. Serve la seconda prova, con $S^\dagger$, per sapere in quale verso gira la lancetta.
 @ $\varphi$ and $1-\varphi$ have the same cosine. The second test, with $S^\dagger$, is needed to know which way the hand turns.
 :::
-::: errore Trascurare la fase comune di U ¦ Neglecting the common phase of U
+::: errore Fase globale sotto controllo ¦ Global phase under control
 Sotto controllo $U$ ed $e^{i\alpha}U$ sono porte diverse, e la prova legge fasi diverse. Prima di fidarsi del risultato bisogna sapere quale delle due il circuito esegue davvero.
 @ Under control $U$ and $e^{i\alpha}U$ are different gates, and the test reads different phases. Before trusting the result one must know which of the two the circuit really runs.
 :::
 
 # esercizi
-::: esercizio Dalla probabilità alla fase ¦ From the probability to the phase [base]
+::: esercizio Fasi compatibili con una probabilità ¦ Phases compatible with a probability [base]
 La prova dà $P(0)=0{,}75$. Quali fasi sono possibili? Con il quarto di giro si trova $P(0)\approx0{,}067$: quale resta?
 @ The test gives $P(0)=0.75$. Which phases are possible? With the quarter turn we find $P(0)\approx0.067$: which is left?
 >>> soluzione
@@ -193,7 +193,7 @@ La prova dà $P(0)=0{,}75$. Quali fasi sono possibili? Con il quarto di giro si 
 **Il seno.** $\sin2\pi\varphi=2\cdot0{,}067-1\approx-0{,}866$: la lancetta è in basso, $\varphi=\tfrac56$.
 @ **The sine.** $\sin2\pi\varphi=2\cdot0.067-1\approx-0.866$: the hand is low, $\varphi=\tfrac56$.
 :::
-::: esercizio Tre porte note ¦ Three known gates [base]
+::: esercizio Fasi di tre porte note ¦ Phases of three known gates [base]
 Trova la fase dello stato proprio $\ket1$ per $Z$, $S$ e $T^\dagger$, e la probabilità di leggere $0$ nella prova semplice.
 @ Find the phase of the eigenstate $\ket1$ for $Z$, $S$ and $T^\dagger$, and the probability of reading $0$ in the simple test.
 >>> soluzione
@@ -203,7 +203,7 @@ Trova la fase dello stato proprio $\ket1$ per $Z$, $S$ e $T^\dagger$, e la proba
 **Le probabilità.** $0$, $\tfrac12$, $0{,}854$. $T$ e $T^\dagger$ danno lo stesso numero.
 @ **The probabilities.** $0$, $\tfrac12$, $0.854$. $T$ and $T^\dagger$ give the same number.
 :::
-::: esercizio Quante porte per una cifra ¦ How many gates for a digit [medio]
+::: esercizio Porte necessarie per una cifra in più ¦ Gates needed for one more digit [medio]
 Vuoi passare da un errore di $0{,}01$ a uno di $0{,}001$ giri. Partendo da $n$ esecuzioni con una porta ciascuna, confronta due modi: aumentare $n$, oppure usare $U^{10}$. Quante porte in più, in proporzione?
 @ You want to go from an error of $0.01$ to one of $0.001$ turns. Starting from $n$ runs with one gate each, compare two ways: increasing $n$, or using $U^{10}$. How many more gates, in proportion?
 >>> soluzione
@@ -216,7 +216,7 @@ Vuoi passare da un errore di $0{,}01$ a uno di $0{,}001$ giri. Partendo da $n$ e
 **La condizione.** Il circuito è dieci volte più lungo, e la macchina deve restare coerente per tutto quel tempo.
 @ **The condition.** The circuit is ten times longer, and the machine must stay coherent for all that time.
 :::
-::: esercizio Un controllo che perde la fase ¦ A control that loses its phase [medio]
+::: esercizio Effetto della perdita di coerenza ¦ Effect of the loss of coherence [medio]
 Durante la prova il controllo viene disturbato, e con probabilità $q$ la sua fase diventa casuale. Quanto vale $P(0)$? Con $q=0{,}2$ e $\varphi=0$, quale fase dedurrebbe chi ignora il guasto?
 @ During the test the control is disturbed, and with probability $q$ its phase becomes random. What is $P(0)$? With $q=0.2$ and $\varphi=0$, which phase would someone unaware of the fault deduce?
 >>> soluzione
@@ -229,7 +229,7 @@ Durante la prova il controllo viene disturbato, e con probabilità $q$ la sua fa
 **Il rimedio.** Usando seno e coseno insieme, il rumore accorcia la lancetta e lascia giusta la direzione.
 @ **The remedy.** Using sine and cosine together, the noise shortens the hand and leaves its direction right.
 :::
-::: esercizio La traccia di un circuito ¦ The trace of a circuit [avanzato]
+::: esercizio Stima della traccia di un circuito ¦ Estimate of the trace of a circuit [avanzato]
 Il bersaglio è un registro di $n$ qubit in una configurazione scelta a caso, diversa a ogni esecuzione. Dimostra che la prova di Hadamard dà in media $\tfrac12\bigl(1+\operatorname{Re}\tfrac{\operatorname{tr}U}{2^n}\bigr)$, dove $\operatorname{tr}U$ è la somma dei numeri sulla diagonale.
 @ The target is a register of $n$ qubits in a randomly chosen configuration, different at each run. Prove that the Hadamard test gives on average $\tfrac12\bigl(1+\operatorname{Re}\tfrac{\operatorname{tr}U}{2^n}\bigr)$, where $\operatorname{tr}U$ is the sum of the numbers on the diagonal.
 >>> soluzione
@@ -244,7 +244,7 @@ Il bersaglio è un registro di $n$ qubit in una configurazione scelta a caso, di
 :::
 
 # domande
-::: domanda Perché serve il controllo ¦ Why the control is needed
+::: domanda Necessità della porta controllata ¦ Need for the controlled gate
 Applicando $U$ direttamente a $\ket u$, senza controllo, la fase resta nascosta. Che cosa cambia con il controllo?
 @ Applying $U$ directly to $\ket u$, without control, the phase stays hidden. What changes with the control?
 ( ) La porta controllata gira di un angolo doppio. | L'angolo è lo stesso, e compare altrove.
@@ -254,7 +254,7 @@ Applicando $U$ direttamente a $\ket u$, senza controllo, la fase resta nascosta.
 (x) La porta agisce in un ramo soltanto, e la fase diventa una differenza fra i due rami. | Una differenza di fase si può trasformare in probabilità.
 @ The gate acts in one branch only, and the phase becomes a difference between the two branches. | A difference of phase can be turned into a probability.
 :::
-::: domanda Il quarto di giro ¦ The quarter turn
+::: domanda Determinazione del segno del seno ¦ Determination of the sign of the sine
 A che cosa serve ripetere la prova con una $S^\dagger$ prima dell'ultima $H$?
 @ What is the purpose of repeating the test with an $S^\dagger$ before the last $H$?
 (x) A distinguere $\varphi$ da $1-\varphi$. | La seconda prova legge il seno, che cambia segno.
@@ -264,7 +264,7 @@ A che cosa serve ripetere la prova con una $S^\dagger$ prima dell'ultima $H$?
 ( ) A correggere la fase della porta. | La porta resta la stessa.
 @ To correct the phase of the gate. | The gate stays the same.
 :::
-::: domanda La porta ripetuta ¦ The gate repeated
+::: domanda Ambiguità introdotta dalle potenze ¦ Ambiguity introduced by the powers
 Con $U^8$ la prova dice che $8\varphi$ ha parte frazionaria $0{,}4$. Quanto vale $\varphi$?
 @ With $U^8$ the test says that $8\varphi$ has fractional part $0.4$. What is $\varphi$?
 ( ) $3{,}2$. | Una fase sta fra $0$ e $1$ giro.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Will the number plates run out?
+::: problema Number of available number plates
 An Italian number plate has two letters, three digits and two more letters. The permitted letters are $22$, because I, O, Q, U are excluded. About $40$ million cars circulate in Italy. How many plates can be made?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The handshakes
+::: previsione Unordered pairs
 Ten people greet one another, and each shakes hands with all the others. How many handshakes in all?
 ( ) $90$
 (x) $45$
@@ -80,7 +80,7 @@ The decisive question is always the same: **do two different constructions give 
 
 The third row shows the value of the complement. "At least one" would force us to distinguish one repetition, two, three, and the cases intertwine. The opposite, "none", is a single case.
 
-::: approfondimento Counting in order to reason about physics
+::: approfondimento Boltzmann's statistical mechanics
 In the second half of the nineteenth century Ludwig Boltzmann had a bold idea: the entropy of a gas is, up to a constant, the logarithm of the number of microscopic arrangements compatible with what is observed. Put $100$ molecules in a box divided in half. The arrangements are $2^{100}$, a choice between right and left for each. The one with all of them on the left is a single one; those with $50$ on each side are about $10^{29}$. The gas spreads out evenly without any force pushing it: the balanced arrangements are immensely more numerous. With a realistic number of molecules, a $1$ followed by twenty-three zeros, the difference becomes certainty. The second law of thermodynamics, seen this way, is a theorem about counting.
 :::
 
@@ -94,7 +94,7 @@ The proof shows where the hypothesis lies: every class must have **the same** si
 
 ## Worked examples {#esempi}
 
-::: esempio A route in the city
+::: esempio Lattice paths
 To go to school one walks $4$ blocks east and $3$ north, never going back. How many routes?
 
 **The construction.** A route is a word of $7$ letters with four E's and three N's. It is enough to say in which places the N's are.
@@ -104,7 +104,7 @@ To go to school one walks $4$ blocks east and $3$ north, never going back. How m
 **The result.** $210:6=35$, box $k=3$ of row $7$ of the triangle.
 :::
 
-::: esempio The anagrams
+::: esempio Anagrams with repeated letters
 How many words, even meaningless ones, are obtained by rearranging the letters of MATEMATICA?
 
 **As if they were different.** Ten letters: $10\cdot9\cdots1=3\,628\,800$ lines.
@@ -114,7 +114,7 @@ How many words, even meaningless ones, are obtained by rearranging the letters o
 **The result.** $3\,628\,800:24=151\,200$.
 :::
 
-::: esempio A bead and a necklace
+::: esempio Necklaces and Burnside's lemma
 $3$ beads, each white or black, are threaded on a ring that can rotate. How many different necklaces?
 
 **The hasty count.** The lines are $2^3=8$, the rotations $3$: $\tfrac83$ is impossible.
@@ -152,21 +152,21 @@ For the necklaces the program chooses a representative for each class, the rotat
 
 ## Common mistakes {#errori}
 
-::: errore Multiplying choices that obstruct each other
+::: errore Product of dependent choices
 "An even number of three different digits: $5$ choices for the last, $9$ for the first, $8$ for the second." If the last is $0$ the first has $9$ choices, otherwise it has $8$. Separate the two cases: $1\cdot9\cdot8+4\cdot8\cdot8=328$.
 :::
 
-::: errore Counting "at least" by fixing an example
+::: errore Counting «at least one» with a fixed element
 Words of $3$ letters, from an alphabet of $26$, with at least one A: choosing the place of the A and filling the others gives $3\cdot26^2=2028$, and counts AAB twice. The complement gives $26^3-25^3=1951$.
 :::
 
-::: errore Dividing without checking the classes
+::: errore Quotient with classes of different size
 The quotient rule requires classes that are all equal. When some object has a symmetry, like the necklace of a single colour, the special cases are counted separately.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Products and sums [base]
+::: esercizio Product rule and sum rule [base]
 A menu has $4$ first courses, $5$ second courses and $3$ desserts. How many full meals? How many meals of a single dish? How many with first and second course, and an optional dessert?
 >>> soluzione
 **Full.** $4\cdot5\cdot3=60$.
@@ -176,7 +176,7 @@ A menu has $4$ first courses, $5$ second courses and $3$ desserts. How many full
 **Optional dessert.** "No dessert" is a fourth possibility: $4\cdot5\cdot4=80$.
 :::
 
-::: esercizio Short passwords [base]
+::: esercizio Number of short passwords [base]
 How many passwords of $4$ characters are formed with the $26$ lower-case letters and the $10$ digits? And how many contain at least one digit?
 >>> soluzione
 **All.** $36^4=1\,679\,616$.
@@ -196,7 +196,7 @@ How many rectangles, squares included, can be seen in an $8\times8$ chessboard?
 **The product.** $36^2=1296$. The squares are far fewer: $1+4+9+\dots+64=204$.
 :::
 
-::: esercizio Around a table [medio]
+::: esercizio Arrangements around a table [medio]
 In how many ways do $6$ people sit at a round table, if only the right and left neighbours matter? And if right and left can be swapped too?
 >>> soluzione
 **In a line.** $6!=720$.
@@ -206,7 +206,7 @@ In how many ways do $6$ people sit at a round table, if only the right and left 
 **The mirror too.** Divide again by $2$: $60$. It is also the right count for bracelets of six different beads.
 :::
 
-::: esercizio Regions and triangles [avanzato]
+::: esercizio Intersections of the diagonals of a polygon [avanzato]
 In a convex polygon with $n$ vertices, where no three diagonals pass through the same interior point, how many meeting points of diagonals are there? And how many triangles have their vertices among those of the polygon and **no** side in common with it?
 >>> soluzione
 **The meetings.** Four vertices give a quadrilateral, and its two diagonals one point. Conversely every meeting point has four endpoints. The points are as many as the groups of $4$ vertices: $\tfrac{n(n-1)(n-2)(n-3)}{24}$.
@@ -220,21 +220,21 @@ In a convex polygon with $n$ vertices, where no three diagonals pass through the
 
 ## Did you get it? {#domande}
 
-::: domanda Multiply or add
+::: domanda Choice between sum and product
 From Rome to Milan there are $3$ suitable trains and $5$ suitable flights. For the outward and return journeys, with freely chosen means, the possibilities are:
 ( ) $16$ | It is the sum of two outward journeys: successive choices are multiplied.
 ( ) $15$ | It is train times flight: it forces one means per direction.
 (x) $64$ | $(3+5)$ for the outward journey, as many for the return.
 :::
 
-::: domanda When to divide
+::: domanda Condition for the quotient rule
 Three equal medals are given to three different people chosen from $10$. We calculate $10\cdot9\cdot8$ and then:
 ( ) We leave it like that. | It would be right with gold, silver and bronze.
 ( ) We divide by $3$. | The rearrangements of three people are six.
 (x) We divide by $6$. | Every trio has come out $3\cdot2\cdot1$ times: $120$.
 :::
 
-::: domanda The alarm bell
+::: domanda Non-integer result of a count
 A count by quotient gives $\tfrac{25}2$. What does it mean?
 ( ) That we round to $12$. | A wrong count stays wrong even when rounded.
 (x) That some objects have been built a different number of times. | The special cases must be separated.

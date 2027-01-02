@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Leggere una cifra sola ¦ Reading a single digit
+::: problema Lettura di un solo qubit del registro ¦ Reading a single qubit of the register
 Un registro di tre qubit è descritto da otto ampiezze, una per ogni configurazione da $000$ a $111$. Misurandoli tutti esce una configurazione, e lo stato è finito. Ma supponiamo di misurarne uno solo, quello di sinistra, e di ottenere $1$. Gli altri due non sono stati toccati. Con quali ampiezze si continua il calcolo?
 @ A register of three qubits is described by eight amplitudes, one for each configuration from $000$ to $111$. On measuring them all one configuration comes out, and the state is finished. Suppose instead that we measure just one, the leftmost, and get $1$. The other two were not touched. With which amplitudes does the calculation go on?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Il laboratorio parte da due qubit con probabilità $37{,}5\%$, $12{,}5\%$, $12{,}5\%$, $37{,}5\%$ per $00$, $01$, $10$, $11$. Il qubit $1$ è quello di sinistra, il qubit $0$ quello di destra.
 @ The laboratory starts from two qubits with probabilities $37.5\%$, $12.5\%$, $12.5\%$, $37.5\%$ for $00$, $01$, $10$, $11$. Qubit $1$ is the one on the left, qubit $0$ the one on the right.
-::: previsione Una risposta che ne sposta un'altra ¦ One answer that shifts another
+::: previsione Probabilità condizionate fra due qubit ¦ Conditional probabilities between two qubits
 Da solo, il qubit $0$ darebbe $1$ metà delle volte. Si misura il qubit $1$ ed esce $1$. Con quale probabilità adesso il qubit $0$ dà $1$?
 @ Alone, qubit $0$ would give $1$ half of the time. Qubit $1$ is measured and $1$ comes out. With what probability does qubit $0$ now give $1$?
 ( ) $50\%$: nessuno lo ha toccato.
@@ -91,7 +91,7 @@ La porta di misura è diversa da tutte le altre porte di un circuito.
 = | ⟦agisce sulle ampiezze¦it acts on the amplitudes⟧ | ⟦in modo lineare¦linearly⟧ | ⟦con quadrati e una divisione¦with squares and a division⟧ |
 Se il qubit misurato è un altro, la regola è identica: si raccolgono le configurazioni secondo la sua cifra. Per $n$ qubit e la cifra $k$, che pesa $2^k$, i due mucchi sono gli indici $x$ con la $k$-esima cifra binaria uguale a $0$ o a $1$.
 @ If the measured qubit is another one, the rule is identical: the configurations are collected according to its digit. For $n$ qubits and digit $k$, which weighs $2^k$, the two piles are the indices $x$ with the $k$-th binary digit equal to $0$ or $1$.
-::: approfondimento Che cosa succede davvero? ¦ What really happens?
+::: approfondimento Problema della misura ¦ Measurement problem
 La regola dice che cosa aspettarsi, e gli esperimenti le danno ragione da un secolo. Su che cosa **sia** lo stato, invece, i fisici discutono ancora. Per alcuni è una descrizione della cosa, e la misura è un salto vero. Per altri, fra cui Mermin, riassume ciò che chi calcola può aspettarsi dalle prossime misure, e aggiornarla dopo una risposta è naturale. Per altri ancora tutti gli esiti accadono, ognuno in un ramo diverso. Le previsioni per i circuiti di queste stazioni sono le stesse per tutti.
 @ The rule says what to expect, and experiments have agreed with it for a century. About what the state **is**, on the other hand, physicists still argue. For some it is a description of the thing, and the measurement is a real jump. For others, Mermin among them, it sums up what the person calculating can expect from the next measurements, and updating it after an answer is natural. For others still all the outcomes occur, each in a different branch. The predictions for the circuits of these stations are the same for everyone.
 :::
@@ -105,7 +105,7 @@ La regola dice che cosa aspettarsi, e gli esperimenti le danno ragione da un sec
 @ **Gates on qubits other than the measured one.** If $U$ acts only on the other qubits, it transforms $\ket x\ket{\phi_x}$ into $\ket x\,U\ket{\phi_x}$ and leaves $a_x$ as it is. Applying $U$ before or after the measurement gives the same probabilities and the same states. $\square$
 
 # esempi
-::: esempio Quattro carte su otto ¦ Four cards out of eight
+::: esempio Misura parziale di tre qubit ¦ Partial measurement of three qubits
 Tre qubit sono nello stato $\tfrac12\bigl(\ket{000}+\ket{011}+\ket{101}+\ket{110}\bigr)$. Si misura il qubit $2$, a sinistra, ed esce $1$. Che cosa resta? E che cosa si può dire del numero di cifre uguali a $1$?
 @ Three qubits are in the state $\tfrac12\bigl(\ket{000}+\ket{011}+\ket{101}+\ket{110}\bigr)$. Qubit $2$, on the left, is measured and $1$ comes out. What is left? And what can be said about the number of digits equal to $1$?
 **Il mucchio.** Restano $\ket{101}$ e $\ket{110}$, con ampiezza $\tfrac12$ ciascuna: probabilità $\tfrac14+\tfrac14=\tfrac12$.
@@ -115,7 +115,7 @@ Tre qubit sono nello stato $\tfrac12\bigl(\ket{000}+\ket{011}+\ket{101}+\ket{110
 **La lettura.** In tutte le carte iniziali il numero di $1$ è pari, e lo resta in quelle rimaste. Una misura non può creare una configurazione che prima aveva ampiezza zero.
 @ **The reading.** In all the initial cards the number of $1$s is even, and it stays so in those that remain. A measurement cannot create a configuration that had amplitude zero before.
 :::
-::: esempio Quando l'altro resta com'è ¦ When the other stays as it was
+::: esempio Misura di uno stato separabile ¦ Measurement of a separable state
 Lo stato è $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqrt2}\bigl(\ket{10}+\ket{11}\bigr)$. Che cosa accade al qubit $0$ quando si misura il qubit $1$?
 @ The state is $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqrt2}\bigl(\ket{10}+\ket{11}\bigr)$. What happens to qubit $0$ when qubit $1$ is measured?
 **I mucchi.** Esce $0$ con probabilità $\tfrac38+\tfrac38=\tfrac34$, e $1$ con $\tfrac14$.
@@ -125,7 +125,7 @@ Lo stato è $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqrt
 **La lettura.** I due stati $\ket{\phi_0}$ e $\ket{\phi_1}$ coincidono: il registro è un prodotto, e la risposta di un qubit non insegna nulla sull'altro. Quando invece sono diversi, i due qubit sono **intrecciati**, e se ne occupa la stazione [Stati di due qubit](unit:sistemi-composti-ed-entanglement-1).
 @ **The reading.** The two states $\ket{\phi_0}$ and $\ket{\phi_1}$ coincide: the register is a product, and the answer of one qubit teaches nothing about the other. When they differ, the two qubits are **entangled**, and the station [States of two qubits](unit:sistemi-composti-ed-entanglement-1) deals with that.
 :::
-::: esempio Un segno che sopravvive ¦ A sign that survives
+::: esempio Fase relativa dopo una misura parziale ¦ Relative phase after a partial measurement
 Da $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}-\ket{11}\bigr)$ si misura il qubit $1$. In quale stato è il qubit $0$ nei due casi? Si può scoprire il segno?
 @ From $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}-\ket{11}\bigr)$ qubit $1$ is measured. In which state is qubit $0$ in the two cases? Can the sign be discovered?
 **I casi.** Con $0$ resta $\tfrac{\ket0+\ket1}{\sqrt2}=\ket+$; con $1$ resta $\tfrac{\ket0-\ket1}{\sqrt2}=\ket-$. Ognuno capita metà delle volte.
@@ -165,21 +165,21 @@ La funzione segue la regola alla lettera: somma i quadrati di un mucchio, tira a
 @ The function follows the rule to the letter: it adds the squares of one pile, draws lots, deletes and rescales. In the two orders the frequencies are the initial ones, up to chance.
 
 # errori
-::: errore Dimenticare di riscalare ¦ Forgetting to rescale
+::: errore Omissione della normalizzazione ¦ Omission of the normalisation
 Dopo la misura le ampiezze rimaste hanno quadrati che sommano alla probabilità dell'esito, meno di $1$. Usarle così dà probabilità troppo piccole alla misura successiva. Si divide per la **radice** della probabilità, perché a essere divise sono le ampiezze.
 @ After the measurement the remaining amplitudes have squares that add up to the probability of the outcome, less than $1$. Using them as they are gives probabilities that are too small at the next measurement. We divide by the **square root** of the probability, because it is the amplitudes that are divided.
 :::
-::: errore Dire che il qubit «aveva già» quel valore ¦ Saying that the qubit “already had” that value
+::: errore Attribuzione di un valore preesistente ¦ Attribution of a pre-existing value
 Se il valore ci fosse stato prima, una porta $H$ applicata al posto della misura vedrebbe $\ket0$ oppure $\ket1$, e darebbe sempre metà e metà. Invece da $\ket+$ dà $\ket0$ con certezza. La differenza si misura.
 @ Had the value been there before, a gate $H$ applied in place of the measurement would see $\ket0$ or $\ket1$, and would always give half and half. Instead from $\ket+$ it gives $\ket0$ with certainty. The difference can be measured.
 :::
-::: errore Aspettarsi un effetto fisico sull'altro qubit ¦ Expecting a physical effect on the other qubit
+::: errore Aggiornamento inteso come azione fisica a distanza ¦ Updating understood as physical action at a distance
 Quando esce $1$ e l'altro qubit passa dal $50\%$ al $75\%$, chi possiede solo l'altro qubit, senza conoscere la risposta, continua a vedere metà e metà. La media dei due mucchi, $50\%\cdot25\%+50\%\cdot75\%$, è di nuovo $50\%$.
 @ When $1$ comes out and the other qubit goes from $50\%$ to $75\%$, whoever holds only the other qubit, without knowing the answer, goes on seeing half and half. The average of the two piles, $50\%\cdot25\%+50\%\cdot75\%$, is again $50\%$.
 :::
 
 # esercizi
-::: esercizio Il primo mucchio ¦ The first pile [base]
+::: esercizio Collasso di una coppia correlata ¦ Collapse of a correlated pair [base]
 Lo stato è $0{,}6\ket{00}+0{,}8\ket{11}$. Con quale probabilità il qubit $1$ dà $1$? In quale stato lascia il registro? Quanto è incerto, a quel punto, il qubit $0$?
 @ The state is $0.6\ket{00}+0.8\ket{11}$. With what probability does qubit $1$ give $1$? In which state does it leave the register? How uncertain, at that point, is qubit $0$?
 >>> soluzione
@@ -192,7 +192,7 @@ Lo stato è $0{,}6\ket{00}+0{,}8\ket{11}$. Con quale probabilità il qubit $1$ d
 **L'altro.** Dà $1$ con certezza: prima della misura darebbe $1$ nel $64\%$ dei casi.
 @ **The other.** It gives $1$ with certainty: before the measurement it would give $1$ in $64\%$ of cases.
 :::
-::: esercizio Misurare quello di destra ¦ Measuring the one on the right [base]
+::: esercizio Misura del qubit meno significativo ¦ Measurement of the least significant qubit [base]
 Lo stato è $\tfrac12\ket{00}+\tfrac12\ket{01}+\tfrac1{\sqrt2}\ket{10}$. Si misura il qubit $0$. Quanto è probabile $0$? Quale stato resta in quel caso?
 @ The state is $\tfrac12\ket{00}+\tfrac12\ket{01}+\tfrac1{\sqrt2}\ket{10}$. Qubit $0$ is measured. How probable is $0$? Which state remains in that case?
 >>> soluzione
@@ -202,7 +202,7 @@ Lo stato è $\tfrac12\ket{00}+\tfrac12\ket{01}+\tfrac1{\sqrt2}\ket{10}$. Si misu
 **Lo stato.** Si divide per $\tfrac{\sqrt3}2$: $\tfrac1{\sqrt3}\ket{00}+\sqrt{\tfrac23}\,\ket{10}$. I quadrati sono $\tfrac13$ e $\tfrac23$.
 @ **The state.** We divide by $\tfrac{\sqrt3}2$: $\tfrac1{\sqrt3}\ket{00}+\sqrt{\tfrac23}\,\ket{10}$. The squares are $\tfrac13$ and $\tfrac23$.
 :::
-::: esercizio Venti monete da raddrizzare ¦ Twenty coins to straighten [medio]
+::: esercizio Inizializzazione con misura e correzione ¦ Initialisation by measurement and correction [medio]
 Venti qubit sono in uno stato sconosciuto. Vuoi portarli tutti in $\ket0$. Descrivi il procedimento e conta le porte $X$ che servono in media se ogni misura dà $0$ o $1$ alla pari. Senza porte $X$, ripetendo da capo finché escono venti zeri, quante prove servirebbero in media?
 @ Twenty qubits are in an unknown state. You want to bring them all to $\ket0$. Describe the procedure and count the gates $X$ needed on average if every measurement gives $0$ or $1$ evenly. Without gates $X$, starting afresh until twenty zeros come out, how many attempts would be needed on average?
 >>> soluzione
@@ -212,7 +212,7 @@ Venti qubit sono in uno stato sconosciuto. Vuoi portarli tutti in $\ket0$. Descr
 **Senza correzioni** la probabilità di venti zeri è $\tfrac1{2^{20}}$: circa un milione di prove.
 @ **Without corrections** the probability of twenty zeros is $\tfrac1{2^{20}}$: about a million attempts.
 :::
-::: esercizio Dimezzare a ogni domanda ¦ Halving at every question [medio]
+::: esercizio Configurazioni compatibili dopo ogni lettura ¦ Compatible configurations after each reading [medio]
 Un registro di $n$ qubit è nella sovrapposizione uniforme. Quante configurazioni restano dopo aver misurato $k$ qubit? Con quale ampiezza ciascuna? Con $n=10$, quante misure servono per scendere a non più di $8$ configurazioni?
 @ A register of $n$ qubits is in the uniform superposition. How many configurations remain after measuring $k$ qubits? With what amplitude each? With $n=10$, how many measurements are needed to come down to at most $8$ configurations?
 >>> soluzione
@@ -225,7 +225,7 @@ Un registro di $n$ qubit è nella sovrapposizione uniforme. Quante configurazion
 **Il numero.** $2^{10-k}\le2^3$ dà $k\ge7$.
 @ **The number.** $2^{10-k}\le2^3$ gives $k\ge7$.
 :::
-::: esercizio Misurare dopo ¦ Measuring later [avanzato]
+::: esercizio Principio della misura differita ¦ Principle of deferred measurement [avanzato]
 Un circuito misura il qubit $1$ e, se esce $1$, applica $X$ al qubit $0$. Un secondo circuito applica $C_{10}$, che rovescia il qubit $0$ quando il qubit $1$ vale $1$, e poi misura il qubit $1$. Dimostra, partendo da $a_0\ket0\ket{\phi_0}+a_1\ket1\ket{\phi_1}$, che probabilità e stati finali coincidono. Perché questo è utile a chi progetta circuiti?
 @ A circuit measures qubit $1$ and, if $1$ comes out, applies $X$ to qubit $0$. A second circuit applies $C_{10}$, which flips qubit $0$ when qubit $1$ is $1$, and then measures qubit $1$. Prove, starting from $a_0\ket0\ket{\phi_0}+a_1\ket1\ket{\phi_1}$, that probabilities and final states coincide. Why is this useful to circuit designers?
 >>> soluzione
@@ -240,7 +240,7 @@ Un circuito misura il qubit $1$ e, se esce $1$, applica $X$ al qubit $0$. Un sec
 :::
 
 # domande
-::: domanda Configurazioni impossibili ¦ Impossible configurations
+::: domanda Configurazioni di ampiezza nulla ¦ Configurations of zero amplitude
 Due qubit sono nello stato $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$. Si misura il qubit $0$ ed esce $1$. Che cosa darà il qubit $1$?
 @ Two qubits are in the state $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$. Qubit $0$ is measured and $1$ comes out. What will qubit $1$ give?
 (x) $0$, con certezza. | L'unica carta con la cifra di destra uguale a $1$ è $01$.
@@ -250,7 +250,7 @@ Due qubit sono nello stato $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$. Si misura il qub
 ( ) $1$, con certezza. | La configurazione $11$ ha ampiezza zero.
 @ $1$, with certainty. | The configuration $11$ has amplitude zero.
 :::
-::: domanda Una fase nel mucchio ¦ A phase in the pile
+::: domanda Conservazione delle fasi relative ¦ Preservation of relative phases
 Le ampiezze di $\ket{10}$ e $\ket{11}$ sono $\tfrac12$ e $-\tfrac12$. Si misura il qubit $1$ ed esce $1$. Che fine fa il segno meno?
 @ The amplitudes of $\ket{10}$ and $\ket{11}$ are $\tfrac12$ and $-\tfrac12$. Qubit $1$ is measured and $1$ comes out. What becomes of the minus sign?
 (x) Resta: il qubit $0$ è in $\ket-$. | Il mucchio conserva i rapporti fra le ampiezze, segni compresi.
@@ -260,7 +260,7 @@ Le ampiezze di $\ket{10}$ e $\ket{11}$ sono $\tfrac12$ e $-\tfrac12$. Si misura 
 ( ) Diventa una probabilità negativa. | I quadrati restano positivi.
 @ It becomes a negative probability. | Squares stay positive.
 :::
-::: domanda Chi ha misurato per primo? ¦ Who measured first?
+::: domanda Indipendenza dall'ordine delle misure ¦ Independence of the measurement order
 Due persone hanno un qubit ciascuna dello stesso registro e misurano quando vogliono. Confrontando migliaia di risultati, si può scoprire chi misura per primo?
 @ Two people hold one qubit each of the same register and measure whenever they like. By comparing thousands of results, can it be discovered who measures first?
 (x) No: la tabella delle risposte è la stessa nei due ordini. | Il prodotto delle probabilità vale sempre $|\alpha_{xy}|^2$.

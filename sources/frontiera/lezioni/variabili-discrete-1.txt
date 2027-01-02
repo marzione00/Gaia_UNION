@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il biglietto della sagra ¦ The ticket at the fair
+::: problema Vincita attesa di una lotteria ¦ Expected winnings of a lottery
 Alla sagra del paese si vendono cento biglietti a due euro. Uno vince cinquanta euro, cinque vincono dieci euro, gli altri niente. Qual è il prezzo giusto di un biglietto? E chi organizza quanto può aspettarsi di guadagnare?
 @ At the village fair a hundred tickets are sold at two euros. One wins fifty euros, five win ten euros, the others nothing. What is the fair price of a ticket? And how much can the organiser expect to earn?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The balanced rod hides how far away the weights are. Two rods with the same pivot can have their weights gathered at the centre or at the ends, and a second measure is needed to tell them apart.
 
 # esperimento
-::: previsione Il prezzo di un dado ¦ The price of a die
+::: previsione Prezzo equo di un gioco ¦ Fair price of a game
 Un banco paga in euro il punteggio di un dado. Quale prezzo rende il gioco equo, cioè in pari dopo moltissime partite?
 @ A stall pays in euros the score of a die. What price makes the game fair, that is even after a great many plays?
 ( ) $3$ euro, il valore centrale.
@@ -86,7 +86,7 @@ Un biglietto costa due euro e ne restituisce in media uno. Il guadagno netto è 
 @ | median | the value that splits the probabilities in half | how far away the extremes are |
 Per il biglietto i tre riassunti sono $1$, $0$ e $0$. Chi compra guarda di solito il premio più grande, che è un quarto numero.
 @ For the ticket the three summaries are $1$, $0$ and $0$. Whoever buys usually looks at the largest prize, which is a fourth number.
-::: approfondimento Perché il banco vince ¦ Why the house wins
+::: approfondimento Vantaggio del banco nella roulette ¦ House edge in roulette
 Nella roulette europea i numeri sono $37$, da $0$ a $36$, e i rossi $18$. Puntando un euro sul rosso si vince un euro con probabilità $\tfrac{18}{37}$ e lo si perde con probabilità $\tfrac{19}{37}$: il valore atteso è $-\tfrac1{37}$, circa $-2{,}7$ centesimi. Una sera qualunque può finire bene per chi gioca. Il casinò, invece, raccoglie centinaia di migliaia di puntate, e la sua media si stringe attorno al valore atteso: per lui il gioco d'azzardo è un'attività quasi prevedibile. Lo stesso accade alle assicurazioni. La differenza fra le due parti sta nel numero delle prove, e una lezione successiva spiega quanto in fretta la media si stabilizza.
 @ In European roulette the numbers are $37$, from $0$ to $36$, and the red ones $18$. Betting one euro on red we win one euro with probability $\tfrac{18}{37}$ and lose it with probability $\tfrac{19}{37}$: the expected value is $-\tfrac1{37}$, about $-2.7$ cents. Any single evening can end well for the player. The casino, instead, collects hundreds of thousands of bets, and its mean tightens around the expected value: for the house, gambling is an almost predictable business. The same happens to insurance companies. The difference between the two sides lies in the number of trials, and a later lesson explains how fast the mean settles.
 :::
@@ -98,7 +98,7 @@ Nella roulette europea i numeri sono $37$, da $0$ a $36$, e i rossi $18$. Puntan
 @ **The best prediction.** We want to announce a number $c$ before the trial, paying afterwards the square of the error $(X-c)^2$. The mean cost is $\sum_x(x-c)^2p(x)$. Writing $x-c=(x-m)+(m-c)$ and expanding, the cross term is $2(m-c)\sum_x(x-m)p(x)=0$, and what remains is $\sum_x(x-m)^2p(x)+(m-c)^2$. The first term is fixed, the second vanishes for $c=m$. The expected value is the prediction that minimises the mean squared error, and the cost that remains is the **variance** read in the laboratory. $\square$
 
 # esempi
-::: esempio Assicurare una casa ¦ Insuring a house
+::: esempio Premio equo di un'assicurazione ¦ Fair insurance premium
 In un anno una casa da $200\,000$ euro brucia con probabilità una su $2000$. L'assicurazione chiede $180$ euro. È un affare?
 @ In a year a house worth $200\,000$ euros burns down with probability one in $2000$. The insurance costs $180$ euros. Is it a bargain?
 **La perdita attesa.** $200\,000\cdot\tfrac1{2000}=100$ euro l'anno.
@@ -108,7 +108,7 @@ In un anno una casa da $200\,000$ euro brucia con probabilità una su $2000$. L'
 **Che cosa manca.** Una famiglia ha una casa sola e una perdita così grande la rovinerebbe: per lei la media di mille anni è irrilevante. La compagnia ha centomila case, e per lei la media è quasi una certezza. Tutte e due le parti possono guadagnarci.
 @ **What is missing.** A family has a single house and such a large loss would ruin it: for them the mean over a thousand years is irrelevant. The company has a hundred thousand houses, and for it the mean is almost a certainty. Both sides can gain.
 :::
-::: esempio Il massimo di due dadi ¦ The larger of two dice
+::: esempio Distribuzione del massimo di due dadi ¦ Distribution of the maximum of two dice
 Si lanciano due dadi e si tiene il punteggio più alto, $M$. Quanto vale in media?
 @ Two dice are thrown and the higher score, $M$, is kept. What is its mean?
 **I pesi.** $M\le k$ quando entrambi i dadi sono al massimo $k$: $\tfrac{k^2}{36}$. Quindi $P(M=k)=\tfrac{k^2-(k-1)^2}{36}=\tfrac{2k-1}{36}$: $\tfrac1{36},\tfrac3{36},\tfrac5{36},\tfrac7{36},\tfrac9{36},\tfrac{11}{36}$.
@@ -118,7 +118,7 @@ Si lanciano due dadi e si tiene il punteggio più alto, $M$. Quanto vale in medi
 **La lettura.** Poter scegliere fra due dadi vale quasi un punto in più rispetto a uno solo.
 @ **The reading.** Being able to choose between two dice is worth almost one extra point compared with a single one.
 :::
-::: esempio Due giochi con la stessa media ¦ Two games with the same mean
+::: esempio Giochi con la stessa media e rischio diverso ¦ Games with the same mean and different risk
 Il gioco A paga sempre $1$ euro. Il gioco B paga $1000$ euro con probabilità $\tfrac1{1000}$, altrimenti niente. Che cosa li distingue?
 @ Game A always pays $1$ euro. Game B pays $1000$ euros with probability $\tfrac1{1000}$, otherwise nothing. What sets them apart?
 **La media.** $1$ in entrambi.
@@ -130,21 +130,21 @@ Il gioco A paga sempre $1$ euro. Il gioco B paga $1000$ euro con probabilità $\
 :::
 
 # errori
-::: errore Prendere il valore atteso per il risultato più probabile ¦ Taking the expected value for the most probable result
+::: errore Valore atteso confuso con valore più probabile ¦ Expected value confused with the most probable value
 La vincita attesa della sagra è un euro, e nessun biglietto paga un euro. «Atteso» significa medio, in una lunga serie.
 @ The expected win at the fair is one euro, and no ticket pays one euro. “Expected” means average, in a long series.
 :::
-::: errore Fare la media dei valori senza i pesi ¦ Averaging the values without the weights
+::: errore Media priva dei pesi ¦ Mean without the weights
 $\tfrac{0+10+50}{3}=20$ tratta i tre premi come ugualmente probabili. Ogni valore va moltiplicato per la sua probabilità.
 @ $\tfrac{0+10+50}{3}=20$ treats the three prizes as equally probable. Every value must be multiplied by its probability.
 :::
-::: errore Mettere la media dentro una formula ¦ Putting the mean inside a formula
+::: errore Funzione applicata alla media ¦ Function applied to the mean
 Il quadrato medio di un dado è $\tfrac{1+4+9+16+25+36}{6}=\tfrac{91}{6}\approx 15{,}2$, mentre $3{,}5^2=12{,}25$. In generale $E(X^2)$ supera $E(X)^2$, e la differenza è proprio la varianza.
 @ The mean square of a die is $\tfrac{1+4+9+16+25+36}{6}=\tfrac{91}{6}\approx 15.2$, while $3.5^2=12.25$. In general $E(X^2)$ exceeds $E(X)^2$, and the difference is precisely the variance.
 :::
 
 # esercizi
-::: esercizio Il peso mancante ¦ The missing weight [base]
+::: esercizio Normalizzazione di una distribuzione ¦ Normalisation of a distribution [base]
 $X$ vale $1$, $2$, $3$ con probabilità $0{,}2$, $0{,}5$ e $k$. Trova $k$, il valore atteso e il valore più probabile.
 @ $X$ equals $1$, $2$, $3$ with probabilities $0.2$, $0.5$ and $k$. Find $k$, the expected value and the most probable value.
 >>> soluzione
@@ -154,7 +154,7 @@ $X$ vale $1$, $2$, $3$ con probabilità $0{,}2$, $0{,}5$ e $k$. Trova $k$, il va
 **La media.** $0{,}2+1{,}0+0{,}9=2{,}1$. Il valore più probabile è $2$.
 @ **The mean.** $0.2+1.0+0.9=2.1$. The most probable value is $2$.
 :::
-::: esercizio Due monete ¦ Two coins [base]
+::: esercizio Numero di teste in due lanci ¦ Number of heads in two tosses [base]
 Si lanciano due monete eque e si contano le teste. Scrivi la funzione di probabilità e calcola il valore atteso.
 @ Two fair coins are tossed and the heads are counted. Write the probability mass function and calculate the expected value.
 >>> soluzione
@@ -164,7 +164,7 @@ Si lanciano due monete eque e si contano le teste. Scrivi la funzione di probabi
 **La media.** $0+\tfrac12+\tfrac24=1$.
 @ **The mean.** $0+\tfrac12+\tfrac24=1$.
 :::
-::: esercizio Triplo o niente ¦ Triple or nothing [medio]
+::: esercizio Rendimento atteso di una puntata ¦ Expected return of a bet [medio]
 Un gioco restituisce tre volte la puntata con probabilità $0{,}3$, altrimenti la trattiene. Quanto si perde in media puntando $10$ euro? Quale probabilità renderebbe il gioco equo?
 @ A game returns three times the stake with probability $0.3$, otherwise it keeps it. How much is lost on average by betting $10$ euros? What probability would make the game fair?
 >>> soluzione
@@ -174,7 +174,7 @@ Un gioco restituisce tre volte la puntata con probabilità $0{,}3$, altrimenti l
 **L'equità.** $30p=10$, cioè $p=\tfrac13$.
 @ **Fairness.** $30p=10$, that is $p=\tfrac13$.
 :::
-::: esercizio Quanti giornali ordinare ¦ How many newspapers to order [medio]
+::: esercizio Problema del giornalaio ¦ Newsvendor problem [medio]
 Un'edicola vende $1$, $2$ o $3$ copie di una rivista con probabilità $0{,}3$, $0{,}5$, $0{,}2$. Ogni copia costa $2$ euro, si vende a $5$, e l'invenduto si butta. Quante copie conviene ordinare?
 @ A newsstand sells $1$, $2$ or $3$ copies of a magazine with probabilities $0.3$, $0.5$, $0.2$. Each copy costs $2$ euros, sells at $5$, and unsold copies are thrown away. How many copies should be ordered?
 >>> soluzione
@@ -190,7 +190,7 @@ Un'edicola vende $1$, $2$ o $3$ copie di una rivista con probabilità $0{,}3$, $
 **La regola.** Due copie. La terza si venderebbe con probabilità $0{,}2$: rende in media un euro e ne costa due.
 @ **The rule.** Two copies. The third would be sold with probability $0.2$: it yields one euro on average and costs two.
 :::
-::: esercizio Il gioco di San Pietroburgo ¦ The St Petersburg game [avanzato]
+::: esercizio Paradosso di San Pietroburgo ¦ St Petersburg paradox [avanzato]
 Si lancia una moneta finché esce testa. Se accade al lancio $k$ si vincono $2^k$ euro. Quanto vale in media la vincita? E se il banco possiede solo $2^{20}$ euro, poco più di un milione, e paga al massimo quelli?
 @ A coin is tossed until heads comes up. If this happens at toss $k$ the win is $2^k$ euros. What is the mean win? And if the bank owns only $2^{20}$ euros, just over a million, and pays at most those?
 >>> soluzione
@@ -205,7 +205,7 @@ Si lancia una moneta finché esce testa. Se accade al lancio $k$ si vincono $2^k
 :::
 
 # domande
-::: domanda Che cosa promette la media ¦ What the mean promises
+::: domanda Significato del valore atteso ¦ Meaning of the expected value
 Un gioco ha valore atteso di $2$ euro a partita. Che cosa si può affermare?
 @ A game has an expected value of $2$ euros per play. What can we state?
 ( ) In ogni partita si vincono circa $2$ euro. | Il valore atteso può essere lontano da ogni vincita possibile.
@@ -215,7 +215,7 @@ Un gioco ha valore atteso di $2$ euro a partita. Che cosa si può affermare?
 (x) In moltissime partite il guadagno medio si avvicina a $2$ euro. | È il significato del valore atteso, precisato dalla legge dei grandi numeri.
 @ Over a great many plays the mean gain approaches $2$ euros. | This is the meaning of the expected value, made precise by the law of large numbers.
 :::
-::: domanda Spostare un peso ¦ Moving a weight
+::: domanda Variazione del valore atteso ¦ Change of the expected value
 $X$ ha valore atteso $10$. Il valore $20$, di probabilità $0{,}1$, viene sostituito da $50$. Quanto vale il nuovo valore atteso?
 @ $X$ has expected value $10$. The value $20$, with probability $0.1$, is replaced by $50$. What is the new expected value?
 (x) $13$. | Il peso $0{,}1$ si sposta di $30$, e il fulcro di $0{,}1\cdot 30=3$.
@@ -225,7 +225,7 @@ $X$ ha valore atteso $10$. Il valore $20$, di probabilità $0{,}1$, viene sostit
 ( ) $10$: conta il valore più probabile. | Ogni valore contribuisce con il proprio peso, anche se è raro.
 @ $10$: what counts is the most probable value. | Every value contributes with its own weight, even if it is rare.
 :::
-::: domanda Il gioco con premio raro ¦ The game with a rare prize
+::: domanda Valore atteso con un premio raro ¦ Expected value with a rare prize
 Un gioco costa $1$ euro e ne paga $500$ con probabilità $\tfrac1{400}$. A chi conviene?
 @ A game costs $1$ euro and pays $500$ with probability $\tfrac1{400}$. Whom does it favour?
 ( ) Al banco, perché quasi tutti perdono. | Quasi tutti perdono un euro, e chi vince porta via più della somma perduta dagli altri.

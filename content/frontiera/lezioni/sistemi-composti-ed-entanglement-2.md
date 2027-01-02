@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due stati quasi uguali
+::: problema Criterio per riconoscere l'intreccio
 Due laboratori ti mandano le loro coppie. La prima è $\tfrac1{\sqrt7}(2,1,-1,1)$, la seconda $\tfrac1{\sqrt{10}}(2,1,-2,-1)$: le quattro ampiezze di $\ket{00},\ket{01},\ket{10},\ket{11}$. I numeri si somigliano. Una delle due coppie è fatta di due qubit che non si conoscono, l'altra di due qubit legati quasi quanto è possibile. Quale? E quanto?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la prima coppia del problema. Le quattro ampiezze si scrivono prima di normalizzare, e il laboratorio divide per la lunghezza.
 
-::: previsione Quanto è lunga la freccia?
+::: previsione Lunghezza del vettore di Bloch ridotto
 Le righe sono $(2,1)$ e $(-1,1)$, quasi perpendicolari. Quanto è lunga, sulla sfera, la freccia che resta a ogni qubit da solo? Lunghezza $1$ vuol dire uno stato pieno, $0$ una moneta in ogni direzione.
 ( ) $1$
 (x) $0{,}52$
@@ -93,7 +93,7 @@ Il numero di termini è il **rango** della tabella: uno per i prodotti, due per 
 4. Per contarlo in bit: $S=-p\log_2p-(1-p)\log_2(1-p)$, l'entropia dei due pesi, che va da $0$ a $1$.
 :::
 
-::: approfondimento Un legame geloso
+::: approfondimento Monogamia dell'intreccio
 Con tre qubit compare una regola nuova. Se il primo e il secondo sono legati al massimo, il terzo resta fuori: il loro stato è puro, quindi un prodotto con tutto il resto. Più in generale, i quadrati dei legami che un qubit ha con gli altri sommano a non più di $1$. Si chiama **monogamia** dell'intreccio. Una spia che volesse legarsi al qubit di Ada dovrebbe indebolire il legame con quello di Bruno, e i due se ne accorgerebbero confrontando qualche risposta.
 :::
 
@@ -109,7 +109,7 @@ $$\ell^2+C^2=(2p-1)^2+4p(1-p)=1.\qquad\square$$
 
 ## Esempi svolti {#esempi}
 
-::: esempio I due laboratori
+::: esempio Prova del determinante su due coppie
 Esamina con il metodo le due coppie del problema.
 
 **La prima.** $ad-bc=\tfrac{2\cdot1-1\cdot(-1)}7=\tfrac37$. $C=\tfrac67\approx 0{,}857$, $\ell=\tfrac{\sqrt{13}}7\approx 0{,}515$, pesi $0{,}758$ e $0{,}242$. In bit, $S\approx0{,}80$.
@@ -117,7 +117,7 @@ Esamina con il metodo le due coppie del problema.
 **La seconda.** $\tfrac{2\cdot(-1)-1\cdot(-2)}{10}=0$. La prima riga dà $\tfrac{2\ket0+\ket1}{\sqrt5}$, i coefficienti $1$ e $-1$ danno $\tfrac{\ket0-\ket1}{\sqrt2}$.
 :::
 
-::: esempio Una coppia sbilanciata
+::: esempio Concentrazione dell'intreccio
 La coppia $\sqrt{0{,}9}\,\ket{00}+\sqrt{0{,}1}\,\ket{11}$ dà quasi sempre $00$. Quanto è legata? Che cosa vede Ada misurando nella base $\ket+,\ket-$?
 
 **Il legame.** $C=2\sqrt{0{,}9\cdot0{,}1}=0{,}6$, $\ell=0{,}8$, $S\approx0{,}47$ bit.
@@ -127,7 +127,7 @@ La coppia $\sqrt{0{,}9}\,\ket{00}+\sqrt{0{,}1}\,\ket{11}$ dà quasi sempre $00$.
 **La lettura.** Un qubit da solo, in $\sqrt{0{,}9}\ket0+\sqrt{0{,}1}\ket1$, lungo $x$ darebbe $\ket+$ nell'$80\%$ dei casi. L'intreccio ha cancellato la fase.
 :::
 
-::: esempio Sciogliere un legame
+::: esempio Rimozione dell'intreccio con una porta
 Ada e Bruno hanno $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ e vogliono tornare a due qubit indipendenti senza misurare. Ci riescono da lontano? E se Bruno misura?
 
 **Con porte locali** no: $C$ resta $1$. Serve una porta controllata, quindi i due qubit devono incontrarsi.
@@ -167,21 +167,21 @@ Legame e freccia sono calcolati per strade diverse, il primo dal determinante e 
 
 ## Gli errori tipici {#errori}
 
-::: errore Tanti termini, tanto legame
+::: errore Numero di termini scambiato per intreccio
 $\ket+\ket+$ ha quattro termini ed è un prodotto; $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ ne ha due ed è intrecciato al massimo. Il numero di termini dipende dalla base in cui si scrive. Quello che conta è il rango della tabella.
 :::
 
-::: errore Usare la prova su una miscela
+::: errore Determinante applicato a una miscela
 Il determinante vale per una coppia in uno stato puro, scritto con quattro ampiezze. Una sorgente difettosa che emette a volte uno stato e a volte un altro chiede strumenti diversi, che arriveranno con le matrici densità.
 :::
 
-::: errore Credere che un qubit intrecciato sia «rotto»
+::: errore Qubit intrecciato ritenuto difettoso
 Da solo risponde a caso, e sembra guasto. Insieme al compagno le sue risposte seguono una regola perfetta. Per distinguere un guasto da un legame bisogna confrontare i due elenchi.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre verdetti [base]
+::: esercizio Classificazione di tre stati [base]
 Per ciascuno stato, a meno della normalizzazione, calcola $ad-bc$ e di' se è separabile: $(1,2,2,4)$, $(1,2,2,-4)$, $(0,1,0,3)$.
 >>> soluzione
 **Il primo.** $4-4=0$: separabile. **Il secondo.** $-4-4=-8$: intrecciato.
@@ -189,7 +189,7 @@ Per ciascuno stato, a meno della normalizzazione, calcola $ad-bc$ e di' se è se
 **Il terzo.** $0-0=0$: separabile, il qubit $0$ è in $\ket1$ e il qubit $1$ in $\tfrac{\ket0+3\ket1}{\sqrt{10}}$.
 :::
 
-::: esercizio Quanto è forte? [base]
+::: esercizio Concorrenza e vettore ridotto [base]
 Per lo stato $(1,2,2,-4)$ dell'esercizio precedente calcola $C$, $\ell$ e i due pesi.
 >>> soluzione
 **La normalizzazione.** $1+4+4+16=25$.
@@ -199,7 +199,7 @@ Per lo stato $(1,2,2,-4)$ dell'esercizio precedente calcola $C$, $\ell$ e i due 
 **I pesi.** $\tfrac{1\pm0{,}768}2$: $0{,}884$ e $0{,}116$.
 :::
 
-::: esercizio Scegliere un angolo [medio]
+::: esercizio Concorrenza prescelta con una rotazione [medio]
 Un circuito applica al qubit $1$, in $\ket0$, una rotazione che dà $\cos\tfrac\theta2\ket0+\sin\tfrac\theta2\ket1$, e poi $C_{10}$ su $\ket0$. Quanto vale il legame in funzione di $\theta$? Per quale $\theta$ è massimo? E per quale vale $\tfrac12$?
 >>> soluzione
 **Lo stato.** $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$.
@@ -209,7 +209,7 @@ Un circuito applica al qubit $1$, in $\ket0$, una rotazione che dà $\cos\tfrac\
 **La metà.** $\sin\theta=\tfrac12$ a $30°$, e di nuovo a $150°$.
 :::
 
-::: esercizio Una fase nascosta [medio]
+::: esercizio Concorrenza in funzione di una fase [medio]
 Quanto vale il legame di $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\ket{11}\bigr)$? Per quali fasi è separabile, per quali è massimo? Quale porta su due qubit produce questa fase?
 >>> soluzione
 **Il conto.** $C=2\cdot\tfrac14|e^{i\varphi}-1|=\left|\sin\tfrac\varphi2\right|$.
@@ -219,7 +219,7 @@ Quanto vale il legame di $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+e^{i\varphi}\
 **La porta** è una fase controllata: moltiplica per $e^{i\varphi}$ la sola configurazione $\ket{11}$. Con fasi piccole crea legami deboli, e molte piattaforme la costruiscono così, lasciando interagire due qubit per un tempo scelto.
 :::
 
-::: esercizio Nessuna porta locale aiuta [avanzato]
+::: esercizio Invarianza sotto porte locali [avanzato]
 Una coppia ha legame $C=0{,}6$. Ada fa passare il suo qubit in un filtro che attenua l'ampiezza di $\ket0$ di un fattore $\kappa$ e lascia intatta quella di $\ket1$; se il qubit si ferma, si butta la coppia. Per $\sqrt{0{,}9}\ket{00}+\sqrt{0{,}1}\ket{11}$ trova $\kappa$ che rende massimo il legame di ciò che passa, e la frequenza con cui passa. Perché questo non contraddice il teorema?
 >>> soluzione
 **Il filtro.** Passa $\kappa\sqrt{0{,}9}\ket{00}+\sqrt{0{,}1}\ket{11}$. Le due ampiezze sono uguali per $\kappa=\tfrac13$, e il legame diventa $1$.
@@ -231,21 +231,21 @@ Una coppia ha legame $C=0{,}6$. Ada fa passare il suo qubit in un filtro che att
 
 ## Hai capito? {#domande}
 
-::: domanda La freccia accorciata
+::: domanda Purezza dedotta dalle tre medie
 Misuri le tre medie di un qubit che fa parte di una coppia pura e trovi una freccia lunga $0{,}6$. Che cosa sai del legame?
 ( ) Nulla: serve anche l'altro qubit. | Per una coppia pura basta uno dei due.
 (x) Vale $0{,}8$. | $0{,}6^2+0{,}8^2=1$.
 ( ) Vale $0{,}4$. | A sommare a uno sono i quadrati.
 :::
 
-::: domanda Una porta per Ada
+::: domanda Porta locale e concorrenza
 Ada applica una $H$ al suo qubit di una coppia con legame $0{,}5$. Quanto vale il legame dopo?
 ( ) $1$ | $H$ crea sovrapposizioni, e da sola non lega nulla.
 ( ) $0$ | Solo una misura o una porta su entrambi può scioglierlo.
 (x) $0{,}5$ | Il modulo del determinante resta uguale.
 :::
 
-::: domanda Due termini bastano
+::: domanda Scomposizione di Schmidt
 Una coppia ha quattro ampiezze tutte diverse da zero. Si può scrivere con due soli termini, in basi scelte apposta?
 ( ) Solo se è separabile. | In quel caso ne basta uno.
 ( ) No, i termini sono quattro. | Quattro è il numero nella base $\ket0,\ket1$.

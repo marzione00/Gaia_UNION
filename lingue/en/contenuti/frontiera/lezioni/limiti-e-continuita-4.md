@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A wobbly table
+::: problema Balance of a four-legged table
 A square table with four equal legs wobbles on an uneven floor. Before looking for a piece of card, try turning it. Within a quarter of a turn there is always a position in which all the legs touch the ground. How can we be certain without knowing the floor?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two equal temperatures
+::: previsione Equal temperatures at antipodal points
 Along the equator, at this instant, are there two diametrically opposite points with the same temperature?
 ( ) It is possible, by coincidence.
 (x) Yes, always.
@@ -78,7 +78,7 @@ Every assumption is necessary, and the table shows what is lost.
 
 From the zero theorem follows a result on fixed points: a continuous function from $[a,b]$ to $[a,b]$ has at least one. It is enough to apply the theorem to $g(x)=f(x)-x$, which is positive or zero at $a$ and negative or zero at $b$. Contractions had a single one and a method for finding it; here we know only that it is there.
 
-::: approfondimento The undecided donkey
+::: approfondimento Buridan's paradox
 Continuity also has an awkward side. A device must decide between two outputs, $0$ and $1$, on the basis of an input that varies continuously, and must do so within a fixed time. If its state after that time depends continuously on the input, and for low inputs it is $0$, for high inputs $1$, then there is an input for which it is $\tfrac12$: the device is still undecided. Electronic engineers know the phenomenon by the name of metastability, and meet it every time a signal arrives at the instant when a circuit is reading it. Eliminating it is impossible. It can be made rare, by waiting a little longer: the probability of remaining undecided halves with every short wait. It is the modern version of Buridan's donkey, standing still between two identical heaps of hay.
 :::
 
@@ -92,7 +92,7 @@ Continuity also has an awkward side. A device must decide between two outputs, $
 
 ## Worked examples {#esempi}
 
-::: esempio Isolating the solutions
+::: esempio Isolation of the solutions of an equation
 How many solutions does $e^x=3x$ have, and where are they?
 
 **The signs.** $f(x)=e^x-3x$: $f(0)=1$, $f(1)\approx-0.28$, $f(2)\approx1.39$.
@@ -102,7 +102,7 @@ How many solutions does $e^x=3x$ have, and where are they?
 **At most two.** $e^x$ is a curve that always bends upwards, and a line cuts it in at most two points. Bisection gives $0.6191$ and $1.5121$.
 :::
 
-::: esempio Dividing a crooked cake
+::: esempio Bisection of an area
 A cake has an irregular shape. Is there always a straight vertical cut that divides it into two parts of equal area? And in any direction?
 
 **The varying quantity.** $A(x)$, the area to the left of the cut at $x$: it goes from $0$ to the total area $T$.
@@ -112,7 +112,7 @@ A cake has an irregular shape. Is there always a straight vertical cut that divi
 **The conclusion.** For some $x$ it is $\tfrac T2$. The same in every direction, and with one more argument two cakes can be halved with a single cut.
 :::
 
-::: esempio A threshold that creates unfairness
+::: esempio Effects of a discontinuous threshold
 A benefit of $1000$ euros is due to those who earn up to $20\,000$ euros. What happens near the threshold, and how is it corrected?
 
 **The jump.** Whoever earns $20\,001$ euros has $999$ less than someone who earns $20\,000$: the final income is discontinuous and, crossing the threshold, it drops.
@@ -157,21 +157,21 @@ With a grid that is too coarse two nearby solutions hide each other. No grid gua
 
 ## Common mistakes {#errori}
 
-::: errore Deducing that there are no zeros from two equal signs
+::: errore Equal signs and absence of zeros
 $x^2-1$ is positive at $-2$ and at $2$, and vanishes twice. The theorem works in one direction only.
 :::
 
-::: errore Applying the theorem to a function that blows up
+::: errore Theorem applied to a discontinuous function
 $\tfrac1x$ is negative at $-1$ and positive at $1$, and has no zeros. Bisection would stop near $0$ announcing a false solution: it is best to check that $|f|$ is small.
 :::
 
-::: errore Looking for the maximum where it may be missing
+::: errore Maximum on a non-compact domain
 On an open or unbounded interval existence must be checked. An optimisation program chasing $\arctan x$ runs to the right forever.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Where the sign changes [base]
+::: esercizio Existence of a zero and bisection steps [base]
 Prove that $x^5+x-3$ has a zero between $1$ and $2$. How many bisection steps are needed for three decimals?
 >>> soluzione
 **The signs.** $1+1-3=-1$ and $32+2-3=31$; the polynomial is continuous.
@@ -179,7 +179,7 @@ Prove that $x^5+x-3$ has a zero between $1$ and $2$. How many bisection steps ar
 **The steps.** $2^{-n}<0.0005$ gives $n=11$.
 :::
 
-::: esercizio Maximum and minimum [base]
+::: esercizio Existence of maximum and minimum [base]
 Which functions have a maximum on the given interval? $x^2$ on $[-1,2]$; $\tfrac1x$ on $(0,1]$; $x^2$ on $(-1,2)$; $\sin x$ on $\mathbb R$.
 >>> soluzione
 **Yes.** The first, $4$ at $x=2$. The last, $1$, infinitely often: the assumptions are missing and the maximum is there all the same.
@@ -187,7 +187,7 @@ Which functions have a maximum on the given interval? $x^2$ on $[-1,2]$; $\tfrac
 **No.** $\tfrac1x$ is unbounded. $x^2$ on $(-1,2)$ approaches $4$ without reaching it.
 :::
 
-::: esercizio Odd degree [medio]
+::: esercizio Zeros of polynomials of odd degree [medio]
 Prove that every real polynomial of odd degree has at least one real zero. Why is it false for even degree?
 >>> soluzione
 **The ends.** $a_nx^n$ with $n$ odd is in command: the limits at $+\infty$ and at $-\infty$ are infinities of opposite sign.
@@ -197,7 +197,7 @@ Prove that every real polynomial of odd degree has at least one real zero. Why i
 **Even degree.** The two infinities have the same sign: $x^2+1$ stays above the axis.
 :::
 
-::: esercizio A stretch lasting one hour [medio]
+::: esercizio Universal chord applied to a run [medio]
 A runner covers $24$ km in two hours. Prove that there is an exact hour of running in which exactly $12$ km were covered.
 >>> soluzione
 **The function.** $g(t)=s(t+1)-s(t)$, for $t$ between $0$ and $1$: the distance covered in the hour starting at $t$.
@@ -207,7 +207,7 @@ A runner covers $24$ km in two hours. Prove that there is an exact hour of runni
 **The conclusion.** $g$ is continuous, hence it is $12$ at some instant.
 :::
 
-::: esercizio Inverting a function [avanzato]
+::: esercizio Monotonicity of a continuous injective function [avanzato]
 $f$ is continuous and injective on $[a,b]$. Prove that it is strictly monotonic, and that the inverse is continuous.
 >>> soluzione
 **Monotonic.** Let $f(a)<f(b)$. If for some $x<y$ we had $f(x)>f(y)$, we would find three points with the middle value higher or lower than the other two. An intermediate height would then be taken twice, against injectivity.
@@ -221,21 +221,21 @@ $f$ is continuous and injective on $[a,b]$. Prove that it is strictly monotonic,
 
 ## Did you get it? {#domande}
 
-::: domanda Reading two signs
+::: domanda Conclusions from a change of sign
 $f$ is continuous, $f(0)=3$ and $f(5)=-1$. Which statement is certain?
 ( ) $f$ has a single zero between $0$ and $5$. | It has at least one; there can be three, or infinitely many.
 ( ) $f$ is decreasing. | It can go up and down many times.
 (x) $f$ takes the value $2$ somewhere. | $2$ lies between $-1$ and $3$.
 :::
 
-::: domanda A missing maximum
+::: domanda Absence of a maximum on an open interval
 Why does $f(x)=x$ on $(0,1)$ have no maximum?
 (x) The end $1$ is excluded from the interval. | The values approach $1$ and no point achieves it.
 ( ) It is unbounded. | It lies entirely between $0$ and $1$.
 ( ) It is discontinuous. | It is continuous: what is missing is the assumption on the interval.
 :::
 
-::: domanda The result of a program
+::: domanda Bisection applied to a function with an asymptote
 Bisection returns $x=1.5708$ for the function $\tan x$ between $1$ and $2$. Is it a zero?
 ( ) Yes, because the sign changes. | It changes through an asymptote: continuity is missing.
 (x) No: at $\tfrac\pi2$ the function blows up. | The sign changes by passing through infinity, and $|\tan x|$ near that point is enormous.

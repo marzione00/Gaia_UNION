@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quale direzione si allunga di più? ¦ Which direction is stretched the most?
+::: problema Direzione di massimo allungamento ¦ Direction of maximum stretching
 Uno scorrimento inclina le figure senza cambiarne l'area. Alcune frecce si allungano, altre si accorciano. Lo scorrimento non è una matrice simmetrica, e il teorema spettrale tace. Esistono comunque due direzioni speciali, e in che cosa sono speciali?
 @ A shear slants figures without changing their area. Some arrows get longer, others shorter. The matrix of a shear is not symmetric, and the spectral theorem is silent. Are there special directions all the same, and in what way are they special?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Looking at the oval we see the axes and do not know which points of the ball they come from. The matrix keeps this information, and it is half of the decomposition.
 
 # esperimento
-::: previsione Lo scorrimento e il cerchio ¦ The shear and the circle
+::: previsione Immagine del cerchio sotto uno scorrimento ¦ Image of the circle under a shear
 Lo scorrimento $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ conserva le aree. Che cosa diventa il cerchio di raggio uno?
 @ The shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ preserves areas. What does the circle of radius one become?
 ( ) Un cerchio, perché l'area è la stessa.
@@ -96,7 +96,7 @@ Il massimo allungamento $\sigma_1$ si chiama **norma** della matrice e si scrive
 @ | useful for | applying the matrix many times | understanding what it does once |
 | se $A$ è simmetrica | $\lambda_i$ | $|\lambda_i|$ |
 @ | if $A$ is symmetric | $\lambda_i$ | $|\lambda_i|$ |
-::: approfondimento Una freccia lunga dopo un passo, corta dopo cento ¦ An arrow long after one step, short after a hundred
+::: approfondimento Crescita transitoria e autovalori ¦ Transient growth and eigenvalues
 Autovalori e valori singolari possono raccontare storie opposte. La matrice $\begin{pmatrix}0{,}5&10\\0&0{,}5\end{pmatrix}$ ha un solo autovalore, $0{,}5$: applicandola cento volte ogni vettore svanisce. Eppure il suo primo valore singolare supera $10$, quindi al primo passo una freccia può diventare dieci volte più lunga. Un sistema può dunque essere stabile a lungo andare e pericoloso subito, come un'influenza che passa da sola dopo una febbre altissima. Chi progetta ponti, aerei o reti elettriche guarda entrambe le liste.
 @ Eigenvalues and singular values can tell opposite stories. The matrix $\begin{pmatrix}0.5&10\\0&0.5\end{pmatrix}$ has a single eigenvalue, $0.5$: applying it a hundred times every vector vanishes. And yet its first singular value exceeds $10$, so at the first step an arrow can become ten times longer. A system can thus be stable in the long run and dangerous at once, like an influenza that passes by itself after a very high fever. Whoever designs bridges, aircraft or power networks looks at both lists.
 :::
@@ -112,7 +112,7 @@ Autovalori e valori singolari possono raccontare storie opposte. La matrice $\be
 @ **The circle becomes an ellipse.** Let $\vect{x}=\cos t\,\vect{v}_1+\sin t\,\vect{v}_2$ be a point of the circle, with $n=2$. The image is $\sigma_1\cos t\,\vect{u}_1+\sigma_2\sin t\,\vect{u}_2$: its coordinates along the perpendicular axes $\vect{u}_1,\vect{u}_2$ satisfy $\tfrac{X^2}{\sigma_1^2}+\tfrac{Y^2}{\sigma_2^2}=1$. $\square$
 
 # esempi
-::: esempio Lo scorrimento in numeri ¦ The shear in numbers
+::: esempio Valori singolari di uno scorrimento ¦ Singular values of a shear
 Calcolare i valori singolari di $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 @ Calculate the singular values of $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 **La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$, con traccia $3$ e determinante $1$.
@@ -122,7 +122,7 @@ Calcolare i valori singolari di $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 **I valori singolari.** $\sigma_1=\tfrac{\sqrt5+1}2\approx 1{,}618$ e $\sigma_2=\tfrac{\sqrt5-1}2\approx 0{,}618$: i loro quadrati sono proprio $\tfrac{3\pm\sqrt5}2$. Il prodotto è $\tfrac{5-1}4=1$, cioè $\det A$.
 @ **The singular values.** $\sigma_1=\tfrac{\sqrt5+1}2\approx 1.618$ and $\sigma_2=\tfrac{\sqrt5-1}2\approx 0.618$: their squares are precisely $\tfrac{3\pm\sqrt5}2$. The product is $\tfrac{5-1}4=1$, that is $\det A$.
 :::
-::: esempio Una matrice con numeri tondi ¦ A matrix with round numbers
+::: esempio Calcolo per una matrice di ordine due ¦ Computation for a matrix of order two
 Trovare valori e vettori singolari di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 @ Find the singular values and vectors of $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 **La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}$: autovalori $45$ lungo $(1,1)$ e $5$ lungo $(1,-1)$.
@@ -134,7 +134,7 @@ Trovare valori e vettori singolari di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 **Il confronto.** Gli autovalori sono $3$ e $5$. La freccia che viene allungata di più, $(1,1)$, supera entrambi: diventa $6{,}71$ volte più lunga.
 @ **The comparison.** The eigenvalues are $3$ and $5$. The arrow that is stretched the most, $(1,1)$, exceeds both: it becomes $6.71$ times longer.
 :::
-::: esempio Dallo spazio al piano ¦ From space to the plane
+::: esempio Applicazione dallo spazio al piano ¦ Map from space to plane
 Per $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ trovare i valori singolari e la direzione che sparisce.
 @ For $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ find the singular values and the direction that disappears.
 **La strada breve.** Conviene la matrice più piccola: $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, con autovalori $3$ e $1$. Quelli diversi da zero sono gli stessi di $A^{\mathsf T}A$.
@@ -146,21 +146,21 @@ Per $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ trovare i valori singolari e la
 :::
 
 # errori
-::: errore Prendere gli autovalori di $A$ al posto dei valori singolari ¦ Taking the eigenvalues of $A$ instead of the singular values
+::: errore Autovalori scambiati per valori singolari ¦ Eigenvalues mistaken for singular values
 Coincidono soltanto per matrici simmetriche con autovalori maggiori o uguali a zero. Per lo scorrimento gli autovalori sono $1$ e $1$, i valori singolari $1{,}618$ e $0{,}618$.
 @ They coincide only for symmetric matrices with eigenvalues greater than or equal to zero. For the shear the eigenvalues are $1$ and $1$, the singular values $1.618$ and $0.618$.
 :::
-::: errore Dimenticare la radice quadrata ¦ Forgetting the square root
+::: errore Radice quadrata omessa ¦ Omitted square root
 Gli autovalori di $A^{\mathsf T}A$ sono i quadrati dei valori singolari. Un controllo veloce: il prodotto dei $\sigma_i$ deve essere $|\det A|$, e la somma dei quadrati deve essere la somma dei quadrati di tutti gli elementi di $A$.
 @ The eigenvalues of $A^{\mathsf T}A$ are the squares of the singular values. A quick check: the product of the $\sigma_i$ must be $|\det A|$, and the sum of the squares must be the sum of the squares of all the elements of $A$.
 :::
-::: errore Pensare che le colonne siano gli assi dell'ellisse ¦ Thinking that the columns are the axes of the ellipse
+::: errore Colonne scambiate per assi dell'ellisse ¦ Columns mistaken for the axes of the ellipse
 Le colonne sono le immagini di $\vect{e}_1$ ed $\vect{e}_2$, due punti qualsiasi dell'ellisse. Diventano gli assi soltanto quando sono perpendicolari fra loro.
 @ The columns are the images of $\vect{e}_1$ and $\vect{e}_2$, two arbitrary points of the ellipse. They become the axes only when they are perpendicular to each other.
 :::
 
 # esercizi
-::: esercizio Matrici diagonali ¦ Diagonal matrices [base]
+::: esercizio Valori singolari di matrici diagonali ¦ Singular values of diagonal matrices [base]
 Trova i valori singolari di $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ e di una rotazione.
 @ Find the singular values of $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ and of a rotation.
 >>> soluzione
@@ -170,7 +170,7 @@ Trova i valori singolari di $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ e di una rot
 **La rotazione.** $R^{\mathsf T}R=I$: entrambi valgono $1$. Il cerchio resta un cerchio.
 @ **The rotation.** $R^{\mathsf T}R=I$: both equal $1$. The circle stays a circle.
 :::
-::: esercizio Tutto il calcolo ¦ The whole calculation [base]
+::: esercizio Valori e vettori singolari completi ¦ Complete singular values and vectors [base]
 Trova i valori singolari di $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e verifica con il determinante.
 @ Find the singular values of $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ and check with the determinant.
 >>> soluzione
@@ -180,7 +180,7 @@ Trova i valori singolari di $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e verifica c
 **I valori.** $2\sqrt2$ e $\sqrt2$, con prodotto $4$. Infatti $\det A=2+2=4$.
 @ **The values.** $2\sqrt2$ and $\sqrt2$, with product $4$. Indeed $\det A=2+2=4$.
 :::
-::: esercizio La somma dei quadrati ¦ The sum of the squares [medio]
+::: esercizio Norma di Frobenius ¦ Frobenius norm [medio]
 Dimostra che la somma dei quadrati degli elementi di $A$ è uguale a $\sigma_1^2+\sigma_2^2+\dots$.
 @ Prove that the sum of the squares of the elements of $A$ equals $\sigma_1^2+\sigma_2^2+\dots$.
 >>> soluzione
@@ -193,7 +193,7 @@ Dimostra che la somma dei quadrati degli elementi di $A$ è uguale a $\sigma_1^2
 **Gli autovalori.** La traccia è anche la somma degli autovalori, cioè $\sum\sigma_i^2$.
 @ **The eigenvalues.** The trace is also the sum of the eigenvalues, that is $\sum\sigma_i^2$.
 :::
-::: esercizio Quanto cresce un errore ¦ How much an error grows [medio]
+::: esercizio Amplificazione di un errore relativo ¦ Amplification of a relative error [medio]
 Un calcolo applica $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ a un vettore noto con un errore lungo al massimo $0{,}01$. Quanto può essere grande l'errore sul risultato? E quanto piccolo, come minimo, se l'errore iniziale è esattamente $0{,}01$?
 @ A calculation applies $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ to a vector known with an error of length at most $0.01$. How large can the error on the result be? And how small, at least, if the initial error is exactly $0.01$?
 >>> soluzione
@@ -203,7 +203,7 @@ Un calcolo applica $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ a un vettore noto co
 **Il minimo.** $\sigma_2\cdot0{,}01\approx 0{,}022$, quando è lungo $(1,-1)$.
 @ **The minimum.** $\sigma_2\cdot0.01\approx 0.022$, when it is along $(1,-1)$.
 :::
-::: esercizio Le due liste a confronto ¦ The two lists compared [avanzato]
+::: esercizio Confronto fra autovalori e valori singolari ¦ Comparison of eigenvalues and singular values [avanzato]
 Dimostra che per ogni autovalore reale $\lambda$ di una matrice quadrata si ha $\sigma_n\le|\lambda|\le\sigma_1$.
 @ Prove that for every real eigenvalue $\lambda$ of a square matrix we have $\sigma_n\le|\lambda|\le\sigma_1$.
 >>> soluzione
@@ -218,7 +218,7 @@ Dimostra che per ogni autovalore reale $\lambda$ di una matrice quadrata si ha $
 :::
 
 # domande
-::: domanda Un valore singolare nullo ¦ A zero singular value
+::: domanda Significato di un valore singolare nullo ¦ Meaning of a zero singular value
 Una matrice $2\times 2$ ha $\sigma_1=4$ e $\sigma_2=0$. Che cosa diventa il cerchio?
 @ A $2\times 2$ matrix has $\sigma_1=4$ and $\sigma_2=0$. What does the circle become?
 ( ) Un cerchio di raggio $4$. | Servirebbero due valori uguali a $4$.
@@ -228,7 +228,7 @@ Una matrice $2\times 2$ ha $\sigma_1=4$ e $\sigma_2=0$. Che cosa diventa il cerc
 ( ) Un punto. | Accadrebbe con entrambi i valori nulli, cioè per la matrice zero.
 @ A point. | That would happen with both values zero, that is for the zero matrix.
 :::
-::: domanda Le frecce giuste ¦ The right arrows
+::: domanda Proprietà dei vettori singolari destri ¦ Properties of the right singular vectors
 Che cosa distingue i vettori singolari destri dalle altre coppie di frecce perpendicolari?
 @ What distinguishes the right singular vectors from the other pairs of perpendicular arrows?
 ( ) Mantengono la propria direzione. | Questa è la proprietà degli autovettori.
@@ -238,7 +238,7 @@ Che cosa distingue i vettori singolari destri dalle altre coppie di frecce perpe
 ( ) Mantengono la propria lunghezza. | La lunghezza cambia, e diventa $\sigma_1$ e $\sigma_2$.
 @ They keep their own length. | The length changes, and becomes $\sigma_1$ and $\sigma_2$.
 :::
-::: domanda Trasporre ¦ Transposing
+::: domanda Valori singolari della trasposta ¦ Singular values of the transpose
 Come sono i valori singolari di $A^{\mathsf T}$ rispetto a quelli di $A$?
 @ How do the singular values of $A^{\mathsf T}$ compare with those of $A$?
 (x) Gli stessi, a parte eventuali zeri in più o in meno. | Nella definizione $A$ e $A^{\mathsf T}$ hanno ruoli simmetrici: si scambiano $\vect{u}$ e $\vect{v}$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The speed at one instant
+::: problema Instantaneous velocity
 A stone falls, and after $t$ seconds it has covered $4.9\,t^2$ metres. What is its speed at the instant $t=1$? To measure a speed we need a distance divided by a time, and in one instant the distance is zero and the time is zero.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Zero divided by zero
+::: previsione Limit of $\tfrac{\sin x}{x}$
 The function $\tfrac{\sin x}{x}$ has no value at $x=0$. With $x$ in radians, what does it do when $x$ approaches $0$?
 ( ) It tends to $0$, because $\sin0=0$.
 ( ) It grows without bound, because we divide by tiny numbers.
@@ -81,7 +81,7 @@ Polynomials, exponentials, logarithms, sines and cosines are continuous where th
 
 Limits at infinity too can be read on the graph. $\tfrac{3x+1}{x}=3+\tfrac1x$ tends to $3$ for $x\to+\infty$ and for $x\to-\infty$: moving away, the curve leans on the line $y=3$. The arctangent has two different behaviours, $\tfrac\pi2$ on one side and $-\tfrac\pi2$ on the other. The sine keeps oscillating, and at infinity has no limit. In this case “near the point” means “for all $x$ beyond a certain threshold”, as for the indices of a sequence.
 
-::: approfondimento A continuous curve that frightens
+::: approfondimento Continuous nowhere differentiable function
 The school idea of a continuous function is “it can be drawn without lifting the pencil”. It works well, and hides surprises. In 1872 Karl Weierstrass built a function that is continuous at every point and so jagged that it has a tangent at none: magnifying it, new corners always appear. Charles Hermite wrote that he turned away “in fright and horror” from such objects. Today we meet them everywhere: the price of a stock, the path of a grain of pollen in water and the outline of a coast resemble that function much more than a parabola. Continuity is a weaker request than the drawing suggests.
 :::
 
@@ -91,7 +91,7 @@ The school idea of a continuous function is “it can be drawn without lifting t
 
 ## Worked examples {#esempi}
 
-::: esempio The speed of the stone
+::: esempio Speed of fall at an instant
 Calculate the speed at $t=1$ for $s(t)=4.9\,t^2$.
 
 **The mean speed.** $\dfrac{4.9(1+h)^2-4.9}h=\dfrac{9.8h+4.9h^2}h$.
@@ -101,7 +101,7 @@ Calculate the speed at $t=1$ for $s(t)=4.9\,t^2$.
 **The limit.** For $h\to0$: $9.8$ m/s. The division by $h$ took place when $h$ was different from zero, and the limit did the rest.
 :::
 
-::: esempio A stepped tariff
+::: esempio Discontinuity of a tariff
 A car park costs $2$ euros for every hour begun. What happens to the cost around three hours?
 
 **From the left.** Just before three hours we pay $6$ euros.
@@ -111,7 +111,7 @@ A car park costs $2$ euros for every hour begun. What happens to the cost around
 **The reading.** Different limits, hence a jump of $2$ euros. One second of delay changes the bill: near a discontinuity a tiny error in the data produces a large effect.
 :::
 
-::: esempio A heating resistor
+::: esempio Asymptotic behaviour of a temperature
 The temperature of a component after $t$ minutes is $T(t)=80-60\,e^{-t/5}$ degrees. At what temperature does it start? Where does it arrive? When is it within one degree of the final value?
 
 **The ends.** $T(0)=20$; for $t\to+\infty$ the exponential vanishes and $T\to80$.
@@ -119,7 +119,7 @@ The temperature of a component after $t$ minutes is $T(t)=80-60\,e^{-t/5}$ degre
 **The threshold.** $60\,e^{-t/5}<1$ gives $t>5\ln60\approx20.5$ minutes. Exactly $80$ degrees is never reached; for any measuring instrument it is reached soon.
 :::
 
-::: esempio Completing a function
+::: esempio Extension by continuity
 For which value of $k$ is the function $f(x)=\tfrac{x^2-9}{x-3}$ for $x\neq3$, $f(3)=k$, continuous?
 
 **The simplification.** $\tfrac{(x-3)(x+3)}{x-3}=x+3$ for $x\neq3$.
@@ -153,21 +153,21 @@ The first and the last agree from both sides. The second wants two values. The t
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that the limit depends on the value at the point
+::: errore Limit and value at the point
 The value at $c$ may be missing or absurd: the limit ignores it. It is needed only afterwards, to decide whether the function is continuous.
 :::
 
-::: errore Checking a few points
+::: errore Limit inferred from few values
 $\sin\tfrac\pi x$ is zero at $0.1$, at $0.01$, at $0.001$, and a table would suggest a zero limit. At $\tfrac2{2001}$ it is $1$. Tables propose, arguments decide.
 :::
 
-::: errore Using degrees in the limit of the sine
+::: errore Limit of the sine with angles in degrees
 If $x$ is in degrees, $\tfrac{\sin x}x\to\tfrac\pi{180}\approx0.0175$. The value $1$ requires radians, and it is the reason why analysis uses them.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Simplify and substitute [base]
+::: esercizio Limits by algebraic simplification [base]
 Calculate $\lim_{x\to2}\tfrac{x^2-4}{x-2}$, $\lim_{x\to0}\tfrac{x^2+3x}{x}$ and $\lim_{x\to1}\tfrac{x^2+1}{x+1}$.
 >>> soluzione
 **The first two.** $x+2\to4$; $x+3\to3$.
@@ -175,7 +175,7 @@ Calculate $\lim_{x\to2}\tfrac{x^2-4}{x-2}$, $\lim_{x\to0}\tfrac{x^2+3x}{x}$ and 
 **The third.** The denominator is $2$: we substitute, and the result is $1$.
 :::
 
-::: esercizio One-sided limits [base]
+::: esercizio Right and left limits [base]
 For $f(x)=\tfrac{|x-2|}{x-2}$ and $g(x)=\tfrac1{x-2}$ find the limits from the left and from the right at $2$.
 >>> soluzione
 **The first.** $-1$ from the left, $1$ from the right: a jump.
@@ -183,7 +183,7 @@ For $f(x)=\tfrac{|x-2|}{x-2}$ and $g(x)=\tfrac1{x-2}$ find the limits from the l
 **The second.** $-\infty$ from the left, $+\infty$ from the right.
 :::
 
-::: esercizio With the sine [medio]
+::: esercizio Applications of the fundamental limit [medio]
 Using $\tfrac{\sin u}u\to1$ calculate $\lim_{x\to0}\tfrac{\sin3x}{x}$, $\lim_{x\to0}\tfrac{\sin3x}{\sin5x}$ and $\lim_{x\to0}\tfrac{\tan x}x$.
 >>> soluzione
 **The first.** $3\cdot\tfrac{\sin3x}{3x}\to3$.
@@ -193,7 +193,7 @@ Using $\tfrac{\sin u}u\to1$ calculate $\lim_{x\to0}\tfrac{\sin3x}{x}$, $\lim_{x\
 **The third.** $\tfrac{\sin x}x\cdot\tfrac1{\cos x}\to1$.
 :::
 
-::: esercizio Gluing two pieces [medio]
+::: esercizio Continuity of a piecewise function [medio]
 $f(x)=x^2+a$ for $x<1$ and $f(x)=3x-1$ for $x\ge1$. For which $a$ is it continuous? For that value does the curve have a corner?
 >>> soluzione
 **The two sides.** From the left $1+a$, from the right $2$: $a=1$.
@@ -201,7 +201,7 @@ $f(x)=x^2+a$ for $x<1$ and $f(x)=3x-1$ for $x\ge1$. For which $a$ is it continuo
 **The corner.** On the left the curve arrives with slope $2$, on the right it leaves with slope $3$: continuous, with a corner.
 :::
 
-::: esercizio Continuous at a single point [avanzato]
+::: esercizio Function continuous at a single point [avanzato]
 $f(x)=x$ if $x$ is rational, $f(x)=0$ if it is irrational. At which points is it continuous?
 >>> soluzione
 **At zero.** $|f(x)|\le|x|$: for $x\to0$ the limit is $0=f(0)$. Continuous.
@@ -213,21 +213,21 @@ $f(x)=x$ if $x$ is rational, $f(x)=0$ if it is irrational. At which points is it
 
 ## Did you get it? {#domande}
 
-::: domanda A moved point
+::: domanda Change of a single value
 The value of a continuous function is changed at a single point. The limit at that point:
 ( ) Changes with the value. | The limit looks only at nearby points.
 (x) Stays the same, and the function ceases to be continuous there. | The value and the limit are now different.
 ( ) Ceases to exist. | The nearby points still aim at the same height.
 :::
 
-::: domanda Which break
+::: domanda Classification of a discontinuity
 The setting of a thermostat goes from $18$ to $21$ degrees at the instant when the change is programmed. The graph of the set value has:
 (x) A jump. | The limits from the two sides exist and are different.
 ( ) A removable discontinuity. | The two sides would have to agree.
 ( ) No break. | That of the room varies continuously; the set one jumps.
 :::
 
-::: domanda A function that flattens
+::: domanda Product of a vanishing and a bounded function
 Why does $x\sin\tfrac1x$ have a limit at zero, while $\sin\tfrac1x$ does not?
 ( ) Because multiplying by $x$ the oscillations disappear. | The oscillations remain infinitely many; they become small.
 ( ) Because at zero it is zero. | At zero it has no value, like the other.

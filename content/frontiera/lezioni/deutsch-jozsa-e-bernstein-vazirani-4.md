@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Trovare la coppia
+::: problema Ricerca del periodo di una funzione
 Una funzione $f$ prende $n$ bit e assegna a ogni ingresso un'etichetta. Le etichette vanno a coppie: ogni valore compare due volte, e i due ingressi di una coppia differiscono sempre per la stessa stringa $a$. Trova $a$.
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio $f$ ha sedici ingressi, coperti. Toccando una casella si chiede il suo valore, e si può cercare una coppia. Il pulsante dà invece una lettura quantistica: l'elenco a destra dice quali periodi sono ancora possibili.
 
-::: previsione Quanto dice una lettura
+::: previsione Periodi esclusi da una lettura
 I periodi possibili, esclusa la stringa nulla, sono $15$. Arriva una prima lettura $y$, diversa da zero. Quanti ne restano?
 ( ) $14$: se ne esclude uno.
 (x) $7$: quasi la metà.
@@ -82,7 +82,7 @@ Il lavoro si divide fra due macchine. Quella quantistica produce equazioni, quel
 
 **L'uscita si può lasciare stare.** Leggere l'uscita serviva al ragionamento. Se nessuno la legge, le probabilità sugli ingressi sono le stesse, perché ciò che si fa su un registro lascia intatte le statistiche dell'altro.
 
-::: approfondimento Quanto costa la strada ordinaria
+::: approfondimento Costo di un algoritmo classico
 Dopo $k$ domande con etichette tutte diverse, le coppie controllate sono $\tfrac{k(k-1)}2$, e ciascuna esclude un valore di $a$. I valori sono $2^n-1$: per arrivare a metà servono circa $k\approx2^{n/2}$ domande. È lo stesso conto dei compleanni che dice quante persone servono perché due festeggino lo stesso giorno. Il vantaggio quantistico viene dalla promessa, che è una struttura rigida. Se le coppie fossero assortite a caso, senza un $a$ comune, il guadagno si ridurrebbe a una potenza: da $2^{n/2}$ a circa $2^{n/3}$.
 :::
 
@@ -100,7 +100,7 @@ La somma $1+\tfrac13+\tfrac17+\tfrac1{15}+\cdots$ vale infatti circa $1{,}607$. 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre bit, due letture
+::: esempio Periodo da due letture indipendenti
 Con $n=3$ sono uscite $y=101$ e $y=111$. Qual è il periodo?
 
 **Le equazioni.** $a_2\oplus a_0=0$ e $a_2\oplus a_1\oplus a_0=0$.
@@ -110,7 +110,7 @@ Con $n=3$ sono uscite $y=101$ e $y=111$. Qual è il periodo?
 **Il controllo.** È il periodo della figura: $f(000)=f(101)=A$.
 :::
 
-::: esempio Una lettura di troppo
+::: esempio Letture linearmente dipendenti
 Con $n=4$ escono nell'ordine $0110$, $1001$, $1111$, $0000$, $0010$. Quali servono? Quanto vale $a$?
 
 **Quelle utili.** $0110$ e $1001$ sono indipendenti. $1111$ è la loro somma, $0000$ è sempre vera: nessuna delle due aggiunge condizioni. $0010$ è nuova.
@@ -120,7 +120,7 @@ Con $n=4$ escono nell'ordine $0110$, $1001$, $1111$, $0000$, $0010$. Quali servo
 **La lettura.** Cinque esecuzioni per tre equazioni utili: poco più della media, che per $n=4$ è $4{,}48$.
 :::
 
-::: esempio Cento bit
+::: esempio Confronto per stringhe di $100$ bit
 Con $n=100$ una macchina ordinaria fa un miliardo di domande al secondo, una quantistica mille. Quanto impiegano?
 
 **L'ordinaria.** Circa $2^{50}\approx1{,}13\cdot10^{15}$ domande: $1{,}13\cdot10^6$ secondi, tredici giorni.
@@ -179,21 +179,21 @@ La macchina quantistica è simulata usando la legge delle letture. Passando da $
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere una lettura per il periodo
+::: errore Lettura scambiata per il periodo
 Una lettura $y$ soddisfa $a\cdot y=0$, e di solito è diversa da $a$. Può perfino coincidere con $a$, quando $a$ ha un numero pari di uno. Il periodo esce dal sistema.
 :::
 
-::: errore Mettere insieme letture e coppie
+::: errore Confusione fra letture e coppie
 Dopo la scatola il registro contiene una coppia $x_0$, $x_0\oplus a$. In ogni esecuzione la coppia è diversa: sommare gli ingressi letti in due esecuzioni dà una stringa qualunque.
 :::
 
-::: errore Fermarsi dopo n−1 esecuzioni
+::: errore Numero di esecuzioni fissato in anticipo
 Le esecuzioni possono dare letture ripetute o nulle. Conta il numero di equazioni **indipendenti**, e la probabilità che le prime $n-1$ lo siano tutte è vicina al $29\%$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Compatibile o no [base]
+::: esercizio Ortogonalità fra letture e periodo [base]
 Il periodo è $a=0110$. Quali di queste letture possono uscire: $1001$, $0100$, $1111$, $0111$?
 >>> soluzione
 **I prodotti.** $1001$: nessun posto in comune, $0$. $0100$: uno, $1$. $1111$: due, $0$. $0111$: due, $0$.
@@ -201,7 +201,7 @@ Il periodo è $a=0110$. Quali di queste letture possono uscire: $1001$, $0100$, 
 **La risposta.** Tutte tranne $0100$.
 :::
 
-::: esercizio Risolvere il sistema [base]
+::: esercizio Soluzione del sistema lineare [base]
 Con $n=4$ sono uscite $1100$, $0110$, $0011$. Quanto vale $a$?
 >>> soluzione
 **Le equazioni.** $a_3=a_2$, $a_2=a_1$, $a_1=a_0$.
@@ -209,7 +209,7 @@ Con $n=4$ sono uscite $1100$, $0110$, $0011$. Quanto vale $a$?
 **La soluzione.** Tutti uguali e diversi da zero: $a=1111$.
 :::
 
-::: esercizio Le prime tre letture [medio]
+::: esercizio Probabilità di tre letture indipendenti [medio]
 Con $n=4$ le letture possibili sono $8$. Qual è la probabilità che le prime tre siano indipendenti, e quindi bastino?
 >>> soluzione
 **Una alla volta.** La prima deve essere diversa da zero: $\tfrac78$. La seconda deve stare fuori da $\{0,y_1\}$: $\tfrac68$. La terza fuori dalle quattro stringhe generate: $\tfrac48$.
@@ -217,7 +217,7 @@ Con $n=4$ le letture possibili sono $8$. Qual è la probabilità che le prime tr
 **Il prodotto.** $\tfrac78\cdot\tfrac68\cdot\tfrac48=\tfrac{168}{512}\approx0{,}33$. Al crescere di $n$ il prodotto $\prod(1-2^{-i})$ scende verso $0{,}289$ e lì si ferma.
 :::
 
-::: esercizio E se il periodo non c'è? [medio]
+::: esercizio Verifica dell'esistenza di un periodo [medio]
 Ti dicono che $f$ ha un periodo $a\neq0$ oppure che ha tutte le etichette diverse. Quali letture escono nel secondo caso? Come distingui i due casi?
 >>> soluzione
 **Etichette tutte diverse.** Dopo la scatola resta un ingresso solo, $\ket{x_0}$. Le $H$ lo portano in tutte le $2^n$ stringhe con la stessa probabilità.
@@ -227,7 +227,7 @@ Ti dicono che $f$ ha un periodo $a\neq0$ oppure che ha tutte le etichette divers
 **Il rischio.** Se dopo $n+10$ letture le indipendenti sono ancora $n-1$, si risolve il sistema e si controlla $f(0)=f(a)$. Due domande tolgono ogni dubbio.
 :::
 
-::: esercizio Un cifrario che cade [avanzato]
+::: esercizio Attacco al cifrario di Even-Mansour [avanzato]
 Un cifrario di prova usa due chiavi segrete $k_1,k_2$ di $n$ bit e una permutazione nota $P$: cifra $x$ in $E(x)=P(x\oplus k_1)\oplus k_2$. Mostra che $f(x)=E(x)\oplus P(x)$ soddisfa $f(x)=f(x\oplus k_1)$. Che cosa ne segue, per chi può interrogare $E$ in sovrapposizione?
 >>> soluzione
 **Il conto.** $f(x\oplus k_1)=P(x\oplus k_1\oplus k_1)\oplus k_2\oplus P(x\oplus k_1)=P(x)\oplus k_2\oplus P(x\oplus k_1)$.
@@ -239,21 +239,21 @@ Un cifrario di prova usa due chiavi segrete $k_1,k_2$ di $n$ bit e una permutazi
 
 ## Hai capito? {#domande}
 
-::: domanda Una lettura ripetuta
+::: domanda Trattamento di una lettura ripetuta
 Esce due volte la stessa $y$. Che cosa fai?
 ( ) Concludi che $y$ è il periodo. | $y$ è legata ad $a$ da $a\cdot y=0$, e di solito è diversa.
 ( ) Ricominci da capo, perché la macchina ha sbagliato. | Le ripetizioni sono previste: le letture sono estratte a caso.
 (x) La ignori e fai un'altra esecuzione. | Un'equazione già scritta non restringe i periodi possibili.
 :::
 
-::: domanda Da dove viene il vantaggio
+::: domanda Origine del vantaggio esponenziale
 Che cosa rende il problema di Simon tanto più facile per una macchina quantistica?
 (x) Tutte le coppie hanno la stessa distanza, e l'interferenza la fa emergere. | Con coppie assortite a caso il guadagno sarebbe molto minore.
 ( ) La macchina legge tutte le etichette insieme. | Ne può leggere una per esecuzione.
 ( ) Le porte quantistiche sono più veloci. | Il conto riguarda il numero di domande, qualunque sia la velocità.
 :::
 
-::: domanda Il controllo finale
+::: domanda Verifica classica del periodo
 Hai risolto il sistema e trovato $a$. Come verifichi il risultato?
 (x) Chiedendo $f(0)$ e $f(a)$, e controllando che siano uguali. | Per la promessa due etichette uguali distano esattamente $a$.
 ( ) È impossibile: il segreto resta soltanto probabile. | Una coppia con la stessa etichetta è una prova.

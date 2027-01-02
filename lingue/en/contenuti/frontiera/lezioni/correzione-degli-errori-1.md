@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Copying is forbidden
+::: problema Protection without cloning
 To protect a bit, three copies of it are written and a majority vote is taken. It is the oldest method there is. With a qubit in $\alpha\ket0+\beta\ket1$ three obstacles arise: copies are [forbidden](unit:misura-e-regola-di-born-4), looking at the data in order to vote destroys it, and errors have infinitely many shades, from a rotation of one degree upwards. Why then do we say that quantum errors can be corrected?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory there are the three qubits, numbered $2,1,0$ from the left, and between them the lights of the two questions: on if the neighbours differ. The green circle marks the qubit that the remedy flips.
 
-::: previsione How much is gained
+::: previsione Residual error of the three-qubit code
 Each qubit is flipped with probability $10\%$, independently of the others. With three qubits and the correction, how often is the final data wrong?
 ( ) $30\%$
 ( ) $10\%$
@@ -99,7 +99,7 @@ Measuring the syndrome turns any error, even a continuous one, into one of the f
 
 Measurement, which looked like the third obstacle, has become the tool.
 
-::: approfondimento What this code does not see
+::: approfondimento Undetected phase errors
 A $Z$ on any one of the three qubits leads to $\alpha\ket{000}-\beta\ket{111}$. The neighbours stay equal, the questions answer $00$, and the data is spoiled. Worse: the exposed qubits are three, so the reversal of the sign is three times more frequent than with a single qubit. The code protects from one error and aggravates the other. In the real machine the two occur together, and the next lesson shows how to cure both, by putting one code inside the other.
 :::
 
@@ -113,7 +113,7 @@ A $Z$ on any one of the three qubits leads to $\alpha\ket{000}-\beta\ket{111}$. 
 
 ## Worked examples {#esempi}
 
-::: esempio From the syndrome to the remedy
+::: esempio Interpretation of a syndrome
 The questions answer $(0,1)$. Which error took place? What other story would give the same answer?
 
 **The reading.** $2$ and $1$ are equal, $1$ and $0$ different: $X_0$.
@@ -123,7 +123,7 @@ The questions answer $(0,1)$. Which error took place? What other story would giv
 **The choice.** With $p=1\%$ the first happens about $100$ times more often than the second. A code bets on the simplest explanation.
 :::
 
-::: esempio A rotation of ten degrees
+::: esempio Discretisation of a rotation
 Qubit $1$ turns by $10°$ about $x$. With what probability do the questions signal an error? What is left after the correction?
 
 **The probability.** $\sin^25°\approx0.0076$.
@@ -133,7 +133,7 @@ Qubit $1$ turns by $10°$ about $x$. With what probability do the questions sign
 **Without the code** the rotation would stay, and ten more like it would lead to $110°$. Frequent questions prevent small errors from adding up.
 :::
 
-::: esempio A thousand steps
+::: esempio Reliability after a thousand steps
 At each step each qubit is flipped with probability $0.1\%$. How often does the data last a thousand steps, with a single qubit and with three qubits corrected at each step?
 
 **One qubit.** It stays right with probability $\tfrac{1+(1-0.002)^{1000}}2\approx0.57$: almost a coin.
@@ -192,21 +192,21 @@ After the remedy the two amplitudes go back to $0.6$ and $0.8$ in every row, exc
 
 ## Common mistakes {#errori}
 
-::: errore Voting by looking at the qubits
+::: errore Direct measurement of the data qubits
 Measuring the three qubits one by one and choosing the majority gives the right answer to the question “zero or one?”, and reduces $\alpha\ket{000}+\beta\ket{111}$ to one of the two terms. A bit has been saved and a qubit lost.
 :::
 
-::: errore Believing that the code knows the error
+::: errore Syndrome understood as certainty
 The syndrome is a clue. With two errors it points to the innocent qubit, with full confidence. A code lowers the probability of going wrong, and no code takes it to zero.
 :::
 
-::: errore Leaving the questions entangled with the data
+::: errore Syndrome qubits left entangled
 The service qubits must be read, or brought back to $\ket0$. If they leave entangled with the error, they carry away news about the error and none about the data: that is what we want. If a wrong gate binds them to the data, they measure it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The four syndromes [base]
+::: esercizio Syndromes of single errors [base]
 The data is $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ and $X_2$ takes place. Write the state, the syndrome and the remedy.
 >>> soluzione
 **The state.** $\tfrac{\ket{100}+\ket{011}}{\sqrt2}$.
@@ -214,7 +214,7 @@ The data is $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ and $X_2$ takes place. Write t
 **The syndrome.** $2$ and $1$ different in both terms, $1$ and $0$ equal: $(1,0)$. The remedy is $X_2$.
 :::
 
-::: esercizio Five per cent [base]
+::: esercizio Reduction of the error for $p=5\%$ [base]
 With $p=5\%$, what is $p_3$? By how many times has the error improved?
 >>> soluzione
 **The value.** $3\cdot0.0025-2\cdot0.000125=0.00725$.
@@ -222,7 +222,7 @@ With $p=5\%$, what is $p_3$? By how many times has the error improved?
 **The gain.** $\tfrac{0.05}{0.00725}\approx6.9$ times.
 :::
 
-::: esercizio Five qubits [medio]
+::: esercizio Repetition code with five qubits [medio]
 With five qubits and four questions between neighbours two errors are repaired. Write $p_5$ and compute it for $p=10\%$.
 >>> soluzione
 **The formula.** Three, four or five errors: $10p^3(1-p)^2+5p^4(1-p)+p^5$.
@@ -230,7 +230,7 @@ With five qubits and four questions between neighbours two errors are repaired. 
 **The value.** $0.0081+0.00045+0.00001\approx0.0086$, against the $0.028$ of three qubits.
 :::
 
-::: esercizio What a wrong question reveals [medio]
+::: esercizio Measurement of a non-stabilising operator [medio]
 Instead of $Z_2Z_1$ someone measures $Z_2$. What answer is obtained from $\alpha\ket{000}+\beta\ket{111}$? What is left?
 >>> soluzione
 **The answer.** $+1$ with probability $|\alpha|^2$, $-1$ with probability $|\beta|^2$: it is the question “zero or one?”.
@@ -238,7 +238,7 @@ Instead of $Z_2Z_1$ someone measures $Z_2$. What answer is obtained from $\alpha
 **The state.** $\ket{000}$ or $\ket{111}$. The data is lost, and the three qubits are still equal: the right questions would say “all is well”.
 :::
 
-::: esercizio All turn together [avanzato]
+::: esercizio Coherent rotations on all the qubits [avanzato]
 All three qubits turn by a small angle $\theta$ about $x$. With $s=\sin^2\tfrac\theta2$ find the probability that the correction fails. Compare it with the case in which the same rotation is repeated $n$ times with no questions in between.
 >>> soluzione
 **The terms.** The product of the three rotations contains one term for each set of hit qubits, with amplitude of modulus $\cos^{3-k}\tfrac\theta2\sin^k\tfrac\theta2$ for $k$ hit.
@@ -250,21 +250,21 @@ All three qubits turn by a small angle $\theta$ about $x$. With $s=\sin^2\tfrac\
 
 ## Did you get it? {#domande}
 
-::: domanda What the syndrome says
+::: domanda Information contained in the syndrome
 The two questions answer $(1,1)$. What have you learnt about the data $\alpha\ket0+\beta\ket1$?
 ( ) That $|\alpha|$ and $|\beta|$ are equal. | Neither of the two questions depends on the amplitudes.
 (x) Nothing. | The answer would be the same for every $\alpha$ and $\beta$: it concerns only the error.
 ( ) That it was $1$. | Here $1$ means “different”, and holds for both terms.
 :::
 
-::: domanda A forbidden copy?
+::: domanda Encoding and the no-cloning theorem
 Does writing $\alpha\ket{000}+\beta\ket{111}$ violate the ban on copying?
 (x) No: the data is a single one, spread in the bond between three qubits. | Taken one by one the qubits have a diagonal density matrix.
 ( ) Yes: there are three qubits instead of one. | What counts is the state of each, and none is in $\alpha\ket0+\beta\ket1$.
 ( ) Yes, but the ban holds only for states unknown to whoever copies. | The circuit works even if nobody knows $\alpha$ and $\beta$, and is still allowed.
 :::
 
-::: domanda An error of one degree
+::: domanda Correction of a small rotation
 A qubit has been turned by one degree about $x$. How does the code correct it?
 ( ) It is impossible: it corrects only whole errors. | It corrects them because the question makes them whole.
 (x) The measurement of the syndrome almost always cancels the rotation, and rarely turns it into a complete flip that is then repaired. | The superposition of two errors becomes one of the two.

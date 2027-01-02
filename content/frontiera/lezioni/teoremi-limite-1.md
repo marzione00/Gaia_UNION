@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Mille voci per un paese
+::: problema Margine d'errore di un sondaggio
 Un sondaggio intervista mille persone e annuncia che il $52\%$ è favorevole a una proposta, con un errore di tre punti. Gli abitanti sono cinquanta milioni. Come può un campione di uno su cinquantamila dire qualcosa di serio? E da dove viene quel tre?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dimezzare l'errore
+::: previsione Numerosità per dimezzare l'errore
 Con mille intervistati l'errore è di circa tre punti. Quante persone servono per scendere a un punto e mezzo?
 ( ) $1500$.
 ( ) $2000$.
@@ -80,7 +80,7 @@ Ogni risposta è una variabile che vale uno per «favorevole» e zero altrimenti
 
 Per una quota piccola, per esempio il $5\%$, la deviazione di una risposta scende a $\sqrt{0{,}05\cdot 0{,}95}\approx 0{,}22$ e l'errore assoluto è minore. In proporzione al valore cercato, però, l'errore è più grande: con mille persone un $5\%$ si conosce entro $1{,}4$ punti, cioè con un'incertezza di oltre un quarto.
 
-::: approfondimento La moneta senza rimorsi
+::: approfondimento Fallacia del giocatore
 Dopo una serie di teste molti si aspettano più croci, perché «alla fine i conti devono tornare». I conti tornano nella proporzione, e la differenza fra teste e croci cresce. Dopo cento lanci lo scarto tipico è di dieci, dopo diecimila è di cento, dopo un milione è di mille. In percentuale però quegli scarti sono il dieci, l'uno, un decimo di punto. La moneta raggiunge la metà diluendo il vantaggio iniziale in un numero sempre più grande di lanci, senza mai restituirlo. John Kerrich, prigioniero in Danimarca durante la seconda guerra mondiale, lanciò una moneta diecimila volte per passare il tempo: ottenne $5067$ teste, $67$ più della metà, uno scarto del tutto ordinario.
 :::
 
@@ -92,7 +92,7 @@ Dopo una serie di teste molti si aspettano più croci, perché «alla fine i con
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un sondaggio in bilico
+::: esempio Esito incerto di un sondaggio
 Su $1000$ persone $520$ sono favorevoli. Si può dire che la maggioranza del paese lo è?
 
 **La deviazione.** Se il paese fosse esattamente diviso, la quota avrebbe deviazione $\tfrac{0{,}5}{\sqrt{1000}}\approx 0{,}0158$.
@@ -102,7 +102,7 @@ Su $1000$ persone $520$ sono favorevoli. Si può dire che la maggioranza del pae
 **La lettura.** In un paese diviso a metà un risultato di almeno $520$ capita circa una volta su dieci. È un indizio, ancora debole. Con $4000$ persone e la stessa percentuale la distanza sarebbe di $2{,}5$ deviazioni.
 :::
 
-::: esempio Cento pesate
+::: esempio Precisione della media di cento pesate
 Una bilancia ha un errore casuale di deviazione $5$ grammi. Quante pesate indipendenti servono perché la media abbia deviazione $0{,}5$? E se la bilancia fosse starata di due grammi?
 
 **Le pesate.** $\tfrac5{\sqrt n}=0{,}5$ dà $n=100$.
@@ -112,7 +112,7 @@ Una bilancia ha un errore casuale di deviazione $5$ grammi. Quante pesate indipe
 **La distinzione.** L'errore casuale si riduce ripetendo, quello sistematico confrontando con un campione noto.
 :::
 
-::: esempio Il casinò e il giocatore
+::: esempio Rischio del casinò e del giocatore
 Alla roulette ogni euro sul rosso rende in media $-0{,}027$, con deviazione circa $1$. Confrontare cento puntate con un milione.
 
 **Cento.** Media $-2{,}7$ euro, deviazione $10$: si finisce in guadagno circa due volte su cinque.
@@ -124,21 +124,21 @@ Alla roulette ogni euro sul rosso rende in media $-0{,}027$, con deviazione circ
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che i piccoli campioni si comportino come i grandi
+::: errore Legge dei piccoli numeri
 In un ospedale con dieci nascite al giorno i giorni con almeno sette maschi sono molti di più che in uno con cento nascite e almeno settanta maschi. Le percentuali estreme vengono quasi sempre dai gruppi piccoli.
 :::
 
-::: errore Aspettarsi una compensazione
+::: errore Compensazione attesa dagli esiti futuri
 Il caso futuro ignora quello passato. La media si ferma perché le osservazioni nuove sono tante, e le vecchie pesano sempre meno.
 :::
 
-::: errore Credere che un campione enorme corregga una scelta sbagliata
+::: errore Campione grande e selezione distorta
 La formula vale se ogni persona ha la stessa probabilità di essere scelta. Un milione di risposte volontarie su un sito descrive chi frequenta quel sito e ha voglia di rispondere.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quante persone [base]
+::: esercizio Numerosità per un margine assegnato [base]
 Quante persone bisogna intervistare per un errore di due punti, a due deviazioni standard, nel caso peggiore $p=\tfrac12$?
 >>> soluzione
 **La formula.** $2\cdot\tfrac{0{,}5}{\sqrt n}=0{,}02$.
@@ -146,7 +146,7 @@ Quante persone bisogna intervistare per un errore di due punti, a due deviazioni
 **Il numero.** $\sqrt n=50$, $n=2500$.
 :::
 
-::: esercizio Trentasei dadi [base]
+::: esercizio Media di trentasei dadi [base]
 Si lanciano $36$ dadi. Media e deviazione standard del punteggio medio? In quale intervallo cade circa il $95\%$ delle volte?
 >>> soluzione
 **Un dado.** $\mu=3{,}5$, $\sigma\approx 1{,}71$.
@@ -156,7 +156,7 @@ Si lanciano $36$ dadi. Media e deviazione standard del punteggio medio? In quale
 **L'intervallo.** $3{,}5\pm 0{,}57$: fra $2{,}93$ e $4{,}07$.
 :::
 
-::: esercizio I due ospedali [medio]
+::: esercizio Variabilità e numero di nascite [medio]
 Un ospedale ha $15$ nascite al giorno, un altro $45$. In quale sono più frequenti i giorni con oltre il $60\%$ di maschi? Confronta le deviazioni standard delle quote.
 >>> soluzione
 **Le deviazioni.** $\tfrac{0{,}5}{\sqrt{15}}\approx 0{,}129$ e $\tfrac{0{,}5}{\sqrt{45}}\approx 0{,}075$.
@@ -166,7 +166,7 @@ Un ospedale ha $15$ nascite al giorno, un altro $45$. In quale sono più frequen
 **La risposta.** Nel piccolo. Il quesito, di Kahneman e Tversky, inganna la maggior parte di chi lo legge per la prima volta.
 :::
 
-::: esercizio Differenza e proporzione [medio]
+::: esercizio Scarto assoluto e scarto relativo [medio]
 Dopo $n$ lanci di una moneta equa sia $D$ il numero di teste meno quello di croci. Trova la deviazione standard di $D$ e di $\tfrac Dn$, e calcolale per $n=10\,000$.
 >>> soluzione
 **Un lancio.** Vale $+1$ o $-1$, con media $0$ e varianza $1$.
@@ -176,7 +176,7 @@ Dopo $n$ lanci di una moneta equa sia $D$ il numero di teste meno quello di croc
 **I numeri.** $100$ e $0{,}01$.
 :::
 
-::: esercizio Errori con una parte in comune [avanzato]
+::: esercizio Errori con una componente comune [avanzato]
 Cento osservatori stimano una quantità. Ogni errore è la somma di una parte comune, di deviazione $1$, e di una personale, di deviazione $3$, tutte indipendenti. Quanto vale la deviazione della media? A quale valore tende con infiniti osservatori?
 >>> soluzione
 **La media degli errori.** La parte comune resta intera; quelle personali diventano $\tfrac{3}{\sqrt{100}}=0{,}3$.
@@ -190,21 +190,21 @@ Cento osservatori stimano una quantità. Ogni errore è la somma di una parte co
 
 ## Hai capito? {#domande}
 
-::: domanda Il paese più grande
+::: domanda Indipendenza dalla dimensione della popolazione
 Lo stesso sondaggio su $1000$ persone si fa in un paese di un milione di abitanti e in uno di cento milioni. L'errore:
 ( ) È cento volte più grande nel secondo. | La popolazione è assente dalla formula: conta il numero degli intervistati.
 (x) È praticamente lo stesso. | Il campione è una parte piccolissima in entrambi i casi.
 ( ) È dieci volte più grande nel secondo. | La radice riguarda la grandezza del campione.
 :::
 
-::: domanda Nove volte i dati
+::: domanda Deviazione standard con nove volte i dati
 Si raccolgono nove volte più misure indipendenti. La deviazione della media:
 ( ) Si divide per nove. | Così accadrebbe se gli errori si annullassero perfettamente.
 ( ) Resta uguale. | Resta uguale la deviazione della singola misura.
 (x) Si divide per tre. | $\tfrac{\sigma}{\sqrt{9n}}=\tfrac13\cdot\tfrac{\sigma}{\sqrt n}$.
 :::
 
-::: domanda La scuola migliore
+::: domanda Classifiche di gruppi piccoli
 Le scuole con i risultati medi più alti di una regione sono quasi tutte piccole. Anche quelle con i più bassi. La spiegazione più semplice?
 (x) Nelle scuole piccole la media oscilla di più. | La deviazione della media è $\tfrac{\sigma}{\sqrt n}$: con pochi alunni gli estremi sono frequenti.
 ( ) Le scuole piccole insegnano meglio. | Spiegherebbe i primi posti e lascerebbe senza ragione gli ultimi.

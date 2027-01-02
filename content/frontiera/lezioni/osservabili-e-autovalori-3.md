@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una risposta che non vale più
+::: problema Misure alternate lungo assi perpendicolari
 Un fascio di atomi attraversa un magnete verticale. Tieni solo quelli andati in su: se li rimandi in un secondo magnete verticale, vanno tutti in su. Adesso fra i due ne metti uno orizzontale. Gli atomi si dividono a destra e a sinistra, come previsto. Al terzo magnete, verticale, metà va in giù. Erano tutti «su» un momento prima. Chi ha cancellato la risposta?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Tre strumenti in fila: $A$, $B$, ancora $A$. L'asse di $B$ forma un angolo con quello di $A$, sulla sfera.
 
-::: previsione Un disturbo a sessanta gradi
+::: previsione Alterazione prodotta da un asse a 60 gradi
 Con $B$ a $90°$ da $A$ la terza risposta smentisce la prima metà delle volte. Con $B$ a $60°$?
 ( ) $50\%$
 ( ) $25\%$
@@ -94,7 +94,7 @@ Conviene tenere separate due affermazioni, che spesso si confondono.
 - **Preparazione.** Nessuno stato rende piccole insieme le deviazioni di due grandezze incompatibili, misurate su **copie diverse**. È la relazione qui sopra.
 - **Disturbo.** Misurare $B$ su una copia cambia la risposta che $A$ darebbe dopo, sulla **stessa** copia. È la fila di tre strumenti.
 
-::: approfondimento Perché gli atomi non crollano
+::: approfondimento Stabilità degli atomi
 Un elettrone attratto dal nucleo dovrebbe cadergli addosso. Ma se lo si chiude in uno spazio piccolo, $\Delta x$ è piccolo, $\Delta p$ grande, e l'energia di movimento cresce come $\tfrac1{\Delta x^2}$. L'attrazione guadagna solo come $\tfrac1{\Delta x}$. C'è una dimensione in cui il conto totale è minimo, ed è quella dell'atomo di idrogeno. La solidità di un tavolo comincia da qui.
 :::
 
@@ -108,7 +108,7 @@ Un elettrone attratto dal nucleo dovrebbe cadergli addosso. Ma se lo si chiude i
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un limite raggiunto e uno banale
+::: esempio Saturazione della disuguaglianza di Robertson
 Sullo stato $\ket0$ calcola $\Delta X$, $\Delta Y$, il loro prodotto e il limite. Fai lo stesso per $X$ e $Z$.
 
 **$X$ e $Y$.** Entrambi gli assi sono perpendicolari allo stato: $\Delta X=\Delta Y=1$. Il limite è $|\langle Z\rangle|=1$. È raggiunto.
@@ -118,7 +118,7 @@ Sullo stato $\ket0$ calcola $\Delta X$, $\Delta Y$, il loro prodotto e il limite
 **La lettura.** Per i qubit dice di più la somma: $(\Delta X)^2+(\Delta Y)^2+(\Delta Z)^2=3-1=2$ per qualunque stato puro.
 :::
 
-::: esempio La fenditura che allarga il fascio
+::: esempio Diffrazione e indeterminazione del momento
 Gli elettroni della prima lezione hanno $\lambda=50$ picometri e passano da una fenditura di $62$ nanometri. Quanto si allarga il fascio dopo $24$ centimetri, secondo Heisenberg?
 
 **La posizione.** Distribuita alla pari su $62$ nanometri ha deviazione $\tfrac{62}{\sqrt{12}}\approx 17{,}9$ nanometri.
@@ -128,7 +128,7 @@ Gli elettroni della prima lezione hanno $\lambda=50$ picometri e passano da una 
 **L'allargamento.** L'angolo è $2{,}2\cdot10^{-4}$ radianti, e dopo $0{,}24$ metri fa almeno $53$ micrometri: mille volte la fenditura. Una fenditura più stretta farebbe una macchia più larga.
 :::
 
-::: esempio Due domande in disaccordo, i loro prodotti d'accordo
+::: esempio Commutatività dei prodotti tensoriali
 $X$ e $Z$ non commutano. Che cosa si può dire di $X\otimes X$ e $Z\otimes Z$ su due qubit?
 
 **Il conto.** $ZX=-XZ$. Quindi $(Z\otimes Z)(X\otimes X)=ZX\otimes ZX=(-XZ)\otimes(-XZ)=(X\otimes X)(Z\otimes Z)$.
@@ -172,21 +172,21 @@ Senza $B$ le smentite sono zero, come per qualunque domanda ripetuta. Con $B$ co
 
 ## Gli errori tipici {#errori}
 
-::: errore Dare la colpa a strumenti maldestri
+::: errore Indeterminazione attribuita agli strumenti
 Heisenberg illustrò la sua idea con un microscopio che urta l'elettrone. L'immagine è utile, e nasconde l'essenziale: anche misurando le due grandezze su copie diverse, senza che nessuna disturbi l'altra, le due deviazioni rispettano il limite. È lo stato a mancare di due valori precisi.
 :::
 
-::: errore «Tutto è incerto»
+::: errore Indeterminazione estesa a ogni grandezza
 Una grandezza sola può essere nota con precisione assoluta: basta prepararne un autostato. E grandezze compatibili, come l'energia di un atomo e una componente del suo momento, si conoscono insieme.
 :::
 
-::: errore Confondere compatibili e indipendenti
+::: errore Confusione fra compatibilità e indipendenza
 Due domande compatibili possono dare risposte legate. Su $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ le grandezze $Z\otimes I$ e $I\otimes Z$ commutano, e danno sempre lo stesso numero.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Quarantacinque gradi [base]
+::: esercizio Ripetizione dopo una misura a 45 gradi [base]
 Gli assi di $A$ e $B$ formano $45°$ sulla sfera. Quanto spesso, nella fila $A$, $B$, $A$, la terza risposta smentisce la prima? E se fra le due $A$ ci sono due strumenti $B$ uguali?
 >>> soluzione
 **La quota.** $\tfrac12\sin^245°=\tfrac14$.
@@ -194,7 +194,7 @@ Gli assi di $A$ e $B$ formano $45°$ sulla sfera. Quanto spesso, nella fila $A$,
 **Due $B$.** La seconda ripete la prima e lascia lo stato com'è: ancora $\tfrac14$.
 :::
 
-::: esercizio Chi va d'accordo con chi? [base]
+::: esercizio Calcolo di commutatori [base]
 Quali coppie commutano: $Z$ e $3Z+7I$; $X$ e $Z$; $Z\otimes I$ e $I\otimes Z$; $Z\otimes I$ e $X\otimes I$; $X\otimes I$ e $X\otimes Z$?
 >>> soluzione
 **Commutano** la prima, perché hanno gli stessi autovettori; la terza, perché toccano qubit diversi; la quinta, perché sul primo qubit agiscono entrambe con $X$ e sul secondo una non fa nulla.
@@ -202,7 +202,7 @@ Quali coppie commutano: $Z$ e $3Z+7I$; $X$ e $Z$; $Z\otimes I$ e $I\otimes Z$; $
 **Si disturbano** la seconda e la quarta, dove $X$ e $Z$ agiscono sullo stesso qubit.
 :::
 
-::: esercizio La biglia incerta [medio]
+::: esercizio Indeterminazione per un corpo macroscopico [medio]
 Una biglia di un grammo è localizzata entro un micrometro. Quale incertezza minima ha la sua velocità? Quanto tempo impiegherebbe, a quella velocità, a spostarsi di un atomo, $10^{-10}$ metri?
 >>> soluzione
 **La velocità.** $\Delta v\ge\tfrac\hbar{2m\,\Delta x}=\tfrac{1{,}05\cdot10^{-34}}{2\cdot10^{-3}\cdot10^{-6}}\approx 5{,}3\cdot10^{-26}\ \text{m/s}$.
@@ -210,7 +210,7 @@ Una biglia di un grammo è localizzata entro un micrometro. Quale incertezza min
 **Il tempo.** $\tfrac{10^{-10}}{5{,}3\cdot10^{-26}}\approx 1{,}9\cdot10^{15}$ secondi: sessanta milioni di anni.
 :::
 
-::: esercizio Il prezzo di stringere un elettrone [medio]
+::: esercizio Energia di confinamento di un elettrone [medio]
 Un elettrone sta in una regione con $\Delta x=5\cdot10^{-11}$ metri. Stima $\Delta p$ e l'energia di movimento $\tfrac{(\Delta p)^2}{2m}$, con $m=9{,}1\cdot10^{-31}\ \text{kg}$, in elettronvolt. Che cosa accade all'energia dimezzando $\Delta x$?
 >>> soluzione
 **La quantità di moto.** $\Delta p\ge\tfrac{1{,}05\cdot10^{-34}}{10^{-10}}=1{,}05\cdot10^{-24}\ \text{kg m/s}$.
@@ -220,7 +220,7 @@ Un elettrone sta in una regione con $\Delta x=5\cdot10^{-11}$ metri. Stima $\Del
 **Dimezzando** $\Delta x$, $\Delta p$ raddoppia e l'energia diventa quattro volte più grande.
 :::
 
-::: esercizio Quattro stati per due domande [avanzato]
+::: esercizio Autostati comuni a due grandezze [avanzato]
 Trova i quattro stati di due qubit in cui sia $X\otimes X$ sia $Z\otimes Z$ hanno una risposta certa. Scrivi per ciascuno i due valori. Perché formano una base? Quanto è incerta $Z\otimes I$ in ognuno?
 >>> soluzione
 **$Z\otimes Z=+1$** richiede combinazioni di $\ket{00}$ e $\ket{11}$. $X\otimes X$ li scambia, quindi i suoi autovettori sono $\tfrac{\ket{00}\pm\ket{11}}{\sqrt2}$, con valori $\pm1$.
@@ -234,21 +234,21 @@ Trova i quattro stati di due qubit in cui sia $X\otimes X$ sia $Z\otimes Z$ hann
 
 ## Hai capito? {#domande}
 
-::: domanda Il magnete di mezzo
+::: domanda Rimozione del magnete intermedio
 Nella fila verticale, orizzontale, verticale, si toglie la lastra che registra le risposte del magnete orizzontale, lasciando che i due rami si ricombinino perfettamente. Che cosa succede al terzo?
 ( ) Escono tutti in giù. | Nulla ha capovolto lo stato.
 (x) Gli atomi tornano a uscire tutti in su. | Senza traccia nessuna misura è avvenuta, e lo stato si ricompone.
 ( ) Metà esce ancora in giù. | Servirebbe una traccia del ramo percorso.
 :::
 
-::: domanda Precisione a volontà
+::: domanda Limiti alla preparazione di uno stato
 È possibile preparare un elettrone con $\Delta x$ piccolo quanto si vuole?
 ( ) No, il principio di indeterminazione lo vieta. | Vieta solo che siano piccoli tutti e due.
 ( ) Sì, senza conseguenze. | La quantità di moto diventa molto incerta.
 (x) Sì, pagando con una $\Delta p$ grande. | Il limite riguarda il prodotto.
 :::
 
-::: domanda Commutatore zero
+::: domanda Conseguenze di un commutatore nullo
 Due grandezze commutano. Quale frase è vera?
 (x) Esiste una base di stati in cui sono certe entrambe. | Gli autovettori comuni.
 ( ) Danno sempre lo stesso numero. | Possono avere valori del tutto diversi.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una differenza quasi invisibile ¦ An almost invisible difference
+::: problema Differenza di ordine elevato ¦ Difference of high order
 Vicino a zero $\sin(\tan x)$ e $\tan(\sin x)$ sembrano la stessa funzione: in $x=0{,}3$ valgono $0{,}304426$ e $0{,}304435$. Sono davvero diverse? Se sì, di quanto, e quale delle due è più grande?
 @ Near zero $\sin(\tan x)$ and $\tan(\sin x)$ look like the same function: at $x=0.3$ they are $0.304426$ and $0.304435$. Are they really different? If so, by how much, and which of the two is larger?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A hundred cents make a euro. No fixed amount of $x^2$ reaches $x$, if $x$ is close enough to zero.
 
 # esperimento
-::: previsione Chi vince ¦ Who wins
+::: previsione Ordine principale di una somma ¦ Leading order of a sum
 Vicino a zero, che cosa resta di $e^x\cos x-1-x$?
 @ Near zero, what remains of $e^x\cos x-1-x$?
 ( ) un termine in $x^2$
@@ -91,7 +91,7 @@ Due scorciatoie fanno risparmiare molti conti. La prima è la **parità**: se $f
 @ Two shortcuts save many calculations. The first is **parity**: if $f$ is even the odd powers are missing, if it is odd the even ones are, and a check at a glance unmasks mistakes. The second is **counting before calculating**: in $\sin(\tan x)$ at order $3$ it is enough to know $\tan x=x+\tfrac{x^3}3$, because every other power produces terms beyond $x^3$.
 Lo stesso ragionamento chiude il criterio che nella stazione sulle derivate taceva. Se in $c$ le derivate sono nulle fino alla $(n-1)$-esima e $f^{(n)}(c)\neq0$, allora $f(x)-f(c)\approx\tfrac{f^{(n)}(c)}{n!}(x-c)^n$. Con $n$ pari il segno è costante: minimo se $f^{(n)}(c)>0$, massimo se è negativa. Con $n$ dispari il segno cambia: un flesso orizzontale.
 @ The same reasoning completes the test that was silent in the station on derivatives. If at $c$ the derivatives vanish up to the $(n-1)$-th and $f^{(n)}(c)\neq0$, then $f(x)-f(c)\approx\tfrac{f^{(n)}(c)}{n!}(x-c)^n$. With $n$ even the sign is constant: a minimum if $f^{(n)}(c)>0$, a maximum if it is negative. With $n$ odd the sign changes: a horizontal inflection.
-::: approfondimento Perché la regola di de l'Hôpital è più lenta ¦ Why L'Hôpital's rule is slower
+::: approfondimento Confronto con la regola di de l'Hôpital ¦ Comparison with L'Hôpital's rule
 La regola di de l'Hôpital calcola un limite $\tfrac00$ derivando numeratore e denominatore. È uno sviluppo fatto un gradino alla volta: ogni applicazione toglie una potenza di $x$ a entrambi. Per $\tfrac{x-\sin x}{x^3}$ servono tre passaggi, ognuno con la verifica che la forma sia ancora indeterminata. Con lo sviluppo $\sin x=x-\tfrac{x^3}6+o(x^3)$ il risultato $\tfrac16$ si legge. Quando le funzioni sono composte la differenza diventa grande: le derivate si allungano a ogni passo, i polinomi si accorciano. La regola porta il nome del marchese che la pubblicò nel 1696, nel primo manuale di calcolo differenziale; l'aveva trovata Johann Bernoulli, che lui pagava per le sue lezioni. Resta comoda quando il rapporto è semplice e le derivate si scrivono a vista, come in $\tfrac{\ln x}{x-1}$ per $x\to1$; negli altri casi conviene chiedersi prima quale potenza comanda, e lo sviluppo lo dice subito.
 @ L'Hôpital's rule calculates a $\tfrac00$ limit by differentiating numerator and denominator. It is an expansion done one rung at a time: every application removes a power of $x$ from both. For $\tfrac{x-\sin x}{x^3}$ three steps are needed, each with the check that the form is still indeterminate. With the expansion $\sin x=x-\tfrac{x^3}6+o(x^3)$ the result $\tfrac16$ is read off. When the functions are composite the difference becomes great: the derivatives get longer at every step, the polynomials get shorter. The rule bears the name of the marquis who published it in 1696, in the first textbook of differential calculus; it had been found by Johann Bernoulli, whom he paid for his lessons. It remains handy when the ratio is simple and the derivatives can be written at sight, as in $\tfrac{\ln x}{x-1}$ for $x\to1$; in the other cases it pays to ask first which power is in command, and the expansion says so at once.
 :::
@@ -105,7 +105,7 @@ Per l'unicità, uno sviluppo trovato con qualunque mezzo è quello di Taylor: ca
 @ By uniqueness, an expansion found by any means is Taylor's: calculating the derivatives becomes superfluous.
 
 # esempi
-::: esempio Un logaritmo composto ¦ A composite logarithm
+::: esempio Sviluppo di $\ln(\cos x)$ ¦ Expansion of $\ln(\cos x)$
 Sviluppare $\ln(\cos x)$ fino a $x^4$.
 @ Expand $\ln(\cos x)$ up to $x^4$.
 **La funzione interna.** $\cos x=1+u$ con $u=-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$, che in zero vale $0$.
@@ -117,7 +117,7 @@ Sviluppare $\ln(\cos x)$ fino a $x^4$.
 **La prova.** In $x=0{,}3$: $-0{,}045675$ contro $-0{,}045692$.
 @ **The check.** At $x=0.3$: $-0.045675$ against $-0.045692$.
 :::
-::: esempio Un limite in tre righe ¦ A limit in three lines
+::: esempio Limite di un quoziente di infinitesimi ¦ Limit of a quotient of infinitesimals
 $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
 @ $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
 **Il denominatore.** $\tfrac{x^3}6+o(x^3)$: si lavora all'ordine $3$.
@@ -127,7 +127,7 @@ $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
 **Il rapporto.** $\tfrac{1/3}{1/6}=2$. Con la calcolatrice, in $x=0{,}1$ si ottiene $2{,}002$.
 @ **The ratio.** $\tfrac{1/3}{1/6}=2$. With the calculator, at $x=0.1$ we obtain $2.002$.
 :::
-::: esempio Una differenza fra infiniti ¦ A difference between infinities
+::: esempio Forma indeterminata $\infty-\infty$ ¦ Indeterminate form $\infty-\infty$
 $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
 @ $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
 **Raccogliere.** $x\left(\sqrt{1+\tfrac1x}-1\right)$: la quantità piccola è $t=\tfrac1x$.
@@ -137,7 +137,7 @@ $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
 **Il risultato.** $x\left(\tfrac1{2x}-\tfrac1{8x^2}+\dots\right)=\tfrac12-\tfrac1{8x}+\dots\to\tfrac12$. Il secondo termine racconta come ci si arriva: dal basso, con uno scarto che a $x=100$ è circa un millesimo.
 @ **The result.** $x\left(\tfrac1{2x}-\tfrac1{8x^2}+\dots\right)=\tfrac12-\tfrac1{8x}+\dots\to\tfrac12$. The second term tells how we get there: from below, with a gap that at $x=100$ is about one thousandth.
 :::
-::: esempio Quale curva sta sopra ¦ Which curve lies above
+::: esempio Confronto locale fra due funzioni ¦ Local comparison of two functions
 Vicino a zero, quale è più grande fra $\cos x$ e $e^{-x^2/2}$?
 @ Near zero, which is larger between $\cos x$ and $e^{-x^2/2}$?
 **Gli sviluppi.** $\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$; $e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8+o(x^4)$.
@@ -182,21 +182,21 @@ Le due funzioni coincidono fino a $x^6$ e si separano alla settima potenza: $\si
 @ The two functions coincide up to $x^6$ and part at the seventh power: $\sin(\tan x)-\tan(\sin x)\approx-\tfrac{x^7}{30}$. For small $x>0$ the second is larger.
 
 # errori
-::: errore Fermarsi troppo presto ¦ Stopping too early
+::: errore Ordine di sviluppo insufficiente ¦ Insufficient order of expansion
 In $\tfrac{x-\sin x}{x^3}$ mettere $\sin x\approx x$ dà $\tfrac0{x^3}$ e sembra dire zero. L'informazione sta nel termine buttato via. Prima di sostituire si guarda l'ordine del denominatore.
 @ In $\tfrac{x-\sin x}{x^3}$ putting $\sin x\approx x$ gives $\tfrac0{x^3}$ and seems to say zero. The information is in the term thrown away. Before substituting we look at the order of the denominator.
 :::
-::: errore Comporre quando g(0) è diverso da zero ¦ Composing when g(0) is different from zero
+::: errore Composizione con valore iniziale non nullo ¦ Composition with a non-zero initial value
 Lo sviluppo di $e^u$ in zero serve per $u$ piccolo. Per $e^{\cos x}$ si raccoglie: $e\cdot e^{\cos x-1}$, e ora l'esponente tende a zero.
 @ The expansion of $e^u$ at zero is for small $u$. For $e^{\cos x}$ we factor: $e\cdot e^{\cos x-1}$, and now the exponent tends to zero.
 :::
-::: errore Cancellare gli o piccoli ¦ Cancelling little o's
+::: errore Cancellazione dei simboli di o piccolo ¦ Cancellation of little-o symbols
 $o(x^2)-o(x^2)$ resta $o(x^2)$. Ogni simbolo sta per una quantità ignota: due ignoti differenti hanno una differenza ignota.
 @ $o(x^2)-o(x^2)$ remains $o(x^2)$. Each symbol stands for an unknown quantity: two different unknowns have an unknown difference.
 :::
 
 # esercizi
-::: esercizio Prodotti e sostituzioni ¦ Products and substitutions [base]
+::: esercizio Sviluppi di prodotti e composizioni ¦ Expansions of products and compositions [base]
 Sviluppa fino a $x^3$: $\dfrac{\sin x}{1-x}$ e $\sqrt{1+2x}$.
 @ Expand up to $x^3$: $\dfrac{\sin x}{1-x}$ and $\sqrt{1+2x}$.
 >>> soluzione
@@ -206,7 +206,7 @@ Sviluppa fino a $x^3$: $\dfrac{\sin x}{1-x}$ e $\sqrt{1+2x}$.
 **Il secondo.** $\sqrt{1+u}=1+\tfrac u2-\tfrac{u^2}8+\tfrac{u^3}{16}$ con $u=2x$: $1+x-\tfrac{x^2}2+\tfrac{x^3}2$.
 @ **The second.** $\sqrt{1+u}=1+\tfrac u2-\tfrac{u^2}8+\tfrac{u^3}{16}$ with $u=2x$: $1+x-\tfrac{x^2}2+\tfrac{x^3}2$.
 :::
-::: esercizio Due limiti ¦ Two limits [base]
+::: esercizio Limiti con sviluppi di ordine due e tre ¦ Limits with expansions of order two and three [base]
 Calcola $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ e $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$.
 @ Calculate $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ and $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$.
 >>> soluzione
@@ -216,7 +216,7 @@ Calcola $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ e $\lim_{x\to0}\dfrac{\tan x-\sin 
 **Il secondo.** $\tan x=x+\tfrac{x^3}3+o(x^3)$, quindi $\tfrac13+\tfrac16=\tfrac12$.
 @ **The second.** $\tan x=x+\tfrac{x^3}3+o(x^3)$, hence $\tfrac13+\tfrac16=\tfrac12$.
 :::
-::: esercizio Una potenza che si stringe ¦ A power that tightens [medio]
+::: esercizio Forma indeterminata $1^\infty$ con gli sviluppi ¦ Indeterminate form $1^\infty$ by expansions [medio]
 Calcola $\lim_{x\to0}(\cos x)^{1/x^2}$.
 @ Calculate $\lim_{x\to0}(\cos x)^{1/x^2}$.
 >>> soluzione
@@ -229,7 +229,7 @@ Calcola $\lim_{x\to0}(\cos x)^{1/x^2}$.
 **Il risultato.** $e^{-1/2}\approx0{,}6065$. In $x=0{,}1$ la calcolatrice dà $0{,}6060$.
 @ **The result.** $e^{-1/2}\approx0.6065$. At $x=0.1$ the calculator gives $0.6060$.
 :::
-::: esercizio Che cosa c'è in zero ¦ What is there at zero [medio]
+::: esercizio Natura di un punto stazionario ¦ Nature of a stationary point [medio]
 Decidi se in $0$ la funzione $f(x)=x^2-2+2\cos x$ ha un massimo, un minimo o un flesso.
 @ Decide whether at $0$ the function $f(x)=x^2-2+2\cos x$ has a maximum, a minimum or an inflection.
 >>> soluzione
@@ -239,7 +239,7 @@ Decidi se in $0$ la funzione $f(x)=x^2-2+2\cos x$ ha un massimo, un minimo o un 
 **La lettura.** Prima potenza pari e coefficiente positivo: minimo, con $f(0)=0$. Le derivate seconda e terza sono nulle, e il criterio della derivata seconda taceva.
 @ **The reading.** First power even and positive coefficient: a minimum, with $f(0)=0$. The second and third derivatives are zero, and the second derivative test was silent.
 :::
-::: esercizio Quanto è veloce Newton ¦ How fast Newton is [avanzato]
+::: esercizio Convergenza quadratica del metodo di Newton ¦ Quadratic convergence of Newton's method [avanzato]
 Sia $f(r)=0$ con $f'(r)\neq0$, e $e_n=x_n-r$ l'errore del metodo di Newton. Sviluppa $f$ e $f'$ attorno a $r$ e mostra che $e_{n+1}\approx\dfrac{f''(r)}{2f'(r)}\,e_n^2$.
 @ Let $f(r)=0$ with $f'(r)\neq0$, and $e_n=x_n-r$ the error of Newton's method. Expand $f$ and $f'$ around $r$ and show that $e_{n+1}\approx\dfrac{f''(r)}{2f'(r)}\,e_n^2$.
 >>> soluzione
@@ -254,7 +254,7 @@ Sia $f(r)=0$ con $f'(r)\neq0$, e $e_n=x_n-r$ l'errore del metodo di Newton. Svil
 :::
 
 # domande
-::: domanda Fin dove sviluppare ¦ How far to expand
+::: domanda Scelta dell'ordine di sviluppo ¦ Choice of the order of expansion
 Il denominatore di un limite è $x\,(1-\cos x)$. A quale ordine va sviluppato il numeratore?
 @ The denominator of a limit is $x\,(1-\cos x)$. To which order must the numerator be expanded?
 ( ) Al primo. | $x$ è soltanto un fattore: l'altro comincia da $x^2$.
@@ -264,7 +264,7 @@ Il denominatore di un limite è $x\,(1-\cos x)$. A quale ordine va sviluppato il
 (x) Al terzo. | $x\cdot\tfrac{x^2}2=\tfrac{x^3}2$: servono i termini fino a $x^3$.
 @ To the third. | $x\cdot\tfrac{x^2}2=\tfrac{x^3}2$: the terms up to $x^3$ are needed.
 :::
-::: domanda Che cosa è trascurabile ¦ What is negligible
+::: domanda Termini trascurabili ¦ Negligible terms
 Per $x\to0$ quale di queste quantità è $o(x^2)$?
 @ For $x\to0$ which of these quantities is $o(x^2)$?
 ( ) $5x^2$ | Diviso per $x^2$ dà $5$.
@@ -274,7 +274,7 @@ Per $x\to0$ quale di queste quantità è $o(x^2)$?
 ( ) $x\sin x$ | È equivalente a $x^2$.
 @ $x\sin x$ | It is equivalent to $x^2$.
 :::
-::: domanda Leggere uno sviluppo ¦ Reading an expansion
+::: domanda Comportamento locale da uno sviluppo ¦ Local behaviour from an expansion
 Attorno a zero $f(x)=3-2x^5+o(x^5)$. In zero $f$ ha:
 @ Around zero $f(x)=3-2x^5+o(x^5)$. At zero $f$ has:
 ( ) Un massimo, perché il coefficiente è negativo. | Conta anche la parità: $-2x^5$ è positivo a sinistra e negativo a destra.

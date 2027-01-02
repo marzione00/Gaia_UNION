@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una retta per quattro punti che non vogliono allinearsi
+::: problema Retta ottimale per quattro punti
 Quattro misure danno i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$. La teoria prevede una retta $y=q+mx$. Nessuna retta passa per tutti e quattro. Quale scegliere, e con quale procedimento che funzioni anche con mille punti e dieci incognite?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quale retta vince
+::: previsione Confronto fra rette candidate
 Per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, quale retta rende minima la somma dei quadrati degli scarti verticali?
 ( ) $y=\tfrac43x-\tfrac13$, che passa per il primo e l'ultimo punto.
 (x) $y=1{,}1x$
@@ -85,7 +85,7 @@ Leggendo il procedimento al contrario, ogni $\vect{a}_k$ è una combinazione di 
 
 Il modello può contenere qualunque funzione nota, purché le incognite vi compaiano in modo lineare. $y=a+bx+cx^2$ e $y=a+b\cos t+c\sin t$ si trattano allo stesso modo della retta: ogni funzione diventa una colonna di $A$.
 
-::: approfondimento Perché i programmi preferiscono QR
+::: approfondimento Stabilità numerica della fattorizzazione QR
 Formare $A^{\mathsf T}A$ sembra innocuo e costa precisione. Se due colonne sono quasi uguali, per esempio $(1,1)$ e $(1,\,1+\varepsilon)$ con $\varepsilon=10^{-9}$, nella matrice $A^{\mathsf T}A$ la differenza compare come $\varepsilon^2=10^{-18}$, più piccola di quanto un numero ordinario di un calcolatore possa registrare accanto a $2$. La matrice diventa singolare per il programma, benché le colonne siano indipendenti. La fattorizzazione QR lavora direttamente su $A$, dove la differenza vale ancora $10^{-9}$ e si vede bene.
 :::
 
@@ -99,7 +99,7 @@ Formare $A^{\mathsf T}A$ sembra innocuo e costa precisione. Se due colonne sono 
 
 ## Esempi svolti {#esempi}
 
-::: esempio La retta dei quattro punti
+::: esempio Retta dei minimi quadrati
 Trovare $q$ ed $m$ per i punti del problema.
 
 **Le somme.** $n=4$, $\sum x=10$, $\sum x^2=30$, $\sum y=11$, $\sum xy=1+6+6+20=33$.
@@ -109,7 +109,7 @@ Trovare $q$ ed $m$ per i punti del problema.
 **Il risultato.** $q=0$, $m=1{,}1$. Gli scarti $-0{,}1$; $0{,}8$; $-1{,}3$; $0{,}6$ hanno somma $0$, e pesati con $x$ danno $-0{,}1+1{,}6-3{,}9+2{,}4=0$.
 :::
 
-::: esempio Raddrizzare tre vettori
+::: esempio Ortogonalizzazione di tre vettori
 Applicare Gram e Schmidt a $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
 
 **Il primo.** $\vect{v}_1=(1,1,0)$, con $\vect{v}_1\cdot\vect{v}_1=2$.
@@ -121,7 +121,7 @@ Applicare Gram e Schmidt a $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
 **Le lunghezze alla fine.** $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt6}(1,-1,2)$, $\tfrac1{\sqrt3}(-1,1,1)$. Rimandare le radici all'ultimo passo evita la maggior parte degli errori.
 :::
 
-::: esempio Una parabola fra cinque punti
+::: esempio Adattamento di una parabola
 Trovare la migliore $y=a+cx^2$ per $x=-2,-1,0,1,2$ e $y=9,3,1,2,10$.
 
 **Le colonne.** $(1,1,1,1,1)$ e $(4,1,0,1,4)$.
@@ -131,7 +131,7 @@ Trovare la migliore $y=a+cx^2$ per $x=-2,-1,0,1,2$ e $y=9,3,1,2,10$.
 **La soluzione.** Sottraendo il doppio della prima: $14c=31$, $c\approx 2{,}21$ e $a=5-2c\approx 0{,}57$. Gli scarti, circa $-0{,}43$; $0{,}21$; $0{,}43$; $-0{,}79$; $0{,}57$, hanno segno alterno: la forma scelta va bene.
 :::
 
-::: esempio Una marea con due sole incognite in più
+::: esempio Modello sinusoidale di una marea
 Il livello dell'acqua in un porto viene letto ogni tre ore: $2{,}0$; $3{,}4$; $4{,}0$; $2{,}6$ metri. Il ciclo dura dodici ore. Trovare la migliore $y=a+b\cos\omega t+c\sin\omega t$, con $\omega t=0°,90°,180°,270°$.
 
 **Le colonne.** $(1,1,1,1)$, $(1,0,-1,0)$, $(0,1,0,-1)$. Sono ortogonali a due a due, quindi ogni incognita si trova da sola, con una proiezione.
@@ -181,21 +181,21 @@ QR: 0.0 1.1
 
 ## Gli errori tipici {#errori}
 
-::: errore Moltiplicare per l'inversa di una matrice rettangolare
+::: errore Inversa di una matrice rettangolare
 $A$ ha più righe che colonne, quindi è priva di inversa, e la scrittura $\hat{\vect{x}}=A^{-1}\vect{b}$ è senza significato. L'oggetto invertibile è $A^{\mathsf T}A$.
 :::
 
-::: errore Togliere le proiezioni sui vettori sbagliati
+::: errore Proiezioni sui vettori non ortogonalizzati
 In Gram e Schmidt si sottraggono le proiezioni sui $\vect{v}_j$ già raddrizzati. Usando gli $\vect{a}_j$ di partenza, ancora storti, il risultato non è ortogonale.
 :::
 
-::: errore Rendere lineare un modello senza pensarci
+::: errore Linearizzazione logaritmica e pesi
 Per $y=ae^{kx}$ si passa spesso ai logaritmi, $\ln y=\ln a+kx$. Il calcolo diventa lineare, e gli scarti che si rendono minimi sono quelli dei logaritmi: i valori piccoli di $y$ acquistano molto peso.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una retta per tre punti [base]
+::: esercizio Retta per tre punti [base]
 Trova la retta dei minimi quadrati per $(0,1)$, $(1,2)$, $(2,6)$.
 >>> soluzione
 **Le somme.** $n=3$, $\sum x=3$, $\sum x^2=5$, $\sum y=9$, $\sum xy=14$.
@@ -205,7 +205,7 @@ Trova la retta dei minimi quadrati per $(0,1)$, $(1,2)$, $(2,6)$.
 **La retta.** $m=2{,}5$, $q=0{,}5$. Scarti: $0{,}5$; $-1$; $0{,}5$.
 :::
 
-::: esercizio Raddrizzare due vettori [base]
+::: esercizio Ortogonalizzazione di due vettori [base]
 Applica Gram e Schmidt a $(3,4)$ e $(5,10)$.
 >>> soluzione
 **Il primo.** $\vect{v}_1=(3,4)$, quadrato $25$, $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$.
@@ -215,7 +215,7 @@ Applica Gram e Schmidt a $(3,4)$ e $(5,10)$.
 **Il risultato.** $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$.
 :::
 
-::: esercizio Un sistema impossibile [medio]
+::: esercizio Sistema incompatibile ai minimi quadrati [medio]
 Trova la soluzione ai minimi quadrati di $x=1$, $y=2$, $x+y=6$.
 >>> soluzione
 **La matrice.** $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$, $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $A^{\mathsf T}\vect{b}=(7,8)$.
@@ -225,7 +225,7 @@ Trova la soluzione ai minimi quadrati di $x=1$, $y=2$, $x+y=6$.
 **Gli scarti.** $(-1,-1,1)$. Le tre equazioni si dividono il disaccordo in parti uguali: la somma prevista era $3$, quella misurata $6$.
 :::
 
-::: esercizio La retta passa per il baricentro [medio]
+::: esercizio Passaggio per il baricentro [medio]
 Mostra che la retta dei minimi quadrati passa sempre per il punto $(\bar x,\bar y)$ delle medie.
 >>> soluzione
 **La prima equazione.** $nq+m\sum x_i=\sum y_i$.
@@ -235,7 +235,7 @@ Mostra che la retta dei minimi quadrati passa sempre per il punto $(\bar x,\bar 
 **Un uso.** Misurando le $x$ a partire dalla loro media, $\sum x_i=0$ e il sistema si separa: $q=\bar y$ e $m=\tfrac{\sum x_iy_i}{\sum x_i^2}$. Le due colonne sono diventate ortogonali.
 :::
 
-::: esercizio La matrice che proietta [avanzato]
+::: esercizio Matrice di proiezione [avanzato]
 Sia $A$ a colonne indipendenti. Scrivi la matrice $\Pi$ che porta $\vect{b}$ nella sua proiezione sullo spazio colonna, e mostra che $\Pi^2=\Pi$ e $\Pi^{\mathsf T}=\Pi$.
 >>> soluzione
 **La formula.** $\hat{\vect{b}}=A\hat{\vect{x}}=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}\vect{b}$, quindi $\Pi=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$.
@@ -249,21 +249,21 @@ Sia $A$ a colonne indipendenti. Scrivi la matrice $\Pi$ che porta $\vect{b}$ nel
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dicono gli scarti
+::: domanda Ortogonalità degli scarti
 Il vettore degli scarti di una soluzione ai minimi quadrati è sempre:
 ( ) Nullo. | Lo è soltanto quando il sistema ha una soluzione esatta.
 (x) Ortogonale a ogni colonna di $A$. | È il contenuto delle equazioni normali, $A^{\mathsf T}\vect{r}=\vect{0}$.
 ( ) Ortogonale a $\vect{b}$. | $\vect{r}\cdot\vect{b}=\lVert\vect{r}\rVert^2$, nullo soltanto se $\vect{r}=\vect{0}$.
 :::
 
-::: domanda Due colonne uguali
+::: domanda Colonne dipendenti nel modello
 In un modello due colonne di $A$ coincidono. Che cosa succede alla soluzione ai minimi quadrati?
 ( ) Non esiste. | Il punto più vicino esiste sempre; manca l'unicità delle incognite che lo producono.
 ( ) È unica come sempre. | $A^{\mathsf T}A$ ha due righe uguali e determinante nullo.
 (x) Ce ne sono infinite. | Si può spostare peso da una colonna all'altra senza cambiare $A\vect{x}$.
 :::
 
-::: domanda Quale modello è lineare
+::: domanda Modelli lineari nei parametri
 Per quale modello si possono scrivere direttamente le equazioni normali nelle incognite $a$ e $b$?
 (x) $y=a\sin x+b\ln x$ | Le incognite moltiplicano funzioni note: le colonne sono $\sin x_i$ e $\ln x_i$.
 ( ) $y=a\sin(bx)$ | $b$ sta dentro il seno, e raddoppiarla non raddoppia nulla.

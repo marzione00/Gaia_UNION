@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Leggere una figura non basta
+::: problema Ricerca algebrica delle direzioni invarianti
 Nella lezione precedente le direzioni proprie si cercavano a occhio, ruotando un vettore. Con la matrice
 
 $$M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$$
@@ -39,7 +39,7 @@ L'analogia ha due limiti.
 
 Il laboratorio parte dalla matrice $\begin{pmatrix}1&1\\1&1\end{pmatrix}$, che ha due direzioni proprie perpendicolari. Cambieremo un solo numero, quello in basso a sinistra, che chiamiamo $c$.
 
-::: previsione Che cosa fanno le due direzioni
+::: previsione Autovettori al variare di un parametro
 Il numero $c$ scende da $1$ a $-1$, passando per $0$, mentre gli altri tre restano uguali a $1$. Che cosa succede alle due direzioni proprie?
 ( ) Ruotano insieme, restando perpendicolari.
 ( ) Si allontanano fino a sovrapporsi agli assi.
@@ -129,13 +129,13 @@ Per l'ipotesi induttiva i $k-1$ vettori rimasti sono indipendenti, quindi ogni c
 
 La conseguenza più utile è immediata: una matrice $n\times n$ con $n$ autovalori distinti possiede una base di autovettori. Su questo fatto poggia la [prossima lezione](unit:autovalori-3).
 
-::: approfondimento Perché la molteplicità geometrica è la più piccola
+::: approfondimento Disuguaglianza fra le due molteplicità
 Sia $g$ la dimensione dell'autospazio di $\lambda_0$. Si prende una base dell'autospazio, formata da $g$ autovettori, e la si completa a una base di tutto lo spazio. In questa base le prime $g$ colonne della matrice della trasformazione contengono $\lambda_0$ sulla diagonale e zeri altrove. Il determinante di quella matrice meno $\lambda I$ contiene allora il fattore $(\lambda_0-\lambda)^g$. Il polinomio caratteristico resta lo stesso in ogni base, quindi $\lambda_0$ è una radice ripetuta almeno $g$ volte.
 :::
 
 ## Esempi svolti {#esempi}
 
-::: esempio La matrice del problema
+::: esempio Autovalori e autospazi di una matrice
 Trovare autovalori e autospazi di $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$.
 
 **Il polinomio.** La traccia è $4+1=5$, il determinante è $4\cdot 1-(-2)\cdot 1=6$. Quindi $p(\lambda)=\lambda^2-5\lambda+6$.
@@ -153,7 +153,7 @@ Le due righe danno la stessa condizione, $x-2y=0$. È ciò che ci si deve aspett
 **La risposta al problema.** La direzione di $(1,1)$ sta esattamente a $45°$. Quella di $(2,1)$ ha pendenza $\tfrac12$ e forma con l'asse $x$ un angolo di $\arctan\tfrac12\approx 26{,}6°$.
 :::
 
-::: esempio Una soluzione ripetuta
+::: esempio Autovalore con molteplicità due
 Trovare autovalori e molteplicità di $T=\begin{pmatrix}2&1&0\\0&2&0\\0&0&5\end{pmatrix}$.
 
 **Il polinomio.** La matrice $T-\lambda I$ ha solo zeri sotto la diagonale, e il determinante di una matrice triangolare è il prodotto dei numeri sulla diagonale: $p(\lambda)=(2-\lambda)^2(5-\lambda)$. Gli autovalori sono $2$, con molteplicità algebrica $2$, e $5$, con molteplicità algebrica $1$.
@@ -171,21 +171,21 @@ si ricava $y=0$ e $z=0$, mentre $x$ resta libera. L'autospazio è la retta di $(
 
 ## Gli errori tipici {#errori}
 
-::: errore Sottrarre $\lambda$ da tutti i numeri
+::: errore Sottrazione di $\lambda$ da ogni elemento
 Scrivere $A-\lambda$ invita a togliere $\lambda$ da ogni elemento della matrice. La scrittura corretta è $A-\lambda I$, e la matrice $\lambda I$ ha zeri fuori dalla diagonale: $\lambda$ si sottrae soltanto dai numeri della diagonale.
 :::
 
-::: errore Semplificare il vettore
+::: errore Cancellazione del vettore
 Da $A\vect{v}=\lambda\vect{v}$ qualcuno conclude $A=\lambda$, come se si potesse dividere per $\vect{v}$. La divisione per un vettore è priva di significato, e la conclusione metterebbe un numero al posto di una matrice. L'uguaglianza vale per quel particolare $\vect{v}$ e per i suoi multipli.
 :::
 
-::: errore Ridurre la matrice prima di cercare gli autovalori
+::: errore Riduzione a gradini prima del calcolo
 L'eliminazione di Gauss conserva le soluzioni di un sistema, quindi sembra innocua. Gli autovalori però cambiano. La matrice $\begin{pmatrix}1&1\\1&1\end{pmatrix}$ ha autovalori $0$ e $2$. Sottraendo la prima riga dalla seconda si ottiene $\begin{pmatrix}1&1\\0&0\end{pmatrix}$, che ha autovalori $1$ e $0$. L'eliminazione si usa dopo, per risolvere $(A-\lambda I)\vect{v}=\vect{0}$ quando $\lambda$ è già noto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il procedimento completo [base]
+::: esercizio Calcolo completo per una matrice simmetrica [base]
 Trova autovalori e autospazi di $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 >>> soluzione
 **Il polinomio.** Traccia $7$, determinante $5\cdot 2-2\cdot 2=6$. Quindi $p(\lambda)=\lambda^2-7\lambda+6$.
@@ -197,7 +197,7 @@ Trova autovalori e autospazi di $S=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 **L'autospazio di $1$.** La matrice $S-I=\begin{pmatrix}4&2\\2&1\end{pmatrix}$ dà $y=-2x$: i multipli di $(1,-2)$. Le due direzioni sono perpendicolari, come accade alle matrici simmetriche.
 :::
 
-::: esercizio Leggere la diagonale [base]
+::: esercizio Autovalori di una matrice triangolare [base]
 Scrivi il polinomio caratteristico e gli autovalori di $\begin{pmatrix}3&7&-1\\0&-2&4\\0&0&3\end{pmatrix}$ senza sviluppare il determinante.
 >>> soluzione
 **L'osservazione.** Sotto la diagonale ci sono soltanto zeri. Sottraendo $\lambda I$ la matrice resta triangolare.
@@ -207,7 +207,7 @@ Scrivi il polinomio caratteristico e gli autovalori di $\begin{pmatrix}3&7&-1\\0
 **Gli autovalori.** Sono $3$, con molteplicità algebrica $2$, e $-2$, con molteplicità algebrica $1$. La somma $3+3-2=4$ coincide con la traccia.
 :::
 
-::: esercizio Il valore di confine [medio]
+::: esercizio Condizione per autovalori coincidenti [medio]
 Per quale valore di $k$ la matrice $\begin{pmatrix}1&k\\1&3\end{pmatrix}$ ha un autovalore doppio? Quante direzioni proprie possiede in quel caso?
 >>> soluzione
 **Il polinomio.** Traccia $4$, determinante $3-k$, quindi $p(\lambda)=\lambda^2-4\lambda+3-k$.
@@ -219,7 +219,7 @@ Per quale valore di $k$ la matrice $\begin{pmatrix}1&k\\1&3\end{pmatrix}$ ha un 
 **Le direzioni.** La matrice $\begin{pmatrix}1&-1\\1&3\end{pmatrix}-2I=\begin{pmatrix}-1&-1\\1&1\end{pmatrix}$ dà $x+y=0$. La direzione propria è una sola, quella di $(1,-1)$: la molteplicità algebrica è $2$, quella geometrica $1$.
 :::
 
-::: esercizio Tre autovalori da due indizi [medio]
+::: esercizio Autovalori da traccia e determinante [medio]
 Una matrice $3\times 3$ ha traccia $6$, determinante $6$ e un autovalore uguale a $1$. Trova gli altri due.
 >>> soluzione
 **La somma.** La traccia è la somma degli autovalori: $1+\lambda_2+\lambda_3=6$, quindi $\lambda_2+\lambda_3=5$.
@@ -229,7 +229,7 @@ Una matrice $3\times 3$ ha traccia $6$, determinante $6$ e un autovalore uguale 
 **L'equazione.** Due numeri con somma $5$ e prodotto $6$ risolvono $t^2-5t+6=0$, cioè $t=2$ e $t=3$. Gli autovalori sono $1$, $2$ e $3$.
 :::
 
-::: esercizio La rotazione di un angolo qualunque [avanzato]
+::: esercizio Autovalori complessi di una rotazione [avanzato]
 La rotazione di un angolo $\theta$ ha matrice $R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$. Trova gli autovalori e verifica che $(1,-i)$ è un autovettore complesso.
 >>> soluzione
 **Il polinomio.** Traccia $2\cos\theta$, determinante $\cos^2\theta+\sin^2\theta=1$. Quindi $p(\lambda)=\lambda^2-2\cos\theta\,\lambda+1$.
@@ -243,21 +243,21 @@ La rotazione di un angolo $\theta$ ha matrice $R=\begin{pmatrix}\cos\theta&-\sin
 
 ## Hai capito? {#domande}
 
-::: domanda Traccia e determinante
+::: domanda Natura degli autovalori da traccia e determinante
 Una matrice reale $2\times 2$ ha traccia $4$ e determinante $5$. Quante direzioni del piano reale conserva?
 ( ) Due, perché l'equazione caratteristica è di secondo grado. | Il grado dà il numero massimo di soluzioni reali. Qui $\Delta=16-20=-4$ è negativo.
 (x) Nessuna. | L'equazione $\lambda^2-4\lambda+5=0$ ha $\Delta=-4$ e soluzioni $2\pm i$. Senza autovalori reali mancano le direzioni proprie reali.
 ( ) Una, quella dell'autovalore doppio $2$. | L'autovalore doppio richiede $\Delta=0$, cioè determinante $4$ con traccia $4$.
 :::
 
-::: domanda Autovalori distinti
+::: domanda Conseguenze di autovalori distinti
 Una matrice $3\times 3$ ha autovalori $1$, $2$ e $3$. Quale affermazione è sicuramente vera?
 ( ) La matrice è simmetrica. | Le matrici triangolari con $1$, $2$, $3$ sulla diagonale hanno questi autovalori e possono avere numeri qualsiasi sopra la diagonale.
 (x) Esiste una base dello spazio formata da autovettori. | Autovettori relativi ad autovalori distinti sono indipendenti, e tre vettori indipendenti formano una base dello spazio a tre dimensioni.
 ( ) Il determinante vale $3$, l'autovalore più grande. | Il determinante è il prodotto degli autovalori, qui $1\cdot 2\cdot 3=6$.
 :::
 
-::: domanda Quando le due molteplicità differiscono
+::: domanda Molteplicità algebrica e geometrica diverse
 Un autovalore ha molteplicità algebrica $2$ e geometrica $1$. Che cosa se ne ricava?
 ( ) L'equazione caratteristica è stata risolta male. | Le due molteplicità possono essere diverse senza alcun errore: lo scorrimento ne è l'esempio più semplice.
 ( ) L'autovalore è complesso. | La differenza fra le due molteplicità si presenta anche con autovalori reali, come $1$ per lo scorrimento.

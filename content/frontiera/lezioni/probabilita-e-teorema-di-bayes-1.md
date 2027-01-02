@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'esame è positivo
+::: problema Probabilità di malattia dopo un esame positivo
 Una malattia colpisce una persona su cento. L'esame per scoprirla riconosce novanta malati su cento, e sbaglia con cinque sani su cento, dichiarandoli positivi. Una persona scelta a caso fa l'esame e risulta positiva. Quanto è probabile che sia malata?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Prima di contare
+::: previsione Stima intuitiva e frequenza di base
 Malati uno su cento; positivi novanta malati su cento e cinque sani su cento. Quanto è probabile la malattia dopo un esame positivo?
 ( ) Circa il $90\%$.
 ( ) Circa il $50\%$.
@@ -81,7 +81,7 @@ Il quadrato ha area uno e contiene tutti. Il risultato dell'esame conserva solta
 
 Letta per righe la tabella dice quanto è buono l'esame; letta per colonne dice quanto fidarsi del risultato. Le due letture hanno denominatori diversi, e questo è tutto il segreto del problema.
 
-::: approfondimento Contare persone aiuta a ragionare
+::: approfondimento Frequenze naturali
 Lo stesso problema si può porre con le percentuali o con le persone: «dieci su mille sono malati, nove di loro risultano positivi, altri cinquanta sono positivi pur essendo sani». Le ricerche di Gerd Gigerenzer e Ulrich Hoffrage, negli anni Novanta, mostrarono che con la seconda forma le risposte corrette aumentano nettamente, anche fra i medici. Una ragione è che i numeri interi portano con sé la dimensione dei gruppi, mentre le percentuali la nascondono. Quando un problema di questo tipo confonde, conviene scegliere una folla di mille o diecimila casi e contare. Il teorema di Bayes è lo stesso conto, scritto per una folla di grandezza uno.
 :::
 
@@ -95,7 +95,7 @@ Lo stesso problema si può porre con le percentuali o con le persone: «dieci su
 
 ## Esempi svolti {#esempi}
 
-::: esempio Che cosa dice un esame negativo
+::: esempio Valore predittivo di un esame negativo
 Con gli stessi numeri, quanto è probabile la malattia dopo un esame negativo?
 
 **Il gruppo.** I negativi sono $10+9405=9415$, e i malati fra loro $10$.
@@ -105,7 +105,7 @@ Con gli stessi numeri, quanto è probabile la malattia dopo un esame negativo?
 **La lettura.** La probabilità scende da uno su cento a uno su mille. Lo stesso esame è debole nel confermare e forte nell'escludere, ed è questa la ragione per cui si usa come primo controllo su molte persone.
 :::
 
-::: esempio Due esami positivi
+::: esempio Ripetizione di un esame positivo
 Tutti i $585$ positivi ripetono l'esame, e gli errori del secondo sono indipendenti da quelli del primo. Quanto è probabile la malattia per chi è di nuovo positivo?
 
 **I malati.** Di $90$ ne risultano ancora positivi $0{,}9\cdot 90=81$.
@@ -115,7 +115,7 @@ Tutti i $585$ positivi ripetono l'esame, e gli errori del secondo sono indipende
 **La quota.** $\tfrac{81}{81+24{,}75}=\tfrac{81}{105{,}75}\approx 76{,}6\%$, come nel laboratorio.
 :::
 
-::: esempio Il pezzo difettoso
+::: esempio Origine di un pezzo difettoso
 La macchina A produce il $60\%$ dei pezzi, con due difettosi su cento; la macchina B il resto, con cinque difettosi su cento. Un pezzo è difettoso. Da quale macchina viene, più probabilmente?
 
 **La folla.** Su $1000$ pezzi, A ne produce $600$, dei quali $12$ difettosi; B ne produce $400$, dei quali $20$ difettosi.
@@ -127,21 +127,21 @@ La macchina A produce il $60\%$ dei pezzi, con due difettosi su cento; la macchi
 
 ## Gli errori tipici {#errori}
 
-::: errore Scambiare le due condizionate
+::: errore Scambio fra probabilità condizionate
 $P(+\mid M)$ e $P(M\mid +)$ hanno lo stesso numeratore e denominatori diversi. Quasi tutti i calciatori di serie A hanno due gambe, e pochissime persone con due gambe giocano in serie A.
 :::
 
-::: errore Trascurare la frequenza di partenza
+::: errore Frequenza di base trascurata
 «L'esame sbaglia solo nel cinque per cento dei casi» descrive l'esame. La fiducia nel risultato richiede anche la frequenza della malattia nel gruppo da cui viene la persona.
 :::
 
-::: errore Contare due volte lo stesso indizio
+::: errore Indizio dipendente contato due volte
 Ripetere un esame serve se il secondo errore può andare diversamente dal primo. Se un farmaco altera sempre il risultato, il secondo positivo ripete il primo e aggiunge pochissimo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un dado e un indizio [base]
+::: esercizio Condizionamento su un risultato pari [base]
 Un dado è stato lanciato e il risultato è pari. Quanto è probabile che sia $6$? E se l'indizio fosse «maggiore di $3$»?
 >>> soluzione
 **Il pari.** Restano $2,4,6$: la probabilità è $\tfrac13$.
@@ -151,7 +151,7 @@ Un dado è stato lanciato e il risultato è pari. Quanto è probabile che sia $6
 **I due insieme.** Restano $4$ e $6$: $\tfrac12$.
 :::
 
-::: esercizio Lo stesso esame in un reparto [base]
+::: esercizio Esame in un reparto ad alta frequenza [base]
 In un reparto i malati sono venti su cento. L'esame riconosce ancora novanta malati su cento e sbaglia con cinque sani su cento. Quanto vale un positivo?
 >>> soluzione
 **La folla.** Su $1000$: $200$ malati, $180$ positivi; $800$ sani, $40$ positivi.
@@ -159,7 +159,7 @@ In un reparto i malati sono venti su cento. L'esame riconosce ancora novanta mal
 **La quota.** $\tfrac{180}{220}\approx 81{,}8\%$.
 :::
 
-::: esercizio Quanto deve essere preciso [medio]
+::: esercizio Tasso di falsi positivi richiesto [medio]
 Con un malato su cento e sensibilità del $90\%$, quale tasso di falsi positivi serve perché un positivo valga il $50\%$?
 >>> soluzione
 **La condizione.** Le due zone colorate devono avere la stessa area: $0{,}9\cdot 0{,}01=f\cdot 0{,}99$.
@@ -169,7 +169,7 @@ Con un malato su cento e sensibilità del $90\%$, quale tasso di falsi positivi 
 **La regola.** Per eventi rari i falsi positivi devono essere rari quanto l'evento stesso.
 :::
 
-::: esercizio Tre cassetti [medio]
+::: esercizio Paradosso di Bertrand [medio]
 Tre cassetti contengono due monete ciascuno: due d'oro nel primo, due d'argento nel secondo, una d'oro e una d'argento nel terzo. Si apre un cassetto a caso e si estrae una moneta a caso: è d'oro. Quanto è probabile che l'altra moneta dello stesso cassetto sia d'oro?
 >>> soluzione
 **Le monete.** Le tre monete d'oro hanno la stessa probabilità di essere quella estratta: due stanno nel primo cassetto, una nel terzo.
@@ -179,7 +179,7 @@ Tre cassetti contengono due monete ciascuno: due d'oro nel primo, due d'argento 
 **Con il teorema.** $\dfrac{1\cdot\frac13}{1\cdot\frac13+0\cdot\frac13+\frac12\cdot\frac13}=\dfrac{\frac13}{\frac12}=\tfrac23$. Restringere ai cassetti possibili e dire $\tfrac12$ dimentica che il primo cassetto produce oro due volte più spesso.
 :::
 
-::: esercizio Quando gli errori si ripetono [avanzato]
+::: esercizio Errori correlati in due esami [avanzato]
 I falsi positivi sono cinque su cento. In quattro casi su dieci la causa è permanente, e la stessa persona risulterà positiva anche al secondo esame; negli altri casi il secondo esame sbaglia come il primo, con probabilità $5\%$. Con un malato su cento e sensibilità del $90\%$, indipendente nei due esami, quanto valgono due positivi?
 >>> soluzione
 **I sani due volte positivi.** $0{,}05\cdot(0{,}4+0{,}6\cdot 0{,}05)=0{,}05\cdot 0{,}43=0{,}0215$, contro lo $0{,}0025$ degli errori indipendenti.
@@ -193,21 +193,21 @@ I falsi positivi sono cinque su cento. In quattro casi su dieci la causa è perm
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa manca
+::: domanda Dati necessari per invertire una condizionata
 «Il novantacinque per cento degli incendi fa scattare l'allarme.» L'allarme scatta. Che cosa serve per stimare la probabilità di un incendio?
 ( ) Niente: la probabilità è $95\%$. | Quel numero dice quanti incendi fanno scattare l'allarme, e la domanda chiede il contrario.
 ( ) Soltanto la frequenza degli incendi. | Senza sapere quanti allarmi scattano a vuoto il denominatore resta sconosciuto.
 (x) La frequenza degli incendi e quella degli allarmi a vuoto. | Con le due si costruiscono le due zone colorate del quadrato.
 :::
 
-::: domanda Due popolazioni
+::: domanda Effetto della popolazione esaminata
 Lo stesso esame si usa per un controllo su tutta la cittadinanza e in un reparto dove trenta persone su cento sono malate. Dove un positivo è più affidabile?
 (x) Nel reparto. | La colonna dei malati è più larga, e la sua zona colorata pesa di più.
 ( ) Nella cittadinanza, perché le persone sono di più. | Il numero di persone cambia i conteggi e lascia uguali le quote.
 ( ) È uguale, perché l'esame è lo stesso. | Sono uguali le altezze delle zone colorate; le larghezze cambiano.
 :::
 
-::: domanda Il negativo
+::: domanda Informazione di un risultato negativo
 Un malato su cento, sensibilità $90\%$, falsi positivi $5\%$. Dopo un esame negativo la probabilità di essere malati è circa:
 ( ) $10\%$, perché l'esame perde dieci malati su cento. | Dieci su cento è la quota dei malati che risultano negativi, e qui si chiede la quota dei negativi che sono malati.
 ( ) zero. | Alcuni malati risultano negativi, dieci su diecimila persone.

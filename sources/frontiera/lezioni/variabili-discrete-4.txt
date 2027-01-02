@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Mille chiavi e mille cassetti ¦ A thousand keys and a thousand drawers
+::: problema Collisioni in una tabella hash ¦ Collisions in a hash table
 Un programma sistema mille chiavi in mille cassetti. Per ogni chiave calcola un numero di cassetto con una regola che sembra casuale, e la mette lì. Quanti cassetti restano vuoti? Quante chiavi finiscono in compagnia?
 @ A program arranges a thousand keys in a thousand drawers. For each key it calculates a drawer number with a rule that looks random, and puts it there. How many drawers stay empty? How many keys end up in company?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A calculation rule is fixed and can be studied by someone who wants to trick it. Chance is a good model as long as no one chooses the keys on purpose.
 
 # esperimento
-::: previsione I cassetti vuoti ¦ The empty drawers
+::: previsione Frazione di cassetti vuoti ¦ Fraction of empty slots
 Mille chiavi a caso in mille cassetti. Quanti restano vuoti, circa?
 @ A thousand random keys in a thousand drawers. How many stay empty, roughly?
 ( ) Nessuno o pochissimi.
@@ -86,7 +86,7 @@ Con dieci bit per parola e $k=7$ gli errori sono circa otto su mille: $\left(1-e
 @ | transmissions until success | geometric | $\tfrac1p$ |
 | posti per il traffico di punta | Poisson, coda | media più $2$ o $3$ radici della media |
 @ | places for peak traffic | Poisson, tail | mean plus $2$ or $3$ square roots of the mean |
-::: approfondimento Bombe a caso ¦ Bombs at random
+::: approfondimento Distribuzione delle bombe su Londra ¦ Distribution of the bombs on London
 Durante i bombardamenti del 1944 molti londinesi erano convinti che i missili colpissero di preferenza certi quartieri. Dopo la guerra R. D. Clarke divise la zona sud della città in $576$ quadrati uguali e contò $537$ impatti, in media $0{,}93$ per quadrato. La legge di Poisson prevedeva $227$ quadrati intatti, $211$ colpiti una volta, $99$ due volte, $31$ tre volte e una decina di più; i conteggi furono $229$, $211$, $93$, $35$ e $8$. I grumi erano quelli del puro caso: i missili erano incapaci di mirare a un quartiere. L'occhio umano vede disegni nelle macchie casuali, e il confronto con una legge è il modo per difendersi.
 @ During the bombing of 1944 many Londoners were convinced that the missiles preferred certain districts. After the war R. D. Clarke divided the southern area of the city into $576$ equal squares and counted $537$ hits, on average $0.93$ per square. The Poisson distribution predicted $227$ untouched squares, $211$ hit once, $99$ twice, $31$ three times and about ten more often; the counts were $229$, $211$, $93$, $35$ and $8$. The clumps were those of pure chance: the missiles were incapable of aiming at a district. The human eye sees patterns in random blots, and comparison with a distribution is the way to defend ourselves.
 :::
@@ -100,7 +100,7 @@ Durante i bombardamenti del 1944 molti londinesi erano convinti che i missili co
 @ **The best number of rules.** Let $q=e^{-kn/m}$ be the share of bits off, so $k=-\tfrac mn\ln q$. The error is $(1-q)^k$, and its logarithm $k\ln(1-q)=-\tfrac mn\ln q\,\ln(1-q)$. The product $\ln q\,\ln(1-q)$ is symmetric when $q$ and $1-q$ are swapped, and reaches its maximum at $q=\tfrac12$. The best choice is therefore $k=\tfrac mn\ln 2$, with half the bits on. With ten bits per word $k\approx 6.9$. $\square$
 
 # esempi
-::: esempio Quante linee servono ¦ How many lines are needed
+::: esempio Dimensionamento di un centralino ¦ Dimensioning of a switchboard
 A un centralino arrivano in media tre chiamate al minuto, e ognuna dura un minuto. Quante linee servono perché il traffico di un minuto le superi meno di una volta su cento?
 @ A switchboard receives three calls a minute on average, and each lasts one minute. How many lines are needed so that the traffic of a minute exceeds them less than one time in a hundred?
 **La legge.** Poisson di media $3$: serve il più piccolo $c$ con $P(X\le c)\ge 0{,}99$.
@@ -110,7 +110,7 @@ A un centralino arrivano in media tre chiamate al minuto, e ognuna dura un minut
 **La lettura.** Con tre linee, tante quante la media, il traffico le supererebbe una volta su tre. Dimensionare sulla media è l'errore più comune.
 @ **The reading.** With three lines, as many as the mean, the traffic would exceed them one time in three. Sizing on the mean is the commonest mistake.
 :::
-::: esempio Riprovare tre volte ¦ Trying three times
+::: esempio Affidabilità con tentativi ripetuti ¦ Reliability with repeated attempts
 Un messaggio arriva con probabilità $0{,}9$. Il programma riprova al massimo fino a tre invii. Quanto è probabile che fallisca del tutto, e quanti invii fa in media?
 @ A message arrives with probability $0.9$. The program tries again up to a maximum of three sendings. How likely is it to fail completely, and how many sendings does it make on average?
 **Il fallimento.** $0{,}1^3=0{,}001$.
@@ -120,7 +120,7 @@ Un messaggio arriva con probabilità $0{,}9$. Il programma riprova al massimo fi
 **La lettura.** Undici centesimi di traffico in più portano l'affidabilità da nove decimi a novecentonovantanove millesimi, se gli errori sono indipendenti. Se la rete è ferma, riprovare subito serve a poco: conviene aspettare sempre di più fra un tentativo e l'altro.
 @ **The reading.** Eleven hundredths of extra traffic take reliability from nine tenths to nine hundred and ninety-nine thousandths, if the errors are independent. If the network is down, trying again at once is of little use: it is better to wait longer and longer between attempts.
 :::
-::: esempio Impronte di file ¦ File fingerprints
+::: esempio Collisioni fra impronte di $64$ bit ¦ Collisions between $64$-bit fingerprints
 Un archivio identifica un miliardo di file con impronte di $64$ bit. Quanto è probabile che due file diversi abbiano la stessa impronta? E con $128$ bit?
 @ An archive identifies a billion files with fingerprints of $64$ bits. How likely is it that two different files have the same fingerprint? And with $128$ bits?
 **Con 64.** $m=2^{64}\approx 1{,}8\cdot 10^{19}$ ed $\tfrac{n^2}{2m}\approx\tfrac{10^{18}}{3{,}7\cdot 10^{19}}\approx 0{,}027$: quasi tre casi su cento.
@@ -160,21 +160,21 @@ Nessuna parola memorizzata va persa, metà dei bit è accesa, e gli errori sono 
 @ No stored word is lost, half of the bits are on, and the errors are those predicted by the formula.
 
 # errori
-::: errore Dimensionare sulla media ¦ Sizing on the mean
+::: errore Dimensionamento basato sulla media ¦ Dimensioning based on the mean
 La media dice quanto lavoro arriva in un anno. Il servizio si inceppa nei minuti sopra la media, che sono quasi metà. Si progetta guardando la coda della distribuzione.
 @ The mean says how much work arrives in a year. The service jams in the minutes above the mean, which are almost half. We design by looking at the tail of the distribution.
 :::
-::: errore Credere che il caso sia uniforme ¦ Believing that chance is uniform
+::: errore Uniformità attesa dal caso ¦ Uniformity expected from chance
 Una distribuzione senza grumi è sospetta. Il caso vero lascia vuoti e addensamenti, e la legge di Poisson dice quanti.
 @ A distribution without clumps is suspicious. True chance leaves gaps and clusters, and the Poisson distribution says how many.
 :::
-::: errore Confondere le due collisioni ¦ Confusing the two collisions
+::: errore Collisione con un elemento fissato e collisione qualunque ¦ Collision with a fixed element and any collision
 Che un file fissato abbia un gemello fra $n$ è un evento di probabilità circa $\tfrac nm$. Che due qualsiasi coincidano ha probabilità circa $\tfrac{n^2}{2m}$, molto più grande.
 @ That a fixed file has a twin among $n$ is an event of probability about $\tfrac nm$. That any two coincide has probability about $\tfrac{n^2}{2m}$, much larger.
 :::
 
 # esercizi
-::: esercizio Metà delle chiavi ¦ Half the keys [base]
+::: esercizio Occupazione di metà dei cassetti ¦ Occupancy with half as many keys [base]
 In $1000$ cassetti si mettono $500$ chiavi a caso. Quanti restano vuoti, in media? Quanti contengono esattamente una chiave?
 @ In $1000$ drawers $500$ keys are placed at random. How many stay empty on average? How many contain exactly one key?
 >>> soluzione
@@ -184,7 +184,7 @@ In $1000$ cassetti si mettono $500$ chiavi a caso. Quanti restano vuoti, in medi
 **Con una chiave.** $1000\cdot 0{,}5\,e^{-0{,}5}\approx 303$.
 @ **With one key.** $1000\cdot 0.5\,e^{-0.5}\approx 303$.
 :::
-::: esercizio Cinque nove ¦ Five nines [base]
+::: esercizio Ridondanza per un'alta disponibilità ¦ Redundancy for high availability [base]
 Un server è raggiungibile con probabilità $0{,}99$. Quanti server indipendenti servono perché almeno uno lo sia con probabilità $0{,}99999$?
 @ A server is reachable with probability $0.99$. How many independent servers are needed for at least one to be reachable with probability $0.99999$?
 >>> soluzione
@@ -194,7 +194,7 @@ Un server è raggiungibile con probabilità $0{,}99$. Quanti server indipendenti
 **Il numero.** $k\ge 2{,}5$: tre server.
 @ **The number.** $k\ge 2.5$: three servers.
 :::
-::: esercizio Dimensionare un filtro ¦ Sizing a filter [medio]
+::: esercizio Dimensionamento di un filtro di Bloom ¦ Dimensioning of a Bloom filter [medio]
 Con la scelta migliore di $k$ l'errore di un filtro di Bloom è $\left(\tfrac12\right)^k$ con $k=\tfrac mn\ln 2$. Quanti bit per parola servono per un errore dell'$1\%$? Quanta memoria per un milione di parole?
 @ With the best choice of $k$ the error of a Bloom filter is $\left(\tfrac12\right)^k$ with $k=\tfrac mn\ln 2$. How many bits per word are needed for an error of $1\%$? How much memory for a million words?
 >>> soluzione
@@ -207,7 +207,7 @@ Con la scelta migliore di $k$ l'errore di un filtro di Bloom è $\left(\tfrac12\
 **La memoria.** $9{,}6$ milioni di bit, circa $1{,}2$ megabyte, qualunque sia la lunghezza delle parole.
 @ **The memory.** $9.6$ million bits, about $1.2$ megabytes, whatever the length of the words.
 :::
-::: esercizio Analisi di gruppo ¦ Group testing [medio]
+::: esercizio Analisi di campioni riuniti ¦ Pooled sample testing [medio]
 Una malattia colpisce due persone su cento. Si mescolano i campioni di dieci persone e si fa un'analisi sola; se è positiva si analizzano tutti e dieci. Quante analisi servono in media per gruppo?
 @ A disease affects two people in a hundred. The samples of ten people are mixed and a single analysis is made; if it is positive all ten are analysed. How many analyses are needed on average per group?
 >>> soluzione
@@ -220,7 +220,7 @@ Una malattia colpisce due persone su cento. Si mescolano i campioni di dieci per
 **La storia.** L'idea è di Robert Dorfman, che la propose nel 1943 per esaminare le reclute.
 @ **The history.** The idea is Robert Dorfman's, who proposed it in 1943 for examining recruits.
 :::
-::: esercizio Il gruppo migliore ¦ The best group [avanzato]
+::: esercizio Dimensione ottimale di un gruppo ¦ Optimal group size [avanzato]
 Nel problema precedente, quale dimensione $g$ del gruppo rende minimo il numero medio di analisi per persona? Trova anche una regola approssimata per una frequenza $p$ piccola.
 @ In the previous problem, what group size $g$ minimises the mean number of analyses per person? Find also an approximate rule for a small frequency $p$.
 >>> soluzione
@@ -238,7 +238,7 @@ Nel problema precedente, quale dimensione $g$ del gruppo rende minimo il numero 
 :::
 
 # domande
-::: domanda Che cosa può sbagliare il filtro ¦ What the filter can get wrong
+::: domanda Tipi di errore di un filtro di Bloom ¦ Error types of a Bloom filter
 Un filtro di Bloom risponde che una parola è nuova. Che cosa si può concludere?
 @ A Bloom filter answers that a word is new. What can we conclude?
 (x) È nuova di sicuro. | Se fosse stata inserita, tutti i suoi bit sarebbero accesi, e un bit acceso resta acceso.
@@ -248,7 +248,7 @@ Un filtro di Bloom risponde che una parola è nuova. Che cosa si può concludere
 ( ) Niente, perché il filtro può sbagliare. | Sbaglia in una sola direzione.
 @ Nothing, because the filter can be wrong. | It errs in one direction only.
 :::
-::: domanda Raddoppiare i bit ¦ Doubling the bits
+::: domanda Raddoppio della lunghezza dell'impronta ¦ Doubling the fingerprint length
 Un'impronta passa da $32$ a $64$ bit. Il numero di oggetti sostenibile prima di una collisione probabile:
 @ A fingerprint goes from $32$ to $64$ bits. The number of objects that can be handled before a likely collision:
 ( ) Raddoppia. | Raddoppiano i bit; il numero di impronte possibili si eleva al quadrato.
@@ -258,7 +258,7 @@ Un'impronta passa da $32$ a $64$ bit. Il numero di oggetti sostenibile prima di 
 ( ) Passa da $2^{32}$ a $2^{64}$. | Queste sono le impronte possibili; la collisione arriva molto prima.
 @ Goes from $2^{32}$ to $2^{64}$. | These are the possible fingerprints; the collision comes much earlier.
 :::
-::: domanda Tre linee per tre chiamate ¦ Three lines for three calls
+::: domanda Saturazione di un centralino ¦ Saturation of a switchboard
 Con una media di tre chiamate al minuto e tre linee, quanto spesso il traffico di un minuto supera le linee?
 @ With a mean of three calls a minute and three lines, how often does the traffic of a minute exceed the lines?
 ( ) Mai, perché la media è tre. | La media nasconde i minuti più affollati.

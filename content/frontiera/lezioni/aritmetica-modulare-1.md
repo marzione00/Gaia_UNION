@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema L'ultima cifra di un numero mostruoso
+::: problema Ultima cifra di una potenza
 Il numero $7^{2026}$ ha più di millesettecento cifre. Qual è l'ultima?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Cinque passi alla volta
+::: previsione Periodo di una somma ripetuta
 Su un orologio con $12$ ore si parte da $0$ e si avanza sempre di $5$. Quante ore diverse si toccano prima di tornare a $0$?
 ( ) $3$
 ( ) $5$
@@ -84,7 +84,7 @@ Tre cose cambiano rispetto agli interi, e conviene saperle prima di sbagliare. L
 
 La terza riga è l'errore più comune. L'esponente conta quante volte si moltiplica, è un numero intero vero e proprio, e segue un altro orologio: nel problema iniziale le basi si riducevano modulo $10$ e gli esponenti modulo $4$.
 
-::: approfondimento Provare con il nove
+::: approfondimento Prova del nove
 Un numero è congruo modulo $9$ alla somma delle sue cifre, perché $10\equiv1$ e quindi ogni potenza di dieci vale $1$. Da qui viene la **prova del nove**, insegnata per secoli ai contabili. Per controllare $347\cdot582=201\,954$ si riducono i fattori: $3+4+7=14\to5$ e $5+8+2=15\to6$. Il prodotto è $30\to3$. Il risultato: $2+0+1+9+5+4=21\to3$. Torna. La prova scopre molti errori, e ne lascia passare alcuni. Due cifre scambiate danno la stessa somma, e un errore di $9$ o di un suo multiplo è invisibile: se la prova fallisce il conto è sbagliato, se riesce il conto **può** essere giusto. È una condizione necessaria. I metodi moderni per controllare i calcoli di algebra al calcolatore usano la stessa idea con numeri primi enormi scelti a caso, e la probabilità di un errore non visto diventa piccolissima.
 :::
 
@@ -96,7 +96,7 @@ Un numero è congruo modulo $9$ alla somma delle sue cifre, perché $10\equiv1$ 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Che giorno sarà
+::: esempio Giorno della settimana dopo molti giorni
 Oggi è lunedì. Che giorno sarà fra $100$ giorni? E fra $10^{20}$?
 
 **La prima.** $100=14\cdot7+2$: due giorni dopo, mercoledì.
@@ -106,7 +106,7 @@ Oggi è lunedì. Che giorno sarà fra $100$ giorni? E fra $10^{20}$?
 **La seconda.** $10^{20}=(10^6)^3\cdot10^2\equiv2$: di nuovo mercoledì.
 :::
 
-::: esempio Divisibile per undici
+::: esempio Criterio di divisibilità per undici
 Trovare una regola di divisibilità per $11$ e applicarla a $918\,082$.
 
 **L'idea.** $10\equiv-1\pmod{11}$, quindi $10^k\equiv(-1)^k$.
@@ -116,7 +116,7 @@ Trovare una regola di divisibilità per $11$ e applicarla a $918\,082$.
 **Il caso.** $2-8+0-8+1-9=-22$, multiplo di $11$. E infatti $918\,082=11\cdot83\,462$.
 :::
 
-::: esempio Un'equazione senza soluzioni
+::: esempio Equazione priva di soluzioni intere
 Mostrare che $x^2-5y^2=2$ è priva di soluzioni intere.
 
 **Si guarda modulo $5$.** Il termine $5y^2$ sparisce, e resta $x^2\equiv2$.
@@ -160,21 +160,21 @@ L'ultima riga ricorda che in Python il resto è sempre fra $0$ e $n-1$. In C++ e
 
 ## Gli errori tipici {#errori}
 
-::: errore Ridurre l'esponente come se fosse una base
+::: errore Riduzione dell'esponente modulo la base
 L'ultima cifra di $3^{12}$ è $1$. Riducendo l'esponente modulo $10$ si avrebbe $3^2$, che finisce per $9$. L'esponente va ridotto con la lunghezza del ciclo, che qui è $4$: $12\equiv0$, e $3^0=1$.
 :::
 
-::: errore Semplificare senza pensarci
+::: errore Semplificazione di una congruenza
 Da $6x\equiv6\pmod{12}$ dedurre $x\equiv1$ perde $x=3,5,7,9,11$. Dividere per $c$ richiede una condizione su $c$ e $n$, che la prossima lezione precisa.
 :::
 
-::: errore Sbagliare di uno nei cicli
+::: errore Errore di uno nei cicli
 Dal lunedì $1$ al lunedì $15$ passano $14$ giorni, e i giorni elencati, estremi compresi, sono $15$. Prima di dividere si decide che cosa si sta contando.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Resti al volo [base]
+::: esercizio Calcolo di resti [base]
 Calcola il resto modulo $7$ di: $50$; $-3$; $23\cdot45$; $15^{10}$.
 >>> soluzione
 **I primi due.** $1$ e $4$.
@@ -184,7 +184,7 @@ Calcola il resto modulo $7$ di: $50$; $-3$; $23\cdot45$; $15^{10}$.
 **La potenza.** $15\equiv1$, quindi $1$.
 :::
 
-::: esercizio Turni di notte [base]
+::: esercizio Coincidenza di due periodi [base]
 Un'infermiera fa una notte ogni $5$ giorni, e la prima cade di martedì. Fra quanti giorni farà di nuovo una notte di martedì? Lavorerà di notte in tutti i giorni della settimana?
 >>> soluzione
 **L'orologio.** Sette posti, passo $5$, senza divisori comuni: si toccano tutti i giorni.
@@ -194,7 +194,7 @@ Un'infermiera fa una notte ogni $5$ giorni, e la prima cade di martedì. Fra qua
 **L'ordine.** Martedì, domenica, venerdì, mercoledì, lunedì, sabato, giovedì.
 :::
 
-::: esercizio Ultime cifre [medio]
+::: esercizio Ultime cifre di potenze [medio]
 Trova l'ultima cifra di $3^{100}$ e di $2^{77}+3^{77}$, e il resto di $2^{1000}$ modulo $7$.
 >>> soluzione
 **$3^{100}$.** Ciclo $3,9,7,1$, lungo $4$; $100\equiv0$: cifra $1$.
@@ -204,7 +204,7 @@ Trova l'ultima cifra di $3^{100}$ e di $2^{77}+3^{77}$, e il resto di $2^{1000}$
 **Modulo $7$.** $2^3=8\equiv1$, ciclo lungo $3$; $1000\equiv1$: resto $2$.
 :::
 
-::: esercizio La cifra illeggibile [medio]
+::: esercizio Ricostruzione di una cifra mancante [medio]
 In $5?7\,304$ una cifra è cancellata, e si sa che il numero è divisibile per $9$. Qual è? E se si sapesse che è divisibile per $11$?
 >>> soluzione
 **Per $9$.** $5+x+7+3+0+4=19+x\equiv0$: $x=8$.
@@ -214,7 +214,7 @@ In $5?7\,304$ una cifra è cancellata, e si sa che il numero è divisibile per $
 **La verifica.** $587\,304=9\cdot65\,256$ e $557\,304=11\cdot50\,664$.
 :::
 
-::: esercizio Quanti giri [avanzato]
+::: esercizio Ordine di un elemento in $\mathbb Z_n$ [avanzato]
 Dimostra che sommando $a$ su un orologio di $n$ ore i giri sono $d$, il massimo comune divisore di $a$ e $n$, ciascuno lungo $\tfrac nd$.
 >>> soluzione
 **Quando si torna.** Da $x$, dopo $k$ passi si è a $x+ka$. Si è tornati se $n$ divide $ka$.
@@ -228,21 +228,21 @@ Dimostra che sommando $a$ su un orologio di $n$ ore i giri sono $d$, il massimo 
 
 ## Hai capito? {#domande}
 
-::: domanda Congrui o no
+::: domanda Verifica di una congruenza
 Quale congruenza è vera?
 ( ) $25\equiv11\pmod6$ | La differenza è $14$, che $6$ lascia con resto.
 (x) $25\equiv-11\pmod6$ | La differenza è $36$, multiplo di $6$.
 ( ) $25\equiv5\pmod6$ | $25$ dà resto $1$.
 :::
 
-::: domanda Un prodotto nullo
+::: domanda Prodotto nullo e divisori dello zero
 Modulo $15$ vale $6\cdot10\equiv0$. Che cosa se ne conclude?
 ( ) Che $6\equiv0$ oppure $10\equiv0$. | Negli interi sarebbe così; modulo $15$ entrambi sono diversi da zero.
 ( ) Che c'è un errore di calcolo. | $60=4\cdot15$: il conto è giusto.
 (x) Che un prodotto può annullarsi anche con fattori non nulli. | $6$ porta il fattore $3$, $10$ il fattore $5$.
 :::
 
-::: domanda Dove si riduce
+::: domanda Riduzioni lecite in una potenza
 Per calcolare $38^{50}$ modulo $9$ si può:
 (x) Sostituire $38$ con $2$ e poi cercare il ciclo di $2^k$. | $38\equiv2$, e il ciclo delle potenze di $2$ modulo $9$ è lungo $6$.
 ( ) Sostituire $50$ con $5$, il suo resto modulo $9$. | $2^{50}\equiv4$, mentre $2^5\equiv5$.

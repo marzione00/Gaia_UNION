@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il passo troppo piccolo
+::: problema Passo ottimale del rapporto incrementale
 Per derivare il seno con un programma si calcola $\tfrac{\sin(1+h)-\sin1}h$ con $h$ sempre più piccolo. Con $h=10^{-4}$ l'errore è $4\cdot10^{-5}$, con $h=10^{-8}$ è $3\cdot10^{-9}$. Con $h=10^{-12}$ risale a $4\cdot10^{-5}$. Perché avvicinarsi al limite peggiora il risultato, e qual è il passo migliore?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Guardare da due lati
+::: previsione Differenza centrale
 Invece di $\tfrac{f(x+h)-f(x)}h$ si usa $\tfrac{f(x+h)-f(x-h)}{2h}$. Per $f=\sin$ in $1$ con $h=0{,}1$ il primo sbaglia di $0{,}043$. E il secondo?
 ( ) di circa $0{,}021$, la metà
 ( ) di circa $0{,}01$
@@ -75,7 +75,7 @@ L'ultima approssima la derivata seconda ed è il mattone con cui si simulano ond
 
 In fisica il secondo ordine ha un nome proprio: **oscillatore armonico**. Se un'energia potenziale $V(x)$ ha un minimo in $x_0$, il termine lineare è zero e $V(x)\approx V(x_0)+\tfrac12V''(x_0)(x-x_0)^2$. È l'energia di una molla con costante $k=V''(x_0)$. Un pendolo, una corda, un ponte, due atomi legati: vicino all'equilibrio sono tutti molle, qualunque sia la legge esatta. Per questo la stessa equazione torna in ogni capitolo di fisica, e per questo il pendolo misura il tempo: finché l'arco è piccolo, il periodo dipende soltanto dalla lunghezza e dalla gravità.
 
-::: approfondimento La sottrazione che cancella tutto
+::: approfondimento Cancellazione numerica
 Chiedere a un calcolatore $\tfrac{1-\cos x}{x^2}$ con $x=10^{-8}$ dà zero, mentre il valore giusto è $\tfrac12$. Il coseno differisce da $1$ di $5\cdot10^{-17}$, meno della più piccola differenza rappresentabile, e viene arrotondato a $1$ esatto. Le cifre utili muoiono nella sottrazione: è la **cancellazione**. Il rimedio è riscrivere la stessa quantità in una forma senza sottrazioni, $\tfrac{2\sin^2(x/2)}{x^2}$, che dà $0{,}5$. Per lo stesso motivo le librerie offrono una funzione apposita per $e^x-1$ e una per $\ln(1+x)$: vicino a zero usano lo sviluppo e saltano la sottrazione. Due formule uguali per un matematico possono essere molto diverse per una macchina.
 :::
 
@@ -87,7 +87,7 @@ Chiedere a un calcolatore $\tfrac{1-\cos x}{x^2}$ con $x=10^{-8}$ dà zero, ment
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto è lontano l'orizzonte
+::: esempio Distanza dell'orizzonte
 Da un'altezza $h$ sul mare, a che distanza si vede l'orizzonte? Il raggio della Terra è $R=6371$ km.
 
 **La formula esatta.** Il raggio visivo è tangente alla sfera: $d=\sqrt{(R+h)^2-R^2}=\sqrt{2Rh+h^2}$.
@@ -97,7 +97,7 @@ Da un'altezza $h$ sul mare, a che distanza si vede l'orizzonte? Il raggio della 
 **I numeri.** Con gli occhi a $1{,}7$ m, $4{,}7$ km. Da un faro di $100$ m, $36$ km. Da un aereo a $10$ km, $357$ km, e la correzione conta soltanto $140$ metri.
 :::
 
-::: esempio Due atomi e una molla
+::: esempio Approssimazione armonica di un potenziale
 Due atomi di argon a distanza $r$ hanno energia $V(r)=4\left(\tfrac1{r^{12}}-\tfrac1{r^6}\right)$, in unità adatte. Quale molla li descrive vicino all'equilibrio?
 
 **L'equilibrio.** $V'(r)=4\left(-\tfrac{12}{r^{13}}+\tfrac6{r^7}\right)=0$ dà $r_0^6=2$, $r_0\approx1{,}122$, con $V(r_0)=-1$.
@@ -134,21 +134,21 @@ La differenza centrale tocca il suo fondo a $h=10^{-5}$ con undici cifre buone; 
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere il passo più piccolo possibile
+::: errore Riduzione indefinita del passo
 In matematica il limite è per $h\to0$; in un calcolatore l'errore di arrotondamento cresce come $\tfrac1h$. Il passo si sceglie, e di solito è fra $10^{-5}$ e $10^{-8}$.
 :::
 
-::: errore Portare l'approssimazione dove manca di senso
+::: errore Approssimazione usata fuori dal suo dominio
 $\sin\theta\approx\theta$ regge per un pendolo che oscilla di dieci gradi. Per una giostra che arriva a novanta il periodo vero è più lungo del $18\%$.
 :::
 
-::: errore Confondere ordine e precisione
+::: errore Confusione fra ordine e precisione
 Un metodo di ordine $2$ batte uno di ordine $1$ quando $h$ è piccolo. Con un passo grande, su una funzione che oscilla in fretta, può sbagliare di più.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una derivata a mano [base]
+::: esercizio Differenza centrale per il logaritmo [base]
 Con $\ln2{,}1=0{,}741937$ e $\ln1{,}9=0{,}641854$ stima la derivata del logaritmo in $2$. Prevedi l'errore con la tabella.
 >>> soluzione
 **La stima.** $\tfrac{0{,}741937-0{,}641854}{0{,}2}=0{,}500415$.
@@ -156,7 +156,7 @@ Con $\ln2{,}1=0{,}741937$ e $\ln1{,}9=0{,}641854$ stima la derivata del logaritm
 **L'errore previsto.** $f'''=\tfrac2{x^3}=\tfrac14$, quindi $\tfrac{0{,}01}6\cdot\tfrac14=0{,}000417$. Il valore vero è $\tfrac12$: torna.
 :::
 
-::: esercizio Interessi e regola del settanta [base]
+::: esercizio Regola del settanta [base]
 Un capitale cresce del $r\%$ l'anno. Usa $\ln(1+x)\approx x$ per mostrare che raddoppia in circa $\tfrac{70}r$ anni. Quanto sbaglia la regola al $2\%$ e al $10\%$?
 >>> soluzione
 **L'equazione.** $\left(1+\tfrac r{100}\right)^n=2$ dà $n=\tfrac{\ln2}{\ln(1+r/100)}\approx\tfrac{0{,}693}{r/100}=\tfrac{69{,}3}r$.
@@ -164,7 +164,7 @@ Un capitale cresce del $r\%$ l'anno. Usa $\ln(1+x)\approx x$ per mostrare che ra
 **I confronti.** Al $2\%$: $35$ contro $35{,}0$. Al $10\%$: $7$ contro $7{,}27$, perché $\ln1{,}1=0{,}0953$ è più piccolo di $0{,}1$.
 :::
 
-::: esercizio Una seconda derivata dai dati [medio]
+::: esercizio Accelerazione da posizioni misurate [medio]
 Un'auto viene ripresa ogni mezzo secondo: posizioni $10{,}0$, $16{,}2$, $23{,}4$ metri. Stima velocità e accelerazione nell'istante centrale. Se ogni posizione ha un'incertezza di $5$ cm, quanto è affidabile l'accelerazione?
 >>> soluzione
 **La velocità.** $\tfrac{23{,}4-10{,}0}{1}=13{,}4$ m/s.
@@ -174,7 +174,7 @@ Un'auto viene ripresa ogni mezzo secondo: posizioni $10{,}0$, $16{,}2$, $23{,}4$
 **L'incertezza.** Nel caso peggiore il numeratore sbaglia di $4\cdot0{,}05=0{,}2$ m, e l'accelerazione di $0{,}8$ m/s². Per la velocità l'errore è al massimo $0{,}1$ m/s. Derivare due volte amplifica il rumore dei dati.
 :::
 
-::: esercizio Sottrazioni pericolose [medio]
+::: esercizio Riscrittura di una differenza di radici [medio]
 Per $x$ grande $\sqrt{x+1}-\sqrt x$ perde cifre. Riscrivila senza sottrazioni e trova come va a zero.
 >>> soluzione
 **La forma sicura.** Moltiplicando e dividendo per la somma: $\tfrac1{\sqrt{x+1}+\sqrt x}$.
@@ -184,7 +184,7 @@ Per $x$ grande $\sqrt{x+1}-\sqrt x$ perde cifre. Riscrivila senza sottrazioni e 
 **Un esempio.** Per $x=10^{16}$ il valore è $5\cdot10^{-9}$; la sottrazione diretta dà zero, perché $10^{16}+1$ e $10^{16}$ hanno la stessa scrittura nella macchina.
 :::
 
-::: esercizio Due stime ne fanno una migliore [avanzato]
+::: esercizio Estrapolazione di Richardson [avanzato]
 Sia $D(h)$ la differenza centrale. Mostra che $\dfrac{4D(h/2)-D(h)}3$ ha errore dell'ordine di $h^4$. Prova con $\sin$ in $1$ e $h=0{,}1$.
 >>> soluzione
 **Lo sviluppo.** $D(h)=f'+ah^2+bh^4+\dots$ con $a=\tfrac{f'''}6$: le potenze dispari mancano per simmetria.
@@ -196,21 +196,21 @@ Sia $D(h)$ la differenza centrale. Mostra che $\dfrac{4D(h/2)-D(h)}3$ ha errore 
 
 ## Hai capito? {#domande}
 
-::: domanda La valle dell'errore
+::: domanda Errore totale in funzione del passo
 Riducendo $h$ da $10^{-9}$ a $10^{-11}$ l'errore di una derivata numerica in avanti aumenta. Quale errore domina?
 ( ) Il troncamento. | Quello è proporzionale a $h$ e diminuisce.
 (x) L'arrotondamento. | La sottrazione lascia poche cifre, e dividere per $h$ ne ingrandisce l'errore.
 ( ) Un errore di programmazione. | Il comportamento è previsto: viene dal numero finito di cifre.
 :::
 
-::: domanda Perché tutto somiglia a una molla
+::: domanda Universalità dell'approssimazione armonica
 Vicino a un punto di equilibrio stabile l'energia si approssima con una parabola perché:
 ( ) Le forze in natura sono lineari. | Quasi nessuna lo è, lontano dall'equilibrio.
 (x) In un minimo il termine lineare è zero e il primo che resta è quadratico. | È lo sviluppo di Taylor nel punto in cui $V'=0$ e $V''>0$.
 ( ) L'attrito rende trascurabili gli altri termini. | L'approssimazione vale anche senza attrito.
 :::
 
-::: domanda Scegliere il metodo
+::: domanda Ordine del metodo e riduzione dell'errore
 Un metodo ha errore $h$, un altro $h^2$, con costanti simili. Dimezzando il passo:
 ( ) Entrambi gli errori si dimezzano. | Vale per il primo.
 (x) Il primo errore si divide per $2$, il secondo per $4$. | L'ordine è l'esponente con cui l'errore segue il passo.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema L'esame è positivo ¦ The test is positive
+::: problema Probabilità di malattia dopo un esame positivo ¦ Probability of disease after a positive test
 Una malattia colpisce una persona su cento. L'esame per scoprirla riconosce novanta malati su cento, e sbaglia con cinque sani su cento, dichiarandoli positivi. Una persona scelta a caso fa l'esame e risulta positiva. Quanto è probabile che sia malata?
 @ A disease affects one person in a hundred. The test for detecting it recognises ninety ill people in a hundred, and is wrong with five healthy ones in a hundred, declaring them positive. A person chosen at random takes the test and is positive. How likely is it that they are ill?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A net thrown twice catches new fish. A second test concerns the same person, and its value depends on how closely the two errors are linked.
 
 # esperimento
-::: previsione Prima di contare ¦ Before counting
+::: previsione Stima intuitiva e frequenza di base ¦ Intuitive estimate and base rate
 Malati uno su cento; positivi novanta malati su cento e cinque sani su cento. Quanto è probabile la malattia dopo un esame positivo?
 @ Ill people, one in a hundred; positive, ninety ill in a hundred and five healthy in a hundred. How likely is the disease after a positive test?
 ( ) Circa il $90\%$.
@@ -88,7 +88,7 @@ Il quadrato ha area uno e contiene tutti. Il risultato dell'esame conserva solta
 @ | total | $585$ | $9415$ | $10\,000$ |
 Letta per righe la tabella dice quanto è buono l'esame; letta per colonne dice quanto fidarsi del risultato. Le due letture hanno denominatori diversi, e questo è tutto il segreto del problema.
 @ Read by rows the table says how good the test is; read by columns it says how much to trust the result. The two readings have different denominators, and this is the whole secret of the problem.
-::: approfondimento Contare persone aiuta a ragionare ¦ Counting people helps us reason
+::: approfondimento Frequenze naturali ¦ Natural frequencies
 Lo stesso problema si può porre con le percentuali o con le persone: «dieci su mille sono malati, nove di loro risultano positivi, altri cinquanta sono positivi pur essendo sani». Le ricerche di Gerd Gigerenzer e Ulrich Hoffrage, negli anni Novanta, mostrarono che con la seconda forma le risposte corrette aumentano nettamente, anche fra i medici. Una ragione è che i numeri interi portano con sé la dimensione dei gruppi, mentre le percentuali la nascondono. Quando un problema di questo tipo confonde, conviene scegliere una folla di mille o diecimila casi e contare. Il teorema di Bayes è lo stesso conto, scritto per una folla di grandezza uno.
 @ The same problem can be put with percentages or with people: “ten in a thousand are ill, nine of them test positive, another fifty are positive although healthy”. The research of Gerd Gigerenzer and Ulrich Hoffrage, in the 1990s, showed that with the second form the correct answers increase markedly, even among doctors. One reason is that whole numbers carry with them the size of the groups, while percentages hide it. When a problem of this kind is confusing, it helps to choose a crowd of a thousand or ten thousand cases and count. Bayes' theorem is the same count, written for a crowd of size one.
 :::
@@ -102,7 +102,7 @@ Lo stesso problema si può porre con le percentuali o con le persone: «dieci su
 @ **The rare case.** If $P(M)=a$ is very small, the denominator is about $P(+\mid S)=f$, and $P(M\mid +)\approx\tfrac{s}{f}\,a$ as long as the result stays small. A positive multiplies the probability by the ratio $\tfrac sf$, here $\tfrac{0.9}{0.05}=18$. To reach high values we need a less rare start or a very large ratio. $\square$
 
 # esempi
-::: esempio Che cosa dice un esame negativo ¦ What a negative test says
+::: esempio Valore predittivo di un esame negativo ¦ Predictive value of a negative test
 Con gli stessi numeri, quanto è probabile la malattia dopo un esame negativo?
 @ With the same numbers, how likely is the disease after a negative test?
 **Il gruppo.** I negativi sono $10+9405=9415$, e i malati fra loro $10$.
@@ -112,7 +112,7 @@ Con gli stessi numeri, quanto è probabile la malattia dopo un esame negativo?
 **La lettura.** La probabilità scende da uno su cento a uno su mille. Lo stesso esame è debole nel confermare e forte nell'escludere, ed è questa la ragione per cui si usa come primo controllo su molte persone.
 @ **The reading.** The probability drops from one in a hundred to one in a thousand. The same test is weak at confirming and strong at ruling out, and this is why it is used as a first check on many people.
 :::
-::: esempio Due esami positivi ¦ Two positive tests
+::: esempio Ripetizione di un esame positivo ¦ Repetition of a positive test
 Tutti i $585$ positivi ripetono l'esame, e gli errori del secondo sono indipendenti da quelli del primo. Quanto è probabile la malattia per chi è di nuovo positivo?
 @ All the $585$ positives repeat the test, and the errors of the second are independent of those of the first. How likely is the disease for those who are positive again?
 **I malati.** Di $90$ ne risultano ancora positivi $0{,}9\cdot 90=81$.
@@ -122,7 +122,7 @@ Tutti i $585$ positivi ripetono l'esame, e gli errori del secondo sono indipende
 **La quota.** $\tfrac{81}{81+24{,}75}=\tfrac{81}{105{,}75}\approx 76{,}6\%$, come nel laboratorio.
 @ **The share.** $\tfrac{81}{81+24.75}=\tfrac{81}{105.75}\approx 76.6\%$, as in the laboratory.
 :::
-::: esempio Il pezzo difettoso ¦ The defective part
+::: esempio Origine di un pezzo difettoso ¦ Origin of a defective part
 La macchina A produce il $60\%$ dei pezzi, con due difettosi su cento; la macchina B il resto, con cinque difettosi su cento. Un pezzo è difettoso. Da quale macchina viene, più probabilmente?
 @ Machine A makes $60\%$ of the parts, with two defective in a hundred; machine B the rest, with five defective in a hundred. A part is defective. Which machine does it more probably come from?
 **La folla.** Su $1000$ pezzi, A ne produce $600$, dei quali $12$ difettosi; B ne produce $400$, dei quali $20$ difettosi.
@@ -134,21 +134,21 @@ La macchina A produce il $60\%$ dei pezzi, con due difettosi su cento; la macchi
 :::
 
 # errori
-::: errore Scambiare le due condizionate ¦ Swapping the two conditionals
+::: errore Scambio fra probabilità condizionate ¦ Exchange of conditional probabilities
 $P(+\mid M)$ e $P(M\mid +)$ hanno lo stesso numeratore e denominatori diversi. Quasi tutti i calciatori di serie A hanno due gambe, e pochissime persone con due gambe giocano in serie A.
 @ $P(+\mid M)$ and $P(M\mid +)$ have the same numerator and different denominators. Almost all top-division footballers have two legs, and very few people with two legs play in the top division.
 :::
-::: errore Trascurare la frequenza di partenza ¦ Neglecting the starting frequency
+::: errore Frequenza di base trascurata ¦ Neglected base rate
 «L'esame sbaglia solo nel cinque per cento dei casi» descrive l'esame. La fiducia nel risultato richiede anche la frequenza della malattia nel gruppo da cui viene la persona.
 @ “The test is wrong in only five per cent of cases” describes the test. Confidence in the result also requires the frequency of the disease in the group the person comes from.
 :::
-::: errore Contare due volte lo stesso indizio ¦ Counting the same clue twice
+::: errore Indizio dipendente contato due volte ¦ Dependent evidence counted twice
 Ripetere un esame serve se il secondo errore può andare diversamente dal primo. Se un farmaco altera sempre il risultato, il secondo positivo ripete il primo e aggiunge pochissimo.
 @ Repeating a test is useful if the second error can go differently from the first. If a drug always alters the result, the second positive repeats the first and adds very little.
 :::
 
 # esercizi
-::: esercizio Un dado e un indizio ¦ A die and a clue [base]
+::: esercizio Condizionamento su un risultato pari ¦ Conditioning on an even outcome [base]
 Un dado è stato lanciato e il risultato è pari. Quanto è probabile che sia $6$? E se l'indizio fosse «maggiore di $3$»?
 @ A die has been thrown and the result is even. How likely is it to be $6$? And if the clue were “greater than $3$”?
 >>> soluzione
@@ -161,7 +161,7 @@ Un dado è stato lanciato e il risultato è pari. Quanto è probabile che sia $6
 **I due insieme.** Restano $4$ e $6$: $\tfrac12$.
 @ **Both together.** What remains is $4$ and $6$: $\tfrac12$.
 :::
-::: esercizio Lo stesso esame in un reparto ¦ The same test in a ward [base]
+::: esercizio Esame in un reparto ad alta frequenza ¦ Test in a high-prevalence ward [base]
 In un reparto i malati sono venti su cento. L'esame riconosce ancora novanta malati su cento e sbaglia con cinque sani su cento. Quanto vale un positivo?
 @ In a ward twenty people in a hundred are ill. The test still recognises ninety ill in a hundred and is wrong with five healthy in a hundred. What is a positive worth?
 >>> soluzione
@@ -171,7 +171,7 @@ In un reparto i malati sono venti su cento. L'esame riconosce ancora novanta mal
 **La quota.** $\tfrac{180}{220}\approx 81{,}8\%$.
 @ **The share.** $\tfrac{180}{220}\approx 81.8\%$.
 :::
-::: esercizio Quanto deve essere preciso ¦ How precise it must be [medio]
+::: esercizio Tasso di falsi positivi richiesto ¦ Required false-positive rate [medio]
 Con un malato su cento e sensibilità del $90\%$, quale tasso di falsi positivi serve perché un positivo valga il $50\%$?
 @ With one ill person in a hundred and a sensitivity of $90\%$, what false positive rate is needed for a positive to be worth $50\%$?
 >>> soluzione
@@ -184,7 +184,7 @@ Con un malato su cento e sensibilità del $90\%$, quale tasso di falsi positivi 
 **La regola.** Per eventi rari i falsi positivi devono essere rari quanto l'evento stesso.
 @ **The rule.** For rare events the false positives must be as rare as the event itself.
 :::
-::: esercizio Tre cassetti ¦ Three drawers [medio]
+::: esercizio Paradosso di Bertrand ¦ Bertrand's box paradox [medio]
 Tre cassetti contengono due monete ciascuno: due d'oro nel primo, due d'argento nel secondo, una d'oro e una d'argento nel terzo. Si apre un cassetto a caso e si estrae una moneta a caso: è d'oro. Quanto è probabile che l'altra moneta dello stesso cassetto sia d'oro?
 @ Three drawers contain two coins each: two gold in the first, two silver in the second, one gold and one silver in the third. A drawer is opened at random and a coin drawn at random: it is gold. How likely is it that the other coin in the same drawer is gold?
 >>> soluzione
@@ -197,7 +197,7 @@ Tre cassetti contengono due monete ciascuno: due d'oro nel primo, due d'argento 
 **Con il teorema.** $\dfrac{1\cdot\frac13}{1\cdot\frac13+0\cdot\frac13+\frac12\cdot\frac13}=\dfrac{\frac13}{\frac12}=\tfrac23$. Restringere ai cassetti possibili e dire $\tfrac12$ dimentica che il primo cassetto produce oro due volte più spesso.
 @ **With the theorem.** $\dfrac{1\cdot\frac13}{1\cdot\frac13+0\cdot\frac13+\frac12\cdot\frac13}=\dfrac{\frac13}{\frac12}=\tfrac23$. Narrowing down to the possible drawers and saying $\tfrac12$ forgets that the first drawer produces gold twice as often.
 :::
-::: esercizio Quando gli errori si ripetono ¦ When errors repeat [avanzato]
+::: esercizio Errori correlati in due esami ¦ Correlated errors in two tests [avanzato]
 I falsi positivi sono cinque su cento. In quattro casi su dieci la causa è permanente, e la stessa persona risulterà positiva anche al secondo esame; negli altri casi il secondo esame sbaglia come il primo, con probabilità $5\%$. Con un malato su cento e sensibilità del $90\%$, indipendente nei due esami, quanto valgono due positivi?
 @ The false positives are five in a hundred. In four cases out of ten the cause is permanent, and the same person will also test positive the second time; in the other cases the second test errs like the first, with probability $5\%$. With one ill person in a hundred and a sensitivity of $90\%$, independent in the two tests, what are two positives worth?
 >>> soluzione
@@ -215,7 +215,7 @@ I falsi positivi sono cinque su cento. In quattro casi su dieci la causa è perm
 :::
 
 # domande
-::: domanda Che cosa manca ¦ What is missing
+::: domanda Dati necessari per invertire una condizionata ¦ Data needed to invert a conditional probability
 «Il novantacinque per cento degli incendi fa scattare l'allarme.» L'allarme scatta. Che cosa serve per stimare la probabilità di un incendio?
 @ “Ninety-five per cent of fires set off the alarm.” The alarm goes off. What is needed to estimate the probability of a fire?
 ( ) Niente: la probabilità è $95\%$. | Quel numero dice quanti incendi fanno scattare l'allarme, e la domanda chiede il contrario.
@@ -225,7 +225,7 @@ I falsi positivi sono cinque su cento. In quattro casi su dieci la causa è perm
 (x) La frequenza degli incendi e quella degli allarmi a vuoto. | Con le due si costruiscono le due zone colorate del quadrato.
 @ The frequency of fires and that of false alarms. | With the two we build the two coloured regions of the square.
 :::
-::: domanda Due popolazioni ¦ Two populations
+::: domanda Effetto della popolazione esaminata ¦ Effect of the tested population
 Lo stesso esame si usa per un controllo su tutta la cittadinanza e in un reparto dove trenta persone su cento sono malate. Dove un positivo è più affidabile?
 @ The same test is used for a check on all the citizens and in a ward where thirty people in a hundred are ill. Where is a positive more reliable?
 (x) Nel reparto. | La colonna dei malati è più larga, e la sua zona colorata pesa di più.
@@ -235,7 +235,7 @@ Lo stesso esame si usa per un controllo su tutta la cittadinanza e in un reparto
 ( ) È uguale, perché l'esame è lo stesso. | Sono uguali le altezze delle zone colorate; le larghezze cambiano.
 @ It is the same, because the test is the same. | The heights of the coloured regions are the same; the widths change.
 :::
-::: domanda Il negativo ¦ The negative
+::: domanda Informazione di un risultato negativo ¦ Information from a negative result
 Un malato su cento, sensibilità $90\%$, falsi positivi $5\%$. Dopo un esame negativo la probabilità di essere malati è circa:
 @ One ill person in a hundred, sensitivity $90\%$, false positives $5\%$. After a negative test the probability of being ill is about:
 ( ) $10\%$, perché l'esame perde dieci malati su cento. | Dieci su cento è la quota dei malati che risultano negativi, e qui si chiede la quota dei negativi che sono malati.

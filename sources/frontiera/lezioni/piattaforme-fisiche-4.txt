@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due comunicati ¦ Two press releases
+::: problema Confronto fra due processori ¦ Comparison of two processors
 Il primo annuncia un processore con mille qubit. Il secondo ne ha novantotto, e insiste su un numero con molti nove: $99{,}921\%$. Devi eseguire un programma con cento qubit e mille porte. Quale macchina scegli, e che cosa manca nei due comunicati per decidere?
 @ The first announces a processor with a thousand qubits. The second has ninety-eight, and insists on a number with many nines: $99.921\%$. You must run a program with a hundred qubits and a thousand gates. Which machine do you choose, and what is missing from the two press releases in order to decide?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio un circuito a strati: in ognuno tutti i qubit fanno una porta da soli e poi una in coppia. La curva è la quota di esecuzioni che finiscono senza un solo guasto.
 @ In the laboratory a layered circuit: in each layer all the qubits make a gate alone and then one in a pair. The curve is the share of runs that finish without a single fault.
-::: previsione Mille porte ¦ A thousand gates
+::: previsione Frazione di esecuzioni senza errori ¦ Fraction of error-free runs
 Cento qubit, venti strati, porte fra due qubit che sbagliano una volta su mille, tutto il resto perfetto. Quante esecuzioni finiscono pulite?
 @ A hundred qubits, twenty layers, gates between two qubits that fail once in a thousand, everything else perfect. How many runs finish clean?
 = ( ) $99{,}9\%$
@@ -103,7 +103,7 @@ La tabella invecchierà in fretta. Il modo di leggerla resta: larghezza, errore,
 :::
 **Un numero per tutto.** Il **volume quantistico** prova circuiti quadrati, $n$ qubit per $n$ strati di porte a caso, e cerca il più grande che riesca. Se riesce fino a $n$, il volume è $2^n$. È una prova onesta perché mette alla prova tutto insieme, e ha il limite di essere quadrata: tace su programmi stretti e lunghi, o larghi e corti.
 @ **One number for everything.** The **quantum volume** tries square circuits, $n$ qubits by $n$ layers of random gates, and looks for the largest that succeeds. If it succeeds up to $n$, the volume is $2^n$. It is an honest test because it tries everything together, and has the limit of being square: it is silent on programs that are narrow and long, or wide and short.
-::: approfondimento Togliere il rumore dopo ¦ Removing the noise afterwards
+::: approfondimento Attenuazione degli errori ¦ Error mitigation
 Se le esecuzioni pulite sono poche, il risultato è comunque sepolto nella media. Si può provare a estrarlo: si ripete il circuito aumentando il rumore di proposito, per esempio sostituendo una porta con tre, e si prolunga la curva all'indietro fino al rumore zero. Si chiama **attenuazione** degli errori. Funziona su circuiti brevi, e ha un prezzo: se la quota pulita è $P$, le ripetizioni crescono come $\tfrac1{P^2}$. Con $P=15\%$ sono circa cinquanta volte tante, con $P=0{,}7\%$ ventimila. La correzione degli errori, che lavora **durante** il calcolo, serve a uscire da questa spirale.
 @ If the clean runs are few, the result is still buried in the average. One can try to extract it: the circuit is repeated increasing the noise on purpose, for example replacing one gate with three, and the curve is extended backwards to zero noise. It is called error **mitigation**. It works on short circuits, and has a price: if the clean share is $P$, the repetitions grow as $\tfrac1{P^2}$. With $P=15\%$ they are about fifty times as many, with $P=0.7\%$ twenty thousand. Error correction, which works **during** the computation, serves to get out of this spiral.
 :::
@@ -117,7 +117,7 @@ Se le esecuzioni pulite sono poche, il risultato è comunque sepolto nella media
 @ **From the factor to the error.** The average fidelity is $\tfrac12+\tfrac{k_x+k_y+k_z}6=\tfrac{1+\bar k}2$, so $r=\tfrac{1-\bar k}2$ and $\bar k=1-2r$. A reading that errs with probability $e$ multiplies the distance from $\tfrac12$ by $1-2e$, only once: it enters $A$ and leaves the rhythm alone. $\square$
 
 # esempi
-::: esempio Quaranta qubit, venti strati ¦ Forty qubits, twenty layers
+::: esempio Scelta della macchina per un circuito ¦ Choice of the machine for a circuit
 Confronta le prime due macchine della tabella su un circuito con $40$ qubit e $20$ strati, con gli errori del laboratorio.
 @ Compare the first two machines of the table on a circuit with $40$ qubits and $20$ layers, with the errors of the laboratory.
 **Le operazioni.** $800$ porte da soli, $400$ in coppia, $40$ letture.
@@ -129,7 +129,7 @@ Confronta le prime due macchine della tabella su un circuito con $40$ qubit e $2
 **E il tempo.** I circuiti fanno uno strato in un decimo di microsecondo, gli ioni in tempi migliaia di volte più lunghi. Anche ripetendo cinque volte tanto, i primi finiscono molto prima.
 @ **And the time.** The circuits make a layer in a tenth of a microsecond, the ions in times thousands of times longer. Even repeating five times as much, the former finish much earlier.
 :::
-::: esempio L'errore da due punti ¦ The error from two points
+::: esempio Errore medio da due lunghezze ¦ Mean error from two lengths
 In una prova con porte a caso si ritorna a $\ket0$ nel $93\%$ dei casi dopo $50$ porte e nel $78\%$ dopo $200$. Quanto sbaglia una porta? E la lettura?
 @ In a test with random gates one returns to $\ket0$ in $93\%$ of cases after $50$ gates and in $78\%$ after $200$. How much does a gate err? And the reading?
 **Il ritmo.** Si toglie $\tfrac12$: $0{,}43$ e $0{,}28$. In $150$ porte il fattore è $0{,}651$, cioè $0{,}99714$ per porta.
@@ -139,7 +139,7 @@ In una prova con porte a caso si ritorna a $\ket0$ nel $93\%$ dei casi dopo $50$
 **La partenza.** $A=\tfrac{0{,}43}{0{,}99714^{50}}\approx0{,}496$: preparazione e lettura, insieme, sbagliano circa lo $0{,}4\%$.
 @ **The start.** $A=\tfrac{0.43}{0.99714^{50}}\approx0.496$: preparation and reading, together, err by about $0.4\%$.
 :::
-::: esempio Quanto è grande il quadrato ¦ How large is the square
+::: esempio Volume quantistico ¦ Quantum volume
 La prova del volume quantistico si supera quando la quota pulita è almeno $48\%$. Ogni strato ha $\tfrac n2$ porte generiche, che valgono tre porte native ciascuna. Quale $n$ si raggiunge con un errore di $7{,}9\cdot10^{-4}$? E di $3{,}3\cdot10^{-3}$?
 @ The quantum volume test is passed when the clean share is at least $48\%$. Each layer has $\tfrac n2$ generic gates, each worth three native gates. What $n$ is reached with an error of $7.9\cdot10^{-4}$? And of $3.3\cdot10^{-3}$?
 **L'equazione.** $\tfrac32n^2\varepsilon=\ln\tfrac1{0{,}48}\approx0{,}73$.
@@ -202,21 +202,21 @@ Il rumore del programma ha una direzione, l'errore di lettura è cinque volte pi
 @ The noise in the program has a direction, the reading error is five times larger than the one sought, and the method still finds the right value: $\tfrac{2p}3$, one minus the average fidelity.
 
 # errori
-::: errore Contare i qubit ¦ Counting the qubits
+::: errore Numero di qubit come unica misura ¦ Number of qubits as the only measure
 «Mille qubit battono cento.» Dipende da quanti se ne possono usare nello stesso circuito prima che un errore sia quasi certo. Con porte all'un per cento, cento qubit reggono un solo strato.
 @ “A thousand qubits beat a hundred.” It depends on how many can be used in the same circuit before an error is almost certain. With gates at one per cent, a hundred qubits hold a single layer.
 :::
-::: errore Confrontare fedeltà diverse ¦ Comparing different fidelities
+::: errore Fedeltà non confrontabili ¦ Non-comparable fidelities
 Una fedeltà per porte su un qubit, una per porte su due, una per l'intero circuito, una **logica** cioè dopo la correzione: sono quattro cose diverse, e un titolo le chiama tutte «fedeltà».
 @ A fidelity for one-qubit gates, one for two-qubit gates, one for the whole circuit, a **logical** one, that is after correction: they are four different things, and a headline calls them all “fidelity”.
 :::
-::: errore Fidarsi della media di porte isolate ¦ Trusting the average of isolated gates
+::: errore Errori misurati su porte isolate ¦ Errors measured on isolated gates
 Una coppia che lavora da sola sbaglia meno che insieme a tutte le altre. I dati utili sono quelli misurati con tutte le porte accese nello stesso momento.
 @ A pair that works alone errs less than together with all the others. The useful data are those measured with all the gates on at the same time.
 :::
 
 # esercizi
-::: esercizio Cinquecento porte ¦ Five hundred gates [base]
+::: esercizio Errori attesi in cinquecento porte ¦ Expected errors in five hundred gates [base]
 Un circuito ha $500$ porte con errore dello $0{,}2\%$. Quanti errori ti aspetti? Quante esecuzioni finiscono pulite?
 @ A circuit has $500$ gates with error $0.2\%$. How many errors do you expect? How many runs finish clean?
 >>> soluzione
@@ -226,7 +226,7 @@ Un circuito ha $500$ porte con errore dello $0{,}2\%$. Quanti errori ti aspetti?
 **La quota.** $e^{-1}\approx37\%$.
 @ **The share.** $e^{-1}\approx37\%$.
 :::
-::: esercizio Cento letture ¦ A hundred readings [base]
+::: esercizio Lettura simultanea di cento qubit ¦ Simultaneous reading of a hundred qubits [base]
 Cento qubit si leggono con un errore dell'$1\%$ ciascuno. Quante volte le cento risposte sono tutte giuste? E con un errore dello $0{,}05\%$?
 @ A hundred qubits are read with an error of $1\%$ each. How often are the hundred answers all right? And with an error of $0.05\%$?
 >>> soluzione
@@ -236,7 +236,7 @@ Cento qubit si leggono con un errore dell'$1\%$ ciascuno. Quante volte le cento 
 **Lo $0{,}05\%$.** $0{,}9995^{100}\approx95\%$.
 @ **For $0.05\%$.** $0.9995^{100}\approx95\%$.
 :::
-::: esercizio Il costo dei collegamenti ¦ The cost of the connections [medio]
+::: esercizio Costo della connettività limitata ¦ Cost of limited connectivity [medio]
 Un circuito chiede $200$ porte fra coppie qualunque. La macchina A le fa direttamente con errore $0{,}2\%$. La macchina B ha errore $0{,}1\%$, e ogni porta richiede in media due scambi, tre porte ciascuno. Quale conviene?
 @ A circuit requires $200$ gates between arbitrary pairs. Machine A makes them directly with error $0.2\%$. Machine B has error $0.1\%$, and each gate requires on average two swaps, three gates each. Which is better?
 >>> soluzione
@@ -249,7 +249,7 @@ Un circuito chiede $200$ porte fra coppie qualunque. La macchina A le fa diretta
 **La lettura.** I collegamenti valgono quanto un errore sette volte più piccolo.
 @ **The reading.** Connections are worth as much as an error seven times smaller.
 :::
-::: esercizio Tre punti su una curva ¦ Three points on a curve [medio]
+::: esercizio Stima del decadimento da tre punti ¦ Estimate of the decay from three points [medio]
 Una prova dà ritorni $0{,}97$ per $m=1$, $0{,}83$ per $m=100$. Stima $r$. Quale ritorno prevedi per $m=300$?
 @ A test gives returns $0.97$ for $m=1$, $0.83$ for $m=100$. Estimate $r$. What return do you predict for $m=300$?
 >>> soluzione
@@ -259,7 +259,7 @@ Una prova dà ritorni $0{,}97$ per $m=1$, $0{,}83$ per $m=100$. Stima $r$. Quale
 **La previsione.** $0{,}5+0{,}33\cdot0{,}99643^{200}\approx0{,}5+0{,}33\cdot0{,}489\approx0{,}66$.
 @ **The prediction.** $0.5+0.33\cdot0.99643^{200}\approx0.5+0.33\cdot0.489\approx0.66$.
 :::
-::: esercizio Il prezzo dell'attenuazione ¦ The price of mitigation [avanzato]
+::: esercizio Costo statistico della mitigazione ¦ Statistical cost of mitigation [avanzato]
 Una media vera $\mu$, fra $-1$ e $1$, arriva ridotta a $P\mu$, perché le esecuzioni guaste danno in media zero. Si divide il risultato per $P$. Dimostra che per la stessa precisione servono $\tfrac1{P^2}$ ripetizioni in più, e trova come crescono con il numero di porte.
 @ A true mean $\mu$, between $-1$ and $1$, arrives reduced to $P\mu$, because the faulty runs give zero on average. The result is divided by $P$. Prove that for the same precision $\tfrac1{P^2}$ times more repetitions are needed, and find how they grow with the number of gates.
 >>> soluzione
@@ -274,7 +274,7 @@ Una media vera $\mu$, fra $-1$ e $1$, arriva ridotta a $P\mu$, perché le esecuz
 :::
 
 # domande
-::: domanda Nove su nove ¦ Nines upon nines
+::: domanda Effetto di una fedeltà più alta ¦ Effect of a higher fidelity
 Una macchina passa da una fedeltà di $99{,}5\%$ a una di $99{,}95\%$. Quanto possono allungarsi i programmi?
 @ A machine goes from a fidelity of $99.5\%$ to one of $99.95\%$. How much longer can programs be?
 (x) Di dieci volte. | L'errore scende da $0{,}5\%$ a $0{,}05\%$, e le porte possibili sono circa il suo inverso.
@@ -284,7 +284,7 @@ Una macchina passa da una fedeltà di $99{,}5\%$ a una di $99{,}95\%$. Quanto po
 ( ) Dello $0{,}45\%$, la differenza fra i due numeri. | Conta quanto manca a cento, che si è ridotto di dieci volte.
 @ By $0.45\%$, the difference between the two numbers. | What counts is what is missing to a hundred, which has fallen tenfold.
 :::
-::: domanda Perché porte a caso ¦ Why random gates
+::: domanda Motivazione delle sequenze casuali ¦ Rationale of random sequences
 Perché si misura l'errore con lunghe serie di porte estratte a caso, invece che con una porta sola?
 @ Why is the error measured with long series of gates drawn at random, instead of with a single gate?
 (x) Per far emergere l'errore della porta da quello di lettura, e mediare su tutte le direzioni. | Il primo si accumula con $m$, il secondo compare una volta.
@@ -294,7 +294,7 @@ Perché si misura l'errore con lunghe serie di porte estratte a caso, invece che
 ( ) Per provare la macchina con programmi utili. | I percorsi tornano al punto di partenza: non calcolano nulla.
 @ To test the machine with useful programs. | The paths return to the starting point: they compute nothing.
 :::
-::: domanda La voce peggiore ¦ The worst item
+::: domanda Contributo dominante all'errore ¦ Dominant contribution to the error
 Su un circuito gli errori attesi sono $0{,}3$ per le porte singole, $1{,}3$ per quelle in coppia, $0{,}3$ per le letture. Hai fondi per dimezzarne uno. Quale?
 @ On a circuit the expected errors are $0.3$ for single gates, $1.3$ for pairs, $0.3$ for readings. You have funds to halve one of them. Which?
 ( ) Le letture, perché vengono alla fine. | L'ordine è indifferente: conta la somma.

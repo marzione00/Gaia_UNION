@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The rough paper
+::: problema Computational residue and interference
 A circuit computes the product of two bits, puts it on a service qubit, uses it and goes on. The result is right on every configuration: you tested each one. Inside a quantum algorithm, however, the same circuit gives random answers half of the time. The service qubit, which nobody looks at any more, is still there with its value. Can it be to blame?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory two input qubits, $3$ and $2$, start in $\ket+$. Qubit $1$ is the leftover, and receives a value computed from the inputs. That value passes as a sign, with the [recoil](unit:porte-a-piu-qubit-2), through qubit $0$. At the end the two inputs are read after an $H$ each.
 
-::: previsione The clean leftover
+::: previsione Interference after clearing the residue
 The computed value is “the two bits are different”, that is $x\oplus y$. If the leftover is undone, what is read on the inputs?
 ( ) The four pairs with the same probability.
 ( ) $00$ and $11$, half and half.
@@ -81,7 +81,7 @@ The copy is allowed, because what is copied is a value, $0$ or $1$, written in e
 
 The price is twice the gates, plus the copies. In exchange every function computable in $T$ steps becomes a quantum gate with about $2T$ steps, and the algorithm that uses it can forget about the service qubits.
 
-::: approfondimento Erasing heats
+::: approfondimento Landauer's principle
 The idea was born before quantum computers. In $1961$ Rolf Landauer showed that erasing a bit costs a minimum energy, $k_BT\ln2$: about $3\cdot10^{-21}$ joules at room temperature. In $1973$ Charles Bennett proved that every calculation can be done without erasing anything, with the scheme compute, copy, undo. Landauer's limit is far below what a transistor consumes today, and reversibility remained a curiosity until quantum computers made it compulsory.
 :::
 
@@ -97,7 +97,7 @@ If the leftover is clean, $\ket{g_0}=\ket{g_1}$ and $P(0)=1$: $H$ has brought $\
 
 ## Worked examples {#esempi}
 
-::: esempio The product of three bits
+::: esempio Reversible product of three bits
 Add $abc$ to a qubit $y$, using Toffolis and one service qubit $s$ at $\ket0$.
 
 **Compute.** Toffoli from $a,b$ to $s$: $s=ab$.
@@ -109,7 +109,7 @@ Add $abc$ to a qubit $y$, using Toffolis and one service qubit $s$ at $\ket0$.
 **The reading.** Three Toffolis instead of two. With $n$ factors one needs $2n-3$ Toffolis and $n-2$ service qubits, all returned clean.
 :::
 
-::: esempio Adding two bits
+::: esempio Reversible half adder
 Compute the sum and carry of $a$ and $b$, reversibly, with a qubit $r$ at $\ket0$ for the carry.
 
 **The carry.** It is $1$ only if both are $1$: Toffoli from $a,b$ to $r$.
@@ -121,7 +121,7 @@ Compute the sum and carry of $a$ and $b$, reversibly, with a qubit $r$ at $\ket0
 **The reading.** The inputs can be recovered: $b$ is the sum plus $a$. An addition that overwrites one of the addends is reversible, provided the other stays.
 :::
 
-::: esempio How much the leftover spoils
+::: esempio Loss of contrast due to the residue
 In the laboratory, with the function “both 1” and the forgotten leftover, the pair $00$ comes out in $62.5\%$ of cases. Recover the number.
 
 **The two groups.** The leftover divides the inputs: at $0$ are $00,01,10$, with a plus sign; at $1$ is $11$, with a minus sign. The two groups do not interfere.
@@ -167,21 +167,21 @@ Four Toffolis and five CNOTs. The last three gates serve only to clean: removing
 
 ## Common mistakes {#errori}
 
-::: errore Testing the circuit on configurations only
+::: errore Testing limited to basis states
 A dirty leftover goes unnoticed in every test with inputs $0$ and $1$. A complete test also checks that all the service qubits are back at $0$, for every input.
 :::
 
-::: errore Resetting the leftover by measuring it
+::: errore Resetting the residue by a measurement
 The measurement leaves the leftover in a known state, and at the same instant chooses one group of inputs and cancels the other. The damage is the same as with a forgotten leftover. The only way to make the leftover forget what it knows is to undo the calculation.
 :::
 
-::: errore Undoing before having copied
+::: errore Inversion performed before the copy
 $V^\dagger$ takes the result back to zero as well. If the copy in the middle is missing, the whole circuit does nothing, at a great expense of gates.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Other gates with the Toffoli [base]
+::: esercizio Logic gates from the Toffoli gate [base]
 You have Toffoli, $X$ and qubits at $\ket0$ or at $\ket1$. How do you get NAND, OR and a CNOT?
 >>> soluzione
 **NAND.** Target at $1$: $1\oplus ab$.
@@ -191,7 +191,7 @@ You have Toffoli, $X$ and qubits at $\ket0$ or at $\ket1$. How do you get NAND, 
 **CNOT.** One control fixed at $1$: what remains is $y\oplus a$.
 :::
 
-::: esercizio How many Toffolis? [base]
+::: esercizio Resources for a product of $n$ bits [base]
 How many Toffolis and how many service qubits are needed to add to a qubit the product of $6$ bits, returning everything clean? And without cleaning?
 >>> soluzione
 **Clean.** $2\cdot6-3=9$ Toffolis and $4$ service qubits.
@@ -199,7 +199,7 @@ How many Toffolis and how many service qubits are needed to add to a qubit the p
 **Without cleaning.** Four partial products and the final one: $5$. The cleaning redoes the four partial ones.
 :::
 
-::: esercizio An almost harmless leftover [medio]
+::: esercizio Residue with partial overlap [medio]
 A calculation leaves the leftover in $\ket0$ if the input is $0$, and in $\cos20°\ket0+\sin20°\ket1$ if it is $1$. The input starts in $\ket+$ and at the end passes through an $H$. With what probability is $0$ read?
 >>> soluzione
 **The overlap.** $\braket{g_0}{g_1}=\cos20°\approx0.940$.
@@ -207,7 +207,7 @@ A calculation leaves the leftover in $\ket0$ if the input is $0$, and in $\cos20
 **The probability.** $\tfrac12(1+0.940)=97.0\%$. The leftover knows little about the input, and the damage is small.
 :::
 
-::: esercizio Two out of three [medio]
+::: esercizio Majority function of three bits [medio]
 Add to $y$ the value shared by at least two of the three bits $a$, $b$, $c$, that is the majority. Use the formula $ab\oplus bc\oplus ca$, and then find a way with a single Toffoli.
 >>> soluzione
 **With the formula.** Three Toffolis on the same target $y$, one per product. No service qubits, nothing to clean.
@@ -217,7 +217,7 @@ Add to $y$ the value shared by at least two of the three bits $a$, $b$, $c$, tha
 **The circuit.** CNOT from $a$ to $b$ and from $a$ to $c$; Toffoli from $b,c$ to $y$; CNOT from $a$ to $y$; then the first two CNOTs again, to clean. One Toffoli and five CNOTs.
 :::
 
-::: esercizio Rewriting in place of the input [avanzato]
+::: esercizio In-place computation of a bijective function [avanzato]
 If $f$ is one-to-one one would like a circuit that takes $\ket x$ to $\ket{f(x)}$, without keeping $x$. You have the circuits $U_f$ and $U_{f^{-1}}$, for $f$ and for its inverse, and a service register at $\ket0$. How do you do it?
 >>> soluzione
 **The first step.** $U_f$: $\ket x\ket0\to\ket x\ket{f(x)}$.
@@ -231,21 +231,21 @@ If $f$ is one-to-one one would like a circuit that takes $\ket x$ to $\ket{f(x)}
 
 ## Did you get it? {#domande}
 
-::: domanda Why addition in particular
+::: domanda Reversibility of addition modulo two
 Why does $U_f$ add $f(x)$ to $y$, instead of replacing $y$ with $f(x)$?
 (x) Because replacing erases $y$, and a gate must be undoable. | The addition is undone by repeating it.
 ( ) Because $f(x)$ might be wrong. | The value is exact in both cases.
 ( ) Because addition is faster. | Speed is irrelevant, because replacement is forbidden.
 :::
 
-::: domanda A leftover that is always one
+::: domanda Residue independent of the input
 A calculation leaves a service qubit at $\ket1$, the same for every input. What damage does it do to the interference?
 (x) None: an $X$ is enough to reset it. | The leftover is collected outside the sum, as a common factor.
 ( ) It cancels it, because the leftover differs from $\ket0$. | What counts is whether the leftover distinguishes the inputs, and this one is silent.
 ( ) It halves it. | The overlap between $\ket1$ and $\ket1$ is $1$: no loss.
 :::
 
-::: domanda The order of the three stages
+::: domanda Omission of the inverse computation
 What is lost by skipping the last stage, $V^\dagger$, in a program that measures all the qubits at once?
 (x) Nothing. | Without further gates after the calculation the interference is no longer needed.
 ( ) The input $x$. | The input stays in its register.

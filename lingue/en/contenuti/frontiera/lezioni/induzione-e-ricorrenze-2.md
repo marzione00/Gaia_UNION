@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Stamps of four and five
+::: problema Postage with two denominations
 A post office has only $4$-cent and $5$-cent stamps. With them we can pay $13=4+4+5$, while $11$ is impossible. Which postages can be composed?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Breaking the chocolate
+::: previsione Invariant of breaking a chocolate bar
 A bar has $4\times 6$ squares. At every move one piece is taken and broken in two along a line. How many moves are needed to obtain $24$ single squares?
 ( ) It depends on how it is broken.
 ( ) $8$, if one is clever.
@@ -85,7 +85,7 @@ The four forms prove the same things. Choosing the right one makes the proof rea
 
 Beside the four forms there is an idea that always goes with them, the **invariant**: a quantity that every move leaves equal, or changes in a known way. In the chocolate it is the difference between pieces and moves, which is $1$ at the start and stays $1$. Once the invariant is found, induction on the number of moves is one line, and the conclusion holds for any strategy.
 
-::: approfondimento Infinite descent
+::: approfondimento Fermat's infinite descent
 Pierre de Fermat used the least number principle in a way he was proud of, and called it infinite descent. Suppose that a problem has a solution in natural numbers, and from it build a smaller one. By repeating we obtain a sequence of naturals that goes down forever, which is impossible. A short example: $\sqrt2$ is irrational. If $\sqrt2=\tfrac pq$, a square of side $p$ has twice the area of the one of side $q$, and a calculation shows that $\tfrac{2q-p}{p-q}$ too equals $\sqrt2$, with denominator $p-q$ positive and less than $q$. From every fraction we obtain one with a smaller denominator, without end: absurd. By descent Fermat proved that the area of a right triangle with integer sides is never a perfect square. A century and a half after his death other mathematicians were still using the same method for particular cases of his last theorem.
 :::
 
@@ -99,7 +99,7 @@ Pierre de Fermat used the least number principle in a way he was proud of, and c
 
 ## Worked examples {#esempi}
 
-::: esempio Every number is a product of primes
+::: esempio Existence of prime factorisation
 Prove that every $n\ge2$ is prime or a product of prime numbers.
 
 **Suppose** it true for all numbers from $2$ to $n-1$.
@@ -111,7 +111,7 @@ Prove that every $n\ge2$ is prime or a product of prime numbers.
 **Why strong.** The factors of $n$ may be anywhere below $n$; about $n-1$ we know everything and it is useless.
 :::
 
-::: esempio A formula with two base cases
+::: esempio Closed formula with two base cases
 Let $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Prove that $a_n=2^n+3^n$.
 
 **The base cases.** $2^0+3^0=2$ and $2^1+3^1=5$.
@@ -121,7 +121,7 @@ Let $a_0=2$, $a_1=5$, $a_n=5a_{n-1}-6a_{n-2}$. Prove that $a_n=2^n+3^n$.
 **The close.** That is $2^n+3^n$. $\square$ How such a formula is found will be told by the next lesson.
 :::
 
-::: esempio A game with two piles
+::: esempio Symmetry strategy in a game
 Two piles with the same number of stones. In turn, players remove as many stones as they like, from one pile only. Whoever removes the last one wins. Who has a sure plan?
 
 **The strategy.** The second player copies: when $k$ stones are removed from one pile, they remove $k$ from the other.
@@ -159,21 +159,21 @@ The function contains the proof: the base cases, and leaning on $n-4$. The secon
 
 ## Common mistakes {#errori}
 
-::: errore All horses are the same colour
+::: errore Inductive step invalid for $n=1$
 "One horse has a single colour. Given $n+1$ horses, the first $n$ have the same colour and so do the last $n$; the two groups overlap, hence all $n+1$ are the same." The step fails for $n=1$: with two horses the groups are $\{1\}$ and $\{2\}$, with nothing in common. A step must be checked for the smallest $n$ too.
 :::
 
-::: errore Miscounting the base cases
+::: errore Insufficient number of base cases
 With the stamps, a single base case, $12$, would prove only $12,16,20,\dots$ Every place from which the step draws before the beginning requires a base case.
 :::
 
-::: errore Taking the minimum of a set that may lack one
+::: errore Minimum of a set that has none
 The principle holds for the natural numbers. The positive rationals have no minimum, and a "smallest counterexample" among the real numbers may not exist.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Other stamps [base]
+::: esercizio Postage of three and five [base]
 With stamps of $3$ and $5$ prove that every postage from $8$ up can be composed. How many base cases are needed?
 >>> soluzione
 **The base cases.** $8=3+5$, $9=3+3+3$, $10=5+5$: three, because the step adds a $3$.
@@ -183,7 +183,7 @@ With stamps of $3$ and $5$ prove that every postage from $8$ up can be composed.
 **Comparison with the formula.** $3\cdot5-3-5=7$ is the largest impossible one.
 :::
 
-::: esercizio Sums of powers of two [base]
+::: esercizio Binary representation [base]
 Prove by strong induction that every $n\ge1$ is a sum of distinct powers of $2$.
 >>> soluzione
 **The move.** Let $2^k$ be the largest power $\le n$. If $n=2^k$, we are done.
@@ -191,7 +191,7 @@ Prove by strong induction that every $n\ge1$ is a sum of distinct powers of $2$.
 **The remainder.** Otherwise $n-2^k<2^k$, because $n<2^{k+1}$. By hypothesis $n-2^k$ is a sum of distinct powers, all less than $2^k$. $\square$
 :::
 
-::: esercizio Another recurrence [medio]
+::: esercizio Recurrence with a double root [medio]
 $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calculate the first six terms, conjecture that $a_n=(n+1)2^n$, and prove it.
 >>> soluzione
 **The terms.** $1,4,12,32,80,192$, that is $1\cdot1,2\cdot2,3\cdot4,4\cdot8,5\cdot16,6\cdot32$.
@@ -201,7 +201,7 @@ $a_0=1$, $a_1=4$, $a_n=4a_{n-1}-4a_{n-2}$. Calculate the first six terms, conjec
 **The step.** $4\cdot n\,2^{n-1}-4(n-1)2^{n-2}=2^n\big(2n-(n-1)\big)=(n+1)2^n$. $\square$
 :::
 
-::: esercizio The tournament [medio]
+::: esercizio Number of matches in a tournament [medio]
 In a knockout tournament every match eliminates one player. Prove that with $n$ entrants $n-1$ matches are played, however the draw is made, in two ways: by strong induction and with an invariant.
 >>> soluzione
 **Strong induction.** With one entrant, zero matches. The final opposes the winners of two parts with $a$ and $b$ entrants, $a+b=n$: the matches are $(a-1)+(b-1)+1=n-1$. $\square$
@@ -209,7 +209,7 @@ In a knockout tournament every match eliminates one player. Prove that with $n$ 
 **Invariant.** Players still in the running plus matches played is constant. At the start it equals $n$, at the end $1$ plus the matches. $\square$
 :::
 
-::: esercizio A descent [avanzato]
+::: esercizio Equation $a^2+b^2=3c^2$ [avanzato]
 Prove with the least number principle that among the natural numbers the equation $a^2+b^2=3c^2$ has only the solution $a=b=c=0$.
 >>> soluzione
 **The remainders.** A square divided by $3$ leaves remainder $0$ or $1$, because $(3k\pm1)^2=9k^2\pm6k+1$. If $a^2+b^2$ is a multiple of $3$, the two remainders are $0$: $a=3a'$ and $b=3b'$.
@@ -223,21 +223,21 @@ Prove with the least number principle that among the natural numbers the equatio
 
 ## Did you get it? {#domande}
 
-::: domanda How many base cases
+::: domanda Number of bases required by the step
 The step of a proof derives $P(n)$ from $P(n-3)$. To conclude from $n=10$ onwards we check by hand:
 ( ) $P(10)$ | We would obtain only $10,13,16,\dots$
 ( ) $P(7)$ | Case $7$ serves for $10$; $11$ and $12$ remain uncovered.
 (x) $P(10)$, $P(11)$, $P(12)$ | Every larger number reaches one of these, by removing $3$.
 :::
 
-::: domanda Recognising the form
+::: domanda Choice of the form of induction
 We want to prove that a program, which sorts a list by dividing it into two pieces of any length and calling itself on each, is correct. Which form is convenient?
 ( ) Simple induction on the length. | The pieces may be much shorter than $n-1$.
 (x) Strong induction on the length. | The hypothesis covers all smaller lengths.
 ( ) None: it is enough to try it on many lists. | Trials discover errors; correctness requires an argument.
 :::
 
-::: domanda The smallest counterexample
+::: domanda Properties of the minimal counterexample
 Let $m$ be the smallest number for which a sentence fails. What do we know about $m-1$, if it is among the cases considered?
 (x) The sentence holds for $m-1$. | Otherwise $m$ would have a smaller counterexample.
 ( ) The sentence fails for $m-1$ too. | It contradicts the choice of $m$.

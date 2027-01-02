@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema In the fog, on a mountain
+::: problema Steepest slope from local measurements
 You are on a slope and the fog hides everything beyond a metre. You want to reach the top. With a trial step towards the east you feel the ground rise by $30$ centimetres per metre, with one towards the north by $40$. In which direction should you go, and how steep is it? Are two trials alone enough to answer?
 :::
 
@@ -31,7 +31,7 @@ The analogy of the mountain has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The direction without slope
+::: previsione Direction of zero derivative
 At a point the gradient is $(3,4)$. In which of these directions does the height, for the moment, stay still?
 ( ) $(3,4)$
 ( ) $(1,0)$
@@ -87,7 +87,7 @@ With $n$ variables nothing changes: the gradient has $n$ components, the level c
 
 The units of measurement remain a safe guide. If $f$ is a temperature in degrees and $x$, $y$ are metres, $\nabla f$ is in degrees per metre. If the two variables have different units, for example hours and kilograms, the components can be compared only after choosing a scale.
 
-::: approfondimento Drawing mountains
+::: approfondimento Origin of contour lines
 For centuries mountains on maps were little heaps in perspective. In 1774 the astronomer Nevil Maskelyne went to Scotland, to Mount Schiehallion, to measure how much the mass of a mountain deflects a plumb line and obtain from it the density of the Earth. The volume and the shape of the mountain were needed, and the mathematician Charles Hutton found himself with thousands of height measurements scattered over the map. He had the idea of joining with a line the points at the same height, and the shape appeared. Similar curves had been used for river beds and for the declination of the compass, and from then on they became the language of maps. The mean density came out about four and a half times that of water; the correct value is five and a half.
 :::
 
@@ -103,7 +103,7 @@ The dot product of a fixed vector and one of length $1$ is greatest when they ar
 
 ## Worked examples {#esempi}
 
-::: esempio The hill
+::: esempio Gradient of an elevation
 The height in metres is $q(x,y)=1000-0.01x^2-0.02y^2$, with $x$ towards the east and $y$ towards the north. You are at $(60,40)$. Where does the water run down, and how steep is it?
 
 **The derivatives.** $q_x=-0.02x=-1.2$, $q_y=-0.04y=-1.6$.
@@ -113,7 +113,7 @@ The height in metres is $q(x,y)=1000-0.01x^2-0.02y^2$, with $x$ towards the east
 **The slope.** $|\nabla q|=2$: two metres of drop for every metre on the map, an angle of $63°$. Walking north-east the slope is $-\tfrac{1.2+1.6}{\sqrt2}=-1.98$, almost the same.
 :::
 
-::: esempio What counts more
+::: esempio Marginal productivities
 The output of a workshop is $P=10\,L^{0.6}K^{0.4}$, with $L$ hours of labour and $K$ hours of machine. Today $L=100$ and $K=50$. Is it better to add an hour of labour or one of machine?
 
 **The value.** $P=10\cdot15.85\cdot4.78=758$.
@@ -154,21 +154,21 @@ Two nearby starting points end on different peaks, and only one is the highest. 
 
 ## Common mistakes {#errori}
 
-::: errore Drawing the gradient on the surface
+::: errore Gradient drawn on the surface
 $\nabla f$ has two components and lies on the map, in the plane $(x,y)$. The arrow climbing along the slope, in space, has three components: $(f_x,f_y,|\nabla f|^2)$.
 :::
 
-::: errore Using a direction without normalising it
+::: errore Direction not normalised
 For the slope along $(3,4)$ we divide by $5$. With the whole vector we get a number five times larger: it is the change for a step of length $5$.
 :::
 
-::: errore Believing that zero gradient means summit
+::: errore Zero gradient mistaken for a maximum
 The gradient is zero also at the bottom of a valley and in the middle of a saddle. To distinguish we look at the curvature, and we shall do so in the station on optimisation.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Differentiating with one variable fixed [base]
+::: esercizio Computation of partial derivatives [base]
 Calculate $f_x$ and $f_y$ for $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 >>> soluzione
 **The first.** $f_x=3x^2y^2-2$, $f_y=2x^3y$.
@@ -178,7 +178,7 @@ Calculate $f_x$ and $f_y$ for $f=x^3y^2-2x$, $g=e^{xy}$, $h=\ln(x^2+y^2)$.
 **The third.** $h_x=\tfrac{2x}{x^2+y^2}$, $h_y=\tfrac{2y}{x^2+y^2}$. The gradient points away from the origin.
 :::
 
-::: esercizio An oblique slope [base]
+::: esercizio Directional derivative [base]
 For $f=x^2y$ at the point $(2,1)$ find the slope in the direction $(3,4)$ and the greatest slope.
 >>> soluzione
 **The gradient.** $(2xy,x^2)=(4,4)$.
@@ -188,7 +188,7 @@ For $f=x^2y$ at the point $(2,1)$ find the slope in the direction $(3,4)$ and th
 **The greatest.** $|\nabla f|=4\sqrt2=5.66$, at $45°$. The direction $(3,4)$ is $8°$ away from it.
 :::
 
-::: esercizio Reading a map [medio]
+::: esercizio Slope from a contour map [medio]
 On a map the level curves every $20$ metres are $50$ metres apart at one point and $200$ at another. What is $|\nabla q|$ at the two points? A path crosses the curves at the first point at $30°$: with what slope does it climb?
 >>> soluzione
 **The gradients.** $\tfrac{20}{50}=0.4$ and $\tfrac{20}{200}=0.1$.
@@ -198,7 +198,7 @@ On a map the level curves every $20$ metres are $50$ metres apart at one point a
 **The use.** It is the reason for hairpin bends: by cutting obliquely we choose the slope.
 :::
 
-::: esercizio The two trials in the fog [medio]
+::: esercizio Gradient from two directional derivatives [medio]
 At a point the slope is $0.2$ in the direction $(1,0)$ and $0.5$ in the direction $\left(\tfrac{\sqrt2}2,\tfrac{\sqrt2}2\right)$. Find the gradient.
 >>> soluzione
 **The first trial.** $f_x=0.2$.
@@ -208,7 +208,7 @@ At a point the slope is $0.2$ in the direction $(1,0)$ and $0.5$ in the directio
 **The best climb.** $|\nabla f|=0.545$, at $68°$ from the east. Any two directions are enough, provided they are different and not opposite.
 :::
 
-::: esercizio When partial derivatives deceive [avanzato]
+::: esercizio Partial derivatives without continuity [avanzato]
 Let $f(x,y)=\tfrac{xy}{x^2+y^2}$ with $f(0,0)=0$. Calculate $f_x(0,0)$ and $f_y(0,0)$, then look at $f$ along the line $y=x$. What do we conclude?
 >>> soluzione
 **The partials.** On the axes $f=0$, hence both are zero.
@@ -220,21 +220,21 @@ Let $f(x,y)=\tfrac{xy}{x^2+y^2}$ with $f(0,0)=0$. Calculate $f_x(0,0)$ and $f_y(
 
 ## Did you get it? {#domande}
 
-::: domanda Close curves
+::: domanda Density of contour lines
 On a level map the curves are close together at $A$ and sparse at $B$, with the same interval between heights. Then:
 ( ) The height at $A$ is greater. | The density of the curves speaks of slope, and is silent about height.
 (x) The gradient at $A$ is longer. | The same change of height is made over a shorter distance.
 ( ) At $A$ there is a summit. | Near a smooth summit the curves spread out.
 :::
 
-::: domanda Walking level
+::: domanda Direction of contour lines
 $\nabla f=(0,5)$ at a point. To stay at the same height we set off:
 ( ) Towards the north. | That is the direction of the gradient: the steepest climb.
 ( ) Towards the south. | That is the steepest descent.
 (x) Towards the east or towards the west. | The two directions perpendicular to the gradient.
 :::
 
-::: domanda One variable at a time
+::: domanda Meaning of a zero partial derivative
 $f_x(2,3)=0$. What does it mean?
 (x) Moving from $(2,3)$ parallel to the $x$ axis, for the moment $f$ stays still. | The partial looks in one direction only.
 ( ) $f$ is constant near $(2,3)$. | It could vary a lot moving in $y$.

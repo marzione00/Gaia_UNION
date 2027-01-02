@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Questions that quarrel
+::: problema Commutativity of the syndrome measurements
 Shor's nine qubits use two very different families of questions, six small and two large. You would like a shorter and tidier code. The questions, however, must be chosen with care. For example $Z_1$ and $X_1$ [disturb each other](unit:osservabili-e-autovalori-3), and the answer to the second erases that of the first. How does one build a group of questions that can all be asked together?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the seven qubits lie on a triangle, and each card is a coloured area with four qubits. In each area there are two lights: the first looks for flips, the second for signs.
 
-::: previsione Two flips
+::: previsione Wrong correction of two bit flips
 Qubits $3$ and $5$ are hit with an $X$. Which qubit do the three answers point to?
 ( ) $3$.
 ( ) $5$.
@@ -89,7 +89,7 @@ A **transversal** gate acts separately on each place. If one of its parts fails,
 
 Steane's code has $H$, $S$ and CNOT transversal. The $T$ is missing, and [without $T$](unit:universalita-e-compilazione-4) the computation is not universal. No code escapes: a theorem of $2009$, by Bryan Eastin and Emanuel Knill, says that the transversal gates of a code never suffice for all the others. The $T$ is obtained by consuming states prepared separately, and that is why it costs so much.
 
-::: approfondimento The triangle grows
+::: approfondimento Family of colour codes
 The triangle of seven qubits is the smallest of a family, the **colour codes**: with $19$ qubits the distance is five, with $37$ it is seven. In $2021$ a group at Honeywell, today Quantinuum, repeated the correction several times in a row on the code of seven, while the computation was in progress. In October $2026$ the same group published the test on the three triangles, with barium ions: the error per round of questions falls from $5.5\cdot10^{-4}$ to $3.8\cdot10^{-5}$ and then to about $5\cdot10^{-6}$. Each enlargement divides it by twelve on average, provided one accepts a round much slower than that of superconducting circuits.
 :::
 
@@ -103,7 +103,7 @@ The triangle of seven qubits is the smallest of a family, the **colour codes**: 
 
 ## Worked examples {#esempi}
 
-::: esempio A complete reading
+::: esempio Interpretation of two syndromes
 The questions on flips answer $101$, those on signs $011$. What happened, according to the code?
 
 **The flips.** $101=5$: an $X$ on qubit $5$.
@@ -113,7 +113,7 @@ The questions on flips answer $101$, those on signs $011$. What happened, accord
 **The reading.** Two errors on different qubits, one per type, are both repaired. If the two readings coincide, the culprit is a $Y$.
 :::
 
-::: esempio How the states are made
+::: esempio Logical basis states
 Write $\ket{0_L}$ and $\ket{1_L}$ of Steane's code.
 
 **The zero.** The questions of $X$ mix together the configurations obtained from $0000000$ by flipping the qubits of the cards. They are eight: the null one, the three cards, their sums.
@@ -123,7 +123,7 @@ Write $\ket{0_L}$ and $\ket{1_L}$ of Steane's code.
 **The one.** All the digits are flipped: $1111111$ and seven configurations with three ones. To tell $0$ from $1$ all the qubits are read and one looks at whether the ones are even or odd, even after correcting one error.
 :::
 
-::: esempio When it pays
+::: esempio Residual error and advantage
 Each qubit is flipped with probability $p$. What is the final error for small $p$? Up to what $p$ does it pay?
 
 **The pairs.** $\tfrac{7\cdot6}2=21$, and all deceive: $21p^2$.
@@ -177,21 +177,21 @@ The ones in $\ket{0_L}$ are $0$ or $4$, those in $\ket{1_L}$ $3$ or $7$. An $S$ 
 
 ## Common mistakes {#errori}
 
-::: errore Choosing arbitrary questions
+::: errore Incompatible syndrome measurements
 If two questions, one with $X$ and one with $Z$, have an odd number of qubits in common, the second answer reshuffles the first. The state is no longer protected by either.
 :::
 
-::: errore Removing the protection to make a gate
+::: errore Decoding in order to run a gate
 Decoding, computing and encoding again leaves the data uncovered precisely while it is being touched. An error at that moment goes unnoticed. The gates are made on the data with its clothes on.
 :::
 
-::: errore Using the same service qubit for everything
+::: errore Unprotected reuse of an ancilla qubit
 A four-qubit question is collected with four CNOTs onto a service qubit. If this fails halfway, the error can travel back to several qubits of the block. Real circuits use precautions, a second guard qubit or a carefully chosen order, so that one fault stays one fault.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three readings [base]
+::: esercizio Syndromes of three bit flips [base]
 What flip syndrome do $X_6$, $X_4$ and $X_7$ give? Which qubit does $001$ point to?
 >>> soluzione
 **The syndromes.** The numbers in base two: $110$, $100$, $111$.
@@ -199,7 +199,7 @@ What flip syndrome do $X_6$, $X_4$ and $X_7$ give? Which qubit does $001$ point 
 **The qubit.** $001=1$: qubit $1$, which is only on the third card.
 :::
 
-::: esercizio Even or odd [base]
+::: esercizio Commutativity of Pauli products [base]
 Do $Z_1Z_2Z_3$ and $X_3X_4X_5$ commute? And $Z_1Z_2Z_3Z_4$ with $X_3X_4X_5X_6$?
 >>> soluzione
 **The first pair.** Only $3$ in common: no, they anticommute.
@@ -207,7 +207,7 @@ Do $Z_1Z_2Z_3$ and $X_3X_4X_5$ commute? And $Z_1Z_2Z_3Z_4$ with $X_3X_4X_5X_6$?
 **The second.** $3$ and $4$ in common: yes.
 :::
 
-::: esercizio The invisible side [medio]
+::: esercizio Logical operator of weight three [medio]
 Show that $X_1X_2X_3$ lights no light and swaps $\ket{0_L}$ with $\ket{1_L}$.
 >>> soluzione
 **The lights.** On the first card there is none of the three, on the second there are $2$ and $3$, on the third $1$ and $3$: always an even number.
@@ -215,7 +215,7 @@ Show that $X_1X_2X_3$ lights no light and swaps $\ket{0_L}$ with $\ket{1_L}$.
 **The effect.** $\{1,2,3\}$ is the complement of the card $4,5,6,7$. Flipping all the qubits and then those of the card is the same as flipping $1,2,3$. The card has no effect, so what remains is $X^{\otimes7}$, the flip of the data.
 :::
 
-::: esercizio Counting the protected qubits [medio]
+::: esercizio Number of logical qubits [medio]
 A code with eight qubits has these questions: $X$ on all eight, and four independent and compatible products of four $Z$. How many qubits does it protect? How many syndromes does it have?
 >>> soluzione
 **The qubits.** $8-5=3$.
@@ -225,7 +225,7 @@ A code with eight qubits has these questions: $X$ on all eight, and four indepen
 **The reading.** With a single question of $X$ the signs are discovered, and nobody can say where: for signs the distance is two. In return the code allows a gate with $T$ on all the qubits, and is used for preparing magic states.
 :::
 
-::: esercizio A CNOT between two blocks [avanzato]
+::: esercizio Transversal CNOT between two blocks [avanzato]
 Two Steane blocks contain two data. Make seven CNOTs, from qubit $k$ of the first to qubit $k$ of the second. Prove that a CNOT takes place on the data.
 >>> soluzione
 **The configurations.** If the first block is in configuration $u$ and the second in $v$, the seven CNOTs give $u$ and $u\oplus v$.
@@ -237,21 +237,21 @@ Two Steane blocks contain two data. Make seven CNOTs, from qubit $k$ of the firs
 
 ## Did you get it? {#domande}
 
-::: domanda Why they get along
+::: domanda Self-duality of the Hamming code
 Why can the same three cards be used for the $X$s and for the $Z$s?
 (x) Because two cards always have an even number of qubits in common. | Four with itself, two with each of the others: the minus signs cancel.
 ( ) Because $X$ and $Z$ always commute. | On the same qubit they anticommute.
 ( ) Because the questions of $X$ are asked after those of $Z$. | The order would not help incompatible questions.
 :::
 
-::: domanda The distance
+::: domanda Distance and number of correctable errors
 A code has distance $7$. How many arbitrary errors does it repair?
 ( ) Seven. | Seven well-placed errors can change the data without being seen.
 (x) Three. | Four errors look more like three errors on the other side.
 ( ) Six. | Up to six are discovered; to repair them they must also be recognized.
 :::
 
-::: domanda The missing gate
+::: domanda Non-transversal $T$ gate
 In Steane's code $H$, $S$ and CNOT are made qubit by qubit. Why not look for a code in which the $T$ can be made that way as well?
 ( ) Because fewer than seven qubits would be needed. | The ban holds for every code, with any number of qubits.
 (x) Because a theorem forbids having them all: whoever gains the $T$ loses another. | It is the result of Eastin and Knill.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A meadow between the path and the river
+::: problema Area of a region between two curves
 A meadow is enclosed between a straight path and a bend of the river. The sowing is denser towards the east. How many seeds are needed? The north-south slices all have different lengths, and the limits of the inner integral change from one to the next. What if we sliced in the east-west direction?
 :::
 
@@ -31,7 +31,7 @@ The image of the arrow has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Turning the arrow
+::: previsione Reversal of the order of integration
 The region lies between $y=x^2$ and $y=x$, with $x$ from $0$ to $1$. Slicing horizontally, at height $y$ the slice goes:
 ( ) from $x=y^2$ to $x=y$
 (x) from $x=y$ to $x=\sqrt y$
@@ -87,7 +87,7 @@ To reverse the order we proceed as follows.
 | in the direction in which the region is written in a single piece | the other direction needs two or three |
 | along the variable that is missing or simple in the integrand | the other gives antiderivatives that cannot be found |
 
-::: approfondimento An exile's theorem
+::: approfondimento Guido Fubini and his theorem
 For continuous functions the exchange of the order had been known since the eighteenth century. Guido Fubini, a Venetian, professor in Turin, proved it in 1907 for an enormously wider class of functions, using the integral that Lebesgue had just invented. The essential hypothesis concerns size: the volume of $|f|$ must be finite. Two years later Leonida Tonelli added that for positive functions the exchange is always allowed, and that if one order gives a finite number so does the other. Together the two results are the pass that mathematicians use every day, often without naming it. In 1938 the racial laws took Fubini's chair away from him. He emigrated to the United States, to the Institute for Advanced Study in Princeton, and died in New York in 1943.
 :::
 
@@ -105,7 +105,7 @@ because outside $[g(x),h(x)]$ the integrand is zero. $\square$
 
 ## Worked examples {#esempi}
 
-::: esempio Between parabola and line
+::: esempio Integral between parabola and line
 Calculate $\iint_Dxy\,dA$ with $D$ between $y=x^2$ and $y=x$.
 
 **First in $y$.** $\int_{x^2}^xxy\,dy=\tfrac x2(x^2-x^4)=\tfrac{x^3-x^5}2$.
@@ -115,7 +115,7 @@ Calculate $\iint_Dxy\,dA$ with $D$ between $y=x^2$ and $y=x$.
 **The other order.** $\int_y^{\sqrt y}xy\,dx=\tfrac y2(y-y^2)$, and $\int_0^1\tfrac{y^2-y^3}2\,dy=\tfrac12\left(\tfrac13-\tfrac14\right)=\tfrac1{24}$.
 :::
 
-::: esempio The impossible integral
+::: esempio Integral solvable by exchanging the order
 Calculate $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
 
 **The inequalities.** $y\le x\le1$, $0\le y\le1$: the triangle under the line $y=x$, closed by $x=1$.
@@ -125,7 +125,7 @@ Calculate $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
 **The calculation.** $\big[\tfrac12e^{x^2}\big]_0^1=\tfrac{e-1}2=0.859$. The factor $x$, the length of the slice, is exactly what the substitution was missing.
 :::
 
-::: esempio Two pieces or one
+::: esempio Choice of the order on a triangle
 $D$ is the triangle with vertices $(0,0)$, $(2,0)$, $(1,1)$. Calculate $\iint_Dx\,dA$.
 
 **Vertically.** The upper border is $y=x$ up to $1$, then $y=2-x$: two integrals, $\int_0^1x^2\,dx+\int_1^2x(2-x)\,dx=\tfrac13+\tfrac23=1$.
@@ -135,7 +135,7 @@ $D$ is the triangle with vertices $(0,0)$, $(2,0)$, $(1,1)$. Calculate $\iint_Dx
 **The check.** The area is $1$, so the average of $x$ is $1$: symmetry already said so.
 :::
 
-::: esempio A pyramid cut off by the axes
+::: esempio Volume of a tetrahedron
 Find the volume under the plane $\tfrac x2+\tfrac y3+\tfrac z4=1$ where $x$, $y$ and $z$ are all positive.
 
 **The roof and the base.** $z=4-2x-\tfrac43y$. The roof touches the ground on the line $\tfrac x2+\tfrac y3=1$, which closes the base: $0\le y\le3-\tfrac32x$, $0\le x\le2$.
@@ -175,21 +175,21 @@ The two orders give the same number, as the theorem promises. The computer adds 
 
 ## Common mistakes {#errori}
 
-::: errore A variable in the outer limits
+::: errore Variable in the outer limits
 $\int_0^x\int_0^1f\,dy\,dx$ is meaningless: the result would contain $x$, which has already been summed over. The outer limits are numbers.
 :::
 
-::: errore Exchanging the limits as on a rectangle
+::: errore Mechanical exchange of the limits
 Going from $\int_0^1\int_{x^2}^x$ to $\int_{x^2}^x\int_0^1$ is a mistake of form and of substance. We go back to the drawing and describe the region from scratch.
 :::
 
-::: errore Curves written in the wrong order
+::: errore Wrong order of the boundary curves
 Between $0$ and $1$ we have $x^2\le x$: the line lies above. Exchanging them the integral changes sign. A negative area is the handiest signal.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A triangle [base]
+::: esercizio Integral over a triangle [base]
 Calculate $\iint_Dx\,dA$ over the triangle with vertices $(0,0)$, $(2,0)$, $(2,4)$.
 >>> soluzione
 **The region.** $0\le x\le2$, $0\le y\le2x$.
@@ -199,7 +199,7 @@ Calculate $\iint_Dx\,dA$ over the triangle with vertices $(0,0)$, $(2,0)$, $(2,4
 **The check.** The area is $4$ and the average of $x$ is $\tfrac43$: two thirds of the base, shifted towards the tall side.
 :::
 
-::: esercizio Turning the limits round [base]
+::: esercizio Rewriting the limits [base]
 Write in the other order $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
 >>> soluzione
 **The inequalities.** $\sqrt y\le x\le2$ with $0\le y\le4$, that is $y\le x^2$.
@@ -207,7 +207,7 @@ Write in the other order $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
 **The other description.** $0\le x\le2$, $0\le y\le x^2$: $\int_0^2\int_0^{x^2}f\,dy\,dx$.
 :::
 
-::: esercizio A hostile denominator [medio]
+::: esercizio Integral with denominator $1+x^3$ [medio]
 Use the previous exercise to calculate $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}{1+x^3}$.
 >>> soluzione
 **The new order.** $\int_0^2\int_0^{x^2}\tfrac{dy\,dx}{1+x^3}=\int_0^2\tfrac{x^2}{1+x^3}\,dx$.
@@ -215,7 +215,7 @@ Use the previous exercise to calculate $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}{1
 **The substitution.** $u=1+x^3$: $\tfrac13\ln u\Big|_1^9=\tfrac{\ln9}3=0.732$.
 :::
 
-::: esercizio The average distance between two numbers [medio]
+::: esercizio Mean distance between two random numbers [medio]
 Two numbers between $0$ and $1$ are chosen at random. How far apart are they on average? Calculate $\iint_{[0,1]^2}|x-y|\,dA$.
 >>> soluzione
 **The symmetry.** The triangles above and below the diagonal contribute equally: $2\int_0^1\int_0^x(x-y)\,dy\,dx$.
@@ -225,7 +225,7 @@ Two numbers between $0$ and $1$ are chosen at random. How far apart are they on 
 **The remark.** The absolute value is removed by dividing the region where the expression changes sign.
 :::
 
-::: esercizio An ordinary integral hiding a double one [avanzato]
+::: esercizio Frullani integral [avanzato]
 Calculate $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Hint: the integrand is $\int_1^3e^{-xy}\,dy$.
 >>> soluzione
 **The double one.** $\int_0^\infty\int_1^3e^{-xy}\,dy\,dx$, with a positive integrand: by Tonelli the order can be exchanged.
@@ -237,21 +237,21 @@ Calculate $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Hint: the inte
 
 ## Did you get it? {#domande}
 
-::: domanda The missing piece
+::: domanda Inner limit after the exchange
 $\int_0^2\int_0^{4-2x}f\,dy\,dx$ is rewritten as $\int_0^4\int_0^{?}f\,dx\,dy$. In place of the question mark goes:
 ( ) $4-2y$ | It is the previous expression with the letter changed, and describes another line.
 (x) $2-\tfrac y2$ | We solve $y=4-2x$ for $x$.
 ( ) $2$ | That would cover the whole rectangle, twice the triangle.
 :::
 
-::: domanda What may contain a variable
+::: domanda Variables allowed in the limits
 In $\iint_Df\,dA$ written as $\int\!\int f\,dx\,dy$, the limits of the inner integral may contain:
 ( ) $x$ | It is the variable being summed over: it cannot appear in its own limits.
 (x) $y$ | The horizontal slice changes length as it goes up.
 ( ) Only numbers. | That happens when the region is a rectangle.
 :::
 
-::: domanda What one measures
+::: domanda Area as a double integral
 $\iint_D1\,dA$ with $D$ the disc of radius $3$ is:
 ( ) $1$ | That would be the average of the function.
 ( ) $6\pi$ | It is the length of the border.

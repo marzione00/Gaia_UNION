@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il foglio di brutta
+::: problema Residui di calcolo e interferenza
 Un circuito calcola il prodotto di due bit, lo appoggia su un qubit di servizio, lo usa e prosegue. Il risultato è giusto su tutte le configurazioni: l'hai provato su ognuna. Dentro un algoritmo quantistico, però, lo stesso circuito dà risposte a caso metà delle volte. Il qubit di servizio, che nessuno guarda più, è ancora lì con il suo valore. Può essere colpa sua?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio due qubit di ingresso, il $3$ e il $2$, partono in $\ket+$. Il qubit $1$ è lo scarto, e riceve un valore calcolato dagli ingressi. Quel valore passa come segno, con il [rinculo](unit:porte-a-piu-qubit-2), attraverso il qubit $0$. Alla fine i due ingressi si leggono dopo una $H$ ciascuno.
 
-::: previsione Lo scarto pulito
+::: previsione Interferenza dopo la pulizia del residuo
 Il valore calcolato è «i due bit sono diversi», cioè $x\oplus y$. Se lo scarto viene disfatto, che cosa si legge sugli ingressi?
 ( ) Le quattro coppie con la stessa probabilità.
 ( ) $00$ e $11$, metà e metà.
@@ -81,7 +81,7 @@ La copia è lecita, perché si copia un valore, $0$ oppure $1$, che è scritto i
 
 Il prezzo è il doppio delle porte, più le copie. In cambio ogni funzione calcolabile in $T$ passi diventa una porta quantistica con circa $2T$ passi, e l'algoritmo che la usa può dimenticarsi dei qubit di servizio.
 
-::: approfondimento Cancellare scalda
+::: approfondimento Principio di Landauer
 L'idea è nata prima dei calcolatori quantistici. Nel $1961$ Rolf Landauer mostrò che cancellare un bit costa un'energia minima, $k_BT\ln2$: circa $3\cdot10^{-21}$ joule a temperatura ambiente. Nel $1973$ Charles Bennett dimostrò che ogni calcolo si può fare senza cancellare nulla, con lo schema calcola, copia, disfa. Il limite di Landauer è molto più basso di ciò che consuma un transistor di oggi, e la reversibilità restò una curiosità finché i calcolatori quantistici la resero obbligatoria.
 :::
 
@@ -97,7 +97,7 @@ Se lo scarto è pulito, $\ket{g_0}=\ket{g_1}$ e $P(0)=1$: $H$ ha riportato $\ket
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il prodotto di tre bit
+::: esempio Prodotto reversibile di tre bit
 Aggiungi $abc$ a un qubit $y$, usando Toffoli e un qubit di servizio $s$ a $\ket0$.
 
 **Calcola.** Toffoli da $a,b$ a $s$: $s=ab$.
@@ -109,7 +109,7 @@ Aggiungi $abc$ a un qubit $y$, usando Toffoli e un qubit di servizio $s$ a $\ket
 **La lettura.** Tre Toffoli invece di due. Con $n$ fattori servono $2n-3$ Toffoli e $n-2$ qubit di servizio, tutti restituiti puliti.
 :::
 
-::: esempio Sommare due bit
+::: esempio Semisommatore reversibile
 Calcola somma e riporto di $a$ e $b$, in modo reversibile, con un qubit $r$ a $\ket0$ per il riporto.
 
 **Il riporto.** Vale $1$ solo se entrambi sono $1$: Toffoli da $a,b$ a $r$.
@@ -121,7 +121,7 @@ Calcola somma e riporto di $a$ e $b$, in modo reversibile, con un qubit $r$ a $\
 **La lettura.** Gli ingressi si ritrovano: $b$ è la somma più $a$. Una somma che sovrascrive uno degli addendi è reversibile, purché l'altro resti.
 :::
 
-::: esempio Quanto rovina lo scarto
+::: esempio Perdita di contrasto dovuta al residuo
 Nel laboratorio, con la funzione «entrambi 1» e lo scarto dimenticato, la coppia $00$ esce nel $62{,}5\%$ dei casi. Ritrova il numero.
 
 **I due gruppi.** Lo scarto divide gli ingressi: a $0$ stanno $00,01,10$, con segno più; a $1$ sta $11$, con segno meno. I due gruppi non interferiscono.
@@ -167,21 +167,21 @@ Quattro Toffoli e cinque CNOT. Le ultime tre porte servono soltanto a pulire: to
 
 ## Gli errori tipici {#errori}
 
-::: errore Provare il circuito sulle sole configurazioni
+::: errore Collaudo limitato agli stati di base
 Uno scarto sporco passa inosservato in ogni prova con ingressi $0$ e $1$. Una prova completa controlla anche che tutti i qubit di servizio siano tornati a $0$, per ogni ingresso.
 :::
 
-::: errore Rimettere a zero lo scarto misurandolo
+::: errore Azzeramento del residuo con una misura
 La misura lascia lo scarto in uno stato noto, e nello stesso istante sceglie un gruppo di ingressi e cancella l'altro. Il danno è lo stesso di uno scarto dimenticato. L'unico modo di far dimenticare allo scarto ciò che sa è disfare il calcolo.
 :::
 
-::: errore Disfare prima di aver copiato
+::: errore Inversione eseguita prima della copia
 $V^\dagger$ riporta a zero anche il risultato. Se manca la copia in mezzo, il circuito completo non fa nulla, con grande impiego di porte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Altre porte con la Toffoli [base]
+::: esercizio Porte logiche dalla porta di Toffoli [base]
 Hai Toffoli, $X$ e qubit a $\ket0$ o a $\ket1$. Come si ottengono NAND, OR e un CNOT?
 >>> soluzione
 **NAND.** Bersaglio a $1$: $1\oplus ab$.
@@ -191,7 +191,7 @@ Hai Toffoli, $X$ e qubit a $\ket0$ o a $\ket1$. Come si ottengono NAND, OR e un 
 **CNOT.** Un controllo fisso a $1$: resta $y\oplus a$.
 :::
 
-::: esercizio Quante Toffoli? [base]
+::: esercizio Risorse per un prodotto di $n$ bit [base]
 Quante Toffoli e quanti qubit di servizio servono per aggiungere a un qubit il prodotto di $6$ bit, restituendo tutto pulito? E senza pulire?
 >>> soluzione
 **Pulito.** $2\cdot6-3=9$ Toffoli e $4$ qubit di servizio.
@@ -199,7 +199,7 @@ Quante Toffoli e quanti qubit di servizio servono per aggiungere a un qubit il p
 **Senza pulire.** Quattro prodotti parziali e quello finale: $5$. La pulizia rifà i quattro parziali.
 :::
 
-::: esercizio Uno scarto quasi innocuo [medio]
+::: esercizio Residuo con sovrapposizione parziale [medio]
 Un calcolo lascia lo scarto in $\ket0$ se l'ingresso è $0$, e in $\cos20°\ket0+\sin20°\ket1$ se è $1$. L'ingresso parte in $\ket+$ e alla fine passa per una $H$. Con quale probabilità si legge $0$?
 >>> soluzione
 **Il ricoprimento.** $\braket{g_0}{g_1}=\cos20°\approx0{,}940$.
@@ -207,7 +207,7 @@ Un calcolo lascia lo scarto in $\ket0$ se l'ingresso è $0$, e in $\cos20°\ket0
 **La probabilità.** $\tfrac12(1+0{,}940)=97{,}0\%$. Lo scarto sa poco dell'ingresso, e il danno è piccolo.
 :::
 
-::: esercizio Due di tre [medio]
+::: esercizio Funzione maggioranza di tre bit [medio]
 Aggiungi a $y$ il valore che almeno due dei tre bit $a$, $b$, $c$ condividono, cioè la maggioranza. Usa la formula $ab\oplus bc\oplus ca$, e poi trova un modo con una sola Toffoli.
 >>> soluzione
 **Con la formula.** Tre Toffoli sullo stesso bersaglio $y$, una per prodotto. Nessun qubit di servizio, nulla da pulire.
@@ -217,7 +217,7 @@ Aggiungi a $y$ il valore che almeno due dei tre bit $a$, $b$, $c$ condividono, c
 **Il circuito.** CNOT da $a$ a $b$ e da $a$ a $c$; Toffoli da $b,c$ a $y$; CNOT da $a$ a $y$; poi i primi due CNOT di nuovo, per pulire. Una Toffoli e cinque CNOT.
 :::
 
-::: esercizio Riscrivere al posto dell'ingresso [avanzato]
+::: esercizio Calcolo sul posto di una funzione biunivoca [avanzato]
 Se $f$ è biunivoca si vorrebbe un circuito che porti $\ket x$ in $\ket{f(x)}$, senza tenere $x$. Hai i circuiti $U_f$ e $U_{f^{-1}}$, per $f$ e per la sua inversa, e un registro di servizio a $\ket0$. Come fai?
 >>> soluzione
 **Il primo passo.** $U_f$: $\ket x\ket0\to\ket x\ket{f(x)}$.
@@ -231,21 +231,21 @@ Se $f$ è biunivoca si vorrebbe un circuito che porti $\ket x$ in $\ket{f(x)}$, 
 
 ## Hai capito? {#domande}
 
-::: domanda Perché proprio la somma
+::: domanda Reversibilità della somma modulo due
 Perché $U_f$ aggiunge $f(x)$ a $y$, invece di sostituire $y$ con $f(x)$?
 (x) Perché sostituire cancella $y$, e una porta si deve poter disfare. | La somma si disfa ripetendola.
 ( ) Perché $f(x)$ potrebbe essere sbagliato. | Il valore è esatto in entrambi i casi.
 ( ) Perché la somma è più veloce. | La velocità è indifferente, perché la sostituzione è vietata.
 :::
 
-::: domanda Uno scarto che vale sempre uno
+::: domanda Residuo indipendente dall'ingresso
 Un calcolo lascia un qubit di servizio a $\ket1$, lo stesso per ogni ingresso. Che danno fa all'interferenza?
 (x) Nessuno: basta una $X$ per rimetterlo a zero. | Lo scarto si raccoglie fuori dalla somma, come un fattore comune.
 ( ) La cancella, perché lo scarto è diverso da $\ket0$. | Conta se lo scarto distingue gli ingressi, e questo tace.
 ( ) La dimezza. | Il ricoprimento fra $\ket1$ e $\ket1$ è $1$: nessuna perdita.
 :::
 
-::: domanda L'ordine dei tre tempi
+::: domanda Omissione del calcolo inverso
 Che cosa si perde saltando l'ultimo tempo, $V^\dagger$, in un programma che misura subito tutti i qubit?
 (x) Nulla. | Senza altre porte dopo il calcolo l'interferenza non serve più.
 ( ) L'ingresso $x$. | L'ingresso resta nel suo registro.

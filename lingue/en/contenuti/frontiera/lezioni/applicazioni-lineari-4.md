@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Shifting without leaving matrices
+::: problema Translations in matrix form
 A video game moves thousands of objects sixty times per second. Each object rotates, is enlarged, is shifted. Rotations and enlargements are products by a matrix, and they merge into a single matrix. Shifting escapes, because it moves the origin. Is there a way to treat translations as matrices too?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Rotating and shifting
+::: previsione Order of rotation and translation
 An object is at the origin. First program: rotate it by $90°$ anticlockwise and then shift it by $(3,0)$. Second program: shift it by $(3,0)$ and then rotate it by $90°$ about the origin. Where does it end up?
 ( ) At $(3,0)$ in both cases.
 (x) At $(3,0)$ with the first, at $(0,3)$ with the second.
@@ -79,7 +79,7 @@ In the table $T_{\vect{c}}$ is the translation by $\vect{c}$, $R$ a rotation, $S
 
 **Filters.** Linear maps are at work outside geometry too. A row of $n$ samples of a signal, or a row of pixels, is a vector of $\mathbb{R}^n$. Replacing every value with the average of its neighbours is linear, and so is the difference between a value and the next. The first filter blurs, the second brings out the edges, and applying two in a row means multiplying their matrices.
 
-::: approfondimento Perspective in one row
+::: approfondimento Perspective transformations
 When the last row of the matrix differs from $(0,0,1)$, the third coordinate of the result can be a number $w$ different from $1$. We then agree that $(x,y,w)$ represents the point $\left(\tfrac xw,\tfrac yw\right)$. Dividing by $w$ makes distant objects look smaller, and two parallel rails can meet at a point of the horizon. Graphics cards perform this division for every vertex: the complete transformation remains a product of matrices, and the only curved step comes last.
 :::
 
@@ -93,7 +93,7 @@ When the last row of the matrix differs from $(0,0,1)$, the third coordinate of 
 
 ## Worked examples {#esempi}
 
-::: esempio Rotating about a point
+::: esempio Rotation about a generic point
 Write the anticlockwise rotation by $90°$ about $\vect{c}=(4,1)$ and apply it to $(6,1)$.
 
 **The linear part.** $L=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
@@ -103,7 +103,7 @@ Write the anticlockwise rotation by $90°$ about $\vect{c}=(4,1)$ and apply it t
 **The point.** $L(6,1)+\vect{t}=(-1,6)+(5,-3)=(4,3)$. It was two units to the right of the centre, now it is two units above. And $\vect{c}$ goes to $(-1,4)+(5,-3)=(4,1)$: it stays still.
 :::
 
-::: esempio An arm with two joints
+::: esempio Kinematics of a two-joint arm
 An arm has segments of length $3$ and $2$. The first joint rotates by $\alpha=90°$, the second by $\beta=-90°$ with respect to the first segment. Where is the hand?
 
 **From the right.** In the system of the hand the point is the origin. $T_{(2,0)}$ takes it to $(2,0)$, $R_{\beta}$ to $(0,-2)$, $T_{(3,0)}$ to $(3,-2)$, $R_{\alpha}$ to $(2,3)$.
@@ -113,7 +113,7 @@ An arm has segments of length $3$ and $2$. The first joint rotates by $\alpha=90
 **The advantage.** For an arm with seven joints we multiply seven pairs of matrices, always with the same rule.
 :::
 
-::: esempio Finding the edge of an image
+::: esempio Edge detection
 A row of pixels has values $(2,2,2,9,9)$. The filter returns the difference between each pixel and the previous one, starting from the second.
 
 **The matrix.** $\begin{pmatrix}-1&1&0&0&0\\0&-1&1&0&0\\0&0&-1&1&0\\0&0&0&-1&1\end{pmatrix}$, and the result is $(0,0,7,0)$.
@@ -158,7 +158,7 @@ for beta in (-90, 0, 60, 180):
 180 (0.0, 1.0)
 ```
 
-::: esempio How many operations are saved
+::: esempio Cost of a chain of transformations
 A model has $50\,000$ vertices and undergoes a chain of ten movements in space. Is it better to apply them one at a time or to merge them first?
 
 **One at a time.** A product of a $4\times 4$ matrix and a vector requires $16$ multiplications: in all $50\,000\cdot 10\cdot 16=8\,000\,000$.
@@ -170,21 +170,21 @@ A model has $50\,000$ vertices and undergoes a chain of ten movements in space. 
 
 ## Common mistakes {#errori}
 
-::: errore Writing the chain in the order in which we speak
+::: errore Order of the transformations in a chain
 “Rotate, then shift” is written $TR$, with the rotation on the right, next to the vector. Writing $RT$ shifts the object first and then makes the shift turn as well.
 :::
 
-::: errore Treating points and arrows in the same way
+::: errore Points and directions treated alike
 A velocity or a direction does not change when the system is shifted. For free vectors the third coordinate $0$ is used, and the shift leaves them untouched: $(x,y,0)$ becomes $(L(x,y),0)$.
 :::
 
-::: errore Accumulating rounding at every frame
+::: errore Accumulation of rounding errors
 By multiplying the previous matrix by a small rotation each time, after thousands of frames the object turns out deformed. It is best to keep the total angle and rebuild the matrix, or to correct it from time to time.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An affine matrix [base]
+::: esercizio Homothety in homogeneous coordinates [base]
 Write the $3\times 3$ matrix that doubles lengths about the origin and then shifts by $(-1,5)$. Where does $(3,2)$ go?
 >>> soluzione
 **The matrix.** $\begin{pmatrix}2&0&-1\\0&2&5\\0&0&1\end{pmatrix}$.
@@ -192,7 +192,7 @@ Write the $3\times 3$ matrix that doubles lengths about the origin and then shif
 **The point.** $(6-1,\;4+5)=(5,9)$.
 :::
 
-::: esercizio Undoing a movement [base]
+::: esercizio Inverse of a rigid motion [base]
 An object was rotated by $90°$ anticlockwise and then shifted by $(2,-1)$. Write the inverse movement.
 >>> soluzione
 **The linear part.** $L^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, the rotation by $-90°$.
@@ -202,7 +202,7 @@ An object was rotated by $90°$ anticlockwise and then shifted by $(2,-1)$. Writ
 **The check.** The origin had ended up at $(2,-1)$; now $L^{-1}(2,-1)+(1,2)=(-1,-2)+(1,2)=(0,0)$.
 :::
 
-::: esercizio Enlarging a window [medio]
+::: esercizio Scaling about a point [medio]
 A drawing program triples the size of a window while keeping the vertex $(2,5)$ still. Write the matrix and find where $(4,6)$ goes.
 >>> soluzione
 **The shift.** $\vect{t}=\vect{c}-3\vect{c}=-2\,(2,5)=(-4,-10)$.
@@ -212,7 +212,7 @@ A drawing program triples the size of a window while keeping the vertex $(2,5)$ 
 **The point.** $(12-4,\;18-10)=(8,8)$. The displacement from the still vertex, $(2,1)$, has become $(6,3)$.
 :::
 
-::: esercizio The hidden centre [medio]
+::: esercizio Centre of a composite rotation [medio]
 The movement $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)$ is a rotation about a point. Which one?
 >>> soluzione
 **The condition.** $x=-y+2$ and $y=x+4$.
@@ -222,7 +222,7 @@ The movement $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)
 **The check.** $(-1,3)$ goes to $(-3,-1)+(2,4)=(-1,3)$.
 :::
 
-::: esercizio Two reflections [avanzato]
+::: esercizio Composition of two axial reflections [avanzato]
 We reflect first across the line with angle $\alpha$ and then across the one with angle $\beta$, both through the origin. What movement do we obtain?
 >>> soluzione
 **The matrices.** The reflection with angle $\theta$ is $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$.
@@ -236,21 +236,21 @@ We reflect first across the line with angle $\alpha$ and then across the one wit
 
 ## Did you get it? {#domande}
 
-::: domanda The role of the one
+::: domanda Function of the third coordinate
 Why is a third number equal to $1$ added to the point $(x,y)$?
 ( ) To indicate that the point lies in space. | The point stays in the plane; the third coordinate is a calculating tool.
 (x) Because in this way the last column of the matrix can add fixed quantities. | The product gives $t_1\cdot 1$ and $t_2\cdot 1$, that is the shift.
 ( ) To make the matrix of rotations square. | The rotations of the plane already have a square matrix, $2\times 2$.
 :::
 
-::: domanda A chain to read
+::: domanda Interpretation of a product of three matrices
 What does $T_{(5,0)}\,R\,T_{(-5,0)}$ do, with $R$ a rotation about the origin?
 ( ) Nothing, because the two translations cancel. | They would cancel if they were next to each other; between them there is a rotation, with which in general they do not commute.
 (x) It rotates about the point $(5,0)$. | $(5,0)$ goes to the origin, stays still under $R$ and returns to its place.
 ( ) It rotates about the point $(-5,0)$. | The point $(-5,0)$ goes to $(-10,0)$, is rotated and ends up elsewhere.
 :::
 
-::: domanda Is a translation linear?
+::: domanda Translation and linearity
 Is the translation of the plane by $(3,0)$, without homogeneous coordinates, a linear map?
 (x) No, because it moves the origin. | $T(\vect{0})=(3,0)$, while a linear map keeps the origin still.
 ( ) Yes, because it sends lines to lines. | This is a necessary condition, common to all affine transformations.

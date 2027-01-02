@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto preciso deve essere il taglio
+::: problema Tolleranza di lavorazione
 Un pannello quadrato deve avere area $4$ metri quadrati, con un errore massimo di $0{,}1$. Con quale precisione bisogna tagliare il lato? E se l'area fosse $100$, con la stessa tolleranza?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Lo stesso epsilon in due punti
+::: previsione Dipendenza di $\delta$ dal punto
 Per $f(x)=x^2$ e $\varepsilon=0{,}1$, attorno a $x=2$ la risposta migliore è $\delta\approx0{,}025$. Attorno a $x=10$ sarà:
 ( ) Uguale.
 (x) Circa cinque volte più piccola.
@@ -86,7 +86,7 @@ Una funzione continua su un intervallo chiuso e limitato è uniformemente contin
 
 La funzione $\tfrac1x$ su $(0,1]$ mostra che le ipotesi servono: avvicinandosi allo zero la curva diventa sempre più ripida, e nessun $\delta$ va bene per tutti i punti.
 
-::: approfondimento Piccole modifiche che ingannano una rete
+::: approfondimento Esempi avversari e continuità
 Una rete neurale che riconosce immagini è una funzione continua: cambiando di pochissimo i pixel, le probabilità in uscita cambiano poco. Eppure nel 2013 si scoprì che si possono aggiungere a una fotografia modifiche invisibili all'occhio e far passare un'immagine da una classe all'altra. La continuità è salva, e il problema sta nella costante. Se $K$ è enorme, una variazione minuscola dell'ingresso basta a spostare molto l'uscita. Con migliaia di pixel, ciascuno ritoccato di un soffio nella direzione giusta, gli effetti si sommano. Una parte della ricerca sulla sicurezza dell'intelligenza artificiale cerca di costruire reti con $K$ piccola e di certificarla: la frase «esiste $\delta$» diventa «ecco il $\delta$».
 :::
 
@@ -100,7 +100,7 @@ Una rete neurale che riconosce immagini è una funzione continua: cambiando di p
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il pannello quadrato
+::: esempio Scelta di $\delta$ per $f(x)=x^2$
 Trovare $\delta$ per $f(x)=x^2$ in $c=2$, per un $\varepsilon$ qualsiasi.
 
 **Scomporre.** $|x^2-4|=|x-2|\,|x+2|$.
@@ -110,7 +110,7 @@ Trovare $\delta$ per $f(x)=x^2$ in $c=2$, per un $\varepsilon$ qualsiasi.
 **Scegliere.** Basta $5|x-2|<\varepsilon$, quindi $\delta=\min\left(1,\tfrac\varepsilon5\right)$. Per $\varepsilon=0{,}1$ dà $0{,}02$, un poco meno del migliore possibile, $0{,}0248$: per la definizione va benissimo.
 :::
 
-::: esempio Smascherare un limite
+::: esempio Dimostrazione della non esistenza di un limite
 Dimostrare che $\sin\tfrac1x$ è priva di limite in $0$.
 
 **Prima successione.** $x_n=\tfrac1{2\pi n}\to0$, e $\sin(2\pi n)=0$.
@@ -120,7 +120,7 @@ Dimostrare che $\sin\tfrac1x$ è priva di limite in $0$.
 **Il verdetto.** Due strade, due valori: per il ponte il limite manca.
 :::
 
-::: esempio Un sensore di distanza
+::: esempio Precisione di un sensore di distanza
 Un sensore misura una tensione $v$ e calcola la distanza come $d=\tfrac{60}v$ centimetri. La tensione ha un errore di $0{,}01$ volt. Quanto sbaglia la distanza a $v=2$ e a $v=0{,}3$?
 
 **La differenza.** $\left|\tfrac{60}v-\tfrac{60}w\right|=\dfrac{60\,|v-w|}{vw}$.
@@ -158,21 +158,21 @@ Lungo una riga $\delta$ si riduce di dieci volte a ogni passo; lungo una colonna
 
 ## Gli errori tipici {#errori}
 
-::: errore Scegliere delta prima di epsilon
+::: errore Ordine di scelta invertito
 «Prendo $\delta=0{,}01$ e vedo quanto varia $f$» risponde a un'altra domanda. La tolleranza sull'uscita arriva dall'esterno, e $\delta$ è la risposta.
 :::
 
-::: errore Lasciare delta dipendere da x
+::: errore Tolleranza dipendente dalla variabile
 Una scelta come $\delta=\tfrac\varepsilon{|x+2|}$ usa la quantità che dovrebbe limitare. $\delta$ può dipendere da $\varepsilon$ e da $c$. Il fattore con $x$ si maggiora con un numero, dopo aver chiesto $|x-c|<1$.
 :::
 
-::: errore Provare una sola successione
+::: errore Verifica lungo una sola successione
 Trovare una successione lungo cui $f(x_n)\to L$ dimostra poco: il ponte le vuole tutte. Una sola successione basta per smentire.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una retta [base]
+::: esercizio Limite di una funzione lineare [base]
 Dimostra con la definizione che $\lim_{x\to3}(4x-5)=7$. Quale $\delta$ serve per $\varepsilon=0{,}02$?
 >>> soluzione
 **La distanza.** $|4x-5-7|=4|x-3|$.
@@ -180,7 +180,7 @@ Dimostra con la definizione che $\lim_{x\to3}(4x-5)=7$. Quale $\delta$ serve per
 **La scelta.** $\delta=\tfrac\varepsilon4$; per $0{,}02$ serve $0{,}005$. Per una retta di pendenza $m$ vale $\delta=\tfrac\varepsilon{|m|}$ in ogni punto.
 :::
 
-::: esercizio Due successioni [base]
+::: esercizio Criterio delle due successioni [base]
 Dimostra che $\cos\tfrac1x$ è priva di limite per $x\to0$.
 >>> soluzione
 **Le successioni.** $x_n=\tfrac1{2\pi n}$ dà $\cos(2\pi n)=1$; $y_n=\tfrac1{\pi+2\pi n}$ dà $-1$.
@@ -188,7 +188,7 @@ Dimostra che $\cos\tfrac1x$ è priva di limite per $x\to0$.
 **La conclusione.** Entrambe tendono a $0$ e i valori sono diversi.
 :::
 
-::: esercizio La radice in zero [medio]
+::: esercizio Continuità della radice in zero [medio]
 Dimostra che $\sqrt x$ è continua in $0$. Per $\varepsilon=0{,}1$ quanto vale $\delta$? Perché è così piccolo?
 >>> soluzione
 **La condizione.** $\sqrt x<\varepsilon$ equivale a $x<\varepsilon^2$: $\delta=\varepsilon^2$.
@@ -198,7 +198,7 @@ Dimostra che $\sqrt x$ è continua in $0$. Per $\varepsilon=0{,}1$ quanto vale $
 **La ragione.** In zero la curva parte in verticale: per nessun $K$ vale $\sqrt x\le Kx$ vicino a $0$. È continua senza essere lipschitziana.
 :::
 
-::: esercizio Errori che attraversano un calcolo [medio]
+::: esercizio Costante di Lipschitz di una composizione [medio]
 $f$ ha costante di Lipschitz $3$ e $g$ ha costante $5$. Quale costante ha $f\circ g$? Se l'ingresso di una catena di dieci funzioni con costante $2$ ha errore $10^{-6}$, quanto può sbagliare l'uscita?
 >>> soluzione
 **La composizione.** $|f(g(x))-f(g(y))|\le3|g(x)-g(y)|\le15|x-y|$.
@@ -206,7 +206,7 @@ $f$ ha costante di Lipschitz $3$ e $g$ ha costante $5$. Quale costante ha $f\cir
 **La catena.** $2^{10}=1024$: fino a circa un millesimo. Le costanti si moltiplicano, e una rete profonda può amplificare molto.
 :::
 
-::: esercizio Uniforme sulla retta [avanzato]
+::: esercizio Continuità senza uniformità [avanzato]
 Dimostra che $x^2$ è continua su tutta la retta senza esserlo uniformemente, e che $\sin x$ lo è uniformemente.
 >>> soluzione
 **Il quadrato.** Per qualunque $\delta$ si prendano $x$ e $y=x+\tfrac\delta2$: la differenza dei quadrati è $\delta x+\tfrac{\delta^2}4$, che per $x$ grande supera $1$. Con $\varepsilon=1$ nessun $\delta$ va bene ovunque.
@@ -218,21 +218,21 @@ Dimostra che $x^2$ è continua su tutta la retta senza esserlo uniformemente, e 
 
 ## Hai capito? {#domande}
 
-::: domanda Chi sceglie che cosa
+::: domanda Variabili da cui dipende $\delta$
 Nella definizione di limite, $\delta$ può dipendere da:
 ( ) $\varepsilon$, $c$ e $x$. | $x$ varia dentro la zona larga $\delta$, che deve essere fissata prima.
 ( ) Soltanto $c$. | Una tolleranza più severa di solito chiede una zona più stretta.
 (x) $\varepsilon$ e $c$. | È la risposta a una richiesta fatta in un punto.
 :::
 
-::: domanda Un delta più piccolo
+::: domanda Validità di un $\delta$ minore
 Per un certo $\varepsilon$ funziona $\delta=0{,}1$. Funziona anche $\delta=0{,}05$?
 (x) Sì. | Restringendo la zona restano punti che già rispettavano la tolleranza.
 ( ) No, $\delta$ è unico. | Ne basta uno, e tutti i più piccoli vanno bene.
 ( ) Dipende dalla funzione. | Vale per ogni funzione: una condizione su più punti vale anche su meno.
 :::
 
-::: domanda Continua e ripida
+::: domanda Pendenza elevata e continuità
 Una funzione ha pendenza enorme in un punto. È discontinua?
 ( ) Sì, per $\varepsilon$ piccoli. | Per ogni $\varepsilon$ una zona c'è, anche se stretta.
 (x) No: serve un $\delta$ molto piccolo, e comunque positivo. | La continuità chiede che esista, la ripidezza dice quanto è piccolo.

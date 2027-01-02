@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three boxes
+::: problema Sources with the same statistics
 Three boxes emit qubits. The first tosses a coin and sends $\ket0$ or $\ket1$. The second tosses a coin and sends $\ket+$ or $\ket-$. The third always sends $\ket+$. Ask each qubit “zero or one?”: all three answer half and half. Are the boxes the same?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory a recipe has two states, each with its angle from the vertical, and the frequency with which the first arrives. The green point is the mixture.
 
-::: previsione Half zero, half plus
+::: previsione Mixture of two non-orthogonal states
 The first state is $\ket0$, the second $\ket+$, and they arrive equally often. How far is the point from the centre, if the radius is $1$?
 ( ) $0$
 ( ) $0.5$
@@ -102,7 +102,7 @@ The [sphere of states](unit:qubit-2) thus becomes a solid ball: on the surface t
 
 **How much is missing.** The eigenvalues of $\rho$ are $\tfrac{1\pm\ell}2$. Their [entropy](unit:entropia-e-informazione-1), in bits, measures the missing news: zero on the surface, a whole bit at the centre. For the recipe “half $\ket0$, half $\ket+$” it is $0.60$ bits, less than the bit used to toss the coin: the two states resemble each other, and part of the secret is already lost.
 
-::: approfondimento All the recipes for the same dish
+::: approfondimento Non-uniqueness of the decomposition
 How many recipes does a mixture have? For a qubit we can see them: every chord through the point gives one with two states, and polygons and solids inscribed in the sphere give others with three, four, a thousand. Erwin Schrödinger noticed it in $1936$, and the general rule says that two recipes give the same $\rho$ exactly when their vectors, multiplied by $\sqrt{p_i}$, are obtained from one another by a unitary matrix. Only one recipe is special, the one made of perpendicular states: they are the eigenvectors of $\rho$, with the eigenvalues as weights. At the centre even that one stops being special, and any basis will do.
 :::
 
@@ -118,7 +118,7 @@ How many recipes does a mixture have? For a qubit we can see them: every chord t
 
 ## Worked examples {#esempi}
 
-::: esempio Zero or plus
+::: esempio Density matrix of a mixture
 A source sends $\ket0$ or $\ket+$ equally often. Write $\rho$, compute the purity and find the measurement with the most predictable answer.
 
 **The matrix.** $\tfrac12\begin{pmatrix}1&0\\0&0\end{pmatrix}+\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix}=\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$.
@@ -128,7 +128,7 @@ A source sends $\ket0$ or $\ket+$ equally often. Write $\rho$, compute the purit
 **The measurement.** Along the direction of the point, $45°$ from the vertical: the more likely answer comes out with probability $\tfrac{1+0.707}2\approx0.854$.
 :::
 
-::: esempio A source with a defect
+::: esempio Source with a $6\%$ defect
 A laboratory would like $\ket+$. In $6\%$ of cases a completely random qubit comes out. What is read along $\ket+,\ket-$? And in the basis $0,1$?
 
 **The point.** $0.94\cdot(1,0,0)+0.06\cdot(0,0,0)=(0.94,0,0)$.
@@ -138,7 +138,7 @@ A laboratory would like $\ket+$. In $6\%$ of cases a completely random qubit com
 **The reading.** The defect is seen only by asking the right question. A test in the basis $0,1$ alone would pass even a source that tosses coins.
 :::
 
-::: esempio Guessing the box
+::: esempio Discrimination between two sources
 You receive a single qubit, from the first box or from the third, with equal probability. How often can you guess right?
 
 **The points.** The first lies at the centre, the third at $(1,0,0)$: they are $1$ apart.
@@ -188,21 +188,21 @@ The first two rows are identical in every column, and would be so for any other 
 
 ## Common mistakes {#errori}
 
-::: errore Calling a superposition a mixture
+::: errore Superposition mistaken for a mixture
 $\ket+$ answers at random to the question “zero or one?”, and so it is sometimes said to be “half zero and half one”. A coin really is; $\ket+$ is a definite state, which gives another question always the same answer.
 :::
 
-::: errore Adding the vectors
+::: errore Mean of the state vectors
 The average of $\ket0$ and $\ket1$, as vectors, would give $\tfrac12\ket0+\tfrac12\ket1$, which normalized is $\ket+$: another state. We mix the tables $\ket\psi\bra\psi$, never the vectors.
 :::
 
-::: errore Looking for the true recipe
+::: errore Search for a privileged decomposition
 Whoever built the box knows the recipe. Whoever receives the qubits can reconstruct $\rho$ with many measurements and stops there: the question “which chord?” stays without an answer, even with infinitely many qubits.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three matrices [base]
+::: esercizio Elementary density matrices [base]
 Write the density matrices of $\ket1$, of $\ket-$ and of a loaded coin that sends $\ket0$ in $80\%$ of cases and $\ket1$ in the others.
 >>> soluzione
 **The pure states.** $\begin{pmatrix}0&0\\0&1\end{pmatrix}$ and $\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$.
@@ -210,7 +210,7 @@ Write the density matrices of $\ket1$, of $\ket-$ and of a loaded coin that send
 **The coin.** $\begin{pmatrix}0.8&0\\0&0.2\end{pmatrix}$: the point is at $z=0.6$.
 :::
 
-::: esercizio From the matrix to the readings [base]
+::: esercizio Probabilities from the density matrix [base]
 $\rho=\begin{pmatrix}0.6&0.3\\0.3&0.4\end{pmatrix}$. With what probability do we read $0$? And $\ket+$? What is the purity?
 >>> soluzione
 **The readings.** $P(0)=0.6$. $x=2\cdot0.3=0.6$, so $P(+)=\tfrac{1.6}2=0.8$.
@@ -218,7 +218,7 @@ $\rho=\begin{pmatrix}0.6&0.3\\0.3&0.4\end{pmatrix}$. With what probability do we
 **The purity.** $z=0.2$ and $\ell^2=0.36+0.04=0.4$: the purity is $0.7$.
 :::
 
-::: esercizio Another recipe [medio]
+::: esercizio Alternative decomposition of a mixture [medio]
 The point of a mixture is $(0.6,0,0)$. Find a recipe with $\ket+$ and $\ket-$ and one with two states half and half.
 >>> soluzione
 **Along the axis.** $p-(1-p)=0.6$ gives $p=0.8$: $\ket+$ in $80\%$ of cases.
@@ -226,7 +226,7 @@ The point of a mixture is $(0.6,0,0)$. Find a recipe with $\ket+$ and $\ket-$ an
 **Half and half.** Two points with $x=0.6$ and opposite $z$: $z=\pm\sqrt{1-0.36}=\pm0.8$. They are the states at about $37°$ and $143°$ from the vertical.
 :::
 
-::: esercizio Three states in a star [medio]
+::: esercizio Mixture of three equidistant states [medio]
 A source sends, with equal probability, three states at $0°$, $120°$ and $240°$ from the vertical. What is the density matrix? How much news is missing?
 >>> soluzione
 **The point.** Three equal arrows at $120°$ cancel: the centre.
@@ -234,7 +234,7 @@ A source sends, with equal probability, three states at $0°$, $120°$ and $240�
 **The matrix.** $\tfrac12I$, with one bit of entropy, like tossing a coin between $\ket0$ and $\ket1$. Whoever chooses among the three uses $\log_23\approx1.58$ bits, and a single qubit can give back at most one.
 :::
 
-::: esercizio The distance rule [avanzato]
+::: esercizio Discrimination and distance between points [avanzato]
 You receive with equal probability $\rho$ or $\sigma$, with points $\vect r$ and $\vect s$. You measure along a direction $\vers n$ of length $1$ and answer $\rho$ if $+$ comes out. Prove that the best probability of guessing right is $\tfrac12\bigl(1+\tfrac{|\vect r-\vect s|}2\bigr)$.
 >>> soluzione
 **The two readings.** With $\rho$, $+$ comes out with probability $\tfrac{1+\vers n\cdot\vect r}2$, with $\sigma$, $-$ comes out with probability $\tfrac{1-\vers n\cdot\vect s}2$.
@@ -246,21 +246,21 @@ You receive with equal probability $\rho$ or $\sigma$, with points $\vect r$ and
 
 ## Did you get it? {#domande}
 
-::: domanda Two indistinguishable boxes
+::: domanda Equivalence of two sources
 One box tosses a coin between $\ket0$ and $\ket1$, the other between $\ket+$ and $\ket-$. You have a million qubits from each. How do you tell them apart?
 ( ) With a million qubits the small differences emerge. | The differences are exactly zero: no number of trials enlarges them.
 (x) In no way. | The density matrix is the same, and every probability depends on it alone.
 ( ) By measuring half the qubits in one basis and half in the other. | In both bases the two boxes give half and half.
 :::
 
-::: domanda Off the diagonal
+::: domanda Role of the off-diagonal entries
 Two sources have the same diagonal $\tfrac12,\tfrac12$. The first has zero off the diagonal, the second $\tfrac12$. What separates them?
 ( ) The number of qubits emitted per second. | The matrix describes one qubit, whatever the rate.
 (x) The answer along $\ket+,\ket-$: random for the first, always $\ket+$ for the second. | The terms off the diagonal give the mean of $X$.
 ( ) The probability of reading $0$. | It is on the diagonal, and it is the same.
 :::
 
-::: domanda Near the centre
+::: domanda Purity near the centre
 The point of a mixture is at distance $0.1$ from the centre. What can you say about its measurements?
 ( ) There is still a direction in which the answer is certain. | That holds for points on the surface, the pure states.
 (x) No question has an answer with probability above $55\%$. | The best is along the point: $\tfrac{1.1}2$.

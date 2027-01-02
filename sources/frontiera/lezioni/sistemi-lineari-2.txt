@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Quante sono davvero le equazioni? ¦ How many equations are there really?
+::: problema Equazioni indipendenti di un sistema ¦ Independent equations of a system
 Un sistema ha quattro incognite e tre equazioni:
 @ A system has four unknowns and three equations:
 $$\begin{cases}x_1+2x_2+x_3+x_4=4\\2x_1+4x_2+3x_3+x_4=9\\x_1+2x_2+2x_3=5\end{cases}$$
@@ -30,7 +30,7 @@ L'analogia ha due limiti.
 @ Among witnesses one can point at the liar. In an impossible system the contradiction belongs to the whole: removing any one of the rows involved is often enough to make it disappear.
 
 # esperimento
-::: previsione Il gradino che manca ¦ The missing step
+::: previsione Variabile libera e pivot mancante ¦ Free variable and missing pivot
 Il sistema del problema, portato a gradini, ha una riga di zeri. Quante incognite resteranno libere?
 @ The system of the problem, once in echelon form, has a row of zeros. How many unknowns will remain free?
 ( ) Nessuna, perché le equazioni di partenza sono tre.
@@ -114,13 +114,13 @@ Se invece manca, ogni riga non nulla ha il pivot in una colonna di $A$ e afferma
 @ If it is absent, every non-zero row has its pivot in a column of $A$ and states that the pivot unknown, added to a combination of free unknowns, equals a number. Given any values of the $n-\operatorname{rg}A$ free unknowns, each row provides the value of its own unknown, in one way only. $\square$
 **Struttura delle soluzioni.** Se $A\vect{p}=\vect{b}$ e $A\vect{h}=\vect{0}$, allora $A(\vect{p}+\vect{h})=\vect{b}+\vect{0}=\vect{b}$. Viceversa, se $\vect{q}$ è una soluzione qualsiasi, la differenza $\vect{h}=\vect{q}-\vect{p}$ soddisfa $A\vect{h}=\vect{b}-\vect{b}=\vect{0}$, e $\vect{q}=\vect{p}+\vect{h}$. $\square$
 @ **Structure of the solutions.** If $A\vect{p}=\vect{b}$ and $A\vect{h}=\vect{0}$, then $A(\vect{p}+\vect{h})=\vect{b}+\vect{0}=\vect{b}$. Conversely, if $\vect{q}$ is any solution, the difference $\vect{h}=\vect{q}-\vect{p}$ satisfies $A\vect{h}=\vect{b}-\vect{b}=\vect{0}$, and $\vect{q}=\vect{p}+\vect{h}$. $\square$
-::: approfondimento Perché il rango dipende soltanto dalla matrice ¦ Why the rank depends only on the matrix
+::: approfondimento Unicità del rango ¦ Uniqueness of the rank
 Due forme a gradini della stessa $A$ descrivono lo stesso sistema omogeneo, quindi hanno le stesse soluzioni di $A\vect{x}=\vect{0}$. Una colonna è priva di pivot quando la sua incognita può essere diversa da zero mentre sono nulle tutte quelle alla sua destra. Questa condizione parla delle soluzioni e ignora le mosse: le colonne libere sono perciò le stesse in tutte e due le forme, e con loro il numero dei pivot.
 @ Two echelon forms of the same $A$ describe the same homogeneous system, so they have the same solutions of $A\vect{x}=\vect{0}$. A column has no pivot when its unknown can be different from zero while all those to its right vanish. This condition is about the solutions and ignores the moves: the free columns are therefore the same in both forms, and with them the number of pivots.
 :::
 
 # esempi
-::: esempio Portare a gradini il sistema iniziale ¦ Bringing the opening system to echelon form
+::: esempio Riduzione a gradini di un sistema ¦ Row reduction of a system
 **Prima colonna.** Con $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ si ha
 @ **First column.** With $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3-R_1$ we get
 $$\left(\begin{array}{rrrr|r}1&2&1&1&4\\0&0&1&-1&1\\0&0&1&-1&1\end{array}\right).$$
@@ -132,7 +132,7 @@ $$\left(\begin{array}{rrrr|r}1&2&0&2&3\\0&0&1&-1&1\\0&0&0&0&0\end{array}\right).
 **La lettura.** I ranghi di $A$ e della matrice completa sono entrambi $2$. Le incognite sono $4$, quindi i parametri liberi sono $2$.
 @ **The reading.** The ranks of $A$ and of the augmented matrix are both $2$. The unknowns are $4$, so the free parameters are $2$.
 :::
-::: esempio Un parametro nei coefficienti ¦ A parameter in the coefficients
+::: esempio Rango al variare di un parametro ¦ Rank as a parameter varies
 Studiare al variare di $k$ il sistema di matrice completa $\left(\begin{array}{rrr|r}1&1&1&1\\1&k&1&1\\1&1&k&2\end{array}\right)$.
 @ Study, as $k$ varies, the system with augmented matrix $\left(\begin{array}{rrr|r}1&1&1&1\\1&k&1&1\\1&1&k&2\end{array}\right)$.
 **Le mosse.** Sottraendo la prima riga dalle altre due:
@@ -145,21 +145,21 @@ $$\left(\begin{array}{rrr|r}1&1&1&1\\0&k-1&0&0\\0&0&k-1&1\end{array}\right).$$
 :::
 
 # errori
-::: errore Usare una riga mentre la si cambia ¦ Using a row while changing it
+::: errore Operazioni simultanee su righe diverse ¦ Simultaneous operations on different rows
 Fare insieme $R_1\leftarrow R_1-R_2$ e $R_2\leftarrow R_2-R_1$ leggendo in entrambe i valori vecchi è scorretto: le due righe nuove sono una l'opposta dell'altra, e un'informazione è andata persa. Le mosse si eseguono una dopo l'altra, e ciascuna usa le righe come sono in quel momento.
 @ Performing $R_1\leftarrow R_1-R_2$ and $R_2\leftarrow R_2-R_1$ together, reading the old values in both, is wrong: the two new rows are opposites of each other, and a piece of information has been lost. Moves are carried out one after the other, and each uses the rows as they are at that moment.
 :::
-::: errore Leggere il rango sulla matrice di partenza ¦ Reading the rank off the starting matrix
+::: errore Rango letto sulla matrice non ridotta ¦ Rank read on the unreduced matrix
 Una matrice con tre righe tutte diverse può avere rango $2$, come nel problema iniziale. Il rango si conta sui gradini, dopo le mosse.
 @ A matrix with three rows, all different, can have rank $2$, as in the opening problem. The rank is counted on the steps, after the moves.
 :::
-::: errore Mescolare righe e colonne ¦ Mixing rows and columns
+::: errore Operazioni miste su righe e colonne ¦ Mixed row and column operations
 Le mosse sulle righe conservano le soluzioni. Aggiungere a una colonna un multiplo di un'altra cambia il significato delle incognite, e la soluzione letta alla fine appartiene a un altro problema. Per risolvere un sistema si lavora soltanto sulle righe.
 @ Moves on rows preserve the solutions. Adding to a column a multiple of another changes the meaning of the unknowns, and the solution read at the end belongs to another problem. To solve a system we work on rows only.
 :::
 
 # esercizi
-::: esercizio Contare le libertà ¦ Counting the freedoms [base]
+::: esercizio Numero di parametri liberi ¦ Number of free parameters [base]
 Un sistema compatibile ha $7$ incognite, $5$ equazioni e rango $4$. Quanti parametri liberi ha? Quante equazioni erano superflue?
 @ A compatible system has $7$ unknowns, $5$ equations and rank $4$. How many free parameters does it have? How many equations were redundant?
 >>> soluzione
@@ -169,7 +169,7 @@ Un sistema compatibile ha $7$ incognite, $5$ equazioni e rango $4$. Quanti param
 **Le equazioni.** Le righe non nulle a gradini sono $4$, quindi una delle $5$ era una combinazione delle altre.
 @ **The equations.** The non-zero rows of the echelon form are $4$, so one of the $5$ was a combination of the others.
 :::
-::: esercizio Dalla forma ridotta alle soluzioni ¦ From the reduced form to the solutions [base]
+::: esercizio Soluzioni dalla forma ridotta ¦ Solutions from the reduced form [base]
 La forma ridotta di un sistema è $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\\0&0&0&0\end{array}\right)$. Scrivi tutte le soluzioni.
 @ The reduced form of a system is $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\\0&0&0&0\end{array}\right)$. Write all the solutions.
 >>> soluzione
@@ -182,7 +182,7 @@ La forma ridotta di un sistema è $\left(\begin{array}{rrr|r}1&0&-2&5\\0&1&3&-1\
 **In forma di vettori.** $(x,y,z)=(5,-1,0)+t\,(2,-3,1)$: una retta nello spazio.
 @ **In vector form.** $(x,y,z)=(5,-1,0)+t\,(2,-3,1)$: a line in space.
 :::
-::: esercizio Un sistema tre per tre ¦ A three by three system [medio]
+::: esercizio Sistema di tre equazioni in tre incognite ¦ System of three equations in three unknowns [medio]
 Risolvi $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
 @ Solve $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
 >>> soluzione
@@ -195,7 +195,7 @@ Risolvi $x+y+z=6$, $x+2y+3z=14$, $2x+y-z=1$.
 **All'indietro.** $y=8-6=2$ e $x=6-2-3=1$. Controllo nella terza: $2+2-3=1$.
 @ **Backwards.** $y=8-6=2$ and $x=6-2-3=1$. Check in the third: $2+2-3=1$.
 :::
-::: esercizio Quando è compatibile ¦ When it is compatible [medio]
+::: esercizio Condizione di compatibilità ¦ Compatibility condition [medio]
 Quale relazione devono soddisfare $a$, $b$ e $c$ perché il sistema $x+y=a$, $y+z=b$, $x+2y+z=c$ abbia soluzioni?
 @ Which relation must $a$, $b$ and $c$ satisfy for the system $x+y=a$, $y+z=b$, $x+2y+z=c$ to have solutions?
 >>> soluzione
@@ -208,7 +208,7 @@ Quale relazione devono soddisfare $a$, $b$ e $c$ perché il sistema $x+y=a$, $y+
 **Il senso.** Il primo membro della terza equazione è la somma dei primi due. I termini noti devono rispettare la stessa relazione.
 @ **The meaning.** The left-hand side of the third equation is the sum of the first two. The constant terms must obey the same relation.
 :::
-::: esercizio Costruire un sistema dalle soluzioni ¦ Building a system from its solutions [avanzato]
+::: esercizio Sistema con soluzioni assegnate ¦ System with given solutions [avanzato]
 Trova un sistema lineare in tre incognite le cui soluzioni siano esattamente i punti $(1,0,2)+t\,(1,1,-1)$.
 @ Find a linear system in three unknowns whose solutions are exactly the points $(1,0,2)+t\,(1,1,-1)$.
 >>> soluzione
@@ -226,7 +226,7 @@ Trova un sistema lineare in tre incognite le cui soluzioni siano esattamente i p
 :::
 
 # domande
-::: domanda Poche equazioni ¦ Few equations
+::: domanda Sistema omogeneo sottodeterminato ¦ Underdetermined homogeneous system
 Un sistema omogeneo ha $3$ equazioni e $5$ incognite. Che cosa è sicuramente vero?
 @ A homogeneous system has $3$ equations and $5$ unknowns. What is certainly true?
 ( ) Ha soltanto la soluzione nulla. | I pivot sono al massimo $3$, quindi almeno due incognite restano libere e danno soluzioni diverse da zero.
@@ -236,7 +236,7 @@ Un sistema omogeneo ha $3$ equazioni e $5$ incognite. Che cosa è sicuramente ve
 ( ) Può essere impossibile. | Un sistema omogeneo ha sempre la soluzione nulla: con termini noti nulli una riga $0=1$ non può comparire.
 @ It may be impossible. | A homogeneous system always has the zero solution: with zero constant terms a row $0=1$ cannot appear.
 :::
-::: domanda Il pivot fuori posto ¦ The misplaced pivot
+::: domanda Pivot nella colonna dei termini noti ¦ Pivot in the constants column
 Nella forma a gradini della matrice completa un pivot sta nella colonna dei termini noti. Che cosa significa?
 @ In the echelon form of the augmented matrix a pivot lies in the column of constant terms. What does it mean?
 (x) Il sistema è impossibile. | Quella riga ha coefficienti tutti nulli e un termine noto diverso da zero: dice $0=c$ con $c\neq 0$.
@@ -246,7 +246,7 @@ Nella forma a gradini della matrice completa un pivot sta nella colonna dei term
 ( ) Le soluzioni sono infinite. | Le soluzioni infinite si riconoscono dalle colonne di $A$ senza pivot, purché il sistema sia compatibile.
 @ The solutions are infinitely many. | Infinitely many solutions are recognised from the columns of $A$ without a pivot, provided the system is compatible.
 :::
-::: domanda Due soluzioni e la loro differenza ¦ Two solutions and their difference
+::: domanda Media e differenza di due soluzioni ¦ Mean and difference of two solutions
 $\vect{p}$ e $\vect{q}$ risolvono $A\vect{x}=\vect{b}$, con $\vect{b}\neq\vect{0}$. Quale vettore risolve lo stesso sistema?
 @ $\vect{p}$ and $\vect{q}$ solve $A\vect{x}=\vect{b}$, with $\vect{b}\neq\vect{0}$. Which vector solves the same system?
 ( ) $\vect{p}+\vect{q}$ | Si ottiene $A(\vect{p}+\vect{q})=2\vect{b}$, diverso da $\vect{b}$.

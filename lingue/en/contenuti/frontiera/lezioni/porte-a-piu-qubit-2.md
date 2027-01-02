@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The control that changes
+::: problema Reversal of the roles in the Hadamard basis
 In a CNOT the control decides and the target obeys: so says the table. A technician prepares the control in $\ket+$ and the target in $\ket-$, runs the gate and checks the two qubits. The target is exactly as it was. The control has gone from $\ket+$ to $\ket-$, which is the opposite state. Who controlled whom?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the starting states of the two qubits are chosen. The two tables show the four amplitudes before and after: the rows are qubit $1$, the control, and the columns are qubit $0$, the target.
 
-::: previsione Two states of the equator
+::: previsione CNOT on two equatorial states
 The control is in $\ket-$ and the target in $\ket-$. Where are they after the CNOT?
 ( ) Both still.
 ( ) The control in $\ket-$, the target in $\ket+$.
@@ -83,7 +83,7 @@ $$\begin{pmatrix}I&0\\0&U\end{pmatrix}.$$
 
 At the top left the control is $0$ and nothing happens, at the bottom right it is $1$ and $U$ acts.
 
-::: approfondimento A noise that goes the wrong way
+::: approfondimento Propagation of sign errors
 The reversal holds for errors too. If the control suffers an accidental $X$ before a CNOT, the error passes to the target, as one would expect. If the **target** suffers an accidental $Z$, the error passes to the **control**: $\mathrm{CNOT}\,(I\otimes Z)=(Z\otimes Z)\,\mathrm{CNOT}$. Whoever designs circuits that resist errors must follow both directions.
 :::
 
@@ -101,7 +101,7 @@ $$\mathrm{CNOT}_{10}=\tfrac12(I+Z_1)+\tfrac12(I-Z_1)X_0=\tfrac12\bigl(I+Z_1+X_0-
 
 ## Worked examples {#esempi}
 
-::: esempio A box to question once
+::: esempio Identification of a CNOT with one query
 A box with two wires contains a CNOT, or nothing. You may use it once, and you may measure **only the control wire**. How do you find out what it contains?
 
 **The preparation.** Control in $\ket+$, target in $\ket-$.
@@ -111,7 +111,7 @@ A box with two wires contains a CNOT, or nothing. You may use it once, and you m
 **The reading.** An $H$ and a measurement: $0$ for the empty box, $1$ for the CNOT, with certainty. The wire measured is the one that the gate “leaves as it is”.
 :::
 
-::: esempio A controlled S
+::: esempio Phase acquired by the control of an $S$ gate
 The control is in $\ket+$, the target in $\ket1$, the controlled gate is $S$. Where do the two qubits end up?
 
 **The still point.** $S\ket1=i\ket1$: the phase is $90°$.
@@ -121,7 +121,7 @@ The control is in $\ket+$, the target in $\ket1$, the controlled gate is $S$. Wh
 **The reading.** The control has become a hand that shows the phase of the gate. Reading hands of this kind, one for each digit of the phase, is the idea of **phase estimation**, one of the most used quantum algorithms.
 :::
 
-::: esempio The two matrices
+::: esempio Matrices of CNOT and CZ
 Write $\mathrm{CNOT}_{01}$ and $\mathrm{CZ}$ with the configurations in the order $00,01,10,11$.
 
 **The configurations.** $\mathrm{CNOT}_{01}$ swaps $01$ and $11$; $\mathrm{CZ}$ leaves them all still and changes the sign of $11$.
@@ -167,21 +167,21 @@ The last line says that the CZ obtained with the $H$ on qubit $0$ and the one ob
 
 ## Common mistakes {#errori}
 
-::: errore Saying that the control always stays the same
+::: errore Invariability of the control
 It holds for $\ket0$ and $\ket1$. A control in $\ket+$ with a target in $\ket0$ loses its state entirely, because the two qubits become entangled. With a target in $\ket-$ it goes to the opposite state.
 :::
 
-::: errore Neglecting the phase of a controlled gate
+::: errore Global phase of a controlled gate
 Replacing $Z$ with $R_z(180°)$ in a circuit is allowed as long as the gate acts alone. Under a control the replacement adds an $S^\dagger$ on the control wire, and the result changes.
 :::
 
-::: errore Putting A and B in reverse order
+::: errore Order of the factors in the tensor product
 $H\otimes I$ acts on qubit $1$, the one written on the left. Some programs print matrices with the same order and draw qubit $0$ at the top: before comparing two matrices it is wise to try both on $\ket{01}$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four pairs [base]
+::: esercizio CNOT in the Hadamard basis [base]
 Complete the table of the CNOT with control $1$ and target $0$ for the starts $\ket{+}\ket{+}$, $\ket{+}\ket{-}$, $\ket{-}\ket{+}$, $\ket{-}\ket{-}$.
 >>> soluzione
 **Target in plus.** $X\ket+=\ket+$: no sign, nothing changes. $\ket+\ket+$ and $\ket-\ket+$ stay still.
@@ -189,7 +189,7 @@ Complete the table of the CNOT with control $1$ and target $0$ for the starts $\
 **Target in minus.** The control receives $Z$, which swaps $\ket+$ and $\ket-$: $\ket+\ket-\to\ket-\ket-$ and $\ket-\ket-\to\ket+\ket-$.
 :::
 
-::: esercizio A controlled T [base]
+::: esercizio Controlled $T$ gate [base]
 The control is in $\ket+$, the target in $\ket1$, and a controlled $T$ is run eight times. In which state is the control after four times? And after eight?
 >>> soluzione
 **Each time.** $T\ket1=e^{i\pi/4}\ket1$: the control turns by $45°$ about $z$.
@@ -197,7 +197,7 @@ The control is in $\ket+$, the target in $\ket1$, and a controlled $T$ is run ei
 **After four and eight.** $180°$: $\ket-$. After eight it has made a full turn and is in $\ket+$ again.
 :::
 
-::: esercizio A machine with CZ only [medio]
+::: esercizio CNOT from CZ and Hadamard [medio]
 Your machine runs $H$ and $\mathrm{CZ}$. Write $\mathrm{CNOT}_{10}$ and $\mathrm{CNOT}_{01}$. Then write the swap of the two qubits with $H$ and $\mathrm{CZ}$ only: how many gates are needed, after cancelling the $H$ that annihilate?
 >>> soluzione
 **The two CNOTs.** $H$ on the target, $\mathrm{CZ}$, $H$ on the target.
@@ -207,7 +207,7 @@ Your machine runs $H$ and $\mathrm{CZ}$. Write $\mathrm{CNOT}_{10}$ and $\mathrm
 **The count.** Three $\mathrm{CZ}$ and six $H$: nine gates. The two $H$ between two $\mathrm{CZ}$, one per wire, run together.
 :::
 
-::: esercizio The recoil on two controls [medio]
+::: esercizio Phase kickback on two controls [medio]
 Two control qubits are in $\ket+\ket+$, and a common target is in $\ket-$. We run a CNOT from the first to the target and one from the second to the target. In which state are the two controls? And with a Toffoli in place of the two CNOTs, are they still independent?
 >>> soluzione
 **Two CNOTs.** Each control receives its own $Z$: $\ket-\ket-$. The overall sign is $(-1)^{x+y}$, a product of two signs.
@@ -217,7 +217,7 @@ Two control qubits are in $\ket+\ket+$, and a common target is in $\ket-$. We ru
 **The bond.** $\tfrac12(\ket{00}+\ket{01}+\ket{10}-\ket{11})$ has rows $(1,1)$ and $(1,-1)$, which are not proportional. The two controls are entangled, without ever having met.
 :::
 
-::: esercizio The common phase under control [avanzato]
+::: esercizio Global phase transferred to the control [avanzato]
 Prove that the controlled gate $e^{i\alpha}U$ is equal to controlled $U$ followed by $P(\alpha)$ on the control. Use the result to write controlled $Z$ with controlled $R_z(180°)$ and a gate on the control.
 >>> soluzione
 **On the two halves.** If the control is $0$ both do nothing. If it is $1$ the first applies $e^{i\alpha}U$, the second applies $U$ and then multiplies by $e^{i\alpha}$. They coincide on both, and hence everywhere.
@@ -227,21 +227,21 @@ Prove that the controlled gate $e^{i\alpha}U$ is equal to controlled $U$ followe
 
 ## Did you get it? {#domande}
 
-::: domanda The right target
+::: domanda Choice of the target state
 You want a controlled $X$ to change the control and leave the target as it is. In which state do you prepare the target?
 ( ) $\ket1$. | The target would go to $\ket0$ when the control is at $1$.
 ( ) $\ket+$. | $X\ket+=\ket+$ without a sign: nothing comes back.
 (x) $\ket-$. | $X\ket-=-\ket-$: the sign passes to the control.
 :::
 
-::: domanda A definite control
+::: domanda Control in a basis state
 The control is in $\ket1$ and the target in $\ket-$. After the CNOT which measurement on the two qubits reveals that the gate has acted?
 ( ) A measurement of the control. | The control is still in $\ket1$.
 ( ) A measurement of the target after an $H$. | The target is still in $\ket-$.
 (x) None. | The state is $-\ket1\ket-$, and a common sign is invisible.
 :::
 
-::: domanda The gate without a commander
+::: domanda Symmetry of the CZ gate
 Why is CZ often drawn with two equal dots, one per wire?
 ( ) Because CZ uses two controls and a hidden target. | It acts on two qubits only.
 (x) Because swapping the two qubits leaves the gate the same. | It changes the sign of $\ket{11}$, which reads the same from both sides.

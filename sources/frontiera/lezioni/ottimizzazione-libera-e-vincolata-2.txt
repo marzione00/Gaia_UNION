@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre punti piatti, tre risposte ¦ Three flat points, three answers
+::: problema Classificazione dei punti critici ¦ Classification of critical points
 $f=x^3-3xy+y^3$ ha gradiente zero in $(0,0)$ e in $(1,1)$. Sugli assi l'origine sembra un punto qualunque, e in $(1,1)$ il disegno suggerisce una conca. Disegnare non è una prova, e con dieci variabili disegnare è impossibile. Serve un calcolo che, dato un punto critico, dica che cos'è.
 @ $f=x^3-3xy+y^3$ has zero gradient at $(0,0)$ and at $(1,1)$. On the axes the origin looks like any other point, and at $(1,1)$ the drawing suggests a bowl. Drawing is not a proof, and with ten variables drawing is impossible. We need a calculation that, given a critical point, says what it is.
 :::
@@ -27,7 +27,7 @@ La ciotola ha due limiti come immagine.
 @ The bottom of a bowl is a point. A convex function can have a flat bottom, with many minima all at the same height.
 
 # esperimento
-::: previsione Il determinante negativo ¦ The negative determinant
+::: previsione Hessiana con determinante negativo ¦ Hessian with negative determinant
 In un punto critico $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=4$. Che cos'è?
 @ At a critical point $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=4$. What is it?
 ( ) un minimo, perché le due derivate pure sono positive
@@ -99,7 +99,7 @@ Somme di funzioni convesse, multipli positivi, il massimo fra due di esse e la c
 @ | $x^2+3xy+y^2$ | $\begin{pmatrix}2&3\\3&2\end{pmatrix}$, eigenvalues $-1$ and $5$ | no |
 | $e^{x+y}$ | $e^{x+y}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, autovalori $0$ e $2e^{x+y}$ | sì, senza minimo |
 @ | $e^{x+y}$ | $e^{x+y}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, eigenvalues $0$ and $2e^{x+y}$ | yes, without a minimum |
-::: approfondimento Le bolle di sapone cercano minimi ¦ Soap bubbles look for minima
+::: approfondimento Superfici minime e lamine di sapone ¦ Minimal surfaces and soap films
 Una pellicola di sapone tende a ridurre la propria area, perché ogni centimetro quadrato costa energia. Immergendo un telaio di filo e tirandolo fuori si vede apparire una superficie minima, senza alcun calcolo. Joseph Plateau, fisico belga, passò decenni a studiarle e ne descrisse le leggi nel 1873, dettando le osservazioni ad altri: aveva perso la vista molti anni prima. Fra due lastre di vetro con quattro perni la pellicola disegna la rete di strade più corta che collega quattro città, con incroci a $120$ gradi. C'è un dettaglio istruttivo: a volte la pellicola si ferma in una rete più lunga di quella migliore, e per passare all'altra serve una scossa. La natura trova minimi locali. Dimostrare che sotto un telaio qualunque esiste davvero una superficie di area minima impegnò i matematici fino al 1931.
 @ A soap film tends to reduce its own area, because every square centimetre costs energy. Dipping a wire frame and pulling it out we see a minimal surface appear, without any calculation. Joseph Plateau, a Belgian physicist, spent decades studying them and described their laws in 1873, dictating the observations to others: he had lost his sight many years before. Between two sheets of glass with four pegs the film draws the shortest road network connecting four cities, with junctions at $120$ degrees. There is an instructive detail: sometimes the film stops in a network longer than the best one, and a jolt is needed to pass to the other. Nature finds local minima. Proving that under any frame a surface of least area really exists kept mathematicians busy until 1931.
 :::
@@ -114,7 +114,7 @@ Se $D>0$ i due coefficienti hanno lo stesso segno, quello di $f_{xx}$: la forma 
 @ **In convex functions local means global.** Let $\nabla f(\mathbf p)=\mathbf0$. From the definition, for $t>0$, $\tfrac{f(\mathbf p+t(\mathbf q-\mathbf p))-f(\mathbf p)}t\le f(\mathbf q)-f(\mathbf p)$. For $t\to0$ the left-hand side tends to $\nabla f(\mathbf p)\cdot(\mathbf q-\mathbf p)=0$. Hence $f(\mathbf q)\ge f(\mathbf p)$ for every $\mathbf q$. $\square$
 
 # esempi
-::: esempio I due punti del problema ¦ The two points of the problem
+::: esempio Classificazione di due punti critici ¦ Classification of two critical points
 $f=x^3-3xy+y^3$.
 @ $f=x^3-3xy+y^3$.
 **I candidati.** $3x^2-3y=0$ e $3y^2-3x=0$: $y=x^2$, $x=y^2=x^4$, quindi $x=0$ oppure $x=1$.
@@ -124,7 +124,7 @@ $f=x^3-3xy+y^3$.
 **Le risposte.** In $(0,0)$ $D=-9$: sella. In $(1,1)$ $D=27$, $f_{xx}=6$: minimo locale, con $f=-1$. Un minimo globale manca, perché $f\to-\infty$ lungo $x\to-\infty$.
 @ **The answers.** At $(0,0)$ $D=-9$: saddle. At $(1,1)$ $D=27$, $f_{xx}=6$: local minimum, with $f=-1$. There is no global minimum, because $f\to-\infty$ along $x\to-\infty$.
 :::
-::: esempio Un minimo globale garantito ¦ A guaranteed global minimum
+::: esempio Esistenza e calcolo di un minimo globale ¦ Existence and computation of a global minimum
 $f=x^4+y^4-4xy$.
 @ $f=x^4+y^4-4xy$.
 **Esiste.** I termini di quarto grado vincono lontano, $f\to+\infty$ in ogni direzione: il minimo c'è.
@@ -134,7 +134,7 @@ $f=x^4+y^4-4xy$.
 **Il confronto.** $f(0,0)=0$, $f(\pm(1,1))=-2$. I due ultimi sono entrambi minimi globali, e l'hessiana è servita soltanto per curiosità: in essi $D=128$, nell'origine $-16$.
 @ **The comparison.** $f(0,0)=0$, $f(\pm(1,1))=-2$. The last two are both global minima, and the Hessian served only out of curiosity: at them $D=128$, at the origin $-16$.
 :::
-::: esempio Una retta fra i punti ¦ A line among the points
+::: esempio Retta dei minimi quadrati ¦ Least-squares line
 Trovare $m,q$ che rendono minima $E=\sum(mx_i+q-y_i)^2$ per i punti $(0,1)$, $(1,3)$, $(2,4)$.
 @ Find $m,q$ making $E=\sum(mx_i+q-y_i)^2$ smallest for the points $(0,1)$, $(1,3)$, $(2,4)$.
 **La convessità.** Somma di quadrati di funzioni lineari in $m$ e $q$: convessa, quindi il punto critico è il minimo globale.
@@ -176,21 +176,21 @@ for ⟦nome¦name⟧, f, ⟦punti¦points⟧ in ⟦casi¦cases⟧:
 ```
 
 # errori
-::: errore Guardare soltanto f_xx e f_yy ¦ Looking only at f_xx and f_yy
+::: errore Criterio limitato alle derivate pure ¦ Test limited to the pure derivatives
 Entrambe positive lasciano la porta aperta a una sella. È $f_{xy}$ a decidere, attraverso $D$.
 @ Both positive leave the door open to a saddle. It is $f_{xy}$ that decides, through $D$.
 :::
-::: errore Leggere D = 0 come «niente» ¦ Reading D = 0 as “nothing”
+::: errore Determinante nullo interpretato come assenza di estremo ¦ Zero determinant interpreted as absence of an extremum
 $D=0$ sospende il giudizio. $x^4+y^4$ ha un minimo, $-x^4-y^4$ un massimo, $x^3+y^2$ nessuno dei due, e tutte hanno $D=0$ nell'origine.
 @ $D=0$ suspends judgement. $x^4+y^4$ has a minimum, $-x^4-y^4$ a maximum, $x^3+y^2$ neither, and all have $D=0$ at the origin.
 :::
-::: errore Dedurre la convessità da un punto solo ¦ Deducing convexity from a single point
+::: errore Convessità dedotta da un solo punto ¦ Convexity inferred from a single point
 Un'hessiana positiva in $P$ dice che lì vicino c'è una conca. Per la convessità gli autovalori devono essere maggiori o uguali a zero in tutti i punti.
 @ A positive Hessian at $P$ says that there is a bowl nearby. For convexity the eigenvalues must be greater than or equal to zero at all points.
 :::
 
 # esercizi
-::: esercizio Classificare ¦ Classifying [base]
+::: esercizio Applicazione del criterio dell'hessiana ¦ Application of the Hessian test [base]
 Trova e classifica i punti critici di $f=x^2-xy+y^2+3x$ e di $g=x^2-4xy+y^2$.
 @ Find and classify the critical points of $f=x^2-xy+y^2+3x$ and of $g=x^2-4xy+y^2$.
 >>> soluzione
@@ -200,7 +200,7 @@ Trova e classifica i punti critici di $f=x^2-xy+y^2+3x$ e di $g=x^2-4xy+y^2$.
 **La seconda.** Soltanto $(0,0)$, con $D=4-16=-12$: sella.
 @ **The second.** Only $(0,0)$, with $D=4-16=-12$: saddle.
 :::
-::: esercizio Quattro punti e una tabella ¦ Four points and a table [base]
+::: esercizio Quattro punti critici di un polinomio ¦ Four critical points of a polynomial [base]
 Classifica con la prova delle derivate seconde i quattro punti critici di $f=x^3-3x+y^3-12y$.
 @ Classify with the second derivative test the four critical points of $f=x^3-3x+y^3-12y$.
 >>> soluzione
@@ -210,7 +210,7 @@ Classifica con la prova delle derivate seconde i quattro punti critici di $f=x^3
 **I punti.** $(1,2)$: $D>0$, $f_{xx}>0$, minimo. $(-1,-2)$: $D>0$, $f_{xx}<0$, massimo. $(1,-2)$ e $(-1,2)$: $D<0$, selle. Coincide con l'analisi fatta separando le variabili.
 @ **The points.** $(1,2)$: $D>0$, $f_{xx}>0$, minimum. $(-1,-2)$: $D>0$, $f_{xx}<0$, maximum. $(1,-2)$ and $(-1,2)$: $D<0$, saddles. It agrees with the analysis made by separating the variables.
 :::
-::: esercizio Il minimo su un quadrato ¦ The minimum on a square [medio]
+::: esercizio Estremi globali su un quadrato ¦ Global extrema on a square [medio]
 Trova minimo e massimo globali di $f=x^2+y^2-2x$ sul quadrato $0\le x\le3$, $0\le y\le2$.
 @ Find the global minimum and maximum of $f=x^2+y^2-2x$ on the square $0\le x\le3$, $0\le y\le2$.
 >>> soluzione
@@ -223,7 +223,7 @@ Trova minimo e massimo globali di $f=x^2+y^2-2x$ sul quadrato $0\le x\le3$, $0\l
 **I valori.** Minimo $-1$ in $(1,0)$. Massimo nel vertice più lontano, $(3,2)$: $f=4+4-1=7$. Weierstrass garantisce che entrambi esistono.
 @ **The values.** Minimum $-1$ at $(1,0)$. Maximum at the farthest vertex, $(3,2)$: $f=4+4-1=7$. Weierstrass guarantees that both exist.
 :::
-::: esercizio Quando un parametro cambia la forma ¦ When a parameter changes the shape [medio]
+::: esercizio Convessità al variare di un parametro ¦ Convexity as a parameter varies [medio]
 Per quali $a$ la funzione $f=x^2+a\,xy+y^2$ è convessa? Che cosa succede nell'origine per $a=2$ e per $a=3$?
 @ For which $a$ is the function $f=x^2+a\,xy+y^2$ convex? What happens at the origin for $a=2$ and for $a=3$?
 >>> soluzione
@@ -236,7 +236,7 @@ Per quali $a$ la funzione $f=x^2+a\,xy+y^2$ è convessa? Che cosa succede nell'o
 **$a=3$.** Autovalori $5$ e $-1$: sella. È l'esempio del laboratorio nella stazione precedente.
 @ **$a=3$.** Eigenvalues $5$ and $-1$: saddle. It is the example of the laboratory in the previous station.
 :::
-::: esercizio Media contro media ¦ Mean against mean [avanzato]
+::: esercizio Disuguaglianza fra media aritmetica e geometrica ¦ Inequality of arithmetic and geometric means [avanzato]
 Usando la convessità di $-\ln x$ dimostra che per $a,b>0$ vale $\sqrt{ab}\le\tfrac{a+b}2$. Come si estende a $n$ numeri?
 @ Using the convexity of $-\ln x$ prove that for $a,b>0$ we have $\sqrt{ab}\le\tfrac{a+b}2$. How does it extend to $n$ numbers?
 >>> soluzione
@@ -251,7 +251,7 @@ Usando la convessità di $-\ln x$ dimostra che per $a,b>0$ vale $\sqrt{ab}\le\tf
 :::
 
 # domande
-::: domanda Leggere l'hessiana ¦ Reading the Hessian
+::: domanda Segni degli autovalori dell'hessiana ¦ Signs of the Hessian eigenvalues
 In un punto critico gli autovalori dell'hessiana sono $-2$ e $-7$. È:
 @ At a critical point the eigenvalues of the Hessian are $-2$ and $-7$. It is:
 ( ) Un minimo, perché il prodotto è positivo. | Il prodotto positivo esclude la sella; il segno comune dice quale estremo.
@@ -261,7 +261,7 @@ In un punto critico gli autovalori dell'hessiana sono $-2$ e $-7$. È:
 ( ) Una sella. | Servirebbero segni opposti.
 @ A saddle. | Opposite signs would be needed.
 :::
-::: domanda Che cosa assicura la convessità ¦ What convexity ensures
+::: domanda Conseguenze della convessità ¦ Consequences of convexity
 $f$ è convessa e la discesa si è fermata in un punto con gradiente zero. Allora:
 @ $f$ is convex and the descent has stopped at a point with zero gradient. Then:
 (x) Quel punto è un minimo globale. | Per una funzione convessa la tangente orizzontale è un pavimento per tutto il grafico.
@@ -271,7 +271,7 @@ $f$ è convessa e la discesa si è fermata in un punto con gradiente zero. Allor
 ( ) Il minimo è sicuramente uno solo. | Il valore è unico; i punti che lo raggiungono possono essere molti.
 @ There is certainly only one minimum. | The value is unique; the points reaching it can be many.
 :::
-::: domanda Quando esiste un minimo ¦ When a minimum exists
+::: domanda Condizioni di esistenza di un minimo ¦ Conditions for the existence of a minimum
 Quale funzione continua ha di sicuro un minimo globale?
 @ Which continuous function certainly has a global minimum?
 ( ) Una qualunque, definita su tutto il piano. | $x$ scende senza fine.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La porta che deve chiudersi da sola ¦ The door that must close by itself
+::: problema Molla e ammortizzatore di una porta ¦ Spring and damper of a door
 Una porta ha una molla che la richiama e un ammortizzatore che la frena. Con poco freno sbatte e rimbalza, con troppo freno impiega un minuto a chiudersi. Esiste una regolazione che la chiude nel minor tempo senza rimbalzi. L'equazione è $x''+2\gamma x'+\omega^2x=0$: come si passa da qui alla posizione della porta in ogni istante?
 @ A door has a spring that pulls it back and a damper that slows it. With little braking it slams and bounces, with too much it takes a minute to close. There is a setting that closes it in the shortest time without bouncing. The equation is $x''+2\gamma x'+\omega^2x=0$: how do we get from here to the position of the door at every instant?
 :::
@@ -27,7 +27,7 @@ Il ricettario è come la borsa di un idraulico: pochi attrezzi, ognuno per un ti
 @ A plumber sees at once whether it leaks. A wrong solution looks right until someone substitutes it into the equation: checking is part of the method.
 
 # esperimento
-::: previsione Frenare di più ¦ Braking harder
+::: previsione Aumento dello smorzamento ¦ Increase of damping
 Un oscillatore con $\omega=1$ parte da $1$. Si aumenta lo smorzamento $\gamma$ da $0{,}5$ a $1$ e poi a $2$. Quando torna più in fretta vicino a zero?
 @ An oscillator with $\omega=1$ starts from $1$. We increase the damping $\gamma$ from $0.5$ to $1$ and then to $2$. When does it return fastest near zero?
 ( ) con $\gamma=0{,}5$, perché è più libero
@@ -96,7 +96,7 @@ Davanti a un'equazione nuova conviene porsi le domande in quest'ordine.
 @ In all other cases we study the drawing of the slopes, find the equilibria and turn to calculation.
 **Quando nessuna ricetta si adatta** si calcola a passi. Eulero usa la pendenza all'inizio del tratto. Il metodo di **Runge e Kutta** ne legge quattro, una all'inizio, due a metà, una alla fine, e ne fa la media con pesi $1,2,2,1$. L'errore passa dall'ordine $h$ all'ordine $h^4$: dimezzando il passo si divide per sedici. Per sapere quanto fidarsi si rifà il calcolo con metà passo: le cifre che restano uguali nelle due versioni sono, con buona probabilità, giuste. I programmi seri accorciano il passo da soli dove la soluzione cambia in fretta.
 @ **When no recipe fits** we calculate by steps. Euler uses the slope at the start of the stretch. The method of **Runge and Kutta** reads four of them, one at the start, two at the middle, one at the end, and averages them with weights $1,2,2,1$. The error goes from order $h$ to order $h^4$: halving the step divides it by sixteen. To know how far to trust the result we redo the calculation with half the step: the digits that stay equal in the two versions are, in all probability, right. Serious programs shorten the step by themselves where the solution changes fast.
-::: approfondimento Le calcolatrici di Langley ¦ The computers of Langley
+::: approfondimento Calcolo orbitale di Katherine Johnson ¦ Katherine Johnson's orbital computations
 Nel 1962 John Glenn doveva compiere tre orbite attorno alla Terra e ammarare in un punto preciso. La traiettoria di rientro passa da un'orbita ellittica a una parabolica, e in mezzo nessuna formula funziona. Alla NASA il problema fu affrontato con metodi a passi come quello di Eulero, vecchi di due secoli, perché servivano numeri e una stima dell'errore, più che formule eleganti. I conti li facevano i nuovi calcolatori elettronici e persone come Katherine Johnson, matematica del centro di Langley, alla quale Glenn chiese di ricontrollare a mano i risultati della macchina prima di partire. Carl Runge e Martin Kutta avevano migliorato il metodo attorno al 1900, quando «calcolatore» era ancora il nome di un mestiere.
 @ In 1962 John Glenn had to complete three orbits around the Earth and splash down at a precise point. The re-entry trajectory passes from an elliptical orbit to a parabolic one, and in between no formula works. At NASA the problem was tackled with step methods like Euler's, two centuries old, because numbers and an estimate of the error were needed, rather than elegant formulas. The calculations were done by the new electronic computers and by people like Katherine Johnson, a mathematician at the Langley centre, whom Glenn asked to recheck by hand the results of the machine before leaving. Carl Runge and Martin Kutta had improved the method around 1900, when “computer” was still the name of a job.
 :::
@@ -108,7 +108,7 @@ Nel 1962 John Glenn doveva compiere tre orbite attorno alla Terra e ammarare in 
 @ **The double root.** If $r^2+br+c=0$ has a single root, $b=-2r$ and $c=r^2$. Try $y=u(x)e^{rx}$: $y'=(u'+ru)e^{rx}$, $y''=(u''+2ru'+r^2u)e^{rx}$. Substituting, all the terms in $u$ and $u'$ cancel and there remains $u''=0$, that is $u=c_1+c_2x$. $\square$
 
 # esempi
-::: esempio La logistica, in formula ¦ The logistic, in formula
+::: esempio Soluzione dell'equazione logistica ¦ Solution of the logistic equation
 Risolvere $y'=y(1-y)$ con $y(0)=y_0$ fra $0$ e $1$.
 @ Solve $y'=y(1-y)$ with $y(0)=y_0$ between $0$ and $1$.
 **Separare.** $\int\tfrac{dy}{y(1-y)}=\int dx$. Le soluzioni costanti $y=0$ e $y=1$ si annotano a parte.
@@ -118,7 +118,7 @@ Risolvere $y'=y(1-y)$ con $y(0)=y_0$ fra $0$ e $1$.
 **Ricavare.** $y=\tfrac{Ae^x}{1+Ae^x}$. Per $x$ grande tende a $1$; all'inizio cresce come $y_0e^x$. Una crescita che sembra esponenziale può essere la prima parte di una curva che si ferma.
 @ **Solving for y.** $y=\tfrac{Ae^x}{1+Ae^x}$. For large $x$ it tends to $1$; at the start it grows like $y_0e^x$. A growth that looks exponential may be the first part of a curve that stops.
 :::
-::: esempio Una lineare con il fattore ¦ A linear one with the factor
+::: esempio Fattore integrante ¦ Integrating factor
 $y'+2xy=x$, $y(0)=3$.
 @ $y'+2xy=x$, $y(0)=3$.
 **Il fattore.** $P=x^2$: moltiplicando per $e^{x^2}$ si ha $\big(e^{x^2}y\big)'=x\,e^{x^2}$.
@@ -128,7 +128,7 @@ $y'+2xy=x$, $y(0)=3$.
 **La condizione.** $C=\tfrac52$. La struttura è quella attesa: una particolare, $\tfrac12$, più l'omogenea.
 @ **The condition.** $C=\tfrac52$. The structure is the expected one: a particular solution, $\tfrac12$, plus the homogeneous one.
 :::
-::: esempio La porta che rimbalza ¦ The bouncing door
+::: esempio Oscillazioni smorzate ¦ Damped oscillations
 $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
 @ $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
 **Le radici.** $r^2+2r+5=0$ dà $r=-1\pm2i$: $x=e^{-t}(c_1\cos2t+c_2\sin2t)$.
@@ -138,7 +138,7 @@ $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
 **La regolazione.** Qui $\gamma=1$ e $\omega=\sqrt5$: per eliminare i rimbalzi il freno va portato a $\gamma=2{,}24$, cioè $x''+4{,}47x'+5x=0$.
 @ **The setting.** Here $\gamma=1$ and $\omega=\sqrt5$: to eliminate the bounces the brake must be brought to $\gamma=2.24$, that is $x''+4.47x'+5x=0$.
 :::
-::: esempio Una spinta sinusoidale ¦ A sinusoidal push
+::: esempio Risposta a una forzante sinusoidale ¦ Response to a sinusoidal forcing
 Trovare una soluzione particolare di $x''+2x'+5x=10\cos t$, la porta di prima mossa da un vento regolare.
 @ Find a particular solution of $x''+2x'+5x=10\cos t$, the door of before moved by a regular wind.
 **La forma.** Si prova $x_p=A\cos t+B\sin t$: servono entrambi, perché la derivata prima scambia seno e coseno.
@@ -185,21 +185,21 @@ Con due soli passi Runge e Kutta batte già Eulero con sedici, pur leggendo otto
 @ With only two steps Runge and Kutta already beats Euler with sixteen, though reading eight slopes against sixteen.
 
 # errori
-::: errore Dividere per zero separando ¦ Dividing by zero when separating
+::: errore Soluzione costante persa nella separazione ¦ Constant solution lost in the separation
 In $y'=y^2$ dividere per $y^2$ fa sparire la soluzione $y=0$. Prima di separare si cercano gli zeri di $h$ e si scrivono.
 @ In $y'=y^2$ dividing by $y^2$ makes the solution $y=0$ disappear. Before separating we look for the zeros of $h$ and write them down.
 :::
-::: errore Aggiungere la costante alla fine ¦ Adding the constant at the end
+::: errore Costante aggiunta alla fine del calcolo ¦ Constant added at the end of the computation
 $C$ nasce insieme all'integrale. In $y'=y$: $\ln|y|=x+C$ dà $y=Ae^x$. Scrivere $\ln|y|=x$ e poi $y=e^x+C$ produce funzioni che sono soluzioni soltanto per $C=0$.
 @ $C$ is born together with the integral. In $y'=y$: $\ln|y|=x+C$ gives $y=Ae^x$. Writing $\ln|y|=x$ and then $y=e^x+C$ produces functions that are solutions only for $C=0$.
 :::
-::: errore Imporre le condizioni alla sola omogenea ¦ Imposing the conditions on the homogeneous part alone
+::: errore Condizioni iniziali sulla sola omogenea ¦ Initial conditions on the homogeneous part alone
 Le costanti $c_1$ e $c_2$ si trovano sulla soluzione completa, quando la particolare è già stata aggiunta.
 @ The constants $c_1$ and $c_2$ are found on the complete solution, when the particular one has already been added.
 :::
 
 # esercizi
-::: esercizio Due separabili ¦ Two separable ones [base]
+::: esercizio Equazioni a variabili separabili ¦ Separable equations [base]
 Risolvi $y'=2xy$ con $y(0)=3$ e $y'=\tfrac xy$ con $y(0)=2$.
 @ Solve $y'=2xy$ with $y(0)=3$ and $y'=\tfrac xy$ with $y(0)=2$.
 >>> soluzione
@@ -209,7 +209,7 @@ Risolvi $y'=2xy$ con $y(0)=3$ e $y'=\tfrac xy$ con $y(0)=2$.
 **La seconda.** $\tfrac{y^2}2=\tfrac{x^2}2+C$ con $C=2$: $y=\sqrt{x^2+4}$. Verifica: $y'=\tfrac x{\sqrt{x^2+4}}$.
 @ **The second.** $\tfrac{y^2}2=\tfrac{x^2}2+C$ with $C=2$: $y=\sqrt{x^2+4}$. Check: $y'=\tfrac x{\sqrt{x^2+4}}$.
 :::
-::: esercizio Tre equazioni caratteristiche ¦ Three characteristic equations [base]
+::: esercizio Equazioni caratteristiche ¦ Characteristic equations [base]
 Scrivi la soluzione generale di $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
 @ Write the general solution of $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
 >>> soluzione
@@ -222,7 +222,7 @@ Scrivi la soluzione generale di $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
 **Radici $\pm2i$.** $c_1\cos2x+c_2\sin2x$: oscillazione senza smorzamento.
 @ **Roots $\pm2i$.** $c_1\cos2x+c_2\sin2x$: undamped oscillation.
 :::
-::: esercizio Con una forzante ¦ With a forcing term [medio]
+::: esercizio Equazione con termine noto lineare ¦ Equation with a linear forcing term [medio]
 Risolvi $y''+y'-2y=4x$ con $y(0)=0$, $y'(0)=0$.
 @ Solve $y''+y'-2y=4x$ with $y(0)=0$, $y'(0)=0$.
 >>> soluzione
@@ -235,7 +235,7 @@ Risolvi $y''+y'-2y=4x$ con $y(0)=0$, $y'(0)=0$.
 **Le condizioni.** $c_1+c_2=1$, $c_1-2c_2=2$: $c_1=\tfrac43$, $c_2=-\tfrac13$. Quindi $y=\tfrac43e^x-\tfrac13e^{-2x}-2x-1$.
 @ **The conditions.** $c_1+c_2=1$, $c_1-2c_2=2$: $c_1=\tfrac43$, $c_2=-\tfrac13$. Hence $y=\tfrac43e^x-\tfrac13e^{-2x}-2x-1$.
 :::
-::: esercizio La corrente in un circuito ¦ The current in a circuit [medio]
+::: esercizio Transitorio di un circuito RL ¦ Transient of an RL circuit [medio]
 In un circuito con $R=10\ \Omega$ e $L=2$ H si accende una tensione di $20$ V: $2i'+10i=20$, $i(0)=0$. Trova $i(t)$ e l'istante in cui raggiunge il $95\%$ del valore finale.
 @ In a circuit with $R=10\ \Omega$ and $L=2$ H a voltage of $20$ V is switched on: $2i'+10i=20$, $i(0)=0$. Find $i(t)$ and the instant when it reaches $95\%$ of the final value.
 >>> soluzione
@@ -248,7 +248,7 @@ In un circuito con $R=10\ \Omega$ e $L=2$ H si accende una tensione di $20$ V: $
 **Il tempo.** $e^{-5t}=0{,}05$ dà $t=\tfrac{\ln20}5=0{,}60$ s, tre costanti di tempo.
 @ **The time.** $e^{-5t}=0.05$ gives $t=\tfrac{\ln20}5=0.60$ s, three time constants.
 :::
-::: esercizio Una sostituzione che linearizza ¦ A substitution that linearises [avanzato]
+::: esercizio Equazione di Bernoulli ¦ Bernoulli equation [avanzato]
 Risolvi $y'=y-y^2e^x$ con $y(0)=1$ ponendo $u=\tfrac1y$.
 @ Solve $y'=y-y^2e^x$ with $y(0)=1$ by setting $u=\tfrac1y$.
 >>> soluzione
@@ -263,7 +263,7 @@ Risolvi $y'=y-y^2e^x$ con $y(0)=1$ ponendo $u=\tfrac1y$.
 :::
 
 # domande
-::: domanda Riconoscere la famiglia ¦ Recognising the family
+::: domanda Classificazione di un'equazione ¦ Classification of an equation
 $y'=e^{x+y}$ è:
 @ $y'=e^{x+y}$ is:
 (x) A variabili separabili. | $e^{x+y}=e^xe^y$: si porta $e^{-y}$ a sinistra.
@@ -273,7 +273,7 @@ $y'=e^{x+y}$ è:
 ( ) Risolvibile soltanto a passi. | Il prodotto si vede scomponendo l'esponente.
 @ Solvable only by steps. | The product appears on splitting the exponent.
 :::
-::: domanda Leggere le radici ¦ Reading the roots
+::: domanda Interpretazione di radici complesse ¦ Interpretation of complex roots
 Un'equazione caratteristica ha radici $-0{,}1\pm3i$. La soluzione:
 @ A characteristic equation has roots $-0.1\pm3i$. The solution:
 ( ) Oscilla con ampiezza che cresce. | La parte reale è negativa.
@@ -283,7 +283,7 @@ Un'equazione caratteristica ha radici $-0{,}1\pm3i$. La soluzione:
 ( ) Decade senza oscillare. | Accadrebbe con radici reali.
 @ Decays without oscillating. | That would happen with real roots.
 :::
-::: domanda Scegliere la particolare ¦ Choosing the particular solution
+::: domanda Soluzione particolare in risonanza ¦ Particular solution at resonance
 Per $y''+4y=\sin2x$ quale forma conviene provare?
 @ For $y''+4y=\sin2x$ which form should we try?
 ( ) $A\cos2x+B\sin2x$ | Risolve già l'omogenea: sostituendo si ottiene zero.

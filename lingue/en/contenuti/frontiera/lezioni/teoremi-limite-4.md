@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Measuring a lake with stones
+::: problema Estimate of an area with random points
 A lake of irregular shape lies inside a square field of known area. You have only some stones and a helicopter. How can you estimate its surface? And with what precision?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione One more digit
+::: previsione Cost of one digit of precision
 We estimate $\pi$ by throwing random points into a square and counting those inside the circle. With ten thousand points we get about two correct digits. How many are needed for one more digit?
 ( ) Twenty thousand.
 ( ) A hundred thousand.
@@ -78,7 +78,7 @@ For a survey the points are the people, and the difficulty lies in really drawin
 | like $x^{-\alpha}$, $1<\alpha\le 2$ | finite | infinite | file sizes, cities |
 | like $x^{-\alpha}$, $\alpha\le 1$ | infinite | infinite | energy of some earthquakes |
 
-::: approfondimento Two million wrong answers
+::: approfondimento Literary Digest poll
 In 1936 the American magazine *Literary Digest* mailed ten million ballots and received more than two million back. It predicted that Roosevelt would lose the election with $43\%$ of the vote. He took $61\%$. George Gallup, with a sample of about fifty thousand people, had predicted the victory. The magazine's addresses came from telephone directories and car registers, that is from the better-off families, and those who replied were the most discontented. The random error, with two million answers, was three hundredths of a point; the bias, eighteen points. The magazine closed shortly afterwards. The question “how many are they?” always comes after the question “how did they get here?”.
 :::
 
@@ -92,7 +92,7 @@ In 1936 the American magazine *Literary Digest* mailed ten million ballots and r
 
 ## Worked examples {#esempi}
 
-::: esempio The same area with fewer points
+::: esempio Variance reduction
 $\pi$ can also be written as $\int_0^1 4\sqrt{1-x^2}\,dx$. Compare the estimate by averaging $4\sqrt{1-U^2}$ with the counting of points.
 
 **The variance of the mean.** $E(16(1-U^2))-\pi^2=16\cdot\tfrac23-\pi^2\approx 0.797$.
@@ -102,7 +102,7 @@ $\pi$ can also be written as $\int_0^1 4\sqrt{1-x^2}\,dx$. Compare the estimate 
 **The reason.** The second method uses the exact height of the curve instead of drawing it at random: every part that we know how to calculate should be taken away from chance.
 :::
 
-::: esempio How much to set aside
+::: esempio Reserve of an insurance company
 A company has $10\,000$ independent policies; each, with probability $0.01$, costs $10\,000$ euros. How much capital covers the losses in $99\%$ of years? And a company with $100$ policies?
 
 **The large one.** Claims: mean $100$, standard deviation $\sqrt{99}\approx 9.95$. At $99\%$: $100+2.33\cdot 9.95\approx 123$, that is $1.23$ million, $123$ euros per policy.
@@ -112,7 +112,7 @@ A company has $10\,000$ independent policies; each, with probability $0.01$, cos
 **The reading.** Risk shared among many costs almost as much as the mean loss. The delicate assumption is independence: a flood hits a thousand houses together.
 :::
 
-::: esempio Where the mass lies
+::: esempio Concentration in a power law
 The sizes of the files on a server have $P(X>x)=x^{-1.2}$ for $x\ge 1$, in megabytes. What does a file weigh on average? What part of the space is taken by the files beyond a hundred megabytes?
 
 **The mean.** The density is $1.2\,x^{-2.2}$, and $\int_1^\infty 1.2\,x^{-1.2}dx=\tfrac{1.2}{0.2}=6$ megabytes.
@@ -155,21 +155,21 @@ At every step the points are multiplied by a hundred and the error is divided by
 
 ## Common mistakes {#errori}
 
-::: errore Giving the estimate without the error
+::: errore Estimate without uncertainty
 $\hat\pi=3.16$ alone is unusable. $3.16\pm 0.02$ says that the true value is reasonably close. The standard error costs one line of program.
 :::
 
-::: errore Increasing $n$ when the problem is the bias
+::: errore Bias and sample size
 Ten times more answers from the same wrong list tighten the net around the wrong number.
 :::
 
-::: errore Estimating a rare event without ever having seen it
+::: errore Rare event never observed
 For a probability of one in a million, a million simulations produce one on average. For an error of $10\%$ we need a hundred million, or a method that forces the event and corrects the weights.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How many points for pi [base]
+::: esercizio Number of points for estimating $\pi$ [base]
 With the method of points, how many are needed for two standard errors to equal $0.001$?
 >>> soluzione
 **The condition.** $\tfrac{2\cdot 1.64}{\sqrt n}=0.001$, $\sqrt n=3280$.
@@ -177,7 +177,7 @@ With the method of points, how many are needed for two standard errors to equal 
 **The number.** About $1.1\cdot 10^7$.
 :::
 
-::: esercizio The lake [base]
+::: esercizio Area of a lake [base]
 The field measures $4$ km²; out of $400$ stones $130$ end up in the water. Estimate the area of the lake and its standard error.
 >>> soluzione
 **The estimate.** $\hat p=0.325$; area $1.30$ km².
@@ -185,7 +185,7 @@ The field measures $4$ km²; out of $400$ stones $130$ end up in the water. Esti
 **The error.** $4\sqrt{\tfrac{0.325\cdot 0.675}{400}}\approx 0.094$ km².
 :::
 
-::: esercizio Bias and number [medio]
+::: esercizio Trade-off between bias and variance [medio]
 Method A has bias $0.03$ and standard deviation per observation $0.5$; method B has no bias and standard deviation $1$. With $n=100$ which has the smaller mean squared error? And with $n=2500$?
 >>> soluzione
 **With a hundred.** A: $0.0025+0.0009=0.0034$. B: $0.01$. A is better.
@@ -195,7 +195,7 @@ Method A has bias $0.03$ and standard deviation per observation $0.5$; method B 
 **The reading.** A small bias can be worthwhile with few data, and dominates when the data are many.
 :::
 
-::: esercizio Mean and variance of a tail [medio]
+::: esercizio Moments of a power law [medio]
 $P(X>x)=x^{-\alpha}$ for $x\ge 1$. For which $\alpha$ does the mean exist, and what is it? For which does the variance exist? Calculate the mean for $\alpha=1.5$ and $\alpha=3$.
 >>> soluzione
 **The mean.** $\int_1^\infty\alpha x^{-\alpha}dx=\tfrac{\alpha}{\alpha-1}$ if $\alpha>1$: $3$ and $1.5$.
@@ -205,7 +205,7 @@ $P(X>x)=x^{-\alpha}$ for $x\ge 1$. For which $\alpha$ does the mean exist, and w
 **The reading.** With $\alpha=1.5$ the mean exists and samples reach it extremely slowly.
 :::
 
-::: esercizio Forcing a rare event [avanzato]
+::: esercizio Importance sampling [avanzato]
 We want to estimate $p=P(X>10)$ for $X$ exponential with mean $1$, that is $e^{-10}\approx 4.5\cdot 10^{-5}$. Instead of drawing $X$, we draw $Y$ exponential with mean $10$ and average $w(Y)=\dfrac{e^{-Y}}{\frac1{10}e^{-Y/10}}$ when $Y>10$, zero otherwise. Why is the expected value $p$? How many useful draws do we get out of a thousand?
 >>> soluzione
 **The expected value.** $\int_{10}^\infty w(y)\,\tfrac1{10}e^{-y/10}dy=\int_{10}^\infty e^{-y}dy=p$: the weight corrects the wrong density.
@@ -219,21 +219,21 @@ We want to estimate $p=P(X>10)$ for $X$ exponential with mean $1$, that is $e^{-
 
 ## Did you get it? {#domande}
 
-::: domanda Twenty dimensions
+::: domanda Monte Carlo in high dimension
 Why in twenty dimensions does the Monte Carlo method beat a regular grid?
 ( ) Its error decreases faster with $n$. | It always goes like $\tfrac1{\sqrt n}$, which in one dimension is slow.
 (x) Its error ignores the dimension, while the points of a grid grow like $10^{20}$. | The variance depends on $g$, regardless of the number of variables.
 ( ) It is always exact. | It gives an estimate with a random error.
 :::
 
-::: domanda An enormous survey
+::: domanda Large voluntary sample
 A website collects three million voluntary answers. Is the result reliable?
 ( ) Yes: with three million the error is tiny. | It is the random error that is tiny; the bias stays whole.
 ( ) Yes, if the website is serious. | The seriousness of the site leaves the selection of those who answer intact.
 (x) It describes those who visit the site and choose to answer. | For the whole country we need a sample drawn at random.
 :::
 
-::: domanda A mean that moves
+::: domanda Unstable mean and heavy tails
 After a thousand observations the mean of the losses is stable; the thousand and first doubles it. What does this suggest?
 (x) A heavy tail: the mean is dominated by a few huge cases. | The single observation is worth as much as the other thousand together.
 ( ) A transcription error, to be removed. | It should be checked, and in these phenomena such values are expected.

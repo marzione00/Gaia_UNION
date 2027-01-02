@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una strada a senso unico
+::: problema Asimmetria fra derivazione e integrazione
 Derivare $x\sin(x^2)$ richiede trenta secondi e nessuna fantasia. Risalire da $x\cos(x^2)$ alla sua primitiva è facile se si vede il trucco. Togliendo la $x$ davanti, $\cos(x^2)$, il trucco sparisce: una primitiva esiste, e nessuna combinazione di funzioni note la esprime. Come si procede quando la strada di ritorno è senza segnali?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quale delle tre
+::: previsione Riconoscimento di una sostituzione
 Per quale di questi integrali la sostituzione $u=x^2$ funziona subito?
 ( ) $\int\cos(x^2)\,dx$
 (x) $\int x\,e^{x^2}\,dx$
@@ -95,7 +95,7 @@ Davanti a un integrale nuovo conviene un ordine fisso.
 
 Due verifiche costano poco e scoprono quasi ogni errore: derivare il risultato, e confrontare l'integrale definito con una stima a strisce.
 
-::: approfondimento Quando la primitiva non ha nome
+::: approfondimento Teorema di Liouville
 Nel 1835 Joseph Liouville dimostrò che le primitive di $e^{-x^2}$, di $\tfrac{\sin x}x$ e di molte altre funzioni semplici sfuggono a ogni combinazione finita di potenze, radici, esponenziali, logaritmi e funzioni trigonometriche. Le aree ci sono, e manca soltanto un nome per scriverle. Alle più usate il nome è stato dato: la funzione degli errori per la campana, il seno integrale per le antenne, gli integrali ellittici per il pendolo ampio. Nel 1969 Robert Risch trovò un procedimento che decide, per una classe vastissima di funzioni, se una primitiva elementare esiste e in caso affermativo la costruisce: i programmi di calcolo simbolico ne usano una versione. Un problema che per tre secoli aveva chiesto intuito è diventato in larga parte un algoritmo.
 :::
 
@@ -107,7 +107,7 @@ Nel 1835 Joseph Liouville dimostrò che le primitive di $e^{-x^2}$, di $\tfrac{\
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un cambio di unità con gli estremi
+::: esempio Sostituzione in un integrale definito
 $\displaystyle\int_0^2x\,e^{-x^2}dx$
 
 **La variabile.** $u=x^2$, $du=2x\,dx$, quindi $x\,dx=\tfrac12du$.
@@ -117,7 +117,7 @@ $\displaystyle\int_0^2x\,e^{-x^2}dx$
 **L'integrale.** $\tfrac12\int_0^4e^{-u}du=\tfrac12\left(1-e^{-4}\right)=0{,}4908$. Tornare a $x$ è superfluo, perché gli estremi sono già convertiti.
 :::
 
-::: esempio Un'equazione al posto di un calcolo
+::: esempio Integrazione per parti ciclica
 $I=\displaystyle\int e^x\cos x\,dx$
 
 **Prima volta per parti.** $u=\cos x$, $v'=e^x$: $I=e^x\cos x+\int e^x\sin x\,dx$.
@@ -127,7 +127,7 @@ $I=\displaystyle\int e^x\cos x\,dx$
 **L'equazione.** $2I=e^x(\cos x+\sin x)$, quindi $I=\tfrac{e^x}2(\sin x+\cos x)+C$. L'integrale è tornato uguale a sé stesso, e questo è bastato per trovarlo.
 :::
 
-::: esempio Il logaritmo da solo
+::: esempio Integrale del logaritmo
 $\displaystyle\int_1^e\ln x\,dx$
 
 **Il prodotto nascosto.** $\ln x=\ln x\cdot1$. Si prende $u=\ln x$ e $v'=1$, quindi $u'=\tfrac1x$ e $v=x$.
@@ -137,7 +137,7 @@ $\displaystyle\int_1^e\ln x\,dx$
 **Lo sguardo sulla figura.** L'area sotto $\ln x$ fra $1$ ed $e$ è un rettangolo di base $e$ e altezza $1$ meno l'area a sinistra della curva, cioè $\int_0^1e^y\,dy=e-1$. È il disegno di questa lezione, letto di lato.
 :::
 
-::: esempio Una popolazione con un tetto
+::: esempio Equazione logistica
 Una popolazione $y$, misurata in frazione del massimo, cresce al ritmo $y(1-y)$ al mese. Quanto tempo impiega a passare dal $10\%$ al $90\%$?
 
 **Il tempo come integrale.** Per crescere di $dy$ serve il tempo $\tfrac{dy}{y(1-y)}$: il totale è $\int_{0{,}1}^{0{,}9}\tfrac{dy}{y(1-y)}$.
@@ -174,21 +174,21 @@ L'ultima primitiva contiene un errore vero, lasciato apposta: il fattore giusto 
 
 ## Gli errori tipici {#errori}
 
-::: errore Cambiare la variabile e lasciare gli estremi
+::: errore Estremi non aggiornati dopo la sostituzione
 In $\int_0^2x\,e^{-x^2}dx$ con $u=x^2$ gli estremi diventano $0$ e $4$. Lasciando $0$ e $2$ si ottiene $0{,}4323$, un numero credibile e sbagliato.
 :::
 
-::: errore Integrare un prodotto fattore per fattore
+::: errore Integrale di un prodotto fattore per fattore
 L'integrale di $x\cos x$ è $x\sin x+\cos x$. Moltiplicare le due primitive darebbe $\tfrac{x^2}2\sin x$, e basta derivarlo per vedere che è un'altra cosa.
 :::
 
-::: errore Scegliere le parti al rovescio
+::: errore Scelta inefficace delle parti
 In $\int x\,e^x\,dx$ con $u=e^x$ e $v'=x$ compare $\int\tfrac{x^2}2e^x\,dx$, più difficile di prima. Se l'integrale nuovo è peggiore, si scambiano i ruoli. Un altro giro a vuoto nasce scambiandoli a metà strada: la seconda integrazione annulla la prima e si ritorna al punto di partenza.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre sostituzioni [base]
+::: esercizio Integrali per sostituzione [base]
 Calcola $\int\cos(3x)\,dx$, $\int\tfrac{x}{1+x^2}\,dx$ e $\int_0^{\pi/2}\sin^2x\cos x\,dx$.
 >>> soluzione
 **La prima.** $u=3x$: $\tfrac13\sin(3x)+C$.
@@ -198,7 +198,7 @@ Calcola $\int\cos(3x)\,dx$, $\int\tfrac{x}{1+x^2}\,dx$ e $\int_0^{\pi/2}\sin^2x\
 **La terza.** $u=\sin x$, estremi $0$ e $1$: $\int_0^1u^2du=\tfrac13$.
 :::
 
-::: esercizio Due volte per parti [base]
+::: esercizio Integrazione per parti ripetuta [base]
 Calcola $\int_0^\pi x\sin x\,dx$ e $\int x^2e^x\,dx$.
 >>> soluzione
 **Il primo.** $\big[-x\cos x\big]_0^\pi+\int_0^\pi\cos x\,dx=\pi+0=\pi$.
@@ -206,7 +206,7 @@ Calcola $\int_0^\pi x\sin x\,dx$ e $\int x^2e^x\,dx$.
 **Il secondo.** $x^2e^x-2\int xe^x\,dx=(x^2-2x+2)\,e^x+C$. Ogni passaggio abbassa di uno il grado della potenza.
 :::
 
-::: esercizio Una frazione in due [medio]
+::: esercizio Scomposizione in fratti semplici [medio]
 Calcola $\int_0^1\dfrac{dx}{x^2+3x+2}$ e $\int\dfrac{x^2}{x^2+1}\,dx$.
 >>> soluzione
 **Il primo.** $\tfrac1{(x+1)(x+2)}=\tfrac1{x+1}-\tfrac1{x+2}$, quindi $\left[\ln\tfrac{x+1}{x+2}\right]_0^1=\ln\tfrac23-\ln\tfrac12=\ln\tfrac43$.
@@ -214,7 +214,7 @@ Calcola $\int_0^1\dfrac{dx}{x^2+3x+2}$ e $\int\dfrac{x^2}{x^2+1}\,dx$.
 **Il secondo.** I gradi sono uguali, e si divide: $1-\tfrac1{x^2+1}$. L'integrale è $x-\arctan x+C$.
 :::
 
-::: esercizio L'area del cerchio [medio]
+::: esercizio Sostituzione trigonometrica e area del cerchio [medio]
 Con $x=a\sin t$ calcola $\int_0^a\sqrt{a^2-x^2}\,dx$ e ricava l'area del cerchio di raggio $a$.
 >>> soluzione
 **La conversione.** $dx=a\cos t\,dt$, $\sqrt{a^2-x^2}=a\cos t$, estremi $0$ e $\tfrac\pi2$.
@@ -224,7 +224,7 @@ Con $x=a\sin t$ calcola $\int_0^a\sqrt{a^2-x^2}\,dx$ e ricava l'area del cerchio
 **Il cerchio.** Quattro quarti: $\pi a^2$.
 :::
 
-::: esercizio Una scala di integrali [avanzato]
+::: esercizio Formula ricorsiva per le potenze del seno [avanzato]
 Sia $I_n=\int_0^{\pi/2}\sin^nx\,dx$. Dimostra per parti che $I_n=\tfrac{n-1}nI_{n-2}$ e calcola $I_4$ e $I_5$.
 >>> soluzione
 **Le parti.** $u=\sin^{n-1}x$, $v'=\sin x$: il termine ai bordi è zero e $I_n=(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx$.
@@ -236,21 +236,21 @@ Sia $I_n=\int_0^{\pi/2}\sin^nx\,dx$. Dimostra per parti che $I_n=\tfrac{n-1}nI_{
 
 ## Hai capito? {#domande}
 
-::: domanda Quale metodo
+::: domanda Scelta del metodo per $\int x^3\ln x\,dx$
 Per $\int x^3\ln x\,dx$ la prima mossa sensata è:
 ( ) La sostituzione $u=x^3$. | Resta $\ln x$, che in $u$ si trascina una radice.
 (x) Per parti, con $u=\ln x$. | Derivando il logaritmo diventa $\tfrac1x$, e resta una potenza: $\tfrac{x^4}4\ln x-\tfrac{x^4}{16}$.
 ( ) Per parti, con $u=x^3$. | Servirebbe la primitiva di $\ln x$, e l'integrale si complica.
 :::
 
-::: domanda Il fattore di conversione
+::: domanda Fattore di scala in una sostituzione
 Con $u=5x+1$, l'integrale $\int_0^1(5x+1)^3\,dx$ diventa:
 ( ) $\int_0^1u^3\,du$ | Mancano la conversione di $dx$ e quella degli estremi.
 ( ) $5\int_1^6u^3\,du$ | $du=5\,dx$, quindi $dx=\tfrac15du$: il fattore sta al contrario.
 (x) $\tfrac15\int_1^6u^3\,du$ | Estremi $1$ e $6$, e $dx=\tfrac15du$.
 :::
 
-::: domanda Una primitiva senza nome
+::: domanda Integrale privo di primitiva elementare
 Serve $\int_0^1\cos(x^2)\,dx$. Che cosa conviene fare?
 ( ) Concludere che l'integrale non esiste. | La funzione è continua, quindi l'area esiste.
 (x) Calcolarlo con le strisce o con uno sviluppo di Taylor. | Entrambi danno $0{,}9045$, con l'errore sotto controllo.

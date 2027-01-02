@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un graffio sul disco ¦ A scratch on the disc
+::: problema Correzione degli errori di trasmissione ¦ Correction of transmission errors
 Una sonda lontana invia una fotografia come una lunga fila di $0$ e di $1$. Lungo la strada qualche cifra si rovescia. La sonda non può ripetere, eppure a terra l'immagine arriva perfetta. Lo stesso accade a un disco con un graffio e a un codice a quadretti con un angolo strappato. Come si può correggere un errore senza conoscere l'originale?
 @ A distant probe sends a photograph as a long row of $0$s and $1$s. Along the way some digits flip. The probe cannot repeat, and yet on the ground the image arrives perfect. The same happens to a disc with a scratch and to a square code with a torn corner. How can an error be corrected without knowing the original?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Addresses cannot be added. Coordinates can: the sum of two sounds has the sum of the coordinates as its coordinates.
 
 # esperimento
-::: previsione Tre cifre di controllo ¦ Three check digits
+::: previsione Capacità delle cifre di controllo ¦ Capability of the check digits
 Un messaggio di quattro cifre binarie viene allungato a sette, aggiungendo tre cifre di controllo. Quante parole di sette cifre sono ammesse, su $128$ possibili?
 @ A message of four binary digits is lengthened to seven, by adding three check digits. How many seven-digit words are allowed, out of $128$ possible ones?
 ( ) $7$, una per posizione.
@@ -94,7 +94,7 @@ Un codice con distanza $d$ riconosce fino a $d-1$ errori e ne corregge fino a $\
 | $\mathbb{F}_2^n$ | leggere i bit: $\vect{e}_1,\dots,\vect{e}_n$ | codificare: una base di $C$, completata |
 @ | $\mathbb{F}_2^n$ | reading the bits: $\vect{e}_1,\dots,\vect{e}_n$ | encoding: a basis of $C$, completed |
 
-::: approfondimento Condividere un segreto ¦ Sharing a secret
+::: approfondimento Condivisione di un segreto ¦ Secret sharing
 La base dei valori permette un gioco utile. Un segreto numerico $s$ diventa il termine noto di un polinomio di grado $2$ con gli altri coefficienti scelti a caso, e a cinque persone si consegna un valore ciascuna: $p(1),p(2),\dots,p(5)$. Tre persone qualsiasi hanno abbastanza coordinate per ricostruire $p$, e quindi $s=p(0)$. Due sole restano nell'incertezza completa: per ogni ipotesi su $s$ esiste una parabola che attraversa i loro due punti. È lo schema di Shamir, del 1979, e in pratica lo si usa con i resti di una divisione, perché ogni valore sia davvero equiprobabile.
 @ The basis of the values allows a useful game. A numerical secret $s$ becomes the constant term of a polynomial of degree $2$ whose other coefficients are chosen at random, and five people each receive a value: $p(1),p(2),\dots,p(5)$. Any three people have enough coordinates to reconstruct $p$, and hence $s=p(0)$. Two alone remain in complete uncertainty: for every guess about $s$ there is a parabola passing through their two points. It is Shamir's scheme, of 1979, and in practice it is used with the remainders of a division, so that every value is truly equally likely.
 :::
@@ -108,7 +108,7 @@ La base dei valori permette un gioco utile. Un segreto numerico $s$ diventa il t
 @ **The correction of an error.** If $\vect{c}\in C$ is transmitted and bit $j$ flips, we receive $\vect{r}=\vect{c}+\vect{e}_j$. Then $H\vect{r}=H\vect{c}+H\vect{e}_j=H\vect{e}_j$, column $j$: read in base two, it is precisely the number $j$. $\square$
 
 # esempi
-::: esempio Una parabola dai suoi valori ¦ A parabola from its values
+::: esempio Interpolazione di Lagrange ¦ Lagrange interpolation
 Scrivere il polinomio che vale $2$, $3$, $8$ in $x=0,1,2$ senza risolvere sistemi.
 @ Write the polynomial that takes the values $2$, $3$, $8$ at $x=0,1,2$ without solving systems.
 **La base.** $\ell_0=\tfrac{(x-1)(x-2)}{2}$, $\ell_1=-x(x-2)$, $\ell_2=\tfrac{x(x-1)}{2}$.
@@ -118,7 +118,7 @@ Scrivere il polinomio che vale $2$, $3$, $8$ in $x=0,1,2$ senza risolvere sistem
 **La lettura.** È la stessa parabola trovata nel laboratorio. Lì si risolveva un sistema, qui i valori sono già le coordinate, e il lavoro sta nel costruire la base.
 @ **The reading.** It is the same parabola found in the laboratory. There we solved a system, here the values are already the coordinates, and the work lies in building the basis.
 :::
-::: esempio Correggere una parola ¦ Correcting a word
+::: esempio Decodifica con la sindrome ¦ Syndrome decoding
 Si riceve $\vect{r}=0110111$. C'è un errore? Dove?
 @ We receive $\vect{r}=0110111$. Is there an error? Where?
 **La sindrome.** Gli $1$ stanno nelle posizioni $2,3,5,6,7$. Si sommano le colonne corrispondenti: $010+011+101+110+111$. Per la prima cifra $0+0+1+1+1=1$; per la seconda $1+1+0+1+1=0$; per la terza $0+1+1+0+1=1$.
@@ -128,7 +128,7 @@ Si riceve $\vect{r}=0110111$. C'è un errore? Dove?
 **Il controllo.** Ora gli $1$ stanno in $2,3,6,7$: $010+011+110+111=000$. La parola è ammessa.
 @ **The check.** Now the $1$s are in $2,3,6,7$: $010+011+110+111=000$. The word is allowed.
 :::
-::: esempio Un segnale in due basi ¦ A signal in two bases
+::: esempio Scomposizione di un segnale di quattro campioni ¦ Decomposition of a four-sample signal
 Quattro campioni di un segnale: $(5,1,5,1)$. Le onde $\vect{w}_0=(1,1,1,1)$ e $\vect{w}_2=(1,-1,1,-1)$ sono la nota costante e la più rapida possibile. Come si scrive il segnale?
 @ Four samples of a signal: $(5,1,5,1)$. The waves $\vect{w}_0=(1,1,1,1)$ and $\vect{w}_2=(1,-1,1,-1)$ are the constant note and the fastest possible one. How is the signal written?
 **Le coordinate.** $a+b=5$ e $a-b=1$: $a=3$, $b=2$. Quindi $(5,1,5,1)=3\vect{w}_0+2\vect{w}_2$.
@@ -164,21 +164,21 @@ print(⟦corrette¦corrected⟧, "⟦su¦out of⟧", 7 * len(⟦codice¦code⟧)
 ```
 
 # errori
-::: errore Fidarsi del polinomio fuori dai punti ¦ Trusting the polynomial outside the points
+::: errore Estrapolazione di un polinomio interpolante ¦ Extrapolation of an interpolating polynomial
 Un polinomio passa sempre per $n+1$ punti, e fra un punto e l'altro può oscillare moltissimo, soprattutto quando il grado è alto. Attraversare i dati è un'altra cosa rispetto a descrivere il fenomeno che li ha prodotti.
 @ A polynomial always passes through $n+1$ points, and between one point and the next it may oscillate a great deal, especially when the degree is high. Passing through the data is a different matter from describing the phenomenon that produced them.
 :::
-::: errore Correggere due errori con un codice che ne corregge uno ¦ Correcting two errors with a code that corrects one
+::: errore Errori oltre la capacità del codice ¦ Errors beyond the capability of the code
 Con due bit rovesciati la sindrome del codice di Hamming indica un terzo bit, innocente, e la correzione peggiora la parola. Per questo si aggiunge spesso un bit di parità, che distingue un errore da due.
 @ With two flipped bits the syndrome of the Hamming code points to a third, innocent bit, and the correction makes the word worse. This is why a parity bit is often added, which distinguishes one error from two.
 :::
-::: errore Usare $1+1=2$ con i bit ¦ Using $1+1=2$ with bits
+::: errore Aritmetica ordinaria applicata ai bit ¦ Ordinary arithmetic applied to bits
 In $\mathbb{F}_2$ si ha $1+1=0$, quindi ogni parola è l'opposto di se stessa, e sottrarre equivale a sommare. Due vettori diversi e non nulli sono sempre indipendenti, perché gli unici multipli di $\vect{v}$ sono $\vect{0}$ e $\vect{v}$.
 @ In $\mathbb{F}_2$ we have $1+1=0$, so every word is its own opposite, and subtracting is the same as adding. Two different non-zero vectors are always independent, because the only multiples of $\vect{v}$ are $\vect{0}$ and $\vect{v}$.
 :::
 
 # esercizi
-::: esercizio Una retta con Lagrange ¦ A line with Lagrange [base]
+::: esercizio Retta con i polinomi di Lagrange ¦ Line by Lagrange polynomials [base]
 Scrivi con i polinomi di Lagrange la retta per $(1,4)$ e $(3,10)$.
 @ Write the line through $(1,4)$ and $(3,10)$ with the Lagrange polynomials.
 >>> soluzione
@@ -188,7 +188,7 @@ Scrivi con i polinomi di Lagrange la retta per $(1,4)$ e $(3,10)$.
 **La combinazione.** $4\ell_0+10\ell_1=6-2x+5x-5=3x+1$.
 @ **The combination.** $4\ell_0+10\ell_1=6-2x+5x-5=3x+1$.
 :::
-::: esercizio Una parola ricevuta ¦ A received word [base]
+::: esercizio Correzione di una parola ricevuta ¦ Correction of a received word [base]
 Con il codice di Hamming $(7,4)$ si riceve $1010101$. È ammessa? E $1010100$?
 @ With the Hamming code $(7,4)$ we receive $1010101$. Is it allowed? And $1010100$?
 >>> soluzione
@@ -198,7 +198,7 @@ Con il codice di Hamming $(7,4)$ si riceve $1010101$. È ammessa? E $1010100$?
 **La seconda.** Posizioni $1,3,5$: $001+011+101=111$, cioè $7$. L'errore è nell'ultimo bit, e correggendolo si torna alla prima parola.
 @ **The second.** Positions $1,3,5$: $001+011+101=111$, that is $7$. The error is in the last bit, and correcting it we return to the first word.
 :::
-::: esercizio Un segnale di tre campioni ¦ A signal of three samples [medio]
+::: esercizio Scomposizione di un segnale di tre campioni ¦ Decomposition of a three-sample signal [medio]
 Scrivi $(4,1,1)$ nella base $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
 @ Write $(4,1,1)$ in the basis $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
 >>> soluzione
@@ -211,7 +211,7 @@ Scrivi $(4,1,1)$ nella base $(1,1,1)$, $(1,-1,0)$, $(1,1,-2)$.
 **La lettura.** $a=2$ è la media dei tre campioni; gli altri due coefficienti descrivono le differenze.
 @ **The reading.** $a=2$ is the mean of the three samples; the other two coefficients describe the differences.
 :::
-::: esercizio Codificare un messaggio ¦ Encoding a message [medio]
+::: esercizio Codifica nel codice di Hamming ¦ Encoding in the Hamming code [medio]
 Nel codice di Hamming le posizioni $3,5,6,7$ portano il messaggio e le posizioni $1,2,4$ il controllo. Codifica $1011$.
 @ In the Hamming code positions $3,5,6,7$ carry the message and positions $1,2,4$ the check. Encode $1011$.
 >>> soluzione
@@ -227,7 +227,7 @@ Nel codice di Hamming le posizioni $3,5,6,7$ portano il messaggio e le posizioni
 **La parola.** $0110011$, la stessa dell'esempio.
 @ **The word.** $0110011$, the same as in the example.
 :::
-::: esercizio Il codice perfetto ¦ The perfect code [avanzato]
+::: esercizio Perfezione del codice di Hamming ¦ Perfection of the Hamming code [avanzato]
 Mostra che ogni parola di sette bit è ammessa oppure dista esattamente uno da una sola parola ammessa.
 @ Show that every seven-bit word is allowed or lies at distance exactly one from a single allowed word.
 >>> soluzione
@@ -242,7 +242,7 @@ Mostra che ogni parola di sette bit è ammessa oppure dista esattamente uno da u
 :::
 
 # domande
-::: domanda Quattro valori di una retta ¦ Four values of a line
+::: domanda Coordinate e verifica di un modello lineare ¦ Coordinates and check of a linear model
 Si misura in quattro punti una grandezza che dovrebbe essere descritta da una retta. Quante delle misure sono superflue, se tutte sono esatte?
 @ A quantity that should be described by a line is measured at four points. How many of the measurements are superfluous, if all are exact?
 ( ) Nessuna, perché ogni misura aggiunge informazione. | Due valori individuano già la retta; gli altri si possono prevedere.
@@ -252,7 +252,7 @@ Si misura in quattro punti una grandezza che dovrebbe essere descritta da una re
 (x) Due, e servono a controllare. | $\mathcal P_1$ ha dimensione $2$. Le misure in più scoprono un errore.
 @ Two, and they serve as a check. | $\mathcal P_1$ has dimension $2$. The extra measurements reveal an error.
 :::
-::: domanda Sindrome nulla ¦ Zero syndrome
+::: domanda Interpretazione di una sindrome nulla ¦ Interpretation of a zero syndrome
 La sindrome di una parola ricevuta è $000$. Che cosa si può concludere?
 @ The syndrome of a received word is $000$. What can we conclude?
 ( ) Che durante il viaggio nessun bit è cambiato. | Tre errori nelle posizioni $1,2,3$ hanno sindrome nulla e passano inosservati.
@@ -262,7 +262,7 @@ La sindrome di una parola ricevuta è $000$. Che cosa si può concludere?
 ( ) Che la parola è $0000000$. | Tutte le $16$ parole ammesse hanno sindrome nulla.
 @ That the word is $0000000$. | All $16$ allowed words have zero syndrome.
 :::
-::: domanda La base adatta ¦ The right basis
+::: domanda Scelta della base per un segnale ¦ Choice of the basis for a signal
 Un segnale è la somma di due note pure. In quale base ha meno coordinate diverse da zero?
 @ A signal is the sum of two pure notes. In which basis does it have the fewest non-zero coordinates?
 ( ) Nella base dei campioni. | Un'onda è diversa da zero in quasi tutti gli istanti, quindi quasi tutte le coordinate lo sono.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Ventuno, trent'anni dopo ¦ Twenty-one, thirty years later
+::: problema Dimostrazioni sperimentali e loro limiti ¦ Experimental demonstrations and their limits
 L'algoritmo di Shor è del 1994. Nel 2001 una macchina ha scomposto $15$, nel 2012 un'altra ha scomposto $21$, con circuiti accorciati apposta per quei numeri. Le chiavi RSA in uso hanno $2048$ bit, cioè $617$ cifre. C'è da preoccuparsi?
 @ Shor's algorithm dates from 1994. In 2001 a machine factored $15$, in 2012 another factored $21$, with circuits shortened on purpose for those numbers. The RSA keys in use have $2048$ bits, that is $617$ digits. Is there reason to worry?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Il laboratorio confronta il lavoro necessario per una chiave RSA con il miglior metodo ordinario e con l'algoritmo di Shor. Le durate quantistiche contano porte Toffoli eseguite una dopo l'altra su qubit già corretti.
 @ The laboratory compares the work needed for an RSA key with the best ordinary method and with Shor's algorithm. The quantum durations count Toffoli gates run one after the other on already corrected qubits.
-::: previsione Raddoppiare la chiave ¦ Doubling the key
+::: previsione Effetto del raddoppio della chiave ¦ Effect of doubling the key
 Un amministratore propone di difendersi passando da chiavi di $2048$ bit a chiavi di $4096$. Di quanto si allunga il lavoro di chi usa l'algoritmo di Shor?
 @ An administrator proposes to defend against it by moving from $2048$-bit keys to $4096$-bit keys. By how much does the work of someone using Shor's algorithm lengthen?
 ( ) Di miliardi di volte.
@@ -88,7 +88,7 @@ Sono stime su macchine che non esistono, con ipotesi precise sulla qualità dei 
 Se i dati devono restare segreti per $s$ anni, cambiare i sistemi richiede $m$ anni, e la macchina arriva fra $q$ anni, allora con $s+m>q$ è già tardi: una parte dei messaggi registrati oggi verrà letta quando è ancora importante.
 @ If data must stay secret for $s$ years, changing the systems takes $m$ years, and the machine arrives in $q$ years, then with $s+m>q$ it is already late: part of the messages recorded today will be read while still important.
 :::
-::: approfondimento Le serrature nuove ¦ The new locks
+::: approfondimento Crittografia post-quantum ¦ Post-quantum cryptography
 I cifrari a chiave segreta reggono, perché contro di loro resta soltanto [la ricerca](unit:algoritmo-di-grover-4). Quelli a chiave pubblica vanno sostituiti con problemi in cui nessuno ha trovato un periodo nascosto, come certi [reticoli di punti](unit:crittografia-su-reticoli-1) in molte dimensioni. Nell'agosto del 2024 il NIST ha pubblicato i primi tre standard, uno per scambiare chiavi e due per firmare. Il 30 dicembre del 2026 ha anticipato il calendario: le curve ellittiche più comuni vietate nei suoi standard dopo il 2027, RSA sconsigliato dopo il 2028, ogni sistema vulnerabile da abbandonare entro il 2032. Una [lezione più avanti](unit:standard-e-migrazione-post-quantum-1) spiega come si fanno questi conti. I nuovi sistemi girano sui calcolatori di oggi, senza nessuna macchina quantistica.
 @ Secret-key ciphers hold, because against them only [the search](unit:algoritmo-di-grover-4) is left. Public-key ones must be replaced with problems in which nobody has found a hidden period, such as certain [lattices of points](unit:crittografia-su-reticoli-1) in many dimensions. In August 2024 NIST published the first three standards, one for exchanging keys and two for signing. On 30 December 2026 it brought the calendar forward: the most common elliptic curves forbidden in its standards after 2027, RSA discouraged after 2028, every vulnerable system to be abandoned by 2032. A [later lesson](unit:standard-e-migrazione-post-quantum-1) explains how these reckonings are made. The new systems run on today's computers, without any quantum machine.
 :::
@@ -100,7 +100,7 @@ I cifrari a chiave segreta reggono, perché contro di loro resta soltanto [la ri
 @ **The period of the logarithm.** Let $y=g^x$, and $f(s,t)=g^sy^{-t}=g^{s-xt}$. Then $f(s+x,t+1)=g^{s+x-xt-x}=f(s,t)$. Conversely $f(s,t)=f(s',t')$ requires $s-xt$ and $s'-xt'$ to be equal modulo the period $r$ of $g$. The pairs with the same value thus form a lattice of step $(x,1)$, plus the multiples of $r$ in each direction. Transforming both registers we read pairs $(k,l)$ tied by $kx+l\equiv0\pmod r$: from a single one, if $k$ is invertible, we get $x\equiv-l\,k^{-1}$. $\square$
 
 # esempi
-::: esempio Una chiave da 2048 bit ¦ A 2048-bit key
+::: esempio Risorse per una chiave di $2048$ bit ¦ Resources for a $2048$-bit key
 Con le formule del 2019, quanti qubit logici e quante Toffoli? Quanto dura a centomila Toffoli al secondo?
 @ With the 2019 formulas, how many logical qubits and how many Toffoli? How long does it take at a hundred thousand Toffoli per second?
 **I qubit.** $3\cdot2048=6144$, circa $6200$ con le correzioni piccole.
@@ -110,7 +110,7 @@ Con le formule del 2019, quanti qubit logici e quante Toffoli? Quanto dura a cen
 **La durata.** $2{,}6\cdot10^4$ secondi, poco più di sette ore. Centomila al secondo è la velocità che si immagina per macchine a superconduttori; con ioni o atomi sarebbero centinaia di volte più lente, e le ore diventerebbero mesi.
 @ **The duration.** $2.6\cdot10^4$ seconds, a little more than seven hours. A hundred thousand per second is the speed imagined for superconducting machines; with ions or atoms they would be hundreds of times slower, and the hours would become months.
 :::
-::: esempio Cartelle cliniche ¦ Medical records
+::: esempio Riservatezza a lungo termine ¦ Long-term confidentiality
 Un ospedale tiene cartelle che devono restare riservate per $30$ anni, e impiega $8$ anni a cambiare i sistemi. Quando dovrebbe cominciare, se la macchina arrivasse fra $20$ anni?
 @ A hospital keeps records that must stay confidential for $30$ years, and takes $8$ years to change its systems. When should it start, if the machine arrived in $20$ years?
 **Il conto.** $s+m=38$, più grande di $20$: con quella previsione avrebbe dovuto cominciare $18$ anni fa.
@@ -120,7 +120,7 @@ Un ospedale tiene cartelle che devono restare riservate per $30$ anni, e impiega
 **La lettura.** La data della macchina è incerta. La durata del segreto e quella del cambio si conoscono, e bastano a decidere.
 @ **The reading.** The date of the machine is uncertain. The duration of the secret and that of the change are known, and are enough to decide.
 :::
-::: esempio Un logaritmo piccolo ¦ A small logarithm
+::: esempio Logaritmo discreto modulo $23$ ¦ Discrete logarithm modulo $23$
 Modulo $23$, con $g=5$ di periodo $22$, è $y=8$. La macchina dà la coppia $k=3$, $l=4$. Quanto vale $x$?
 @ Modulo $23$, with $g=5$ of period $22$, $y=8$. The machine gives the pair $k=3$, $l=4$. What is $x$?
 **L'equazione.** $3x+4\equiv0\pmod{22}$, cioè $3x\equiv18$.
@@ -172,21 +172,21 @@ Le due velocità nella tabella sono ordini di grandezza plausibili, e cambiano l
 @ The two speeds in the table are plausible orders of magnitude, and change the duration from hours to months. The two resource columns stay the same for any technology.
 
 # errori
-::: errore Misurare il pericolo con il numero più grande scomposto ¦ Measuring the danger by the largest number factored
+::: errore Progresso misurato dal numero scomposto ¦ Progress measured by the factored number
 Le dimostrazioni su $15$ e $21$ usavano circuiti semplificati, spesso conoscendo già il periodo. Con quel trucco si può «scomporre» qualunque numero, anche di migliaia di cifre. Contano i qubit corretti e le porte affidabili.
 @ The demonstrations on $15$ and $21$ used simplified circuits, often already knowing the period. With that trick any number can be “factored”, even one of thousands of digits. What counts are corrected qubits and reliable gates.
 :::
-::: errore Confondere qubit reali e logici ¦ Confusing real and logical qubits
+::: errore Confusione fra qubit fisici e logici ¦ Confusion between physical and logical qubits
 Una macchina con seimila qubit reali è lontanissima dal rompere una chiave. Ne servono centinaia o migliaia per ogni qubit logico, e devono sbagliare meno di una certa soglia.
 @ A machine with six thousand real qubits is very far from breaking a key. Hundreds or thousands are needed for each logical qubit, and they must err less than a certain threshold.
 :::
-::: errore Rimandare perché la macchina non c'è ancora ¦ Putting it off because the machine does not exist yet
+::: errore Rinvio della migrazione ¦ Postponement of the migration
 I messaggi si possono registrare oggi e leggere domani. Per i segreti di lunga durata la data che conta è quella dell'intercettazione.
 @ Messages can be recorded today and read tomorrow. For long-lived secrets the date that counts is that of the interception.
 :::
 
 # esercizi
-::: esercizio Chiavi più lunghe ¦ Longer keys [base]
+::: esercizio Risorse per $3072$ e $4096$ bit ¦ Resources for $3072$ and $4096$ bits [base]
 Con le formule approssimate, quante Toffoli servono per $3072$ bit? Quante volte più che per $2048$?
 @ With the approximate formulas, how many Toffoli are needed for $3072$ bits? How many times more than for $2048$?
 >>> soluzione
@@ -196,7 +196,7 @@ Con le formule approssimate, quante Toffoli servono per $3072$ bit? Quante volte
 **Il rapporto.** $1{,}5^3=3{,}375$. I qubit logici crescono di metà: $9216$.
 @ **The ratio.** $1.5^3=3.375$. The logical qubits grow by half: $9216$.
 :::
-::: esercizio Da ore a giorni ¦ From hours to days [base]
+::: esercizio Durata e velocità delle porte di Toffoli ¦ Duration and speed of the Toffoli gates [base]
 La stima del 2025 usa $6{,}5\cdot10^9$ Toffoli. A quante al secondo corrisponde una durata di cinque giorni?
 @ The 2025 estimate uses $6.5\cdot10^9$ Toffoli. How many per second does a duration of five days correspond to?
 >>> soluzione
@@ -206,7 +206,7 @@ La stima del 2025 usa $6{,}5\cdot10^9$ Toffoli. A quante al secondo corrisponde 
 **Il ritmo.** $\tfrac{6{,}5\cdot10^9}{432\,000}\approx15\,000$ al secondo. Meno qubit, più porte, più tempo: è uno scambio voluto.
 @ **The rate.** $\tfrac{6.5\cdot10^9}{432\,000}\approx15\,000$ per second. Fewer qubits, more gates, more time: it is a deliberate trade.
 :::
-::: esercizio Quanto pochi errori ¦ How few errors [medio]
+::: esercizio Tasso di errore logico richiesto ¦ Required logical error rate [medio]
 Un calcolo usa $1400$ qubit logici per $6{,}5\cdot10^9$ passi. Quanto deve valere al più l'errore di un qubit logico per passo, perché la probabilità di arrivare in fondo senza guasti sia almeno $\tfrac12$?
 @ A computation uses $1400$ logical qubits for $6.5\cdot10^9$ steps. What is the largest error of a logical qubit per step for the probability of reaching the end without faults to be at least $\tfrac12$?
 >>> soluzione
@@ -219,7 +219,7 @@ Un calcolo usa $1400$ qubit logici per $6{,}5\cdot10^9$ passi. Quanto deve valer
 **La distanza.** I qubit reali migliori sbagliano intorno a $10^{-3}$: la correzione deve guadagnare dieci ordini di grandezza.
 @ **The distance.** The best real qubits err around $10^{-3}$: correction must gain ten orders of magnitude.
 :::
-::: esercizio Il margine ¦ The margin [medio]
+::: esercizio Margine temporale per la migrazione ¦ Time margin for the migration [medio]
 Un'azienda firma aggiornamenti per automobili che circolano $15$ anni, e impiega $4$ anni a cambiare il sistema di firma. Che cosa succede se la macchina arriva fra $12$ anni? Il rischio è lo stesso di chi protegge un segreto?
 @ A company signs updates for cars that stay on the road for $15$ years, and takes $4$ years to change the signature system. What happens if the machine arrives in $12$ years? Is the risk the same as for someone protecting a secret?
 >>> soluzione
@@ -232,7 +232,7 @@ Un'azienda firma aggiornamenti per automobili che circolano $15$ anni, e impiega
 **La domanda giusta.** È possibile aggiornare le automobili già vendute? Se la chiave è scritta in un componente fisso, il conto è lo stesso dei segreti.
 @ **The right question.** Can the cars already sold be updated? If the key is written in a fixed component, the calculation is the same as for secrets.
 :::
-::: esercizio Il periodo a due dimensioni ¦ The two-dimensional period [avanzato]
+::: esercizio Periodo bidimensionale del logaritmo discreto ¦ Two-dimensional period of the discrete logarithm [avanzato]
 Modulo $11$, $g=2$ ha periodo $10$, e $y=9$. Trova $x$ con $f(s,t)=2^s9^{-t}$ cercando due coppie con lo stesso valore. Perché una macchina ordinaria non può farlo con numeri grandi?
 @ Modulo $11$, $g=2$ has period $10$, and $y=9$. Find $x$ with $f(s,t)=2^s9^{-t}$ by looking for two pairs with the same value. Why can an ordinary machine not do this with large numbers?
 >>> soluzione
@@ -247,7 +247,7 @@ Modulo $11$, $g=2$ ha periodo $10$, e $y=9$. Trova $x$ con $f(s,t)=2^s9^{-t}$ ce
 :::
 
 # domande
-::: domanda Come si misura il progresso ¦ How progress is measured
+::: domanda Indicatori di progresso ¦ Indicators of progress
 Quale notizia avvicinerebbe di più il giorno in cui una chiave RSA può essere rotta?
 @ Which news would bring closest the day when an RSA key can be broken?
 ( ) Una macchina con diecimila qubit reali senza correzione. | Dopo poche migliaia di porte il risultato è rumore.
@@ -257,7 +257,7 @@ Quale notizia avvicinerebbe di più il giorno in cui una chiave RSA può essere 
 (x) Cento qubit logici che lavorano a lungo con errori rarissimi. | Dimostrerebbe che la correzione funziona, ed è la parte che manca.
 @ A hundred logical qubits that work for long with very rare errors. | It would show that correction works, and it is the missing part.
 :::
-::: domanda Chi resiste ¦ Which ones hold
+::: domanda Priorità di sostituzione ¦ Replacement priorities
 Quale di questi sistemi va sostituito per primo pensando a una macchina quantistica?
 @ Which of these systems must be replaced first with a quantum machine in mind?
 ( ) Un sistema di password lunghe. | Anche lì resta soltanto la ricerca.
@@ -267,7 +267,7 @@ Quale di questi sistemi va sostituito per primo pensando a una macchina quantist
 ( ) Un cifrario a chiave segreta di $256$ bit. | La ricerca di Grover lo lascia al sicuro.
 @ A secret-key cipher of $256$ bits. | Grover's search leaves it safe.
 :::
-::: domanda Chiavi più corte, macchina più piccola ¦ Shorter keys, smaller machine
+::: domanda Curve ellittiche e RSA a confronto ¦ Elliptic curves and RSA compared
 Una chiave su curva ellittica da $256$ bit e una RSA da $3072$ sono considerate equivalenti contro le macchine ordinarie. E contro una macchina quantistica?
 @ A $256$-bit elliptic-curve key and a $3072$-bit RSA key are considered equivalent against ordinary machines. And against a quantum machine?
 ( ) Sono equivalenti anche lì. | L'equivalenza vale per i metodi ordinari, che crescono in modo diverso.

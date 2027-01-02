@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due onde e due monete
+::: problema Interferenza e sistemi composti
 Due altoparlanti emettono la stessa nota. In un punto della stanza il suono è forte, un passo più in là quasi sparisce. Sommando soltanto due intensità positive questo è impossibile. Che tipo di numeri descrive un'onda? Seconda questione: due monete truccate si lanciano insieme. Quanti numeri servono per descrivere tutte le possibilità, e bastano sempre i due numeri delle singole monete?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una tabella che si può spiegare?
+::: previsione Distribuzione congiunta non fattorizzabile
 Due monete danno questi risultati: testa-testa metà delle volte, croce-croce l'altra metà, gli altri due mai. Si può descrivere la tabella $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ assegnando a ciascuna moneta le proprie probabilità e moltiplicando?
 ( ) Sì, con $\tfrac12$ e $\tfrac12$ per ciascuna.
 ( ) Sì, con monete truccate in modo adatto.
@@ -86,7 +86,7 @@ Un vettore $(c_{11},c_{12},c_{21},c_{22})$ è un prodotto $\vect{a}\otimes\vect{
 
 La condizione è un determinante nullo: la tabella $2\times 2$ dei $c_{ij}$ ha rango al massimo $1$.
 
-::: approfondimento Perché la natura usa numeri con una direzione
+::: approfondimento Origine e uso dei numeri complessi
 I numeri complessi nacquero nel Cinquecento come artificio per risolvere equazioni di terzo grado, e per secoli furono chiamati immaginari con un certo sospetto. L'elettrotecnica li adottò perché una corrente alternata ha un'ampiezza e un ritardo, proprio come una freccia ha lunghezza e angolo. In questi casi sono una comodità: si potrebbe lavorare con seni e coseni. Nella meccanica quantistica hanno un ruolo più profondo. Gli stati di un sistema si descrivono con ampiezze complesse, le probabilità sono i quadrati dei moduli, e le fasi, invisibili quando si guarda un'ampiezza sola, decidono che cosa accade quando più ampiezze si sommano.
 :::
 
@@ -100,7 +100,7 @@ Viceversa, supponiamo $c_{11}c_{22}=c_{12}c_{21}$. Se la tabella è tutta nulla 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due altoparlanti
+::: esempio Somma di due onde sfasate
 In un punto le due onde arrivano con ampiezza $1$ e una differenza di fase $\theta$. Quanto è forte il suono per $\theta=0°$, $90°$, $180°$?
 
 **La somma.** $1+e^{i\theta}$, con intensità $|1+e^{i\theta}|^2=(1+\cos\theta)^2+\sin^2\theta=2+2\cos\theta$.
@@ -110,7 +110,7 @@ In un punto le due onde arrivano con ampiezza $1$ e una differenza di fase $\the
 **La lettura.** In media sui punti della stanza si trova $2$, la somma delle intensità. L'interferenza sposta l'energia da un posto all'altro, senza crearla.
 :::
 
-::: esempio Moltiplicare con le frecce
+::: esempio Potenza in forma polare
 Calcolare $(1+i)^8$.
 
 **La forma polare.** $|1+i|=\sqrt2$ e l'angolo è $45°$: $1+i=\sqrt2\,e^{i\pi/4}$.
@@ -120,7 +120,7 @@ Calcolare $(1+i)^8$.
 **Il controllo.** $(1+i)^2=2i$, $(2i)^2=-4$, $(-4)^2=16$.
 :::
 
-::: esempio Una moneta e un dado a tre facce
+::: esempio Distribuzione congiunta di moneta e dado
 La moneta ha probabilità $(0{,}6;\;0{,}4)$, il dado $(0{,}5;\;0{,}3;\;0{,}2)$. Scrivere la descrizione della coppia, se si ignorano.
 
 **Il prodotto.** $(0{,}30;\;0{,}18;\;0{,}12;\;0{,}20;\;0{,}12;\;0{,}08)$: sei numeri, con somma $1$.
@@ -132,21 +132,21 @@ La moneta ha probabilità $(0{,}6;\;0{,}4)$, il dado $(0{,}5;\;0{,}3;\;0{,}2)$. 
 
 ## Gli errori tipici {#errori}
 
-::: errore Sommare i moduli al posto dei numeri
+::: errore Somma dei moduli
 $|z+w|$ è in generale minore di $|z|+|w|$. Con $z=1$ e $w=-1$ la somma è nulla, mentre i moduli danno $2$. La differenza è tutta l'interferenza.
 :::
 
-::: errore Sommare le dimensioni di due sistemi
+::: errore Somma delle dimensioni di due sistemi
 Tre bit hanno $2\cdot2\cdot2=8$ configurazioni. Chi pensa a $6$ sta contando i cassetti, mentre servono le combinazioni di ciò che contengono.
 :::
 
-::: errore Scambiare l'ordine dei fattori
+::: errore Ordine dei fattori nel prodotto tensoriale
 $(1,2)\otimes(3,4)=(3,4,6,8)$ e $(3,4)\otimes(1,2)=(3,6,4,8)$. I numeri sono gli stessi e stanno in posti diversi: bisogna decidere all'inizio quale sistema viene per primo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Operazioni di base [base]
+::: esercizio Operazioni elementari fra numeri complessi [base]
 Con $z=3+4i$ e $w=1-2i$ calcola $z+w$, $zw$, $|z|$ e $\tfrac zw$.
 >>> soluzione
 **Somma e modulo.** $4+2i$ e $\sqrt{9+16}=5$.
@@ -156,7 +156,7 @@ Con $z=3+4i$ e $w=1-2i$ calcola $z+w$, $zw$, $|z|$ e $\tfrac zw$.
 **Il quoziente.** Si moltiplica sopra e sotto per $\bar w=1+2i$: $\tfrac{(3+4i)(1+2i)}{5}=\tfrac{3+6i+4i-8}{5}=-1+2i$.
 :::
 
-::: esercizio Un prodotto tensoriale [base]
+::: esercizio Calcolo di un prodotto tensoriale [base]
 Calcola $(2,-1)\otimes(1,0,3)$ e indica la dimensione.
 >>> soluzione
 **Il calcolo.** Due copie del secondo, moltiplicate per $2$ e per $-1$: $(2,0,6,-1,0,-3)$.
@@ -164,7 +164,7 @@ Calcola $(2,-1)\otimes(1,0,3)$ e indica la dimensione.
 **La dimensione.** $2\cdot3=6$.
 :::
 
-::: esercizio Prodotto o no? [medio]
+::: esercizio Riconoscimento di vettori prodotto [medio]
 Quali di questi vettori sono prodotti: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? Trova i fattori quando esistono.
 >>> soluzione
 **Il primo.** $2\cdot6=4\cdot3$: sì. $(2,3)\otimes(1,2)$.
@@ -174,7 +174,7 @@ Quali di questi vettori sono prodotti: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? 
 **Il terzo.** $0=0$: sì. $(0,1)\otimes(5,-5)$.
 :::
 
-::: esercizio Le radici dell'unità [medio]
+::: esercizio Radici quarte dell'unità [medio]
 Trova i quattro numeri complessi con $z^4=1$ e calcola la loro somma. Che cosa cambia con $z^n=1$?
 >>> soluzione
 **Le soluzioni.** Lunghezza $1$, angolo che moltiplicato per $4$ dà un multiplo di $360°$: $1,\,i,\,-1,\,-i$.
@@ -184,7 +184,7 @@ Trova i quattro numeri complessi con $z^4=1$ e calcola la loro somma. Che cosa c
 **In generale.** Con $\omega=e^{2\pi i/n}$ le soluzioni sono $1,\omega,\dots,\omega^{n-1}$, i vertici di un poligono regolare. La somma $S$ soddisfa $\omega S=S$, perché moltiplicare per $\omega$ le permuta, e con $\omega\neq1$ si ha $S=0$.
 :::
 
-::: esercizio Quanti sono i prodotti [avanzato]
+::: esercizio Parametri dei vettori prodotto [avanzato]
 Un vettore di $\mathbb{C}^4$ è descritto da quattro numeri complessi. Quanti numeri complessi liberi servono per descrivere un prodotto $\vect{a}\otimes\vect{b}$ con $\vect{a},\vect{b}$ in $\mathbb{C}^2$? E per $n$ sistemi a due stati?
 >>> soluzione
 **Il conto ingenuo.** Due per $\vect{a}$ e due per $\vect{b}$: quattro.
@@ -198,21 +198,21 @@ Un vettore di $\mathbb{C}^4$ è descritto da quattro numeri complessi. Quanti nu
 
 ## Hai capito? {#domande}
 
-::: domanda Una lunghezza che resta
+::: domanda Invarianza del modulo per rotazione
 Si moltiplica un numero complesso per $e^{i\theta}$. Che cosa cambia?
 ( ) La lunghezza della freccia. | $|e^{i\theta}|=\sqrt{\cos^2\theta+\sin^2\theta}=1$, quindi il modulo resta uguale.
 (x) L'angolo della freccia. | La fase aumenta di $\theta$.
 ( ) Niente. | Accade soltanto quando $\theta$ è un multiplo di $360°$.
 :::
 
-::: domanda Dieci sistemi
+::: domanda Dimensione di dieci sistemi uniti
 Si uniscono dieci sistemi, ciascuno con tre stati. Che dimensione ha lo spazio complessivo?
 ( ) $30$ | È la somma, che vale quando si affiancano liste.
 ( ) $1000$ | Sarebbe $10^3$, cioè tre sistemi con dieci stati.
 (x) $59\,049$ | $3^{10}$: ogni sistema triplica le combinazioni.
 :::
 
-::: domanda Parti uguali, insiemi diversi
+::: domanda Marginali uguali e distribuzioni diverse
 Due coppie di monete hanno le stesse probabilità per ogni singola moneta. Le due coppie si comportano allo stesso modo?
 ( ) Sì, perché le parti determinano l'insieme. | Le parti dicono soltanto le somme per righe e per colonne della tabella.
 (x) Non necessariamente. | $\begin{pmatrix}\tfrac14&\tfrac14\\\tfrac14&\tfrac14\end{pmatrix}$ e $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ hanno le stesse somme e contenuti diversi.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Tomorrow's takings
+::: problema Sum of a random number of addends
 Forty customers a day enter a shop on average, sometimes twenty-five and sometimes fifty-five. Each spends fifteen euros on average, with large differences. How much will be taken tomorrow, and with what uncertainty?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Where the uncertainty lies
+::: previsione Contributions to the variance of takings
 The customers are Poisson with mean $40$; each purchase has mean $15$ euros and standard deviation $20$. Where does most of the variance of the takings come from?
 ( ) From the number of customers, almost entirely.
 (x) From the different purchases, for about two thirds.
@@ -83,7 +83,7 @@ For the distribution of the sum of two independent variables we go through all t
 | distribution of a sum | convolution, with independence |
 | quantity that depends on another uncertain one | condition, then average |
 
-::: approfondimento The triangle of the two dice
+::: approfondimento Convolution
 The sum of two dice has a triangular profile, from two to twelve with its peak at seven: it is the convolution of two rectangles. Adding a third die the profile rounds off, with ten it is an almost perfect bell. Every convolution smooths the corners, and this is a first explanation of the normal, whose shape convolutions leave unchanged. The same operation blurs a photograph, where every point is spread over its neighbours, and makes a sound reverberate in a cathedral. In the neural networks that analyse images the weights of the convolution are learned from the data, and the name of the method has stayed the same.
 :::
 
@@ -97,7 +97,7 @@ The sum of two dice has a triangular profile, from two to twelve with its peak a
 
 ## Worked examples {#esempi}
 
-::: esempio The shop, in full
+::: esempio Mean and variance of a random sum
 Customers Poisson with mean $40$, purchases with mean $15$ and standard deviation $20$. How likely are takings below $300$ euros, if the takings are roughly normal?
 
 **The mean.** $40\cdot 15=600$.
@@ -107,7 +107,7 @@ Customers Poisson with mean $40$, purchases with mean $15$ and standard deviatio
 **The probability.** $z=\tfrac{300-600}{158}\approx -1.90$, and $\Phi(-1.90)\approx 0.029$: one day in thirty-five.
 :::
 
-::: esempio A prediction in true units
+::: esempio Linear prediction of weight
 In a group height has mean $175$ cm and standard deviation $7$; weight has mean $72$ kg and standard deviation $10$; the correlation is $0.5$. What weight is predicted for a person of $189$ cm?
 
 **The slope.** $0.5\cdot\tfrac{10}7\approx 0.714$ kg per centimetre.
@@ -117,7 +117,7 @@ In a group height has mean $175$ cm and standard deviation $7$; weight has mean 
 **In reverse.** For a person of $82$ kg we predict $175+0.5\cdot 0.7\cdot 10=178.5$ cm. The two lines are different, because they answer different questions.
 :::
 
-::: esempio The sum of two uniforms
+::: esempio Density of the sum of two uniforms
 $X$ and $Y$ are uniform between $0$ and $1$, independent. Find the density of $S=X+Y$ and $P(S\le 0.5)$.
 
 **The convolution.** For $s\le 1$, $x$ can go from $0$ to $s$: $f(s)=s$. For $s$ between $1$ and $2$, $x$ goes from $s-1$ to $1$: $f(s)=2-s$.
@@ -161,21 +161,21 @@ The mean and the standard deviation agree. Below three hundred euros the simulat
 
 ## Common mistakes {#errori}
 
-::: errore Treating the number of terms as fixed
+::: errore Number of addends treated as constant
 $\operatorname{Var}(S)=E(N)\sigma^2$ forgets that $N$ varies too. In the shop it would give a standard deviation of $126$ euros instead of $158$.
 :::
 
-::: errore Inverting the prediction line
+::: errore Inversion of the prediction line
 Solving $\hat y=a+bx$ for $x$ to predict $X$ from $Y$ gives a line that is too steep. We swap the roles in the formula, and the slope becomes $\rho\tfrac{\sigma_X}{\sigma_Y}$.
 :::
 
-::: errore Adding the densities to get the density of the sum
+::: errore Sum of the densities
 $f_X+f_Y$ has area two and describes something else. The density of $X+Y$ is the convolution.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three dice and a coin [base]
+::: esercizio Mean and variance of a two-stage experiment [base]
 A coin is tossed: with heads three dice are thrown, with tails only one. What is the mean total score?
 >>> soluzione
 **The two stages.** With heads $10.5$, with tails $3.5$.
@@ -183,7 +183,7 @@ A coin is tossed: with heads three dice are thrown, with tails only one. What is
 **The mean.** $\tfrac{10.5+3.5}2=7$, that is two dice on average times $3.5$.
 :::
 
-::: esercizio Predicting with a line [base]
+::: esercizio Prediction line and residual error [base]
 $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0.75$. Write the prediction line for $Y$ and the typical error. What is predicted for $X=14$?
 >>> soluzione
 **The line.** Slope $0.75\cdot\tfrac82=3$: $\hat Y=50+3(X-10)$.
@@ -191,7 +191,7 @@ $E(X)=10$, $\sigma_X=2$, $E(Y)=50$, $\sigma_Y=8$, $\rho=0.75$. Write the predict
 **The prediction.** $62$, with error $8\sqrt{1-0.5625}\approx 5.3$.
 :::
 
-::: esercizio An uncertain number of failures [medio]
+::: esercizio Monthly cost of random repairs [medio]
 In a month the failures are Poisson with mean $5$. Every repair costs $200$ euros on average with standard deviation $100$. Calculate the mean and standard deviation of the monthly expense.
 >>> soluzione
 **The mean.** $5\cdot 200=1000$ euros.
@@ -201,7 +201,7 @@ In a month the failures are Poisson with mean $5$. Every repair costs $200$ euro
 **The standard deviation.** $500$ euros. Here the number of failures dominates: four fifths of the variance.
 :::
 
-::: esercizio The mouse and the three doors [medio]
+::: esercizio Mean escape time from a maze [medio]
 A mouse chooses at random among three doors. The first leads out after $2$ minutes; the second brings it back to the starting point after $3$; the third after $5$. Each time it chooses again at random. How long does it take on average to get out?
 >>> soluzione
 **Conditioning on the first choice.** $m=\tfrac13\cdot 2+\tfrac13(3+m)+\tfrac13(5+m)$.
@@ -211,7 +211,7 @@ A mouse chooses at random among three doors. The first leads out after $2$ minut
 **The check.** On average it makes three choices, each taking $\tfrac{10}3$ minutes on average.
 :::
 
-::: esercizio Two lines, one correlation [avanzato]
+::: esercizio Slopes of the two regression lines [avanzato]
 For the same cloud the line that predicts $Y$ from $X$ has slope $b=1.2$, and the one that predicts $X$ from $Y$ has slope $b'=0.3$. Find the correlation and the ratio between the standard deviations. Can there be a cloud with $b=2$ and $b'=1$?
 >>> soluzione
 **The product.** $b\,b'=\rho\tfrac{\sigma_Y}{\sigma_X}\cdot\rho\tfrac{\sigma_X}{\sigma_Y}=\rho^2$: $0.36$, hence $\rho=0.6$, with the sign of the slopes.
@@ -223,21 +223,21 @@ For the same cloud the line that predicts $Y$ from $X$ has slope $b=1.2$, and th
 
 ## Did you get it? {#domande}
 
-::: domanda The two parts of the variance
+::: domanda Decomposition of the variance
 $Y$ depends on $X$. If you knew $X$ with certainty every time, which part of $\operatorname{Var}(Y)$ would remain?
 ( ) $\operatorname{Var}\big(E(Y\mid X)\big)$. | This is the part that disappears, because it comes from not knowing $X$.
 (x) $E\big(\operatorname{Var}(Y\mid X)\big)$. | It is the variability of $Y$ inside each slice.
 ( ) None. | This would be so only if $Y$ were a function of $X$.
 :::
 
-::: domanda Zero correlation
+::: domanda Prediction with zero correlation
 If $\rho=0$, the best prediction line is:
 ( ) Vertical. | The slope is $\rho\tfrac{\sigma_Y}{\sigma_X}=0$.
 ( ) Impossible to calculate. | The formula works, and gives a constant.
 (x) Horizontal, at the height of the mean of $Y$. | Without a linear link we predict the mean, with error $\sigma_Y$.
 :::
 
-::: domanda More regular customers
+::: domanda Effect of a fixed number of customers
 The shop moves to appointments: the customers are exactly $40$ every day, with the same purchases. The variance of the takings:
 (x) Drops from $25\,000$ to $16\,000$. | The term $\operatorname{Var}(N)\mu^2$ disappears.
 ( ) Goes to zero. | The purchases of the single customers go on varying.

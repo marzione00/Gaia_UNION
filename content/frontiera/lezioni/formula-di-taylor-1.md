@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il tasto del seno
+::: problema Calcolo del seno con operazioni elementari
 Una calcolatrice sa sommare e moltiplicare. Come fa a rispondere quando si preme $\sin$? Dentro la macchina manca una circonferenza da misurare.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Tre termini del seno
+::: previsione Approssimazione cubica del seno
 Vicino a zero $\sin x\approx x$. Con $x=1{,}5$ radianti la retta dà $1{,}5$, contro il valore vero $0{,}9975$. Quanto dà $x-\tfrac{x^3}6+\tfrac{x^5}{120}$?
 ( ) $0{,}94$
 (x) $1{,}0008$
@@ -84,7 +84,7 @@ La formula si legge anche al contrario. Se di una funzione si conosce lo svilupp
 
 La scelta del centro $c$ conta quanto quella del grado. Si prende un punto in cui il valore e le derivate si conoscono con esattezza, il più vicino possibile a quello che interessa: per $\sqrt{26}$ si parte da $25$, per $\cos62°$ da $60°$, per $\ln 1{,}1$ da $1$.
 
-::: approfondimento Un'enciclopedia di mano indiana
+::: approfondimento Scuola matematica del Kerala
 Le serie per seno, coseno e arcotangente erano note in Kerala, nel sud dell'India, due secoli e mezzo prima di Taylor. La scuola fondata da Mādhava di Sangamagrāma, attivo attorno al 1400, le usava per compilare tavole astronomiche, e correggeva l'errore di troncamento con un termine finale calcolato apposta. I suoi testi sono perduti; le serie ci sono arrivate attraverso gli allievi, che le attribuiscono a lui in versi sanscriti. In Europa le ritrovarono Newton, Gregory e Leibniz nel Seicento, e Brook Taylor pubblicò la formula generale nel 1715. La stessa idea è nata due volte, in entrambi i casi dal bisogno di conoscere con precisione la posizione degli astri.
 :::
 
@@ -96,7 +96,7 @@ Le serie per seno, coseno e arcotangente erano note in Kerala, nel sud dell'Indi
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una radice a mano
+::: esempio Approssimazione di una radice quadrata
 Calcolare $\sqrt{26}$ con quattro decimali, senza calcolatrice.
 
 **Portarsi vicino a uno.** $\sqrt{26}=5\sqrt{1+\tfrac1{25}}$, con $x=0{,}04$.
@@ -106,7 +106,7 @@ Calcolare $\sqrt{26}$ con quattro decimali, senza calcolatrice.
 **Il risultato.** $5\cdot1{,}0198=5{,}0990$. Il valore vero è $5{,}09902$.
 :::
 
-::: esempio Einstein a bassa velocità
+::: esempio Energia cinetica relativistica a bassa velocità
 L'energia di un corpo in moto è $E=\dfrac{mc^2}{\sqrt{1-v^2/c^2}}$. Che cosa diventa per velocità piccole?
 
 **La variabile piccola.** $u=\tfrac{v^2}{c^2}$, e $(1-u)^{-1/2}\approx1+\tfrac u2$.
@@ -116,7 +116,7 @@ L'energia di un corpo in moto è $E=\dfrac{mc^2}{\sqrt{1-v^2/c^2}}$. Che cosa di
 **La precisione.** A un decimo della velocità della luce il fattore vero è $1{,}00504$, quello approssimato $1{,}005$. La fisica vecchia sta dentro la nuova come primo termine.
 :::
 
-::: esempio Un polinomio attorno a un altro punto
+::: esempio Polinomio di Taylor con centro diverso da zero
 Scrivere il polinomio di Taylor di grado $2$ di $\sqrt x$ in $c=4$ e stimare $\sqrt{4{,}2}$.
 
 **Le derivate.** $f=2$, $f'=\tfrac1{2\sqrt x}=\tfrac14$, $f''=-\tfrac1{4x^{3/2}}=-\tfrac1{32}$.
@@ -126,7 +126,7 @@ Scrivere il polinomio di Taylor di grado $2$ di $\sqrt x$ in $c=4$ e stimare $\s
 **La stima.** $2+0{,}05-0{,}000625=2{,}049375$, contro $2{,}049390$.
 :::
 
-::: esempio Il coseno di sessantadue gradi
+::: esempio Coseno di un angolo vicino a 60 gradi
 Calcolare $\cos62°$ sapendo che $\cos60°=\tfrac12$ e $\sin60°=\tfrac{\sqrt3}2$.
 
 **La distanza dal centro.** $2°=0{,}034907$ radianti.
@@ -159,21 +159,21 @@ Con $x=6$ l'errore prima cresce fino a quaranta e poi comincia a scendere: i ter
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare i fattoriali
+::: errore Omissione dei fattoriali
 Il coefficiente di $(x-c)^3$ è $\tfrac{f'''(c)}6$. Senza il $6$ la derivata terza del polinomio sarebbe sei volte quella della funzione.
 :::
 
-::: errore Usare i gradi
+::: errore Sviluppo del seno con angoli in gradi
 $\sin x\approx x-\tfrac{x^3}6$ vale con $x$ in radianti. Per $10°$ si mette $0{,}1745$.
 :::
 
-::: errore Allontanarsi dal punto
+::: errore Uso del polinomio lontano dal centro
 Il polinomio di $\ln(1+x)$ in $x=3$ dà valori assurdi con qualunque grado. Si sceglie un centro vicino, oppure si trasforma il problema.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre polinomi [base]
+::: esercizio Polinomi di grado tre [base]
 Scrivi i polinomi di Taylor di grado $3$ in zero di $e^{2x}$, $\tfrac1{1-x}$ e $x\cos x$.
 >>> soluzione
 **Sostituendo.** $1+2x+2x^2+\tfrac43x^3$.
@@ -181,7 +181,7 @@ Scrivi i polinomi di Taylor di grado $3$ in zero di $e^{2x}$, $\tfrac1{1-x}$ e $
 **Gli altri.** $1+x+x^2+x^3$, la serie geometrica. $x-\tfrac{x^3}2$.
 :::
 
-::: esercizio Stime a mente [base]
+::: esercizio Stime di esponenziale e coseno [base]
 Stima $e^{0{,}1}$ con grado $2$ e $\cos0{,}1$ con grado $2$. Confronta con $1{,}105171$ e $0{,}995004$.
 >>> soluzione
 **L'esponenziale.** $1+0{,}1+0{,}005=1{,}105$: errore $1{,}7\cdot10^{-4}$, circa $\tfrac{0{,}1^3}6$.
@@ -189,7 +189,7 @@ Stima $e^{0{,}1}$ con grado $2$ e $\cos0{,}1$ con grado $2$. Confronta con $1{,}
 **Il coseno.** $1-0{,}005=0{,}995$: errore $4\cdot10^{-6}$, circa $\tfrac{0{,}1^4}{24}$. In entrambi i casi l'errore è il primo termine lasciato fuori.
 :::
 
-::: esercizio Il periodo del pendolo [medio]
+::: esercizio Periodo del pendolo per ampiezze finite [medio]
 Il periodo di un pendolo con ampiezza $\alpha$ è circa $T_0\left(1+\tfrac{\alpha^2}{16}\right)$, con $\alpha$ in radianti. Di quanto si sbaglia trascurando la correzione a $10°$ e a $30°$?
 >>> soluzione
 **In radianti.** $0{,}1745$ e $0{,}5236$.
@@ -197,7 +197,7 @@ Il periodo di un pendolo con ampiezza $\alpha$ è circa $T_0\left(1+\tfrac{\alph
 **Le correzioni.** $0{,}19\%$ e $1{,}7\%$. Un orologio che oscilla a $10°$ resta indietro di quasi tre minuti al giorno rispetto a uno con oscillazioni minuscole.
 :::
 
-::: esercizio Un limite con Taylor [medio]
+::: esercizio Limiti con il polinomio di Taylor [medio]
 Calcola $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ e $\lim_{x\to0}\dfrac{x-\sin x}{x^3}$ sostituendo i polinomi.
 >>> soluzione
 **Il primo.** $\dfrac{x^2/2+x^3/6+\dots}{x^2}\to\dfrac12$.
@@ -205,7 +205,7 @@ Calcola $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$ e $\lim_{x\to0}\dfrac{x-\sin x}{x^3}$
 **Il secondo.** $\dfrac{x^3/6-\dots}{x^3}\to\dfrac16$. Il primo termine che sopravvive alla cancellazione decide.
 :::
 
-::: esercizio Una funzione invisibile a Taylor [avanzato]
+::: esercizio Funzione liscia non analitica [avanzato]
 $f(x)=e^{-1/x^2}$ per $x\neq0$ e $f(0)=0$. Dimostra che tutte le derivate in zero sono nulle. Che cosa ne segue per i suoi polinomi di Taylor?
 >>> soluzione
 **La forma delle derivate.** Per $x\neq0$ ogni derivata è $Q\left(\tfrac1x\right)e^{-1/x^2}$ con $Q$ un polinomio: derivando si ottiene ancora quella forma.
@@ -217,21 +217,21 @@ $f(x)=e^{-1/x^2}$ per $x\neq0$ e $f(0)=0$. Dimostra che tutte le derivate in zer
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa aggiunge un grado
+::: domanda Stabilità dei coefficienti
 Passando dal grado $2$ al grado $3$ nello stesso punto, i coefficienti già trovati:
 (x) Restano uguali. | Ciascuno dipende da una sola derivata; si aggiunge soltanto un termine.
 ( ) Vanno ricalcolati tutti. | Accadrebbe facendo passare un polinomio per punti assegnati.
 ( ) Si dividono per $3$. | Il fattoriale riguarda soltanto il termine nuovo.
 :::
 
-::: domanda Riconoscere dal polinomio
+::: domanda Derivate dal polinomio
 Vicino a zero $f(x)\approx5-2x+3x^2$. Quanto vale $f''(0)$?
 ( ) $3$ | È il coefficiente, cioè la derivata seconda divisa per $2$.
 ( ) $\tfrac32$ | Il fattoriale va moltiplicato per tornare alla derivata.
 (x) $6$ | $a_2=\tfrac{f''(0)}{2!}$, quindi $f''(0)=2\cdot3$.
 :::
 
-::: domanda Potenze mancanti
+::: domanda Parità e potenze mancanti
 Perché nel polinomio del coseno in zero mancano le potenze dispari?
 ( ) Perché sono trascurabili. | Mancano del tutto, anche nel polinomio di grado mille.
 (x) Perché il coseno è una funzione pari. | $\cos(-x)=\cos x$, e una potenza dispari cambierebbe segno.

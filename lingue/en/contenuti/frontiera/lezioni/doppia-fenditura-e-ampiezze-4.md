@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A warehouse of detonators
+::: problema Detection of an object without absorption
 In a warehouse there are detonators so sensitive that a single photon makes them explode. Some are faulty: they have lost the sensor, and photons go through them with no consequence. At least one good one must be found, intact. To know whether a detonator works the only way seems to be to light it, and lighting it destroys it. Is there another way?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 First version: the balanced interferometer, with the detonator on the lower path and a single photon.
 
-::: previsione One photon, one good detonator
+::: previsione Efficiency of a single trial
 With what probability is the detonator found to be good without making it explode?
 ( ) $0\%$
 ( ) $50\%$
@@ -89,7 +89,7 @@ In the second case, among the photons that gave “plus” the fringes reappear,
 
 **How large can something be and still interfere?** No formula sets a limit. Electrons, neutrons, atoms; in $1999$ molecules of sixty carbon atoms; in $2019$ molecules of two thousand atoms, weighing $25\,000$ times a hydrogen atom; in $2026$ grains of sodium beyond $170\,000$. Each time the difficulty is the same: preventing gas, heat and light from carrying away a trace of the path.
 
-::: approfondimento From a game to an instrument
+::: approfondimento Experimental applications
 In $1995$ a group in Innsbruck realized the first version with single photons, and in $1999$ the version with several rounds reached $73\%$ of objects found without absorbing light. The idea interests those who observe samples that radiation spoils, such as cells under an electron microscope. In a quantum computer the same effect, called the **quantum Zeno effect**, serves to hold a state still by questioning it often.
 :::
 
@@ -103,7 +103,7 @@ In $1995$ a group in Innsbruck realized the first version with single photons, a
 
 ## Worked examples {#esempi}
 
-::: esempio Sixty good detonators
+::: esempio Expected outcome of sixty trials
 $60$ good detonators are tested with a balanced interferometer, one photon each. How many remain certainly good? And insisting on the uncertain ones? And with the version with $20$ rounds?
 
 **One photon.** $30$ explode, $15$ are recognized, $15$ stay uncertain.
@@ -113,7 +113,7 @@ $60$ good detonators are tested with a balanced interferometer, one photon each.
 **Twenty rounds.** $\left(\cos^24.5°\right)^{20}\approx0.884$: $53$ are saved.
 :::
 
-::: esempio The wavelength of a molecule
+::: esempio Wavelength of a molecule
 A molecule weighs $25\,000$ atomic units, that is $4.15\cdot10^{-23}$ kilograms, and flies at $300$ metres a second. What is $\lambda$? How far apart are the fringes behind a grating of pitch $266$ nanometres, at one metre?
 
 **The wave.** $\lambda=\tfrac{6.63\cdot10^{-34}}{4.15\cdot10^{-23}\cdot300}\approx 5.3\cdot10^{-14}$ metres: a hundred thousand times less than the diameter of the molecule.
@@ -123,7 +123,7 @@ A molecule weighs $25\,000$ atomic units, that is $4.15\cdot10^{-23}$ kilograms,
 **The reading.** They can be seen, with gratings and vibrations controlled to the nanometre. For ten times the mass one needs ten times the precision, or molecules ten times slower.
 :::
 
-::: esempio The click of $A$
+::: esempio Bayesian update after a count in $A$
 Half of the detonators in the warehouse are faulty. One is tested with a photon and $A$ clicks. With what probability is it good?
 
 **The sum.** With Bayes: $\tfrac{\frac12\cdot\frac14}{\frac12\cdot\frac14+\frac12\cdot1}=\tfrac{1/8}{5/8}=\tfrac15$.
@@ -164,21 +164,21 @@ The first column stays around one half for any phase: no fringes. Dividing the s
 
 ## Common mistakes {#errori}
 
-::: errore No photon absorbed, no interaction
+::: errore Absence of absorption taken for absence of effect
 A good detonator has an effect even when it is silent: without it the amplitudes would be different. The name “interaction-free measurement” describes the result, that is an intact object. An apparatus in which the object cannot affect anything would always give the same exit.
 :::
 
-::: errore The eraser changes the past
+::: errore Backward action in time of the quantum eraser
 The trace can be erased after the photon has already arrived, and the choice seems to act backwards. The total of the arrivals, however, is always the same. The eraser gives a label to each arrival that has already happened, and the fringes are seen only after comparing the two lists.
 :::
 
-::: errore The large world follows other laws
+::: errore Boundary between the quantum and the classical world
 So far every experiment with larger objects has agreed with the same rules. A chair makes no fringes because its wavelength is tiny and because the environment records its position at every instant. Whether a true threshold exists is a question that these experiments are putting to the test.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four rounds [base]
+::: esercizio Repeated interrogation with four cycles [base]
 With $n=4$ by how much does the photon turn at each round? With what probability does it pass one round without explosion, and with what probability all four? And with no object where does it come out?
 >>> soluzione
 **One round.** $\tfrac{90°}4=22.5°$ and $\cos^222.5°\approx 0.854$.
@@ -188,7 +188,7 @@ With $n=4$ by how much does the photon turn at each round? With what probability
 **With no object** the rotations add up, $4\cdot22.5°=90°$: it always comes out on the opposite side.
 :::
 
-::: esercizio Fringes and antifringes [base]
+::: esercizio Complementary fringes and antifringes [base]
 With two perpendicular marks and the eraser, at phase $60°$ $1000$ photons arrive. How many are expected at $A$ among the “plus”, how many among the “minus”, how many in all?
 >>> soluzione
 **The groups.** “Plus” and “minus” are about $500$ each.
@@ -196,7 +196,7 @@ With two perpendicular marks and the eraser, at phase $60°$ $1000$ photons arri
 **At $A$.** $500\cdot0.75=375$ and $500\cdot0.25=125$, in all $500$, half.
 :::
 
-::: esercizio How many rounds to feel safe? [medio]
+::: esercizio Number of cycles for a given risk [medio]
 Use the estimate $\tfrac{\pi^2}{4n}$ to find how many rounds are enough to have a risk below $1\%$. If at each round $0.1\%$ of the photons is lost to defects of the mirrors, how many photons reach the end? What does this suggest about the number of rounds?
 >>> soluzione
 **The rounds.** $\tfrac{\pi^2}{4n}<0.01$ gives $n>\tfrac{\pi^2}{0.04}\approx247$.
@@ -206,7 +206,7 @@ Use the estimate $\tfrac{\pi^2}{4n}$ to find how many rounds are enough to have 
 **The advice.** Beyond a certain number extra rounds cost more than they yield. The optimum is a compromise.
 :::
 
-::: esercizio Sixty carbon atoms [medio]
+::: esercizio Wavelength of fullerene [medio]
 A molecule of $60$ carbon atoms weighs $720$ units, $1.2\cdot10^{-24}$ kilograms, and flies at $220$ metres a second. What is the wavelength? How many times does it fit into the diameter of the molecule, $0.7$ nanometres? At what angle does the first fringe fall behind a grating of pitch $100$ nanometres?
 >>> soluzione
 **The wave.** $\tfrac{6.63\cdot10^{-34}}{1.2\cdot10^{-24}\cdot220}\approx 2.5\cdot10^{-12}$ metres, $2.5$ picometres.
@@ -216,7 +216,7 @@ A molecule of $60$ carbon atoms weighs $720$ units, $1.2\cdot10^{-24}$ kilograms
 **The angle.** $\tfrac{2.5\cdot10^{-12}}{10^{-7}}=2.5\cdot10^{-5}$ radians: two and a half hundredths of a millimetre after one metre.
 :::
 
-::: esercizio Unbalanced mirrors [avanzato]
+::: esercizio Interferometer with unbalanced mirrors [avanzato]
 The first mirror sends only a share $R$ of the photons towards the detonator, and the second is chosen so that $B$ is silent when the detonator is faulty: whoever arrives from the free path comes out at $B$ with probability $R$. Compute the probabilities of explosion and of finding it with one photon. What share of good detonators is saved, by insisting? How large can it be at most?
 >>> soluzione
 **One photon.** Explosion $R$; found $(1-R)R$.
@@ -228,21 +228,21 @@ The first mirror sends only a share $R$ of the photons towards the detonator, an
 
 ## Did you get it? {#domande}
 
-::: domanda What does the click of $B$ prove?
+::: domanda Meaning of a count in $B$
 In a balanced interferometer with a detonator on one path $B$ clicks. What can be concluded?
 (x) That the detonator is good, and whole. | With a faulty one the amplitudes towards $B$ cancel out.
 ( ) That the detonator is probably faulty. | With a faulty one $B$ never clicks.
 ( ) That the photon grazed the detonator. | Had it touched it, the detonator would have exploded.
 :::
 
-::: domanda Two separate lists
+::: domanda Delayed choice and data selection
 The photon has already arrived and its mark is travelling to a distant laboratory, where someone chooses whether to read it or to erase it. Can the holder of the list of arrivals discover the choice, alone?
 ( ) Yes, if the fringes reappear. | In the complete list they never reappear.
 (x) No: the fringes appear only by putting the two lists together. | Alone the list is identical in the two cases.
 ( ) Yes, but only with many photons. | The number does not change the average of the two groups.
 :::
 
-::: domanda Why more rounds are safer
+::: domanda Total risk as the cycles increase
 Doubling the rounds also doubles the chances of touching the object. Why does the total risk fall?
 ( ) Because the photon loses energy. | The energy of the photon stays the same.
 ( ) Because the object gets used to it. | The object is the same at every round.

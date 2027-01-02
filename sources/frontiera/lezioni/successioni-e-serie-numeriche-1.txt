@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La pallina che rimbalza per sempre ¦ The ball that bounces forever
+::: problema Distanza totale di una pallina che rimbalza ¦ Total distance of a bouncing ball
 Una pallina cade da un metro e a ogni rimbalzo risale a tre quarti dell'altezza precedente. I rimbalzi sono infiniti. Quanta strada percorre in tutto? E quanto tempo ci mette a fermarsi?
 @ A ball falls from one metre and at every bounce rises to three quarters of the previous height. The bounces are infinitely many. How much ground does it cover in all? And how long does it take to stop?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Pouring a half, a third, a quarter, a fifth, the glass overflows, even though every pouring is smaller than the one before. Shrinking terms are necessary, and by themselves not sufficient.
 
 # esperimento
-::: previsione Addendi sempre più piccoli ¦ Ever smaller terms
+::: previsione Serie armonica ¦ Harmonic series
 Si somma $1+\tfrac12+\tfrac13+\tfrac14+\dots$ senza fermarsi mai. Che cosa accade?
 @ We add $1+\tfrac12+\tfrac13+\tfrac14+\dots$ without ever stopping. What happens?
 ( ) La somma si ferma vicino a $2$.
@@ -92,7 +92,7 @@ La quarta riga contiene un avvertimento utile. Se gli addendi si avvicinano a un
 @ The fourth row contains a useful warning. If the terms approach a number different from zero, at every step we add almost that number, and the sum grows without bound. For a series to converge its terms must tend to zero; the third row shows that this may not be enough.
 Due serie convergenti si possono sommare termine a termine e moltiplicare per un numero, e i risultati si comportano come ci si aspetta. Togliere o cambiare un numero finito di addendi modifica la somma e lascia intatta la convergenza: decide sempre la coda, cioè ciò che accade da un certo punto in poi.
 @ Two convergent series can be added term by term and multiplied by a number, and the results behave as expected. Removing or changing a finite number of terms modifies the sum and leaves convergence intact: what decides is always the tail, that is what happens from some point on.
-::: approfondimento Che cosa dice davvero Zenone ¦ What Zeno really says
+::: approfondimento Paradosso di Zenone ¦ Zeno's paradox
 Achille insegue la tartaruga. Quando raggiunge il punto dove lei si trovava, lei è già un poco avanti, e così all'infinito. Il racconto elenca infinite tappe, e tutte insieme durano un tempo finito, perché i tempi formano una serie geometrica. La matematica risolve quindi una parte del paradosso: la somma esiste e si calcola. Resta la domanda fisica: spazio e tempo si possono dividere davvero senza fine? Nessuna misura lo ha mai verificato sotto i $10^{-19}$ metri. L'analisi descrive il movimento con una retta senza buchi perché funziona in modo eccellente; che la natura sia fatta così è un'altra affermazione.
 @ Achilles chases the tortoise. When he reaches the point where it was, it is already a little ahead, and so on to infinity. The story lists infinitely many stages, and all together they last a finite time, because the times form a geometric series. Mathematics therefore solves one part of the paradox: the sum exists and can be calculated. The physical question remains: can space and time really be divided without end? No measurement has ever verified it below $10^{-19}$ metres. Analysis describes motion with a line without holes because it works excellently; that nature is made in this way is another claim.
 :::
@@ -104,7 +104,7 @@ Achille insegue la tartaruga. Quando raggiunge il punto dove lei si trovava, lei
 @ **The harmonic series diverges.** We group the terms in blocks: $\tfrac13+\tfrac14>\tfrac24$, then $\tfrac15+\dots+\tfrac18>\tfrac48$, then eight terms that exceed $\tfrac8{16}$. Every block, twice as long as the previous one, is worth more than $\tfrac12$. The blocks are infinitely many, hence the sum exceeds every number. The argument is Nicole Oresme's, from the fourteenth century. $\square$
 
 # esempi
-::: esempio I conti della pallina ¦ The ball's accounts
+::: esempio Somma di una serie geometrica ¦ Sum of a geometric series
 La pallina cade da $1$ m e risale ogni volta a tre quarti.
 @ The ball falls from $1$ m and rises every time to three quarters.
 **La strada.** Un metro in discesa, poi ogni rimbalzo conta due volte: $1+2\left(\tfrac34+\tfrac9{16}+\dots\right)=1+2\cdot\dfrac{3/4}{1-3/4}=7$ m.
@@ -114,7 +114,7 @@ La pallina cade da $1$ m e risale ogni volta a tre quarti.
 **La somma.** $0{,}4515\cdot\dfrac{1+0{,}866}{1-0{,}866}\approx 6{,}3$ s. Infiniti rimbalzi in poco più di sei secondi.
 @ **The sum.** $0.4515\cdot\dfrac{1+0.866}{1-0.866}\approx 6.3$ s. Infinitely many bounces in a little more than six seconds.
 :::
-::: esempio Un farmaco a dosi ripetute ¦ A medicine in repeated doses
+::: esempio Accumulo di un farmaco ¦ Accumulation of a drug
 Un farmaco ha emivita di $6$ ore: in quel tempo la quantità nel sangue si dimezza. Se ne prendono $200$ mg ogni $8$ ore. A quanto si stabilizza?
 @ A medicine has a half-life of $6$ hours: in that time the quantity in the blood halves. $200$ mg are taken every $8$ hours. At what level does it settle?
 **Il rapporto.** Dopo $8$ ore resta la frazione $q=2^{-8/6}\approx 0{,}397$.
@@ -124,7 +124,7 @@ Un farmaco ha emivita di $6$ ore: in quel tempo la quantità nel sangue si dimez
 **L'oscillazione.** Subito prima della dose successiva ne restano $132$. Il livello oscilla fra i due valori: è il calcolo da cui nasce l'intervallo fra una compressa e l'altra. Il dosaggio lo decide il medico, che conosce anche il resto.
 @ **The oscillation.** Just before the next dose $132$ remain. The level oscillates between the two values: it is the calculation behind the interval between one tablet and the next. The dosage is decided by the doctor, who also knows the rest.
 :::
-::: esempio Libri oltre il bordo del tavolo ¦ Books beyond the edge of the table
+::: esempio Sporgenza di una pila di libri ¦ Overhang of a stack of books
 Impilando libri uguali, quanto può sporgere il più alto rispetto al bordo?
 @ Stacking equal books, how far can the top one stick out from the edge?
 **La regola.** Il libro più alto sporge di $\tfrac12$ della propria lunghezza sul secondo, il secondo di $\tfrac14$ sul terzo, il terzo di $\tfrac16$, e così via.
@@ -156,21 +156,21 @@ Ogni quattro unità in più servono circa cinquantacinque volte più termini, ci
 @ Every four more units require about fifty-five times more terms, that is $e^4$: the sum grows like a logarithm.
 
 # errori
-::: errore Credere che addendi piccoli diano una somma finita ¦ Believing that small terms give a finite sum
+::: errore Addendi infinitesimi e convergenza ¦ Vanishing addends and convergence
 La serie armonica è il controesempio da ricordare. Gli addendi devono tendere a zero **abbastanza in fretta**, e la terza lezione misura quanto.
 @ The harmonic series is the counterexample to remember. The terms must tend to zero **fast enough**, and the third lesson measures how fast.
 :::
-::: errore Fidarsi di una somma che sembra ferma ¦ Trusting a sum that seems still
+::: errore Convergenza dedotta da un calcolo numerico ¦ Convergence inferred from a numerical computation
 Dopo un milione di termini la somma armonica cambia alla sesta cifra decimale. Un calcolatore in virgola mobile finirebbe per fermarla davvero, e il motivo sarebbe l'arrotondamento.
 @ After a million terms the harmonic sum changes in the sixth decimal digit. A computer in floating point would end up stopping it for real, and the reason would be rounding.
 :::
-::: errore Usare la formula geometrica fuori dal suo campo ¦ Using the geometric formula outside its range
+::: errore Formula geometrica fuori dal suo dominio ¦ Geometric formula outside its domain
 Con $q=2$ la formula darebbe $1+2+4+\dots=-1$. Prima di applicarla si controlla che $|q|<1$.
 @ With $q=2$ the formula would give $1+2+4+\dots=-1$. Before applying it we check that $|q|<1$.
 :::
 
 # esercizi
-::: esercizio Dove vanno ¦ Where they go [base]
+::: esercizio Limiti di successioni elementari ¦ Limits of elementary sequences [base]
 Per ogni successione trova il limite, se esiste: $\tfrac{3n+5}{n}$; $\tfrac{(-1)^n}n$; $2^n$; $\cos(\pi n)$.
 @ For every sequence find the limit, if it exists: $\tfrac{3n+5}{n}$; $\tfrac{(-1)^n}n$; $2^n$; $\cos(\pi n)$.
 >>> soluzione
@@ -180,7 +180,7 @@ Per ogni successione trova il limite, se esiste: $\tfrac{3n+5}{n}$; $\tfrac{(-1)
 **Le altre.** $2^n\to+\infty$. $\cos(\pi n)=(-1)^n$ oscilla fra $1$ e $-1$: nessun limite.
 @ **The others.** $2^n\to+\infty$. $\cos(\pi n)=(-1)^n$ oscillates between $1$ and $-1$: no limit.
 :::
-::: esercizio Tre serie geometriche ¦ Three geometric series [base]
+::: esercizio Somme di tre serie geometriche ¦ Sums of three geometric series [base]
 Calcola $1+\tfrac13+\tfrac19+\dots$; $\tfrac12-\tfrac14+\tfrac18-\dots$; $0{,}3+0{,}03+0{,}003+\dots$
 @ Calculate $1+\tfrac13+\tfrac19+\dots$; $\tfrac12-\tfrac14+\tfrac18-\dots$; $0.3+0.03+0.003+\dots$
 >>> soluzione
@@ -193,7 +193,7 @@ Calcola $1+\tfrac13+\tfrac19+\dots$; $\tfrac12-\tfrac14+\tfrac18-\dots$; $0{,}3+
 **La terza.** $\tfrac{0{,}3}{0{,}9}=\tfrac13$: è la scrittura decimale di un terzo.
 @ **The third.** $\tfrac{0.3}{0.9}=\tfrac13$: it is the decimal expansion of one third.
 :::
-::: esercizio Quanta torta mangia ciascuno ¦ How much cake each one eats [medio]
+::: esercizio Divisione ripetuta in parti uguali ¦ Repeated division into equal parts [medio]
 Tre amici dividono una torta in quattro parti e ne prendono una ciascuno. Con la parte avanzata ripetono il gioco, e così via. Quanta torta tocca a ciascuno? Verifica con una serie.
 @ Three friends divide a cake into four parts and take one each. With the leftover part they repeat the game, and so on. How much cake does each one get? Check with a series.
 >>> soluzione
@@ -203,7 +203,7 @@ Tre amici dividono una torta in quattro parti e ne prendono una ciascuno. Con la
 **La serie.** $\tfrac14+\tfrac1{16}+\tfrac1{64}+\dots=\dfrac{1/4}{1-1/4}=\tfrac13$.
 @ **The series.** $\tfrac14+\tfrac1{16}+\tfrac1{64}+\dots=\dfrac{1/4}{1-1/4}=\tfrac13$.
 :::
-::: esercizio Una somma che si accorcia ¦ A sum that collapses [medio]
+::: esercizio Serie telescopica ¦ Telescoping series [medio]
 Calcola $\sum_{n=1}^\infty\dfrac1{n(n+1)}$ osservando che $\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}$.
 @ Calculate $\sum_{n=1}^\infty\dfrac1{n(n+1)}$ by observing that $\dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}$.
 >>> soluzione
@@ -213,7 +213,7 @@ Calcola $\sum_{n=1}^\infty\dfrac1{n(n+1)}$ osservando che $\dfrac1{n(n+1)}=\dfra
 **Il limite.** $1$. Poiché $\tfrac1{(n+1)^2}<\tfrac1{n(n+1)}$, ne segue che $\sum\tfrac1{n^2}$ resta sotto $2$.
 @ **The limit.** $1$. Since $\tfrac1{(n+1)^2}<\tfrac1{n(n+1)}$, it follows that $\sum\tfrac1{n^2}$ stays below $2$.
 :::
-::: esercizio Togliere una cifra ¦ Removing a digit [avanzato]
+::: esercizio Serie armonica priva di una cifra ¦ Harmonic series without one digit [avanzato]
 Dalla serie armonica si cancellano tutti i termini il cui denominatore contiene la cifra $9$. Dimostra che la serie rimasta converge.
 @ From the harmonic series we delete all the terms whose denominator contains the digit $9$. Prove that the remaining series converges.
 >>> soluzione
@@ -231,7 +231,7 @@ Dalla serie armonica si cancellano tutti i termini il cui denominatore contiene 
 :::
 
 # domande
-::: domanda Che cosa prova un esperimento ¦ What an experiment proves
+::: domanda Limiti di una verifica numerica ¦ Limits of a numerical check
 Un programma somma un miliardo di termini di una serie e il risultato cambia ormai soltanto alla nona cifra. Che cosa se ne può concludere?
 @ A program adds a billion terms of a series and the result now changes only in the ninth digit. What can we conclude?
 ( ) La serie converge. | Anche la serie armonica si comporta così.
@@ -241,7 +241,7 @@ Un programma somma un miliardo di termini di una serie e il risultato cambia orm
 ( ) La somma è giusta alla nona cifra. | I termini che restano sono infiniti, e insieme possono pesare molto.
 @ The sum is right to the ninth digit. | The remaining terms are infinitely many, and together they can weigh a lot.
 :::
-::: domanda Termini che si fermano a un decimo ¦ Terms that settle at one tenth
+::: domanda Condizione necessaria di convergenza ¦ Necessary condition for convergence
 Gli addendi di una serie tendono a $0{,}1$. La serie:
 @ The terms of a series tend to $0.1$. The series:
 ( ) Converge a $0{,}1$. | $0{,}1$ è il limite degli addendi; le somme fanno un'altra strada.
@@ -251,7 +251,7 @@ Gli addendi di una serie tendono a $0{,}1$. La serie:
 (x) Diverge. | Da un certo punto in poi ogni dieci termini la somma cresce di quasi uno.
 @ Diverges. | From some point on every ten terms the sum grows by almost one.
 :::
-::: domanda Il rapporto giusto ¦ The right ratio
+::: domanda Ragione di una serie dalla sua somma ¦ Ratio of a series from its sum
 Quale serie geometrica ha per somma $4$, con primo termine $1$?
 @ Which geometric series has sum $4$, with first term $1$?
 (x) Quella con $q=\tfrac34$. | $\tfrac1{1-q}=4$ dà $1-q=\tfrac14$.

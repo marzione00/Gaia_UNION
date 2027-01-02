@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A thousand qubits on a laptop
+::: problema Classical simulation of Clifford circuits
 A circuit uses a thousand qubits, thousands of $H$, $S$ and CNOT, and ends with a thousand measurements. Its intermediate state has $2^{1000}$ amplitudes, a number with $302$ digits. And yet a laptop simulates its measurements in a few seconds, without approximating anything. Where have all those amplitudes gone?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 In the laboratory every row is a group measurement with a certain outcome. One letter per qubit: $Z$, $X$, $Y$, or $I$ if that qubit takes no part. The sign is the outcome.
 
-::: previsione How many rows for three qubits?
+::: previsione Description by generators
 The state of three qubits has eight amplitudes. How many rows are needed to identify it, if a description by rows exists?
 ( ) Eight, one per amplitude.
 ( ) Six, two per qubit.
@@ -88,7 +88,7 @@ The theorem says something surprising. These circuits create huge superpositions
 | Toffoli, with a service qubit and a measurement halfway through | $4$ |
 | arbitrary turn, to within $10^{-10}$ | about $100$ |
 
-::: approfondimento Why a corrected T costs so much
+::: approfondimento Cost of the error-corrected $T$ gate
 To protect a computation every qubit is written on many physical qubits. Bryan Eastin and Emanuel Knill proved in $2009$ that no code of this kind allows **all** the gates to be performed in the simplest and safest way, acting on each physical qubit by itself. In the codes most used the gate left out is $T$.
 
 It is obtained by consuming a state prepared separately, called a **magic state**, which has to be refined: Sergey Bravyi and Alexei Kitaev showed in $2005$ how to get from $15$ copies with error $p$ one copy with error about $35\,p^3$. For years the magic state factory took up a large part of the imagined machine. More recent methods shrink it, and this is why the estimates come down: to break a $2048$-bit RSA key the talk in $2019$ was of twenty million qubits for eight hours, and in $2025$ of less than a million for less than a week.
@@ -110,7 +110,7 @@ It follows that in these circuits every bit read is either certain or a fair coi
 
 ## Worked examples {#esempi}
 
-::: esempio Following three qubits
+::: esempio Evolution of the generators of a GHZ state
 Start from $\ket{000}$ and apply $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$.
 
 **The start.** $ZII$, $IZI$, $IIZ$.
@@ -124,7 +124,7 @@ Start from $\ket{000}$ and apply $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10
 **The reading.** $ZZI$ and $IZZ$ say that the three bits are always equal, $XXX$ that the sum of the two cases has a plus sign: it is $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
 :::
 
-::: esempio A magic state factory
+::: esempio Magic-state distillation
 The physical $T$ err once in a thousand. A computation requires $10^{9}$ of them, and an overall error of $1\%$ is accepted. How many rounds of refining are needed? How many copies are consumed?
 
 **The error allowed.** $\tfrac{0.01}{10^9}=10^{-11}$ for each $T$.
@@ -136,7 +136,7 @@ The physical $T$ err once in a thousand. A computation requires $10^{9}$ of them
 **The cost.** $15\cdot15=225$ copies for every good $T$. One sees why whoever writes algorithms counts them.
 :::
 
-::: esempio Recognising an easy circuit
+::: esempio Recognition of a simulable circuit
 The circuit that creates the most entangled pair, and then uses it to transport a state, contains $H$, CNOT and corrections $X$ and $Z$. Can it be simulated with the rows?
 
 **The gates.** $Z=SS$ and $X=HZH$: all of them belong to the list.
@@ -189,21 +189,21 @@ The first line is the list of the laboratory. The others concern a thousand qubi
 
 ## Common mistakes {#errori}
 
-::: errore Thinking that the power comes only from entanglement
+::: errore Advantage attributed to entanglement alone
 Circuits of $H$, $S$ and CNOT produce as much of it as one likes, and are easily simulated. Entanglement is necessary, and insufficient by itself.
 :::
 
-::: errore Counting T like the other gates
+::: errore $T$ gate counted like the others
 On today's machines, without correction, a turn about $z$ is almost free and the cost lies in the two-qubit gates. On corrected machines the bill is turned upside down. Before shortening a circuit one must know for which machine.
 :::
 
-::: errore Reading estimates as dates
+::: errore Resource estimates read as forecasts
 “Less than a million qubits” describes a machine that could be built if every part worked as expected. The estimates have come down a lot in a few years, and say how big the problem is; the day it will be solved remains another question.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Updating the rows [base]
+::: esercizio Updating the generators [base]
 Start from $\ket{00}$, with the rows $ZI$ and $IZ$. Apply $H_1$, $\mathrm{CNOT}_{10}$, $S_1$. Which rows do you get?
 >>> soluzione
 **After the H.** $XI$, $IZ$.
@@ -213,7 +213,7 @@ Start from $\ket{00}$, with the rows $ZI$ and $IZ$. Apply $H_1$, $\mathrm{CNOT}_
 **After the S.** On qubit $1$ the $X$ becomes $Y$ and the $Z$ stays: $YX$, $ZZ$.
 :::
 
-::: esercizio What is read [base]
+::: esercizio Readings predicted by the generators [base]
 A two-qubit state has the rows $-ZZ$ and $+XX$. What is read when measuring the two qubits? And the first one alone?
 >>> soluzione
 **The two together.** $-ZZ$ says that the bits are always different: $01$ or $10$.
@@ -221,7 +221,7 @@ A two-qubit state has the rows $-ZZ$ and $+XX$. What is read when measuring the 
 **The first alone.** $ZI$ changes sign when exchanged with $XX$: it is a fair coin.
 :::
 
-::: esercizio The budget of an adder [medio]
+::: esercizio Resources for a thousand additions [medio]
 An algorithm performs a thousand additions of $64$-bit numbers. Each addition uses about $64$ Toffolis. How many $T$ are needed with the seven-$T$ Toffoli? And with the four-$T$ one? At one $T$ per microsecond, how long does the computation last in the two cases?
 >>> soluzione
 **The Toffolis.** $1000\cdot64=64\,000$.
@@ -231,7 +231,7 @@ An algorithm performs a thousand additions of $64$-bit numbers. Each addition us
 **The time.** $0.45$ seconds and $0.26$ seconds. The comparison with an ordinary processor, which does a thousand additions in less than a millionth of a second, is a reminder that the advantage must be sought elsewhere.
 :::
 
-::: esercizio Rows that cannot stand together [medio]
+::: esercizio Compatibility of the generators [medio]
 Can there be a state with the rows $+ZI$ and $+XI$? And one with $+XX$ and $+ZZ$ and $+YY$?
 >>> soluzione
 **The first case.** $X$ and $Z$ on the same qubit change sign when exchanged. If both were true one would have $\ket\psi=XZ\ket\psi=-ZX\ket\psi=-\ket\psi$: impossible.
@@ -239,7 +239,7 @@ Can there be a state with the rows $+ZI$ and $+XI$? And one with $+XX$ and $+ZZ$
 **The second.** $XX$ and $ZZ$ commute, and their product is $(XZ)(XZ)=(-iY)(-iY)=-YY$. So the third row is forced: it must be $-YY$, and $+YY$ is impossible.
 :::
 
-::: esercizio A T that can be moved [avanzato]
+::: esercizio Magic-state injection [avanzato]
 You want to apply $T$ to a qubit in the state $a\ket0+b\ket1$ using only $H$, $S$, CNOT, a measurement and a second qubit already prepared in $\ket A=\tfrac1{\sqrt2}(\ket0+e^{i\pi/4}\ket1)$. Apply a CNOT from the data qubit to the prepared one, and measure the latter. What is left on the first in the two cases? How is it put right?
 >>> soluzione
 **After the CNOT.** With $\omega=e^{i\pi/4}$: $\tfrac1{\sqrt2}\bigl(a\ket{00}+a\omega\ket{01}+b\ket{11}+b\omega\ket{10}\bigr)$.
@@ -253,21 +253,21 @@ You want to apply $T$ to a qubit in the state $a\ket0+b\ket1$ using only $H$, $S
 
 ## Did you get it? {#domande}
 
-::: domanda A thousand qubits and an advantage
+::: domanda Assessment of a claimed advantage
 A company announces a computation on a thousand qubits, made only of $H$, $S$ and CNOT gates, and claims that no ordinary computer could repeat it. What do you answer?
 (x) It is false: a thousand rows of letters are enough, updated gate by gate. | It is the Gottesman–Knill theorem.
 ( ) It is true: there are $2^{1000}$ amplitudes. | The amplitudes are many, and a short description does without them.
 ( ) It depends on how much entanglement is created. | With these gates even the strongest is easily simulated.
 :::
 
-::: domanda A revealing probability
+::: domanda Probabilities incompatible with Clifford circuits
 A circuit starting from zero reads $1$ on a qubit in $15\%$ of the cases. What can be concluded, if the machine is perfect?
 ( ) It uses many CNOTs. | CNOTs by themselves produce certainties or fair coins.
 ( ) The runs are few. | The question concerns the true probability, which does not depend on how many times one tries.
 (x) It contains gates other than $H$, $S$ and CNOT. | With those alone the probabilities of a bit are $0$, $\tfrac12$ and $1$.
 :::
 
-::: domanda Where to save
+::: domanda Priorities with error correction
 A circuit for a machine with error correction has $400$ CNOTs and $300$ $T$. You can choose between removing $200$ CNOTs and removing $100$ $T$. What do you choose?
 (x) Removing the $T$. | Each consumes a refined magic state, and the CNOTs are relatively cheap.
 ( ) Removing the CNOTs, which are more. | The number counts together with the cost of each gate.

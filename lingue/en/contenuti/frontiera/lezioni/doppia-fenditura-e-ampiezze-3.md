@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The counter that never clicks
+::: problema Dark port of an interferometer
 One photon at a time enters a box with two half-silvered mirrors, two ordinary mirrors and two counters. Counter $B$ has been silent for hours: it is always $A$ that clicks. Then you put a hand on one of the two paths. Half of the photons stop on the hand, as is obvious. And $B$ starts clicking. How can an obstacle make light arrive where none arrived before?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 A glass plate on the lower path adds a phase, adjustable with the slider. With zero phase all the photons come out at $A$.
 
-::: previsione A hand on the lower path
+::: previsione Counts with one path blocked
 With zero phase the lower path is closed and $1000$ photons are sent. How many will $B$ count on average?
 ( ) $0$
 ( ) $500$
@@ -82,7 +82,7 @@ $$V=|\braket{m_0}{m_1}|,\qquad V^2+K^2=1.$$
 
 With two equal marks $V=1$ and $K=0$; with two perpendicular marks $V=0$ and $K=1$. In between one can have a little of both: with $K=0.6$ the fringes keep a sharpness of $0.8$. If the mark is spoiled by disturbance from the environment something is lost on both sides, and the sum of the squares falls below $1$.
 
-::: approfondimento Is one photon really alone?
+::: approfondimento Single-photon sources
 A very weak beam contains on average less than one photon, though now and then two together. To be certain, Philippe Grangier, Gérard Roger and Alain Aspect used in $1986$ atoms that emit one at a time. First they put two counters after a single half-silvered mirror: these clicked almost always one at a time, a sign that the photon is indivisible. Then they added the second mirror, and with the same photons the fringes appeared.
 :::
 
@@ -100,7 +100,7 @@ If $\braket{m_0}{m_1}=V e^{i\gamma}$, we get $P_A=\tfrac{1+V\cos(\varphi+\gamma)
 
 ## Worked examples {#esempi}
 
-::: esempio Weighing air with light
+::: esempio Refractive index of air
 On one path there is a glass tube $10$ centimetres long, full of air. It is slowly emptied with a pump and $44$ fringes are counted going by, with light of $633$ nanometres. What is the refractive index of air?
 
 **The extra path.** Air slows light down, and the full tube counts $(n-1)\cdot0.10$ metres more than the empty one. These are $44$ wavelengths: $44\cdot633\cdot10^{-9}\approx 2.79\cdot10^{-5}$ metres.
@@ -110,7 +110,7 @@ On one path there is a glass tube $10$ centimetres long, full of air. It is slow
 **The reading.** An effect of three parts in ten thousand, measured by counting fringes by eye.
 :::
 
-::: esempio A wave that moves space
+::: esempio Detection of gravitational waves
 A gravitational-wave detector is an interferometer with arms $4$ kilometres long. A typical wave lengthens them by one part in $10^{21}$. The light, of $1064$ nanometres, runs along each arm about three hundred times. What is the phase? How many photons are needed to see it?
 
 **The lengthening.** $4000\cdot10^{-21}=4\cdot10^{-18}$ metres, two hundred times less than the radius of a proton.
@@ -120,7 +120,7 @@ A gravitational-wave detector is an interferometer with arms $4$ kilometres long
 **The photons.** With $N$ photons the error on the phase is about $\tfrac1{\sqrt N}$, as in [Phase interferometry](unit:qubit-4). We need $N\approx\tfrac1{(7.1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. A powerful laser supplies them in a fraction of a second.
 :::
 
-::: esempio Half the information, almost all the fringes
+::: esempio Visibility with partial information
 A filter on the lower path rotates the polarization by $30°$. How sharp do the fringes stay, and how well can the path be guessed?
 
 **The sharpness.** $V=\cos30°\approx 0.866$.
@@ -158,21 +158,21 @@ The sharpness is computed from the exits, without using the formula: it is the d
 
 ## Common mistakes {#errori}
 
-::: errore The photon feels the obstacle from afar
+::: errore Action at a distance attributed to the obstacle
 With the lower path closed, a photon that arrived at $B$ went along the upper one. Nothing warned it. It is the sum that has changed: towards $B$ a single arrow is left. The amplitudes describe the whole apparatus, obstacle included.
 :::
 
-::: errore Revealing the path always means a kick
+::: errore Loss of fringes attributed to a kick
 Sometimes a detector pushes the particle, and the push is blamed. In the case of polarization no push changes the path: it is enough that the two marks differ. What cancels the fringes is the bond between path and mark.
 :::
 
-::: errore Either wave or particle
+::: errore Rigid alternative between wave and particle
 With $K=0.6$ and $V=0.8$ the same photon shows fairly sharp fringes and a fairly well-known path. The two pictures are the extreme cases of a single rule.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Counting the exits [base]
+::: esercizio Counts at the two outputs [base]
 With a phase of $120°$ $2000$ photons are sent. How many do $A$ and $B$ count on average? And if the upper path is closed?
 >>> soluzione
 **Two paths.** $P_A=\tfrac{1+\cos120°}2=\tfrac{1-0.5}2=0.25$: $500$ in $A$ and $1500$ in $B$.
@@ -180,7 +180,7 @@ With a phase of $120°$ $2000$ photons are sent. How many do $A$ and $B$ count o
 **Only one.** $1000$ stopped, $500$ in $A$ and $500$ in $B$, whatever the phase.
 :::
 
-::: esercizio How much can be known [base]
+::: esercizio Limit on path knowledge [base]
 In an experiment the counts of $A$ oscillate between $20\%$ and $80\%$. What is the sharpness? With what probability, at most, could someone guess the path of each photon?
 >>> soluzione
 **The sharpness.** $\tfrac{1+V}2=0.8$, so $V=0.6$.
@@ -188,7 +188,7 @@ In an experiment the counts of $A$ oscillate between $20\%$ and $80\%$. What is 
 **The knowledge.** $K\le\sqrt{1-0.36}=0.8$, and the probability is at most $\tfrac{1+0.8}2=90\%$.
 :::
 
-::: esercizio A half-transparent obstacle [medio]
+::: esercizio Partial absorber on one path [medio]
 On the lower path a dark filter is placed that lets one photon in four through. With zero phase, what are $P_A$, $P_B$ and the probability of stopping?
 >>> soluzione
 **The amplitude.** It passes a quarter of the time, so the amplitude is multiplied by $\sqrt{\tfrac14}=\tfrac12$.
@@ -198,7 +198,7 @@ On the lower path a dark filter is placed that lets one photon in four through. 
 **The check.** $\tfrac12\cdot\tfrac34=\tfrac38=\tfrac6{16}$ stops, and $9+1+6=16$.
 :::
 
-::: esercizio The tilting plate [medio]
+::: esercizio Phase introduced by a tilted plate [medio]
 A plate $0.1$ millimetres thick, of index $1.5$, is inserted on one path. By how many wavelengths, at $633$ nanometres, does the optical path grow? Why, to work near a precise phase, must the thickness be controlled to a hundredth of a micrometre?
 >>> soluzione
 **The growth.** $(1.5-1)\cdot0.1\ \text{mm}=50\ \mu\text{m}$, that is $\tfrac{50\,000}{633}\approx 79$ wavelengths.
@@ -206,7 +206,7 @@ A plate $0.1$ millimetres thick, of index $1.5$, is inserted on one path. By how
 **The sensitivity.** Only the fractions of a turn count. An error of $0.01\ \mu\text{m}$ in the thickness changes the path by $5$ nanometres, that is the phase by $\tfrac5{633}\cdot360°\approx 2.8°$.
 :::
 
-::: esercizio Many weak traces [avanzato]
+::: esercizio Cumulative effect of many weak records [avanzato]
 On one path the photon hits $n$ molecules, and each keeps a mark little different from the one it would have had without the hit: the inner product between the two states of a molecule is $c<1$. What is the sharpness of the fringes? With $c=0.99$, after how many hits is it halved? What does this teach about a speck of dust?
 >>> soluzione
 **The overall mark** is a tensor product of $n$ states, and the inner product of two tensor products is the product of the inner products: $V=c^n$.
@@ -218,21 +218,21 @@ On one path the photon hits $n$ molecules, and each keeps a mark little differen
 
 ## Did you get it? {#domande}
 
-::: domanda The silent counter
+::: domanda Dark port with the upper path blocked
 In a balanced interferometer $B$ never clicks. Closing the **upper** path instead of the lower one, what does $B$ do?
 (x) It clicks for a quarter of the photons. | Whichever path is closed, towards $B$ an arrow of length $\tfrac12$ is left.
 ( ) It stays silent: it depends on the lower path. | The two paths play the same role.
 ( ) It clicks for half of the photons. | Half stop earlier, and the rest split between $A$ and $B$.
 :::
 
-::: domanda An unreadable mark
+::: domanda Information destroyed after the passage
 The two paths leave perpendicular marks in a crystal, which is thrown away right afterwards without being read. Are there fringes?
 (x) No: what counts is how much the two marks differ, read or not. | With inner product zero the sharpness is zero.
 ( ) Yes, but shifted. | A shift comes from a phase, here the sharpness is zero.
 ( ) Yes, because the information is lost. | It is lost to us, and it still exists in the crystal.
 :::
 
-::: domanda A forced minus sign
+::: domanda Unitarity constraint on a beam splitter
 An inventor proposes a half-silvered mirror that adds the two paths at both exits. What is wrong?
 ( ) It would work only with a lot of light. | The constraint concerns the single photon.
 (x) The probabilities would make $2$: every photon would come out twice. | With two arrows of $\tfrac12$ aligned everywhere we get $1+1$.

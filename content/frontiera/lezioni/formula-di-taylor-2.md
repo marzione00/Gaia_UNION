@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La garanzia sull'ultima cifra
+::: problema Errore garantito di un'approssimazione
 Chi scrive la libreria di un calcolatore deve promettere che $\sin x$ è giusto fino alla nona cifra, per ogni $x$ fra $0$ e $\tfrac\pi4$. Il valore vero gli manca: è proprio ciò che sta calcolando. Come può garantire l'errore di un risultato senza avere quello giusto con cui confrontarlo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia dell'auto ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dimezzare la distanza
+::: previsione Dipendenza del resto dalla distanza
 Il polinomio di grado $3$ del seno in $x=1$ sbaglia di $0{,}0081$. Quanto sbaglia in $x=0{,}5$?
 ( ) circa la metà, $0{,}004$
 ( ) circa un ottavo, $0{,}001$
@@ -84,7 +84,7 @@ Per usarla si seguono tre passi: scegliere il centro, trovare $M$ sull'intervall
 
 Una seconda forma del resto rinuncia ai numeri e tiene soltanto l'ordine di grandezza: $R_n(x)=o\big((x-c)^n\big)$, cioè il resto diviso per $(x-c)^n$ tende a zero. È il **resto di Peano**, e la prossima lezione vive di questa forma.
 
-::: approfondimento Una macchina che sapeva soltanto sommare
+::: approfondimento Macchina alle differenze di Babbage
 Nell'Ottocento navigazione e astronomia dipendevano da tavole di logaritmi e di seni calcolate a mano, piene di errori. Charles Babbage progettò una macchina che le producesse da sola. L'idea: dividere la tavola in tratti brevi e su ciascuno sostituire la funzione con un polinomio, scelto in modo che il resto fosse più piccolo dell'ultima cifra stampata. Un polinomio tabulato a passi uguali si costruisce con sole addizioni, a partire dalle differenze, e le addizioni si fanno con ruote dentate. Il secondo progetto, degli anni attorno al 1848, usava polinomi di settimo grado e trentuno cifre. Babbage non lo vide mai costruito; il Museo della Scienza di Londra lo realizzò nel 1991, e la macchina calcola come previsto. Il suo principio, tratti brevi e un resto sotto controllo, è lo stesso delle librerie di oggi.
 :::
 
@@ -100,7 +100,7 @@ La derivata di ordine $n+1$ di $P_n$ è zero, quella di $K(t-c)^{n+1}$ è $K(n+1
 
 ## Esempi svolti {#esempi}
 
-::: esempio La libreria del calcolatore
+::: esempio Grado sufficiente per il calcolo del seno
 Quale grado garantisce $\sin x$ con errore sotto $10^{-9}$ per $0\le x\le\tfrac\pi4$?
 
 **Il tetto.** Tutte le derivate del seno stanno fra $-1$ e $1$: $M=1$. Il polinomio di grado $n$ dispari coincide con quello di grado $n+1$, quindi $|R|\le\tfrac{x^{n+2}}{(n+2)!}$.
@@ -110,7 +110,7 @@ Quale grado garantisce $\sin x$ con errore sotto $10^{-9}$ per $0\le x\le\tfrac\
 **Il risultato.** Basta il grado $11$, cioè sei termini, per tutti gli $x$ dell'intervallo. Gli altri angoli si riportano qui con le simmetrie del cerchio.
 :::
 
-::: esempio Sei decimali di e
+::: esempio Sei decimali del numero $e$
 Quanti termini di $1+1+\tfrac12+\tfrac16+\dots$ servono per avere $e$ con errore sotto $10^{-6}$?
 
 **Il tetto.** Su $[0,1]$ la derivata di $e^x$ arriva a $e<3$: $|R_n(1)|\le\tfrac3{(n+1)!}$.
@@ -148,21 +148,21 @@ Più ci si allontana dal centro, più termini servono: grado $4$ a un decimo, gr
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere M nel centro
+::: errore Massimo delle derivate calcolato nel centro
 Il tetto deve valere su tutto il tratto fra $c$ e $x$. Per $e^x$ in $x=2$ la derivata nel centro è $1$, e in fondo al tratto supera $7$: usando $1$ la garanzia diventa falsa.
 :::
 
-::: errore Confondere il tetto con l'errore
+::: errore Stima del resto scambiata per errore effettivo
 Un tetto di $10^{-3}$ assicura che l'errore è al massimo quello. Può essere mille volte più piccolo. Chi ha bisogno del valore vero dell'errore deve calcolare altri termini.
 :::
 
-::: errore Contare sul resto oltre il confine
+::: errore Aumento del grado oltre il raggio
 Per $\ln(1+x)$ il tetto delle derivate cresce come un fattoriale e cancella quello al denominatore: resta $\tfrac{x^{n+1}}{n+1}$, che per $x>1$ esplode. Aumentare il grado allora è inutile.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il grado per una radice di e [base]
+::: esercizio Grado sufficiente per $\sqrt e$ [base]
 Con quale grado il polinomio di $e^x$ in zero garantisce $\sqrt e=e^{0{,}5}$ con errore sotto $10^{-4}$? Usa $M=2$.
 >>> soluzione
 **Il tetto.** $\tfrac{2\cdot0{,}5^{n+1}}{(n+1)!}$: per $n=4$ vale $5{,}2\cdot10^{-4}$, per $n=5$ vale $4{,}3\cdot10^{-5}$.
@@ -170,7 +170,7 @@ Con quale grado il polinomio di $e^x$ in zero garantisce $\sqrt e=e^{0{,}5}$ con
 **Il controllo.** Con grado $5$ la somma è $1{,}648698$, contro $1{,}648721$: errore $2{,}3\cdot10^{-5}$.
 :::
 
-::: esercizio Una radice garantita [base]
+::: esercizio Stima garantita di $\sqrt{1{,}1}$ [base]
 Stima $\sqrt{1{,}1}$ con il grado $2$ e dai un tetto all'errore con la tabella.
 >>> soluzione
 **Il valore.** $1+0{,}05-0{,}00125=1{,}04875$.
@@ -178,7 +178,7 @@ Stima $\sqrt{1{,}1}$ con il grado $2$ e dai un tetto all'errore con la tabella.
 **Il tetto.** $\tfrac38\cdot\tfrac{0{,}1^3}{3!}=6{,}25\cdot10^{-5}$. Il valore vero è $1{,}048809$, con errore $5{,}9\cdot10^{-5}$: il tetto è quasi raggiunto.
 :::
 
-::: esercizio Fin dove il seno è l'angolo [medio]
+::: esercizio Validità dell'approssimazione $\sin x\approx x$ [medio]
 Fino a quale angolo $\sin x\approx x$ sbaglia di meno dell'$1\%$?
 >>> soluzione
 **L'errore relativo.** $|x-\sin x|\le\tfrac{x^3}6$. Diviso per $x$ dà circa $\tfrac{x^2}6$.
@@ -188,7 +188,7 @@ Fino a quale angolo $\sin x\approx x$ sbaglia di meno dell'$1\%$?
 **L'uso.** È il motivo per cui le leggi del pendolo e delle lenti sottili si enunciano «per piccoli angoli»: sotto i $14°$ l'errore è dell'ordine dell'uno per cento.
 :::
 
-::: esercizio Un'area senza primitiva [medio]
+::: esercizio Integrale della funzione gaussiana [medio]
 Calcola $\int_0^1e^{-x^2}\,dx$ integrando il polinomio di grado $4$ in $u=-x^2$, e stima l'errore.
 >>> soluzione
 **Il polinomio.** $1-x^2+\tfrac{x^4}2-\tfrac{x^6}6+\tfrac{x^8}{24}$.
@@ -198,7 +198,7 @@ Calcola $\int_0^1e^{-x^2}\,dx$ integrando il polinomio di grado $4$ in $u=-x^2$,
 **Il tetto.** Per $u\le0$ si ha $|e^u-P_4(u)|\le\tfrac{|u|^5}{120}$; integrando $\tfrac{x^{10}}{120}$ si ottiene $\tfrac1{1320}=7{,}6\cdot10^{-4}$. Il valore vero è $0{,}74682$, con errore $6{,}6\cdot10^{-4}$.
 :::
 
-::: esercizio Il numero e è irrazionale [avanzato]
+::: esercizio Irrazionalità del numero $e$ [avanzato]
 Supponi $e=\tfrac pq$ con $p,q$ interi e $q\ge2$. Usa il resto di grado $q$ per arrivare a una contraddizione.
 >>> soluzione
 **La differenza.** $e-\left(1+1+\tfrac1{2!}+\dots+\tfrac1{q!}\right)=\tfrac{e^\xi}{(q+1)!}$, con $0<\xi<1$.
@@ -210,21 +210,21 @@ Supponi $e=\tfrac pq$ con $p,q$ interi e $q\ge2$. Usa il resto di grado $q$ per 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa serve per garantire
+::: domanda Ipotesi per la stima del resto
 Per stimare l'errore del polinomio di grado $3$ di $f$ attorno a $c$ in un punto $x$ serve conoscere:
 ( ) Il valore vero $f(x)$. | Con quello l'errore si misura, e il polinomio diventa superfluo.
 (x) Un tetto di $|f^{(4)}|$ fra $c$ e $x$. | La formula di Lagrange chiede la derivata di ordine $n+1$ su tutto il tratto.
 ( ) Il valore di $f^{(3)}(c)$. | È già dentro il polinomio, e riguarda un punto solo.
 :::
 
-::: domanda Dieci volte più vicino
+::: domanda Ordine del resto
 Un polinomio di grado $4$ ha un errore di circa $10^{-3}$ a distanza $0{,}1$ dal centro. A distanza $0{,}01$ l'errore è circa:
 ( ) $10^{-4}$ | Varrebbe per una costante, che ha errore proporzionale alla distanza.
 ( ) $10^{-7}$ | L'esponente giusto è $n+1=5$, uno in più del grado.
 (x) $10^{-8}$ | L'errore va come la quinta potenza: si divide per $10^5$.
 :::
 
-::: domanda Un tetto che non aiuta
+::: domanda Stima valida e poco precisa
 Qualcuno trova il tetto $0{,}5$ per un errore che in realtà è $0{,}001$. Che cosa si può dire?
 (x) La stima è corretta e poco utile: con un $M$ più stretto o un grado in più migliora. | Un tetto promette di stare sopra l'errore, e questo lo fa.
 ( ) La stima è sbagliata. | Sarebbe sbagliata se l'errore superasse $0{,}5$.

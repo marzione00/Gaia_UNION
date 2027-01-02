@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre radici per un numero solo
+::: problema Radici cubiche complesse
 L'equazione $x^3=-8$ ha una soluzione evidente, $-2$. Un polinomio di terzo grado dovrebbe averne tre. Dove sono le altre due, e perché cadono tutte alla stessa distanza dallo zero?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una potenza alta
+::: previsione Potenza di un numero complesso
 Quanto vale $(1+i)^8$? Prima di calcolare, pensa alla freccia: lunghezza $\sqrt2$, angolo $45°$.
 ( ) $1+i^8=2$
 ( ) $8+8i$
@@ -86,7 +86,7 @@ Anche la geometria del piano si scrive in fretta. $|z-w|$ è la distanza fra i p
 
 Con i complessi la ricerca finisce: per risolvere equazioni polinomiali nessun altro allargamento è necessario. Si paga un prezzo: fra numeri complessi la relazione «minore di» si perde, perché con un ordine compatibile con le operazioni ogni quadrato sarebbe positivo o nullo, e $i^2=-1$.
 
-::: approfondimento Numeri immaginari per risposte reali
+::: approfondimento Formula di Cardano e numeri immaginari
 Nel Cinquecento gli algebristi italiani trovarono una formula per le equazioni di terzo grado. Applicata a $x^3=15x+4$, che ha la soluzione $x=4$, la formula di Cardano dà $\sqrt[3]{2+\sqrt{-121}}+\sqrt[3]{2-\sqrt{-121}}$. Rafael Bombelli, un ingegnere che prosciugava paludi, ebbe il coraggio di trattare $\sqrt{-1}$ come un numero e verificò che $(2+i)^3=2+11i$. La somma diventa $(2+i)+(2-i)=4$. Il risultato è reale, la strada passa per i complessi, e nessuno trovò un modo di evitarla. Secoli dopo si capì perché: quando le tre soluzioni sono tutte reali, una formula con sole radici di numeri reali è impossibile.
 :::
 
@@ -100,7 +100,7 @@ Nel Cinquecento gli algebristi italiani trovarono una formula per le equazioni d
 
 ## Esempi svolti {#esempi}
 
-::: esempio Risolvere fino in fondo
+::: esempio Radici cubiche di un numero negativo
 Trovare tutte le soluzioni di $x^3=-8$.
 
 **La forma esponenziale.** $-8=8e^{i\pi}$.
@@ -110,7 +110,7 @@ Trovare tutte le soluzioni di $x^3=-8$.
 **In forma algebrica.** $1+i\sqrt3$, $-2$, $1-i\sqrt3$. La loro somma è zero, come deve essere: manca il termine in $x^2$.
 :::
 
-::: esempio Un'equazione con discriminante negativo
+::: esempio Equazioni con discriminante negativo
 Risolvere $x^2-4x+13=0$ e scomporre $x^3-3x^2+4x-2$.
 
 **La prima.** $x=2\pm\sqrt{4-13}=2\pm3i$. Verifica: somma $4$, prodotto $4+9=13$.
@@ -120,7 +120,7 @@ Risolvere $x^2-4x+13=0$ e scomporre $x^3-3x^2+4x-2$.
 **La scomposizione.** $(x-1)(x-1-i)(x-1+i)$; con soli numeri reali ci si ferma a $(x-1)(x^2-2x+2)$.
 :::
 
-::: esempio Una conchiglia
+::: esempio Spirale logaritmica discreta
 Un punto parte da $1$ e a ogni passo viene moltiplicato per $q=0{,}9\,e^{i\pi/6}$. Dove si trova dopo dodici passi? Quanto è lungo in tutto il percorso, se continua per sempre?
 
 **Dopo dodici passi.** L'angolo è $12\cdot 30°=360°$: di nuovo sulla semiretta di partenza, a distanza $0{,}9^{12}\approx 0{,}282$ da zero.
@@ -130,7 +130,7 @@ Un punto parte da $1$ e a ogni passo viene moltiplicato per $q=0{,}9\,e^{i\pi/6}
 **Il percorso.** Ogni passo è nove decimi del precedente: in tutto $\tfrac{0{,}501}{1-0{,}9}\approx 5{,}01$. Infiniti passi, una strada finita, e una spirale attorno allo zero.
 :::
 
-::: esempio Formule da non ricordare
+::: esempio Formule trigonometriche dalle potenze complesse
 Ricavare $\cos3\theta$ in funzione di $\cos\theta$.
 
 **L'idea.** $(\cos\theta+i\sin\theta)^3=\cos3\theta+i\sin3\theta$: la parte reale di sinistra è ciò che si cerca.
@@ -168,21 +168,21 @@ z = 16j, n = 4
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere l'angolo soltanto con l'arcotangente
+::: errore Argomento calcolato con il solo arcotangente
 $\arctan\tfrac yx$ dà lo stesso valore per $1+i$ e per $-1-i$, che puntano in direzioni opposte. Bisogna guardare il quadrante; nei programmi si usa `atan2(y, x)`.
 :::
 
-::: errore Usare le regole delle radici con i numeri negativi
+::: errore Regole delle radici con radicandi negativi
 $\sqrt{-1}\cdot\sqrt{-1}=i\cdot i=-1$, mentre $\sqrt{(-1)(-1)}=1$. La regola $\sqrt a\sqrt b=\sqrt{ab}$ vale per numeri positivi o nulli.
 :::
 
-::: errore Fermarsi alla prima radice
+::: errore Radici complesse trascurate
 Il calcolatore restituisce una sola radice cubica di $-8$, e spesso sceglie $1+1{,}732i$ al posto di $-2$. Le altre si ottengono ruotando di $120°$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Da una forma all'altra [base]
+::: esercizio Passaggio fra forma algebrica ed esponenziale [base]
 Scrivi $3+4i$ e $-1+i$ in forma esponenziale, e $2e^{i\pi/6}$ in forma algebrica.
 >>> soluzione
 **Le prime due.** $3+4i=5e^{i\theta}$ con $\theta\approx 53{,}1°$, cioè $0{,}927$ radianti. $-1+i=\sqrt2\,e^{i3\pi/4}$: secondo quadrante, $135°$.
@@ -190,7 +190,7 @@ Scrivi $3+4i$ e $-1+i$ in forma esponenziale, e $2e^{i\pi/6}$ in forma algebrica
 **L'ultima.** $2\cos30°+2i\sin30°=\sqrt3+i$.
 :::
 
-::: esercizio Dividere [base]
+::: esercizio Divisione fra numeri complessi [base]
 Calcola $\dfrac{3+i}{1-2i}$ e controlla il risultato con i moduli.
 >>> soluzione
 **Il coniugato.** $\dfrac{(3+i)(1+2i)}{1+4}=\dfrac{3+6i+i-2}5=\dfrac{1+7i}5$.
@@ -198,7 +198,7 @@ Calcola $\dfrac{3+i}{1-2i}$ e controlla il risultato con i moduli.
 **Il controllo.** $\dfrac{\sqrt{10}}{\sqrt5}=\sqrt2$ e $\dfrac{\sqrt{50}}5=\sqrt2$.
 :::
 
-::: esercizio Quattro vertici [medio]
+::: esercizio Radici quarte e scomposizione reale [medio]
 Trova le quattro soluzioni di $x^4=-4$ e scomponi $x^4+4$ in due polinomi di secondo grado a coefficienti interi.
 >>> soluzione
 **Le radici.** Modulo $\sqrt[4]4=\sqrt2$, angoli $45°$, $135°$, $225°$, $315°$: $\pm1\pm i$.
@@ -208,7 +208,7 @@ Trova le quattro soluzioni di $x^4=-4$ e scomponi $x^4+4$ in due polinomi di sec
 **La verifica.** $(x^2+2)^2-(2x)^2=x^4+4$.
 :::
 
-::: esercizio Il seno e il coseno dagli esponenziali [medio]
+::: esercizio Formule di Eulero per seno e coseno [medio]
 Dimostra che $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$ e usalo per scrivere $\cos^2\theta$ senza quadrati.
 >>> soluzione
 **La prima.** $e^{-i\theta}$ è il coniugato di $e^{i\theta}$: sommando, le parti immaginarie si cancellano e resta $2\cos\theta$.
@@ -218,7 +218,7 @@ Dimostra che $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$ e usalo per scrivere
 **L'uso.** Questa forma si integra subito, e tornerà nelle serie di Fourier.
 :::
 
-::: esercizio Le radici dell'unità si annullano [avanzato]
+::: esercizio Somma delle radici dell'unità [avanzato]
 Sia $\omega=e^{2\pi i/n}$. Dimostra che $1+\omega^k+\omega^{2k}+\dots+\omega^{(n-1)k}$ vale $n$ se $k$ è multiplo di $n$ e zero negli altri casi. Perché è utile?
 >>> soluzione
 **Il caso semplice.** Se $k$ è multiplo di $n$, $\omega^k=1$ e si sommano $n$ uni.
@@ -230,21 +230,21 @@ Sia $\omega=e^{2\pi i/n}$. Dimostra che $1+\omega^k+\omega^{2k}+\dots+\omega^{(n
 
 ## Hai capito? {#domande}
 
-::: domanda Il verso di una moltiplicazione
+::: domanda Rotazione prodotta da un fattore
 Moltiplicare per $-i$ ruota ogni freccia di:
 ( ) $90°$ in senso antiorario. | È l'effetto di $i$.
 (x) $90°$ in senso orario. | $-i=e^{-i\pi/2}$: angolo negativo, modulo $1$.
 ( ) $180°$. | È l'effetto di $-1$.
 :::
 
-::: domanda Radici di un polinomio reale
+::: domanda Radici coniugate di un polinomio reale
 Un polinomio di terzo grado a coefficienti reali ha la radice $2+i$. Quali sono le altre?
 (x) $2-i$ e un numero reale. | Le radici fuori dalla retta reale vanno a coppie, quindi la terza sta sulla retta.
 ( ) $-2-i$ e un numero reale. | La coppia è formata dal coniugato, che cambia segno alla sola parte immaginaria.
 ( ) Altri due numeri complessi qualunque. | I coefficienti reali legano le radici fra loro.
 :::
 
-::: domanda Una potenza grande
+::: domanda Periodicità delle potenze di $i$
 Quanto vale $i^{2026}$?
 ( ) $1$ | Servirebbe un esponente multiplo di $4$, e $2026=4\cdot506+2$.
 ( ) $i$ | È il caso di resto $1$.

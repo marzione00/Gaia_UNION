@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il contatore che non scatta mai ¦ The counter that never clicks
+::: problema Uscita oscura di un interferometro ¦ Dark port of an interferometer
 Un fotone alla volta entra in una scatola con due specchi semiriflettenti, due specchi normali e due contatori. Il contatore $B$ tace da ore: scatta sempre $A$. Allora metti una mano su una delle due strade. Metà dei fotoni si ferma sulla mano, com'è ovvio. E $B$ comincia a scattare. Come può un ostacolo far arrivare luce dove prima non arrivava?
 @ One photon at a time enters a box with two half-silvered mirrors, two ordinary mirrors and two counters. Counter $B$ has been silent for hours: it is always $A$ that clicks. Then you put a hand on one of the two paths. Half of the photons stop on the hand, as is obvious. And $B$ starts clicking. How can an obstacle make light arrive where none arrived before?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Un vetrino sulla strada bassa aggiunge una fase, regolabile con il cursore. Con fase zero tutti i fotoni escono in $A$.
 @ A glass plate on the lower path adds a phase, adjustable with the slider. With zero phase all the photons come out at $A$.
-::: previsione La mano sulla strada bassa ¦ A hand on the lower path
+::: previsione Conteggi con una strada bloccata ¦ Counts with one path blocked
 Con fase zero si chiude la strada bassa e si mandano $1000$ fotoni. Quanti ne conterà in media $B$?
 @ With zero phase the lower path is closed and $1000$ photons are sent. How many will $B$ count on average?
 = ( ) $0$
@@ -86,7 +86,7 @@ Chiamiamo $V$ la **nitidezza**, cioè l'ampiezza dell'oscillazione: $P_A=\tfrac{
 :::
 Con due segni uguali $V=1$ e $K=0$; con due segni perpendicolari $V=0$ e $K=1$. In mezzo si può avere un po' di tutti e due: con $K=0{,}6$ le frange conservano nitidezza $0{,}8$. Se il segno è rovinato dal disturbo dell'ambiente si perde da entrambe le parti, e la somma dei quadrati scende sotto $1$.
 @ With two equal marks $V=1$ and $K=0$; with two perpendicular marks $V=0$ and $K=1$. In between one can have a little of both: with $K=0.6$ the fringes keep a sharpness of $0.8$. If the mark is spoiled by disturbance from the environment something is lost on both sides, and the sum of the squares falls below $1$.
-::: approfondimento Un fotone è davvero uno solo? ¦ Is one photon really alone?
+::: approfondimento Sorgenti di fotoni singoli ¦ Single-photon sources
 Un raggio molto debole contiene in media meno di un fotone, ma ogni tanto due insieme. Per essere certi, Philippe Grangier, Gérard Roger e Alain Aspect usarono nel $1986$ atomi che ne emettono uno per volta. Prima misero due contatori dopo un solo specchio semiriflettente: scattavano quasi sempre uno alla volta, segno che il fotone è indivisibile. Poi aggiunsero il secondo specchio, e con gli stessi fotoni comparvero le frange.
 @ A very weak beam contains on average less than one photon, though now and then two together. To be certain, Philippe Grangier, Gérard Roger and Alain Aspect used in $1986$ atoms that emit one at a time. First they put two counters after a single half-silvered mirror: these clicked almost always one at a time, a sign that the photon is indivisible. Then they added the second mirror, and with the same photons the fringes appeared.
 :::
@@ -103,7 +103,7 @@ Se $\braket{m_0}{m_1}=V e^{i\gamma}$, si ottiene $P_A=\tfrac{1+V\cos(\varphi+\ga
 @ **Why the two exits are opposite.** The amplitudes towards $A$ and towards $B$ form a matrix that preserves the length of every vector, because a photon that enters must come out. Its rows are then perpendicular: if the first is $\tfrac1{\sqrt2}(1,1)$, the second is $\tfrac1{\sqrt2}(1,-1)$ up to a phase. The minus sign is forced. $\square$
 
 # esempi
-::: esempio Pesare l'aria con la luce ¦ Weighing air with light
+::: esempio Indice di rifrazione dell'aria ¦ Refractive index of air
 Su una strada c'è un tubo di vetro lungo $10$ centimetri, pieno d'aria. Lo si svuota piano con una pompa e si contano $44$ frange che scorrono, con luce di $633$ nanometri. Quanto vale l'indice di rifrazione dell'aria?
 @ On one path there is a glass tube $10$ centimetres long, full of air. It is slowly emptied with a pump and $44$ fringes are counted going by, with light of $633$ nanometres. What is the refractive index of air?
 **La strada in più.** L'aria rallenta la luce, e il tubo pieno vale $(n-1)\cdot0{,}10$ metri più del tubo vuoto. Sono $44$ lunghezze d'onda: $44\cdot633\cdot10^{-9}\approx 2{,}79\cdot10^{-5}$ metri.
@@ -113,7 +113,7 @@ Su una strada c'è un tubo di vetro lungo $10$ centimetri, pieno d'aria. Lo si s
 **La lettura.** Un effetto di tre parti su diecimila, misurato contando frange a occhio.
 @ **The reading.** An effect of three parts in ten thousand, measured by counting fringes by eye.
 :::
-::: esempio Un'onda che muove lo spazio ¦ A wave that moves space
+::: esempio Rivelazione delle onde gravitazionali ¦ Detection of gravitational waves
 Un rivelatore di onde gravitazionali è un interferometro con bracci di $4$ chilometri. Un'onda tipica li allunga di una parte su $10^{21}$. La luce, di $1064$ nanometri, percorre ogni braccio circa trecento volte. Quanto vale la fase? Quanti fotoni servono per vederla?
 @ A gravitational-wave detector is an interferometer with arms $4$ kilometres long. A typical wave lengthens them by one part in $10^{21}$. The light, of $1064$ nanometres, runs along each arm about three hundred times. What is the phase? How many photons are needed to see it?
 **L'allungamento.** $4000\cdot10^{-21}=4\cdot10^{-18}$ metri, duecento volte meno del raggio di un protone.
@@ -123,7 +123,7 @@ Un rivelatore di onde gravitazionali è un interferometro con bracci di $4$ chil
 **I fotoni.** Con $N$ fotoni l'errore sulla fase è circa $\tfrac1{\sqrt N}$, come in [Interferometria di fase](unit:qubit-4). Serve $N\approx\tfrac1{(7{,}1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. Un laser potente li fornisce in una frazione di secondo.
 @ **The photons.** With $N$ photons the error on the phase is about $\tfrac1{\sqrt N}$, as in [Phase interferometry](unit:qubit-4). We need $N\approx\tfrac1{(7.1\cdot10^{-9})^2}\approx 2\cdot10^{16}$. A powerful laser supplies them in a fraction of a second.
 :::
-::: esempio Metà informazione, quasi tutte le frange ¦ Half the information, almost all the fringes
+::: esempio Nitidezza con informazione parziale ¦ Visibility with partial information
 Un filtro sulla strada bassa ruota la polarizzazione di $30°$. Quanto restano nitide le frange, e quanto bene si può indovinare la strada?
 @ A filter on the lower path rotates the polarization by $30°$. How sharp do the fringes stay, and how well can the path be guessed?
 **La nitidezza.** $V=\cos30°\approx 0{,}866$.
@@ -160,21 +160,21 @@ La nitidezza è calcolata dalle uscite, senza usare la formula: è la differenza
 @ The sharpness is computed from the exits, without using the formula: it is the difference between the counts of $A$ at zero phase and at half a turn. It coincides with the cosine of the angle between the two marks.
 
 # errori
-::: errore Il fotone sente l'ostacolo da lontano ¦ The photon feels the obstacle from afar
+::: errore Azione a distanza attribuita all'ostacolo ¦ Action at a distance attributed to the obstacle
 Con la strada bassa chiusa, un fotone arrivato in $B$ è passato dall'alta. Nulla lo ha avvertito. È cambiata la somma: verso $B$ è rimasta una freccia sola. Le ampiezze descrivono l'apparato intero, ostacolo compreso.
 @ With the lower path closed, a photon that arrived at $B$ went along the upper one. Nothing warned it. It is the sum that has changed: towards $B$ a single arrow is left. The amplitudes describe the whole apparatus, obstacle included.
 :::
-::: errore Rivelare la strada è sempre dare un colpo ¦ Revealing the path always means a kick
+::: errore Perdita delle frange attribuita a un urto ¦ Loss of fringes attributed to a kick
 A volte un rivelatore spinge la particella, e si dà la colpa a quella spinta. Nel caso della polarizzazione nessuna spinta cambia la strada: basta che i due segni siano diversi. A cancellare le frange è il legame fra strada e segno.
 @ Sometimes a detector pushes the particle, and the push is blamed. In the case of polarization no push changes the path: it is enough that the two marks differ. What cancels the fringes is the bond between path and mark.
 :::
-::: errore O onda o particella ¦ Either wave or particle
+::: errore Alternativa rigida fra onda e particella ¦ Rigid alternative between wave and particle
 Con $K=0{,}6$ e $V=0{,}8$ lo stesso fotone mostra frange abbastanza nitide e una strada abbastanza nota. Le due immagini sono i casi estremi di una regola unica.
 @ With $K=0.6$ and $V=0.8$ the same photon shows fairly sharp fringes and a fairly well-known path. The two pictures are the extreme cases of a single rule.
 :::
 
 # esercizi
-::: esercizio Contare le uscite ¦ Counting the exits [base]
+::: esercizio Conteggi alle due uscite ¦ Counts at the two outputs [base]
 Con una fase di $120°$ si mandano $2000$ fotoni. Quanti ne contano in media $A$ e $B$? E se la strada alta è chiusa?
 @ With a phase of $120°$ $2000$ photons are sent. How many do $A$ and $B$ count on average? And if the upper path is closed?
 >>> soluzione
@@ -184,7 +184,7 @@ Con una fase di $120°$ si mandano $2000$ fotoni. Quanti ne contano in media $A$
 **Una sola.** $1000$ fermati, $500$ in $A$ e $500$ in $B$, qualunque sia la fase.
 @ **Only one.** $1000$ stopped, $500$ in $A$ and $500$ in $B$, whatever the phase.
 :::
-::: esercizio Quanto si può sapere ¦ How much can be known [base]
+::: esercizio Limite alla conoscenza della strada ¦ Limit on path knowledge [base]
 In un esperimento i conteggi di $A$ oscillano fra il $20\%$ e l'$80\%$. Quanto vale la nitidezza? Con quale probabilità, al massimo, qualcuno potrebbe indovinare la strada di ogni fotone?
 @ In an experiment the counts of $A$ oscillate between $20\%$ and $80\%$. What is the sharpness? With what probability, at most, could someone guess the path of each photon?
 >>> soluzione
@@ -194,7 +194,7 @@ In un esperimento i conteggi di $A$ oscillano fra il $20\%$ e l'$80\%$. Quanto v
 **La conoscenza.** $K\le\sqrt{1-0{,}36}=0{,}8$, e la probabilità è al massimo $\tfrac{1+0{,}8}2=90\%$.
 @ **The knowledge.** $K\le\sqrt{1-0.36}=0.8$, and the probability is at most $\tfrac{1+0.8}2=90\%$.
 :::
-::: esercizio Un ostacolo mezzo trasparente ¦ A half-transparent obstacle [medio]
+::: esercizio Assorbitore parziale su una strada ¦ Partial absorber on one path [medio]
 Sulla strada bassa si mette un filtro scuro che lascia passare un fotone su quattro. Con fase zero, quanto valgono $P_A$, $P_B$ e la probabilità di fermarsi?
 @ On the lower path a dark filter is placed that lets one photon in four through. With zero phase, what are $P_A$, $P_B$ and the probability of stopping?
 >>> soluzione
@@ -207,7 +207,7 @@ Sulla strada bassa si mette un filtro scuro che lascia passare un fotone su quat
 **Il controllo.** Si ferma $\tfrac12\cdot\tfrac34=\tfrac38=\tfrac6{16}$, e $9+1+6=16$.
 @ **The check.** $\tfrac12\cdot\tfrac34=\tfrac38=\tfrac6{16}$ stops, and $9+1+6=16$.
 :::
-::: esercizio Il vetrino che si inclina ¦ The tilting plate [medio]
+::: esercizio Fase introdotta da una lastra inclinata ¦ Phase introduced by a tilted plate [medio]
 Un vetrino spesso $0{,}1$ millimetri, di indice $1{,}5$, viene inserito su una strada. Di quante lunghezze d'onda, a $633$ nanometri, si allunga la strada ottica? Perché, per lavorare vicino a una fase precisa, serve uno spessore controllato al centesimo di micrometro?
 @ A plate $0.1$ millimetres thick, of index $1.5$, is inserted on one path. By how many wavelengths, at $633$ nanometres, does the optical path grow? Why, to work near a precise phase, must the thickness be controlled to a hundredth of a micrometre?
 >>> soluzione
@@ -217,7 +217,7 @@ Un vetrino spesso $0{,}1$ millimetri, di indice $1{,}5$, viene inserito su una s
 **La sensibilità.** Contano solo le frazioni di giro. Un errore di $0{,}01\ \mu\text{m}$ sullo spessore cambia la strada di $5$ nanometri, cioè la fase di $\tfrac5{633}\cdot360°\approx 2{,}8°$.
 @ **The sensitivity.** Only the fractions of a turn count. An error of $0.01\ \mu\text{m}$ in the thickness changes the path by $5$ nanometres, that is the phase by $\tfrac5{633}\cdot360°\approx 2.8°$.
 :::
-::: esercizio Molte tracce deboli ¦ Many weak traces [avanzato]
+::: esercizio Effetto cumulato di molte tracce deboli ¦ Cumulative effect of many weak records [avanzato]
 Su una strada il fotone urta $n$ molecole, e ognuna conserva un segno poco diverso da quello che avrebbe avuto senza urto: il prodotto interno fra i due stati di una molecola è $c<1$. Quanto vale la nitidezza delle frange? Con $c=0{,}99$, dopo quanti urti si dimezza? Che cosa insegna su una particella di polvere?
 @ On one path the photon hits $n$ molecules, and each keeps a mark little different from the one it would have had without the hit: the inner product between the two states of a molecule is $c<1$. What is the sharpness of the fringes? With $c=0.99$, after how many hits is it halved? What does this teach about a speck of dust?
 >>> soluzione
@@ -232,7 +232,7 @@ Su una strada il fotone urta $n$ molecole, e ognuna conserva un segno poco diver
 :::
 
 # domande
-::: domanda Il contatore muto ¦ The silent counter
+::: domanda Uscita oscura e strada alta bloccata ¦ Dark port with the upper path blocked
 In un interferometro equilibrato $B$ non scatta mai. Chiudendo la strada **alta** invece di quella bassa, che cosa fa $B$?
 @ In a balanced interferometer $B$ never clicks. Closing the **upper** path instead of the lower one, what does $B$ do?
 (x) Scatta per un quarto dei fotoni. | Qualunque strada si chiuda, verso $B$ resta una freccia lunga $\tfrac12$.
@@ -242,7 +242,7 @@ In un interferometro equilibrato $B$ non scatta mai. Chiudendo la strada **alta*
 ( ) Scatta per metà dei fotoni. | Metà si ferma prima, e i restanti si dividono fra $A$ e $B$.
 @ It clicks for half of the photons. | Half stop earlier, and the rest split between $A$ and $B$.
 :::
-::: domanda Un segno illeggibile ¦ An unreadable mark
+::: domanda Informazione distrutta dopo il passaggio ¦ Information destroyed after the passage
 Le due strade lasciano segni perpendicolari in un cristallo, che subito dopo viene buttato via senza essere letto. Le frange ci sono?
 @ The two paths leave perpendicular marks in a crystal, which is thrown away right afterwards without being read. Are there fringes?
 (x) No: conta quanto i due segni differiscono, letti o no. | Con prodotto interno zero la nitidezza è zero.
@@ -252,7 +252,7 @@ Le due strade lasciano segni perpendicolari in un cristallo, che subito dopo vie
 ( ) Sì, perché l'informazione è persa. | È persa per noi, e nel cristallo esiste ancora.
 @ Yes, because the information is lost. | It is lost to us, and it still exists in the crystal.
 :::
-::: domanda Un segno meno obbligato ¦ A forced minus sign
+::: domanda Vincolo di unitarietà per uno specchio semiriflettente ¦ Unitarity constraint on a beam splitter
 Un inventore propone uno specchio semiriflettente che somma le due strade in entrambe le uscite. Che cosa non va?
 @ An inventor proposes a half-silvered mirror that adds the two paths at both exits. What is wrong?
 ( ) Funzionerebbe solo con molta luce. | Il vincolo riguarda il singolo fotone.

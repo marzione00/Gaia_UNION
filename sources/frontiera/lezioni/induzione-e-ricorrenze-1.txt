@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una regola che raddoppia, finché smette ¦ A rule that doubles, until it stops
+::: problema Regioni di un cerchio tagliato da corde ¦ Regions of a circle cut by chords
 Su una circonferenza si segnano dei punti e si uniscono a due a due con tutte le corde, in modo che tre corde non passino mai per lo stesso punto interno. Con $1,2,3,4,5$ punti il cerchio si divide in $1,2,4,8,16$ regioni. E con sei punti?
 @ Points are marked on a circle and joined in pairs by all the chords, so that no three chords pass through the same interior point. With $1,2,3,4,5$ points the disk is divided into $1,2,4,8,16$ regions. And with six points?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Clocks can be checked at any moment. Induction proves a formula already written, and finding it is a different job: we look, we try, we guess.
 
 # esperimento
-::: previsione La somma dei dispari ¦ The sum of the odd numbers
+::: previsione Somma dei primi numeri dispari ¦ Sum of the first odd numbers
 Si sommano i primi cento numeri dispari, $1+3+5+\dots+199$. Quanto fa?
 @ We add the first hundred odd numbers, $1+3+5+\dots+199$. What is the result?
 ( ) $5050$
@@ -93,7 +93,7 @@ Vale anche per disuguaglianze e divisibilità, e lì il passo richiede un po' di
 @ It also works for inequalities and divisibility, and there the step requires a little attention. For an inequality $f(n)<g(n)$ it is enough that $g$ grow at least as much as $f$. For divisibility, rewrite case $n+1$ so that case $n$ appears in it, plus something that divides on its own.
 Resta da capire da dove venga una formula, prima di dimostrarla. Un metodo semplice è guardare le **differenze** fra termini vicini. Se sono costanti, la formula è di primo grado; se sono costanti le differenze delle differenze, è di secondo grado, e così via. Per i quadrati $1,4,9,16,25$ le differenze sono $3,5,7,9$ e quelle successive $2,2,2$. Per la somma dei quadrati $1,5,14,30,55$ si trovano $4,9,16,25$, poi $5,7,9$, poi $2,2$: tre passaggi, quindi un polinomio di terzo grado, e i suoi coefficienti si ricavano da quattro valori. Se invece le differenze riproducono la successione di partenza, come in $1,2,4,8,16$, si ha davanti un'esponenziale. Il metodo suggerisce, e la dimostrazione decide.
 @ It remains to understand where a formula comes from, before proving it. A simple method is to look at the **differences** between neighbouring terms. If they are constant, the formula is of first degree; if the differences of the differences are constant, it is of second degree, and so on. For the squares $1,4,9,16,25$ the differences are $3,5,7,9$ and the next ones $2,2,2$. For the sum of the squares $1,5,14,30,55$ we find $4,9,16,25$, then $5,7,9$, then $2,2$: three passages, hence a polynomial of third degree, and its coefficients are obtained from four values. If instead the differences reproduce the starting sequence, as in $1,2,4,8,16$, we have an exponential before us. The method suggests, and the proof decides.
-::: approfondimento Che cosa succede davvero nel cerchio ¦ What really happens in the disk
+::: approfondimento Formula delle regioni del cerchio ¦ Formula for the regions of the circle
 Le regioni si contano ragionando sulle aggiunte, come nell'induzione. Si parte dal cerchio intero, una regione. Ogni corda nuova attraversa alcune zone e le taglia in due: aggiunge una regione, più una per ogni corda che incontra. Alla fine le regioni sono $1$, più il numero delle corde, più il numero dei punti d'incontro. Le corde sono quante le coppie di punti; gli incontri sono quanti i gruppi di quattro punti, perché quattro punti danno un solo incrocio, quello delle diagonali. Con sei punti: $1+15+15=31$. La formula generale, $1+\binom n2+\binom n4$, coincide con $2^{n-1}$ finché $n\le5$, e per una ragione precisa: $\binom n2+\binom n4+1$ è la somma dei primi cinque numeri di una riga del triangolo di Tartaglia, che fino alla quinta è la riga intera. La stazione sulla combinatoria spiega queste parole.
 @ The regions are counted by reasoning about additions, as in induction. We start from the whole disk, one region. Every new chord crosses some zones and cuts them in two: it adds one region, plus one for every chord it meets. In the end the regions are $1$, plus the number of chords, plus the number of meeting points. The chords are as many as the pairs of points; the meetings are as many as the groups of four points, because four points give a single crossing, that of the diagonals. With six points: $1+15+15=31$. The general formula, $1+\binom n2+\binom n4$, agrees with $2^{n-1}$ as long as $n\le5$, and for a precise reason: $\binom n2+\binom n4+1$ is the sum of the first five numbers of a row of Pascal's triangle, which up to the fifth is the whole row. The station on combinatorics explains these words.
 :::
@@ -105,7 +105,7 @@ Le regioni si contano ragionando sulle aggiunte, come nell'induzione. Si parte d
 @ **The sum of the squares.** Base case: $1=\tfrac{1\cdot2\cdot3}6$. Step: $\tfrac{n(n+1)(2n+1)}6+(n+1)^2=\tfrac{(n+1)\left(2n^2+n+6n+6\right)}6=\tfrac{(n+1)(n+2)(2n+3)}6$, which is the formula with $n+1$ in place of $n$. $\square$
 
 # esempi
-::: esempio Una divisibilità ¦ A divisibility
+::: esempio Divisibilità di $n^3-n$ per tre ¦ Divisibility of $n^3-n$ by three
 Dimostrare che $n^3-n$ è divisibile per $3$ per ogni $n\ge0$.
 @ Prove that $n^3-n$ is divisible by $3$ for every $n\ge0$.
 **Base.** $0^3-0=0$, divisibile.
@@ -115,7 +115,7 @@ Dimostrare che $n^3-n$ è divisibile per $3$ per ogni $n\ge0$.
 **La lettura.** Il primo pezzo è divisibile per ipotesi induttiva, il secondo perché ha un fattore $3$. $\square$
 @ **The reading.** The first piece is divisible by the induction hypothesis, the second because it has a factor $3$. $\square$
 :::
-::: esempio Una disuguaglianza che parte tardi ¦ An inequality that starts late
+::: esempio Disuguaglianza valida da un certo indice ¦ Inequality valid from a certain index
 Per quali $n$ vale $2^n>n^2$?
 @ For which $n$ does $2^n>n^2$ hold?
 **I primi casi.** Vera per $n=0,1$, falsa per $2,3,4$, vera per $5$: $32>25$. Si congettura $n\ge5$.
@@ -125,7 +125,7 @@ Per quali $n$ vale $2^n>n^2$?
 **La base decide.** Il passo funziona già da $3$; la frase è vera da $5$, e da lì si parte. $\square$
 @ **The base case decides.** The step works already from $3$; the sentence is true from $5$, and from there we start. $\square$
 :::
-::: esempio Tagliare una pizza ¦ Cutting a pizza
+::: esempio Regioni del piano tagliato da rette ¦ Regions of the plane cut by lines
 Con $n$ tagli dritti, quante parti si ottengono al massimo?
 @ With $n$ straight cuts, how many parts can be obtained at most?
 **Il passo in figura.** Un taglio nuovo incontra al massimo gli $n$ precedenti, ed è diviso da essi in $n+1$ tratti. Ogni tratto divide in due una parte: se ne aggiungono $n+1$.
@@ -159,21 +159,21 @@ La terza riga nasconde una sorpresa: la somma dei primi $n$ cubi è il **quadrat
 @ The third line hides a surprise: the sum of the first $n$ cubes is the **square** of the sum of the first $n$ numbers. The program suggests it, induction proves it, and the fifth exercise asks you to do so.
 
 # errori
-::: errore Saltare la base ¦ Skipping the base case
+::: errore Omissione del caso base ¦ Omission of the base case
 Per $P(n)$: «$n=n+1$» il passo funziona, perché da $n=n+1$ segue $n+1=n+2$. La frase è falsa per ogni $n$. Senza base la catena di implicazioni è corretta e priva di un punto di partenza.
 @ For $P(n)$: "$n=n+1$" the step works, because from $n=n+1$ follows $n+1=n+2$. The sentence is false for every $n$. Without a base case the chain of implications is correct and has no starting point.
 :::
-::: errore Dare per vero ciò che si vuole dimostrare ¦ Taking for granted what is to be proved
+::: errore Tesi assunta nel passo induttivo ¦ Thesis assumed in the inductive step
 Nel passo si suppone $P(n)$ e si arriva a $P(n+1)$. Scrivere subito $P(n+1)$ e manipolarla fino a qualcosa di vero rovescia il ragionamento. Conviene partire dal membro sinistro del caso $n+1$ e trasformarlo.
 @ In the step we suppose $P(n)$ and arrive at $P(n+1)$. Writing $P(n+1)$ at once and manipulating it into something true reverses the argument. It is better to start from the left-hand side of case $n+1$ and transform it.
 :::
-::: errore Dimostrare un passo senza usare l'ipotesi ¦ Proving a step without using the hypothesis
+::: errore Passo che non usa l'ipotesi ¦ Step that does not use the hypothesis
 Se l'ipotesi induttiva non serve mai, o la dimostrazione era diretta e l'induzione superflua, oppure è sfuggito un errore. Vale la pena segnare il punto esatto in cui $P(n)$ entra in gioco.
 @ If the induction hypothesis is never needed, either the proof was direct and induction superfluous, or a mistake has slipped through. It is worth marking the exact point at which $P(n)$ comes into play.
 :::
 
 # esercizi
-::: esercizio Base e passo ¦ Base case and step [base]
+::: esercizio Somma delle potenze di due ¦ Sum of the powers of two [base]
 Dimostra per induzione che $1+2+4+\dots+2^n=2^{n+1}-1$ per ogni $n\ge0$.
 @ Prove by induction that $1+2+4+\dots+2^n=2^{n+1}-1$ for every $n\ge0$.
 >>> soluzione
@@ -186,7 +186,7 @@ Dimostra per induzione che $1+2+4+\dots+2^n=2^{n+1}-1$ per ogni $n\ge0$.
 **In binario.** La formula dice che $111\dots1$, con $n+1$ cifre, è il numero che precede $1000\dots0$.
 @ **In binary.** The formula says that $111\dots1$, with $n+1$ digits, is the number that precedes $1000\dots0$.
 :::
-::: esercizio Usare le somme ¦ Using the sums [base]
+::: esercizio Applicazione delle somme notevoli ¦ Application of the standard sums [base]
 Calcola $1+2+\dots+200$; $51+52+\dots+100$; $1^2+2^2+\dots+20^2$.
 @ Calculate $1+2+\dots+200$; $51+52+\dots+100$; $1^2+2^2+\dots+20^2$.
 >>> soluzione
@@ -199,7 +199,7 @@ Calcola $1+2+\dots+200$; $51+52+\dots+100$; $1^2+2^2+\dots+20^2$.
 **La terza.** $\tfrac{20\cdot21\cdot41}6=2870$.
 @ **The third.** $\tfrac{20\cdot21\cdot41}6=2870$.
 :::
-::: esercizio Divisibile per sette ¦ Divisible by seven [medio]
+::: esercizio Divisibilità di $8^n-1$ ¦ Divisibility of $8^n-1$ [medio]
 Dimostra che $8^n-1$ è divisibile per $7$ per ogni $n\ge0$. Per quale $k$ la stessa idea mostra che $k$ divide $10^n-1$?
 @ Prove that $8^n-1$ is divisible by $7$ for every $n\ge0$. For which $k$ does the same idea show that $k$ divides $10^n-1$?
 >>> soluzione
@@ -212,7 +212,7 @@ Dimostra che $8^n-1$ è divisibile per $7$ per ogni $n\ge0$. Per quale $k$ la st
 **In generale.** $a^{n+1}-1=a(a^n-1)+(a-1)$: divide $a-1$. Per $10^n-1$ è $k=9$, e infatti si ottiene $99\dots9$.
 @ **In general.** $a^{n+1}-1=a(a^n-1)+(a-1)$: $a-1$ divides it. For $10^n-1$ it is $k=9$, and indeed we obtain $99\dots9$.
 :::
-::: esercizio La disuguaglianza di Bernoulli ¦ Bernoulli's inequality [medio]
+::: esercizio Disuguaglianza di Bernoulli ¦ Bernoulli's inequality [medio]
 Dimostra che $(1+x)^n\ge1+nx$ per ogni $x\ge-1$ e ogni $n\ge0$. Dove si usa $x\ge-1$?
 @ Prove that $(1+x)^n\ge1+nx$ for every $x\ge-1$ and every $n\ge0$. Where is $x\ge-1$ used?
 >>> soluzione
@@ -228,7 +228,7 @@ Dimostra che $(1+x)^n\ge1+nx$ per ogni $x\ge-1$ e ogni $n\ge0$. Dove si usa $x\g
 **Che cosa dice.** Un interesse composto supera sempre quello semplice, con lo stesso tasso.
 @ **What it says.** Compound interest always exceeds simple interest, at the same rate.
 :::
-::: esercizio I cubi e il quadrato ¦ The cubes and the square [avanzato]
+::: esercizio Somma dei cubi ¦ Sum of the cubes [avanzato]
 Dimostra che $1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}2\right)^2$. Poi ricava quanto si aggiunge al quadrato di $T_n=\tfrac{n(n+1)}2$ per ottenere quello di $T_{n+1}$, senza sviluppare i cubi.
 @ Prove that $1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}2\right)^2$. Then find how much must be added to the square of $T_n=\tfrac{n(n+1)}2$ to obtain that of $T_{n+1}$, without expanding the cubes.
 >>> soluzione
@@ -246,7 +246,7 @@ Dimostra che $1^3+2^3+\dots+n^3=\left(\dfrac{n(n+1)}2\right)^2$. Poi ricava quan
 :::
 
 # domande
-::: domanda Che cosa si suppone ¦ What is supposed
+::: domanda Ipotesi lecita nel passo induttivo ¦ Permitted assumption in the inductive step
 Nel passo induttivo che cosa è lecito usare?
 @ In the induction step what may be used?
 ( ) Che $P(n)$ è vera per ogni $n$. | È la tesi intera.
@@ -256,7 +256,7 @@ Nel passo induttivo che cosa è lecito usare?
 ( ) Che $P(n+1)$ è vera. | È ciò che va dimostrato.
 @ That $P(n+1)$ is true. | It is what must be proved.
 :::
-::: domanda Una base più avanti ¦ A later base case
+::: domanda Caso base diverso da zero ¦ Base case different from zero
 Si dimostra che $P(7)$ è vera e che $P(n)\to P(n+1)$ per ogni $n\ge4$. Che cosa si conclude?
 @ It is proved that $P(7)$ is true and that $P(n)\to P(n+1)$ for every $n\ge4$. What can be concluded?
 ( ) $P(n)$ per ogni $n\ge4$. | Fra $4$ e $6$ manca una base, e il passo procede in avanti soltanto.
@@ -266,7 +266,7 @@ Si dimostra che $P(7)$ è vera e che $P(n)\to P(n+1)$ per ogni $n\ge4$. Che cosa
 ( ) Niente, base e passo devono cominciare insieme. | Basta che il passo valga dalla base in avanti.
 @ Nothing, base case and step must start together. | It is enough that the step hold from the base case onwards.
 :::
-::: domanda Il sesto punto ¦ The sixth point
+::: domanda Regolarità apparente di una successione ¦ Apparent regularity of a sequence
 Quale insegnamento dà la successione $1,2,4,8,16,31$?
 @ What does the sequence $1,2,4,8,16,31$ teach?
 (x) Pochi casi concordi suggeriscono una formula, e il passo la decide. | Provando il passo si scopre che le regioni aggiunte raddoppiano soltanto all'inizio.

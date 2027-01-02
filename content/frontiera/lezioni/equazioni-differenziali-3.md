@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La porta che deve chiudersi da sola
+::: problema Molla e ammortizzatore di una porta
 Una porta ha una molla che la richiama e un ammortizzatore che la frena. Con poco freno sbatte e rimbalza, con troppo freno impiega un minuto a chiudersi. Esiste una regolazione che la chiude nel minor tempo senza rimbalzi. L'equazione è $x''+2\gamma x'+\omega^2x=0$: come si passa da qui alla posizione della porta in ogni istante?
 :::
 
@@ -29,7 +29,7 @@ Il ricettario è come la borsa di un idraulico: pochi attrezzi, ognuno per un ti
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Frenare di più
+::: previsione Aumento dello smorzamento
 Un oscillatore con $\omega=1$ parte da $1$. Si aumenta lo smorzamento $\gamma$ da $0{,}5$ a $1$ e poi a $2$. Quando torna più in fretta vicino a zero?
 ( ) con $\gamma=0{,}5$, perché è più libero
 (x) con $\gamma=1$
@@ -87,7 +87,7 @@ Davanti a un'equazione nuova conviene porsi le domande in quest'ordine.
 
 **Quando nessuna ricetta si adatta** si calcola a passi. Eulero usa la pendenza all'inizio del tratto. Il metodo di **Runge e Kutta** ne legge quattro, una all'inizio, due a metà, una alla fine, e ne fa la media con pesi $1,2,2,1$. L'errore passa dall'ordine $h$ all'ordine $h^4$: dimezzando il passo si divide per sedici. Per sapere quanto fidarsi si rifà il calcolo con metà passo: le cifre che restano uguali nelle due versioni sono, con buona probabilità, giuste. I programmi seri accorciano il passo da soli dove la soluzione cambia in fretta.
 
-::: approfondimento Le calcolatrici di Langley
+::: approfondimento Calcolo orbitale di Katherine Johnson
 Nel 1962 John Glenn doveva compiere tre orbite attorno alla Terra e ammarare in un punto preciso. La traiettoria di rientro passa da un'orbita ellittica a una parabolica, e in mezzo nessuna formula funziona. Alla NASA il problema fu affrontato con metodi a passi come quello di Eulero, vecchi di due secoli, perché servivano numeri e una stima dell'errore, più che formule eleganti. I conti li facevano i nuovi calcolatori elettronici e persone come Katherine Johnson, matematica del centro di Langley, alla quale Glenn chiese di ricontrollare a mano i risultati della macchina prima di partire. Carl Runge e Martin Kutta avevano migliorato il metodo attorno al 1900, quando «calcolatore» era ancora il nome di un mestiere.
 :::
 
@@ -99,7 +99,7 @@ Nel 1962 John Glenn doveva compiere tre orbite attorno alla Terra e ammarare in 
 
 ## Esempi svolti {#esempi}
 
-::: esempio La logistica, in formula
+::: esempio Soluzione dell'equazione logistica
 Risolvere $y'=y(1-y)$ con $y(0)=y_0$ fra $0$ e $1$.
 
 **Separare.** $\int\tfrac{dy}{y(1-y)}=\int dx$. Le soluzioni costanti $y=0$ e $y=1$ si annotano a parte.
@@ -109,7 +109,7 @@ Risolvere $y'=y(1-y)$ con $y(0)=y_0$ fra $0$ e $1$.
 **Ricavare.** $y=\tfrac{Ae^x}{1+Ae^x}$. Per $x$ grande tende a $1$; all'inizio cresce come $y_0e^x$. Una crescita che sembra esponenziale può essere la prima parte di una curva che si ferma.
 :::
 
-::: esempio Una lineare con il fattore
+::: esempio Fattore integrante
 $y'+2xy=x$, $y(0)=3$.
 
 **Il fattore.** $P=x^2$: moltiplicando per $e^{x^2}$ si ha $\big(e^{x^2}y\big)'=x\,e^{x^2}$.
@@ -119,7 +119,7 @@ $y'+2xy=x$, $y(0)=3$.
 **La condizione.** $C=\tfrac52$. La struttura è quella attesa: una particolare, $\tfrac12$, più l'omogenea.
 :::
 
-::: esempio La porta che rimbalza
+::: esempio Oscillazioni smorzate
 $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
 
 **Le radici.** $r^2+2r+5=0$ dà $r=-1\pm2i$: $x=e^{-t}(c_1\cos2t+c_2\sin2t)$.
@@ -129,7 +129,7 @@ $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
 **La regolazione.** Qui $\gamma=1$ e $\omega=\sqrt5$: per eliminare i rimbalzi il freno va portato a $\gamma=2{,}24$, cioè $x''+4{,}47x'+5x=0$.
 :::
 
-::: esempio Una spinta sinusoidale
+::: esempio Risposta a una forzante sinusoidale
 Trovare una soluzione particolare di $x''+2x'+5x=10\cos t$, la porta di prima mossa da un vento regolare.
 
 **La forma.** Si prova $x_p=A\cos t+B\sin t$: servono entrambi, perché la derivata prima scambia seno e coseno.
@@ -177,21 +177,21 @@ Con due soli passi Runge e Kutta batte già Eulero con sedici, pur leggendo otto
 
 ## Gli errori tipici {#errori}
 
-::: errore Dividere per zero separando
+::: errore Soluzione costante persa nella separazione
 In $y'=y^2$ dividere per $y^2$ fa sparire la soluzione $y=0$. Prima di separare si cercano gli zeri di $h$ e si scrivono.
 :::
 
-::: errore Aggiungere la costante alla fine
+::: errore Costante aggiunta alla fine del calcolo
 $C$ nasce insieme all'integrale. In $y'=y$: $\ln|y|=x+C$ dà $y=Ae^x$. Scrivere $\ln|y|=x$ e poi $y=e^x+C$ produce funzioni che sono soluzioni soltanto per $C=0$.
 :::
 
-::: errore Imporre le condizioni alla sola omogenea
+::: errore Condizioni iniziali sulla sola omogenea
 Le costanti $c_1$ e $c_2$ si trovano sulla soluzione completa, quando la particolare è già stata aggiunta.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due separabili [base]
+::: esercizio Equazioni a variabili separabili [base]
 Risolvi $y'=2xy$ con $y(0)=3$ e $y'=\tfrac xy$ con $y(0)=2$.
 >>> soluzione
 **La prima.** $\ln|y|=x^2+C$: $y=3e^{x^2}$.
@@ -199,7 +199,7 @@ Risolvi $y'=2xy$ con $y(0)=3$ e $y'=\tfrac xy$ con $y(0)=2$.
 **La seconda.** $\tfrac{y^2}2=\tfrac{x^2}2+C$ con $C=2$: $y=\sqrt{x^2+4}$. Verifica: $y'=\tfrac x{\sqrt{x^2+4}}$.
 :::
 
-::: esercizio Tre equazioni caratteristiche [base]
+::: esercizio Equazioni caratteristiche [base]
 Scrivi la soluzione generale di $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
 >>> soluzione
 **Radici $2$ e $3$.** $c_1e^{2x}+c_2e^{3x}$.
@@ -209,7 +209,7 @@ Scrivi la soluzione generale di $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
 **Radici $\pm2i$.** $c_1\cos2x+c_2\sin2x$: oscillazione senza smorzamento.
 :::
 
-::: esercizio Con una forzante [medio]
+::: esercizio Equazione con termine noto lineare [medio]
 Risolvi $y''+y'-2y=4x$ con $y(0)=0$, $y'(0)=0$.
 >>> soluzione
 **L'omogenea.** Radici $1$ e $-2$: $c_1e^x+c_2e^{-2x}$.
@@ -219,7 +219,7 @@ Risolvi $y''+y'-2y=4x$ con $y(0)=0$, $y'(0)=0$.
 **Le condizioni.** $c_1+c_2=1$, $c_1-2c_2=2$: $c_1=\tfrac43$, $c_2=-\tfrac13$. Quindi $y=\tfrac43e^x-\tfrac13e^{-2x}-2x-1$.
 :::
 
-::: esercizio La corrente in un circuito [medio]
+::: esercizio Transitorio di un circuito RL [medio]
 In un circuito con $R=10\ \Omega$ e $L=2$ H si accende una tensione di $20$ V: $2i'+10i=20$, $i(0)=0$. Trova $i(t)$ e l'istante in cui raggiunge il $95\%$ del valore finale.
 >>> soluzione
 **La forma.** $i'+5i=10$: equilibrio $2$ A, omogenea $Ce^{-5t}$.
@@ -229,7 +229,7 @@ In un circuito con $R=10\ \Omega$ e $L=2$ H si accende una tensione di $20$ V: $
 **Il tempo.** $e^{-5t}=0{,}05$ dà $t=\tfrac{\ln20}5=0{,}60$ s, tre costanti di tempo.
 :::
 
-::: esercizio Una sostituzione che linearizza [avanzato]
+::: esercizio Equazione di Bernoulli [avanzato]
 Risolvi $y'=y-y^2e^x$ con $y(0)=1$ ponendo $u=\tfrac1y$.
 >>> soluzione
 **La nuova equazione.** $u'=-\tfrac{y'}{y^2}=-\tfrac1y+e^x=-u+e^x$: è lineare.
@@ -241,21 +241,21 @@ Risolvi $y'=y-y^2e^x$ con $y(0)=1$ ponendo $u=\tfrac1y$.
 
 ## Hai capito? {#domande}
 
-::: domanda Riconoscere la famiglia
+::: domanda Classificazione di un'equazione
 $y'=e^{x+y}$ è:
 (x) A variabili separabili. | $e^{x+y}=e^xe^y$: si porta $e^{-y}$ a sinistra.
 ( ) Lineare del primo ordine. | L'incognita sta in un esponenziale.
 ( ) Risolvibile soltanto a passi. | Il prodotto si vede scomponendo l'esponente.
 :::
 
-::: domanda Leggere le radici
+::: domanda Interpretazione di radici complesse
 Un'equazione caratteristica ha radici $-0{,}1\pm3i$. La soluzione:
 ( ) Oscilla con ampiezza che cresce. | La parte reale è negativa.
 (x) Oscilla in fretta e si smorza lentamente. | La parte immaginaria dà la frequenza, $3$; la reale lo smorzamento, $e^{-0{,}1t}$.
 ( ) Decade senza oscillare. | Accadrebbe con radici reali.
 :::
 
-::: domanda Scegliere la particolare
+::: domanda Soluzione particolare in risonanza
 Per $y''+4y=\sin2x$ quale forma conviene provare?
 ( ) $A\cos2x+B\sin2x$ | Risolve già l'omogenea: sostituendo si ottiene zero.
 ( ) $A\sin2x$ | Ha lo stesso difetto.

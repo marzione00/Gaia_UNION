@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Cloth and rain
+::: problema Area and flux of a spherical cap
 An umbrella has the shape of a cap. The tailor wants to know how much cloth is needed. The person carrying it wants to know how much rain it collects. The cloth is larger than the shadow the umbrella casts on the ground. Does the collected rain follow the cloth or the shadow?
 :::
 
@@ -31,7 +31,7 @@ The image of the sheet has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Slicing an orange
+::: previsione Areas of parallel slices of a sphere
 A perfectly spherical orange is cut into ten slices of the same thickness. Which slice has the most peel?
 ( ) the central ones, because they are wider
 ( ) the two caps at the ends, because they are more tilted
@@ -84,7 +84,7 @@ the big sister of the formula for the length of a graph.
 | cylinder, radius $R$, height $h$ | $\theta$, $z$ | $R$ | $2\pi Rh$ |
 | doughnut, radii $R>r$ | $\theta$, $\varphi$ | $r(R+r\cos\varphi)$ | $4\pi^2Rr$ |
 
-::: approfondimento No map is faithful
+::: approfondimento Cartographic distortions
 A geographical map is a parametrisation of the sphere, and the area factor says how much it lies. In Mercator's projection, born in 1569 for navigators, the angles are right and the areas grow towards the poles: Greenland looks as large as Africa, which is fourteen times more extensive. Exploiting the theorem of the orange, in 1772 Johann Heinrich Lambert projected the sphere horizontally onto a cylinder: the areas are exact again, and the shapes are squashed. Can angles, areas and distances be saved together? In 1827 Carl Friedrich Gauss proved that it is impossible. The curvature of a surface can be measured while staying on it, by adding up the angles of a triangle, and no way of bending it without tearing changes it. That of the sphere is positive, that of the sheet is zero. He himself called the result the remarkable theorem.
 :::
 
@@ -100,7 +100,7 @@ where $h$ is the difference in height. It is the theorem of the orange. $\square
 
 ## Worked examples {#esempi}
 
-::: esempio The cloth and the rain
+::: esempio Area and flux of an umbrella
 The umbrella is the part of a sphere of radius $0.8$ m opening up to $50°$ from the vertical. How much cloth? How much vertical rain of $5$ millimetres per hour does it collect in an hour?
 
 **The cloth.** $2\pi Rh$ with $h=0.8\,(1-\cos50°)=0.286$ m: $1.44$ m².
@@ -110,7 +110,7 @@ The umbrella is the part of a sphere of radius $0.8$ m opening up to $50°$ from
 **The answer.** The rain follows the shadow: $5.9$ litres. A more rounded shape costs cloth and gives the same shelter.
 :::
 
-::: esempio A dish antenna
+::: esempio Area of a paraboloid
 Find the area of $z=\tfrac{x^2+y^2}2$ with $x^2+y^2\le1$.
 
 **The factor.** $f_x=x$, $f_y=y$: $\sqrt{1+x^2+y^2}=\sqrt{1+r^2}$.
@@ -118,7 +118,7 @@ Find the area of $z=\tfrac{x^2+y^2}2$ with $x^2+y^2\le1$.
 **In polar coordinates.** $2\pi\int_0^1\sqrt{1+r^2}\,r\,dr=\tfrac{2\pi}3\left(2^{3/2}-1\right)=3.83$.
 :::
 
-::: esempio A light bulb in a sphere
+::: esempio Flux of a radial field
 The field $\mathbf F=\dfrac{\mathbf r}{|\mathbf r|^3}$ points outwards and weakens with the square of the distance. How much flux crosses a sphere of radius $R$ centred at the origin?
 
 **On the sphere.** $\mathbf F$ is perpendicular to the surface and equals $\tfrac1{R^2}$ everywhere.
@@ -153,21 +153,21 @@ The cube too gives $4\pi$. The flux of this field seems to depend only on what l
 
 ## Common mistakes {#errori}
 
-::: errore Using du dv without the factor
+::: errore Omission of the area factor
 $\int_0^\pi\int_0^{2\pi}d\varphi\,d\theta=2\pi^2$ is the area of the rectangle of the parameters. The area of the sphere needs $\sin\theta$, and equals $4\pi$.
 :::
 
-::: errore Exchanging the factors in the cross product
+::: errore Order of the factors in the cross product
 $\mathbf r_v\times\mathbf r_u=-\mathbf r_u\times\mathbf r_v$: the flux changes sign. For the area it makes no difference, for the flux the chosen direction must be stated.
 :::
 
-::: errore Multiplying the strength of the field by the area
+::: errore Flux as a product of intensity and area
 It holds when the field is perpendicular to the surface and uniform. A wind of $10$ m/s blowing along a sail crosses it with zero flux.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The factor at a point [base]
+::: esercizio Normal vector and area factor [base]
 For $z=x^2+y^2$ find the normal vector and the area factor at $(1,1,2)$.
 >>> soluzione
 **The normal.** $(-f_x,-f_y,1)=(-2,-2,1)$.
@@ -175,7 +175,7 @@ For $z=x^2+y^2$ find the normal vector and the area factor at $(1,1,2)$.
 **The factor.** $\sqrt{4+4+1}=3$: there one square centimetre of plan corresponds to three of surface.
 :::
 
-::: esercizio A sloping roof [base]
+::: esercizio Area of a pitched roof [base]
 A flat roof follows $z=8-\tfrac34x$ above a plan of $8\times10$ metres. How many square metres of tiles are needed?
 >>> soluzione
 **The factor.** $\sqrt{1+\tfrac9{16}}=\tfrac54$.
@@ -183,7 +183,7 @@ A flat roof follows $z=8-\tfrac34x$ above a plan of $8\times10$ metres. How many
 **The area.** $80\cdot\tfrac54=100$ m². On a plane the factor is constant, the inverse of the cosine of the slope.
 :::
 
-::: esercizio The cone [medio]
+::: esercizio Lateral surface of the cone [medio]
 Parametrise the cone $z=\sqrt{x^2+y^2}\cdot\tfrac hR$, with $r\le R$, and recover the formula $A=\pi R\sqrt{R^2+h^2}$.
 >>> soluzione
 **The vectors.** $\mathbf r=(r\cos\theta,r\sin\theta,\tfrac{h}Rr)$. $\mathbf r_r=(\cos\theta,\sin\theta,\tfrac hR)$ has length $\sqrt{1+\tfrac{h^2}{R^2}}$; $\mathbf r_\theta$ has length $r$ and is perpendicular to the first.
@@ -193,7 +193,7 @@ Parametrise the cone $z=\sqrt{x^2+y^2}\cdot\tfrac hR$, with $r\le R$, and recove
 **By hand.** Cutting the cone and laying it flat we get a wedge of radius $\sqrt{R^2+h^2}$: the cone can be flattened without tearing, the sphere cannot.
 :::
 
-::: esercizio The flux that measures a volume [medio]
+::: esercizio Volume from the flux of a field [medio]
 Calculate the outward flux of $\mathbf F=(0,0,z)$ through the sphere of radius $1$. Which number do you recognise?
 >>> soluzione
 **The integrand.** On the sphere the normal is $\mathbf r$, hence $\mathbf F\cdot\mathbf n=z^2=\cos^2\theta$.
@@ -203,7 +203,7 @@ Calculate the outward flux of $\mathbf F=(0,0,z)$ through the sphere of radius $
 **The volume of the ball.** It is a coincidence with a reason: we shall see it with the divergence theorem.
 :::
 
-::: esercizio Slanting rain [avanzato]
+::: esercizio Uniform flux through a graph [avanzato]
 An awning has the shape of the graph $z=f(x,y)$ above a disc $D$, with its rim at height zero. The wind slants the rain: $\mathbf F=(a,0,-1)$. Show that the water collected still depends only on the area of $D$.
 >>> soluzione
 **The flux.** $\iint_D(a,0,-1)\cdot(-f_x,-f_y,1)\,dA=-a\iint_Df_x\,dA-|D|$.
@@ -215,21 +215,21 @@ An awning has the shape of the graph $z=f(x,y)$ above a disc $D$, with its rim a
 
 ## Did you get it? {#domande}
 
-::: domanda What the cross product says
+::: domanda Modulus of the cross product
 $|\mathbf r_u\times\mathbf r_v|=0.5$ at a point. It means that there:
 ( ) The surface is tilted by $30°$. | The factor alone does not determine a tilt.
 (x) A small square of the parameters arrives with half its area. | It is the ratio of the areas.
 ( ) The surface has area $0.5$. | The total area is the integral of this factor.
 :::
 
-::: domanda A turning window
+::: domanda Flux and orientation of the surface
 A window of $2$ m² is hit by a uniform wind of $3$ m/s forming an angle of $60°$ with its normal. The flux is:
 ( ) $6$ m³/s | It holds if the wind arrives perpendicular to the pane.
 (x) $3$ m³/s | What counts is the component along the normal: $6\cos60°$.
 ( ) $5.2$ m³/s | It uses the sine, that is the part of the wind sliding along the pane.
 :::
 
-::: domanda Two caps
+::: domanda Area of caps of the same sphere
 From a sphere of radius $10$ we cut a cap $2$ high and an equatorial band $2$ high. Their areas:
 ( ) The band has more. | It is longer, and in exchange it is steeper, hence narrower.
 ( ) The cap has more. | It is more tilted, and in exchange its circle is small.

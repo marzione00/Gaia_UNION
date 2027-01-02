@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The millionth term
+::: problema Closed formula for the Fibonacci numbers
 $0,1,1,2,3,5,8,13,21,\dots$ Every Fibonacci number is the sum of the two that precede it. How large is the hundredth? And at what speed do they grow?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The ratio between neighbours
+::: previsione Golden ratio as a limit
 The ratios between consecutive Fibonacci numbers are $\tfrac21,\tfrac32,\tfrac53,\tfrac85,\tfrac{13}8,\dots$ What do they do?
 ( ) They grow without bound.
 ( ) They tend to $2$.
@@ -91,7 +91,7 @@ When the added term depends on $n$, $a_n=p\,a_{n-1}+q\,a_{n-2}+f(n)$, we proceed
 
 For example $a_n=2a_{n-1}+n$ with $a_0=0$. Try $\alpha n+\beta$, and by substituting we find $-n-2$. The general solution is $A\,2^n-n-2$, and $a_0=0$ gives $A=2$: $a_n=2^{n+1}-n-2$, that is $0,1,4,11,26,\dots$ The warning in the third column is the same as for the double root: when the attempt is already a solution without $f$, it cancels itself out, and must be multiplied by $n$. A check on the first two or three terms, made with the starting rule, reveals calculation mistakes at once.
 
-::: approfondimento A matrix in place of a rule
+::: approfondimento Matrix form of a recurrence
 The pair $(F_{n+1},F_n)$ is obtained from the previous one by a multiplication: $\begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}F_n\\F_{n-1}\end{pmatrix}$. Hence $n$ steps are equivalent to the $n$-th power of the matrix. Two advantages come from here. The first is computational: a power is obtained by successive squaring, with about $2\log_2n$ multiplications, and the millionth Fibonacci number costs some forty products instead of a million sums. The second is conceptual: the characteristic equation of the recurrence is that of the matrix, $\varphi$ and $\psi$ are its eigenvalues, and the "pure notes" its eigenvectors. Every linear recurrence, of any order, can be read this way.
 :::
 
@@ -105,7 +105,7 @@ The pair $(F_{n+1},F_n)$ is obtained from the previous one by a multiplication: 
 
 ## Worked examples {#esempi}
 
-::: esempio Two integer roots
+::: esempio Recurrence with integer roots
 $a_0=1$, $a_1=8$, $a_n=2a_{n-1}+8a_{n-2}$.
 
 **The equation.** $x^2=2x+8$, roots $4$ and $-2$.
@@ -115,7 +115,7 @@ $a_0=1$, $a_1=8$, $a_n=2a_{n-1}+8a_{n-2}$.
 **The check.** $a_n=\tfrac{5\cdot4^n-2(-2)^n}3$ gives $a_2=\tfrac{80-8}3=24$, and the rule $2\cdot8+8\cdot1=24$.
 :::
 
-::: esempio Complex roots, integer terms
+::: esempio Complex roots and periodicity
 $a_0=1$, $a_1=1$, $a_n=a_{n-1}-a_{n-2}$.
 
 **The terms.** $1,1,0,-1,-1,0,1,1,\dots$: they repeat every six.
@@ -125,7 +125,7 @@ $a_0=1$, $a_1=1$, $a_n=a_{n-1}-a_{n-2}$.
 **The agreement.** Modulus $1$: no growth. Six rotations of $60°$ make one turn: period $6$.
 :::
 
-::: esempio Towards a fixed point
+::: esempio Affine recurrence and fixed point
 A tank loses a fifth of its water every hour and receives $30$ litres. It starts with $50$. What happens?
 
 **The recurrence.** $a_n=0.8\,a_{n-1}+30$, fixed point $\tfrac{30}{0.2}=150$.
@@ -135,7 +135,7 @@ A tank loses a fifth of its water every hour and receives $30$ litres. It starts
 **The equilibrium.** At $150$ litres $30$ go out and $30$ come in. Starting from $200$ we would come down to the same level.
 :::
 
-::: esempio A walk between two doors
+::: esempio Gambler's ruin
 A corridor has $5$ tiles numbered from $0$ to $4$. From $1$, $2$ and $3$ one goes right with probability $\tfrac23$ and left with $\tfrac13$. Whoever reaches $4$ gets out, whoever reaches $0$ falls. With what probability does one get out starting from $1$?
 
 **The recurrence.** Looking at the **first** step, $u_k=\tfrac23u_{k+1}+\tfrac13u_{k-1}$, with $u_0=0$ and $u_4=1$.
@@ -180,21 +180,21 @@ The formula is exact on paper and approximate in a machine that keeps sixteen di
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the second root
+::: errore Omitted second root
 $a_n=A\varphi^n$ is a solution of Fibonacci's rule and, with a single constant, it misses one of the two initial terms. The second root weighs little in the long run, and at the beginning it decides.
 :::
 
-::: errore Treating a double root as two equal roots
+::: errore Double root treated as simple
 $Ax_1^n+Bx_1^n=(A+B)x_1^n$ contains only one constant. The second solution $n\,x_1^n$ is needed.
 :::
 
-::: errore Using the characteristic equation with variable coefficients
+::: errore Characteristic equation with variable coefficients
 In $a_n=n\,a_{n-1}$ the coefficient changes at every step, and the solution is $n!\,a_0$, which grows faster than any power. The method requires constant coefficients.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio First solutions [base]
+::: esercizio Second-order recurrence [base]
 Solve $a_n=7a_{n-1}-10a_{n-2}$ with $a_0=2$, $a_1=7$, and check $a_2$.
 >>> soluzione
 **The roots.** $x^2-7x+10=0$: $2$ and $5$.
@@ -204,7 +204,7 @@ Solve $a_n=7a_{n-1}-10a_{n-2}$ with $a_0=2$, $a_1=7$, and check $a_2$.
 **The check.** $4+25=29$ and $7\cdot7-10\cdot2=29$.
 :::
 
-::: esercizio A fixed point [base]
+::: esercizio Fixed point and closed formula [base]
 $a_0=10$, $a_n=\tfrac12a_{n-1}+3$. Find the fixed point, the formula and the limit.
 >>> soluzione
 **The fixed point.** $a^*=\tfrac12a^*+3$ gives $a^*=6$.
@@ -214,7 +214,7 @@ $a_0=10$, $a_n=\tfrac12a_{n-1}+3$. Find the fixed point, the formula and the lim
 **The limit.** $6$, with the deviation halving at every step.
 :::
 
-::: esercizio A double root [medio]
+::: esercizio Solution with a double root [medio]
 Solve $a_n=6a_{n-1}-9a_{n-2}$ with $a_0=1$, $a_1=9$.
 >>> soluzione
 **The root.** $x^2-6x+9=(x-3)^2$: $3$, double.
@@ -224,7 +224,7 @@ Solve $a_n=6a_{n-1}-9a_{n-2}$ with $a_0=1$, $a_1=9$.
 **The check.** $a_n=(1+2n)3^n$ gives $a_2=45$, and the rule $54-9=45$.
 :::
 
-::: esercizio Finding the rule [medio]
+::: esercizio Recurrence from a given formula [medio]
 A sequence is $a_n=3\cdot2^n+(-1)^n$. Write the second-order recurrence that generates it, with the initial terms.
 >>> soluzione
 **From the roots to the equation.** $(x-2)(x+1)=x^2-x-2$, that is $x^2=x+2$.
@@ -234,7 +234,7 @@ A sequence is $a_n=3\cdot2^n+(-1)^n$. Write the second-order recurrence that gen
 **The check.** $a_2=5+8=13$, and $3\cdot4+1=13$.
 :::
 
-::: esercizio Fibonacci sums [avanzato]
+::: esercizio Fibonacci identities [avanzato]
 Prove that $F_0+F_1+\dots+F_n=F_{n+2}-1$ and that $F_{n-1}F_{n+1}-F_n^2=(-1)^n$ for $n\ge1$.
 >>> soluzione
 **The first.** Base case $n=0$: $0=F_2-1$. Step: $(F_{n+2}-1)+F_{n+1}=F_{n+3}-1$. $\square$
@@ -248,21 +248,21 @@ Prove that $F_0+F_1+\dots+F_n=F_{n+2}-1$ and that $F_{n-1}F_{n+1}-F_n^2=(-1)^n$ 
 
 ## Did you get it? {#domande}
 
-::: domanda Reading the roots
+::: domanda Asymptotic behaviour from the roots
 A recurrence has roots $0.9$ and $-1.1$, both present in the solution. In the long run the terms:
 ( ) Die away. | The second root exceeds $1$ in absolute value.
 (x) Grow in absolute value, with alternating signs. | $(-1.1)^n$ is in command.
 ( ) Grow, always positive. | The dominant base is negative.
 :::
 
-::: domanda How many constants
+::: domanda Constants of the general solution
 The general solution of $a_n=a_{n-1}+a_{n-2}+a_{n-3}$ contains:
 ( ) Two constants. | This happens when the rule looks back two places.
 (x) Three constants. | As many as the initial terms to impose.
 ( ) One constant for every $n$. | Once the first terms are fixed everything else is forced.
 :::
 
-::: domanda From the same fixed point
+::: domanda Stability of a fixed point
 $a_n=1.2\,a_{n-1}-10$, with fixed point $50$. Starting from $51$:
 ( ) We go back to $50$. | The deviation is multiplied by $1.2$ at every step.
 ( ) We stay at $51$. | The only value that repeats is $50$.

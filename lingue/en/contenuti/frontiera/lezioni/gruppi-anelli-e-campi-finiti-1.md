@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The mattress and the tyres
+::: problema Klein group and cyclic group
 A rectangular mattress must be changed in position every season, so as to use it in all four possible ways. Four car tyres must be rotated, so that each passes through all four places. Is there a single rule to repeat always the same, without writing anything down?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Turn, then flip
+::: previsione Non-commutativity of the symmetries of the square
 A square is turned by a quarter and then flipped about the vertical axis. Is the same position obtained by flipping first and turning afterwards?
 ( ) Yes, the two moves are the same.
 (x) No, the two positions are different.
@@ -81,7 +81,7 @@ A finite group can be written out entirely in a **table**: in row $a$ and column
 
 The last row is the most general. A move that rearranges $n$ objects is called a **permutation**, and is written in cycles: $(1\,2\,3)$ sends $1$ to $2$, $2$ to $3$, $3$ to $1$. Numbering the vertices, every symmetry of a polygon becomes a permutation. For the triangle the permutations of the three vertices are $3!=6$ and the symmetries are $6$: $D_3$ and $S_3$ are the same group with two names.
 
-::: approfondimento A twenty-year-old and the equations
+::: approfondimento Évariste Galois and the origin of groups
 The word "group", in this sense, is Évariste Galois's, who died at twenty after a duel in 1832. His question concerned equations. For the second degree there is a formula with the square root; in the sixteenth century formulas were found for the third and the fourth; for the fifth none, despite centuries of attempts. Niels Abel had proved that a general formula is impossible. Galois explained why. He associated to every equation the group of the permutations of its solutions that respect all the relations between them, and showed that the formula with radicals exists when that group can be taken apart into commutative pieces. That of the five solutions of a generic equation resists. A question of algebra found its answer by studying symmetries, and since then the method has passed to geometry, to particle physics, to crystallography, where groups classify the ways in which atoms can repeat in space: $230$ in all.
 :::
 
@@ -93,7 +93,7 @@ The word "group", in this sense, is Évariste Galois's, who died at twenty after
 
 ## Worked examples {#esempi}
 
-::: esempio Calculating with letters
+::: esempio Symbolic computation in the dihedral group
 In the square, simplify $r\,s\,r^2\,s\,r$.
 
 **Move the $s$ to the left.** $r^2s=sr^{-2}$, hence $s\,r^2\,s=s\,s\,r^{-2}=r^{-2}$.
@@ -103,7 +103,7 @@ In the square, simplify $r\,s\,r^2\,s\,r$.
 **What it means.** Six moves that, done in a row, leave the square as it was. The laboratory confirms it: turn, flip, turn, turn, flip, turn.
 :::
 
-::: esempio The mattress, in a table
+::: esempio Table of the Klein group
 The moves are $1$, $a$ (half turn in place), $b$ (flip lengthways), $c$ (flip crossways).
 
 **The squares.** $a^2=b^2=c^2=1$: repeating any move only goes back and forth.
@@ -113,7 +113,7 @@ The moves are $1$, $a$ (half turn in place), $b$ (flip lengthways), $c$ (flip cr
 **The remedy.** No single move is enough. Alternating $a$ and $b$ all are visited: $1,a,c,b,1$. In autumn and spring one move, in winter and summer the other.
 :::
 
-::: esempio Three glasses
+::: esempio Symmetric group on three objects
 Three glasses in a row. Move $x$ swaps the first two, move $y$ the last two. Which orders can be reached?
 
 **Try the combinations.** $1,x,y,xy,yx,xyx$: six, and $xyx=yxy$.
@@ -155,21 +155,21 @@ A permutation is the list of the arrival places: `r` sends vertex $0$ to place $
 
 ## Common mistakes {#errori}
 
-::: errore Reading the composition from left to right
+::: errore Composition read from left to right
 In $s\,r$ the first move made is $r$. Some books use the opposite convention: before comparing two tables check which one is in use.
 :::
 
-::: errore Supposing that the order can be swapped
+::: errore Commutativity assumed
 $(ab)^2=a\,b\,a\,b$, and becomes $a^2b^2$ only if $a$ and $b$ commute. In the same way $(ab)^{-1}=b^{-1}a^{-1}$: whoever has put on socks and shoes takes off the shoes first.
 :::
 
-::: errore Counting positions instead of moves
+::: errore Positions confused with operations
 Tyres and mattress have four positions each. The structure lies in the table: in the first there is a move that visits them all, in the second it is missing.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The triangle [base]
+::: esercizio Computations in the dihedral group $D_3$ [base]
 In the group $D_3$ calculate $r^2\cdot r^2$, $s\cdot sr$, $r\cdot s\cdot r$, and the inverse of $sr$.
 >>> soluzione
 **The first two.** $r^4=r$. $s\cdot s\cdot r=r$.
@@ -179,7 +179,7 @@ In the group $D_3$ calculate $r^2\cdot r^2$, $s\cdot sr$, $r\cdot s\cdot r$, and
 **The inverse.** $sr\cdot sr=s\,(rs)\,r=s\,s\,r^{-1}r=1$: $sr$ is its own inverse. It is a flip, about another axis.
 :::
 
-::: esercizio Is it a group? [base]
+::: esercizio Verification of the group axioms [base]
 Say whether these are groups: the integers with addition; the integers with multiplication; the even numbers with addition; the odd numbers with addition; $\{1,-1\}$ with multiplication.
 >>> soluzione
 **Yes.** Integers with addition, identity $0$, inverse $-a$. Even numbers with addition. $\{1,-1\}$.
@@ -187,7 +187,7 @@ Say whether these are groups: the integers with addition; the integers with mult
 **No.** Integers with multiplication: $2$ has no inverse. Odd numbers with addition: $1+1=2$ is outside, and zero is missing.
 :::
 
-::: esercizio The letters of the alphabet [medio]
+::: esercizio Symmetries of the letters [medio]
 Find the group of symmetries, turns and flips, of the capital letters A, H, S, F, X, drawn regularly. Which have the same structure as the mattress?
 >>> soluzione
 **F.** Only the null move.
@@ -199,7 +199,7 @@ Find the group of symmetries, turns and flips, of the capital letters A, H, S, F
 **X.** With perpendicular and equal arms it has all eight symmetries of the square; with narrower arms, four like H.
 :::
 
-::: esercizio Shuffling and returning [medio]
+::: esercizio Order of a permutation [medio]
 A machine rearranges $6$ cards always in the same way: the card in place $1$ goes to $2$, the one in $2$ goes to $1$, $3$ goes to $4$, $4$ to $5$, $5$ to $3$, $6$ stays. After how many applications does the deck return to how it was?
 >>> soluzione
 **The cycles.** $(1\,2)(3\,4\,5)$, plus a fixed point.
@@ -209,7 +209,7 @@ A machine rearranges $6$ cards always in the same way: the card in place $1$ goe
 **An observation.** With $8$ cards the maximum is $15$, from cycles of length $3$ and $5$.
 :::
 
-::: esercizio All their own inverses [avanzato]
+::: esercizio Groups with elements of order two [avanzato]
 Prove that if in a group $a^2=1$ for every element, the group is commutative. Then show that a finite group of this type has a number of elements that is a power of $2$.
 >>> soluzione
 **The first part.** $1=(ab)^2=abab$. Multiply on the left by $a$ and on the right by $b$: $ab=a(abab)b=(a^2)\,ba\,(b^2)=ba$. $\square$
@@ -221,21 +221,21 @@ Prove that if in a group $a^2=1$ for every element, the group is commutative. Th
 
 ## Did you get it? {#domande}
 
-::: domanda What is missing
+::: domanda Missing property of a structure
 The positive fractions less than or equal to $1$, with multiplication, satisfy almost all the requirements of a group. Which one fails?
 ( ) The result stays in the set. | The product of two numbers between $0$ and $1$ is still between $0$ and $1$.
 ( ) The identity element. | It is $1$, which belongs to the set.
 (x) The inverse. | The inverse of $\tfrac12$ is $2$, outside the set.
 :::
 
-::: domanda Two moves, one table
+::: domanda Rows of a group table
 In a group with four elements every row of the table contains each element once. Why?
 (x) The equation $ax=b$ has one solution and only one. | $x=a^{-1}b$.
 ( ) Because the group is commutative. | It holds also in groups where the order matters.
 ( ) It is a coincidence of small groups. | It holds for every group.
 :::
 
-::: domanda Undoing a sequence
+::: domanda Inverse of a composition
 First $a$ is applied, then $b$, then $c$. Which sequence returns to the start?
 ( ) First $a^{-1}$, then $b^{-1}$, then $c^{-1}$. | It works only if the moves commute.
 (x) First $c^{-1}$, then $b^{-1}$, then $a^{-1}$. | The last move made is undone first.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Uno solo nella macchina
+::: problema Interferenza con un elettrone alla volta
 A Bologna, nel $1974$, tre fisici mandano elettroni verso uno schermo attraverso un dispositivo che offre due strade. Il fascio è così debole che nel microscopio c'è un elettrone alla volta. Ognuno lascia un puntino. I primi puntini sembrano sparsi a caso. Dopo qualche migliaio compaiono strisce regolari, piene e vuote. Con chi si è messo d'accordo ciascun elettrone?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Le misure del laboratorio sono quelle di un esperimento del $2013$: due fenditure larghe $62$ nanometri, a $272$ nanometri una dall'altra, ed elettroni con lunghezza d'onda di $50$ picometri. Lo schermo sta a $24$ centimetri.
 
-::: previsione Aprire una porta in più
+::: previsione Effetto di una seconda fenditura
 In un punto a $22$ micrometri dal centro, con la sola fenditura sinistra aperta, arrivano $96$ elettroni al minuto. Con la sola destra ne arrivano altri $96$. Si aprono tutte e due. Quanti ne arrivano?
 ( ) $192$
 ( ) $96$
@@ -91,7 +91,7 @@ Se qualcosa, dentro o fuori dall'apparato, conserva una traccia completa di qual
 
 Conta che la traccia **esista**, anche se nessuno la legge. Il cursore «quanto si sa della strada» del laboratorio fa passare con continuità da una figura all'altra; la regola precisa arriva fra due lezioni.
 
-::: approfondimento Chi lo ha fatto davvero
+::: approfondimento Realizzazioni sperimentali
 Per decenni questo fu un esperimento mentale. Claus Jönsson, a Tubinga, vide nel $1961$ le frange di elettroni con vere fenditure. Pier Giorgio Merli, Gian Franco Missiroli e Giulio Pozzi, a Bologna, osservarono nel $1974$, e misero in un film, la figura che si forma con un elettrone alla volta; Akira Tonomura e colleghi ne registrarono nel $1989$ una sequenza diventata celebre. Entrambi usavano, al posto delle fenditure, un filo sottilissimo carico che divide il fascio in due. L'esperimento completo, con due fenditure da aprire e chiudere e gli arrivi contati uno per uno, è del $2013$.
 :::
 
@@ -113,7 +113,7 @@ Con $P_1=P_2$ il totale va da $0$ a $4P_1$. L'ultimo termine è l'**interferenza
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dalla tensione alla lunghezza d'onda
+::: esempio Lunghezza d'onda dalla tensione di accelerazione
 Un elettrone, di massa $9{,}11\cdot10^{-31}\ \text{kg}$, viene accelerato con $600$ volt. Quanto corre e quale lunghezza d'onda ha?
 
 **La velocità.** L'energia è $600\cdot1{,}6\cdot10^{-19}=9{,}6\cdot10^{-17}\ \text{J}$, e da $\tfrac12mv^2$ si ricava $v\approx1{,}45\cdot10^7\ \text{m/s}$, un ventesimo della velocità della luce.
@@ -123,7 +123,7 @@ Un elettrone, di massa $9{,}11\cdot10^{-31}\ \text{kg}$, viene accelerato con $6
 **La lettura.** È la metà del diametro di un atomo di idrogeno. Per questo servono fenditure da nanotecnologia.
 :::
 
-::: esempio Quanto è solo l'elettrone?
+::: esempio Tempo di volo e isolamento dell'elettrone
 Con quella velocità, quanto impiega dalle fenditure allo schermo? Se ne parte uno al secondo, quanto distano due elettroni consecutivi?
 
 **Il volo.** $\tfrac{0{,}24}{1{,}45\cdot10^7}\approx 1{,}7\cdot10^{-8}$ secondi, diciassette miliardesimi.
@@ -133,7 +133,7 @@ Con quella velocità, quanto impiega dalle fenditure allo schermo? Se ne parte u
 **La lettura.** Le frange non possono nascere da urti fra elettroni. Ogni elettrone interferisce con le proprie strade.
 :::
 
-::: esempio Perché una pallina non lo fa
+::: esempio Lunghezza d'onda di un corpo macroscopico
 Una pallina da tennis di $58$ grammi va a $30$ metri al secondo verso due porte larghe, lontane un metro. Il muro sta a cento metri. Quanto distano le strisce?
 
 **La lunghezza d'onda.** $\lambda=\tfrac{6{,}63\cdot10^{-34}}{0{,}058\cdot30}\approx 3{,}8\cdot10^{-34}\ \text{m}$.
@@ -176,21 +176,21 @@ Ogni carattere raccoglie gli arrivi di una fascia larga dieci micrometri. Con ve
 
 ## Gli errori tipici {#errori}
 
-::: errore L'elettrone si divide in due metà
+::: errore Divisione dell'elettrone in due parti
 Nessuno ha mai trovato mezzo elettrone. Ogni rivelatore, sullo schermo o vicino a una fenditura, ne registra uno intero oppure zero. A dividersi sulle due strade sono le ampiezze, che servono a calcolare le probabilità.
 :::
 
-::: errore Le strisce vengono dagli urti
+::: errore Frange attribuite agli urti fra elettroni
 Se nascessero da elettroni che si disturbano a vicenda, sparirebbero mandandoli uno per volta. Restano identiche, e serve solo più pazienza.
 :::
 
-::: errore Guardare vuol dire una persona che guarda
+::: errore Osservazione confusa con la presenza di un osservatore
 Le strisce sbiadiscono quando la strada lascia una traccia in qualcosa: una molecola di gas urtata, un fotone deviato, un rivelatore acceso. La coscienza di chi osserva non entra in nessuna formula.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Strisce più larghe [base]
+::: esercizio Distanza fra le fenditure per frange più larghe [base]
 Con $\lambda=50\ \text{pm}$ e $L=0{,}24\ \text{m}$, a che distanza vanno messe le fenditure per avere strisce ogni $100\ \mu\text{m}$? E quanto diventano larghe le strisce se, con $d=272\ \text{nm}$, la lunghezza d'onda raddoppia?
 >>> soluzione
 **La distanza.** Da $s=\tfrac{\lambda L}d$ si ha $d=\tfrac{\lambda L}s=\tfrac{50\cdot10^{-12}\cdot0{,}24}{100\cdot10^{-6}}=1{,}2\cdot10^{-7}\ \text{m}$, cioè $120$ nanometri.
@@ -198,7 +198,7 @@ Con $\lambda=50\ \text{pm}$ e $L=0{,}24\ \text{m}$, a che distanza vanno messe l
 **L'onda raddoppiata.** $s$ è proporzionale a $\lambda$: da $44$ a $88$ micrometri.
 :::
 
-::: esercizio Sommare in due modi [base]
+::: esercizio Somma di ampiezze e somma di probabilità [base]
 In un punto le due strade hanno ampiezze $0{,}6$ e $-0{,}4$, in un'unità comoda. Quanto vale la probabilità, nella stessa scala, se la strada è ignota? E se è registrata? In un altro punto le ampiezze sono $0{,}6$ e $0{,}4$: rispondi di nuovo.
 >>> soluzione
 **Strada ignota.** $(0{,}6-0{,}4)^2=0{,}04$ nel primo punto, $(0{,}6+0{,}4)^2=1$ nel secondo.
@@ -208,7 +208,7 @@ In un punto le due strade hanno ampiezze $0{,}6$ e $-0{,}4$, in un'unità comoda
 **La media** fra $0{,}04$ e $1$ è ancora $0{,}52$: l'interferenza sposta gli arrivi da un punto all'altro.
 :::
 
-::: esercizio Quanti elettroni per vedere la figura? [medio]
+::: esercizio Numero di elettroni per distinguere le frange [medio]
 In una striscia piena cade il $3\%$ degli elettroni, in una vuota della stessa larghezza lo $0{,}3\%$. Quanti elettroni in tutto servono perché la differenza attesa superi cinque volte l'errore casuale del conteggio più grande?
 >>> soluzione
 **I conteggi.** Con $n$ elettroni se ne aspettano $0{,}03n$ e $0{,}003n$: la differenza è $0{,}027n$.
@@ -218,7 +218,7 @@ In una striscia piena cade il $3\%$ degli elettroni, in una vuota della stessa l
 **La condizione.** $0{,}027n>5\sqrt{0{,}03n}$, cioè $\sqrt n>\tfrac{5\sqrt{0{,}03}}{0{,}027}\approx32$, e $n$ poco più di mille.
 :::
 
-::: esercizio Il microscopio elettronico [medio]
+::: esercizio Risoluzione del microscopio elettronico [medio]
 Un microscopio accelera gli elettroni con una tensione $V$ molto maggiore. Trascurando la relatività, mostra che $\lambda$ è proporzionale a $\tfrac1{\sqrt V}$. Quanto vale a $60\,000$ volt, partendo dai $50$ picometri a $600$ volt? Perché conviene una lunghezza d'onda piccola?
 >>> soluzione
 **La dipendenza.** L'energia $eV=\tfrac12mv^2$ dà $v$ proporzionale a $\sqrt V$, e $\lambda=\tfrac h{mv}$ va come $\tfrac1{\sqrt V}$.
@@ -228,7 +228,7 @@ Un microscopio accelera gli elettroni con una tensione $V$ molto maggiore. Trasc
 **L'utilità.** Un'onda allarga ogni dettaglio più piccolo di lei. Con la luce visibile, a $500$ nanometri, gli atomi restano invisibili.
 :::
 
-::: esercizio Fenditure diverse [avanzato]
+::: esercizio Contrasto con fenditure disuguali [avanzato]
 Una fenditura lascia passare meno elettroni, e nel punto centrale $P_1=1$ e $P_2=\tfrac14$. Quanto valgono il massimo e il minimo della figura? Si chiama **nitidezza** il rapporto $V=\tfrac{P_{\max}-P_{\min}}{P_{\max}+P_{\min}}$: calcolala, e scrivila in generale con $P_1$ e $P_2$.
 >>> soluzione
 **Massimo e minimo.** Le ampiezze valgono $1$ e $\tfrac12$: $(1+\tfrac12)^2=\tfrac94$ e $(1-\tfrac12)^2=\tfrac14$.
@@ -240,21 +240,21 @@ Una fenditura lascia passare meno elettroni, e nel punto centrale $P_1=1$ e $P_2
 
 ## Hai capito? {#domande}
 
-::: domanda Il millesimo elettrone
+::: domanda Indipendenza degli arrivi successivi
 Novecentonovantanove elettroni hanno già disegnato le strisce. Che cosa cambia per il millesimo?
 ( ) Deve cadere dove mancano punti. | Sarebbe l'errore di chi aspetta un numero in ritardo al lotto.
 (x) Nulla: ha la stessa tabella di probabilità del primo. | La figura era già scritta nell'apparato, prima del primo arrivo.
 ( ) È attirato dalle strisce più piene. | Gli arrivi precedenti non esercitano nessuna forza su di lui.
 :::
 
-::: domanda Il punto buio
+::: domanda Chiusura di una fenditura in un minimo
 In un punto dove con due fenditure non arriva nessuno, si chiude la fenditura destra. Che cosa accade lì?
 (x) Cominciano ad arrivare elettroni. | Manca l'ampiezza che annullava l'altra.
 ( ) Arriva la metà degli elettroni del centro di prima. | Il paragone giusto è con la figura di una fenditura sola.
 ( ) Resta buio, perché passano meno elettroni. | Passano meno elettroni in tutto, e lì ne arrivano di più.
 :::
 
-::: domanda Una traccia che nessuno legge
+::: domanda Traccia non osservata della strada
 Vicino a una fenditura un gas viene urtato soltanto dagli elettroni che passano di lì. Nessuno controlla il gas. Che figura si forma?
 ( ) Strisce spostate di mezzo passo. | Uno spostamento verrebbe da una fase uguale per tutti, qui invece resta una traccia.
 ( ) Le strisce, perché nessuno ha guardato. | Le formule non chiedono se qualcuno guarda.

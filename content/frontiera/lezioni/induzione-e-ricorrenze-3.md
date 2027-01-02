@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il milionesimo termine
+::: problema Formula chiusa dei numeri di Fibonacci
 $0,1,1,2,3,5,8,13,21,\dots$ Ogni numero di Fibonacci è la somma dei due che lo precedono. Quanto è grande il centesimo? E a quale velocità crescono?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il rapporto fra vicini
+::: previsione Rapporto aureo come limite
 I rapporti fra numeri di Fibonacci consecutivi sono $\tfrac21,\tfrac32,\tfrac53,\tfrac85,\tfrac{13}8,\dots$ Che cosa fanno?
 ( ) Crescono senza limite.
 ( ) Tendono a $2$.
@@ -91,7 +91,7 @@ Quando il termine aggiunto dipende da $n$, $a_n=p\,a_{n-1}+q\,a_{n-2}+f(n)$, si 
 
 Per esempio $a_n=2a_{n-1}+n$ con $a_0=0$. Si prova $\alpha n+\beta$, e sostituendo si trova $-n-2$. La soluzione generale è $A\,2^n-n-2$, e $a_0=0$ dà $A=2$: $a_n=2^{n+1}-n-2$, cioè $0,1,4,11,26,\dots$ L'avvertimento nella terza colonna è lo stesso della radice doppia: quando il tentativo è già una soluzione senza $f$, si annulla da solo, e va moltiplicato per $n$. Una verifica sui primi due o tre termini, fatta con la regola di partenza, scopre subito gli errori di conto.
 
-::: approfondimento Una matrice al posto di una regola
+::: approfondimento Forma matriciale di una ricorrenza
 La coppia $(F_{n+1},F_n)$ si ottiene dalla precedente con una moltiplicazione: $\begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}F_n\\F_{n-1}\end{pmatrix}$. Quindi $n$ passi equivalgono alla potenza $n$ della matrice. Da qui vengono due vantaggi. Il primo è di calcolo: una potenza si ottiene per quadrati successivi, con circa $2\log_2n$ moltiplicazioni, e il milionesimo numero di Fibonacci costa una quarantina di prodotti invece di un milione di somme. Il secondo è di comprensione: l'equazione caratteristica della ricorrenza è quella della matrice, $\varphi$ e $\psi$ sono i suoi autovalori, e le «note pure» i suoi autovettori. Ogni ricorrenza lineare, di qualunque ordine, si legge così.
 :::
 
@@ -105,7 +105,7 @@ La coppia $(F_{n+1},F_n)$ si ottiene dalla precedente con una moltiplicazione: $
 
 ## Esempi svolti {#esempi}
 
-::: esempio Due radici intere
+::: esempio Ricorrenza con radici intere
 $a_0=1$, $a_1=8$, $a_n=2a_{n-1}+8a_{n-2}$.
 
 **L'equazione.** $x^2=2x+8$, radici $4$ e $-2$.
@@ -115,7 +115,7 @@ $a_0=1$, $a_1=8$, $a_n=2a_{n-1}+8a_{n-2}$.
 **Il controllo.** $a_n=\tfrac{5\cdot4^n-2(-2)^n}3$ dà $a_2=\tfrac{80-8}3=24$, e la regola $2\cdot8+8\cdot1=24$.
 :::
 
-::: esempio Radici complesse, termini interi
+::: esempio Radici complesse e periodicità
 $a_0=1$, $a_1=1$, $a_n=a_{n-1}-a_{n-2}$.
 
 **I termini.** $1,1,0,-1,-1,0,1,1,\dots$: si ripetono ogni sei.
@@ -125,7 +125,7 @@ $a_0=1$, $a_1=1$, $a_n=a_{n-1}-a_{n-2}$.
 **L'accordo.** Modulo $1$: nessuna crescita. Sei rotazioni di $60°$ fanno un giro: periodo $6$.
 :::
 
-::: esempio Verso un punto fisso
+::: esempio Ricorrenza affine e punto fisso
 Una vasca perde ogni ora un quinto dell'acqua e ne riceve $30$ litri. Parte con $50$. Che cosa accade?
 
 **La ricorrenza.** $a_n=0{,}8\,a_{n-1}+30$, punto fisso $\tfrac{30}{0{,}2}=150$.
@@ -135,7 +135,7 @@ Una vasca perde ogni ora un quinto dell'acqua e ne riceve $30$ litri. Parte con 
 **L'equilibrio.** A $150$ litri ne escono $30$ e ne entrano $30$. Partendo da $200$ si scenderebbe allo stesso livello.
 :::
 
-::: esempio Una passeggiata fra due porte
+::: esempio Rovina del giocatore
 Un corridoio ha $5$ mattonelle numerate da $0$ a $4$. Dalla $1$, dalla $2$ e dalla $3$ si va a destra con probabilità $\tfrac23$ e a sinistra con $\tfrac13$. Chi arriva alla $4$ esce, chi arriva alla $0$ cade. Con quale probabilità si esce partendo dalla $1$?
 
 **La ricorrenza.** Guardando il **primo** passo, $u_k=\tfrac23u_{k+1}+\tfrac13u_{k-1}$, con $u_0=0$ e $u_4=1$.
@@ -180,21 +180,21 @@ La formula è esatta sulla carta e approssimata in una macchina che conserva sed
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare la seconda radice
+::: errore Seconda radice omessa
 $a_n=A\varphi^n$ è una soluzione della regola di Fibonacci e, con una costante sola, manca uno dei due termini iniziali. La seconda radice pesa poco alla lunga, e all'inizio decide.
 :::
 
-::: errore Trattare una radice doppia come due radici uguali
+::: errore Radice doppia trattata come semplice
 $Ax_1^n+Bx_1^n=(A+B)x_1^n$ contiene una costante soltanto. Serve la seconda soluzione $n\,x_1^n$.
 :::
 
-::: errore Usare l'equazione caratteristica con coefficienti variabili
+::: errore Equazione caratteristica con coefficienti variabili
 In $a_n=n\,a_{n-1}$ il coefficiente cambia a ogni passo, e la soluzione è $n!\,a_0$, che cresce più di ogni potenza. Il metodo richiede coefficienti costanti.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Prime soluzioni [base]
+::: esercizio Ricorrenza di secondo ordine [base]
 Risolvi $a_n=7a_{n-1}-10a_{n-2}$ con $a_0=2$, $a_1=7$, e verifica $a_2$.
 >>> soluzione
 **Le radici.** $x^2-7x+10=0$: $2$ e $5$.
@@ -204,7 +204,7 @@ Risolvi $a_n=7a_{n-1}-10a_{n-2}$ con $a_0=2$, $a_1=7$, e verifica $a_2$.
 **La verifica.** $4+25=29$ e $7\cdot7-10\cdot2=29$.
 :::
 
-::: esercizio Un punto fisso [base]
+::: esercizio Punto fisso e formula chiusa [base]
 $a_0=10$, $a_n=\tfrac12a_{n-1}+3$. Trova il punto fisso, la formula e il limite.
 >>> soluzione
 **Il punto fisso.** $a^*=\tfrac12a^*+3$ dà $a^*=6$.
@@ -214,7 +214,7 @@ $a_0=10$, $a_n=\tfrac12a_{n-1}+3$. Trova il punto fisso, la formula e il limite.
 **Il limite.** $6$, con lo scarto che si dimezza a ogni passo.
 :::
 
-::: esercizio Una radice doppia [medio]
+::: esercizio Soluzione con radice doppia [medio]
 Risolvi $a_n=6a_{n-1}-9a_{n-2}$ con $a_0=1$, $a_1=9$.
 >>> soluzione
 **La radice.** $x^2-6x+9=(x-3)^2$: $3$, doppia.
@@ -224,7 +224,7 @@ Risolvi $a_n=6a_{n-1}-9a_{n-2}$ con $a_0=1$, $a_1=9$.
 **La verifica.** $a_n=(1+2n)3^n$ dà $a_2=45$, e la regola $54-9=45$.
 :::
 
-::: esercizio Trovare la regola [medio]
+::: esercizio Ricorrenza da una formula assegnata [medio]
 Una successione è $a_n=3\cdot2^n+(-1)^n$. Scrivi la ricorrenza del secondo ordine che la genera, con i termini iniziali.
 >>> soluzione
 **Dalle radici all'equazione.** $(x-2)(x+1)=x^2-x-2$, cioè $x^2=x+2$.
@@ -234,7 +234,7 @@ Una successione è $a_n=3\cdot2^n+(-1)^n$. Scrivi la ricorrenza del secondo ordi
 **La verifica.** $a_2=5+8=13$, e $3\cdot4+1=13$.
 :::
 
-::: esercizio Somme di Fibonacci [avanzato]
+::: esercizio Identità dei numeri di Fibonacci [avanzato]
 Dimostra che $F_0+F_1+\dots+F_n=F_{n+2}-1$ e che $F_{n-1}F_{n+1}-F_n^2=(-1)^n$ per $n\ge1$.
 >>> soluzione
 **La prima.** Base $n=0$: $0=F_2-1$. Passo: $(F_{n+2}-1)+F_{n+1}=F_{n+3}-1$. $\square$
@@ -248,21 +248,21 @@ Dimostra che $F_0+F_1+\dots+F_n=F_{n+2}-1$ e che $F_{n-1}F_{n+1}-F_n^2=(-1)^n$ p
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere le radici
+::: domanda Comportamento asintotico dalle radici
 Una ricorrenza ha radici $0{,}9$ e $-1{,}1$, entrambe presenti nella soluzione. A lungo andare i termini:
 ( ) Si spengono. | La seconda radice supera $1$ in valore assoluto.
 (x) Crescono in valore assoluto, a segni alterni. | Comanda $(-1{,}1)^n$.
 ( ) Crescono, sempre positivi. | La base dominante è negativa.
 :::
 
-::: domanda Quante costanti
+::: domanda Costanti della soluzione generale
 La soluzione generale di $a_n=a_{n-1}+a_{n-2}+a_{n-3}$ contiene:
 ( ) Due costanti. | Accade quando la regola guarda indietro di due posti.
 (x) Tre costanti. | Tante quanti i termini iniziali da imporre.
 ( ) Una costante per ogni $n$. | Fissati i primi termini tutto il resto è obbligato.
 :::
 
-::: domanda Dallo stesso punto fisso
+::: domanda Stabilità di un punto fisso
 $a_n=1{,}2\,a_{n-1}-10$, con punto fisso $50$. Partendo da $51$:
 ( ) Si torna a $50$. | Lo scarto si moltiplica per $1{,}2$ a ogni passo.
 ( ) Si resta a $51$. | Il solo valore che si ripete è $50$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Break step
+::: problema Resonance of a bridge
 In 1831 a company of soldiers marched across the suspension bridge at Broughton, near Manchester. The bridge began to sway to the rhythm of the steps, the soldiers amused themselves by going along with it, and the bridge gave way. Since then troops cross bridges out of step. Every push was too weak to do damage. How can a small force, repeated, destroy what a large steady force does not scratch?
 :::
 
@@ -31,7 +31,7 @@ The analogy of the swing has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Ten times less friction
+::: previsione Damping and resonance amplitude
 We push an oscillator exactly at its frequency. If the damping becomes ten times smaller, the steady amplitude:
 ( ) stays the same, because the push is the same
 ( ) increases by $10\%$
@@ -87,7 +87,7 @@ Everything is read in the second equation. $I$ grows if $R_0S>1$. At the start $
 
 These numbers describe the model, which supposes a well-mixed population, without changes of behaviour. A real city has families, schools, caution: the model serves to understand the mechanism and to compare interventions, and to forecast we need data and richer versions.
 
-::: approfondimento What really brought down the Tacoma bridge
+::: approfondimento Collapse of the Tacoma bridge
 On 7 November 1940 the Tacoma bridge, in the state of Washington, twisted for more than an hour under a steady wind of about $65$ kilometres per hour and collapsed. Many books cite it as an example of forced resonance, with the wind in the role of the soldiers. Later analyses tell a different story: the wind was steady, without a rhythm of its own, and it was the bridge itself, by twisting, that changed the air flow and drew energy from it. In the equation it is as if the damping $\gamma$ became negative beyond a certain wind speed: the solution contains $e^{|\gamma|t}$ and grows by itself. It is called aeroelastic instability, and since then bridges are tested in wind tunnels. Two similar equations can have different causes and remedies.
 :::
 
@@ -101,7 +101,7 @@ $$|z|=\frac F{|(\omega^2-\Omega^2)+2i\gamma\Omega|}=\frac F{\sqrt{(\omega^2-\Ome
 
 ## Worked examples {#esempi}
 
-::: esempio The bumpy road
+::: esempio Suspension on a bumpy road
 Each wheel of a car carries $400$ kg on a spring of $40\,000$ N/m. The road has a bump every $5$ metres. At which speed is the ride worst?
 
 **The natural frequency.** $\omega=\sqrt{\tfrac km}=\sqrt{100}=10$ rad/s, that is $1.6$ oscillations per second.
@@ -111,7 +111,7 @@ Each wheel of a car carries $400$ kg on a spring of $40\,000$ N/m. The road has 
 **The remedy.** The dampers raise $\gamma$ and lower the peak. Beyond the critical speed the wheels follow the bumps and the body almost ignores them. On desert tracks drivers know that it pays to go faster.
 :::
 
-::: esempio How many vaccines are needed
+::: esempio Vaccination coverage threshold
 A disease has $R_0=3$, and the sick remain contagious for $10$ days on average. What changes if half the population is vaccinated?
 
 **The parameters.** $g=0.1$ per day, $\beta=0.3$ per day.
@@ -160,21 +160,21 @@ Halving the contacts and vaccinating half the people slow the contagion in the s
 
 ## Common mistakes {#errori}
 
-::: errore Confusing the frequency of the push with the natural one
+::: errore Forcing frequency and natural frequency
 In the steady state the oscillator vibrates with the frequency of the push. Its natural frequency is heard only in the initial transient, which then dies out.
 :::
 
-::: errore Extending an exponential growth
+::: errore Extrapolation of exponential growth
 At the start of an epidemic $I$ grows like $e^{(\beta-g)t}$. Extrapolating we exceed within a few weeks the number of inhabitants. The growth slows as soon as $S$ begins to fall.
 :::
 
-::: errore Taking the peak for the end
+::: errore Peak mistaken for the end of the epidemic
 At the peak $S=\tfrac1{R_0}$ and the contagious are at their maximum: from there they decline, and meanwhile they keep infecting. With $R_0=3$ at the peak about $67\%$ have fallen ill, at the end $94\%$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Tuning a station [base]
+::: esercizio Tuning of an LC circuit [base]
 A circuit has $L=0.1\ \mu$H. Which capacitance puts it in resonance at $100$ MHz?
 >>> soluzione
 **The formula.** $\omega=2\pi f=\tfrac1{\sqrt{LC}}$, hence $C=\tfrac1{(2\pi f)^2L}$.
@@ -182,7 +182,7 @@ A circuit has $L=0.1\ \mu$H. Which capacitance puts it in resonance at $100$ MHz
 **The number.** $\tfrac1{(6.28\cdot10^8)^2\cdot10^{-7}}=2.5\cdot10^{-11}$ F, that is $25$ picofarads.
 :::
 
-::: esercizio How much is amplified [base]
+::: esercizio Amplitude near resonance [base]
 With $\omega=1$, $\gamma=0.05$ and $F=1$ calculate the amplitude for $\Omega=0.5$, $1$ and $2$.
 >>> soluzione
 **Below resonance.** $\tfrac1{\sqrt{0.75^2+0.05^2}}=1.33$.
@@ -192,7 +192,7 @@ With $\omega=1$, $\gamma=0.05$ and $F=1$ calculate the amplitude for $\Omega=0.5
 **Above.** $\tfrac1{\sqrt{9+0.04}}=0.33$: the oscillator moves a third of what it would do with a steady push.
 :::
 
-::: esercizio The herd threshold [medio]
+::: esercizio Herd immunity with an imperfect vaccine [medio]
 A disease spreads with $R_0=5$ and a vaccine is effective in $90\%$ of cases. What part of the population must be vaccinated for the contagion not to start?
 >>> soluzione
 **The immune needed.** $1-\tfrac15=80\%$.
@@ -200,7 +200,7 @@ A disease spreads with $R_0=5$ and a vaccine is effective in $90\%$ of cases. Wh
 **The vaccinated.** $0.9\,v=0.8$, hence $v=89\%$. With a vaccine effective at $75\%$ more than $100\%$ would be needed: alone it would be insufficient.
 :::
 
-::: esercizio The beats [medio]
+::: esercizio Beats [medio]
 Without friction, $x''+\omega^2x=F\cos\Omega t$ with $x(0)=x'(0)=0$ and $\Omega\neq\omega$. Find $x(t)$ and write it as a product of two sines.
 >>> soluzione
 **The solution.** Particular $\tfrac F{\omega^2-\Omega^2}\cos\Omega t$; with the conditions, $x=\tfrac F{\omega^2-\Omega^2}(\cos\Omega t-\cos\omega t)$.
@@ -210,7 +210,7 @@ Without friction, $x''+\omega^2x=F\cos\Omega t$ with $x(0)=x'(0)=0$ and $\Omega\
 **The reading.** The second sine is the rapid oscillation, the first a slow envelope, of duration $\tfrac{2\pi}{|\omega-\Omega|}$. For $\Omega\to\omega$ the product tends to $\tfrac{Ft}{2\omega}\sin\omega t$: the linear growth of resonance.
 :::
 
-::: esercizio Prey and predators [avanzato]
+::: esercizio Lotka-Volterra model [avanzato]
 $x'=x-0.1xy$, $y'=0.075xy-1.5y$ describe hares and lynxes. Find the equilibrium and linearise near it. What motion do you predict?
 >>> soluzione
 **The equilibrium.** $1-0.1y=0$ and $0.075x-1.5=0$: $y=10$, $x=20$.
@@ -222,21 +222,21 @@ $x'=x-0.1xy$, $y'=0.075xy-1.5y$ describe hares and lynxes. Find the equilibrium 
 
 ## Did you get it? {#domande}
 
-::: domanda Lowering the peak
+::: domanda Reduction of vibrations
 A machine vibrates a lot because it works at the natural frequency of the floor. Which intervention is useless?
 ( ) Changing the speed of rotation. | It moves the push away from resonance, and helps.
 ( ) Adding dampers. | It raises $\gamma$, which in resonance is the only limit on the amplitude.
 (x) Waiting for the transient to end. | The transient passes, and what remains is precisely the wide oscillation.
 :::
 
-::: domanda The peak of an epidemic
+::: domanda Susceptibles at the epidemic peak
 In a SIR model with $R_0=4$, what fraction is still susceptible on the day when the contagious are at their maximum?
 (x) One quarter. | $I'=0$ when $R_0S=1$.
 ( ) Half. | That would hold for $R_0=2$.
 ( ) Almost zero. | $S$ gets that low, if ever, at the end.
 :::
 
-::: domanda The same equation
+::: domanda Analogy between circuit and oscillator
 In an RLC circuit which quantity plays the role of friction?
 ( ) The inductance. | It opposes changes in current, as a mass opposes changes in velocity.
 ( ) The capacitance. | It stores energy and gives it back, like a spring.

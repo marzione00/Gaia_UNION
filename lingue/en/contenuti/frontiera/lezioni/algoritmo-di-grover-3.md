@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three conditions for a meeting
+::: problema Logical formula as a search problem
 Anna, Bruno and Carla decide who comes to the meeting. There must be at least one of Anna and Bruno. If Anna comes Carla must come too. Bruno and Carla quarrel when together, so at most one of the two. Who can come? And how is all this explained to a quantum gate?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the formula has three letters and three conditions. At the top there is the circuit of the box: the upper wires are the letters, the lower ones the service qubits. At the bottom the probabilities of the eight cases.
 
-::: previsione How many steps for the meeting
+::: previsione Iterations for two solutions out of eight
 The three conditions have two solutions out of eight cases. How many search steps are needed, and with what probability of success?
 ( ) Two steps, almost with certainty.
 (x) One step, with certainty.
@@ -83,7 +83,7 @@ With the ceiling growing by a fifth each time, up to $\sqrt N$, a solution is fo
 
 It is a cautious limit: in practice the cost is about double what one would pay knowing $M$. If there are no solutions the method would go on forever: after a fixed number of failed attempts we conclude that probably there are none.
 
-::: approfondimento One service at a time
+::: approfondimento Reuse of the ancilla qubits
 With many clauses the service qubits become the most expensive item. One can use a single register that **counts** the true clauses, instead of one qubit for each: a counter of $\lceil\log_2(m+1)\rceil$ qubits, which every clause moves forward by one. The sign is put if the counter equals $m$, and then we count backwards. With $200$ clauses we go from $200$ qubits to $8$, plus one for the clause under examination, and in exchange each clause costs more. The trade between space and time is the same as in ordinary programs.
 :::
 
@@ -99,7 +99,7 @@ It is obtained by writing $\sin^2\beta=\tfrac12(1-\cos2\beta)$ and adding the co
 
 ## Worked examples {#esempi}
 
-::: esempio The two solutions of the meeting
+::: esempio Solutions and gate of a clause
 Find by hand who can come, and write the gate of the clause $a\vee b$.
 
 **If Anna comes.** Carla comes too, and so Bruno stays at home: $abc=101$.
@@ -109,7 +109,7 @@ Find by hand who can come, and write the gate of the clause $a\vee b$.
 **The clause.** $X$ on the service qubit, which goes to $1$. $X$ on $a$ and on $b$, Toffoli with controls $a$ and $b$, $X$ on $a$ and on $b$. The service qubit switches off only if $a$ and $b$ were both $0$.
 :::
 
-::: esempio Two shifts for four colleagues
+::: esempio Two-colouring of a cycle
 Four colleagues sit in a circle, and neighbours must be on different shifts. One bit per person says the shift. What is the box like? How many steps are needed?
 
 **The conditions.** Four, one for each pair of neighbours: $x_i\neq x_j$. Two CNOT towards a service qubit write $x_i\oplus x_j$, which is $1$ if they differ: no Toffoli.
@@ -119,7 +119,7 @@ Four colleagues sit in a circle, and neighbours must be on different shifts. One
 **The steps.** The solutions are $0101$ and $1010$, two out of sixteen: the same share as one out of eight. Two steps, with probability $\tfrac{121}{128}\approx94.5\%$.
 :::
 
-::: esempio A real formula
+::: esempio Cost of a formula with $200$ clauses
 A formula has $50$ letters and $200$ clauses of three letters, with one solution. Estimate the Toffoli gates of the whole search, counting three Toffoli for each $X$ with three controls and $400$ for the final $Z$.
 
 **The box.** $2\cdot200\cdot3+400=1600$ Toffoli.
@@ -176,21 +176,21 @@ In Q# the pair `within` and `apply` writes the undoing part by itself. The last 
 
 ## Common mistakes {#errori}
 
-::: errore Leaving the flags up
+::: errore Ancilla qubits left dirty
 Without the third part each case carries its own service qubits, and cases with different service qubits stop interfering. The flip works on separate groups, and the solution grows much less.
 :::
 
-::: errore Forgetting to check the reading
+::: errore Omitted verification of the reading
 The reading is wrong now and then even with the right number of steps, and almost always if there are no solutions. The ordinary check costs a single question and must always be done.
 :::
 
-::: errore Counting the questions and forgetting the gates
+::: errore Queries counted without the gates
 A question contains the whole formula, written twice. With long clauses or arithmetic the box can cost millions of gates, and the gain from the square root must pay for them.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Which wires to flip [base]
+::: esercizio Circuit of a clause with negations [base]
 Write the circuit of the clause $\neg a\vee b\vee\neg c$. In which case does the service qubit switch off?
 >>> soluzione
 **The false case.** $a=1$, $b=0$, $c=1$.
@@ -198,7 +198,7 @@ Write the circuit of the clause $\neg a\vee b\vee\neg c$. In which case does the
 **The circuit.** $X$ on the service qubit, $X$ on $b$, an $X$ with controls $a,b,c$ on the service qubit, $X$ on $b$. Only the affirmed letter is flipped.
 :::
 
-::: esercizio Counting the cases [base]
+::: esercizio Counting the solutions of a formula [base]
 How many solutions does $(a\vee b)\wedge(\neg a\vee c)$ have? What probability of success does one step give?
 >>> soluzione
 **The solutions.** With $a=1$ we need $c=1$, and $b$ is free: $101$, $111$. With $a=0$ we need $b=1$, and $c$ is free: $010$, $011$. Four in all.
@@ -206,7 +206,7 @@ How many solutions does $(a\vee b)\wedge(\neg a\vee c)$ have? What probability o
 **One step.** Half of the cases: the angle is $45°$ and the probability stays $\tfrac12$. Drawing lots and checking does just as well.
 :::
 
-::: esercizio The flag left up [medio]
+::: esercizio Effect of an uncleared residue [medio]
 Two bits, solution $11$. The box writes on a service qubit whether $x=11$, puts the sign and does **not** undo. After the flip on the two bits, with what probability do we read $11$? What would it be with the undoing?
 >>> soluzione
 **The state.** $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}\bigr)\ket0-\tfrac12\ket{11}\ket1$: two groups that do not mix.
@@ -218,7 +218,7 @@ Two bits, solution $11$. The box writes on a service qubit whether $x=11$, puts 
 **The total.** $\tfrac9{16}+\tfrac1{16}=\tfrac58$. With the undoing, one step on four cases gives certainty.
 :::
 
-::: esercizio One attempt in four [medio]
+::: esercizio Mean number of attempts [medio]
 The ceiling is already high enough and each attempt succeeds with probability at least $\tfrac14$. After how many failures in a row can one say “there are no solutions” with a risk below one in a thousand?
 >>> soluzione
 **The calculation.** If a solution existed, $k$ failures would have probability at most $0.75^k$.
@@ -228,7 +228,7 @@ The ceiling is already high enough and each attempt succeeds with probability at
 **The meaning.** “Yes” is proved with the solution in hand. “No” remains a probable conclusion, made as safe as we like by repeating.
 :::
 
-::: esercizio The average of the sines [avanzato]
+::: esercizio Sum of cosines in progression [avanzato]
 Prove that $\sum_{k=0}^{K-1}\cos\bigl((4k+2)\theta\bigr)=\dfrac{\sin(4K\theta)}{2\sin2\theta}$, and derive the formula of the proof.
 >>> soluzione
 **A product.** $2\sin2\theta\cos\bigl((4k+2)\theta\bigr)=\sin\bigl((4k+4)\theta\bigr)-\sin(4k\theta)$.
@@ -240,21 +240,21 @@ Prove that $\sum_{k=0}^{K-1}\cos\bigl((4k+2)\theta\bigr)=\dfrac{\sin(4K\theta)}{
 
 ## Did you get it? {#domande}
 
-::: domanda What the extra qubits are for
+::: domanda Temporary use of the ancilla qubits
 At the end of the box the service qubits are all at $0$. Why have we used them?
 ( ) To remember which cases are solutions. | If they remembered, the cases would stop interfering.
 (x) To keep the intermediate results until the sign is put. | After the sign they are erased, and only that is left.
 ( ) To make the measurement more precise. | Nobody measures them.
 :::
 
-::: domanda A wrong reading
+::: domanda Repetition after a wrong reading
 You have searched with a random number of steps and the reading does not satisfy the conditions. What do you do?
 (x) You raise the ceiling and start over. | When the ceiling is high enough, at least one attempt in four succeeds.
 ( ) You add more steps to the same state. | The reading has destroyed it.
 ( ) You conclude that there are no solutions. | A failure often happens even if solutions exist.
 :::
 
-::: domanda The cost of a question
+::: domanda Cost as a function of the number of clauses
 You double the number of clauses and leave the letters and the solutions the same. What happens to the cost of the search?
 ( ) It grows by $\sqrt2$, like everything in quantum search. | The root concerns the cases, and the formula is computed in full.
 (x) The gates of each step double, and the number of steps stays the same. | The steps depend on the share of solutions.

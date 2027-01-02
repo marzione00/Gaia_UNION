@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three flat points, three answers
+::: problema Classification of critical points
 $f=x^3-3xy+y^3$ has zero gradient at $(0,0)$ and at $(1,1)$. On the axes the origin looks like any other point, and at $(1,1)$ the drawing suggests a bowl. Drawing is not a proof, and with ten variables drawing is impossible. We need a calculation that, given a critical point, says what it is.
 :::
 
@@ -29,7 +29,7 @@ The bowl has two limits as an image.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The negative determinant
+::: previsione Hessian with negative determinant
 At a critical point $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=4$. What is it?
 ( ) a minimum, because the two pure derivatives are positive
 (x) a saddle
@@ -92,7 +92,7 @@ Sums of convex functions, positive multiples, the maximum of two of them and com
 | $x^2+3xy+y^2$ | $\begin{pmatrix}2&3\\3&2\end{pmatrix}$, eigenvalues $-1$ and $5$ | no |
 | $e^{x+y}$ | $e^{x+y}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, eigenvalues $0$ and $2e^{x+y}$ | yes, without a minimum |
 
-::: approfondimento Soap bubbles look for minima
+::: approfondimento Minimal surfaces and soap films
 A soap film tends to reduce its own area, because every square centimetre costs energy. Dipping a wire frame and pulling it out we see a minimal surface appear, without any calculation. Joseph Plateau, a Belgian physicist, spent decades studying them and described their laws in 1873, dictating the observations to others: he had lost his sight many years before. Between two sheets of glass with four pegs the film draws the shortest road network connecting four cities, with junctions at $120$ degrees. There is an instructive detail: sometimes the film stops in a network longer than the best one, and a jolt is needed to pass to the other. Nature finds local minima. Proving that under any frame a surface of least area really exists kept mathematicians busy until 1931.
 :::
 
@@ -108,7 +108,7 @@ If $D>0$ the two coefficients have the same sign, that of $f_{xx}$: the form has
 
 ## Worked examples {#esempi}
 
-::: esempio The two points of the problem
+::: esempio Classification of two critical points
 $f=x^3-3xy+y^3$.
 
 **The candidates.** $3x^2-3y=0$ and $3y^2-3x=0$: $y=x^2$, $x=y^2=x^4$, hence $x=0$ or $x=1$.
@@ -118,7 +118,7 @@ $f=x^3-3xy+y^3$.
 **The answers.** At $(0,0)$ $D=-9$: saddle. At $(1,1)$ $D=27$, $f_{xx}=6$: local minimum, with $f=-1$. There is no global minimum, because $f\to-\infty$ along $x\to-\infty$.
 :::
 
-::: esempio A guaranteed global minimum
+::: esempio Existence and computation of a global minimum
 $f=x^4+y^4-4xy$.
 
 **It exists.** The fourth degree terms win far away, $f\to+\infty$ in every direction: the minimum is there.
@@ -128,7 +128,7 @@ $f=x^4+y^4-4xy$.
 **The comparison.** $f(0,0)=0$, $f(\pm(1,1))=-2$. The last two are both global minima, and the Hessian served only out of curiosity: at them $D=128$, at the origin $-16$.
 :::
 
-::: esempio A line among the points
+::: esempio Least-squares line
 Find $m,q$ making $E=\sum(mx_i+q-y_i)^2$ smallest for the points $(0,1)$, $(1,3)$, $(2,4)$.
 
 **Convexity.** A sum of squares of functions linear in $m$ and $q$: convex, hence the critical point is the global minimum.
@@ -171,21 +171,21 @@ x⁴ + y⁴         (0, 0)    the test is silent
 
 ## Common mistakes {#errori}
 
-::: errore Looking only at f_xx and f_yy
+::: errore Test limited to the pure derivatives
 Both positive leave the door open to a saddle. It is $f_{xy}$ that decides, through $D$.
 :::
 
-::: errore Reading D = 0 as “nothing”
+::: errore Zero determinant interpreted as absence of an extremum
 $D=0$ suspends judgement. $x^4+y^4$ has a minimum, $-x^4-y^4$ a maximum, $x^3+y^2$ neither, and all have $D=0$ at the origin.
 :::
 
-::: errore Deducing convexity from a single point
+::: errore Convexity inferred from a single point
 A positive Hessian at $P$ says that there is a bowl nearby. For convexity the eigenvalues must be greater than or equal to zero at all points.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Classifying [base]
+::: esercizio Application of the Hessian test [base]
 Find and classify the critical points of $f=x^2-xy+y^2+3x$ and of $g=x^2-4xy+y^2$.
 >>> soluzione
 **The first.** $2x-y+3=0$, $2y-x=0$: $(-2,-1)$. $D=4-1=3$, $f_{xx}=2$: minimum, $f=-3$.
@@ -193,7 +193,7 @@ Find and classify the critical points of $f=x^2-xy+y^2+3x$ and of $g=x^2-4xy+y^2
 **The second.** Only $(0,0)$, with $D=4-16=-12$: saddle.
 :::
 
-::: esercizio Four points and a table [base]
+::: esercizio Four critical points of a polynomial [base]
 Classify with the second derivative test the four critical points of $f=x^3-3x+y^3-12y$.
 >>> soluzione
 **The Hessian.** $f_{xx}=6x$, $f_{yy}=6y$, $f_{xy}=0$: $D=36xy$.
@@ -201,7 +201,7 @@ Classify with the second derivative test the four critical points of $f=x^3-3x+y
 **The points.** $(1,2)$: $D>0$, $f_{xx}>0$, minimum. $(-1,-2)$: $D>0$, $f_{xx}<0$, maximum. $(1,-2)$ and $(-1,2)$: $D<0$, saddles. It agrees with the analysis made by separating the variables.
 :::
 
-::: esercizio The minimum on a square [medio]
+::: esercizio Global extrema on a square [medio]
 Find the global minimum and maximum of $f=x^2+y^2-2x$ on the square $0\le x\le3$, $0\le y\le2$.
 >>> soluzione
 **Inside.** $2x-2=0$, $2y=0$: $(1,0)$, which lies on the border; there are no internal critical points.
@@ -211,7 +211,7 @@ Find the global minimum and maximum of $f=x^2+y^2-2x$ on the square $0\le x\le3$
 **The values.** Minimum $-1$ at $(1,0)$. Maximum at the farthest vertex, $(3,2)$: $f=4+4-1=7$. Weierstrass guarantees that both exist.
 :::
 
-::: esercizio When a parameter changes the shape [medio]
+::: esercizio Convexity as a parameter varies [medio]
 For which $a$ is the function $f=x^2+a\,xy+y^2$ convex? What happens at the origin for $a=2$ and for $a=3$?
 >>> soluzione
 **The Hessian.** $\begin{pmatrix}2&a\\a&2\end{pmatrix}$, eigenvalues $2\pm a$. Both greater than or equal to zero for $-2\le a\le2$.
@@ -221,7 +221,7 @@ For which $a$ is the function $f=x^2+a\,xy+y^2$ convex? What happens at the orig
 **$a=3$.** Eigenvalues $5$ and $-1$: saddle. It is the example of the laboratory in the previous station.
 :::
 
-::: esercizio Mean against mean [avanzato]
+::: esercizio Inequality of arithmetic and geometric means [avanzato]
 Using the convexity of $-\ln x$ prove that for $a,b>0$ we have $\sqrt{ab}\le\tfrac{a+b}2$. How does it extend to $n$ numbers?
 >>> soluzione
 **Convexity.** $(-\ln x)''=\tfrac1{x^2}>0$. With $t=\tfrac12$: $-\ln\tfrac{a+b}2\le-\tfrac{\ln a+\ln b}2$.
@@ -233,21 +233,21 @@ Using the convexity of $-\ln x$ prove that for $a,b>0$ we have $\sqrt{ab}\le\tfr
 
 ## Did you get it? {#domande}
 
-::: domanda Reading the Hessian
+::: domanda Signs of the Hessian eigenvalues
 At a critical point the eigenvalues of the Hessian are $-2$ and $-7$. It is:
 ( ) A minimum, because the product is positive. | The positive product rules out a saddle; the common sign says which extremum.
 (x) A maximum. | The surface bends downwards in every direction.
 ( ) A saddle. | Opposite signs would be needed.
 :::
 
-::: domanda What convexity ensures
+::: domanda Consequences of convexity
 $f$ is convex and the descent has stopped at a point with zero gradient. Then:
 (x) That point is a global minimum. | For a convex function the horizontal tangent is a floor for the whole graph.
 ( ) It is better to restart from other points to be safe. | The value found would be the same.
 ( ) There is certainly only one minimum. | The value is unique; the points reaching it can be many.
 :::
 
-::: domanda When a minimum exists
+::: domanda Conditions for the existence of a minimum
 Which continuous function certainly has a global minimum?
 ( ) Any, defined on the whole plane. | $x$ goes down without end.
 ( ) One that is positive on the whole plane. | $e^x$ is positive and its infimum, zero, is never reached.

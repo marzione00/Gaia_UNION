@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four crossroads
+::: problema Flows in a road network
 In a neighbourhood four crossroads are linked in a ring by one-way streets. Sensors count the cars entering and leaving the neighbourhood at rush hour: $400$ enter at the first crossroads, $250$ leave at the second, $300$ enter at the third, $450$ leave at the fourth. The four inner streets have no sensors. How many cars travel along them in one hour?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 Let $x_1$ be the cars between the first and second crossroads, $x_2$ between the second and third, $x_3$ between the third and fourth, $x_4$ between the fourth and first. The balances are $x_1-x_4=400$, $x_1-x_2=250$, $x_3-x_2=300$, $x_3-x_4=450$. In the lab the numbers are divided by $50$.
 
-::: previsione Are four balances enough?
+::: previsione Dependent balances in a network
 How many solutions will the system of the four crossroads have?
 ( ) One, because there are four equations and four unknowns.
 (x) Infinitely many: the balances leave one flow free.
@@ -96,7 +96,7 @@ The argument is instructive because it avoids any calculation on the matrix: kno
 
 ## Worked examples {#esempi}
 
-::: esempio Balancing a combustion
+::: esempio Balancing the combustion of propane
 Find the smallest whole coefficients of $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c\,\mathrm{CO_2}+d\,\mathrm{H_2O}$.
 
 **One row per element.** Carbon: $3a=c$. Hydrogen: $8a=2d$. Oxygen: $2b=2c+d$. Three homogeneous equations in four unknowns: at least one parameter stays free, as it should, since a reaction can also be written with all coefficients doubled.
@@ -106,7 +106,7 @@ Find the smallest whole coefficients of $a\,\mathrm{C_3H_8}+b\,\mathrm{O_2}\to c
 **The choice.** With $t=1$ we have $\mathrm{C_3H_8}+5\,\mathrm{O_2}\to 3\,\mathrm{CO_2}+4\,\mathrm{H_2O}$. Ten oxygen atoms on the left, $6+4$ on the right.
 :::
 
-::: esempio A parabola through three points
+::: esempio Parabola through three points
 Find $p(x)=c_0+c_1x+c_2x^2$ through $(1,2)$, $(2,3)$ and $(4,11)$.
 
 **The system.** One row per point:
@@ -118,7 +118,7 @@ $$\left(\begin{array}{rrr|r}1&1&1&2\\1&2&4&3\\1&4&16&11\end{array}\right).$$
 **Backwards.** $c_2=1$, $c_1=1-3=-2$, $c_0=2+2-1=3$. The parabola is $p(x)=x^2-2x+3$, and indeed $p(4)=16-8+3=11$.
 :::
 
-::: esempio A circuit with two loops
+::: esempio Two-loop circuit
 A $10$ volt battery feeds a $2$ ohm resistor, after which the current $I_1$ splits into $I_2$, through $4$ ohms, and $I_3$, through $4$ ohms. Find the currents.
 
 **The equations.** The node gives $I_1=I_2+I_3$. Along the first loop the drops add up to $10$: $2I_1+4I_2=10$. Along the second, $4I_2-4I_3=0$.
@@ -128,21 +128,21 @@ A $10$ volt battery feeds a $2$ ohm resistor, after which the current $I_1$ spli
 
 ## Common mistakes {#errori}
 
-::: errore Changing direction halfway
+::: errore Link direction changed during the computation
 The direction of every link is fixed at the start and holds in all the balances. If a street is positive when it leaves one crossroads, it enters the next. Deciding the sign each time according to what seems plausible produces an inconsistent system. A wrong direction, as long as it is kept the same throughout, is harmless: the result comes out negative and gives its own warning.
 :::
 
-::: errore Discarding a system with infinitely many solutions
+::: errore Indeterminate system discarded
 In real problems a free parameter is information. In the neighbourhood it says that another sensor is needed; in the reaction, that only the proportion among the coefficients matters.
 :::
 
-::: errore Accepting the result without looking at it
+::: errore Result without a physical check
 A flow of $-30$ cars on a one-way street, $2.5$ molecules or a negative quantity of metal are solutions of the system and wrong answers to the problem. The equations ignore the constraints nobody wrote down.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The fifth sensor [base]
+::: esercizio Network with an additional sensor [base]
 In the neighbourhood of the problem a sensor counts $120$ cars an hour on street $x_4$. Find the other three flows.
 >>> soluzione
 **The relations.** $x_1=x_4+400$, $x_2=x_4+150$, $x_3=x_4+450$.
@@ -152,7 +152,7 @@ In the neighbourhood of the problem a sensor counts $120$ cars an hour on street
 **A check.** At the third crossroads $270+300=570$ cars arrive, as many as depart.
 :::
 
-::: esercizio An alloy [base]
+::: esercizio Composition of an alloy [base]
 We have two alloys, one with $60\%$ copper and one with $85\%$. How many grams of each are needed for $500$ grams of a $70\%$ alloy?
 >>> soluzione
 **The system.** $x+y=500$ and $0.60x+0.85y=350$.
@@ -162,7 +162,7 @@ We have two alloys, one with $60\%$ copper and one with $85\%$. How many grams o
 **The check.** $180+170=350$ grams of copper, $70\%$ of $500$.
 :::
 
-::: esercizio Balancing with a matrix [medio]
+::: esercizio Oxidation of iron [medio]
 Balance $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
 >>> soluzione
 **The rows.** Iron: $a=2c$. Oxygen: $2b=3c$.
@@ -172,7 +172,7 @@ Balance $a\,\mathrm{Fe}+b\,\mathrm{O_2}\to c\,\mathrm{Fe_2O_3}$.
 **Whole numbers.** The smallest $t$ that removes the fraction is $2$: $4\,\mathrm{Fe}+3\,\mathrm{O_2}\to 2\,\mathrm{Fe_2O_3}$.
 :::
 
-::: esercizio A cubic with four conditions [medio]
+::: esercizio Cubic Hermite interpolation [medio]
 Find the polynomial $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ with $p(0)=1$, $p'(0)=0$, $p(1)=0$, $p'(1)=0$, used to join two pieces of a curve.
 >>> soluzione
 **At zero.** $c_0=1$ and $c_1=0$.
@@ -184,7 +184,7 @@ Find the polynomial $p(x)=c_0+c_1x+c_2x^2+c_3x^3$ with $p(0)=1$, $p'(0)=0$, $p(1
 **The reading.** Conditions on the derivative too are linear in the coefficients: this is what makes the curves used in computer drawing tractable.
 :::
 
-::: esercizio One sensor too many [avanzato]
+::: esercizio Redundant measurements [avanzato]
 In the neighbourhood the counters now read $450$ cars leaving the fourth crossroads and $260$ the second, while $400$ and $300$ still enter. What does the system say? Where can the inconsistency come from?
 >>> soluzione
 **The sum of the balances.** $700$ cars enter and $710$ leave. Adding the four equations the inner streets cancel and what remains is $700=710$.
@@ -198,21 +198,21 @@ In the neighbourhood the counters now read $450$ cars leaving the fourth crossro
 
 ## Did you get it? {#domande}
 
-::: domanda The repeated balance
+::: domanda Dependence of balances in a closed network
 In a closed network every link goes from one node to another. Why are the node equations always dependent?
 (x) Because every link appears once with $+1$ and once with $-1$, and the sum of all the rows is zero. | What leaves one node enters another: adding over all the nodes the inner flows cancel.
 ( ) Because the flows are all positive. | The sign of the flows concerns the solutions. The dependence is already visible in the coefficients.
 ( ) Because there are as many nodes as links. | The sum of the rows is zero for any number of nodes and links.
 :::
 
-::: domanda What is linear
+::: domanda Linearity in the coefficients
 We look for $A$ and $B$ such that $A\sin t+B\cos t$ takes two given values at two given instants. Is the system linear?
 ( ) Never, because sine and cosine are curved functions. | The instants are given, so $\sin t$ and $\cos t$ are numbers: they play the part of coefficients.
 (x) Yes, because the unknowns $A$ and $B$ appear to the first degree. | Linearity is judged with respect to what we are looking for. The data may enter in as complicated a way as we like.
 ( ) Only if the two instants are the same. | With equal instants the two rows would be the same, and a single equation would remain.
 :::
 
-::: domanda Too many points
+::: domanda Overdetermined interpolation
 We want a parabola through five points chosen at random. What should we expect?
 ( ) Infinitely many parabolas. | The unknowns are three and the conditions five: there are plenty of conditions and no freedom.
 ( ) One parabola, because there is always one through different points. | This holds for three points with different x-coordinates. Each additional point adds a row that usually contradicts the others.

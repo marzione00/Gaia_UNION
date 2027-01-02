@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Che curva è questa? ¦ What curve is this?
+::: problema Riconoscimento di una conica ¦ Recognition of a conic
 L'equazione $5x^2-4xy+8y^2=36$ descrive una curva. Senza il termine $-4xy$ si riconoscerebbe subito un'ellisse con gli assi lungo $x$ e $y$. Con quel termine la curva è girata. Di quanto? Quanto sono lunghi i suoi assi? E come si fa la stessa domanda per una superficie in dieci dimensioni, dove nessuno può disegnarla?
 @ The equation $5x^2-4xy+8y^2=36$ describes a curve. Without the term $-4xy$ we would recognise at once an ellipse with its axes along $x$ and $y$. With that term the curve is turned. By how much? How long are its axes? And how do we ask the same question about a surface in ten dimensions, where nobody can draw it?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The measurements of a piece of furniture do not depend on who takes them. The coefficients of the completed squares change with the order of the variables, and only how many are positive and how many negative stays the same.
 
 # esperimento
-::: previsione Assi dell'ellisse ¦ Axes of the ellipse
+::: previsione Lunghezza dei semiassi ¦ Length of the semi-axes
 La matrice di $5x^2-4xy+8y^2$ è $\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$, con autovalori $4$ e $9$. La curva è $q=36$. Quanto misurano i semiassi?
 @ The matrix of $5x^2-4xy+8y^2$ is $\begin{pmatrix}5&-2\\-2&8\end{pmatrix}$, with eigenvalues $4$ and $9$. The curve is $q=36$. How long are the semi-axes?
 ( ) $4$ e $9$
@@ -94,7 +94,7 @@ Sia $\Delta_k$ il determinante del quadrato $k\times k$ in alto a sinistra di $A
 @ | which are the axes, how long are they? | eigenvalues and eigenvectors |
 | qual è il massimo sulla sfera? | autovalore più grande |
 @ | what is the maximum on the sphere? | largest eigenvalue |
-::: approfondimento Come li trova un calcolatore ¦ How a computer finds them
+::: approfondimento Metodo di Jacobi ¦ Jacobi method
 Per matrici grandi nessuno scrive il polinomio caratteristico: i suoi coefficienti sono troppo sensibili agli arrotondamenti. Un metodo antico e robusto, dovuto a Jacobi, ragiona così. Si cerca l'elemento più grande fuori dalla diagonale, si ruota il piano delle due coordinate coinvolte in modo da annullarlo, e si ripete. Ogni rotazione può far ricomparire piccoli numeri dove prima c'era zero, e però la somma dei quadrati fuori dalla diagonale diminuisce sempre. Dopo pochi giri la matrice è diagonale entro la precisione del calcolatore, e il prodotto delle rotazioni contiene gli assi.
 @ For large matrices nobody writes the characteristic polynomial: its coefficients are too sensitive to rounding. An old and robust method, due to Jacobi, reasons as follows. Look for the largest element off the diagonal, rotate the plane of the two coordinates involved so as to cancel it, and repeat. Each rotation may bring back small numbers where there was a zero, and yet the sum of the squares off the diagonal always decreases. After a few rounds the matrix is diagonal within the precision of the computer, and the product of the rotations contains the axes.
 :::
@@ -113,7 +113,7 @@ Viceversa, sia $A$ definita positiva. Il quadrato $k\times k$ in alto a sinistra
 @ **The inertia.** Suppose that one reduction has $p$ positive coefficients and another $p'>p$. The vectors on which the second is positive fill, together with zero, a subspace of dimension $p'$. Those on which the first is negative or zero fill one of dimension $n-p$. Since $p'+(n-p)>n$, the two subspaces share a non-zero vector, on which the form would be both positive and less than or equal to zero: impossible. $\square$
 
 # esempi
-::: esempio La curva del problema ¦ The curve of the problem
+::: esempio Assi principali di un'ellisse ¦ Principal axes of an ellipse
 Trovare gli assi di $5x^2-4xy+8y^2=36$.
 @ Find the axes of $5x^2-4xy+8y^2=36$.
 **Gli autovalori.** $\lambda^2-13\lambda+36=0$: $4$ e $9$.
@@ -123,7 +123,7 @@ Trovare gli assi di $5x^2-4xy+8y^2=36$.
 **La curva.** $4u^2+9v^2=36$: ellisse con semiassi $3$ e $2$, asse maggiore lungo $(2,1)$, inclinato di circa $26{,}6°$. Un vertice è $\tfrac{3}{\sqrt5}(2,1)$, e sostituendo: $\tfrac95(20-8+8)=36$.
 @ **The curve.** $4u^2+9v^2=36$: an ellipse with semi-axes $3$ and $2$, major axis along $(2,1)$, inclined by about $26.6°$. One vertex is $\tfrac{3}{\sqrt5}(2,1)$, and substituting: $\tfrac95(20-8+8)=36$.
 :::
-::: esempio Una curva con il centro altrove ¦ A curve with its centre elsewhere
+::: esempio Conica con centro traslato ¦ Conic with a translated centre
 Riconoscere $x^2-4xy+y^2+2x+2y=5$.
 @ Recognise $x^2-4xy+y^2+2x+2y=5$.
 **Il centro.** $2x-4y+2=0$ e $-4x+2y+2=0$: $x=1$, $y=1$. Lì il primo membro vale $1-4+1+2+2=2$.
@@ -133,7 +133,7 @@ Riconoscere $x^2-4xy+y^2+2x+2y=5$.
 **La curva.** $3u^2-v^2=3$, cioè $u^2-\tfrac{v^2}{3}=1$: un'iperbole con centro $(1,1)$ e vertici a distanza $1$ dal centro, nella direzione $(1,-1)$.
 @ **The curve.** $3u^2-v^2=3$, that is $u^2-\tfrac{v^2}{3}=1$: a hyperbola with centre $(1,1)$ and vertices at distance $1$ from the centre, in the direction $(1,-1)$.
 :::
-::: esempio Tre variabili, senza autovalori ¦ Three variables, without eigenvalues
+::: esempio Criterio di Sylvester in tre variabili ¦ Sylvester's criterion in three variables
 Dire se $\begin{pmatrix}4&2&0\\2&5&3\\0&3&6\end{pmatrix}$ è definita positiva.
 @ Say whether $\begin{pmatrix}4&2&0\\2&5&3\\0&3&6\end{pmatrix}$ is positive definite.
 **Con Sylvester.** $\Delta_1=4$, $\Delta_2=20-4=16$, $\Delta_3=4(30-9)-2(12-0)=60$. Tutti positivi: sì.
@@ -178,21 +178,21 @@ AQ = QΛ: True
 ```
 
 # errori
-::: errore Associare l'asse lungo all'autovalore grande ¦ Associating the long axis with the large eigenvalue
+::: errore Corrispondenza fra autovalori e semiassi ¦ Correspondence between eigenvalues and semi-axes
 Il semiasse di $q=k$ lungo $\vect{q}_i$ è $\sqrt{k/\lambda_i}$: autovalore grande, asse corto. Per le nuvole di dati, dove la matrice misura la dispersione, accade il contrario, e conviene sempre chiedersi che cosa rappresenti la matrice.
 @ The semi-axis of $q=k$ along $\vect{q}_i$ is $\sqrt{k/\lambda_i}$: large eigenvalue, short axis. For clouds of data, where the matrix measures the spread, the opposite happens, and it is always best to ask what the matrix represents.
 :::
-::: errore Controllare soltanto il determinante in tre variabili ¦ Checking only the determinant in three variables
+::: errore Criterio limitato al determinante ¦ Criterion limited to the determinant
 La matrice diagonale con elementi $1,-1,-1$ ha determinante $1$ e descrive una forma indefinita. Servono tutti i $\Delta_k$.
 @ The diagonal matrix with elements $1,-1,-1$ has determinant $1$ and describes an indefinite form. All the $\Delta_k$ are needed.
 :::
-::: errore Usare Sylvester con il «maggiore o uguale» ¦ Using Sylvester with “greater than or equal”
+::: errore Sylvester con disuguaglianze deboli ¦ Sylvester with weak inequalities
 $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ ha $\Delta_1=0$ e $\Delta_2=0$, ed è semidefinita negativa. Per le forme semidefinite positive vanno controllati tutti i quadrati disposti lungo la diagonale, scelti in ogni modo.
 @ $\begin{pmatrix}0&0\\0&-1\end{pmatrix}$ has $\Delta_1=0$ and $\Delta_2=0$, and is negative semidefinite. For positive semidefinite forms all the squares placed along the diagonal, chosen in every way, must be checked.
 :::
 
 # esercizi
-::: esercizio Un'ellisse a quarantacinque gradi ¦ An ellipse at forty-five degrees [base]
+::: esercizio Ellisse ruotata di 45 gradi ¦ Ellipse rotated by 45 degrees [base]
 Riconosci $3x^2+2xy+3y^2=8$ e trova i semiassi.
 @ Recognise $3x^2+2xy+3y^2=8$ and find the semi-axes.
 >>> soluzione
@@ -202,7 +202,7 @@ Riconosci $3x^2+2xy+3y^2=8$ e trova i semiassi.
 **La curva.** $4u^2+2v^2=8$: ellisse con semiassi $\sqrt2$ lungo $(1,1)$ e $2$ lungo $(1,-1)$.
 @ **The curve.** $4u^2+2v^2=8$: an ellipse with semi-axes $\sqrt2$ along $(1,1)$ and $2$ along $(1,-1)$.
 :::
-::: esercizio Sylvester con un parametro ¦ Sylvester with a parameter [base]
+::: esercizio Definitezza al variare di un parametro ¦ Definiteness as a parameter varies [base]
 Per quali $k$ è definita positiva $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatrix}$?
 @ For which $k$ is $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatrix}$ positive definite?
 >>> soluzione
@@ -215,7 +215,7 @@ Per quali $k$ è definita positiva $\begin{pmatrix}1&1&1\\1&2&2\\1&2&k\end{pmatr
 **La risposta.** Per $k>2$. Con $k=2$ la forma è semidefinita: le ultime due righe diventano uguali.
 @ **The answer.** For $k>2$. With $k=2$ the form is semidefinite: the last two rows become equal.
 :::
-::: esercizio L'angolo di rotazione ¦ The angle of rotation [medio]
+::: esercizio Angolo di rotazione degli assi ¦ Rotation angle of the axes [medio]
 Trova di quanto ruotare gli assi per $7x^2-6\sqrt3\,xy+13y^2=16$ e scrivi la curva.
 @ Find by how much to rotate the axes for $7x^2-6\sqrt3\,xy+13y^2=16$ and write the curve.
 >>> soluzione
@@ -228,7 +228,7 @@ Trova di quanto ruotare gli assi per $7x^2-6\sqrt3\,xy+13y^2=16$ e scrivi la cur
 **La curva.** $4u^2+16v^2=16$, cioè $\tfrac{u^2}{4}+v^2=1$: ellisse con semiassi $2$ e $1$.
 @ **The curve.** $4u^2+16v^2=16$, that is $\tfrac{u^2}{4}+v^2=1$: an ellipse with semi-axes $2$ and $1$.
 :::
-::: esercizio Contare salite e discese ¦ Counting rises and falls [medio]
+::: esercizio Segnatura dai pivot ¦ Signature from the pivots [medio]
 Senza calcolare gli autovalori, trova quanti sono positivi e quanti negativi per $\begin{pmatrix}1&2&0\\2&1&1\\0&1&1\end{pmatrix}$.
 @ Without calculating the eigenvalues, find how many are positive and how many negative for $\begin{pmatrix}1&2&0\\2&1&1\\0&1&1\end{pmatrix}$.
 >>> soluzione
@@ -241,7 +241,7 @@ Senza calcolare gli autovalori, trova quanti sono positivi e quanti negativi per
 **Il conteggio.** Due positivi e uno negativo. Controllo: il determinante è $1\cdot(-3)\cdot\tfrac43=-4$, negativo come deve essere con un solo autovalore negativo.
 @ **The count.** Two positive and one negative. Check: the determinant is $1\cdot(-3)\cdot\tfrac43=-4$, negative as it must be with a single negative eigenvalue.
 :::
-::: esercizio Gli elementi più grandi stanno sulla diagonale ¦ The largest elements are on the diagonal [avanzato]
+::: esercizio Elementi di una matrice definita positiva ¦ Entries of a positive definite matrix [avanzato]
 $A$ è definita positiva. Dimostra che $a_{ii}>0$, che $a_{ij}^2<a_{ii}a_{jj}$ per $i\neq j$, e che l'elemento più grande in valore assoluto sta sulla diagonale.
 @ $A$ is positive definite. Prove that $a_{ii}>0$, that $a_{ij}^2<a_{ii}a_{jj}$ for $i\neq j$, and that the element largest in absolute value lies on the diagonal.
 >>> soluzione
@@ -259,7 +259,7 @@ $A$ è definita positiva. Dimostra che $a_{ii}>0$, che $a_{ij}^2<a_{ii}a_{jj}$ p
 :::
 
 # domande
-::: domanda Pivot e autovalori ¦ Pivots and eigenvalues
+::: domanda Legge di inerzia di Sylvester ¦ Sylvester's law of inertia
 I pivot di una matrice simmetrica sono $2,\,5,\,-1$. Che cosa si sa degli autovalori?
 @ The pivots of a symmetric matrix are $2,\,5,\,-1$. What do we know about the eigenvalues?
 ( ) Sono $2$, $5$ e $-1$. | I valori in generale differiscono; coincidono i segni e il prodotto.
@@ -269,7 +269,7 @@ I pivot di una matrice simmetrica sono $2,\,5,\,-1$. Che cosa si sa degli autova
 ( ) La loro somma è $6$. | La somma degli autovalori è la traccia della matrice di partenza, che i pivot non conservano.
 @ Their sum is $6$. | The sum of the eigenvalues is the trace of the original matrix, which the pivots do not preserve.
 :::
-::: domanda Tre determinanti ¦ Three determinants
+::: domanda Minori di una matrice definita negativa ¦ Minors of a negative definite matrix
 Per una matrice simmetrica $3\times 3$ si trova $\Delta_1=-2$, $\Delta_2=3$, $\Delta_3=-1$. Di che tipo è la forma?
 @ For a symmetric $3\times 3$ matrix we find $\Delta_1=-2$, $\Delta_2=3$, $\Delta_3=-1$. What type is the form?
 ( ) Indefinita, perché i segni sono diversi. | Per il caso negativo i segni devono proprio alternarsi, cominciando dal meno.
@@ -279,7 +279,7 @@ Per una matrice simmetrica $3\times 3$ si trova $\Delta_1=-2$, $\Delta_2=3$, $\D
 ( ) Definita positiva. | Servirebbero tre determinanti positivi.
 @ Positive definite. | Three positive determinants would be needed.
 :::
-::: domanda L'asse di un'ellisse ¦ The axis of an ellipse
+::: domanda Semiassi dagli autovalori ¦ Semi-axes from the eigenvalues
 Un'ellisse $\vect{x}^{\mathsf T}A\vect{x}=1$ ha autovalori $\tfrac1{25}$ e $\tfrac14$. Quanto è lunga da un capo all'altro nella direzione maggiore?
 @ An ellipse $\vect{x}^{\mathsf T}A\vect{x}=1$ has eigenvalues $\tfrac1{25}$ and $\tfrac14$. How long is it from end to end in the major direction?
 ( ) $5$ | È il semiasse, $\tfrac{1}{\sqrt{1/25}}$.

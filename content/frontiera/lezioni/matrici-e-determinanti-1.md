@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Prima gira, poi rifletti
+::: problema Ordine di rotazione e riflessione
 Una figura disegnata su un foglio trasparente viene ruotata di $90°$ e poi ribaltata rispetto alla linea orizzontale. Un amico, con un foglio uguale, fa le stesse due cose nell'ordine opposto. I due fogli coincidono? E si può sapere il risultato senza eseguire i movimenti?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove finisce la lettera F
+::: previsione Immagine di una figura sotto due trasformazioni
 Il laboratorio applica alla lettera F due trasformazioni in fila, nei due ordini possibili. Con la rotazione di $90°$ e la riflessione rispetto all'asse $x$, che cosa si vedrà?
 ( ) Due figure uguali, perché le due azioni sono le stesse.
 (x) Due figure diverse, una opposta all'altra rispetto all'origine.
@@ -75,7 +75,7 @@ $$SR=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=
 
 Accanto a dove vanno le frecce c'è una seconda informazione da leggere in una matrice: di quanto cambiano le aree. Il quadrato di lati $\vect{e}_1$ ed $\vect{e}_2$, che ha area $1$, diventa il parallelogramma con lati le due colonne.
 
-::: approfondimento Che cosa resta fuori dalle matrici
+::: approfondimento Traslazioni e coordinate omogenee
 Una matrice lascia sempre l'origine dov'è, perché la combinazione delle colonne con coefficienti nulli è il vettore nullo. Lo spostamento di una figura verso destra di tre unità è quindi fuori dalla portata di una matrice $2\times 2$, benché sia il movimento più semplice di tutti. La grafica al calcolatore aggira l'ostacolo aggiungendo una coordinata, come racconta la lezione sulle [applicazioni lineari](unit:applicazioni-lineari-4). Restano fuori anche le deformazioni che curvano le rette, come una lente o un'onda: lontano da un punto una matrice le descrive male, mentre vicino a un punto ne è la migliore approssimazione, ed è così che le derivate in più variabili diventano matrici.
 :::
 
@@ -123,7 +123,7 @@ Per matrici $2\times 2$ vale $\det(BA)=\det B\,\det A$.
 
 ## Esempi svolti {#esempi}
 
-::: esempio I due fogli
+::: esempio Confronto fra i due ordini
 Dove finisce il punto $(2,1)$ con «prima rotazione, poi riflessione»? E con l'ordine opposto?
 
 **Un passo alla volta.** La rotazione manda $(2,1)$ in $2(0,1)+1(-1,0)=(-1,2)$. La riflessione cambia segno alla seconda coordinata: $(-1,-2)$.
@@ -133,7 +133,7 @@ Dove finisce il punto $(2,1)$ con «prima rotazione, poi riflessione»? E con l'
 **L'altro ordine.** $RS\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$. I due risultati sono opposti, come le due F del laboratorio.
 :::
 
-::: esempio Un prodotto riga per colonna
+::: esempio Prodotto riga per colonna
 Calcolare $BA$ con $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ e $A=\begin{pmatrix}1&4\\2&-1\end{pmatrix}$, e controllare il determinante.
 
 **Prima colonna.** $B$ applicata a $(1,2)$: $1(2,0)+2(1,3)=(4,6)$.
@@ -143,7 +143,7 @@ Calcolare $BA$ con $B=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ e $A=\begin{pmatrix}
 **Il controllo.** $\det B=6$, $\det A=-1-8=-9$, e il prodotto è $-54$. Direttamente: $4\cdot(-3)-7\cdot 6=-12-42=-54$.
 :::
 
-::: esempio Annullare un'azione
+::: esempio Inversa di uno scorrimento
 Lo scorrimento $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ sposta ogni punto verso destra del doppio della sua altezza. Quale matrice lo annulla?
 
 **A parole.** Per tornare indietro si sposta ogni punto verso sinistra della stessa quantità. L'altezza dei punti è rimasta uguale, quindi la quantità si legge ancora: $B=\begin{pmatrix}1&-2\\0&1\end{pmatrix}$.
@@ -155,21 +155,21 @@ Lo scorrimento $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ sposta ogni punto verso 
 
 ## Gli errori tipici {#errori}
 
-::: errore Moltiplicare posto per posto
+::: errore Prodotto elemento per elemento
 La somma di matrici si fa elemento per elemento, e viene spontaneo moltiplicare allo stesso modo. Per $R$ e $S$ si otterrebbe la matrice nulla, che manda tutto nell'origine: è chiaro che una rotazione seguita da uno specchio fa altro. Si moltiplica riga per colonna.
 :::
 
-::: errore Scrivere le azioni nell'ordine in cui si raccontano
+::: errore Ordine di scrittura delle composizioni
 «Prima $A$, poi $B$» si scrive $BA$. Chi scrive $AB$ calcola la sequenza opposta. Un rimedio semplice è immaginare il vettore a destra e chiedersi quale matrice lo tocca per prima.
 :::
 
-::: errore Pensare che il determinante si sommi
+::: errore Determinante di una somma
 Si ha $\det(BA)=\det B\,\det A$, e per la somma una regola simile manca. Con $A=B=I$ si ottiene $\det(A+B)=\det(2I)=4$, mentre $\det A+\det B=2$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere una matrice [base]
+::: esercizio Interpretazione geometrica di una matrice [base]
 Che cosa fa $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ alle due frecce e alle aree?
 >>> soluzione
 **Le frecce.** $(1,0)$ diventa $(3,0)$, tre volte più lunga; $(0,1)$ diventa $(0,\tfrac13)$, tre volte più corta.
@@ -177,7 +177,7 @@ Che cosa fa $\begin{pmatrix}3&0\\0&\tfrac13\end{pmatrix}$ alle due frecce e alle
 **Le aree.** Il determinante è $3\cdot\tfrac13=1$: ogni area resta uguale, anche se la figura cambia forma.
 :::
 
-::: esercizio Due ordini a confronto [base]
+::: esercizio Prodotti di due scorrimenti [base]
 Calcola $AB$ e $BA$ con $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $B=\begin{pmatrix}2&0\\0&1\end{pmatrix}$.
 >>> soluzione
 **$AB$.** Le colonne di $B$ sono $(2,0)$ e $(0,1)$: $A$ le manda in $(2,0)$ e $(1,1)$, quindi $AB=\begin{pmatrix}2&1\\0&1\end{pmatrix}$.
@@ -187,7 +187,7 @@ Calcola $AB$ e $BA$ con $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ e $B=\begin{pma
 **Il confronto.** Le due matrici sono diverse. Hanno lo stesso determinante, $2$, com'è inevitabile.
 :::
 
-::: esercizio Quattro quarti di giro [medio]
+::: esercizio Potenze di una rotazione di 90 gradi [medio]
 Con $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calcola $R^2$ e $R^4$. Quanto vale $R^{2026}$?
 >>> soluzione
 **$R^2$.** Due quarti di giro sono mezzo giro: $R^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-I$. Il calcolo riga per colonna lo conferma.
@@ -197,7 +197,7 @@ Con $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ calcola $R^2$ e $R^4$. Quanto vale
 **La potenza grande.** $2026=4\cdot 506+2$, quindi $R^{2026}=(R^4)^{506}R^2=-I$.
 :::
 
-::: esercizio Matrici che si annullano [medio]
+::: esercizio Divisori dello zero [medio]
 Trova due matrici $2\times 2$ diverse da zero il cui prodotto sia la matrice nulla. Perché con i numeri è impossibile?
 >>> soluzione
 **L'idea.** Serve una prima azione che porti tutto dentro una retta e una seconda che schiacci proprio quella retta.
@@ -207,7 +207,7 @@ Trova due matrici $2\times 2$ diverse da zero il cui prodotto sia la matrice nul
 **I numeri.** Un numero diverso da zero ha sempre un inverso, che permette di semplificare. Queste matrici hanno determinante nullo e sono prive di inversa.
 :::
 
-::: esercizio Chi si scambia con tutti [avanzato]
+::: esercizio Centro dell'algebra delle matrici [avanzato]
 Quali matrici $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ soddisfano $CA=AC$ per ogni matrice $A$?
 >>> soluzione
 **Prima prova.** Con $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ si ha $CA=\begin{pmatrix}p&0\\r&0\end{pmatrix}$ e $AC=\begin{pmatrix}p&q\\0&0\end{pmatrix}$. Devono coincidere, quindi $q=r=0$.
@@ -219,21 +219,21 @@ Quali matrici $C=\begin{pmatrix}p&q\\r&s\end{pmatrix}$ soddisfano $CA=AC$ per og
 
 ## Hai capito? {#domande}
 
-::: domanda L'ordine delle azioni
+::: domanda Composizione nell'ordine richiesto
 Si vuole prima raddoppiare le lunghezze orizzontali con $D$ e poi ruotare con $R$. Quale prodotto descrive la sequenza?
 (x) $RD$ | Agisce per prima la matrice a contatto con il vettore: in $RD\vect{x}$ è $D$.
 ( ) $DR$ | Così si ruota per prima cosa, e l'allungamento orizzontale colpisce la figura già girata.
 ( ) È indifferente, perché il determinante è lo stesso. | Il determinante dei due prodotti coincide, le matrici no: la figura finale è diversa.
 :::
 
-::: domanda Determinante zero
+::: domanda Significato di un determinante nullo
 Una matrice $2\times 2$ ha determinante zero. Quale affermazione è vera?
 ( ) È la matrice nulla. | La proiezione $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ ha determinante zero e lascia fermi tutti i punti dell'asse $x$.
 (x) Le sue colonne stanno sulla stessa retta. | Il parallelogramma ha area nulla quando i due lati hanno la stessa direzione, oppure uno di essi è nullo.
 ( ) Lascia ogni area uguale. | Per conservare le aree serve $\lvert\det A\rvert=1$.
 :::
 
-::: domanda Due specchi
+::: domanda Composizione di due riflessioni
 Si applicano due riflessioni una dopo l'altra. Che cosa si può dire del risultato?
 ( ) È ancora una riflessione. | Una riflessione ha determinante $-1$, mentre qui il determinante è $(-1)(-1)=1$.
 ( ) È sempre l'identità. | Lo è quando i due specchi coincidono. Con specchi diversi si ottiene una rotazione.

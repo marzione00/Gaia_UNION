@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una promessa da mantenere
+::: problema Significato operativo di un limite
 «La temperatura del forno tende a $200$ gradi.» Un tecnico chiede: «Fra quanto tempo starà entro un grado, e ci resterà?». E poi: «Entro un decimo? Entro un millesimo?». Che cosa bisogna saper rispondere perché la prima frase sia vera?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dieci volte più precisi
+::: previsione Dipendenza di $N$ dalla tolleranza
 Per $a_n=\tfrac1{\sqrt n}$ la tolleranza $0{,}1$ richiede $N=101$. Quale indice serve per la tolleranza $0{,}01$?
 ( ) Circa $200$
 ( ) Circa $1000$
@@ -89,7 +89,7 @@ Per le forme indeterminate con potenze la mossa da provare per prima è raccogli
 | Bolzano-Weierstrass | soltanto un recinto | una sottosuccessione che converge |
 | criterio di Cauchy | termini vicini fra loro | l'esistenza, senza conoscere il limite |
 
-::: approfondimento Vicini fra loro, vicini a qualcosa
+::: approfondimento Successioni di Cauchy
 Una successione è **di Cauchy** se per ogni $\varepsilon$ esiste un $N$ oltre il quale due termini qualsiasi distano meno di $\varepsilon$. Il limite è assente dalla frase: si guardano soltanto i termini fra loro. Nei numeri reali ogni successione di Cauchy converge, e questa proprietà equivale alla completezza. Fra le sole frazioni fallisce: i valori $1$; $1{,}4$; $1{,}41$; $1{,}414$ si stringono fra loro e puntano a un buco. Il criterio ha un uso molto concreto. Un programma che cerca una soluzione per tentativi si ferma quando due tentativi successivi quasi coincidono, perché la soluzione gli è ignota. La regola chiede di più, che **tutti** i termini seguenti siano vicini, e la serie armonica mostra il pericolo: i suoi passi diventano minuscoli e la somma continua ad allontanarsi.
 :::
 
@@ -105,7 +105,7 @@ Una successione è **di Cauchy** se per ogni $\varepsilon$ esiste un $N$ oltre i
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trovare N con la definizione
+::: esempio Verifica di un limite con la definizione
 Dimostrare che $\tfrac{2n+1}{n+3}\to2$ e trovare $N$ per $\varepsilon=0{,}01$.
 
 **La distanza.** $\left|\tfrac{2n+1}{n+3}-2\right|=\tfrac5{n+3}$.
@@ -115,7 +115,7 @@ Dimostrare che $\tfrac{2n+1}{n+3}\to2$ e trovare $N$ per $\varepsilon=0{,}01$.
 **Il numero.** Con $0{,}01$: $n>497$, quindi $N=498$.
 :::
 
-::: esempio Il numero e
+::: esempio Convergenza della successione di Nepero
 Mostrare che $a_n=\left(1+\tfrac1n\right)^n$ converge.
 
 **Cresce.** Sviluppando il binomio, il termine di posto $k$ è $\tfrac1{k!}\left(1-\tfrac1n\right)\cdots\left(1-\tfrac{k-1}n\right)$: ogni parentesi cresce con $n$, e i termini aumentano di numero.
@@ -125,7 +125,7 @@ Mostrare che $a_n=\left(1+\tfrac1n\right)^n$ converge.
 **La conclusione.** Il limite esiste ed è compreso fra $2$ e $3$: si chiama $e$. È il fattore di crescita di un capitale al $100\%$ annuo con interessi capitalizzati a ogni istante.
 :::
 
-::: esempio Una successione definita da se stessa
+::: esempio Successione definita per ricorrenza
 $a_1=1$ e $a_{n+1}=\sqrt{2+a_n}$. Converge? A che cosa?
 
 **Il tetto.** Se $a_n<2$, allora $a_{n+1}<\sqrt4=2$: si resta sempre sotto $2$.
@@ -163,21 +163,21 @@ Queste tre successioni si avvicinano sempre di più, quindi il primo indice buon
 
 ## Gli errori tipici {#errori}
 
-::: errore Scambiare i due quantificatori
+::: errore Scambio dei quantificatori
 «Esiste $N$ che va bene per ogni $\varepsilon$» descrive una successione che da un certo punto in poi è uguale a $L$. Nella definizione $\varepsilon$ viene prima, e $N$ può dipendere da lui.
 :::
 
-::: errore Trattare infinito come un numero
+::: errore Infinito trattato come numero
 $\infty-\infty$ è indeterminata: $(n+3)-n\to3$, $n^2-n\to+\infty$, $n-n^2\to-\infty$. Prima di concludere si raccoglie o si razionalizza.
 :::
 
-::: errore Calcolare il limite di una successione che manca di limite
+::: errore Limite calcolato senza averne provato l'esistenza
 Con $a_{n+1}=2a_n+1$ e $a_1=1$, l'equazione $L=2L+1$ dà $L=-1$, mentre la successione vola a $+\infty$. Prima si dimostra che il limite esiste.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Limiti di frazioni [base]
+::: esercizio Limiti di funzioni razionali di $n$ [base]
 Calcola i limiti di $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ e $\tfrac{n^3}{100n^2+1}$.
 >>> soluzione
 **Il metodo.** Si divide per la potenza più alta del denominatore.
@@ -185,7 +185,7 @@ Calcola i limiti di $\tfrac{3n^2-n}{2n^2+5}$, $\tfrac{n+7}{n^2}$ e $\tfrac{n^3}{
 **I valori.** $\tfrac{3-1/n}{2+5/n^2}\to\tfrac32$; $\tfrac1n+\tfrac7{n^2}\to0$; $\tfrac n{100+1/n^2}\to+\infty$.
 :::
 
-::: esercizio Un confronto [base]
+::: esercizio Teorema del confronto [base]
 Trova il limite di $\tfrac{\sin n}{n}$ e quello di $\tfrac{n+\cos n}{2n}$.
 >>> soluzione
 **Il primo.** $-\tfrac1n\le\tfrac{\sin n}n\le\tfrac1n$: il limite è $0$.
@@ -201,7 +201,7 @@ Calcola $\lim\left(\sqrt{n^2+3n}-n\right)$.
 **Dividere per $n$.** $\dfrac3{\sqrt{1+3/n}+1}\to\tfrac32$.
 :::
 
-::: esercizio Il metodo antico converge [medio]
+::: esercizio Convergenza del metodo babilonese [medio]
 Sia $x_1=2$ e $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Dimostra che converge a $\sqrt2$.
 >>> soluzione
 **Sta sopra.** $x_{n+1}^2-2=\tfrac14\left(x_n-\tfrac2{x_n}\right)^2\ge0$, quindi $x_n\ge\sqrt2$ per ogni $n$.
@@ -211,7 +211,7 @@ Sia $x_1=2$ e $x_{n+1}=\tfrac12\left(x_n+\tfrac2{x_n}\right)$. Dimostra che conv
 **Il limite.** Decrescente e limitata inferiormente: converge, e $L=\tfrac12\left(L+\tfrac2L\right)$ dà $L^2=2$.
 :::
 
-::: esercizio Media delle medie [avanzato]
+::: esercizio Medie di Cesàro [avanzato]
 Se $a_n\to L$, dimostra che anche $m_n=\tfrac{a_1+\dots+a_n}n\to L$. Il contrario è vero?
 >>> soluzione
 **Dividere in due.** Dato $\varepsilon$, sia $N$ l'indice da cui $|a_k-L|<\tfrac\varepsilon2$. Allora $|m_n-L|\le\tfrac1n\sum_{k<N}|a_k-L|+\tfrac1n\sum_{k=N}^n\tfrac\varepsilon2$.
@@ -223,21 +223,21 @@ Se $a_n\to L$, dimostra che anche $m_n=\tfrac{a_1+\dots+a_n}n\to L$. Il contrari
 
 ## Hai capito? {#domande}
 
-::: domanda Cambiare i primi termini
+::: domanda Irrilevanza dei primi termini
 Si cambiano i primi mille termini di una successione che tende a $5$. Il limite:
 (x) Resta $5$. | La definizione guarda soltanto ciò che accade da un certo indice in poi.
 ( ) Cambia, se i nuovi termini sono molto lontani da $5$. | Per ogni tolleranza basta scegliere $N$ maggiore di mille.
 ( ) Può sparire. | Un numero finito di termini è senza effetto.
 :::
 
-::: domanda Dentro la fascia infinite volte
+::: domanda Infiniti termini e quasi tutti i termini
 Per ogni $\varepsilon$ infiniti termini distano da $L$ meno di $\varepsilon$. Allora:
 ( ) $a_n\to L$. | $(-1)^n$ è infinite volte uguale a $1$, senza avere limite.
 (x) Una sottosuccessione tende a $L$. | Per il limite servirebbe che tutti i termini, da un certo indice, stessero nella fascia.
 ( ) La successione è costante. | Gli altri termini sono liberi.
 :::
 
-::: domanda Un tetto e una direzione
+::: domanda Convergenza delle successioni monotone
 Una successione cresce e resta sotto $10$. Che cosa si può affermare?
 ( ) Tende a $10$. | $10$ è un tetto, e potrebbe essercene uno più basso.
 ( ) Niente, senza la formula. | Crescente e limitata basta per l'esistenza.

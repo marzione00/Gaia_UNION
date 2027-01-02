@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A method that asks for no imagination
+::: problema Systematic solution procedure
 With two equations the combination that eliminates an unknown is found at a glance. With ten equations there are too many possible combinations, and proceeding at random we go round in circles: $x$ is eliminated on one side and reappears on the other. Can we write a list of instructions that works for every system and that a machine can carry out?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The right multiplier
+::: previsione Choice of the multiplier
 In the system of the lab the first column contains $2$, $4$, $-2$. Which multiplier $k$ turns the $4$ into zero with the move $R_2\leftarrow R_2+kR_1$?
 ( ) $k=2$
 (x) $k=-2$
@@ -78,7 +78,7 @@ How much does it cost? For a system of $n$ equations in $n$ unknowns the first r
 | $1000$ | $6.7\cdot 10^{8}$ | less than one second |
 | $100\,000$ | $6.7\cdot 10^{14}$ | about eight days |
 
-::: approfondimento The multipliers are worth keeping
+::: approfondimento LU factorisation
 During elimination the multipliers are calculated and then, usually, forgotten. If instead they are written in a matrix $L$, with $1$ on the diagonal and each in the place of the number it cleared, we get $A=LU$, where $U$ is the echelon matrix. In the example that opens the next section $L=\begin{pmatrix}1&0&0\\2&1&0\\-1&2&1\end{pmatrix}$. If a new constant term arrives later, two substitutions are enough, one with $L$ and one with $U$: about $2n^2$ operations instead of $\tfrac23n^3$.
 :::
 
@@ -98,7 +98,7 @@ The columns are finite in number, and for each there are at most $m$ moves. When
 
 ## Worked examples {#esempi}
 
-::: esempio A system from start to finish
+::: esempio Complete elimination of a system
 Solve $2x+y-z=8$, $4x+3y+z=26$, $-2x+y+2z=2$.
 
 **First column.** The pivot is $2$. The multipliers are $4/2=2$ and $-2/2=-1$, so $R_2\leftarrow R_2-2R_1$ and $R_3\leftarrow R_3+R_1$:
@@ -114,7 +114,7 @@ $$\left(\begin{array}{rrr|r}2&1&-1&8\\0&1&3&10\\0&0&-5&-10\end{array}\right).$$
 **The check.** We use the original system: $6+4-2=8$, $12+12+2=26$, $-6+4+4=2$.
 :::
 
-::: esempio A column without a pivot
+::: esempio Column without a pivot
 Bring $\left(\begin{array}{rrr|r}1&2&1&3\\2&4&5&9\\3&6&4&10\end{array}\right)$ to echelon form and describe the solutions.
 
 **First column.** With the multipliers $2$ and $3$ the rows become $(0,0,3\mid 3)$ and $(0,0,1\mid 1)$.
@@ -126,7 +126,7 @@ Bring $\left(\begin{array}{rrr|r}1&2&1&3\\2&4&5&9\\3&6&4&10\end{array}\right)$ t
 **The solutions.** $z=1$ and $x=3-2y-1=2-2y$. With $y=t$ they are the points $(2,0,1)+t(-2,1,0)$.
 :::
 
-::: esempio When the pivot is too small
+::: esempio Instability due to a small pivot
 Solve $0.0001x+y=1$, $x+y=2$ with a machine that keeps three significant digits at each operation. The true solution is almost $(1,1)$.
 
 **With the pivot $0.0001$.** The multiplier is $10\,000$. The second row becomes $(1-10\,000)y=2-10\,000$, which the machine rounds to $-10\,000\,y=-10\,000$: this gives $y=1$. Climbing back, $0.0001x=1-1=0$ and so $x=0$, completely wrong.
@@ -169,21 +169,21 @@ None
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the constant term
+::: errore Neglected constant term
 The move applies to the whole row. Whoever changes the coefficients and leaves the number to the right of the bar untouched writes a different equation, and the final check fails. It is best to write the augmented matrix and calculate from left to right, one number at a time.
 :::
 
-::: errore Dividing by a zero pivot
+::: errore Zero pivot
 In $\left(\begin{array}{rr|r}0&2&4\\3&1&5\end{array}\right)$ the first number is zero, and the multiplier $3/0$ makes no sense. Some conclude that the system is impossible. It is enough to swap the rows: $y=2$ and $x=1$.
 :::
 
-::: errore Using an already changed row as the tool
+::: errore Already modified row used as reference
 To clear the first column we use the first row, for the second column the second row. If a number of the second column is cleared using the first row again, a non-zero number reappears in the first column, and the work done is lost.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two moves and a climb [base]
+::: esercizio System of two equations [base]
 Solve by elimination $x+2y=5$, $3x+4y=11$.
 >>> soluzione
 **The multiplier.** $3/1=3$, so $R_2\leftarrow R_2-3R_1$.
@@ -193,7 +193,7 @@ Solve by elimination $x+2y=5$, $3x+4y=11$.
 **Backwards.** $y=2$ and $x=5-4=1$. Check: $3+8=11$.
 :::
 
-::: esercizio A necessary swap [base]
+::: esercizio System requiring a row exchange [base]
 Solve $y+z=5$, $x+y=3$, $x+z=4$.
 >>> soluzione
 **The swap.** The first row has zero in the column of $x$. We swap it with the second: $(1,1,0\mid 3)$, $(0,1,1\mid 5)$, $(1,0,1\mid 4)$.
@@ -203,7 +203,7 @@ Solve $y+z=5$, $x+y=3$, $x+z=4$.
 **Backwards.** $z=3$, $y=2$, $x=1$.
 :::
 
-::: esercizio A system with one freedom [medio]
+::: esercizio System with one free variable [medio]
 Solve $x+y+2z=4$, $2x+3y+3z=10$, $x+2y+z=6$.
 >>> soluzione
 **First column.** $R_2\leftarrow R_2-2R_1$ gives $(0,1,-1\mid 2)$, $R_3\leftarrow R_3-R_1$ gives $(0,1,-1\mid 2)$.
@@ -213,7 +213,7 @@ Solve $x+y+2z=4$, $2x+3y+3z=10$, $x+2y+z=6$.
 **The solutions.** $y=2+t$ and $x=4-(2+t)-2t=2-3t$. In vectors: $(2,2,0)+t(-3,1,1)$.
 :::
 
-::: esercizio Predicting the time [medio]
+::: esercizio Cubic scaling of the running time [medio]
 A program takes $3$ seconds to solve a system with $2000$ unknowns. How long will it take, roughly, with $6000$? And of elimination and back substitution, which grows more?
 >>> soluzione
 **The factor.** The unknowns are multiplied by $3$, the operations of elimination by $3^3=27$.
@@ -223,7 +223,7 @@ A program takes $3$ seconds to solve a system with $2000$ unknowns. How long wil
 **The comparison.** Back substitution grows as $n^2$, so by a factor $9$. For large $n$ it weighs less and less: almost all the time goes into elimination.
 :::
 
-::: esercizio Many constant terms, a single effort [avanzato]
+::: esercizio Systems with the same matrix [avanzato]
 With the matrix $\begin{pmatrix}1&2\\3&5\end{pmatrix}$ three systems must be solved, with constant terms $(1,0)$, $(0,1)$ and $(4,11)$. How can it be done with a single elimination? What do the first two solutions side by side represent?
 >>> soluzione
 **The idea.** The moves depend on the coefficients alone, so the three constant terms are written in three columns: $\left(\begin{array}{rr|rrr}1&2&1&0&4\\3&5&0&1&11\end{array}\right)$.
@@ -237,21 +237,21 @@ With the matrix $\begin{pmatrix}1&2\\3&5\end{pmatrix}$ three systems must be sol
 
 ## Did you get it? {#domande}
 
-::: domanda The multiplier
+::: domanda Multiplier of an elimination
 The pivot is $5$ and the number to be cleared is $-3$. Which move works?
 ( ) $R_i\leftarrow R_i-\tfrac35R_r$ | We would get $-3-3=-6$: the sign is wrong.
 (x) $R_i\leftarrow R_i+\tfrac35R_r$ | Indeed $-3+\tfrac35\cdot 5=0$.
 ( ) $R_i\leftarrow R_i+3R_r$ | We would get $-3+15=12$: the division by the pivot is missing.
 :::
 
-::: domanda Why choose the largest pivot
+::: domanda Partial pivoting
 A program chooses the largest number in absolute value in the column. For what reason?
 ( ) Because there are fewer operations. | The number of operations is the same with any non-zero pivot.
 ( ) Because otherwise the solution would change even with exact numbers. | With exact fractions every choice leads to the same solution.
 (x) Because the multipliers stay small and rounding errors grow less. | A huge multiplier also magnifies the errors of the row being added.
 :::
 
-::: domanda The work column by column
+::: domanda Preservation of the zeros already obtained
 During elimination the zeros of the first column stay zeros even while working on the second. Why?
 (x) Because the row used as a tool already has zero in the first column. | Adding a multiple of zero leaves the zero in place.
 ( ) Because the first column is deleted from the system. | The column remains, and its unknown is obtained at the end from the first row.

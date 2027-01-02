@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due cifre che controllano le altre
+::: problema Cifre di controllo dell'IBAN
 Un codice IBAN italiano ha $27$ caratteri. Chi lo ricopia scambiando due cifre vicine, o sbagliandone una, riceve subito un avviso: il codice è inesistente. La banca non ha ancora cercato il conto in nessun archivio. Come fa a saperlo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quale errore sfugge
+::: previsione Errori non rilevati dall'ISBN
 Il codice dei libri, l'ISBN di $13$ cifre, usa pesi alternati $1$ e $3$ e chiede che la somma sia un multiplo di $10$. Quale errore può passare inosservato?
 ( ) Una cifra sbagliata.
 (x) Lo scambio di due cifre vicine come $1$ e $6$.
@@ -82,7 +82,7 @@ Trovare $d$ conoscendo $p$ e $q$ è un attimo, con Euclide. Conoscendo soltanto 
 
 **Calendari.** Un anno comune ha $365\equiv1\pmod7$ giorni: la stessa data avanza di un giorno della settimana, e di due se in mezzo c'è un $29$ febbraio. Nel calendario gregoriano sono bisestili gli anni divisibili per $4$, esclusi quelli divisibili per $100$ e non per $400$.
 
-::: approfondimento Il venerdì tredici è favorito
+::: approfondimento Distribuzione dei venerdì tredici
 In quattrocento anni gregoriani ci sono $97$ anni bisestili, quindi $400\cdot365+97=146\,097$ giorni. Questo numero è divisibile per $7$: dopo quattro secoli il calendario ricomincia identico, giorni della settimana compresi. La conseguenza è curiosa. I mesi di quattro secoli sono $4800$, e $4800$ diviso $7$ dà resto. I giorni $13$ sono quindi impossibili da distribuire in parti uguali fra i sette giorni della settimana, e contandoli si trova che il più frequente è il venerdì: $688$ volte, contro le $684$ del giovedì e del sabato. Per la stessa ragione il $1^\circ$ gennaio di un anno che chiude un secolo cade sempre negli stessi quattro giorni della settimana, e mai negli altri tre. Un calendario sembra un oggetto irregolare, ed è una costruzione aritmetica precisa.
 :::
 
@@ -94,7 +94,7 @@ In quattrocento anni gregoriani ci sono $97$ anni bisestili, quindi $400\cdot365
 
 ## Esempi svolti {#esempi}
 
-::: esempio La tredicesima cifra
+::: esempio Cifra di controllo di un ISBN
 Le prime dodici cifre di un ISBN sono $978162345678$. Trovare l'ultima.
 
 **La somma pesata.** $9+3\cdot7+8+3\cdot1+6+3\cdot2+3+3\cdot4+5+3\cdot6+7+3\cdot8=122$.
@@ -104,7 +104,7 @@ Le prime dodici cifre di un ISBN sono $978162345678$. Trovare l'ultima.
 **Il codice.** $9781623456788$.
 :::
 
-::: esempio Cifrare a mano
+::: esempio Cifratura RSA con numeri piccoli
 $p=5$, $q=11$, $e=3$, messaggio $m=7$.
 
 **Le chiavi.** $n=55$, $\varphi=40$. Da $3d\equiv1\pmod{40}$: $d=27$, perché $81=2\cdot40+1$.
@@ -116,7 +116,7 @@ $p=5$, $q=11$, $e=3$, messaggio $m=7$.
 **Attenzione.** Con numeri così piccoli chiunque scompone $55$. L'esempio mostra il meccanismo, e la sicurezza richiede primi di centinaia di cifre, oltre a regole precise per preparare il messaggio.
 :::
 
-::: esempio Un giorno lontano
+::: esempio Calcolo di una data futura
 Il $25$ dicembre $2026$ è venerdì. Che giorno sarà il $25$ dicembre $2030$? E in quale anno sarà di nuovo venerdì?
 
 **Gli scatti.** Da un Natale al successivo si avanza di $1$, o di $2$ se il febbraio compreso ha $29$ giorni, come nel $2028$.
@@ -162,21 +162,21 @@ La funzione `iban` sposta in fondo i primi quattro caratteri e traduce le letter
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che un codice valido esista
+::: errore Validità formale di un codice
 Il controllo dice che il numero è scritto in modo coerente. L'IBAN del programma lo supera, ed è inventato.
 :::
 
-::: errore Usare RSA come nell'esempio
+::: errore RSA privo di riempimento casuale
 Cifrare lo stesso messaggio due volte darebbe lo stesso risultato, e chi intercetta potrebbe provare i messaggi probabili uno per uno. Nella pratica si aggiungono bit casuali secondo schemi studiati, e si usano librerie controllate da molti.
 :::
 
-::: errore Contare gli anni bisestili ogni quattro
+::: errore Regola incompleta degli anni bisestili
 Il $1900$ era un anno comune, il $2000$ bisestile. Un programma che divide soltanto per $4$ funziona dal $1901$ al $2099$, abbastanza a lungo da nascondere l'errore.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Verificare un codice [base]
+::: esercizio Verifica di due codici [base]
 Il codice $9788806219451$ rispetta la regola dei libri? E lo stesso codice con le ultime due cifre scambiate?
 >>> soluzione
 **La somma pesata.** Posti dispari: $9+8+8+6+1+4+1=37$. Posti pari: $7+8+0+2+9+5=31$, per $3$ fa $93$.
@@ -186,7 +186,7 @@ Il codice $9788806219451$ rispetta la regola dei libri? E lo stesso codice con l
 **Con lo scambio.** La somma cambia di $2(5-1)=8$: l'errore si vede.
 :::
 
-::: esercizio Chiavi piccole [base]
+::: esercizio Chiavi RSA e decifratura [base]
 Con $p=3$, $q=11$, $e=7$ trova $n$, $\varphi$, $d$, poi cifra e decifra $m=5$.
 >>> soluzione
 **Le chiavi.** $n=33$, $\varphi=20$, $d=3$ perché $7\cdot3=21\equiv1$.
@@ -196,7 +196,7 @@ Con $p=3$, $q=11$, $e=7$ trova $n$, $\varphi$, $d$, poi cifra e decifra $m=5$.
 **Si decifra.** $14^3=2744=83\cdot33+5$.
 :::
 
-::: esercizio Il peso giusto [medio]
+::: esercizio Scelta dei pesi di un codice [medio]
 Un codice usa cifre $x_1,\dots,x_6$ con pesi $1,2,3,4,5,6$ e modulo $11$. Vede tutti gli errori singoli? Tutti gli scambi, anche fra posti lontani? Con modulo $10$ che cosa cambierebbe?
 >>> soluzione
 **Errori singoli.** Peso e differenza stanno fra $1$ e $9$ in valore assoluto, e $11$ è primo: il prodotto è diverso da zero.
@@ -206,7 +206,7 @@ Un codice usa cifre $x_1,\dots,x_6$ con pesi $1,2,3,4,5,6$ e modulo $11$. Vede t
 **Con $10$.** Il peso $5$ confonde due cifre che differiscono di un numero pari, i pesi pari quelle che differiscono di $5$.
 :::
 
-::: esercizio In che giorno [medio]
+::: esercizio Giorno della settimana di una data storica [medio]
 Il $1^\circ$ gennaio $2000$ era sabato. In che giorno cadeva il $1^\circ$ gennaio $2100$? Mostra che nel calendario gregoriano il $1^\circ$ gennaio di un anno $400k$ è sempre sabato.
 >>> soluzione
 **I cento anni.** Dal $2000$ al $2099$ gli anni bisestili sono $25$, compreso il $2000$. I giorni sono $36\,500+25=36\,525$.
@@ -216,7 +216,7 @@ Il $1^\circ$ gennaio $2000$ era sabato. In che giorno cadeva il $1^\circ$ gennai
 **I quattro secoli.** $146\,097=7\cdot20\,871$: si torna allo stesso giorno.
 :::
 
-::: esercizio Quando i segreti si toccano [avanzato]
+::: esercizio Fattorizzazione da $\varphi(n)$ [avanzato]
 Dimostra che chi conosce $n=pq$ e $\varphi(n)$ ricava subito $p$ e $q$. Applicalo a $n=391$, $\varphi=352$. Che cosa ne segue sulla segretezza di $\varphi$?
 >>> soluzione
 **La somma.** $\varphi=(p-1)(q-1)=n-(p+q)+1$, quindi $p+q=n+1-\varphi$.
@@ -230,21 +230,21 @@ Dimostra che chi conosce $n=pq$ e $\varphi(n)$ ricava subito $p$ e $q$. Applical
 
 ## Hai capito? {#domande}
 
-::: domanda Perché un modulo primo
+::: domanda Vantaggi di un modulo primo
 Un modulo primo come $97$ è comodo per i codici di controllo perché:
 ( ) I numeri primi sono segreti. | Il modulo è pubblico e uguale per tutti.
 (x) Un prodotto di numeri diversi da zero resta diverso da zero. | Così peso ed errore, moltiplicati, sono sempre visibili.
 ( ) I conti sono più veloci. | La velocità è la stessa con $96$ o con $100$.
 :::
 
-::: domanda Chi può fare che cosa
+::: domanda Uso della chiave pubblica e della chiave privata
 In RSA, Bruno pubblica $(n,e)$ e tiene segreto $d$. Ada vuole mandargli un messaggio. Quale chiave usa?
 (x) Quella pubblica di Bruno. | Così soltanto lui può aprirlo, con $d$.
 ( ) La propria chiave segreta. | Chiunque potrebbe aprirlo con la chiave pubblica di Ada: è il principio della firma.
 ( ) La chiave segreta di Bruno. | Soltanto Bruno la conosce.
 :::
 
-::: domanda Lo stesso giorno
+::: domanda Ciclo di ventotto anni
 Una persona è nata di mercoledì. Al compimento dei $28$ anni, senza anni secolari in mezzo, il compleanno cade:
 ( ) Di giovedì. | Sarebbe così dopo un anno comune.
 (x) Di mercoledì. | $28$ anni con $7$ bisestili danno $28+7=35\equiv0$.

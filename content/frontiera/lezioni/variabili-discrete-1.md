@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il biglietto della sagra
+::: problema Vincita attesa di una lotteria
 Alla sagra del paese si vendono cento biglietti a due euro. Uno vince cinquanta euro, cinque vincono dieci euro, gli altri niente. Qual è il prezzo giusto di un biglietto? E chi organizza quanto può aspettarsi di guadagnare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il prezzo di un dado
+::: previsione Prezzo equo di un gioco
 Un banco paga in euro il punteggio di un dado. Quale prezzo rende il gioco equo, cioè in pari dopo moltissime partite?
 ( ) $3$ euro, il valore centrale.
 (x) $3{,}50$ euro.
@@ -78,7 +78,7 @@ Un biglietto costa due euro e ne restituisce in media uno. Il guadagno netto è 
 
 Per il biglietto i tre riassunti sono $1$, $0$ e $0$. Chi compra guarda di solito il premio più grande, che è un quarto numero.
 
-::: approfondimento Perché il banco vince
+::: approfondimento Vantaggio del banco nella roulette
 Nella roulette europea i numeri sono $37$, da $0$ a $36$, e i rossi $18$. Puntando un euro sul rosso si vince un euro con probabilità $\tfrac{18}{37}$ e lo si perde con probabilità $\tfrac{19}{37}$: il valore atteso è $-\tfrac1{37}$, circa $-2{,}7$ centesimi. Una sera qualunque può finire bene per chi gioca. Il casinò, invece, raccoglie centinaia di migliaia di puntate, e la sua media si stringe attorno al valore atteso: per lui il gioco d'azzardo è un'attività quasi prevedibile. Lo stesso accade alle assicurazioni. La differenza fra le due parti sta nel numero delle prove, e una lezione successiva spiega quanto in fretta la media si stabilizza.
 :::
 
@@ -90,7 +90,7 @@ Nella roulette europea i numeri sono $37$, da $0$ a $36$, e i rossi $18$. Puntan
 
 ## Esempi svolti {#esempi}
 
-::: esempio Assicurare una casa
+::: esempio Premio equo di un'assicurazione
 In un anno una casa da $200\,000$ euro brucia con probabilità una su $2000$. L'assicurazione chiede $180$ euro. È un affare?
 
 **La perdita attesa.** $200\,000\cdot\tfrac1{2000}=100$ euro l'anno.
@@ -100,7 +100,7 @@ In un anno una casa da $200\,000$ euro brucia con probabilità una su $2000$. L'
 **Che cosa manca.** Una famiglia ha una casa sola e una perdita così grande la rovinerebbe: per lei la media di mille anni è irrilevante. La compagnia ha centomila case, e per lei la media è quasi una certezza. Tutte e due le parti possono guadagnarci.
 :::
 
-::: esempio Il massimo di due dadi
+::: esempio Distribuzione del massimo di due dadi
 Si lanciano due dadi e si tiene il punteggio più alto, $M$. Quanto vale in media?
 
 **I pesi.** $M\le k$ quando entrambi i dadi sono al massimo $k$: $\tfrac{k^2}{36}$. Quindi $P(M=k)=\tfrac{k^2-(k-1)^2}{36}=\tfrac{2k-1}{36}$: $\tfrac1{36},\tfrac3{36},\tfrac5{36},\tfrac7{36},\tfrac9{36},\tfrac{11}{36}$.
@@ -110,7 +110,7 @@ Si lanciano due dadi e si tiene il punteggio più alto, $M$. Quanto vale in medi
 **La lettura.** Poter scegliere fra due dadi vale quasi un punto in più rispetto a uno solo.
 :::
 
-::: esempio Due giochi con la stessa media
+::: esempio Giochi con la stessa media e rischio diverso
 Il gioco A paga sempre $1$ euro. Il gioco B paga $1000$ euro con probabilità $\tfrac1{1000}$, altrimenti niente. Che cosa li distingue?
 
 **La media.** $1$ in entrambi.
@@ -122,21 +122,21 @@ Il gioco A paga sempre $1$ euro. Il gioco B paga $1000$ euro con probabilità $\
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere il valore atteso per il risultato più probabile
+::: errore Valore atteso confuso con valore più probabile
 La vincita attesa della sagra è un euro, e nessun biglietto paga un euro. «Atteso» significa medio, in una lunga serie.
 :::
 
-::: errore Fare la media dei valori senza i pesi
+::: errore Media priva dei pesi
 $\tfrac{0+10+50}{3}=20$ tratta i tre premi come ugualmente probabili. Ogni valore va moltiplicato per la sua probabilità.
 :::
 
-::: errore Mettere la media dentro una formula
+::: errore Funzione applicata alla media
 Il quadrato medio di un dado è $\tfrac{1+4+9+16+25+36}{6}=\tfrac{91}{6}\approx 15{,}2$, mentre $3{,}5^2=12{,}25$. In generale $E(X^2)$ supera $E(X)^2$, e la differenza è proprio la varianza.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il peso mancante [base]
+::: esercizio Normalizzazione di una distribuzione [base]
 $X$ vale $1$, $2$, $3$ con probabilità $0{,}2$, $0{,}5$ e $k$. Trova $k$, il valore atteso e il valore più probabile.
 >>> soluzione
 **Il peso.** $k=1-0{,}7=0{,}3$.
@@ -144,7 +144,7 @@ $X$ vale $1$, $2$, $3$ con probabilità $0{,}2$, $0{,}5$ e $k$. Trova $k$, il va
 **La media.** $0{,}2+1{,}0+0{,}9=2{,}1$. Il valore più probabile è $2$.
 :::
 
-::: esercizio Due monete [base]
+::: esercizio Numero di teste in due lanci [base]
 Si lanciano due monete eque e si contano le teste. Scrivi la funzione di probabilità e calcola il valore atteso.
 >>> soluzione
 **I pesi.** $P(0)=\tfrac14$, $P(1)=\tfrac12$, $P(2)=\tfrac14$: «una testa» raccoglie due esiti.
@@ -152,7 +152,7 @@ Si lanciano due monete eque e si contano le teste. Scrivi la funzione di probabi
 **La media.** $0+\tfrac12+\tfrac24=1$.
 :::
 
-::: esercizio Triplo o niente [medio]
+::: esercizio Rendimento atteso di una puntata [medio]
 Un gioco restituisce tre volte la puntata con probabilità $0{,}3$, altrimenti la trattiene. Quanto si perde in media puntando $10$ euro? Quale probabilità renderebbe il gioco equo?
 >>> soluzione
 **Il ritorno medio.** $30\cdot 0{,}3=9$ euro: si perde un euro ogni dieci puntati.
@@ -160,7 +160,7 @@ Un gioco restituisce tre volte la puntata con probabilità $0{,}3$, altrimenti l
 **L'equità.** $30p=10$, cioè $p=\tfrac13$.
 :::
 
-::: esercizio Quanti giornali ordinare [medio]
+::: esercizio Problema del giornalaio [medio]
 Un'edicola vende $1$, $2$ o $3$ copie di una rivista con probabilità $0{,}3$, $0{,}5$, $0{,}2$. Ogni copia costa $2$ euro, si vende a $5$, e l'invenduto si butta. Quante copie conviene ordinare?
 >>> soluzione
 **Una copia.** Si vende sempre: $5-2=3$ euro.
@@ -172,7 +172,7 @@ Un'edicola vende $1$, $2$ o $3$ copie di una rivista con probabilità $0{,}3$, $
 **La regola.** Due copie. La terza si venderebbe con probabilità $0{,}2$: rende in media un euro e ne costa due.
 :::
 
-::: esercizio Il gioco di San Pietroburgo [avanzato]
+::: esercizio Paradosso di San Pietroburgo [avanzato]
 Si lancia una moneta finché esce testa. Se accade al lancio $k$ si vincono $2^k$ euro. Quanto vale in media la vincita? E se il banco possiede solo $2^{20}$ euro, poco più di un milione, e paga al massimo quelli?
 >>> soluzione
 **Senza limiti.** $\sum_{k\ge 1}2^k\cdot\tfrac1{2^k}=1+1+1+\dots$: la somma cresce senza fine, e il valore atteso manca.
@@ -184,21 +184,21 @@ Si lancia una moneta finché esce testa. Se accade al lancio $k$ si vincono $2^k
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa promette la media
+::: domanda Significato del valore atteso
 Un gioco ha valore atteso di $2$ euro a partita. Che cosa si può affermare?
 ( ) In ogni partita si vincono circa $2$ euro. | Il valore atteso può essere lontano da ogni vincita possibile.
 ( ) Dopo dieci partite si avranno $20$ euro. | $20$ è la media del totale; il totale effettivo varia attorno a essa.
 (x) In moltissime partite il guadagno medio si avvicina a $2$ euro. | È il significato del valore atteso, precisato dalla legge dei grandi numeri.
 :::
 
-::: domanda Spostare un peso
+::: domanda Variazione del valore atteso
 $X$ ha valore atteso $10$. Il valore $20$, di probabilità $0{,}1$, viene sostituito da $50$. Quanto vale il nuovo valore atteso?
 (x) $13$. | Il peso $0{,}1$ si sposta di $30$, e il fulcro di $0{,}1\cdot 30=3$.
 ( ) $40$. | Il fulcro si sposta di $30$ soltanto se si muovono tutti i pesi.
 ( ) $10$: conta il valore più probabile. | Ogni valore contribuisce con il proprio peso, anche se è raro.
 :::
 
-::: domanda Il gioco con premio raro
+::: domanda Valore atteso con un premio raro
 Un gioco costa $1$ euro e ne paga $500$ con probabilità $\tfrac1{400}$. A chi conviene?
 ( ) Al banco, perché quasi tutti perdono. | Quasi tutti perdono un euro, e chi vince porta via più della somma perduta dagli altri.
 ( ) A nessuno: è equo. | Sarebbe equo con un premio di $400$ euro.

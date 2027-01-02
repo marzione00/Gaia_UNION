@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The door that must close by itself
+::: problema Spring and damper of a door
 A door has a spring that pulls it back and a damper that slows it. With little braking it slams and bounces, with too much it takes a minute to close. There is a setting that closes it in the shortest time without bouncing. The equation is $x''+2\gamma x'+\omega^2x=0$: how do we get from here to the position of the door at every instant?
 :::
 
@@ -29,7 +29,7 @@ The recipe book is like a plumber's bag: few tools, each for one kind of joint.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Braking harder
+::: previsione Increase of damping
 An oscillator with $\omega=1$ starts from $1$. We increase the damping $\gamma$ from $0.5$ to $1$ and then to $2$. When does it return fastest near zero?
 ( ) with $\gamma=0.5$, because it is freer
 (x) with $\gamma=1$
@@ -87,7 +87,7 @@ In front of a new equation it pays to ask the questions in this order.
 
 **When no recipe fits** we calculate by steps. Euler uses the slope at the start of the stretch. The method of **Runge and Kutta** reads four of them, one at the start, two at the middle, one at the end, and averages them with weights $1,2,2,1$. The error goes from order $h$ to order $h^4$: halving the step divides it by sixteen. To know how far to trust the result we redo the calculation with half the step: the digits that stay equal in the two versions are, in all probability, right. Serious programs shorten the step by themselves where the solution changes fast.
 
-::: approfondimento The computers of Langley
+::: approfondimento Katherine Johnson's orbital computations
 In 1962 John Glenn had to complete three orbits around the Earth and splash down at a precise point. The re-entry trajectory passes from an elliptical orbit to a parabolic one, and in between no formula works. At NASA the problem was tackled with step methods like Euler's, two centuries old, because numbers and an estimate of the error were needed, rather than elegant formulas. The calculations were done by the new electronic computers and by people like Katherine Johnson, a mathematician at the Langley centre, whom Glenn asked to recheck by hand the results of the machine before leaving. Carl Runge and Martin Kutta had improved the method around 1900, when “computer” was still the name of a job.
 :::
 
@@ -99,7 +99,7 @@ In 1962 John Glenn had to complete three orbits around the Earth and splash down
 
 ## Worked examples {#esempi}
 
-::: esempio The logistic, in formula
+::: esempio Solution of the logistic equation
 Solve $y'=y(1-y)$ with $y(0)=y_0$ between $0$ and $1$.
 
 **Separating.** $\int\tfrac{dy}{y(1-y)}=\int dx$. The constant solutions $y=0$ and $y=1$ are noted separately.
@@ -109,7 +109,7 @@ Solve $y'=y(1-y)$ with $y(0)=y_0$ between $0$ and $1$.
 **Solving for y.** $y=\tfrac{Ae^x}{1+Ae^x}$. For large $x$ it tends to $1$; at the start it grows like $y_0e^x$. A growth that looks exponential may be the first part of a curve that stops.
 :::
 
-::: esempio A linear one with the factor
+::: esempio Integrating factor
 $y'+2xy=x$, $y(0)=3$.
 
 **The factor.** $P=x^2$: multiplying by $e^{x^2}$ we have $\big(e^{x^2}y\big)'=x\,e^{x^2}$.
@@ -119,7 +119,7 @@ $y'+2xy=x$, $y(0)=3$.
 **The condition.** $C=\tfrac52$. The structure is the expected one: a particular solution, $\tfrac12$, plus the homogeneous one.
 :::
 
-::: esempio The bouncing door
+::: esempio Damped oscillations
 $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
 
 **The roots.** $r^2+2r+5=0$ gives $r=-1\pm2i$: $x=e^{-t}(c_1\cos2t+c_2\sin2t)$.
@@ -129,7 +129,7 @@ $x''+2x'+5x=0$, $x(0)=1$, $x'(0)=0$.
 **The setting.** Here $\gamma=1$ and $\omega=\sqrt5$: to eliminate the bounces the brake must be brought to $\gamma=2.24$, that is $x''+4.47x'+5x=0$.
 :::
 
-::: esempio A sinusoidal push
+::: esempio Response to a sinusoidal forcing
 Find a particular solution of $x''+2x'+5x=10\cos t$, the door of before moved by a regular wind.
 
 **The form.** Try $x_p=A\cos t+B\sin t$: both are needed, because the first derivative swaps sine and cosine.
@@ -177,21 +177,21 @@ With only two steps Runge and Kutta already beats Euler with sixteen, though rea
 
 ## Common mistakes {#errori}
 
-::: errore Dividing by zero when separating
+::: errore Constant solution lost in the separation
 In $y'=y^2$ dividing by $y^2$ makes the solution $y=0$ disappear. Before separating we look for the zeros of $h$ and write them down.
 :::
 
-::: errore Adding the constant at the end
+::: errore Constant added at the end of the computation
 $C$ is born together with the integral. In $y'=y$: $\ln|y|=x+C$ gives $y=Ae^x$. Writing $\ln|y|=x$ and then $y=e^x+C$ produces functions that are solutions only for $C=0$.
 :::
 
-::: errore Imposing the conditions on the homogeneous part alone
+::: errore Initial conditions on the homogeneous part alone
 The constants $c_1$ and $c_2$ are found on the complete solution, when the particular one has already been added.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two separable ones [base]
+::: esercizio Separable equations [base]
 Solve $y'=2xy$ with $y(0)=3$ and $y'=\tfrac xy$ with $y(0)=2$.
 >>> soluzione
 **The first.** $\ln|y|=x^2+C$: $y=3e^{x^2}$.
@@ -199,7 +199,7 @@ Solve $y'=2xy$ with $y(0)=3$ and $y'=\tfrac xy$ with $y(0)=2$.
 **The second.** $\tfrac{y^2}2=\tfrac{x^2}2+C$ with $C=2$: $y=\sqrt{x^2+4}$. Check: $y'=\tfrac x{\sqrt{x^2+4}}$.
 :::
 
-::: esercizio Three characteristic equations [base]
+::: esercizio Characteristic equations [base]
 Write the general solution of $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
 >>> soluzione
 **Roots $2$ and $3$.** $c_1e^{2x}+c_2e^{3x}$.
@@ -209,7 +209,7 @@ Write the general solution of $y''-5y'+6y=0$, $y''+6y'+9y=0$, $y''+4y=0$.
 **Roots $\pm2i$.** $c_1\cos2x+c_2\sin2x$: undamped oscillation.
 :::
 
-::: esercizio With a forcing term [medio]
+::: esercizio Equation with a linear forcing term [medio]
 Solve $y''+y'-2y=4x$ with $y(0)=0$, $y'(0)=0$.
 >>> soluzione
 **The homogeneous one.** Roots $1$ and $-2$: $c_1e^x+c_2e^{-2x}$.
@@ -219,7 +219,7 @@ Solve $y''+y'-2y=4x$ with $y(0)=0$, $y'(0)=0$.
 **The conditions.** $c_1+c_2=1$, $c_1-2c_2=2$: $c_1=\tfrac43$, $c_2=-\tfrac13$. Hence $y=\tfrac43e^x-\tfrac13e^{-2x}-2x-1$.
 :::
 
-::: esercizio The current in a circuit [medio]
+::: esercizio Transient of an RL circuit [medio]
 In a circuit with $R=10\ \Omega$ and $L=2$ H a voltage of $20$ V is switched on: $2i'+10i=20$, $i(0)=0$. Find $i(t)$ and the instant when it reaches $95\%$ of the final value.
 >>> soluzione
 **The form.** $i'+5i=10$: equilibrium $2$ A, homogeneous part $Ce^{-5t}$.
@@ -229,7 +229,7 @@ In a circuit with $R=10\ \Omega$ and $L=2$ H a voltage of $20$ V is switched on:
 **The time.** $e^{-5t}=0.05$ gives $t=\tfrac{\ln20}5=0.60$ s, three time constants.
 :::
 
-::: esercizio A substitution that linearises [avanzato]
+::: esercizio Bernoulli equation [avanzato]
 Solve $y'=y-y^2e^x$ with $y(0)=1$ by setting $u=\tfrac1y$.
 >>> soluzione
 **The new equation.** $u'=-\tfrac{y'}{y^2}=-\tfrac1y+e^x=-u+e^x$: it is linear.
@@ -241,21 +241,21 @@ Solve $y'=y-y^2e^x$ with $y(0)=1$ by setting $u=\tfrac1y$.
 
 ## Did you get it? {#domande}
 
-::: domanda Recognising the family
+::: domanda Classification of an equation
 $y'=e^{x+y}$ is:
 (x) Separable. | $e^{x+y}=e^xe^y$: we move $e^{-y}$ to the left.
 ( ) First order linear. | The unknown is inside an exponential.
 ( ) Solvable only by steps. | The product appears on splitting the exponent.
 :::
 
-::: domanda Reading the roots
+::: domanda Interpretation of complex roots
 A characteristic equation has roots $-0.1\pm3i$. The solution:
 ( ) Oscillates with growing amplitude. | The real part is negative.
 (x) Oscillates fast and dies out slowly. | The imaginary part gives the frequency, $3$; the real one the damping, $e^{-0.1t}$.
 ( ) Decays without oscillating. | That would happen with real roots.
 :::
 
-::: domanda Choosing the particular solution
+::: domanda Particular solution at resonance
 For $y''+4y=\sin2x$ which form should we try?
 ( ) $A\cos2x+B\sin2x$ | It already solves the homogeneous equation: substituting gives zero.
 ( ) $A\sin2x$ | It has the same defect.

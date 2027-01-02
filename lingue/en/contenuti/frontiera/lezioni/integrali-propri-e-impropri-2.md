@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Odometer and speedometer
+::: problema Relation between distance and speed
 On the dashboard there are two instruments. One shows the road travelled, the other the speed. Can someone who sees only the speedometer reconstruct the kilometres? And can someone who sees only the odometer reconstruct the speed? The two questions seem of a different nature: one asks for an infinite sum, the other for the limit of a ratio.
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The maximum of the area
+::: previsione Maximum of the integral function
 $A(x)$ is the signed area of a curve $f$ from $0$ to $x$. The curve starts positive, crosses the axis at $x=2$ and then stays negative. Where is $A(x)$ largest?
 ( ) where $f$ is largest
 (x) at $x=2$, where $f$ vanishes
@@ -82,7 +82,7 @@ The theorem can be read in two directions.
 
 The second row is the law of every balance: the change of a population, of an electric charge, of an account is the integral of its rate of growth. When the upper end is a function $g(x)$, the chain rule gives $\tfrac d{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))\,g'(x)$.
 
-::: approfondimento A quarrel that lasted a generation
+::: approfondimento Barrow, Newton and Leibniz
 Isaac Barrow, Newton's teacher at Cambridge, published in 1670 a geometric theorem linking tangents and areas: for us it is the fundamental theorem, for him it was one curiosity among many. Newton made a method of it around 1666 and showed it to few. Leibniz reached the same ideas on his own in 1675, with the symbols $\int$ and $dx$ that we still use, and was the first to publish, in 1684. A bitter dispute followed: in 1712 the Royal Society, presided over by Newton, decided in Newton's favour with a report written largely by Newton himself. English mathematicians remained faithful for a century to the notation of their champion, which was less handy, and cut themselves off from developments on the continent. Today it is recognised that the two discoveries were independent.
 :::
 
@@ -96,7 +96,7 @@ Isaac Barrow, Newton's teacher at Cambridge, published in 1670 a geometric theor
 
 ## Worked examples {#esempi}
 
-::: esempio Three areas in three lines
+::: esempio Elementary definite integrals
 Calculate $\int_0^1x^2dx$, $\int_0^\pi\sin x\,dx$, $\int_1^e\tfrac{dx}x$.
 
 **The parabola.** $\left[\tfrac{x^3}3\right]_0^1=\tfrac13$, the number of Archimedes.
@@ -106,7 +106,7 @@ Calculate $\int_0^1x^2dx$, $\int_0^\pi\sin x\,dx$, $\int_1^e\tfrac{dx}x$.
 **The hyperbola.** $\big[\ln x\big]_1^e=1$. The number $e$ can be defined in this way: the point at which the area under $\tfrac1x$, starting from $1$, reaches one.
 :::
 
-::: esempio The work of a spring and of a gas
+::: esempio Work of a spring and of a gas
 A spring with constant $200$ N/m is stretched by $5$ cm. One mole of gas at $300$ K doubles in volume at constant temperature. What are the two works?
 
 **The spring.** The force is $kx$ and grows along the way: $W=\int_0^{0.05}200\,x\,dx=\left[100x^2\right]_0^{0.05}=0.25$ J.
@@ -116,7 +116,7 @@ A spring with constant $200$ N/m is stretched by $5$ cm. One mole of gas at $300
 **The comparison.** In both cases “force times displacement” is the height times the base of a strip, and the antiderivative does the sum.
 :::
 
-::: esempio The braking distance
+::: esempio Braking distance
 A car at $25$ m/s brakes, losing $5$ m/s every second. In what distance does it stop?
 
 **The speed.** $v(t)=25-5t$, zero after $5$ s.
@@ -151,21 +151,21 @@ The second and third columns coincide, and so do the fourth and fifth: accumulat
 
 ## Common mistakes {#errori}
 
-::: errore Jumping over a point where the function blows up
+::: errore Formula applied across a singularity
 $\int_{-1}^1\tfrac{dx}{x^2}$ with the formula would give $\left[-\tfrac1x\right]_{-1}^1=-2$, a negative number for a positive function. At $0$ the function is unbounded and the theorem is silent. Before applying it we check continuity over the whole interval, end points included; the last lesson of the station treats the cases in which it is missing.
 :::
 
-::: errore Using the same letter for end and variable
+::: errore Variable of integration and limit
 In $\int_0^xf(x)\,dx$ the same $x$ is both fixed and moving. We write $\int_0^xf(t)\,dt$.
 :::
 
-::: errore Forgetting the constant when it matters
+::: errore Omission of the constant of integration
 From $v(t)=9.8\,t$ it follows that $s(t)=4.9\,t^2+C$. If the fall starts from a height of $20$ m, $C$ and the direction of the axis decide the answer.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Antiderivatives at sight [base]
+::: esercizio Integrals of powers [base]
 Calculate $\int_1^4\sqrt x\,dx$ and $\int_0^2(3x^2-4x+1)\,dx$.
 >>> soluzione
 **The root.** $\left[\tfrac23x^{3/2}\right]_1^4=\tfrac23(8-1)=\tfrac{14}3$.
@@ -173,7 +173,7 @@ Calculate $\int_1^4\sqrt x\,dx$ and $\int_0^2(3x^2-4x+1)\,dx$.
 **The polynomial.** $\big[x^3-2x^2+x\big]_0^2=8-8+2=2$.
 :::
 
-::: esercizio The mean value of the current [base]
+::: esercizio Mean value of an alternating current [base]
 A current is $i(t)=I\sin t$. Find its mean over half a period, from $0$ to $\pi$, and over a whole period.
 >>> soluzione
 **Half a period.** $\tfrac1\pi\int_0^\pi I\sin t\,dt=\tfrac{2I}\pi\approx0.637\,I$.
@@ -181,7 +181,7 @@ A current is $i(t)=I\sin t$. Find its mean over half a period, from $0$ to $\pi$
 **The whole period.** The integral is zero, and zero is the mean: the charge that goes forward comes back.
 :::
 
-::: esercizio Differentiating an area [medio]
+::: esercizio Derivative with a variable limit [medio]
 Differentiate $G(x)=\int_0^{x^2}\sin t\,dt$ in two ways: with the chain rule and by first calculating the integral.
 >>> soluzione
 **The chain.** $G'(x)=\sin(x^2)\cdot2x$.
@@ -189,7 +189,7 @@ Differentiate $G(x)=\int_0^{x^2}\sin t\,dt$ in two ways: with the chain rule and
 **The direct calculation.** $G(x)=1-\cos(x^2)$, with derivative $2x\sin(x^2)$. At $x=1$ both give $1.683$.
 :::
 
-::: esercizio The area between two curves [medio]
+::: esercizio Area between two curves [medio]
 Find the area of the bounded region between $y=x^3$ and $y=x$.
 >>> soluzione
 **The meeting points.** $x^3=x$ for $x=-1,0,1$. Between $0$ and $1$ the line is above, between $-1$ and $0$ the cubic is.
@@ -199,7 +199,7 @@ Find the area of the bounded region between $y=x^3$ and $y=x$.
 **The total.** By symmetry the other half is equal: $\tfrac12$. Integrating $x-x^3$ from $-1$ to $1$ without dividing would give zero.
 :::
 
-::: esercizio The logarithm built with an area [avanzato]
+::: esercizio Integral definition of the logarithm [avanzato]
 Define $L(x)=\int_1^x\tfrac{dt}t$ for $x>0$. Using only the fundamental theorem show that $L(ab)=L(a)+L(b)$.
 >>> soluzione
 **A derivative.** With $a$ fixed, $\tfrac d{dx}L(ax)=\tfrac1{ax}\cdot a=\tfrac1x=L'(x)$.
@@ -211,21 +211,21 @@ Define $L(x)=\int_1^x\tfrac{dt}t$ for $x>0$. Using only the fundamental theorem 
 
 ## Did you get it? {#domande}
 
-::: domanda The slope of the area
+::: domanda Derivative of the integral function
 $A(x)=\int_2^x\sqrt{1+t^3}\,dt$. What is $A'(2)$?
 ( ) $0$ | Zero is $A(2)$, because the interval is empty. The slope is something else.
 (x) $3$ | $A'(x)=\sqrt{1+x^3}$, and at $2$ it gives $\sqrt9$. A formula for $A$ is unnecessary.
 ( ) It cannot be known, because there is no elementary antiderivative. | The theorem ensures that $A$ is an antiderivative, elementary or otherwise.
 :::
 
-::: domanda Two antiderivatives
+::: domanda Antiderivatives differing by a constant
 One student finds $\sin^2x$, another $-\cos^2x$ as an antiderivative of $2\sin x\cos x$. Who is right?
 ( ) Only the first. | Differentiate the second: $2\cos x\sin x$.
 ( ) Neither. | Both derivatives give the required function.
 (x) Both. | They differ by a constant: $\sin^2x-(-\cos^2x)=1$.
 :::
 
-::: domanda From the rate to the total
+::: domanda Interpretation of a growth integral
 A population grows at the rate $r(t)$ individuals per year. What does $\int_0^{10}r(t)\,dt$ represent?
 ( ) The population after ten years. | The initial value is missing.
 (x) By how many individuals it has changed in ten years. | It is $P(10)-P(0)$, the total change.

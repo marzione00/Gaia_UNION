@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Guessing a number
+::: problema Binary questions and logarithm
 I am thinking of a number between $1$ and $100$ and I answer only yes or no. How many questions do you need, in the worst case? And if you knew that nine times out of ten I think of $7$, what would you ask first?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A biased coin
+::: previsione Information of a biased coin
 A coin gives heads nine times out of ten, and you know it. How much information does each toss carry on average, compared with a fair coin that carries one bit?
 ( ) One bit: the possible results are still two.
 ( ) About $0.9$ bits.
@@ -77,7 +77,7 @@ Two facts guide every calculation. Entropy lies between zero and $\log_2n$, wher
 
 The table shows the difference between surprise and entropy. In the desert rain, when it comes, surprises by $6.6$ bits. The weather forecast there, on average, teaches very little.
 
-::: approfondimento Where the word comes from
+::: approfondimento Origin of the term entropy
 Claude Shannon introduced this measure in 1948, while studying Bell's telephones. The same formula had appeared seventy years earlier in the physics of Boltzmann and Gibbs, where it counts the microscopic ways in which a gas can present itself: hence the name. The link is substantial. The entropy of a gas, divided by a constant, is the information missing to someone who knows only its temperature, volume and pressure. Shannon added an operational reading, surprising for physicists: that number is the smallest quantity of digits with which to describe the result, and the third lesson of the station proves it.
 :::
 
@@ -89,7 +89,7 @@ Claude Shannon introduced this measure in 1948, while studying Bell's telephones
 
 ## Worked examples {#esempi}
 
-::: esempio Eight machines, one fault
+::: esempio Fault search with the fewest tests
 One of eight computers has broken down. Experience gives probabilities $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac1{16}$ to the first four and $\tfrac1{64}$ to each of the others. How many checks are needed on average, if each check can rule out a whole group?
 
 **Without using experience.** Eight cases, three halvings: always $3$ checks.
@@ -99,7 +99,7 @@ One of eight computers has broken down. Experience gives probabilities $\tfrac12
 **The strategy.** We check the first, then the second, the third, the fourth; if they are all healthy four equal cases remain, and two more checks are enough. Mean: $2$. Knowing where machines break saves a third of the work.
 :::
 
-::: esempio Twelve coins and a balance
+::: esempio Twelve-coin problem
 Among twelve identical coins one is false, lighter or heavier. With a two-pan balance, how many weighings are needed at least?
 
 **What we are looking for.** Twelve coins times two possibilities: $24$ cases, $\log_224\approx 4.58$ bits.
@@ -139,21 +139,21 @@ The sentence uses some letters more than others and stays below the maximum. The
 
 ## Common mistakes {#errori}
 
-::: errore Confusing entropy with disorder
+::: errore Entropy confused with disorder
 A desk buried in paper can have very low entropy for someone who knows where every sheet is. The quantity belongs to a probability distribution, that is to a state of knowledge.
 :::
 
-::: errore Counting the cases and stopping there
+::: errore Logarithm of the number of cases
 $\log_2n$ holds only with equally likely cases. With different probabilities it is an upper bound, often very far away: a coin that gives heads ninety-nine times out of a hundred has two cases and $0.08$ bits.
 :::
 
-::: errore Mistaking bits for the digits of a file
+::: errore Bits of information and binary digits
 A file can take up eight million binary digits and contain little information, for example an all-black image. The same word denotes a digit and a unit of measurement.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three surprises [base]
+::: esercizio Information of three events [base]
 How many bits of surprise are carried by events of probability $\tfrac18$, $\tfrac1{1000}$ and $1$?
 >>> soluzione
 **The three values.** $3$ bits; $\log_21000\approx 9.97$ bits; $0$ bits.
@@ -161,7 +161,7 @@ How many bits of surprise are carried by events of probability $\tfrac18$, $\tfr
 **A useful reference.** A thousand is almost $2^{10}$: every factor of a thousand is worth about ten bits.
 :::
 
-::: esercizio The weather bulletin [base]
+::: esercizio Entropy of a weather forecast [base]
 Sun, clouds, rain and snow have probabilities $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. Calculate the entropy and find a questioning strategy that reaches it.
 >>> soluzione
 **The entropy.** $\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot3+\tfrac18\cdot3=1.75$ bits.
@@ -169,7 +169,7 @@ Sun, clouds, rain and snow have probabilities $\tfrac12$, $\tfrac14$, $\tfrac18$
 **The questions.** “Is it sunny?”, “is it cloudy?”, “is it raining?”. Each splits what remains into two equally likely parts, and the mean is $1.75$.
 :::
 
-::: esercizio Nine coins [medio]
+::: esercizio Search for a false coin among nine [medio]
 Among nine coins one is false and lighter. How many weighings are needed at least? Find the strategy.
 >>> soluzione
 **The bound.** $\tfrac{\log_29}{\log_23}=2$ weighings.
@@ -179,7 +179,7 @@ Among nine coins one is false and lighter. How many weighings are needed at leas
 **The second.** One coin against one, within the group found.
 :::
 
-::: esercizio Questions for a die [medio]
+::: esercizio Optimal question strategy for a die [medio]
 A die has entropy $2.585$ bits. Find the questioning strategy with the lowest mean and compare it with the entropy. Why does a gap remain?
 >>> soluzione
 **The strategy.** “Is it greater than $3$?” leaves three faces. Among three faces we ask about one: with probability $\tfrac13$ we finish at once, otherwise one more question is needed. Mean: $1+\tfrac13\cdot1+\tfrac23\cdot2=\tfrac83\approx 2.667$.
@@ -187,7 +187,7 @@ A die has entropy $2.585$ bits. Find the questioning strategy with the lowest me
 **The gap.** Three equal faces can only be split into one and two: the question is unbalanced and carries less than one bit. Guessing many dice together, the gap per die shrinks as much as we like.
 :::
 
-::: esercizio Waiting for heads [avanzato]
+::: esercizio Entropy of a geometric distribution [avanzato]
 A coin is tossed until the first heads, and we want to know how many tosses were needed. Calculate the entropy for a fair coin. Then, for a coin with probability of heads $0.1$, find the most useful first question.
 >>> soluzione
 **Fair coin.** $P(N=k)=2^{-k}$ has surprise $k$: $H=\sum_kk\,2^{-k}=2$ bits. The possible values are infinite and the entropy is finite.
@@ -201,21 +201,21 @@ A coin is tossed until the first heads, and we want to know how many tosses were
 
 ## Did you get it? {#domande}
 
-::: domanda The best question
+::: domanda Question of maximum information
 Among yes-or-no questions, which teaches the most on average?
 ( ) The one whose answer is almost certainly “no”. | “Yes” would surprise a lot and rarely happens: the mean is low.
 (x) The one with “yes” and “no” equally likely. | It is worth a whole bit, the maximum for two answers.
 ( ) The one that concerns more possible values. | What counts is the total probability of those values, whatever their number.
 :::
 
-::: domanda Doubling the cases
+::: domanda Entropy and number of cases
 An urn goes from $64$ to $128$ balls, all different. The entropy of the draw:
 ( ) Doubles. | It goes from $6$ to $7$: the logarithm turns doublings into sums.
 ( ) Stays the same. | The equally likely cases have increased.
 (x) Grows by one bit. | One more question is needed to halve once more.
 :::
 
-::: domanda Who is more surprised
+::: domanda Dependence on prior knowledge
 Two people are waiting for the same result. One knows last month's data, the other does not. For whom is the entropy greater?
 (x) Usually for the one who knows less. | On average data reduce uncertainty; the probabilities describe what each one knows.
 ( ) It is equal: the result is the same. | The result is equal, the assigned probabilities are different.

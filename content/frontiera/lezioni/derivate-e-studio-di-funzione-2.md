@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il tutor in autostrada
+::: problema Velocità media fra due rilevamenti
 Due portali fotografano la stessa auto a $10$ km di distanza, a quattro minuti l'una dall'altra. Il limite è $130$ km/h. Nessuno ha misurato la velocità in un istante. Si può affermare con certezza che il limite è stato superato?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Derivare un prodotto
+::: previsione Derivata di un prodotto
 $x\cdot x=x^2$ ha derivata $2x$. Se si moltiplicassero le derivate dei due fattori, che cosa si otterrebbe?
 ( ) $2x$, come deve essere.
 (x) $1$, quindi la derivata di un prodotto segue un'altra regola.
@@ -84,7 +84,7 @@ Tre conseguenze su un intervallo: se $f'>0$ la funzione cresce; se $f'=0$ ovunqu
 
 L'ultima conseguenza è quella che più spesso si usa nei programmi. Se si sa che la derivata resta fra $-K$ e $K$, si conosce in anticipo quanto un errore sull'ingresso può crescere passando attraverso la funzione, senza provarla su nessun dato. È anche il modo rapido di verificare che una funzione sia una contrazione: basta che la derivata resti, in valore assoluto, sotto un numero minore di $1$. Per il coseno vicino al suo punto fisso il numero è $0{,}84$, e il calcolo ripetuto converge.
 
-::: approfondimento Una macchina che deriva da sola
+::: approfondimento Derivazione automatica
 Un programma può calcolare derivate esatte senza formule e senza $h$ piccoli. Basta sostituire ogni numero con una coppia: il valore e la derivata. Sommare due coppie somma entrambe le parti; moltiplicarle applica la regola del prodotto; passare dentro un seno applica la catena. Facendo scorrere le coppie nel programma, alla fine escono insieme il risultato e la sua derivata, con la stessa precisione. Si chiama **differenziazione automatica**, e il laboratorio qui sopra funziona così. Le reti neurali usano la versione che percorre la catena all'indietro, dal risultato verso gli ingressi: con un solo passaggio ottiene le derivate rispetto a milioni di parametri, a un costo pari a pochi calcoli della funzione. È la **retropropagazione**, cioè la regola della catena applicata con ordine.
 :::
 
@@ -100,7 +100,7 @@ Un programma può calcolare derivate esatte senza formule e senza $h$ piccoli. B
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro derivate
+::: esempio Applicazione delle regole di derivazione
 Derivare $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ e $\ln(\cos x)$.
 
 **Prodotto.** $2x\,e^x+x^2e^x=x(x+2)e^x$.
@@ -110,7 +110,7 @@ Derivare $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ e $\ln(\cos x)$.
 **Catena, due volte.** $\dfrac{2x}{2\sqrt{1+x^2}}=\dfrac x{\sqrt{1+x^2}}$. $\dfrac{-\sin x}{\cos x}=-\tan x$.
 :::
 
-::: esempio Una scala che scivola
+::: esempio Grandezze legate
 Una scala lunga $5$ m è appoggiata al muro. Il piede si allontana a $0{,}5$ m/s. A che velocità scende la cima quando il piede è a $3$ m dal muro?
 
 **Il legame.** $x^2+y^2=25$, con $x$ e $y$ che dipendono dal tempo. In quell'istante $y=4$.
@@ -120,7 +120,7 @@ Una scala lunga $5$ m è appoggiata al muro. Il piede si allontana a $0{,}5$ m/s
 **Il valore.** $-\tfrac34\cdot0{,}5=-0{,}375$ m/s. Avvicinandosi a terra il rapporto $\tfrac xy$ cresce, e la cima accelera.
 :::
 
-::: esempio Derivare con il logaritmo
+::: esempio Derivazione logaritmica
 Derivare $f(x)=x^x$ per $x>0$, e trovare dove è minima.
 
 **Il logaritmo.** $\ln f=x\ln x$, quindi $\tfrac{f'}f=\ln x+1$.
@@ -130,7 +130,7 @@ Derivare $f(x)=x^x$ per $x>0$, e trovare dove è minima.
 **Il minimo.** $\ln x=-1$, cioè $x=\tfrac1e\approx0{,}368$, dove $f\approx0{,}692$. Prima decresce, dopo cresce.
 :::
 
-::: esempio Una disuguaglianza gratuita
+::: esempio Disuguaglianza dimostrata con la derivata
 Dimostrare che $\ln(1+x)\le x$ per ogni $x>-1$.
 
 **La funzione differenza.** $g(x)=x-\ln(1+x)$, con $g(0)=0$ e $g'(x)=1-\tfrac1{1+x}=\tfrac x{1+x}$.
@@ -173,21 +173,21 @@ formula = 9.3197018077
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare la derivata interna
+::: errore Omissione della derivata interna
 La derivata di $e^{-x^2}$ è $-2x\,e^{-x^2}$. Senza il fattore $-2x$ la curva a campana crescerebbe per sempre.
 :::
 
-::: errore Dedurre la crescita su un dominio spezzato
+::: errore Monotonia su un dominio non connesso
 $-\tfrac1x$ ha derivata $\tfrac1{x^2}>0$ ovunque sia definita, e $f(-1)=1>f(1)=-1$. Il teorema vale su un intervallo, e qui ce ne sono due.
 :::
 
-::: errore Invertire i termini del quoziente
+::: errore Ordine dei termini nel quoziente
 $f'g-fg'$, in quest'ordine. Un controllo rapido: per $\tfrac1x$ deve uscire una quantità negativa.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Allenamento [base]
+::: esercizio Derivate di funzioni composte [base]
 Deriva $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ e $\arctan(2x)$.
 >>> soluzione
 **Le prime due.** $15(3x+1)^4$; $\ln x+1-1=\ln x$.
@@ -195,7 +195,7 @@ Deriva $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ e $\arctan(2x)$.
 **Le altre.** $-e^{-x}(\cos x+\sin x)$; $\dfrac2{1+4x^2}$.
 :::
 
-::: esercizio Dove cresce [base]
+::: esercizio Intervalli di crescita [base]
 Trova gli intervalli in cui $f(x)=x^3-6x^2+9x$ cresce.
 >>> soluzione
 **La derivata.** $3x^2-12x+9=3(x-1)(x-3)$.
@@ -203,7 +203,7 @@ Trova gli intervalli in cui $f(x)=x^3-6x^2+9x$ cresce.
 **Il segno.** Positiva per $x<1$ e per $x>3$: lì cresce. Fra $1$ e $3$ decresce.
 :::
 
-::: esercizio Un palloncino [medio]
+::: esercizio Velocità di crescita di un raggio [medio]
 Un palloncino sferico si gonfia a $100$ cm³ al secondo. A che velocità cresce il raggio quando è di $5$ cm? E di $10$ cm?
 >>> soluzione
 **Il legame.** $V=\tfrac43\pi r^3$, quindi $V'=4\pi r^2\,r'$.
@@ -211,7 +211,7 @@ Un palloncino sferico si gonfia a $100$ cm³ al secondo. A che velocità cresce 
 **I valori.** $r'=\dfrac{100}{4\pi\cdot25}\approx0{,}318$ cm/s; con il raggio doppio un quarto, $0{,}080$ cm/s.
 :::
 
-::: esercizio Derivare un'inversa [medio]
+::: esercizio Derivata della funzione inversa [medio]
 $f(x)=x^3+x$ è invertibile. Quanto vale la derivata dell'inversa in $y=2$?
 >>> soluzione
 **La regola.** Da $g(f(x))=x$ la catena dà $g'(f(x))=\dfrac1{f'(x)}$.
@@ -219,7 +219,7 @@ $f(x)=x^3+x$ è invertibile. Quanto vale la derivata dell'inversa in $y=2$?
 **Il punto.** $f(1)=2$ e $f'(1)=4$, quindi $g'(2)=\tfrac14$. Il conto è finito senza scrivere la formula dell'inversa.
 :::
 
-::: esercizio La regola di de L'Hôpital [avanzato]
+::: esercizio Regola di de l'Hôpital [avanzato]
 Siano $f(c)=g(c)=0$, con $f$ e $g$ derivabili vicino a $c$ e $g'\neq0$ per $x\neq c$. Dimostra che se $\tfrac{f'}{g'}\to L$ allora $\tfrac fg\to L$. Applicala a $\lim_{x\to0}\tfrac{x-\sin x}{x^3}$.
 >>> soluzione
 **Una funzione ausiliaria.** Per $x$ fissato, $\phi(t)=f(t)g(x)-g(t)f(x)$ vale $0$ in $t=c$ e in $t=x$.
@@ -233,21 +233,21 @@ Siano $f(c)=g(c)=0$, con $f$ e $g$ derivabili vicino a $c$ e $g'\neq0$ per $x\ne
 
 ## Hai capito? {#domande}
 
-::: domanda La catena giusta
+::: domanda Derivata di $\sin^2x$
 La derivata di $\sin^2x$ è:
 (x) $2\sin x\cos x$ | La funzione esterna è il quadrato, quella interna il seno.
 ( ) $\cos^2x$ | Manca la derivata del quadrato.
 ( ) $2x\cos(x^2)$ | È la derivata di $\sin(x^2)$, con i ruoli scambiati.
 :::
 
-::: domanda Che cosa dice il valor medio
+::: domanda Conseguenze del teorema del valor medio
 Un'escursionista sale di $600$ m in due ore. Che cosa si può affermare?
 ( ) In ogni istante saliva a $300$ m/h. | Potrebbe avere corso e poi riposato.
 ( ) A metà tempo saliva a $300$ m/h. | L'istante esiste, e il teorema tace su dove sia.
 (x) In almeno un istante saliva esattamente a $300$ m/h. | La derivata raggiunge la pendenza media.
 :::
 
-::: domanda Due funzioni con la stessa derivata
+::: domanda Funzioni con la stessa derivata
 $f'=g'$ su un intervallo. Allora:
 ( ) $f=g$ | $x^2$ e $x^2+7$ hanno la stessa derivata.
 (x) $f-g$ è costante. | La differenza ha derivata zero ovunque, e il valor medio conclude.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Troppe soluzioni, o nessuna ¦ Too many solutions, or none
+::: problema Sistemi sottodeterminati e incompatibili ¦ Underdetermined and inconsistent systems
 Tre motori spingono una piattaforma. Si conoscono due richieste: la spinta totale e la differenza fra il primo e il terzo. Le incognite sono tre, le equazioni due, e le soluzioni infinite. Quale scegliere? In un altro laboratorio ci sono cento misure per tre incognite, e nessuna soluzione esatta. Esiste una regola unica che dia la risposta più sensata in entrambi i casi?
 @ Three engines push a platform. Two requests are known: the total thrust and the difference between the first and the third. There are three unknowns, two equations, and infinitely many solutions. Which should we choose? In another laboratory there are a hundred measurements for three unknowns, and no exact solution. Is there a single rule that gives the most sensible answer in both cases?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The restorer sees where the plaster is missing. With measured data a tiny $\sigma_i$ may be a zero spoiled by errors, and it is up to whoever calculates to decide below which threshold to treat it as such.
 
 # esperimento
-::: previsione La soluzione più corta ¦ The shortest solution
+::: previsione Soluzione di norma minima ¦ Minimum-norm solution
 Il sistema $x+2y=5$, $2x+4y=10$ ha infinite soluzioni: $(5,0)$, $(3,1)$, $(1,2)$, $(-1,3)$, e tutti i punti di una retta. Qual è la più vicina all'origine?
 @ The system $x+2y=5$, $2x+4y=10$ has infinitely many solutions: $(5,0)$, $(3,1)$, $(1,2)$, $(-1,3)$, and all the points of a line. Which is nearest to the origin?
 ( ) $(5,0)$, perché ha uno zero.
@@ -98,7 +98,7 @@ Fra tutti i vettori che rendono minima $\lVert A\vect{x}-\vect{b}\rVert$, $\vect
 @ | neither | the decomposition is needed | the shortest among those with least residual |
 Le quattro righe sono una formula sola, vista in circostanze diverse. Nei programmi di calcolo è una funzione pronta, e accetta una soglia sotto la quale i valori singolari vengono considerati nulli.
 @ The four rows are a single formula, seen in different circumstances. In numerical programs it is a ready-made function, and accepts a threshold below which the singular values are considered zero.
-::: approfondimento Trovare il primo strato senza polinomi ¦ Finding the first layer without polynomials
+::: approfondimento Metodo delle potenze ¦ Power method
 Si parte da una freccia qualsiasi e si applica $A$, poi $A^{\mathsf T}$, poi si riporta la lunghezza a uno. Ripetendo, la componente lungo $\vect{v}_1$ cresce a ogni giro di un fattore $\sigma_1^2$, più di tutte le altre, e dopo poche decine di giri la freccia coincide con $\vect{v}_1$. Allora $\sigma_1=\lVert A\vect{v}_1\rVert$, si ricava $\vect{u}_1$, si toglie lo strato da $A$ e si ricomincia con il secondo. Il metodo è lento quando due valori singolari sono vicini, e ha un pregio notevole: chiede soltanto di moltiplicare $A$ per un vettore. Funziona quindi anche per matrici con miliardi di righe, quasi tutte vuote, che nessuna memoria potrebbe trasformare.
 @ We start from any arrow and apply $A$, then $A^{\mathsf T}$, then bring the length back to one. Repeating, the component along $\vect{v}_1$ grows at each round by a factor $\sigma_1^2$, more than all the others, and after a few dozen rounds the arrow coincides with $\vect{v}_1$. Then $\sigma_1=\lVert A\vect{v}_1\rVert$, we obtain $\vect{u}_1$, remove the layer from $A$ and start again with the second. The method is slow when two singular values are close, and has a remarkable merit: it only asks us to multiply $A$ by a vector. It therefore works even for matrices with billions of rows, almost all empty, that no memory could transform.
 :::
@@ -113,7 +113,7 @@ La seconda somma è fuori dal nostro controllo: è lo scarto inevitabile. La pri
 @ **The special cases.** If the columns are independent, $A^{\mathsf T}A=\sum\sigma_i^2\vect{v}_i\vect{v}_i^{\mathsf T}$ is invertible, with inverse $\sum\sigma_i^{-2}\vect{v}_i\vect{v}_i^{\mathsf T}$. Multiplying by $A^{\mathsf T}=\sum\sigma_i\vect{v}_i\vect{u}_i^{\mathsf T}$ we find $\sum\sigma_i^{-1}\vect{v}_i\vect{u}_i^{\mathsf T}=A^+$. For independent rows the calculation is the same, from the other side. $\square$
 
 # esempi
-::: esempio Tutti i passi, per una matrice tre per due ¦ All the steps, for a three by two matrix
+::: esempio Decomposizione di una matrice tre per due ¦ Decomposition of a three-by-two matrix
 Decomporre $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$.
 @ Decompose $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$.
 **Autovalori.** $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $3$ con $\tfrac1{\sqrt2}(1,1)$ e $1$ con $\tfrac1{\sqrt2}(1,-1)$. Quindi $\sigma_1=\sqrt3$, $\sigma_2=1$.
@@ -123,7 +123,7 @@ Decomporre $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$.
 **Il controllo.** $\tfrac12\begin{pmatrix}1&1\\1&1\\2&2\end{pmatrix}+\tfrac12\begin{pmatrix}1&-1\\-1&1\\0&0\end{pmatrix}=A$.
 @ **The check.** $\tfrac12\begin{pmatrix}1&1\\1&1\\2&2\end{pmatrix}+\tfrac12\begin{pmatrix}1&-1\\-1&1\\0&0\end{pmatrix}=A$.
 :::
-::: esempio Una matrice senza inversa ¦ A matrix without an inverse
+::: esempio Pseudoinversa di una matrice singolare ¦ Pseudoinverse of a singular matrix
 Trovare $A^+$ per $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ e usarla con $\vect{b}=(5,10)$ e con $\vect{b}=(5,0)$.
 @ Find $A^+$ for $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ and use it with $\vect{b}=(5,10)$ and with $\vect{b}=(5,0)$.
 **La decomposizione.** $A=(1,2)^{\mathsf T}(1,2)$: un solo strato, con $\sigma_1=5$ e $\vect{u}_1=\vect{v}_1=\tfrac1{\sqrt5}(1,2)$.
@@ -135,7 +135,7 @@ Trovare $A^+$ per $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ e usarla con $\vect{b
 **Secondo caso.** $A^+(5,0)=\left(\tfrac15,\tfrac25\right)$. Il sistema è impossibile; $A\vect{x}=(1,2)$ è la proiezione di $(5,0)$, e lo scarto $(4,-2)$ è perpendicolare a $(1,2)$.
 @ **Second case.** $A^+(5,0)=\left(\tfrac15,\tfrac25\right)$. The system is impossible; $A\vect{x}=(1,2)$ is the projection of $(5,0)$, and the residual $(4,-2)$ is perpendicular to $(1,2)$.
 :::
-::: esempio I tre motori ¦ The three engines
+::: esempio Ripartizione di una spinta fra tre motori ¦ Allocation of thrust among three motors
 Si vuole $x_1+x_2+x_3=6$ e $x_1-x_3=2$ con la minima somma dei quadrati delle spinte.
 @ We want $x_1+x_2+x_3=6$ and $x_1-x_3=2$ with the least sum of the squared thrusts.
 **Le righe.** $(1,1,1)$ e $(1,0,-1)$ sono ortogonali, con quadrati $3$ e $2$. La soluzione più corta è una loro combinazione.
@@ -145,7 +145,7 @@ Si vuole $x_1+x_2+x_3=6$ e $x_1-x_3=2$ con la minima somma dei quadrati delle sp
 **Un'alternativa.** $(4,0,2)$ soddisfa le stesse richieste e costa $20$. La differenza, $(1,-2,1)$, sta nel nucleo: motori che si contrastano, consumo senza effetto.
 @ **An alternative.** $(4,0,2)$ satisfies the same requests and costs $20$. The difference, $(1,-2,1)$, lies in the null space: engines working against each other, consumption without effect.
 :::
-::: esempio Una soglia per gli zeri incerti ¦ A threshold for uncertain zeros
+::: esempio Soglia per i valori singolari incerti ¦ Threshold for uncertain singular values
 Una matrice di misure ha valori singolari $8,\,3,\,0{,}002$, e i dati $\vect{b}$ sono noti con un errore di circa $0{,}01$. Le coordinate di $\vect{b}$ lungo gli assi sono $16,\,6,\,0{,}009$. Conviene usare tutti e tre gli strati?
 @ A matrix of measurements has singular values $8,\,3,\,0.002$, and the data $\vect{b}$ are known with an error of about $0.01$. The coordinates of $\vect{b}$ along the axes are $16,\,6,\,0.009$. Should all three layers be used?
 **Con tutti.** Le coordinate della soluzione sono $\tfrac{16}8=2$, $\tfrac63=2$ e $\tfrac{0{,}009}{0{,}002}=4{,}5$. La terza domina, e proviene da un dato più piccolo del proprio errore.
@@ -201,21 +201,21 @@ for A, b in (([[1, 0], [0, 1], [1, 1]], [1, 2, 6]),          # ⟦troppe equazio
 ```
 
 # errori
-::: errore Invertire anche gli zeri ¦ Inverting the zeros as well
+::: errore Inversione dei valori nulli ¦ Inversion of the zero values
 In $\Sigma^+$ i valori nulli restano nulli. Un programma che calcola $\tfrac1{\sigma_i}$ con $\sigma_i=10^{-17}$, uno zero sporcato dagli arrotondamenti, produce numeri enormi e privi di senso.
 @ In $\Sigma^+$ the zero values stay zero. A program that calculates $\tfrac1{\sigma_i}$ with $\sigma_i=10^{-17}$, a zero soiled by rounding, produces enormous and meaningless numbers.
 :::
-::: errore Trattare $A^+$ come una vera inversa ¦ Treating $A^+$ as a true inverse
+::: errore Pseudoinversa trattata come inversa ¦ Pseudoinverse treated as an inverse
 $A^+A$ è la proiezione sullo spazio delle righe, $AA^+$ quella sullo spazio delle colonne. Sono l'identità soltanto quando quegli spazi riempiono tutto.
 @ $A^+A$ is the projection onto the row space, $AA^+$ the one onto the column space. They are the identity only when those spaces fill everything.
 :::
-::: errore Usare la regola del prodotto ¦ Using the product rule
+::: errore Regola del prodotto per la pseudoinversa ¦ Product rule for the pseudoinverse
 In generale $(AB)^+\neq B^+A^+$. Con $A=\begin{pmatrix}1&0\end{pmatrix}$ e $B=\begin{pmatrix}1\\1\end{pmatrix}$ si ha $AB=1$, mentre $B^+A^+=\tfrac12$.
 @ In general $(AB)^+\neq B^+A^+$. With $A=\begin{pmatrix}1&0\end{pmatrix}$ and $B=\begin{pmatrix}1\\1\end{pmatrix}$ we have $AB=1$, while $B^+A^+=\tfrac12$.
 :::
 
 # esercizi
-::: esercizio Pseudoinverse immediate ¦ Immediate pseudoinverses [base]
+::: esercizio Pseudoinverse elementari ¦ Elementary pseudoinverses [base]
 Trova la pseudoinversa di $\begin{pmatrix}2&0\\0&0\end{pmatrix}$ e quella della colonna $\begin{pmatrix}3\\4\end{pmatrix}$.
 @ Find the pseudoinverse of $\begin{pmatrix}2&0\\0&0\end{pmatrix}$ and that of the column $\begin{pmatrix}3\\4\end{pmatrix}$.
 >>> soluzione
@@ -225,7 +225,7 @@ Trova la pseudoinversa di $\begin{pmatrix}2&0\\0&0\end{pmatrix}$ e quella della 
 **La colonna.** $\tfrac{\vect{a}^{\mathsf T}}{\vect{a}\cdot\vect{a}}=\tfrac1{25}\begin{pmatrix}3&4\end{pmatrix}$. Applicata a $\vect{b}$ dà $\tfrac{\vect{a}\cdot\vect{b}}{\vect{a}\cdot\vect{a}}$, il coefficiente della proiezione.
 @ **The column.** $\tfrac{\vect{a}^{\mathsf T}}{\vect{a}\cdot\vect{a}}=\tfrac1{25}\begin{pmatrix}3&4\end{pmatrix}$. Applied to $\vect{b}$ it gives $\tfrac{\vect{a}\cdot\vect{b}}{\vect{a}\cdot\vect{a}}$, the coefficient of the projection.
 :::
-::: esercizio La più corta fra infinite ¦ The shortest among infinitely many [base]
+::: esercizio Punto di un piano più vicino all'origine ¦ Point of a plane nearest to the origin [base]
 Trova la soluzione di lunghezza minima di $x+2y+2z=18$.
 @ Find the solution of minimum length of $x+2y+2z=18$.
 >>> soluzione
@@ -235,7 +235,7 @@ Trova la soluzione di lunghezza minima di $x+2y+2z=18$.
 **La soluzione.** $\tfrac{18}9(1,2,2)=(2,4,4)$, lunga $6$. È il punto del piano più vicino all'origine.
 @ **The solution.** $\tfrac{18}9(1,2,2)=(2,4,4)$, of length $6$. It is the point of the plane nearest to the origin.
 :::
-::: esercizio Tutta la decomposizione ¦ The whole decomposition [medio]
+::: esercizio Decomposizione e pseudoinversa complete ¦ Complete decomposition and pseudoinverse [medio]
 Decomponi $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ e scrivi $A^+$.
 @ Decompose $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ and write $A^+$.
 >>> soluzione
@@ -251,7 +251,7 @@ Decomponi $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ e scrivi $A^+$.
 **Il controllo.** $AA^+=\tfrac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$.
 @ **The check.** $AA^+=\tfrac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$.
 :::
-::: esercizio Dati contraddittori e incognite in eccesso ¦ Contradictory data and excess unknowns [medio]
+::: esercizio Sistema incompatibile e sottodeterminato ¦ Inconsistent and underdetermined system [medio]
 Trova $A^+\vect{b}$ per il sistema $x+y=1$, $x+y=5$.
 @ Find $A^+\vect{b}$ for the system $x+y=1$, $x+y=5$.
 >>> soluzione
@@ -264,7 +264,7 @@ Trova $A^+\vect{b}$ per il sistema $x+y=1$, $x+y=5$.
 **La lettura.** La somma ricostruita è $3$, la media fra $1$ e $5$: ecco il minimo scarto. E fra tutte le coppie con somma $3$, quella con numeri uguali è la più corta.
 @ **The reading.** The reconstructed sum is $3$, the mean of $1$ and $5$: here is the least residual. And among all the pairs with sum $3$, the one with equal numbers is the shortest.
 :::
-::: esercizio Andata, ritorno, andata ¦ There, back, there [avanzato]
+::: esercizio Identità di Moore-Penrose ¦ Moore-Penrose identities [avanzato]
 Dimostra che $AA^+A=A$ e $A^+AA^+=A^+$, usando gli strati.
 @ Prove that $AA^+A=A$ and $A^+AA^+=A^+$, using the layers.
 >>> soluzione
@@ -282,7 +282,7 @@ Dimostra che $AA^+A=A$ e $A^+AA^+=A^+$, usando gli strati.
 :::
 
 # domande
-::: domanda Che cosa fa la pseudoinversa agli zeri ¦ What the pseudoinverse does to zeros
+::: domanda Valori singolari della pseudoinversa ¦ Singular values of the pseudoinverse
 $A$ ha valori singolari $4,\,2,\,0$. Quali sono quelli di $A^+$?
 @ $A$ has singular values $4,\,2,\,0$. What are those of $A^+$?
 ( ) $\tfrac14,\,\tfrac12$ e infinito | Dividere per zero è vietato, e la definizione lo evita.
@@ -292,7 +292,7 @@ $A$ ha valori singolari $4,\,2,\,0$. Quali sono quelli di $A^+$?
 ( ) $4,\,2,\,0$ | Sarebbero quelli di $A^{\mathsf T}$.
 @ $4,\,2,\,0$ | Those would be the ones of $A^{\mathsf T}$.
 :::
-::: domanda Una soluzione più lunga ¦ A longer solution
+::: domanda Confronto fra norme di soluzioni ottimali ¦ Comparison of norms of optimal solutions
 $\vect{x}^+=A^+\vect{b}$ e $\vect{z}$ sono entrambe soluzioni esatte di $A\vect{x}=\vect{b}$. Che angolo c'è fra $\vect{x}^+$ e $\vect{z}-\vect{x}^+$?
 @ $\vect{x}^+=A^+\vect{b}$ and $\vect{z}$ are both exact solutions of $A\vect{x}=\vect{b}$. What is the angle between $\vect{x}^+$ and $\vect{z}-\vect{x}^+$?
 ( ) Dipende da $\vect{z}$. | La differenza sta sempre nel nucleo, $\vect{x}^+$ sempre nello spazio delle righe.
@@ -302,7 +302,7 @@ $\vect{x}^+=A^+\vect{b}$ e $\vect{z}$ sono entrambe soluzioni esatte di $A\vect{
 ( ) Nullo: sono paralleli. | Muovendosi in quella direzione si cambierebbe $A\vect{x}$.
 @ Zero: they are parallel. | Moving in that direction would change $A\vect{x}$.
 :::
-::: domanda Quale matrice simmetrica ¦ Which symmetric matrix
+::: domanda Scelta fra $A^{\mathsf T}A$ e $AA^{\mathsf T}$ ¦ Choice between $A^{\mathsf T}A$ and $AA^{\mathsf T}$
 $A$ è $2\times 100$. Quale conviene diagonalizzare?
 @ $A$ is $2\times 100$. Which is best to diagonalise?
 ( ) $A^{\mathsf T}A$, sempre. | È $100\times 100$, con $98$ autovalori nulli.

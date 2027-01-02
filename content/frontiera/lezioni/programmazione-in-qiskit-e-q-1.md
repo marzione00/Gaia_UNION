@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Cento qubit d'accordo
+::: problema Stato GHZ su cento qubit
 Vuoi mettere cento qubit nello stato $\tfrac1{\sqrt2}(\ket{0\cdots0}+\ket{1\cdots1})$. Il circuito ha una $H$ e novantanove CNOT. Disegnarlo a mano è noioso, e domani ne servirà uno da duecento. Come si scrive una volta per tutte?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio il programma si può modificare. A sinistra appare il circuito che costruisce, a destra ciò che si legge eseguendolo mille volte.
 
-::: previsione Un solo numero cambiato
+::: previsione Estensione del numero di qubit
 Il programma ha `QuantumCircuit(3)`, una $H$ sul qubit $2$ e un ciclo di CNOT che scende dal $2$ allo $0$. Se si toglie la riga con la $H$, che cosa si legge?
 (x) Sempre $000$.
 ( ) $000$ e $111$, metà e metà.
@@ -85,7 +85,7 @@ $$(U_k\cdots U_2U_1)^{-1}=U_1^{-1}U_2^{-1}\cdots U_k^{-1}.$$
 
 È il modo più semplice per collaudare un circuito: eseguirlo, disfarlo e controllare di essere tornati a $\ket{0\cdots0}$.
 
-::: approfondimento Simulare con Python e simulare con una macchina
+::: approfondimento Simulazione esatta e simulazione di una macchina
 `Statevector(qc)` calcola tutte le ampiezze, e serve per capire. Ogni ampiezza occupa $16$ byte: trenta qubit chiedono $17$ gigabyte, quaranta diciassettemila. Una macchina vera fa il contrario: accetta centinaia di qubit e restituisce soltanto conteggi. Un programma ben scritto separa la costruzione dall'esecuzione, e lo stesso circuito si può consegnare all'uno o all'altra.
 :::
 
@@ -97,7 +97,7 @@ $$(U_k\cdots U_2U_1)^{-1}=U_1^{-1}U_2^{-1}\cdots U_k^{-1}.$$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere un ciclo dentro un ciclo
+::: esempio Numero di porte in un ciclo annidato
 Quante porte costruisce questo programma, in funzione di $n$?
 
 ```qiskit Due cicli, uno nell'altro
@@ -126,7 +126,7 @@ for n in (3, 10, 100):
 **La lettura.** Due cicli annidati, crescita quadratica, come negli [algoritmi classici](unit:costo-degli-algoritmi-1). Questo circuito tornerà: è l'ossatura della trasformata di Fourier quantistica.
 :::
 
-::: esempio Una funzione che restituisce un circuito
+::: esempio Funzione generatrice di circuiti
 Scrivi una funzione che restituisca un circuito con $n$ qubit di dati e uno di risposta, il numero $n$, che riceve la somma modulo $2$ dei dati.
 
 **Il corpo.** `qc = QuantumCircuit(n + 1)`, poi il ciclo `for q in range(n): qc.cx(q, n)`, infine `return qc`.
@@ -136,7 +136,7 @@ Scrivi una funzione che restituisca un circuito con $n$ qubit di dati e uno di r
 **La lettura.** Restituire il circuito, invece di eseguirlo dentro la funzione, permette di comporlo con altri, invertirlo e contarne le porte.
 :::
 
-::: esempio Calcolare, usare, disfare
+::: esempio Calcolo, uso e calcolo inverso
 Un circuito `andata` scrive un risultato sui qubit di servizio, un circuito `copia` lo usa. Poi bisogna [ripulire](unit:porte-a-piu-qubit-3).
 
 **La riga.** `qc = andata.compose(copia).compose(andata.inverse())`.
@@ -188,21 +188,21 @@ Il disegno mette in alto il qubit $2$, come in tutte le figure di questa galassi
 
 ## Gli errori tipici {#errori}
 
-::: errore Interrogare un qubit mentre si costruisce
+::: errore Misura usata durante la costruzione
 In una riga come `if qc.measure(0, 0) == 1:` il comando `measure` aggiunge una voce all'elenco, senza leggere nessun bit. La decisione va scritta dentro il circuito, con le istruzioni della prossima lezione.
 :::
 
-::: errore Scambiare controllo e bersaglio
+::: errore Inversione di controllo e bersaglio
 In `cx(a, b)` il primo è il controllo. Invertirli dà spesso un circuito che funziona sulle configurazioni provate e fallisce sulle altre.
 :::
 
-::: errore Fidarsi di un programma che gira
+::: errore Correttezza dedotta dall'esecuzione
 Un indice sbagliato di uno produce quasi sempre un circuito valido. Prima di passare a cento qubit si provano due e tre, si guarda il disegno e si controllano le ampiezze.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Che cosa costruisce? [base]
+::: esercizio Porte prodotte da un ciclo [base]
 Scrivi l'elenco delle porte prodotte da `for k in range(3): qc.cx(k, k + 1)` su quattro qubit, e di' che cosa accade a $\ket{0001}$, con il qubit $0$ a destra.
 >>> soluzione
 **Le porte.** `cx(0, 1)`, `cx(1, 2)`, `cx(2, 3)`.
@@ -210,7 +210,7 @@ Scrivi l'elenco delle porte prodotte da `for k in range(3): qc.cx(k, k + 1)` su 
 **Il percorso.** $0001\to0011\to0111\to1111$: il valore $1$ si propaga lungo la catena.
 :::
 
-::: esercizio Scrivere il contrario [base]
+::: esercizio Circuito inverso in Qiskit [base]
 Un circuito è costruito con `qc.h(1)`, `qc.t(1)`, `qc.cx(1, 0)`, `qc.s(0)`. Scrivi a mano le righe di `qc.inverse()`.
 >>> soluzione
 **L'ordine.** Si parte dall'ultima.
@@ -218,7 +218,7 @@ Un circuito è costruito con `qc.h(1)`, `qc.t(1)`, `qc.cx(1, 0)`, `qc.s(0)`. Scr
 **Le righe.** `qc.sdg(0)`, `qc.cx(1, 0)`, `qc.tdg(1)`, `qc.h(1)`. $H$ e CNOT sono inverse di se stesse.
 :::
 
-::: esercizio Quante porte, quante colonne [medio]
+::: esercizio Numero di porte e profondità [medio]
 La funzione che raddoppia viene chiamata con $n=20$. Quante porte costruisce? Quante colonne occupa? E la catena?
 >>> soluzione
 **Le porte.** Una $H$ e $19$ CNOT in entrambi i casi: $20$.
@@ -228,7 +228,7 @@ La funzione che raddoppia viene chiamata con $n=20$. Quante porte costruisce? Qu
 **La catena.** $19$ colonne più una: $20$.
 :::
 
-::: esercizio Trovare lo sbaglio [medio]
+::: esercizio Individuazione di un errore di indice [medio]
 Il ciclo `for k in range(n): qc.swap(k, n - 1 - k)` dovrebbe scambiare i qubit in posizione simmetrica, il primo con l'ultimo e così via. Con $n=4$ il circuito lascia tutto com'era. Perché? Correggilo.
 >>> soluzione
 **I giri.** $k=0$ scambia $0$ e $3$; $k=1$ scambia $1$ e $2$; $k=2$ scambia di nuovo $2$ e $1$; $k=3$ di nuovo $3$ e $0$.
@@ -238,7 +238,7 @@ Il ciclo `for k in range(n): qc.swap(k, n - 1 - k)` dovrebbe scambiare i qubit i
 **La correzione.** `for k in range(n // 2):`.
 :::
 
-::: esercizio Un sommatore scritto da un programma [avanzato]
+::: esercizio Incremento di un numero binario [avanzato]
 Vuoi sommare $1$ al numero scritto su $n$ qubit, con il qubit $0$ meno significativo. Il qubit $k$ si rovescia quando tutti quelli sotto di lui valgono $1$. Scrivi il ciclo con `qc.mcx(controlli, bersaglio)`, che è una $X$ con un elenco di controlli. In quale ordine vanno i qubit?
 >>> soluzione
 **La regola.** Ogni qubit deve guardare i valori vecchi di quelli sotto. Si comincia quindi dal più alto, finché gli altri sono ancora intatti.
@@ -252,21 +252,21 @@ Vuoi sommare $1$ al numero scritto su $n$ qubit, con il qubit $0$ meno significa
 
 ## Hai capito? {#domande}
 
-::: domanda Quando si muovono i qubit
+::: domanda Costruzione ed esecuzione
 Un programma costruisce un circuito con un ciclo di mille giri e poi lo esegue una volta. Quante volte viene eseguito il ciclo dalla macchina quantistica?
 ( ) Mille. | La macchina esegue porte, e il ciclo non c'è più.
 ( ) Una. | Anche una volta sola sarebbe troppo: il ciclo appartiene al programma.
 (x) Nessuna: riceve l'elenco già srotolato. | Il ciclo si è svolto in Python, durante la costruzione.
 :::
 
-::: domanda Una variabile per un qubit
+::: domanda Condizione classica e porta controllata
 Uno studente vuole che, se il qubit $1$ vale $1$, venga aggiunta una $X$ sul qubit $0$, senza misurare nulla. Che cosa gli consigli?
 ( ) Costruire due circuiti e scegliere quello giusto. | Per scegliere bisognerebbe conoscere il valore prima di cominciare.
 (x) `qc.cx(1, 0)`. | La decisione appartiene al circuito, e un controllo la prende anche in sovrapposizione.
 ( ) `if qc.data[1] == 1: qc.x(0)`. | Quella riga guarda l'elenco delle istruzioni, che ignora i valori.
 :::
 
-::: domanda Collaudare senza conoscere la risposta
+::: domanda Limiti del collaudo per inversione
 Il circuito `qc.compose(qc.inverse())` riporta sempre a $0\cdots0$. Che cosa dimostra?
 (x) Soltanto che macchina e strumenti funzionano su quel circuito. | Per sapere se è quello giusto servono casi con risposta nota.
 ( ) Che `qc` fa ciò che volevi. | Anche un circuito sbagliato si disfa perfettamente.

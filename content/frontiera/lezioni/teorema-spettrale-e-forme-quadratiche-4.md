@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Riassumere due voti in uno
+::: problema Riduzione di due variabili a una
 Quattro studenti hanno preso in matematica e in fisica i voti $(9,9)$, $(3,3)$, $(7,5)$, $(5,7)$. Si vuole descrivere ciascuno con un numero solo, perdendo il meno possibile delle differenze fra loro. Si può scegliere il voto di matematica, quello di fisica, la media, la differenza. Quale combinazione conserva di più?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Insieme o in opposizione
+::: previsione Modi simmetrico e antisimmetrico
 Due masse uguali stanno in fila fra due pareti, collegate da tre molle uguali. In quale movimento oscillano più lentamente?
 (x) Quando si muovono insieme, nello stesso verso.
 ( ) Quando si muovono in versi opposti.
@@ -84,7 +84,7 @@ Se $K$ è definita positiva con autovettori $\vect{q}_i$ e autovalori $\lambda_i
 | corpi rigidi | inerzia $J$ | assi principali | momenti d'inerzia |
 | punti stazionari | hessiana $H$ | direzioni di massima e minima curvatura | curvature |
 
-::: approfondimento La racchetta che si ribalta
+::: approfondimento Teorema della racchetta
 Lanciando in aria una racchetta da tennis e facendola ruotare attorno al manico, gira regolare. Lo stesso accade ruotandola come una ruota, attorno all'asse perpendicolare al piatto. Ruotandola attorno al terzo asse, quello che attraversa il piatto di lato, compie sempre anche un mezzo giro inaspettato. I tre assi principali hanno momenti d'inerzia diversi, e un calcolo sulle piccole perturbazioni mostra che attorno al più grande e al più piccolo il moto è stabile, attorno a quello intermedio no. È di nuovo la differenza fra una valle e una sella, questa volta nello spazio delle rotazioni.
 :::
 
@@ -102,7 +102,7 @@ Il massimo sulla sfera $\lVert\vect{u}\rVert=1$ è l'autovalore più grande, per
 
 ## Esempi svolti {#esempi}
 
-::: esempio I voti dei quattro studenti
+::: esempio Prima componente principale di quattro dati
 Trovare la combinazione che conserva più differenze.
 
 **La covarianza.** La media è $(6,6)$, gli scostamenti $(3,3)$, $(-3,-3)$, $(1,-1)$, $(-1,1)$. Le somme sono $20$ per entrambe le variabili e $9+9-1-1=16$ per il prodotto: $C=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
@@ -112,7 +112,7 @@ Trovare la combinazione che conserva più differenze.
 **La lettura.** La prima componente è proporzionale alla somma dei voti e conserva $\tfrac9{10}$ della varianza totale. Tenere soltanto il voto di matematica ne conserverebbe metà. La seconda componente, la differenza, racconta la preferenza per una materia, e qui pesa un decimo.
 :::
 
-::: esempio Due masse e tre molle
+::: esempio Frequenze proprie di due masse accoppiate
 Le masse sono di $1$ kg e le molle hanno costante $100$ N/m. Trovare le frequenze e il moto se la prima massa parte da $2$ cm e la seconda da $0$, entrambe ferme.
 
 **Le frequenze.** $K=100\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$, autovalori $100$ e $300$: $\omega_1=10$ e $\omega_2\approx 17{,}3$ radianti al secondo.
@@ -122,7 +122,7 @@ Le masse sono di $1$ kg e le molle hanno costante $100$ N/m. Trovare le frequenz
 **Il moto, in centimetri.** $x(t)=\cos10t+\cos17{,}3t$ e $y(t)=\cos10t-\cos17{,}3t$. Ogni massa compie un movimento dall'aspetto irregolare, somma di due oscillazioni perfettamente regolari.
 :::
 
-::: esempio Gli assi di quattro masse
+::: esempio Assi principali di inerzia
 Quattro masse di $1$ kg sono saldate a una croce leggera nei punti $(1,2)$, $(2,1)$, $(-1,-2)$, $(-2,-1)$, in metri. Attorno a quale retta del piano la rotazione costa meno?
 
 **La resistenza.** Attorno alla direzione $\vect{u}$ il momento d'inerzia è la somma dei quadrati delle distanze: $\sum\left(\lVert\vect{x}_i\rVert^2-(\vect{u}\cdot\vect{x}_i)^2\right)=20-\vect{u}^{\mathsf T}S\vect{u}$, con $S=\begin{pmatrix}10&8\\8&10\end{pmatrix}$.
@@ -163,21 +163,21 @@ Il primo asse riunisce matematica e fisica, con pesi quasi uguali, e conta per s
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare di togliere la media
+::: errore Dati non centrati
 Se i dati sono lontani dall'origine e si calcola $\tfrac1N\sum\vect{x}_i\vect{x}_i^{\mathsf T}$, il primo asse punta verso la media e racconta dove sta la nuvola, tacendo sulla sua forma.
 :::
 
-::: errore Mescolare unità di misura diverse
+::: errore Unità di misura non omogenee
 Con l'altezza in millimetri e la massa in chilogrammi la varianza dell'altezza domina, e la prima componente è quasi l'altezza stessa. Quando le grandezze hanno unità diverse si divide ciascuna per la propria deviazione standard, e si lavora con le correlazioni.
 :::
 
-::: errore Confondere la componente principale con la retta di regressione
+::: errore Componente principale e retta di regressione
 La regressione rende minimi gli scarti verticali, la componente principale le distanze perpendicolari. Per i quattro studenti la prima ha pendenza $\tfrac45$, la seconda $1$. La regressione prevede una variabile dall'altra, la componente principale riassume entrambe.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Varianza in una direzione [base]
+::: esercizio Varianza lungo una direzione [base]
 Con $C=\begin{pmatrix}5&4\\4&5\end{pmatrix}$ calcola la varianza lungo $(1,0)$ e lungo $\left(\tfrac35,\tfrac45\right)$.
 >>> soluzione
 **La prima.** $5$, l'elemento in alto a sinistra.
@@ -187,7 +187,7 @@ Con $C=\begin{pmatrix}5&4\\4&5\end{pmatrix}$ calcola la varianza lungo $(1,0)$ e
 **Il confronto.** È vicina al massimo, $9$: la direzione $\left(\tfrac35,\tfrac45\right)$ dista solo $8°$ dalla diagonale.
 :::
 
-::: esercizio Frequenze di un sistema [base]
+::: esercizio Frequenze proprie dalla matrice di rigidezza [base]
 Due masse di $2$ kg hanno $K=\begin{pmatrix}50&-18\\-18&50\end{pmatrix}$ N/m. Trova le due pulsazioni.
 >>> soluzione
 **Gli autovalori.** Con elementi uguali sulla diagonale: $50-18=32$ lungo $(1,1)$ e $50+18=68$ lungo $(1,-1)$.
@@ -195,7 +195,7 @@ Due masse di $2$ kg hanno $K=\begin{pmatrix}50&-18\\-18&50\end{pmatrix}$ N/m. Tr
 **Le pulsazioni.** $\sqrt{32/2}=4$ e $\sqrt{68/2}=\sqrt{34}\approx 5{,}83$ radianti al secondo.
 :::
 
-::: esercizio Una nuvola inclinata [medio]
+::: esercizio Direzione e quota della varianza [medio]
 Una covarianza è $C=\begin{pmatrix}6&2\\2&3\end{pmatrix}$. Trova le componenti principali e la quota di varianza della prima.
 >>> soluzione
 **Gli autovalori.** $\lambda^2-9\lambda+14=0$: $7$ e $2$.
@@ -205,7 +205,7 @@ Una covarianza è $C=\begin{pmatrix}6&2\\2&3\end{pmatrix}$. Trova le componenti 
 **La quota.** $\tfrac79\approx 78\%$.
 :::
 
-::: esercizio Due variabili scorrelate [medio]
+::: esercizio Correlazione nulla fra componenti [medio]
 Mostra che le coordinate dei dati lungo due componenti principali diverse hanno covarianza nulla.
 >>> soluzione
 **Le coordinate.** $y_i=\vect{q}_1\cdot\vect{d}_i$ e $z_i=\vect{q}_2\cdot\vect{d}_i$, entrambe con media zero.
@@ -215,7 +215,7 @@ Mostra che le coordinate dei dati lungo due componenti principali diverse hanno 
 **Il senso.** Il cambiamento di base ha tolto i legami lineari fra le variabili. Altri legami, curvi, possono restare.
 :::
 
-::: esercizio Tre masse in fila [avanzato]
+::: esercizio Modi normali di tre masse [avanzato]
 Tre masse uguali fra due pareti, con quattro molle uguali, hanno $K=k\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}$. Verifica che $(1,\sqrt2,1)$, $(1,0,-1)$, $(1,-\sqrt2,1)$ sono i modi e ordina le frequenze.
 >>> soluzione
 **Il primo.** $K(1,\sqrt2,1)=k(2-\sqrt2,\;2\sqrt2-2,\;2-\sqrt2)=k(2-\sqrt2)(1,\sqrt2,1)$.
@@ -229,21 +229,21 @@ Tre masse uguali fra due pareti, con quattro molle uguali, hanno $K=k\begin{pmat
 
 ## Hai capito? {#domande}
 
-::: domanda Una nuvola rotonda
+::: domanda Covarianza quasi isotropa
 I due autovalori della covarianza sono quasi uguali. Che cosa si può dire della prima componente principale?
 ( ) Riassume molto bene i dati. | Spiega circa metà della varianza, quanto una direzione qualsiasi.
 (x) La sua direzione è poco affidabile. | La nuvola è quasi rotonda, e pochi dati in più possono girare l'asse di molto.
 ( ) Coincide con l'asse $x$. | Nessuna direzione è favorita, nemmeno quella.
 :::
 
-::: domanda Una massa ferma
+::: domanda Evoluzione lungo un solo modo
 Un sistema con $K$ simmetrica viene fatto partire esattamente lungo un autovettore, da fermo. Che cosa si osserva?
 ( ) Tutti i modi si accendono un po' alla volta. | Le equazioni dei modi sono separate: quelli spenti restano spenti.
 (x) Tutte le masse oscillano con la stessa frequenza, e i rapporti fra gli spostamenti restano fissi. | $\vect{x}(t)=\cos(\omega t)\,\vect{q}$: cambia l'ampiezza comune, la forma no.
 ( ) Ogni massa oscilla con una frequenza propria. | Le masse sono legate; frequenze proprie le hanno i modi.
 :::
 
-::: domanda Quota di varianza
+::: domanda Quota di varianza spiegata
 Gli autovalori di una covarianza $4\times 4$ sono $12,\,6,\,1{,}5,\,0{,}5$. Quanta varianza conservano le prime due componenti?
 ( ) Metà, perché sono due su quattro. | Contano gli autovalori, e i primi due sono i più grandi.
 (x) Il $90\%$. | $\tfrac{12+6}{20}=0{,}9$.

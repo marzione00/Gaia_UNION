@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Le targhe finiranno?
+::: problema Numero di targhe disponibili
 Una targa italiana ha due lettere, tre cifre e altre due lettere. Le lettere permesse sono $22$, perché I, O, Q, U sono escluse. In Italia circolano circa $40$ milioni di automobili. Quante targhe si possono fare?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Le strette di mano
+::: previsione Coppie non ordinate
 Dieci persone si salutano, e ognuna stringe la mano a tutte le altre. Quante strette di mano in tutto?
 ( ) $90$
 (x) $45$
@@ -80,7 +80,7 @@ La domanda decisiva è sempre la stessa: **due costruzioni diverse danno oggetti
 
 La terza riga mostra il valore del complementare. «Almeno una» costringerebbe a distinguere una ripetizione, due, tre, e i casi si intrecciano. Il contrario, «nessuna», è un caso solo.
 
-::: approfondimento Contare per ragionare sulla fisica
+::: approfondimento Meccanica statistica di Boltzmann
 Nella seconda metà dell'Ottocento Ludwig Boltzmann ebbe un'idea audace: l'entropia di un gas è, a meno di una costante, il logaritmo del numero di disposizioni microscopiche compatibili con ciò che si osserva. Mettiamo $100$ molecole in una scatola divisa a metà. Le disposizioni sono $2^{100}$, una scelta fra destra e sinistra per ciascuna. Quella con tutte a sinistra è una sola; quelle con $50$ da ogni parte sono circa $10^{29}$. Il gas si distribuisce in modo uniforme senza che alcuna forza lo spinga: le disposizioni equilibrate sono immensamente più numerose. Con un numero di molecole realistico, un $1$ seguito da ventitré zeri, la differenza diventa certezza. Il secondo principio della termodinamica, visto così, è un teorema sul contare.
 :::
 
@@ -94,7 +94,7 @@ Dalla dimostrazione si vede dove sta l'ipotesi: ogni classe deve avere **la stes
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un percorso in città
+::: esempio Percorsi su un reticolo
 Per andare a scuola si percorrono $4$ isolati verso est e $3$ verso nord, senza mai tornare indietro. Quanti percorsi?
 
 **La costruzione.** Un percorso è una parola di $7$ lettere con quattro E e tre N. Basta dire in quali posti stanno le N.
@@ -104,7 +104,7 @@ Per andare a scuola si percorrono $4$ isolati verso est e $3$ verso nord, senza 
 **Il risultato.** $210:6=35$, la casella $k=3$ della riga $7$ del triangolo.
 :::
 
-::: esempio Gli anagrammi
+::: esempio Anagrammi con lettere ripetute
 Quante parole, anche senza senso, si ottengono riordinando le lettere di MATEMATICA?
 
 **Come se fossero diverse.** Dieci lettere: $10\cdot9\cdots1=3\,628\,800$ file.
@@ -114,7 +114,7 @@ Quante parole, anche senza senso, si ottengono riordinando le lettere di MATEMAT
 **Il risultato.** $3\,628\,800:24=151\,200$.
 :::
 
-::: esempio Una perla e una collana
+::: esempio Collane e lemma di Burnside
 Si infilano $3$ perle, ciascuna bianca o nera, in un anello che può ruotare. Quante collane diverse?
 
 **Il conto affrettato.** Le file sono $2^3=8$, le rotazioni $3$: $\tfrac83$ è impossibile.
@@ -152,21 +152,21 @@ Per le collane il programma sceglie un rappresentante per ogni classe, la rotazi
 
 ## Gli errori tipici {#errori}
 
-::: errore Moltiplicare scelte che si ostacolano
+::: errore Prodotto di scelte dipendenti
 «Un numero pari di tre cifre diverse: $5$ scelte per l'ultima, $9$ per la prima, $8$ per la seconda.» Se l'ultima è $0$ la prima ha $9$ scelte, altrimenti ne ha $8$. Si separano i due casi: $1\cdot9\cdot8+4\cdot8\cdot8=328$.
 :::
 
-::: errore Contare «almeno» fissando un esempio
+::: errore Conteggio di «almeno uno» con un elemento fissato
 Parole di $3$ lettere, da un alfabeto di $26$, con almeno una A: scegliere il posto della A e riempire gli altri dà $3\cdot26^2=2028$, e conta AAB due volte. Il complementare dà $26^3-25^3=1951$.
 :::
 
-::: errore Dividere senza controllare le classi
+::: errore Quoziente con classi di dimensione diversa
 La regola del quoziente chiede classi tutte uguali. Quando qualche oggetto ha una simmetria, come la collana di un colore solo, i casi speciali si contano a parte.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Prodotti e somme [base]
+::: esercizio Regola del prodotto e regola della somma [base]
 Un menu ha $4$ primi, $5$ secondi e $3$ dolci. Quanti pasti completi? Quanti pasti con un piatto solo? Quanti con primo e secondo, e il dolce facoltativo?
 >>> soluzione
 **Completi.** $4\cdot5\cdot3=60$.
@@ -176,7 +176,7 @@ Un menu ha $4$ primi, $5$ secondi e $3$ dolci. Quanti pasti completi? Quanti pas
 **Dolce facoltativo.** «Niente dolce» è una quarta possibilità: $4\cdot5\cdot4=80$.
 :::
 
-::: esercizio Password corte [base]
+::: esercizio Numero di password brevi [base]
 Quante password di $4$ caratteri si formano con le $26$ lettere minuscole e le $10$ cifre? E quante contengono almeno una cifra?
 >>> soluzione
 **Tutte.** $36^4=1\,679\,616$.
@@ -196,7 +196,7 @@ Quanti rettangoli, quadrati compresi, si vedono in una scacchiera $8\times8$?
 **Il prodotto.** $36^2=1296$. I quadrati sono molti meno: $1+4+9+\dots+64=204$.
 :::
 
-::: esercizio Attorno a un tavolo [medio]
+::: esercizio Disposizioni attorno a un tavolo [medio]
 In quanti modi $6$ persone si siedono a un tavolo rotondo, se contano soltanto i vicini di destra e di sinistra? E se anche la destra e la sinistra si possono scambiare?
 >>> soluzione
 **In fila.** $6!=720$.
@@ -206,7 +206,7 @@ In quanti modi $6$ persone si siedono a un tavolo rotondo, se contano soltanto i
 **Anche lo specchio.** Si divide ancora per $2$: $60$. È il conto giusto anche per i braccialetti di sei perle diverse.
 :::
 
-::: esercizio Regioni e triangoli [avanzato]
+::: esercizio Intersezioni delle diagonali di un poligono [avanzato]
 In un poligono convesso con $n$ vertici, dove tre diagonali non passano mai per lo stesso punto interno, quanti sono i punti d'incontro fra diagonali? E quanti triangoli hanno i vertici fra quelli del poligono e **nessun** lato in comune con esso?
 >>> soluzione
 **Gli incontri.** Quattro vertici danno un quadrilatero, e le sue due diagonali un punto. Viceversa ogni punto d'incontro ha quattro estremi. I punti sono quanti i gruppi di $4$ vertici: $\tfrac{n(n-1)(n-2)(n-3)}{24}$.
@@ -220,21 +220,21 @@ In un poligono convesso con $n$ vertici, dove tre diagonali non passano mai per 
 
 ## Hai capito? {#domande}
 
-::: domanda Moltiplicare o sommare
+::: domanda Scelta fra somma e prodotto
 Da Roma a Milano ci sono $3$ treni e $5$ voli che vanno bene. Per l'andata e il ritorno, con mezzi scelti liberamente, le possibilità sono:
 ( ) $16$ | È la somma di due andate: le scelte successive si moltiplicano.
 ( ) $15$ | È treno per volo: obbliga a usare un mezzo per verso.
 (x) $64$ | $(3+5)$ per l'andata, altrettante per il ritorno.
 :::
 
-::: domanda Quando si divide
+::: domanda Condizione per la regola del quoziente
 Tre medaglie uguali si assegnano a tre persone diverse scelte fra $10$. Si calcola $10\cdot9\cdot8$ e poi:
 ( ) Si lascia così. | Andrebbe bene con oro, argento e bronzo.
 ( ) Si divide per $3$. | I riordini di tre persone sono sei.
 (x) Si divide per $6$. | Ogni terzetto è uscito $3\cdot2\cdot1$ volte: $120$.
 :::
 
-::: domanda Il campanello d'allarme
+::: domanda Risultato non intero di un conteggio
 Un conto per quoziente dà $\tfrac{25}2$. Che cosa significa?
 ( ) Che si arrotonda a $12$. | Un conteggio sbagliato resta sbagliato anche arrotondato.
 (x) Che alcuni oggetti sono stati costruiti un numero diverso di volte. | Vanno separati i casi speciali.

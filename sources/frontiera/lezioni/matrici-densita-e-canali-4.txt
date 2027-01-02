@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dimenticare in due modi ¦ Forgetting in two ways
+::: problema Perdita di energia e perdita di fase ¦ Energy loss and phase loss
 Un qubit superconduttore preparato in $\ket1$ resta lì, in media, circa settanta milionesimi di secondo. Preparato in $\ket+$ perde la memoria anche prima, senza che $\ket0$ e $\ket1$ abbiano cambiato quota. Quanti passi di calcolo si possono fare? E perché i tempi sono due?
 @ A superconducting qubit prepared in $\ket1$ stays there, on average, about seventy millionths of a second. Prepared in $\ket+$ it loses its memory even sooner, without $\ket0$ and $\ket1$ having changed their shares. How many computing steps can be done? And why are there two times?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio quindici lancette girano ciascuna alla sua velocità. La freccia gialla è la loro media, cioè il contrasto che si misura. In basso a destra, la probabilità che il qubit sia ancora in $\ket1$.
 @ In the laboratory fifteen hands turn each at its own speed. The yellow arrow is their average, that is the contrast that is measured. At the bottom right, the probability that the qubit is still in $\ket1$.
-::: previsione Un limite fra i due tempi ¦ A limit between the two times
+::: previsione Valore massimo di $T_2$ ¦ Maximum value of $T_2$
 L'energia si perde con $T_1=60$ microsecondi. Senza nessun altro disturbo, quanto può valere al massimo il tempo $T_2$ del segno?
 @ The energy is lost with $T_1=60$ microseconds. Without any other disturbance, what is the largest possible value of the time $T_2$ of the sign?
 ( ) $30$ microsecondi.
@@ -102,7 +102,7 @@ Nessuna porta può sbagliare meno di così, perché anche la porta migliore dura
 4. Calcola l'errore minimo per porta e confrontalo con quello dichiarato.
 @ Compute the minimum error per gate and compare it with the stated one.
 :::
-::: approfondimento Da un microsecondo a un'ora ¦ From a microsecond to an hour
+::: approfondimento Progressi nei tempi di coerenza ¦ Progress in coherence times
 Nel $1999$ il primo qubit superconduttore perse la coerenza in pochi miliardesimi di secondo. Nel $2025$ un gruppo di Princeton ha pubblicato un transmon di tantalio su silicio con $T_1$ fino a $1{,}68$ millisecondi. Gli atomi neutri tenuti da pinzette di luce hanno raggiunto nello stesso anno $12{,}6$ secondi di coerenza, con più di seimila atomi insieme. Un singolo ione di itterbio, protetto da una lunga serie di echi, ha superato l'ora nel $2021$. La classifica però inganna: le porte degli atomi e degli ioni durano molto più di quelle dei circuiti, e a decidere è il rapporto fra i due tempi.
 @ In $1999$ the first superconducting qubit lost its coherence in a few billionths of a second. In $2025$ a Princeton group published a transmon of tantalum on silicon with $T_1$ up to $1.68$ milliseconds. In the same year neutral atoms held by tweezers of light reached $12.6$ seconds of coherence, with more than six thousand atoms together. A single ytterbium ion, protected by a long series of echoes, passed the hour in $2021$. The ranking is misleading, however: the gates of atoms and ions last much longer than those of circuits, and what decides is the ratio between the two times.
 :::
@@ -118,7 +118,7 @@ Nel $1999$ il primo qubit superconduttore perse la coerenza in pochi miliardesim
 @ **The cost of waiting.** The three factors are $e^{-t/T_2},e^{-t/T_2},e^{-t/T_1}$, and the average fidelity is $\tfrac12+\tfrac13e^{-t/T_2}+\tfrac16e^{-t/T_1}$. For small $t$ we substitute $e^{-u}\approx1-u$. $\square$
 
 # esempi
-::: esempio Un processore del 2024 ¦ A processor of 2024
+::: esempio Tempi caratteristici di un processore ¦ Characteristic times of a processor
 Un processore superconduttore ha $T_1=68$ e $T_2=89$ microsecondi. Quanto vale $T_\varphi$? Quanto sbaglia, al minimo, una porta di $25$ nanosecondi? E un'attesa di $500$ nanosecondi, mentre si leggono altri qubit?
 @ A superconducting processor has $T_1=68$ and $T_2=89$ microseconds. What is $T_\varphi$? What is the minimum error of a gate of $25$ nanoseconds? And of a wait of $500$ nanoseconds, while other qubits are being read?
 **Il segno.** $\tfrac1{89}-\tfrac1{136}\approx0{,}00388$: $T_\varphi\approx258$ microsecondi.
@@ -130,7 +130,7 @@ Un processore superconduttore ha $T_1=68$ e $T_2=89$ microsecondi. Quanto vale $
 **La lettura.** In un circuito affollato i qubit fermi sbagliano più di quelli al lavoro. Per questo si danno impulsi di eco anche a chi aspetta.
 @ **The reading.** In a crowded circuit the idle qubits err more than those at work. That is why echo pulses are given even to those that wait.
 :::
-::: esempio Che cosa dice l'eco ¦ What the echo says
+::: esempio Confronto fra misure con e senza eco ¦ Comparison of measurements with and without echo
 Senza eco il contrasto scende a $\tfrac1e$ in $5$ microsecondi, con l'eco in $60$. Quanto ballano le frequenze?
 @ Without the echo the contrast falls to $\tfrac1e$ in $5$ microseconds, with the echo in $60$. How much do the frequencies wobble?
 **La dispersione.** Trascurando $T_2$, $\tfrac{(\sigma t)^2}2=1$ con $t=5$: $\sigma=\tfrac{\sqrt2}5\approx0{,}28$ radianti per microsecondo.
@@ -140,7 +140,7 @@ Senza eco il contrasto scende a $\tfrac1e$ in $5$ microsecondi, con l'eco in $60
 **La lettura.** Il guadagno di dodici volte dice che il disturbo è lento: resta fermo per tutta la durata di una prova.
 @ **The reading.** The gain of twelve times says that the disturbance is slow: it stays fixed for the whole duration of a trial.
 :::
-::: esempio Un circuito lungo ¦ A long circuit
+::: esempio Errore accumulato in un circuito lungo ¦ Error accumulated in a long circuit
 Un programma ha mille strati di $50$ nanosecondi, su un qubit con $T_1=68$ microsecondi. Con quale probabilità un $\ket1$ arriva in fondo?
 @ A program has a thousand layers of $50$ nanoseconds, on a qubit with $T_1=68$ microseconds. With what probability does a $\ket1$ reach the end?
 **La durata.** $50$ microsecondi.
@@ -193,21 +193,21 @@ Con frequenze ferme l'eco lascia soltanto la perdita $e^{-t/T_2}$. Se la frequen
 @ With fixed frequencies the echo leaves only the loss $e^{-t/T_2}$. If the frequency moves during the trial, the recovery worsens with time, and a single pulse is no longer enough.
 
 # errori
-::: errore Credere che dopo T₁ il qubit sia morto ¦ Believing that after T₁ the qubit is dead
+::: errore Tempo $T_1$ inteso come scadenza ¦ Time $T_1$ understood as a deadline
 $T_1$ è una scala di tempo, senza una scadenza precisa. Dopo $T_1$ un qubit su tre è ancora in $\ket1$, e il calcolo era diventato inaffidabile molto prima.
 @ $T_1$ is a time scale, with no precise deadline. After $T_1$ one qubit in three is still in $\ket1$, and the computation had become unreliable long before.
 :::
-::: errore Confrontare macchine diverse con i secondi ¦ Comparing different machines by the seconds
+::: errore Tempi assoluti confrontati fra macchine diverse ¦ Absolute times compared across machines
 Dieci secondi con porte da un microsecondo e cento microsecondi con porte da venti nanosecondi si confrontano dividendo: dieci milioni di porte contro cinquemila. Poi si guarda l'errore delle porte, che spesso è il vero limite.
 @ Ten seconds with one-microsecond gates and a hundred microseconds with twenty-nanosecond gates are compared by dividing: ten million gates against five thousand. Then one looks at the error of the gates, which is often the real limit.
 :::
-::: errore Aspettarsi che l'eco ripari tutto ¦ Expecting the echo to repair everything
+::: errore Eco applicata alla perdita di energia ¦ Echo applied to the energy loss
 L'eco cancella ciò che resta fermo durante la prova. L'energia persa e i disturbi veloci restano. È una correzione fatta senza sapere quale fosse l'errore, e per questo può riparare un solo tipo di errore.
 @ The echo cancels what stays fixed during the trial. The lost energy and the fast disturbances remain. It is a correction made without knowing what the error was, and so it can repair only one type of error.
 :::
 
 # esercizi
-::: esercizio Ancora acceso? ¦ Still on? [base]
+::: esercizio Probabilità di sopravvivenza ¦ Survival probability [base]
 $T_1=100$ microsecondi. Con quale probabilità $\ket1$ resiste $30$ microsecondi? Dopo quanto tempo resta il $90\%$?
 @ $T_1=100$ microseconds. With what probability does $\ket1$ last $30$ microseconds? After how long does $90\%$ remain?
 >>> soluzione
@@ -217,7 +217,7 @@ $T_1=100$ microsecondi. Con quale probabilità $\ket1$ resiste $30$ microsecondi
 **Il tempo.** $-100\ln0{,}9\approx10{,}5$ microsecondi.
 @ **The time.** $-100\ln0.9\approx10.5$ microseconds.
 :::
-::: esercizio Il disturbo del segno ¦ The disturbance of the sign [base]
+::: esercizio Tempo di puro sfasamento ¦ Pure dephasing time [base]
 $T_1=80$ e $T_2=100$ microsecondi. Quanto vale $T_\varphi$? Se si raddoppia $T_1$, quanto diventa $T_2$?
 @ $T_1=80$ and $T_2=100$ microseconds. What is $T_\varphi$? If $T_1$ is doubled, what does $T_2$ become?
 >>> soluzione
@@ -227,7 +227,7 @@ $T_1=80$ e $T_2=100$ microsecondi. Quanto vale $T_\varphi$? Se si raddoppia $T_1
 **Raddoppiando.** $\tfrac1{320}+0{,}00375=0{,}006875$: $T_2\approx145$ microsecondi, meno del doppio.
 @ **Doubling.** $\tfrac1{320}+0.00375=0.006875$: $T_2\approx145$ microseconds, less than double.
 :::
-::: esercizio Un annuncio sospetto ¦ A suspicious announcement [medio]
+::: esercizio Valori incompatibili con il limite ¦ Values incompatible with the limit [medio]
 Un comunicato dichiara $T_1=70$ e $T_2=150$ microsecondi. Che cosa non torna? Quale spiegazione può averlo prodotto?
 @ A press release states $T_1=70$ and $T_2=150$ microseconds. What does not add up? What explanation may have produced it?
 >>> soluzione
@@ -237,7 +237,7 @@ Un comunicato dichiara $T_1=70$ e $T_2=150$ microsecondi. Che cosa non torna? Qu
 **Le spiegazioni.** Le due misure sono state fatte su qubit diversi, o in momenti diversi: $T_1$ oscilla di ora in ora. Oppure sono i valori migliori di ciascuno, invece delle medie.
 @ **The explanations.** The two measurements were made on different qubits, or at different moments: $T_1$ fluctuates from hour to hour. Or they are the best values of each, instead of the averages.
 :::
-::: esercizio Dieci chilohertz ¦ Ten kilohertz [medio]
+::: esercizio Sfasamento da distribuzione di frequenze ¦ Dephasing from a frequency distribution [medio]
 Le frequenze di un qubit si spargono a campana con deviazione di $10$ chilohertz. Dopo quanto tempo il contrasto è metà, senza eco e trascurando $T_2$?
 @ The frequencies of a qubit are spread in a bell curve with deviation $10$ kilohertz. After how long is the contrast one half, without the echo and neglecting $T_2$?
 >>> soluzione
@@ -247,7 +247,7 @@ Le frequenze di un qubit si spargono a campana con deviazione di $10$ chilohertz
 **Il tempo.** $\tfrac{(\sigma t)^2}2=\ln2$: $t=\tfrac{\sqrt{2\ln2}}\sigma\approx\tfrac{1{,}177}{0{,}0628}\approx18{,}7$ microsecondi.
 @ **The time.** $\tfrac{(\sigma t)^2}2=\ln2$: $t=\tfrac{\sqrt{2\ln2}}\sigma\approx\tfrac{1.177}{0.0628}\approx18.7$ microseconds.
 :::
-::: esercizio Due impulsi invece di uno ¦ Two pulses instead of one [avanzato]
+::: esercizio Doppia eco con deriva lineare ¦ Double echo with linear drift [avanzato]
 Durante la prova la frequenza si sposta a velocità costante: $\delta(t)=\delta_0+vt$. Quanta fase resta dopo un'eco a metà? E con due impulsi, a un quarto e a tre quarti della durata $T$?
 @ During the trial the frequency shifts at constant speed: $\delta(t)=\delta_0+vt$. How much phase remains after an echo halfway? And with two pulses, at one quarter and three quarters of the duration $T$?
 >>> soluzione
@@ -262,7 +262,7 @@ Durante la prova la frequenza si sposta a velocità costante: $\delta(t)=\delta_
 :::
 
 # domande
-::: domanda Due tempi ¦ Two times
+::: domanda Interventi utili contro lo sfasamento ¦ Useful measures against dephasing
 Un qubit ha $T_1=100$ e $T_2=10$ microsecondi. Che cosa conviene migliorare?
 @ A qubit has $T_1=100$ and $T_2=10$ microseconds. What is it best to improve?
 ( ) Il contatto con l'ambiente che ruba energia. | Contribuisce per $\tfrac1{200}$ al ritmo $\tfrac1{10}$: quasi nulla.
@@ -272,7 +272,7 @@ Un qubit ha $T_1=100$ e $T_2=10$ microsecondi. Che cosa conviene migliorare?
 (x) I disturbi che fanno ballare la frequenza. | $\tfrac1{T_\varphi}=0{,}1-0{,}005$: quasi tutto il ritmo viene da lì.
 @ The disturbances that make the frequency wobble. | $\tfrac1{T_\varphi}=0.1-0.005$: almost all the rate comes from there.
 :::
-::: domanda L'impulso a metà ¦ The pulse halfway
+::: domanda Posizione temporale dell'impulso di eco ¦ Timing of the echo pulse
 Perché l'impulso dell'eco si dà esattamente a metà della prova?
 @ Why is the echo pulse given exactly halfway through the trial?
 ( ) Per dare all'energia il tempo di ritornare. | L'energia persa resta nell'ambiente.
@@ -282,7 +282,7 @@ Perché l'impulso dell'eco si dà esattamente a metà della prova?
 (x) Perché la fase accumulata dopo sia uguale a quella di prima, con il segno opposto. | Con tempi diversi resterebbe $\delta$ per la differenza.
 @ So that the phase accumulated afterwards is equal to that before, with the opposite sign. | With different times $\delta$ times the difference would remain.
 :::
-::: domanda Aspettare costa ¦ Waiting costs
+::: domanda Durata delle porte e qualità del calcolo ¦ Gate duration and quality of the computation
 Due macchine hanno gli stessi $T_1$ e $T_2$. Nella prima le porte durano $20$ nanosecondi, nella seconda $200$. Quale errore minimo per porta hanno?
 @ Two machines have the same $T_1$ and $T_2$. In the first the gates last $20$ nanoseconds, in the second $200$. What minimum error per gate do they have?
 ( ) La prima più grande, perché le porte veloci sono imprecise. | Può accadere, per altri motivi: il limite dovuto alla coerenza va nel verso opposto.

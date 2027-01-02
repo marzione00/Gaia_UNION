@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre lampadine per tutti i colori
+::: problema Sintesi additiva dei colori
 Ogni punto di uno schermo contiene tre minuscole sorgenti: una rossa, una verde, una blu. Regolandone l'intensità si ottengono milioni di colori. Ne basterebbero due? Ne servirebbe una quarta? E se i due colori scelti per due sorgenti fossero quasi uguali, che cosa andrebbe perso?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due frecce quasi uguali
+::: previsione Combinazione di vettori quasi paralleli
 Si vuole raggiungere il punto $(3,2)$ combinando $\vect{b}_1=(1,1)$ e $\vect{b}_2=(1,\,0{,}9)$, due frecce che puntano quasi nella stessa direzione. Che cosa succede?
 ( ) È impossibile, perché le due frecce sono troppo simili.
 ( ) Bastano quantità piccole, più o meno $1{,}5$ e $1{,}5$.
@@ -87,7 +87,7 @@ Per sapere se dei vettori di $\mathbb{R}^n$ sono indipendenti si mettono in colo
 
 Ne segue subito un limite: più di $n$ vettori di $\mathbb{R}^n$ sono sempre dipendenti, perché una matrice con $n$ righe ha al massimo $n$ pivot, e qualche colonna ne resta priva.
 
-::: approfondimento Che cosa vede davvero l'occhio
+::: approfondimento Metamerismo
 La luce che arriva da un oggetto è una curva: un'intensità per ogni lunghezza d'onda, quindi un'infinità di numeri. L'occhio la riassume in tre, perché ha tre tipi di recettori sensibili al colore. Due luci fisicamente diverse che producono gli stessi tre numeri appaiono identiche: è il motivo per cui uno schermo con tre sorgenti può imitare un tramonto. La dimensione tre appartiene quindi all'osservatore, più che alla luce. Molti uccelli hanno quattro tipi di recettori, e ai loro occhi i nostri schermi mancherebbero di un ingrediente.
 :::
 
@@ -101,7 +101,7 @@ Viceversa, se $\vect{v}_j$ è combinazione degli altri, portandolo dalla loro pa
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre vettori nello spazio
+::: esempio Verifica di indipendenza nello spazio
 I vettori $(1,2,1)$, $(2,1,3)$, $(4,5,5)$ sono indipendenti?
 
 **La riduzione.** Si mettono in colonna: $\begin{pmatrix}1&2&4\\2&1&5\\1&3&5\end{pmatrix}$. Con $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ le righe diventano $(0,-3,-3)$ e $(0,1,1)$, e con $R_3\leftarrow R_3+\tfrac13R_2$ l'ultima si azzera.
@@ -111,7 +111,7 @@ I vettori $(1,2,1)$, $(2,1,3)$, $(4,5,5)$ sono indipendenti?
 **La lettura.** I tre vettori stanno in uno stesso piano, generato dai primi due. Il terzo si può togliere senza perdere nessun punto raggiungibile.
 :::
 
-::: esempio Un quarto colore
+::: esempio Aggiunta di una quarta sorgente
 Su uno schermo il giallo $(1,1,0)$ si ottiene accendendo rosso $(1,0,0)$ e verde $(0,1,0)$ in parti uguali. Che cosa aggiunge una quarta sorgente gialla?
 
 **L'algebra.** Il giallo è combinazione dei primi due: i quattro vettori sono dipendenti e lo spazio generato resta $\mathbb{R}^3$. Le ricette diventano infinite: $(1,1,0)$ si scrive $1R+1V$, oppure $1G$, oppure $\tfrac12R+\tfrac12V+\tfrac12G$.
@@ -119,7 +119,7 @@ Su uno schermo il giallo $(1,1,0)$ si ottiene accendendo rosso $(1,0,0)$ e verde
 **La realtà.** Le intensità vere hanno un minimo, zero, e un massimo. Con questi limiti la quarta sorgente può servire: raddoppia la luminosità massima del giallo. L'algebra lineare descrive le combinazioni possibili, e i vincoli fisici vanno aggiunti a parte.
 :::
 
-::: esempio Trovare le coordinate
+::: esempio Coordinate in una base assegnata
 Scrivere $(7,1)$ come combinazione di $\vect{b}_1=(2,1)$ e $\vect{b}_2=(1,-2)$.
 
 **Il sistema.** $2x+y=7$ e $x-2y=1$. Dalla seconda $x=1+2y$, e nella prima $2+5y=7$, quindi $y=1$ e $x=3$.
@@ -127,7 +127,7 @@ Scrivere $(7,1)$ come combinazione di $\vect{b}_1=(2,1)$ e $\vect{b}_2=(1,-2)$.
 **Il controllo.** $3(2,1)+(1,-2)=(7,1)$. Rispetto a questa base il punto ha coordinate $(3,1)$.
 :::
 
-::: esempio Un robot che scorre di lato
+::: esempio Comandi ridondanti di un robot
 Un robot con ruote speciali ha tre comandi di movimento: avanti $(0,1)$, di lato $(1,0)$, in diagonale $(1,1)$, ciascuno con una velocità positiva o negativa. Uno dei motori si guasta. Quali guasti lo lasciano capace di raggiungere ogni punto?
 
 **Due a due.** Avanti e di lato generano il piano; avanti e diagonale anche, perché $(1,1)-(0,1)=(1,0)$; di lato e diagonale anche, per lo stesso motivo. Qualunque comando si rompa, gli altri due bastano.
@@ -137,21 +137,21 @@ Un robot con ruote speciali ha tre comandi di movimento: avanti $(0,1)$, di lato
 
 ## Gli errori tipici {#errori}
 
-::: errore Controllare i vettori a due a due
+::: errore Indipendenza verificata a coppie
 Tre vettori possono avere direzioni tutte diverse ed essere dipendenti lo stesso, come $(1,0)$, $(0,1)$, $(1,1)$. L'indipendenza riguarda l'intero gruppo, e si controlla con una sola riduzione.
 :::
 
-::: errore Pensare che ogni vettore dipendente sia di troppo
+::: errore Rimozione di un vettore indispensabile
 Fra $(1,0,0)$, $(2,0,0)$, $(0,1,0)$ il terzo è insostituibile, benché il gruppo sia dipendente. Si può togliere uno dei primi due, a scelta.
 :::
 
-::: errore Dimenticare il vettore nullo
+::: errore Vettore nullo e dipendenza
 Un gruppo che contiene $\vect{0}$ è sempre dipendente: basta moltiplicarlo per $1$ e tutti gli altri per $0$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dentro o fuori [base]
+::: esercizio Appartenenza a uno spazio generato [base]
 Il vettore $(1,4)$ sta nello spazio generato da $(2,1)$ e $(1,3)$? Con quali coefficienti?
 >>> soluzione
 **Il sistema.** $2x+y=1$, $x+3y=4$.
@@ -161,7 +161,7 @@ Il vettore $(1,4)$ sta nello spazio generato da $(2,1)$ e $(1,3)$? Con quali coe
 **La risposta.** Sì, e i coefficienti sono unici, perché i due vettori hanno direzioni diverse.
 :::
 
-::: esercizio Dipendenti per quale valore [base]
+::: esercizio Dipendenza al variare di un parametro [base]
 Per quale $k$ i vettori $(1,k)$ e $(k,9)$ sono dipendenti?
 >>> soluzione
 **La condizione.** Due vettori del piano sono dipendenti quando il determinante è nullo: $9-k^2=0$.
@@ -169,7 +169,7 @@ Per quale $k$ i vettori $(1,k)$ e $(k,9)$ sono dipendenti?
 **I valori.** $k=3$ dà $(1,3)$ e $(3,9)$, il triplo; $k=-3$ dà $(1,-3)$ e $(-3,9)$, meno il triplo.
 :::
 
-::: esercizio Togliere il superfluo [medio]
+::: esercizio Estrazione di un insieme indipendente [medio]
 Quanti e quali dei vettori $(1,1,0)$, $(0,1,1)$, $(1,2,1)$, $(1,0,-1)$ bastano a generare lo stesso spazio?
 >>> soluzione
 **In colonna.** $\begin{pmatrix}1&0&1&1\\1&1&2&0\\0&1&1&-1\end{pmatrix}$. Con $R_2\leftarrow R_2-R_1$ la seconda riga è $(0,1,1,-1)$, uguale alla terza.
@@ -179,7 +179,7 @@ Quanti e quali dei vettori $(1,1,0)$, $(0,1,1)$, $(1,2,1)$, $(1,0,-1)$ bastano a
 **Le relazioni.** Il terzo è la loro somma, il quarto la differenza $(1,1,0)-(0,1,1)$. Tutti e quattro stanno nel piano $x-y+z=0$.
 :::
 
-::: esercizio Somme e differenze [medio]
+::: esercizio Indipendenza di somma e differenza [medio]
 I vettori $\vect{u},\vect{v}$ sono indipendenti. Lo sono anche $\vect{u}+\vect{v}$ e $\vect{u}-\vect{v}$? E $\vect{u}+\vect{v}$, $\vect{v}+\vect{w}$, $\vect{u}-\vect{w}$, se $\vect{u},\vect{v},\vect{w}$ sono indipendenti?
 >>> soluzione
 **La prima coppia.** Da $a(\vect{u}+\vect{v})+b(\vect{u}-\vect{v})=\vect{0}$ si ha $(a+b)\vect{u}+(a-b)\vect{v}=\vect{0}$, quindi $a+b=0$ e $a-b=0$. L'unica soluzione è $a=b=0$: sono indipendenti.
@@ -187,7 +187,7 @@ I vettori $\vect{u},\vect{v}$ sono indipendenti. Lo sono anche $\vect{u}+\vect{v
 **La terna.** Sottraendo il secondo dal primo: $(\vect{u}+\vect{v})-(\vect{v}+\vect{w})=\vect{u}-\vect{w}$. Il terzo è combinazione dei primi due, quindi i tre sono dipendenti.
 :::
 
-::: esercizio Aggiungere un vettore [avanzato]
+::: esercizio Estensione di un insieme indipendente [avanzato]
 $\vect{v}_1,\dots,\vect{v}_k$ sono indipendenti e $\vect{w}$ sta fuori dal loro spazio generato. Dimostra che $\vect{v}_1,\dots,\vect{v}_k,\vect{w}$ sono ancora indipendenti.
 >>> soluzione
 **L'ipotesi da esaminare.** Sia $c_1\vect{v}_1+\dots+c_k\vect{v}_k+d\,\vect{w}=\vect{0}$.
@@ -201,21 +201,21 @@ $\vect{v}_1,\dots,\vect{v}_k$ sono indipendenti e $\vect{w}$ sta fuori dal loro 
 
 ## Hai capito? {#domande}
 
-::: domanda Quattro vettori nello spazio
+::: domanda Dipendenza di quattro vettori nello spazio
 Si scelgono quattro vettori qualsiasi di $\mathbb{R}^3$. Che cosa si può dire con certezza?
 ( ) Generano tutto $\mathbb{R}^3$. | Possono anche stare tutti su una retta: il numero da solo non basta.
 (x) Sono dipendenti. | Una matrice con tre righe ha al massimo tre pivot, quindi almeno una delle quattro colonne ne è priva.
 ( ) Tre di loro sono indipendenti. | Dipende dalla scelta; con quattro vettori di un piano al massimo due sono indipendenti.
 :::
 
-::: domanda Una relazione fra vettori
+::: domanda Conclusioni da una relazione lineare
 Si sa che $2\vect{u}-3\vect{v}+0\vect{w}=\vect{0}$. Quale conclusione è corretta?
 ( ) $\vect{w}$ è combinazione degli altri due. | Il suo coefficiente è zero, quindi la relazione tace su $\vect{w}$.
 ( ) I tre vettori sono indipendenti. | Esiste una combinazione nulla con coefficienti diversi da zero: è la definizione di dipendenza.
 (x) $\vect{u}$ è un multiplo di $\vect{v}$. | Si ricava $\vect{u}=\tfrac32\vect{v}$, dividendo per il coefficiente $2$.
 :::
 
-::: domanda Lo stesso punto, altre frecce
+::: domanda Coordinate e cambiamento di frecce
 Rispetto alle frecce $(1,0)$ e $(0,1)$ un punto ha coordinate $(4,2)$. Quali sono le sue coordinate rispetto a $(2,0)$ e $(0,2)$?
 (x) $(2,1)$ | Le frecce sono lunghe il doppio, quindi ne serve la metà.
 ( ) $(8,4)$ | Raddoppiare le frecce dimezza le copie necessarie: le due cose vanno in verso opposto.

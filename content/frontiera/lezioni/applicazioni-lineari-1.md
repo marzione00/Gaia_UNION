@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una scritta che si inclina
+::: problema Trasformazione di un carattere tipografico
 Un programma di grafica trasforma una lettera dritta in una lettera inclinata, poi la allarga, la ruota, la proietta come un'ombra. Il disegno contiene migliaia di punti. Occorre una regola diversa per ciascuno, oppure basta sapere dove finiscono pochissimi punti per conoscere la sorte di tutti gli altri?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Indovinare la matrice
+::: previsione Matrice dalle immagini delle frecce
 Si vuole una trasformazione che lasci ferma la freccia $(1,0)$ e porti $(0,1)$ in $(1,1)$. Che cosa succede al punto $(2,3)$?
 ( ) Resta in $(2,3)$.
 ( ) Va in $(3,4)$, perché si aggiunge $(1,1)$.
@@ -83,7 +83,7 @@ Combinando queste cinque azioni se ne ottengono molte altre, e il prodotto fra m
 
 Le dimensioni possono anche cambiare. Una matrice $2\times 3$ porta lo spazio nel piano, come fa una macchina fotografica; una $3\times 2$ porta il piano nello spazio, come un foglio appoggiato di traverso in una stanza.
 
-::: approfondimento Quasi tutto è lineare, visto da vicino
+::: approfondimento Linearizzazione
 La gittata di un proiettile, la crescita di una popolazione, il riscaldamento di un filo sono descritti da funzioni curve, prive delle due proprietà della definizione. Se però ci si limita a piccole variazioni attorno a un punto, ogni funzione regolare si comporta quasi come un'applicazione lineare, e la matrice che la descrive raccoglie le derivate. È lo stesso motivo per cui la Terra appare piatta in un campo di calcio. L'algebra lineare serve quindi anche dove le leggi sono curve: si lavora su un tratto piccolo, si risolve il problema lineare, si avanza, e si ricomincia.
 :::
 
@@ -101,7 +101,7 @@ Il secondo membro è il prodotto della matrice con colonne $T(\vect{e}_1),\dots,
 
 ## Esempi svolti {#esempi}
 
-::: esempio La matrice di una rotazione
+::: esempio Matrice di una rotazione di 90 gradi
 Trovare la matrice della rotazione di $90°$ in senso antiorario, e quella di $30°$.
 
 **Novanta gradi.** $(1,0)$ va in $(0,1)$, e $(0,1)$ va in $(-1,0)$. In colonna: $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
@@ -111,7 +111,7 @@ Trovare la matrice della rotazione di $90°$ in senso antiorario, e quella di $3
 **Un punto.** $(2,0)$ ruotato di $30°$ diventa $(\sqrt3,1)$: la distanza dall'origine è $\sqrt{3+1}=2$, come prima.
 :::
 
-::: esempio Riconoscere una funzione lineare
+::: esempio Verifica di linearità
 Quali sono lineari: $f(x,y)=(x+2y,\;3x)$; $g(x,y)=(x+1,\;y)$; $h(x,y)=(xy,\;y)$?
 
 **La prima.** Ogni componente è una somma di multipli delle coordinate: $f$ è il prodotto per $\begin{pmatrix}1&2\\3&0\end{pmatrix}$, quindi è lineare.
@@ -121,7 +121,7 @@ Quali sono lineari: $f(x,y)=(x+2y,\;3x)$; $g(x,y)=(x+1,\;y)$; $h(x,y)=(xy,\;y)$?
 **La terza.** Tiene ferma l'origine, e però $h(2,2)=(4,2)$ mentre $2h(1,1)=(2,2)$. Il controllo sull'origine può scartare, e per confermare serve la definizione.
 :::
 
-::: esempio Una ricetta di produzione
+::: esempio Matrice di una produzione
 Una sartoria usa $2$ metri di stoffa e $3$ ore per una giacca, $1$ metro e $1$ ora per una camicia. L'ordine $(g,c)$ diventa materiale e lavoro.
 
 **La matrice.** Le colonne sono i fabbisogni di un capo: $\begin{pmatrix}2&1\\3&1\end{pmatrix}$.
@@ -131,7 +131,7 @@ Una sartoria usa $2$ metri di stoffa e $3$ ore per una giacca, $1$ metro e $1$ o
 **L'ipotesi nascosta.** Dire che la funzione è lineare significa che due ordini insieme costano la somma dei costi. Uno sconto sulla quantità, o un'ora fissa per preparare la macchina, romperebbe questa proprietà.
 :::
 
-::: esempio Un'ombra sul pavimento
+::: esempio Proiezione obliqua
 Il sole è inclinato, e l'ombra di un punto a quota $z$ si sposta di $\tfrac12z$ verso est rispetto alla verticale. Dove cade l'ombra di $(x,y,z)$, e con quale matrice?
 
 **Le tre frecce.** I punti sul pavimento coincidono con la propria ombra, quindi $(1,0,0)$ va in $(1,0)$ e $(0,1,0)$ in $(0,1)$. Il punto $(0,0,1)$, a un metro di altezza, proietta l'ombra in $\left(\tfrac12,0\right)$.
@@ -143,21 +143,21 @@ Il sole è inclinato, e l'ombra di un punto a quota $z$ si sposta di $\tfrac12z$
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiamare lineare ogni retta
+::: errore Retta non passante per l'origine
 La funzione $y=3x+2$ ha per grafico una retta, e però $f(0)=2$. Nel senso di questa lezione è lineare soltanto $y=mx$; con un termine costante si parla di funzione **affine**.
 :::
 
-::: errore Mettere le immagini in riga
+::: errore Immagini disposte per righe
 Se $T(\vect{e}_1)=(1,3)$ e $T(\vect{e}_2)=(2,0)$, la matrice è $\begin{pmatrix}1&2\\3&0\end{pmatrix}$. Scrivendo le immagini in riga si ottiene la trasposta, che descrive un'altra trasformazione.
 :::
 
-::: errore Aspettarsi che angoli e lunghezze si conservino
+::: errore Conservazione di angoli e lunghezze
 Rotazioni e riflessioni li conservano. Una matrice generica conserva il parallelismo e i rapporti fra lunghezze sulla stessa retta, e deforma tutto il resto.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalle immagini alla matrice [base]
+::: esercizio Matrice dalle immagini della base canonica [base]
 $T$ è lineare, con $T(1,0)=(2,-1)$ e $T(0,1)=(0,3)$. Scrivi la matrice e calcola $T(4,2)$.
 >>> soluzione
 **La matrice.** $\begin{pmatrix}2&0\\-1&3\end{pmatrix}$.
@@ -165,7 +165,7 @@ $T$ è lineare, con $T(1,0)=(2,-1)$ e $T(0,1)=(0,3)$. Scrivi la matrice e calcol
 **L'immagine.** $4(2,-1)+2(0,3)=(8,2)$.
 :::
 
-::: esercizio Che trasformazione è [base]
+::: esercizio Descrizione geometrica di tre matrici [base]
 Descrivi a parole l'effetto di $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$, $\begin{pmatrix}0&0\\0&1\end{pmatrix}$.
 >>> soluzione
 **La prima.** Scambia le due frecce: è la riflessione rispetto alla retta $y=x$.
@@ -175,7 +175,7 @@ Descrivi a parole l'effetto di $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\begin{p
 **La terza.** Annulla la prima e conserva la seconda: è la proiezione sull'asse $y$.
 :::
 
-::: esercizio Due immagini qualsiasi [medio]
+::: esercizio Matrice da due immagini generiche [medio]
 $T$ è lineare, $T(1,1)=(3,1)$ e $T(1,-1)=(1,5)$. Trova la matrice.
 >>> soluzione
 **La prima freccia.** $(1,0)=\tfrac12(1,1)+\tfrac12(1,-1)$, quindi $T(1,0)=\tfrac12(3,1)+\tfrac12(1,5)=(2,3)$.
@@ -185,7 +185,7 @@ $T$ è lineare, $T(1,1)=(3,1)$ e $T(1,-1)=(1,5)$. Trova la matrice.
 **La matrice.** $\begin{pmatrix}2&1\\3&-2\end{pmatrix}$. Controllo: applicata a $(1,1)$ dà $(3,1)$.
 :::
 
-::: esercizio Riflettere su una retta qualsiasi [medio]
+::: esercizio Riflessione rispetto a una retta [medio]
 Trova la matrice della riflessione rispetto alla retta che forma un angolo $\theta$ con l'asse $x$.
 >>> soluzione
 **La prima freccia.** $(1,0)$ sta a un angolo $-\theta$ dalla retta, e la sua immagine a un angolo $+\theta$: finisce nella direzione $2\theta$, in $(\cos2\theta,\sin2\theta)$.
@@ -195,7 +195,7 @@ Trova la matrice della riflessione rispetto alla retta che forma un angolo $\the
 **La matrice.** $\begin{pmatrix}\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta\end{pmatrix}$, con determinante $-1$. Per $\theta=0$ si ritrova la riflessione rispetto all'asse $x$, per $\theta=45°$ quella rispetto a $y=x$.
 :::
 
-::: esercizio Basta la prima proprietà? [avanzato]
+::: esercizio Additività e omogeneità [avanzato]
 Una funzione $T$ soddisfa $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ per ogni coppia. Dimostra che $T(q\vect{v})=qT(\vect{v})$ per ogni numero razionale $q$.
 >>> soluzione
 **Gli interi positivi.** $T(2\vect{v})=T(\vect{v}+\vect{v})=2T(\vect{v})$, e per induzione $T(n\vect{v})=nT(\vect{v})$.
@@ -209,21 +209,21 @@ Una funzione $T$ soddisfa $T(\vect{u}+\vect{v})=T(\vect{u})+T(\vect{v})$ per ogn
 
 ## Hai capito? {#domande}
 
-::: domanda Una colonna nulla
+::: domanda Significato di una colonna nulla
 La prima colonna di una matrice $2\times 2$ è $(0,0)$. Che cosa fa la trasformazione?
 ( ) Lascia fermo l'asse $x$. | Un vettore fermo avrebbe se stesso come immagine; qui la freccia $(1,0)$ va nell'origine.
 (x) Schiaccia l'asse $x$ sull'origine. | $T(x,0)=x\,T(\vect{e}_1)=\vect{0}$.
 ( ) Manda tutto nell'origine. | La seconda colonna può essere diversa da zero, e allora $(0,1)$ si salva.
 :::
 
-::: domanda Due punti noti
+::: domanda Determinazione da due immagini
 Di una trasformazione lineare del piano si conoscono le immagini di $(1,2)$ e di $(2,4)$. Si può ricostruire tutta la matrice?
 (x) No, perché i due vettori sono sulla stessa retta. | La seconda immagine è il doppio della prima e non aggiunge nulla.
 ( ) Sì, due immagini bastano sempre nel piano. | Bastano quando i due vettori formano una base.
 ( ) No, perché servono le immagini di $(1,0)$ e $(0,1)$. | Vanno bene le immagini di qualunque base, da cui quelle si ricavano.
 :::
 
-::: domanda Forma di una matrice
+::: domanda Dimensioni della matrice associata
 Un'applicazione lineare porta vettori con cinque componenti in vettori con due. Che dimensioni ha la sua matrice?
 ( ) $5\times 2$ | Avrebbe due colonne, cioè le immagini di due soli vettori della base.
 (x) $2\times 5$ | Cinque colonne, una per vettore della base di partenza, ciascuna con due componenti.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Due scommesse che sembrano uguali
+::: problema Scommesse del cavaliere de Méré
 Un giocatore del Seicento vinceva scommettendo di ottenere almeno un sei in quattro lanci di un dado. Passò a una scommessa che gli pareva identica: almeno un doppio sei in ventiquattro lanci di due dadi. Il doppio sei è sei volte più raro, e i lanci sono sei volte di più. Eppure cominciò a perdere. Perché?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quattro e ventiquattro
+::: previsione Quattro lanci e ventiquattro lanci doppi
 Quale delle due scommesse supera la metà?
 ( ) Tutte e due, con lo stesso valore: $\tfrac46=\tfrac{24}{36}$.
 (x) Soltanto la prima, di poco.
@@ -81,7 +81,7 @@ Se gli eventi $H_1,\dots,H_n$ sono disgiunti e coprono $\Omega$, allora $P(E)=\s
 | $A$ e $B$ | $P(A\mid B)\,P(B)$ | sempre |
 | almeno uno fra $n$ | $1-(1-p)^n$ | indipendenti, tutti di probabilità $p$ |
 
-::: approfondimento Che cosa misura una probabilità
+::: approfondimento Interpretazioni della probabilità
 Per alcuni la probabilità è una frequenza: la quota a cui si avvicina il numero di successi ripetendo l'esperimento molte volte. Per altri è un grado di fiducia, quello che una persona coerente traduce in scommesse accettabili. La prima lettura si adatta ai dadi e ai pezzi di una fabbrica; la seconda si applica anche a fatti unici, come l'esito di un processo o la presenza di acqua su un certo pianeta. Gli assiomi, scritti da Kolmogorov nel 1933, valgono per entrambe: Bruno de Finetti mostrò che chi scommette violandoli può essere portato a perdere con certezza. Il disaccordo riguarda il significato dei numeri, e le regole di calcolo restano comuni.
 :::
 
@@ -97,7 +97,7 @@ Per alcuni la probabilità è una frequenza: la quota a cui si avvicina il numer
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre server e un errore
+::: esempio Probabilità totale e causa di un errore
 Un sito distribuisce le richieste a tre server: il $50\%$ al primo, il $30\%$ al secondo, il $20\%$ al terzo. Le richieste che falliscono sono una su mille, cinque su mille e venti su mille. Quante falliscono in tutto? Una richiesta è fallita: da dove viene?
 
 **Il totale.** $0{,}5\cdot 0{,}001+0{,}3\cdot 0{,}005+0{,}2\cdot 0{,}02=0{,}0005+0{,}0015+0{,}004=0{,}006$.
@@ -107,7 +107,7 @@ Un sito distribuisce le richieste a tre server: il $50\%$ al primo, il $30\%$ al
 **La decisione.** Conviene riparare il terzo, che riceve un quinto del traffico e causa due terzi dei guasti.
 :::
 
-::: esempio Indipendenti a coppie, legati in tre
+::: esempio Indipendenza a coppie e indipendenza completa
 Si lanciano due monete eque. $A$: la prima dà testa. $B$: la seconda dà testa. $C$: le due monete danno lo stesso risultato. Sono indipendenti?
 
 **Le coppie.** Ogni evento ha probabilità $\tfrac12$. $A\cap B$, $A\cap C$ e $B\cap C$ coincidono con «testa e testa», di probabilità $\tfrac14=\tfrac12\cdot\tfrac12$: a due a due sono indipendenti.
@@ -117,7 +117,7 @@ Si lanciano due monete eque. $A$: la prima dà testa. $B$: la seconda dà testa.
 **L'uso.** Su questa proprietà si basano le schiere di dischi con un bit di controllo: ogni disco, da solo, tace sul contenuto degli altri, e due insieme ricostruiscono il terzo.
 :::
 
-::: esempio Copie di riserva
+::: esempio Affidabilità di copie multiple
 Un disco si guasta in un anno con probabilità $0{,}02$. Con tre copie su dischi indipendenti, quanto è probabile perdere tutto? E se i tre dischi fossero nella stessa stanza, con un incendio all'anno ogni mille?
 
 **Indipendenti.** $0{,}02^3=0{,}000008$: otto casi su un milione.
@@ -129,21 +129,21 @@ Un disco si guasta in un anno con probabilità $0{,}02$. Con tre copie su dischi
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere disgiunti e indipendenti
+::: errore Eventi disgiunti creduti indipendenti
 Due eventi disgiunti di probabilità positiva sono legati quanto è possibile: se accade uno, l'altro diventa impossibile. L'indipendenza chiede che la loro parte comune abbia peso $P(A)P(B)$, maggiore di zero.
 :::
 
-::: errore Sommare probabilità di eventi che si sovrappongono
+::: errore Somma di probabilità di eventi sovrapposti
 La somma $P(A)+P(B)$ è sempre un limite superiore per $P(A\cup B)$, e può superare uno. Per «almeno uno» conviene quasi sempre passare dal contrario, «nessuno».
 :::
 
-::: errore Moltiplicare per abitudine
+::: errore Regola del prodotto senza indipendenza
 La regola del prodotto è un'ipotesi sul mondo. Prima di usarla ci si chiede se esiste una causa capace di muovere insieme i due eventi: la stessa corrente elettrica, lo stesso clima, lo stesso programmatore.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Cuori o figure [base]
+::: esercizio Unione di due eventi su un mazzo [base]
 Da un mazzo di $52$ carte, con tre figure per seme, si estrae una carta. Quanto è probabile che sia di cuori oppure una figura? I due eventi sono indipendenti?
 >>> soluzione
 **L'unione.** $\tfrac{13}{52}+\tfrac{12}{52}-\tfrac{3}{52}=\tfrac{22}{52}=\tfrac{11}{26}$.
@@ -151,7 +151,7 @@ Da un mazzo di $52$ carte, con tre figure per seme, si estrae una carta. Quanto 
 **L'indipendenza.** $\tfrac14\cdot\tfrac{12}{52}=\tfrac{3}{52}$, proprio la parte comune: sono indipendenti, perché ogni seme ha la stessa quota di figure.
 :::
 
-::: esercizio Dieci pacchetti [base]
+::: esercizio Perdita di pacchetti in una sequenza [base]
 Ogni pacchetto di dati si perde con probabilità $0{,}02$, indipendentemente dagli altri. Quanto è probabile che su dieci se ne perda almeno uno?
 >>> soluzione
 **Il contrario.** Tutti arrivano: $0{,}98^{10}\approx 0{,}817$.
@@ -159,7 +159,7 @@ Ogni pacchetto di dati si perde con probabilità $0{,}02$, indipendentemente dag
 **La risposta.** Circa $0{,}183$. La somma $10\cdot 0{,}02=0{,}2$ è un limite superiore, vicino perché le perdite doppie sono rare.
 :::
 
-::: esercizio Ricavare l'intersezione [medio]
+::: esercizio Indipendenza dall'intersezione [medio]
 $P(A)=0{,}5$, $P(B)=0{,}4$, $P(A\cup B)=0{,}7$. I due eventi sono indipendenti? Quanto vale $P(A\mid B^c)$?
 >>> soluzione
 **L'intersezione.** $0{,}5+0{,}4-0{,}7=0{,}2$.
@@ -169,7 +169,7 @@ $P(A)=0{,}5$, $P(B)=0{,}4$, $P(A\cup B)=0{,}7$. I due eventi sono indipendenti? 
 **La condizionata.** $P(A\mid B^c)=\tfrac{0{,}5-0{,}2}{0{,}6}=0{,}5$, come deve essere.
 :::
 
-::: esercizio Tre rischi del dieci per cento [medio]
+::: esercizio Limiti della probabilità di un'unione [medio]
 Tre guasti hanno probabilità $0{,}1$ ciascuno. Fra quali valori può stare la probabilità che ne accada almeno uno? Quanto vale se sono indipendenti?
 >>> soluzione
 **Il massimo.** Disgiunti: $0{,}3$.
@@ -179,7 +179,7 @@ Tre guasti hanno probabilità $0{,}1$ ciascuno. Fra quali valori può stare la p
 **Indipendenti.** $1-0{,}9^3=0{,}271$.
 :::
 
-::: esercizio Compleanni [avanzato]
+::: esercizio Paradosso del compleanno [avanzato]
 In una classe di $23$ persone, con $365$ giorni ugualmente probabili, quanto è probabile che due festeggino lo stesso giorno? Trova anche un'approssimazione semplice per $n$ persone.
 >>> soluzione
 **Il contrario.** Tutti diversi: la seconda persona evita un giorno, la terza due, e così via. $\prod_{k=1}^{22}\left(1-\tfrac{k}{365}\right)\approx 0{,}493$.
@@ -193,21 +193,21 @@ In una classe di $23$ persone, con $365$ giorni ugualmente probabili, quanto è 
 
 ## Hai capito? {#domande}
 
-::: domanda Disgiunti
+::: domanda Proprietà di due eventi disgiunti
 $A$ e $B$ sono disgiunti, con $P(A)=0{,}3$ e $P(B)=0{,}2$. Che cosa si può dire?
 ( ) Sono indipendenti, perché non hanno niente in comune. | Se accade $A$, la probabilità di $B$ passa da $0{,}2$ a zero: il legame è forte.
 (x) $P(A\cup B)=0{,}5$, e sono dipendenti. | La somma vale perché sono disgiunti; $P(A\cap B)=0$ è diverso da $0{,}06$.
 ( ) $P(A\cup B)=0{,}44$. | Questo sarebbe il valore per eventi indipendenti: $0{,}5-0{,}06$.
 :::
 
-::: domanda Dieci teste di fila
+::: domanda Assenza di memoria nei lanci
 Una moneta equa ha dato testa dieci volte di seguito. Quanto è probabile testa all'undicesimo lancio?
 ( ) Meno di $\tfrac12$: la croce è in ritardo. | La moneta è priva di memoria: i lanci sono indipendenti.
 (x) $\tfrac12$. | L'equità è data come certa. Se fosse in dubbio, dieci teste farebbero sospettare la moneta.
 ( ) $\tfrac1{2^{11}}$. | È la probabilità, calcolata all'inizio, di undici teste; dieci sono già accadute.
 :::
 
-::: domanda Almeno uno
+::: domanda Probabilità di almeno un successo
 Un bersaglio si colpisce con probabilità $0{,}2$ a ogni tiro, indipendentemente. Quanto è probabile colpirlo almeno una volta in tre tiri?
 ( ) $0{,}6$. | È la media dei colpi a segno; conta due o tre volte le serie fortunate.
 ( ) $0{,}008$. | È la probabilità di tre colpi su tre.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The bus at four point zero
+::: problema Uniform waiting time at a stop
 A bus passes exactly every ten minutes. You reach the stop without looking at the clock. How likely is it that the wait is four minutes? Four minutes precisely, to the last decimal?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Between three and five minutes
+::: previsione Probability of an interval
 A bus every ten minutes, random arrival. How likely is a wait between three and five minutes? And one of exactly four minutes?
 (x) $20\%$ and zero.
 ( ) $20\%$ and $10\%$.
@@ -81,7 +81,7 @@ The **uniform distribution** on $[a,b]$ has density $\tfrac1{b-a}$, mean $\tfrac
 
 To choose a density we start from what we know. If only the range of the values is known, the uniform is the most cautious choice. If there are many data, a histogram with columns of total area one shows its shape, and the curve is fitted to the columns.
 
-::: approfondimento Zero probability and impossible
+::: approfondimento Events of zero probability
 Every precise wait has probability zero, and one of them will happen. “Probability zero” therefore means something weaker than “impossible”: it indicates a set so thin as to weigh nothing. The same happens in geometry, where a segment has zero area and contains infinitely many points. In practice the paradox vanishes, because every instrument has a resolution. A stopwatch that shows $4.00$ declares an interval one hundredth wide, and that interval has positive probability. This is exactly what the density is for: knowing how much an interval weighs before having decided the resolution of the instrument.
 :::
 
@@ -95,7 +95,7 @@ Every precise wait has probability zero, and one of them will happen. “Probabi
 
 ## Worked examples {#esempi}
 
-::: esempio The triangle in full
+::: esempio Study of a triangular density
 $X$ has density $f(x)=\tfrac x8$ between $0$ and $4$. Check that it is a density and find the cumulative function, the mean and the median.
 
 **The area.** The triangle has base $4$ and height $\tfrac12$: area $1$.
@@ -107,7 +107,7 @@ $X$ has density $f(x)=\tfrac x8$ between $0$ and $4$. Check that it is a density
 **The median.** $\tfrac{x^2}{16}=\tfrac12$ gives $x=2\sqrt2\approx 2.83$, further right than the mean: the tail towards the left drags the pivot.
 :::
 
-::: esempio Darts
+::: esempio Distance from the centre of a target
 A dart falls at a random point of a circular target of radius $1$. What is its mean distance from the centre?
 
 **The cumulative function.** “At random” means in proportion to the area: $P(R\le r)=\tfrac{\pi r^2}{\pi}=r^2$.
@@ -117,7 +117,7 @@ A dart falls at a random point of a circular target of radius $1$. What is its m
 **The mean.** $\int_0^1 2r^2dr=\tfrac23$. Half of the darts fall beyond $\tfrac1{\sqrt2}\approx 0.71$.
 :::
 
-::: esempio A density greater than one
+::: esempio Density with values greater than one
 A signal arrives at a random instant between $0$ and $0.2$ seconds. What is the density, and how likely is it to arrive in the first $50$ milliseconds?
 
 **The density.** $\tfrac1{0.2}=5$ per second.
@@ -127,7 +127,7 @@ A signal arrives at a random instant between $0$ and $0.2$ seconds. What is the 
 **The unit.** Measuring in milliseconds the density becomes $0.005$, and the probability $0.005\cdot 50$ is still $0.25$. The density depends on the unit of measurement, the probability does not.
 :::
 
-::: esempio The cost of a wait
+::: esempio Expected value of a piecewise function
 The bus passes every ten minutes and you arrive at random. The first six minutes are bearable; every minute beyond the sixth costs one euro in a shared taxi, paid in proportion to the time. What does the morning cost on average?
 
 **The function.** The cost is $g(x)=0$ if $x\le 6$ and $g(x)=x-6$ otherwise.
@@ -139,25 +139,25 @@ The bus passes every ten minutes and you arrive at random. The first six minutes
 
 ## Common mistakes {#errori}
 
-::: errore Reading $f(x)$ as a probability
+::: errore Density read as a probability
 $f(4)=0.1$ means that a small interval of width $h$ around $4$ weighs about $0.1\,h$. The value alone is a thickness.
 :::
 
-::: errore Forgetting where the density is zero
+::: errore Distribution function outside the support
 $F(x)=\tfrac{x^2}{16}$ holds between $0$ and $4$. Beyond $4$ the cumulative function stays $1$: calculating $F(5)=\tfrac{25}{16}$ produces a probability greater than one.
 :::
 
-::: errore Saying “at random” without saying with respect to what
+::: errore Random choice without a stated distribution
 Choosing the radius of the dart at random between $0$ and $1$ is a different experiment from choosing a random point of the disc: the points would crowd at the centre.
 :::
 
-::: errore Expecting the mean to fall at half of the area
+::: errore Mean confused with median
 Half of the area is where the median lies. The mean is the point of balance, and a long tail drags it to its own side. They coincide when the curve is symmetric.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A parabola [base]
+::: esercizio Normalisation of a parabolic density [base]
 $f(x)=c\,x(1-x)$ between $0$ and $1$. Find $c$ and the probability of $X\le\tfrac12$.
 >>> soluzione
 **The constant.** $\int_0^1x(1-x)dx=\tfrac12-\tfrac13=\tfrac16$, so $c=6$.
@@ -165,7 +165,7 @@ $f(x)=c\,x(1-x)$ between $0$ and $1$. Find $c$ and the probability of $X\le\tfra
 **The probability.** The curve is symmetric about $\tfrac12$: $\tfrac12$.
 :::
 
-::: esercizio Between two and ten [base]
+::: esercizio Uniform distribution on an interval [base]
 $X$ is uniform on $[2,10]$. Calculate $P(X>7)$, the mean and the standard deviation.
 >>> soluzione
 **The probability.** $\tfrac{10-7}{8}=\tfrac38$.
@@ -173,7 +173,7 @@ $X$ is uniform on $[2,10]$. Calculate $P(X>7)$, the mean and the standard deviat
 **Mean and standard deviation.** $6$ and $\tfrac{8}{\sqrt{12}}\approx 2.31$.
 :::
 
-::: esercizio Rounding a hundred times [medio]
+::: esercizio Sum of rounding errors [medio]
 Rounding to the nearest whole number we make an error uniform between $-0.5$ and $0.5$. Adding a hundred rounded numbers, what is the standard deviation of the total error, if the errors are independent?
 >>> soluzione
 **One error.** Mean $0$, variance $\tfrac1{12}$.
@@ -183,7 +183,7 @@ Rounding to the nearest whole number we make an error uniform between $-0.5$ and
 **The comparison.** The worst case would be $50$. Compensation makes it practically unreachable.
 :::
 
-::: esercizio The smaller of two [medio]
+::: esercizio Minimum of two uniform variables [medio]
 $U$ and $V$ are uniform on $[0,1]$ and independent. Find the density and the mean of $M=\min(U,V)$.
 >>> soluzione
 **The tail.** $M>x$ when both exceed $x$: $(1-x)^2$.
@@ -193,7 +193,7 @@ $U$ and $V$ are uniform on $[0,1]$ and independent. Find the density and the mea
 **The mean.** $\int_0^12x(1-x)dx=\tfrac13$. The maximum has mean $\tfrac23$: two random points on average divide the segment into three equal parts.
 :::
 
-::: esercizio A meeting [avanzato]
+::: esercizio Probability of meeting with limited waiting [avanzato]
 Two friends arrive at the café at random independent instants between $5$ and $6$ in the afternoon, and each waits fifteen minutes. How likely are they to meet?
 >>> soluzione
 **The square.** The two arrivals, in hours, are a random point $(x,y)$ in the square of side $1$. They meet if $|x-y|\le\tfrac14$.
@@ -207,21 +207,21 @@ Two friends arrive at the café at random independent instants between $5$ and $
 
 ## Did you get it? {#domande}
 
-::: domanda Can it equal three?
+::: domanda Admissible values of a density
 A density equals $3$ at a point. What can we say?
 ( ) It is a mistake, because probabilities are at most one. | The density is a probability per unit length, and can exceed one.
 (x) It is fine, if the total area is one. | For example the uniform on a stretch one third long.
 ( ) That value is three times as likely as the others. | Every single value has probability zero.
 :::
 
-::: domanda Ends included
+::: domanda Endpoints of an interval
 For a continuous variable, $P(2<X<3)$ and $P(2\le X\le 3)$:
 (x) Are equal. | The two ends have probability zero.
 ( ) The second is slightly larger. | This happens in the discrete case, where a point can have weight.
 ( ) Depend on the density at $2$ and at $3$. | Any height, multiplied by zero width, gives zero.
 :::
 
-::: domanda Reading the cumulative function
+::: domanda Slope of the distribution function
 The curve $F$ is very steep around $x=5$. What does it mean?
 ( ) That $5$ is the largest value. | The cumulative function reaches one at the largest value, and can be steep elsewhere.
 ( ) That half of the values are below $5$. | This concerns the height $F(5)=\tfrac12$, which the slope leaves undetermined.

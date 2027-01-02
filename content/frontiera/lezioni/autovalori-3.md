@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una formula per ogni potenza
+::: problema Potenza generica di una matrice
 Un sistema cambia a ogni passo secondo la matrice $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$. Per conoscerne lo stato dopo $n$ passi serve la potenza $M^n$. Calcolarla per $n=2$ richiede otto moltiplicazioni; per $n=50$ il conto diretto è lungo e nasconde l'andamento. Esiste una formula che dia $M^n$ per qualunque $n$?
 :::
 
@@ -35,7 +35,7 @@ L'analogia ha due limiti.
 
 Prima del calcolo conviene osservare che cosa accade quando la stessa matrice si applica molte volte. Nel laboratorio il pulsante «Metti v dove sta Av» sposta $\vect{v}$ nella direzione della sua immagine, riportando la lunghezza a $1$. I punti verdi segnano le posizioni attraversate.
 
-::: previsione Dove si va a finire
+::: previsione Direzione limite di un'orbita
 La matrice $M$ ha autovettori $(2,1)$, con autovalore $3$, e $(1,1)$, con autovalore $2$. Si parte da $\vect{v}$ a $100°$ e si applica $M$ molte volte. Verso quale retta si dirige $\vect{v}$?
 ( ) Quella di $(1,1)$, perché è la più vicina.
 (x) Quella di $(2,1)$.
@@ -113,13 +113,13 @@ Anche $PD$ si legge per colonne: moltiplicare a destra per una matrice diagonale
 
 **Dalla fattorizzazione agli autovettori.** Sia $A=PDP^{-1}$. Allora $AP=PD$. La $i$-esima colonna di questa uguaglianza dice $A\vect{p}_i=d_i\vect{p}_i$, dove $\vect{p}_i$ è la $i$-esima colonna di $P$. Le colonne di una matrice invertibile sono indipendenti e quindi diverse da zero: sono $n$ autovettori indipendenti. $\square$
 
-::: approfondimento Un criterio con le molteplicità
+::: approfondimento Criterio di diagonalizzabilità
 Autospazi di autovalori diversi hanno in comune soltanto il vettore nullo, e l'unione delle loro basi è un insieme indipendente. Gli autovettori indipendenti sono quindi tanti quanti la somma delle molteplicità geometriche. Sui numeri complessi la somma delle molteplicità algebriche è $n$. La matrice è diagonalizzabile esattamente quando, per ogni autovalore, le due molteplicità coincidono.
 :::
 
 ## Esempi svolti {#esempi}
 
-::: esempio La formula per le potenze di M
+::: esempio Formula chiusa per $M^n$
 Diagonalizzare $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ e ricavare $M^n$.
 
 **Autovalori e autovettori.** La lezione precedente ha trovato $\lambda=3$ con $(2,1)$ e $\lambda=2$ con $(1,1)$. Gli autovalori sono distinti, quindi gli autovettori sono indipendenti e il procedimento arriva in fondo.
@@ -141,7 +141,7 @@ $$M^n=P\begin{pmatrix}3^n&0\\0&2^n\end{pmatrix}P^{-1}=\begin{pmatrix}2\cdot 3^n-
 **Che cosa si legge.** Per $n$ grande i termini con $3^n$ dominano. Le due colonne diventano quasi multiple di $(2,1)$, l'autovettore dell'autovalore maggiore: è ciò che il laboratorio ha mostrato.
 :::
 
-::: esempio Un autovalore doppio che si comporta bene
+::: esempio Matrice diagonalizzabile con autovalore doppio
 Diagonalizzare $A=\begin{pmatrix}2&0&0\\1&2&1\\-1&0&1\end{pmatrix}$.
 
 **Il polinomio.** Sviluppando lungo la prima riga, che contiene due zeri, $p(\lambda)=(2-\lambda)\big[(2-\lambda)(1-\lambda)-0\big]=(2-\lambda)^2(1-\lambda)$. L'autovalore $2$ è doppio, quindi bisogna contare le sue direzioni.
@@ -159,21 +159,21 @@ $$P=\begin{pmatrix}0&1&0\\1&0&1\\0&-1&-1\end{pmatrix},\qquad D=\begin{pmatrix}2&
 
 ## Gli errori tipici {#errori}
 
-::: errore Ordini diversi in P e in D
+::: errore Ordini diversi in $P$ e in $D$
 Se la prima colonna di $P$ è l'autovettore di $3$ e il primo numero di $D$ è $2$, il prodotto $PDP^{-1}$ dà un'altra matrice. L'ordine si può scegliere liberamente, purché sia lo stesso nelle due matrici. Il controllo $AP=PD$ scopre subito lo scambio.
 :::
 
-::: errore Scambiare $PDP^{-1}$ con $P^{-1}DP$
+::: errore Scambio fra $PDP^{-1}$ e $P^{-1}DP$
 Le due scritture sembrano equivalenti e danno risultati diversi. Per ricordare l'ordine giusto basta seguire il vettore: per primo incontra $P^{-1}$, che lo porta nelle coordinate degli autovettori, e quindi $P^{-1}$ sta a destra.
 :::
 
-::: errore Confondere diagonalizzabile e invertibile
+::: errore Diagonalizzabilità confusa con invertibilità
 Sono proprietà indipendenti. Lo scorrimento $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ è invertibile e resiste alla diagonalizzazione. La proiezione $\begin{pmatrix}1/2&1/2\\1/2&1/2\end{pmatrix}$ si diagonalizza e manca di inversa, perché ha autovalore $0$. L'invertibilità dipende dall'assenza dell'autovalore zero; la diagonalizzabilità dal numero degli autovettori.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalle tre matrici alla matrice di partenza [base]
+::: esercizio Matrice da una diagonalizzazione assegnata [base]
 Calcola $A=PDP^{-1}$ con $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ e $D=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
 >>> soluzione
 **L'inversa.** $\det P=-1-1=-2$, quindi $P^{-1}=-\tfrac12\begin{pmatrix}-1&-1\\-1&1\end{pmatrix}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
@@ -183,7 +183,7 @@ Calcola $A=PDP^{-1}$ con $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ e $D=\begin{p
 **Il secondo prodotto.** $PDP^{-1}=\tfrac12\begin{pmatrix}3+1&3-1\\3-1&3+1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. È la matrice con cui la stazione è cominciata.
 :::
 
-::: esercizio Diagonalizzare da capo [base]
+::: esercizio Diagonalizzazione completa [base]
 Diagonalizza $B=\begin{pmatrix}4&1\\2&3\end{pmatrix}$, scrivendo $P$, $D$ e $P^{-1}$.
 >>> soluzione
 **Gli autovalori.** Traccia $7$, determinante $10$: $\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$, quindi $5$ e $2$.
@@ -195,7 +195,7 @@ Diagonalizza $B=\begin{pmatrix}4&1\\2&3\end{pmatrix}$, scrivendo $P$, $D$ e $P^{
 **L'inversa.** $\det P=-3$, quindi $P^{-1}=-\tfrac13\begin{pmatrix}-2&-1\\-1&1\end{pmatrix}=\tfrac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}$.
 :::
 
-::: esercizio Un cubo attraverso gli autovalori [medio]
+::: esercizio Terza potenza con la diagonalizzazione [medio]
 Usa la diagonalizzazione precedente per calcolare $B^3$. Confronta con il calcolo diretto.
 >>> soluzione
 **Le potenze dei numeri.** $D^3$ ha sulla diagonale $5^3=125$ e $2^3=8$.
@@ -207,7 +207,7 @@ Usa la diagonalizzazione precedente per calcolare $B^3$. Confronta con il calcol
 **Il confronto.** $B^2=\begin{pmatrix}18&7\\14&11\end{pmatrix}$ e $B^2B=\begin{pmatrix}72+14&18+21\\56+22&14+33\end{pmatrix}=\begin{pmatrix}86&39\\78&47\end{pmatrix}$. I risultati coincidono.
 :::
 
-::: esercizio La radice quadrata di una matrice [medio]
+::: esercizio Radice quadrata di una matrice [medio]
 Trova una matrice $R$ tale che $R^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
 >>> soluzione
 **L'idea.** Se $A=PDP^{-1}$ e $E$ è una matrice diagonale con $E^2=D$, allora $R=PEP^{-1}$ soddisfa $R^2=PE^2P^{-1}=A$. Basta estrarre la radice degli autovalori.
@@ -219,7 +219,7 @@ Trova una matrice $R$ tale che $R^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
 **Il risultato.** $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ è la matrice del primo esercizio, e anche $E$ coincide con la sua $D$. Quindi $R=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Infatti $R^2=\begin{pmatrix}4+1&2+2\\2+2&1+4\end{pmatrix}$. Scegliendo $-3$ o $-1$ si ottengono altre tre radici.
 :::
 
-::: esercizio Una matrice annulla il proprio polinomio [avanzato]
+::: esercizio Teorema di Cayley-Hamilton [avanzato]
 Sia $A$ diagonalizzabile con polinomio caratteristico $p$. Dimostra che $p(A)$ è la matrice nulla, dove in $p(A)$ il termine noto si moltiplica per $I$. Usa il risultato per calcolare $M^{-1}$ quando $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$.
 >>> soluzione
 **Il polinomio e la diagonalizzazione.** Poiché $A^k=PD^kP^{-1}$, sommando i termini si ha $p(A)=P\,p(D)\,P^{-1}$.
@@ -233,21 +233,21 @@ Sia $A$ diagonalizzabile con polinomio caratteristico $p$. Dimostra che $p(A)$ �
 
 ## Hai capito? {#domande}
 
-::: domanda Lo scorrimento
+::: domanda Non diagonalizzabilità dello scorrimento
 Perché la matrice $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ manca di una diagonalizzazione?
 ( ) Perché il suo determinante vale $1$. | Il determinante è estraneo alla questione: la matrice identica ha determinante $1$ ed è già diagonale.
 ( ) Perché la simmetria è assente. | Anche $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ manca di simmetria, eppure si diagonalizza. La simmetria garantisce la diagonalizzazione, e molte altre matrici la ammettono.
 (x) Perché gli autovettori stanno tutti su una retta sola. | L'unico autovalore è $1$, e il suo autospazio è la retta di $(1,0)$. Per una base del piano servono due direzioni.
 :::
 
-::: domanda Scambiare due colonne
+::: domanda Permutazione delle colonne di $P$
 In una diagonalizzazione corretta $A=PDP^{-1}$ si scambiano la prima e la seconda colonna di $P$. Che cosa bisogna fare perché l'uguaglianza resti vera?
 (x) Scambiare anche il primo e il secondo numero sulla diagonale di $D$. | Ogni autovalore deve occupare lo stesso posto del suo autovettore. Anche $P^{-1}$ va ricalcolata a partire dalla nuova $P$.
 ( ) Cambiare segno a $D$. | Lo scambio delle colonne cambia segno al determinante di $P$, e gli autovalori restano gli stessi.
 ( ) Niente: l'ordine delle colonne è indifferente. | L'ordine si sceglie liberamente, purché sia lo stesso in $P$ e in $D$. Cambiarlo solo in $P$ rompe la corrispondenza.
 :::
 
-::: domanda Il comportamento a lungo andare
+::: domanda Comportamento asintotico delle potenze
 Una matrice $2\times 2$ si scrive $PDP^{-1}$ con $D=\begin{pmatrix}1&0\\0&\tfrac12\end{pmatrix}$. Che cosa succede ad $A^n$ quando $n$ cresce?
 ( ) Tende alla matrice nulla. | Tende a zero soltanto la parte legata a $\tfrac12$. L'autovalore $1$ resta $1$ a ogni potenza.
 (x) Tende a una matrice che conserva i vettori lungo la prima direzione propria e annulla quelli lungo la seconda. | $D^n$ tende a $\begin{pmatrix}1&0\\0&0\end{pmatrix}$, e $PD^nP^{-1}$ tende alla proiezione sulla prima direzione propria, parallela alla seconda.

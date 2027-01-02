@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Che cosa hanno in comune una freccia e un polinomio
+::: problema Struttura comune di vettori e polinomi
 Due frecce si sommano mettendole in fila. Due polinomi si sommano raccogliendo i termini simili. Due suoni si sommano quando due strumenti suonano insieme. Sono oggetti lontanissimi, e per ciascuno si può chiedere quanti ingredienti servano a costruirli tutti. Conviene risolvere il problema tre volte, oppure una volta sola?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti numeri per descrivere una parabola
+::: previsione Dimensione dello spazio delle parabole
 I polinomi di grado al massimo $2$ formano uno spazio. Quanti numeri servono per individuarne uno, e quale gruppo di polinomi è una base?
 ( ) Due numeri, il massimo grado e il coefficiente davanti; base $x,\;x^2$.
 (x) Tre numeri; per esempio $1,\;x-1,\;(x-1)^2$ è una base.
@@ -91,7 +91,7 @@ $$\parte{v}{\vect{v}}=\parte{c}{c_1}\parte{b}{\vect{b}_1}+\parte{c}{c_2}\parte{b
 
 Quando si conosce la dimensione $n$, metà del lavoro è già fatta: $n$ vettori indipendenti generano per forza tutto lo spazio, e $n$ vettori che generano lo spazio sono per forza indipendenti. Basta quindi controllare una delle due proprietà.
 
-::: approfondimento Altri numeri al posto dei reali
+::: approfondimento Spazi vettoriali su altri campi
 Nella definizione i coefficienti sono numeri reali, e in nessun passaggio conta davvero che lo siano: serve soltanto poter sommare, moltiplicare e dividere per numeri diversi da zero. Si possono quindi usare i numeri complessi, come fa la meccanica quantistica, oppure un'aritmetica con due soli numeri, $0$ e $1$, in cui $1+1=0$. In questo secondo caso i vettori sono parole di bit, la somma è la differenza bit per bit, e uno spazio di dimensione $k$ contiene esattamente $2^k$ elementi. Basi, dimensione e teoremi restano quelli di questa lezione. I codici che correggono gli errori di trasmissione nascono così.
 :::
 
@@ -109,7 +109,7 @@ Basta che ogni parentesi sia zero. È un sistema omogeneo con $n$ equazioni e $m
 
 ## Esempi svolti {#esempi}
 
-::: esempio Sottospazi e insiemi che non lo sono
+::: esempio Verifica delle proprietà di sottospazio
 Quali di questi insiemi di $\mathbb{R}^2$ sono sottospazi: la retta $y=2x$, la retta $y=2x+1$, il primo quadrante?
 
 **La retta per l'origine.** Sommando $(a,2a)$ e $(b,2b)$ si ha $(a+b,\,2(a+b))$, ancora sulla retta; i multipli anche. È un sottospazio di dimensione $1$.
@@ -119,7 +119,7 @@ Quali di questi insiemi di $\mathbb{R}^2$ sono sottospazi: la retta $y=2x$, la r
 **Il quadrante.** Contiene $\vect{0}$ e le somme, e però $-1\cdot(1,1)=(-1,-1)$ ne esce. Basta una combinazione che scappa per dire di no.
 :::
 
-::: esempio I polinomi che si annullano in un punto
+::: esempio Polinomi con una radice assegnata
 Trovare una base dei polinomi $p$ di $\mathcal{P}_2$ con $p(2)=0$.
 
 **È un sottospazio.** Se $p(2)=0$ e $q(2)=0$, anche $(p+q)(2)=0$ e $(cp)(2)=0$.
@@ -129,7 +129,7 @@ Trovare una base dei polinomi $p$ di $\mathcal{P}_2$ con $p(2)=0$.
 **Il risultato.** La dimensione è $2$, una meno di $\mathcal{P}_2$: ogni condizione lineare indipendente toglie una dimensione.
 :::
 
-::: esempio Le matrici simmetriche
+::: esempio Dimensione delle matrici simmetriche
 Una matrice $2\times 2$ è **simmetrica** se coincide con la sua trasposta, cioè $\begin{pmatrix}a&b\\b&d\end{pmatrix}$. Che dimensione hanno?
 
 **La scomposizione.** $a\begin{pmatrix}1&0\\0&0\end{pmatrix}+b\begin{pmatrix}0&1\\1&0\end{pmatrix}+d\begin{pmatrix}0&0\\0&1\end{pmatrix}$, con coefficienti liberi: dimensione $3$.
@@ -137,7 +137,7 @@ Una matrice $2\times 2$ è **simmetrica** se coincide con la sua trasposta, cio�
 **In generale.** Per matrici $n\times n$ si scelgono la diagonale e la parte sopra: $n+\tfrac{n(n-1)}{2}=\tfrac{n(n+1)}{2}$ numeri.
 :::
 
-::: esempio Tre suoni e uno di troppo
+::: esempio Dipendenza lineare di tre funzioni
 Le funzioni $1$, $\cos 2t$ e $\sin^2 t$ sono indipendenti?
 
 **Il sospetto.** Tre grafici diversi fanno pensare a tre ingredienti. La trigonometria ricorda però che $\cos 2t=1-2\sin^2 t$.
@@ -149,21 +149,21 @@ Le funzioni $1$, $\cos 2t$ e $\sin^2 t$ sono indipendenti?
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere un sottospazio con un sottoinsieme qualsiasi
+::: errore Sottospazio confuso con sottoinsieme
 Un cerchio, un segmento, una parabola sono sottoinsiemi del piano, e le loro combinazioni ne escono. Un sottospazio è chiuso rispetto a somme e multipli, e per questo è dritto e passa per l'origine.
 :::
 
-::: errore Confondere la dimensione con il numero di componenti
+::: errore Dimensione confusa con numero di componenti
 Un piano per l'origine in $\mathbb{R}^3$ ha dimensione $2$, benché i suoi vettori abbiano tre componenti. La dimensione conta i parametri liberi.
 :::
 
-::: errore Credere che la base sia unica
+::: errore Unicità attribuita alla base
 Unico è il numero degli elementi. Le basi sono infinite, e scegliere quella adatta è spesso il passo decisivo: gli autovettori, le funzioni seno e coseno, le basi ortonormali sono tutte scelte di questo tipo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Sottospazio o no [base]
+::: esercizio Sottospazi di $\mathbb{R}^3$ [base]
 Quali insiemi di $\mathbb{R}^3$ sono sottospazi: $x+y+z=0$; $x+y+z=1$; $xy=0$?
 >>> soluzione
 **Il primo.** Sì: è l'insieme delle soluzioni di un'equazione omogenea, un piano per l'origine.
@@ -173,7 +173,7 @@ Quali insiemi di $\mathbb{R}^3$ sono sottospazi: $x+y+z=0$; $x+y+z=1$; $xy=0$?
 **Il terzo.** No: contiene $(1,0,0)$ e $(0,1,0)$, e la somma $(1,1,0)$ ha $xy=1$.
 :::
 
-::: esercizio Contare le dimensioni [base]
+::: esercizio Dimensione di spazi di matrici [base]
 Trova la dimensione delle matrici $3\times 3$ diagonali, di quelle triangolari superiori e di quelle simmetriche.
 >>> soluzione
 **Diagonali.** Tre numeri liberi: $3$.
@@ -183,7 +183,7 @@ Trova la dimensione delle matrici $3\times 3$ diagonali, di quelle triangolari s
 **Simmetriche.** Scelta la parte triangolare superiore, il resto è obbligato: ancora $6$.
 :::
 
-::: esercizio Una base di un piano [medio]
+::: esercizio Base e coordinate su un piano [medio]
 Trova una base del piano $2x-y+3z=0$ e le coordinate di $(1,5,1)$ rispetto a essa.
 >>> soluzione
 **I parametri.** Da $y=2x+3z$: $(x,\,2x+3z,\,z)=x(1,2,0)+z(0,3,1)$.
@@ -193,7 +193,7 @@ Trova una base del piano $2x-y+3z=0$ e le coordinate di $(1,5,1)$ rispetto a ess
 **Le coordinate.** $(1,5,1)$ appartiene al piano, perché $2-5+3=0$. Con $x=1$ e $z=1$: $(1,2,0)+(0,3,1)=(1,5,1)$, coordinate $(1,1)$.
 :::
 
-::: esercizio Tre polinomi [medio]
+::: esercizio Base di uno spazio di polinomi [medio]
 I polinomi $1+x$, $x+x^2$, $1+x^2$ sono una base di $\mathcal{P}_2$? Scrivi $1$ come loro combinazione.
 >>> soluzione
 **Il determinante delle coordinate.** $\begin{pmatrix}1&0&1\\1&1&0\\0&1&1\end{pmatrix}$ ha determinante $1(1-0)-0+1(1-0)=2$: le colonne sono indipendenti.
@@ -203,7 +203,7 @@ I polinomi $1+x$, $x+x^2$, $1+x^2$ sono una base di $\mathcal{P}_2$? Scrivi $1$ 
 **La combinazione.** $\tfrac12(1+x)-\tfrac12(x+x^2)+\tfrac12(1+x^2)=1$.
 :::
 
-::: esercizio Due piani che si incontrano [avanzato]
+::: esercizio Intersezione di due piani [avanzato]
 $U$ e $W$ sono sottospazi di $\mathbb{R}^3$, entrambi di dimensione $2$. Dimostra che hanno in comune almeno una retta.
 >>> soluzione
 **I vettori.** Sia $\vect{u}_1,\vect{u}_2$ una base di $U$ e $\vect{w}_1,\vect{w}_2$ una base di $W$. Sono quattro vettori di $\mathbb{R}^3$, quindi dipendenti.
@@ -217,21 +217,21 @@ $U$ e $W$ sono sottospazi di $\mathbb{R}^3$, entrambi di dimensione $2$. Dimostr
 
 ## Hai capito? {#domande}
 
-::: domanda Una scorciatoia
+::: domanda Criterio di base per dimensione
 In uno spazio di dimensione $5$ si trovano cinque vettori indipendenti. Che cosa resta da controllare perché siano una base?
 ( ) Che generino lo spazio. | È già garantito: se un vettore restasse fuori, aggiungendolo si avrebbero sei vettori indipendenti.
 ( ) Che siano perpendicolari. | Una base può avere angoli qualsiasi.
 (x) Niente. | Il numero giusto e l'indipendenza bastano insieme.
 :::
 
-::: domanda Polinomi di grado esatto
+::: domanda Polinomi di grado fissato
 I polinomi di grado esattamente $2$ formano uno spazio vettoriale?
 (x) No, perché $x^2+(1-x^2)=1$ ha grado $0$. | La somma di due elementi esce dall'insieme, che inoltre è privo del polinomio nullo.
 ( ) Sì, di dimensione $3$. | Ha dimensione $3$ lo spazio dei polinomi di grado al massimo $2$.
 ( ) Sì, di dimensione $1$, con base $x^2$. | I multipli di $x^2$ formano uno spazio, e però $x^2+x$ ha grado $2$ e ne resta fuori.
 :::
 
-::: domanda Condizioni e dimensione
+::: domanda Vincoli lineari e dimensione
 In $\mathcal{P}_3$ si considerano i polinomi con $p(0)=0$ e $p(1)=0$. Che dimensione ha questo sottospazio?
 ( ) $1$ | Lo spazio di partenza ha dimensione $4$, una in più del grado.
 (x) $2$ | Due condizioni indipendenti tolgono due dimensioni a $4$. Una base è $x(x-1)$, $x^2(x-1)$.

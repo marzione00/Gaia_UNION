@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Da un rettangolo a una campana
+::: problema Convergenza alla legge normale
 Un dado ha sei valori ugualmente probabili: il suo grafico è piatto. La somma di due dadi ha un grafico a triangolo, quella di dieci una campana. Se si parte da una legge tutta sbilanciata, come un'attesa esponenziale, la campana arriva lo stesso, più lentamente. Perché tutte le strade portano alla stessa curva?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dieci attese
+::: previsione Forma della media di dieci attese
 Si fa la media di dieci attese esponenziali di media $1$, e si ripete quattromila volte. Che forma ha l'istogramma delle medie?
 ( ) Quella di un'esponenziale, più stretta.
 ( ) Una campana perfetta.
@@ -84,7 +84,7 @@ I due teoremi guardano lo stesso oggetto a distanze diverse. Il primo dice che l
 
 Il teorema centrale tace sulla velocità. Un risultato di Berry ed Esseen la precisa: l'errore dell'approssimazione è al massimo proporzionale a $\tfrac1{\sqrt n}$, con una costante che cresce con l'asimmetria della legge di partenza. Per questo l'evento raro richiede campioni molto più grandi del dado.
 
-::: approfondimento Convergere in tre modi
+::: approfondimento Tipi di convergenza
 «La media tende a $\mu$» può voler dire cose diverse. Nella legge debole si fissa un $n$ grande e si afferma che uno scarto notevole è improbabile. La legge forte dice di più: con probabilità uno l'intera successione delle medie, seguita all'infinito, converge a $\mu$, come le linee del laboratorio lasciate correre per sempre. Il teorema centrale riguarda soltanto le distribuzioni: le curve di ripartizione si avvicinano a $\Phi$, mentre i valori di $Z_n$ continuano a oscillare senza fermarsi mai. Distinguere i tre modi evita un errore comune, quello di credere che $Z_n$ «tenda» a un numero.
 :::
 
@@ -98,7 +98,7 @@ Il teorema centrale tace sulla velocità. Un risultato di Berry ed Esseen la pre
 
 ## Esempi svolti {#esempi}
 
-::: esempio Garanzia contro stima
+::: esempio Chebyshev e approssimazione normale
 Una grandezza ha media $100$ e deviazione $10$. Quanto è probabile che la media di $25$ osservazioni disti da $100$ più di $5$?
 
 **La deviazione della media.** $\tfrac{10}5=2$; la soglia sta a $2{,}5$ deviazioni.
@@ -110,7 +110,7 @@ Una grandezza ha media $100$ e deviazione $10$. Quanto è probabile che la media
 **La scelta.** La prima è una garanzia, la seconda una buona stima. Per un ponte si usa la prima, o si studiano le code.
 :::
 
-::: esempio Un ascensore
+::: esempio Carico di un ascensore
 Un ascensore porta $900$ kg e dodici persone. Le persone hanno peso medio $70$ kg con deviazione $12$. Quanto è probabile superare il carico con dodici persone a caso?
 
 **La somma.** Media $840$, deviazione $12\sqrt{12}\approx 41{,}6$.
@@ -120,7 +120,7 @@ Un ascensore porta $900$ kg e dodici persone. Le persone hanno peso medio $70$ k
 **L'ipotesi.** «A caso» esclude la squadra di rugby. Passeggeri che viaggiano insieme si somigliano, e la varianza vera è più grande.
 :::
 
-::: esempio Moltiplicare invece di sommare
+::: esempio Legge lognormale
 Un capitale cresce o cala ogni anno di un fattore casuale, indipendente. Quale forma ha dopo molti anni?
 
 **Il logaritmo.** Il logaritmo del capitale è la somma dei logaritmi dei fattori: per il teorema centrale è circa normale.
@@ -132,21 +132,21 @@ Un capitale cresce o cala ogni anno di un fattore casuale, indipendente. Quale f
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che i dati diventino normali
+::: errore Normalità attribuita ai dati
 Raccogliendo più redditi l'istogramma dei redditi resta asimmetrico. A diventare normale è la media di molti campioni.
 :::
 
-::: errore Usare la campana per eventi rarissimi
+::: errore Approssimazione normale nelle code
 L'approssimazione è buona al centro. A cinque o sei deviazioni l'errore relativo può essere enorme, anche con $n$ grande.
 :::
 
-::: errore Applicare i teoremi senza controllare le ipotesi
+::: errore Ipotesi dei teoremi non verificate
 Una media calcolata esiste sempre, perché basta sommare e dividere. Che si avvicini a qualcosa dipende dalla legge.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Chebyshev in pratica [base]
+::: esercizio Applicazione della disuguaglianza di Chebyshev [base]
 Una grandezza ha media $50$ e deviazione $4$. Quale quota di valori sta sicuramente fra $38$ e $62$, qualunque sia la legge?
 >>> soluzione
 **Le deviazioni.** $12=3\cdot 4$, quindi $k=3$.
@@ -154,7 +154,7 @@ Una grandezza ha media $50$ e deviazione $4$. Quale quota di valori sta sicurame
 **La quota.** Fuori al massimo $\tfrac19$; dentro almeno $\tfrac89\approx 89\%$.
 :::
 
-::: esercizio Sessantaquattro attese [base]
+::: esercizio Tempo medio di sessantaquattro risposte [base]
 Il tempo di risposta di un servizio ha media $200$ ms e deviazione $80$ ms. Quanto è probabile che la media di $64$ richieste superi $220$ ms?
 >>> soluzione
 **La deviazione.** $\tfrac{80}8=10$ ms.
@@ -162,7 +162,7 @@ Il tempo di risposta di un servizio ha media $200$ ms e deviazione $80$ ms. Quan
 **La campana.** $z=2$: circa $2{,}3\%$.
 :::
 
-::: esercizio Il caso peggiore di Chebyshev [medio]
+::: esercizio Uguaglianza nella disuguaglianza di Chebyshev [medio]
 $X$ vale $-2$ e $2$ con probabilità $\tfrac18$ ciascuno, e $0$ altrimenti. Calcola $\sigma$ e $P(|X|\ge 2\sigma)$, e confronta con la disuguaglianza.
 >>> soluzione
 **La varianza.** $\tfrac14\cdot 4=1$, $\sigma=1$.
@@ -172,7 +172,7 @@ $X$ vale $-2$ e $2$ con probabilità $\tfrac18$ ciascuno, e $0$ altrimenti. Calc
 **La lettura.** Senza altre ipotesi la stima è la migliore possibile.
 :::
 
-::: esercizio Arrotondamenti in banca [medio]
+::: esercizio Somma di arrotondamenti bancari [medio]
 Ogni operazione viene arrotondata al centesimo, con errore uniforme fra $-0{,}5$ e $0{,}5$ centesimi. Dopo $120\,000$ operazioni quanto è probabile uno scarto totale superiore a due euro?
 >>> soluzione
 **La varianza.** $\tfrac{120\,000}{12}=10\,000$; deviazione $100$ centesimi, un euro.
@@ -182,7 +182,7 @@ Ogni operazione viene arrotondata al centesimo, con errore uniforme fra $-0{,}5$
 **Il confronto.** Se si arrotondasse sempre per difetto lo scarto sarebbe di $600$ euro, senza alcuna incertezza degna di nota.
 :::
 
-::: esercizio Una media che resta larga [avanzato]
+::: esercizio Legge di Cauchy [avanzato]
 Una lampada ruota davanti a un muro distante $1$, e lampeggia a un angolo $\Theta$ uniforme fra $-\tfrac\pi2$ e $\tfrac\pi2$. Il punto illuminato è $X=\tan\Theta$. Trova la densità di $X$ e mostra che il valore atteso manca.
 >>> soluzione
 **La ripartizione.** $P(X\le x)=\tfrac12+\tfrac1\pi\arctan x$.
@@ -196,21 +196,21 @@ Una lampada ruota davanti a un muro distante $1$, e lampeggia a un angolo $\Thet
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa diventa normale
+::: domanda Oggetto del teorema del limite centrale
 Si misurano i patrimoni di diecimila famiglie. Che cosa prevede il teorema del limite centrale?
 ( ) L'istogramma dei patrimoni è una campana. | L'istogramma riproduce la legge dei patrimoni, molto asimmetrica.
 (x) Il patrimonio medio, da un campione all'altro, oscilla secondo una campana. | Il teorema riguarda la media, se la varianza è finita.
 ( ) Il patrimonio medio è uguale a quello vero. | Ci va vicino, con un errore di cui il teorema descrive la forma.
 :::
 
-::: domanda Il ruolo della radice
+::: domanda Scelta del fattore di scala
 Perché $\bar X_n-\mu$ viene diviso per $\tfrac{\sigma}{\sqrt n}$?
 (x) Per ingrandire l'errore quanto basta a vederne la forma. | Senza la divisione la distribuzione si schiaccia su un punto.
 ( ) Per renderlo più piccolo. | Dividere per un numero piccolo ingrandisce.
 ( ) Per eliminare l'asimmetria. | L'asimmetria sparisce sommando molti termini, qualunque sia la scala.
 :::
 
-::: domanda Chebyshev e la campana
+::: domanda Garanzia generale e stima approssimata
 Per una legge sconosciuta si vuole una garanzia sulla probabilità di allontanarsi oltre tre deviazioni. Quale numero si può affermare?
 ( ) $0{,}3\%$. | È il valore della normale, e la legge è sconosciuta.
 ( ) Nessuno, senza conoscere la legge. | Media e varianza finite bastano a Chebyshev.

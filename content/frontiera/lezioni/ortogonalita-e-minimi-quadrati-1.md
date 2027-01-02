@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre misure che si contraddicono
+::: problema Misure ripetute e valore migliore
 Un oggetto viene pesato tre volte con una bilancia sensibile: $20{,}1$, $19{,}8$, $20{,}4$ grammi. Il peso è uno solo, quindi il sistema $x=20{,}1$, $x=19{,}8$, $x=20{,}4$ è impossibile. Eppure tutti direbbero che il peso è circa $20{,}1$. Con quale regola si passa da tre equazioni incompatibili a una risposta ragionevole?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dove cade il piede
+::: previsione Piede della perpendicolare
 Sulla retta generata da $\vect{a}=(3,1)$ si cerca il punto più vicino a $\vect{b}=(2,4)$. Per quale $t$ il punto $t\,\vect{a}$ è quello cercato?
 ( ) $t=\tfrac23$, per avere la stessa ascissa di $\vect{b}$.
 (x) $t=1$
@@ -83,7 +83,7 @@ La formula risolve il problema della bilancia. Le tre equazioni si scrivono $x\,
 
 Il teorema di Pitagora aggiunge un bilancio. Poiché $\hat{\vect{b}}$ ed $\vect{e}$ sono ortogonali, $\lVert\vect{b}\rVert^2=\lVert\hat{\vect{b}}\rVert^2+\lVert\vect{e}\rVert^2$: il quadrato della lunghezza dei dati si divide in una parte spiegata e in una parte che resta. Il rapporto $\lVert\hat{\vect{b}}\rVert^2/\lVert\vect{b}\rVert^2$, compreso fra $0$ e $1$, dice quanta parte del totale il modello riesce a rendere conto. Nell'esperimento vale $\tfrac{10}{20}$: la retta cattura metà del vettore, e l'altra metà le sfugge.
 
-::: approfondimento Perché i quadrati
+::: approfondimento Scelta dei quadrati degli scarti
 Si potrebbe cercare il numero che rende minima la somma dei valori assoluti degli errori, anziché dei quadrati. Per le tre pesate il risultato sarebbe il valore centrale, $20{,}1$; con $20{,}1$, $19{,}8$, $26$ sarebbe ancora $20{,}1$, mentre la media salirebbe a circa $22$. La somma dei quadrati ha dalla sua la geometria: è una distanza vera, e porta a equazioni lineari. Ha anche una ragione statistica, legata agli errori distribuiti a campana. Il suo difetto è proprio quello appena visto: una misura sballata, elevata al quadrato, pesa moltissimo.
 :::
 
@@ -101,7 +101,7 @@ con uguaglianza soltanto per $t=\hat t$. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una slitta tirata di traverso
+::: esempio Componente di una forza lungo una direzione
 Una fune esercita sulla slitta la forza $(60,25)$ newton, con la prima componente orizzontale. La slitta può muoversi lungo un pendio di direzione $(12,5)$. Quale parte della forza la fa avanzare?
 
 **Il conto.** $\vect{a}\cdot\vect{b}=720+125=845$, $\vect{a}\cdot\vect{a}=144+25=169$, quindi $\hat t=5$.
@@ -109,7 +109,7 @@ Una fune esercita sulla slitta la forza $(60,25)$ newton, con la prima component
 **La lettura.** La proiezione è $5(12,5)=(60,25)$: tutta la forza. La fune è parallela al pendio, e l'errore è nullo. Se la fune fosse più alzata, per esempio $(50,40)$, si avrebbe $\hat t=\tfrac{800}{169}\approx 4{,}73$, e una parte della forza solleverebbe la slitta senza spingerla.
 :::
 
-::: esempio La costante di una molla
+::: esempio Costante elastica dai minimi quadrati
 Una molla si allunga di $1,2,3$ centimetri con forze di $2{,}1$, $3{,}9$, $6{,}2$ newton. Se la legge è $F=kx$, qual è il miglior $k$?
 
 **La proiezione.** Con $\vect{a}=(1,2,3)$ e $\vect{b}=(2{,}1;\;3{,}9;\;6{,}2)$: $\vect{a}\cdot\vect{b}=2{,}1+7{,}8+18{,}6=28{,}5$ e $\vect{a}\cdot\vect{a}=14$.
@@ -117,7 +117,7 @@ Una molla si allunga di $1,2,3$ centimetri con forze di $2{,}1$, $3{,}9$, $6{,}2
 **Il risultato.** $k=\tfrac{28{,}5}{14}\approx 2{,}04$ newton per centimetro. La media dei tre rapporti $\tfrac Fx$ darebbe circa $2{,}04$ in questo caso, e in generale un numero diverso: la proiezione dà più peso alle misure con allungamento grande, che sono relativamente più precise.
 :::
 
-::: esempio Quanta nota c'è in un suono
+::: esempio Componente di un segnale lungo un'onda
 Quattro campioni di un suono sono $\vect{b}=(3,1,-1,-3)$. Quanto contiene dell'onda $\vect{a}=(1,1,-1,-1)$?
 
 **Il conto.** $\vect{a}\cdot\vect{b}=3+1+1+3=8$ e $\vect{a}\cdot\vect{a}=4$: $\hat t=2$.
@@ -125,7 +125,7 @@ Quattro campioni di un suono sono $\vect{b}=(3,1,-1,-3)$. Quanto contiene dell'o
 **L'errore.** $(3,1,-1,-3)-(2,2,-2,-2)=(1,-1,1,-1)$: è un'altra onda, più rapida, ortogonale alla prima. Il suono era la somma di due note, e la proiezione le ha separate.
 :::
 
-::: esempio La strada e la casa
+::: esempio Distanza di un punto da una retta
 Una strada diritta passa per $A(1,2)$ con direzione $(4,3)$. Una casa sta in $(6,12)$, con le unità in centinaia di metri. A quale punto della strada va collegato l'allacciamento più corto, e quanto è lungo?
 
 **Spostare l'origine.** La strada è una retta che evita l'origine. Si misura tutto a partire da $A$: la casa ha posizione $\vect{b}=(5,10)$.
@@ -137,21 +137,21 @@ Una strada diritta passa per $A(1,2)$ con direzione $(4,3)$. Una casa sta in $(6
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare il denominatore
+::: errore Omissione del denominatore
 $\vect{a}\cdot\vect{b}$ da solo dipende dalla lunghezza di $\vect{a}$. Raddoppiando $\vect{a}$ la retta resta la stessa, il prodotto raddoppia, e soltanto la divisione per $\vect{a}\cdot\vect{a}$ riporta il punto al suo posto.
 :::
 
-::: errore Misurare la distanza in verticale
+::: errore Distanza misurata in verticale
 La distanza da una retta si prende lungo la perpendicolare. Il punto con la stessa ascissa di $\vect{b}$ è comodo da trovare e sta più lontano.
 :::
 
-::: errore Confondere l'errore piccolo con il modello giusto
+::: errore Errore minimo e validità del modello
 La proiezione trova il migliore fra i risultati ammessi. Se il modello è sbagliato, trova il meno sbagliato. L'errore va sempre guardato, componente per componente: se ha un andamento regolare, manca qualcosa.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Proiettare [base]
+::: esercizio Calcolo di una proiezione [base]
 Proietta $\vect{b}=(5,5)$ sulla retta di $\vect{a}=(2,1)$ e verifica che l'errore sia ortogonale.
 >>> soluzione
 **Il coefficiente.** $\hat t=\tfrac{10+5}{4+1}=3$.
@@ -161,7 +161,7 @@ Proietta $\vect{b}=(5,5)$ sulla retta di $\vect{a}=(2,1)$ e verifica che l'error
 **La verifica.** $(-1)\cdot 2+2\cdot 1=0$.
 :::
 
-::: esercizio Per quale valore sono ortogonali [base]
+::: esercizio Condizione di ortogonalità [base]
 Trova $k$ in modo che $(k,2,-1)$ e $(3,k,10)$ siano ortogonali.
 >>> soluzione
 **La condizione.** $3k+2k-10=0$.
@@ -169,7 +169,7 @@ Trova $k$ in modo che $(k,2,-1)$ e $(3,k,10)$ siano ortogonali.
 **Il valore.** $k=2$: infatti $6+4-10=0$.
 :::
 
-::: esercizio La distanza da una retta [medio]
+::: esercizio Distanza da una retta nello spazio [medio]
 Trova la distanza del punto $(1,2,3)$ dalla retta per l'origine di direzione $(1,1,1)$.
 >>> soluzione
 **La proiezione.** $\hat t=\tfrac{6}{3}=2$, punto $(2,2,2)$.
@@ -179,7 +179,7 @@ Trova la distanza del punto $(1,2,3)$ dalla retta per l'origine di direzione $(1
 **La lettura.** $2$ è la media dei tre numeri, e $\sqrt2$ misura quanto si disperdono attorno a essa.
 :::
 
-::: esercizio Misure con pesi diversi [medio]
+::: esercizio Media pesata [medio]
 Due bilance danno $10{,}0$ e $10{,}6$ grammi. La prima è precisa il doppio, quindi si moltiplica la sua equazione per $2$: $2x=20$, $x=10{,}6$. Trova il valore migliore.
 >>> soluzione
 **I vettori.** $\vect{a}=(2,1)$ e $\vect{b}=(20;\;10{,}6)$.
@@ -189,7 +189,7 @@ Due bilance danno $10{,}0$ e $10{,}6$ grammi. La prima è precisa il doppio, qui
 **La lettura.** È una media pesata: la prima misura conta quattro volte, la seconda una. Una misura di precisione doppia vale quanto quattro misure ordinarie.
 :::
 
-::: esercizio Il minimo con le derivate [avanzato]
+::: esercizio Proiezione come problema di minimo [avanzato]
 Ritrova la formula di $\hat t$ cercando il minimo di $f(t)=\lVert\vect{b}-t\vect{a}\rVert^2$, e calcola il valore minimo.
 >>> soluzione
 **Lo sviluppo.** $f(t)=\vect{b}\cdot\vect{b}-2t\,\vect{a}\cdot\vect{b}+t^2\,\vect{a}\cdot\vect{a}$: una parabola rivolta verso l'alto.
@@ -203,21 +203,21 @@ Ritrova la formula di $\hat t$ cercando il minimo di $f(t)=\lVert\vect{b}-t\vect
 
 ## Hai capito? {#domande}
 
-::: domanda La lunghezza della direzione
+::: domanda Invarianza rispetto alla scala della direzione
 Si sostituisce $\vect{a}$ con $10\,\vect{a}$. Che cosa succede alla proiezione $\hat{\vect{b}}$?
 ( ) Diventa dieci volte più lunga. | Il coefficiente $\hat t$ diventa un decimo e compensa.
 (x) Resta la stessa. | La retta è la stessa, quindi anche il suo punto più vicino a $\vect{b}$.
 ( ) Diventa un decimo. | Vale per $\hat t$; il prodotto $\hat t\cdot 10\,\vect{a}$ torna quello di prima.
 :::
 
-::: domanda Il dato già sulla retta
+::: domanda Errore di un dato già allineato
 $\vect{b}$ appartiene alla retta di $\vect{a}$. Quanto vale l'errore?
 (x) Il vettore nullo. | Il punto più vicino a $\vect{b}$ è $\vect{b}$ stesso, e il sistema $t\vect{a}=\vect{b}$ ha soluzione esatta.
 ( ) $\vect{b}$ | Sarebbe così se $\vect{b}$ fosse ortogonale ad $\vect{a}$: la proiezione sarebbe nulla.
 ( ) Dipende dalla lunghezza di $\vect{a}$. | La retta e il punto più vicino ne sono indipendenti.
 :::
 
-::: domanda Che cosa rappresenta la media
+::: domanda Ottimalità della media aritmetica
 In che senso la media di $n$ numeri è la scelta migliore?
 ( ) Sta esattamente a metà fra il più piccolo e il più grande. | Quello è il punto medio degli estremi, che ignora gli altri numeri.
 ( ) Lascia tanti numeri sopra quanti sotto. | È la proprietà della mediana.

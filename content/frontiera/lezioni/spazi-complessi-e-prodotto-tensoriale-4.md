@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una colonna di zeri con un solo uno
+::: problema Rappresentazione vettoriale di un registro
 Un registro di sei bit contiene $010011$. Un informatico lo scrive con sei cifre. Qui lo scriveremo con una colonna di sessantaquattro numeri, tutti zero tranne uno. A che cosa può servire una scrittura così dispendiosa?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quale cifra cambia
+::: previsione Azione di una porta su una cifra
 Le cifre di $\ket{010011}$ si numerano da destra, cominciando da zero. L'operazione $X_4$ rovescia la cifra numero $4$. Quale numero contiene il registro dopo $X_4$, se prima conteneva $19$?
 (x) $3$
 ( ) $17$
@@ -85,7 +85,7 @@ Per $n$ cifre, $H^{\otimes n}\ket{x}_n=\dfrac1{2^{n/2}}\sum_{y=0}^{2^n-1}(-1)^{x
 
 Con $x=0$ la prima formula dà la **sovrapposizione uniforme**: $n$ porte $H$ accendono tutti i $2^n$ cassetti con la stessa ampiezza.
 
-::: approfondimento Testi diversi, numerazioni diverse
+::: approfondimento Convenzioni di numerazione
 La formula di uno stato è la stessa per tutti, la numerazione delle cifre no. Mermin conta da destra partendo da zero, e così fa Qiskit nelle etichette dei risultati. Altri testi, fra cui quello di Nielsen e Chuang, contano i qubit da sinistra partendo da uno. Tradurre è facile: la cifra $k$ di Mermin, in un registro di $n$, è la numero $n-k$ dell'altro sistema. Resta un tranello. Nei disegni di Qiskit il filo $0$ sta in alto, mentre qui in alto c'è la cifra con l'indice più grande. Prima di copiare un circuito da una fonte all'altra conviene provarlo su un solo stato di base, per esempio $\ket{01}$, e guardare quale cifra cambia.
 :::
 
@@ -103,7 +103,7 @@ perché distribuendo il prodotto tensoriale compare ogni scelta delle cifre $y_k
 
 ## Esempi svolti {#esempi}
 
-::: esempio Leggere una matrice dal suo effetto
+::: esempio Matrice di una porta controllata
 Ricavare $C_{01}$ e controllarne la matrice.
 
 **Chi controlla.** L'indice $0$ è la cifra di destra: quando è $1$ si rovescia quella di sinistra.
@@ -113,7 +113,7 @@ Ricavare $C_{01}$ e controllarne la matrice.
 **La matrice.** La colonna $1$ ha l'uno nella riga $3$, la colonna $3$ nella riga $1$, le altre due restano sulla diagonale: è quella scritta sopra. Per ogni porta il metodo è lo stesso, colonna per colonna.
 :::
 
-::: esempio Scambiare due cifre con tre porte
+::: esempio Scambio di due cifre con tre porte
 Mostrare che $C_{10}C_{01}C_{10}$ scambia le due cifre di $\ket{x_1x_0}$.
 
 **Il primo passo.** $C_{10}$: $\ket{x_1}\ket{x_0\oplus x_1}$.
@@ -125,7 +125,7 @@ Mostrare che $C_{10}C_{01}C_{10}$ scambia le due cifre di $\ket{x_1x_0}$.
 **La portata.** Il conto è stato fatto sui bit ordinari, e vale per ogni sovrapposizione: due matrici che coincidono su una base coincidono ovunque.
 :::
 
-::: esempio Chi controlla chi
+::: esempio Inversione di controllo e bersaglio
 Calcolare $(H\otimes H)\,C_{10}\,(H\otimes H)$.
 
 **Sulla base.** $(H\otimes H)\ket{x_1x_0}=\tfrac12\sum_{y_1,y_0}(-1)^{x_1y_1+x_0y_0}\ket{y_1y_0}$. La porta manda $\ket{y_1y_0}$ in $\ket{y_1,\;y_0\oplus y_1}$.
@@ -189,21 +189,21 @@ F(2) = H: True
 
 ## Gli errori tipici {#errori}
 
-::: errore Numerare da sinistra per abitudine
+::: errore Numerazione da sinistra
 In $\ket{011}$ la cifra $0$ è l'ultima, e vale $1$; la cifra $2$ è la prima, e vale $0$. Applicare $X_0$ dà $\ket{010}$.
 :::
 
-::: errore Confondere $\ket{x}_n$ con il numero $x$
+::: errore Numero scambiato per stato di un registro
 $\ket3_2=\ket{11}$ e $\ket3_4=\ket{0011}$ sono colonne di lunghezza diversa, $4$ e $16$. E $\ket1+\ket2$ è diverso da $\ket3$: i nomi degli stati si sommano come vettori.
 :::
 
-::: errore Copiare uno stato con la porta controllata
+::: errore Porta controllata usata come copiatrice
 $C_{10}$ trasforma $\ket{x}\ket0$ in $\ket{x}\ket{x}$ per $x=0,1$, e sembra una fotocopiatrice. Su $\tfrac1{\sqrt2}(\ket0+\ket1)\ket0$ dà $\tfrac1{\sqrt2}(\ket{00}+\ket{11})$, uno stato intrecciato, mentre due copie sarebbero $\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dal numero alle cifre [base]
+::: esercizio Scrittura binaria e porte $X$ [base]
 Scrivi $\ket{13}_5$ in cifre binarie. Che cosa danno $X_0$, $X_3$ e $C_{20}$?
 >>> soluzione
 **Le cifre.** $13=8+4+1$: $\ket{01101}$.
@@ -213,7 +213,7 @@ Scrivi $\ket{13}_5$ in cifre binarie. Che cosa danno $X_0$, $X_3$ e $C_{20}$?
 **La controllata.** La cifra $2$ è $1$, quindi la cifra $0$ si rovescia: $\ket{01100}=\ket{12}$.
 :::
 
-::: esercizio Dove sta il fattore [base]
+::: esercizio Posizione del fattore nel prodotto tensoriale [base]
 Scrivi come prodotti tensoriali $H_0$, $H_1$ e $H_2$ su tre cifre, e calcola $H_1\ket{000}$.
 >>> soluzione
 **I fattori.** $I\otimes I\otimes H$, $I\otimes H\otimes I$, $H\otimes I\otimes I$.
@@ -221,7 +221,7 @@ Scrivi come prodotti tensoriali $H_0$, $H_1$ e $H_2$ su tre cifre, e calcola $H_
 **Il calcolo.** Si accende la cifra centrale: $\tfrac1{\sqrt2}(\ket{000}+\ket{010})=\tfrac1{\sqrt2}(\ket0_3+\ket2_3)$.
 :::
 
-::: esercizio La formula di Hadamard [medio]
+::: esercizio Trasformata di Hadamard su due cifre [medio]
 Calcola $H^{\otimes 2}\ket3_2$ con la formula e verificalo con il prodotto tensoriale.
 >>> soluzione
 **La formula.** $x=11$: $x\cdot y=y_1\oplus y_0$. I segni per $y=00,01,10,11$ sono $+,-,-,+$.
@@ -231,7 +231,7 @@ Calcola $H^{\otimes 2}\ket3_2$ con la formula e verificalo con il prodotto tenso
 **La verifica.** $\tfrac1{\sqrt2}(1,-1)\otimes\tfrac1{\sqrt2}(1,-1)=\tfrac12(1,-1,-1,1)$.
 :::
 
-::: esercizio Fourier di ordine quattro [medio]
+::: esercizio Matrice di Fourier di ordine quattro [medio]
 Scrivi $F$ per $N=4$ e calcola $F$ applicata a $\tfrac1{\sqrt2}(1,0,1,0)$. Che cosa rivela il risultato?
 >>> soluzione
 **La matrice.** Con $e^{2\pi i/4}=i$: $F=\tfrac12\begin{pmatrix}1&1&1&1\\1&i&-1&-i\\1&-1&1&-1\\1&-i&-1&i\end{pmatrix}$.
@@ -241,7 +241,7 @@ Scrivi $F$ per $N=4$ e calcola $F$ applicata a $\tfrac1{\sqrt2}(1,0,1,0)$. Che c
 **La lettura.** Un segnale che si ripete ogni $2$ passi su $4$ ha ampiezze diverse da zero soltanto nei multipli di $\tfrac42=2$. Trovare un periodo nascosto con questa matrice è il cuore dell'algoritmo di Shor.
 :::
 
-::: esercizio Nessuna macchina può copiare [avanzato]
+::: esercizio Dimostrazione del teorema di non clonazione [avanzato]
 Supponi che una unitaria $U$ copi due stati diversi: $U(\ket{\psi}\ket0)=\ket{\psi}\ket{\psi}$ e $U(\ket{\varphi}\ket0)=\ket{\varphi}\ket{\varphi}$. Mostra che allora $\ket\psi$ e $\ket\varphi$ sono ortogonali, oppure uguali a meno di una fase.
 >>> soluzione
 **Conservare il prodotto.** Le unitarie conservano il prodotto hermitiano. Prima: $\langle\psi|\varphi\rangle\langle0|0\rangle=\langle\psi|\varphi\rangle$. Dopo: $\langle\psi|\varphi\rangle^2$.
@@ -255,21 +255,21 @@ Supponi che una unitaria $U$ copi due stati diversi: $U(\ket{\psi}\ket0)=\ket{\p
 
 ## Hai capito? {#domande}
 
-::: domanda L'indice giusto
+::: domanda Prodotto tensoriale per un indice assegnato
 In un registro di quattro cifre, quale prodotto tensoriale rappresenta $X_1$?
 ( ) $X\otimes I\otimes I\otimes I$ | Ha tre identità a destra: è $X_3$.
 ( ) $I\otimes X\otimes I\otimes I$ | Due identità a destra: è $X_2$. Contando da sinistra e da zero si cade in questo errore.
 (x) $I\otimes I\otimes X\otimes I$ | Un'identità a destra di $X$: la cifra che vale $2^1$.
 :::
 
-::: domanda Tre bersagli
+::: domanda Azione di $C_{20}$ su una configurazione
 Lo stato $\ket{110}$ attraversa $C_{20}$. Che cosa diventa?
 (x) $\ket{111}$ | La cifra $2$, la prima da sinistra, è $1$: la cifra $0$, l'ultima, si rovescia.
 ( ) $\ket{010}$ | Sarebbe l'effetto di una porta con bersaglio la cifra $2$.
 ( ) $\ket{110}$ | Il controllo è acceso, quindi la porta agisce.
 :::
 
-::: domanda Che cosa hanno in più i qubit
+::: domanda Operazioni esclusive dei qubit
 Quale operazione su un registro è possibile con i qubit e impossibile con i bit ordinari?
 ( ) Scambiare due cifre. | È una permutazione degli stati di base, disponibile in entrambi i casi.
 (x) Un'operazione che, ripetuta due volte, dà $X$. | Serve una matrice $V$ con $V^2=X$. Ne esistono di unitarie, con elementi complessi; nessuna permutazione dei due stati ha per quadrato lo scambio.

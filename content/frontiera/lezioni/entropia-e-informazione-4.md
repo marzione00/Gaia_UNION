@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quale password resiste
+::: problema Robustezza di due password
 La prima è una parola comune con la maiuscola, due lettere sostituite da cifre, l'anno e un punto esclamativo: tredici caratteri di ogni tipo. La seconda è fatta di cinque parole estratte a dadi da un elenco. Quale resiste di più a chi conosce tutti i trucchi?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una linea che sbaglia
+::: previsione Capacità di un canale con errore dell'$11\%$
 Una linea rovescia l'$11\%$ dei bit, a caso. Quanti bit utili si possono far passare, con errori rari quanto si vuole, ogni cento bit trasmessi?
 ( ) Ottantanove.
 (x) Cinquanta.
@@ -75,7 +75,7 @@ Per ogni velocità minore di $C$ esistono codici con probabilità di errore picc
 
 Le reti neurali usano di solito il logaritmo naturale: la perdita si misura in **nat**, e un bit vale $\ln 2\approx 0{,}693$ nat. Cambia l'unità, resta la classifica fra modelli.
 
-::: approfondimento Un segreto perfetto
+::: approfondimento Segretezza perfetta
 Un messaggio $M$ di $n$ bit viene sommato, cifra per cifra e senza riporti, a una chiave $K$ di $n$ bit estratti a caso. Il testo cifrato $Z$ è uniforme qualunque sia il messaggio, quindi $I(M;Z)=0$: chi intercetta non impara niente, anche con un calcolatore di potenza illimitata. Shannon dimostrò anche il rovescio: la segretezza perfetta richiede $H(K)\ge H(M)$, una chiave lunga quanto tutto ciò che si vuole proteggere, usata una volta sola. Riusandola, la somma di due testi cifrati fa sparire la chiave e lascia la somma dei due messaggi. I cifrari di ogni giorno accettano chiavi di $128$ o $256$ bit e una garanzia diversa, fondata sulla fatica del calcolo.
 :::
 
@@ -89,7 +89,7 @@ Un messaggio $M$ di $n$ bit viene sommato, cifra per cifra e senza riporti, a un
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il conto delle password
+::: esempio Tempo di ricerca di tre segreti
 Confrontare tre segreti contro un avversario che fa dieci miliardi di prove al secondo: $8$ lettere minuscole a caso, $8$ caratteri a caso fra $94$, $5$ parole a caso da un elenco di $7776$.
 
 **I bit.** $37{,}6$; $52{,}4$; $64{,}6$.
@@ -99,7 +99,7 @@ Confrontare tre segreti contro un avversario che fa dieci miliardi di prove al s
 **La parola travestita.** Una parola fra le $10\,000$ più usate, una ventina di sostituzioni comuni, cinquanta anni possibili, dieci segni finali: $10^8$ combinazioni, meno di $27$ bit. Cade in un centesimo di secondo. Il calcolo riguarda il modo di sceglierla, qualunque aspetto abbia.
 :::
 
-::: esempio La perdita di tre previsioni
+::: esempio Perdita logaritmica di tre previsioni
 Un modello dà alla risposta giusta probabilità $0{,}9$, $0{,}7$ e $0{,}05$ su tre immagini. Quanto vale la perdita?
 
 **Le sorprese.** $0{,}152$, $0{,}515$, $4{,}322$ bit.
@@ -109,7 +109,7 @@ Un modello dà alla risposta giusta probabilità $0{,}9$, $0{,}7$ e $0{,}05$ su 
 **Una traduzione.** $2^{1{,}663}\approx 3{,}2$: in media il modello esita come chi deve scegliere fra poco più di tre alternative uguali. Questo numero si chiama **perplessità** e si usa per i modelli del linguaggio.
 :::
 
-::: esempio Quale domanda fare a un'email
+::: esempio Scelta di un nodo in un albero di decisione
 Su $16$ messaggi, $8$ sono indesiderati. Sette contengono un collegamento sospetto, e $6$ di questi sono indesiderati. Otto arrivano di notte, e $5$ di questi sono indesiderati. Quale indizio conviene guardare per primo?
 
 **Prima di guardare.** $h\!\left(\tfrac12\right)=1$ bit.
@@ -144,21 +144,21 @@ Con nove copie l'errore è circa uno su mille e la velocità è scesa a $0{,}111
 
 ## Gli errori tipici {#errori}
 
-::: errore Misurare una password dal suo aspetto
+::: errore Entropia stimata dall'aspetto
 La formula $n\log_2N$ vale per caratteri scelti a caso. Le persone scelgono date, nomi e schemi della tastiera, e gli avversari provano quelli per primi. Un gestore di password o i dadi fanno la scelta al posto nostro.
 :::
 
-::: errore Volere una perdita uguale a zero
+::: errore Perdita nulla come obiettivo
 Sui dati di addestramento si può ottenere, imparando a memoria. Sui dati nuovi la perdita resta sopra l'entropia vera, e un valore più basso indica quasi sempre che le risposte sono trapelate nei dati di prova.
 :::
 
-::: errore Pensare che errore al cinquanta per cento sia il caso medio
+::: errore Errore del cinquanta per cento
 È il caso peggiore. Una linea che sbaglia sempre ha capacità $1$: basta rovesciare tutto ciò che arriva.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il codice del telefono [base]
+::: esercizio Entropia di un codice numerico [base]
 Quanti bit ha un codice casuale di $4$ cifre? E di $6$? Perché ne bastano così pochi per sbloccare un telefono?
 >>> soluzione
 **I bit.** $4\log_210\approx 13{,}3$ e $6\log_210\approx 19{,}9$.
@@ -166,7 +166,7 @@ Quanti bit ha un codice casuale di $4$ cifre? E di $6$? Perché ne bastano così
 **La ragione.** Il telefono limita le prove. Con dieci tentativi la probabilità di indovinare sei cifre è $10^{-5}$. Se qualcuno copiasse la memoria e provasse altrove, un milione di casi finirebbe in un istante.
 :::
 
-::: esercizio Tre linee [base]
+::: esercizio Capacità di tre linee [base]
 Quanti bit utili al secondo portano al più tre linee da un milione di bit al secondo, con errore $0{,}01$, $0{,}5$ e $1$?
 >>> soluzione
 **La prima.** $1-h(0{,}01)\approx 0{,}919$: circa $919\,000$ bit al secondo.
@@ -174,7 +174,7 @@ Quanti bit utili al secondo portano al più tre linee da un milione di bit al se
 **Le altre.** Zero la seconda, un milione la terza.
 :::
 
-::: esercizio Quale modello scegliere [medio]
+::: esercizio Confronto fra due classificatori [medio]
 Il modello A dà $0{,}99$ alla risposta giusta nel $95\%$ dei casi e $0{,}001$ negli altri. Il modello B dà $0{,}9$ nel $93\%$ dei casi e $0{,}3$ negli altri. Calcola le perdite. Chi ha più risposte esatte? Chi sceglieresti per una diagnosi?
 >>> soluzione
 **A.** $0{,}95\cdot 0{,}0145+0{,}05\cdot 9{,}97\approx 0{,}512$ bit.
@@ -184,7 +184,7 @@ Il modello A dà $0{,}99$ alla risposta giusta nel $95\%$ dei casi e $0{,}001$ n
 **La scelta.** A sbaglia meno spesso, e quando sbaglia è sicurissimo. B segnala i casi dubbi, e un medico può ricontrollarli. Accuratezza e perdita misurano qualità diverse.
 :::
 
-::: esercizio Quante parole [medio]
+::: esercizio Lunghezza di una frase segreta [medio]
 Quante parole a caso da un elenco di $7776$ servono per almeno $77$ bit? E se una persona sceglie quattro parole «a caso» fra le cento che le vengono in mente?
 >>> soluzione
 **A dadi.** Ogni parola vale $\log_27776\approx 12{,}92$ bit, cinque lanci di dado: $\tfrac{77}{12{,}92}\approx 5{,}96$, quindi $6$ parole.
@@ -192,7 +192,7 @@ Quante parole a caso da un elenco di $7776$ servono per almeno $77$ bit? E se un
 **A mente.** Al più $4\log_2100\approx 26{,}6$ bit: poco più di due parole estratte davvero a caso.
 :::
 
-::: esercizio Sapere dove manca [avanzato]
+::: esercizio Canale con cancellazione [avanzato]
 Una rete perde ogni pacchetto con probabilità $e$, e chi riceve sa quali mancano. Calcola la capacità per bit. Confronta $e=0{,}1$ con una linea che rovescia il $10\%$ dei bit di nascosto.
 >>> soluzione
 **L'incertezza dopo l'arrivo.** Se il bit è arrivato, zero. Se manca, tutta $H(X)$. Quindi $H(X\mid Y)=e\,H(X)$.
@@ -204,21 +204,21 @@ Una rete perde ogni pacchetto con probabilità $e$, e chi riceve sa quali mancan
 
 ## Hai capito? {#domande}
 
-::: domanda Allungare o complicare
+::: domanda Lunghezza e alfabeto di una password
 Una password casuale di $12$ lettere minuscole viene confrontata con una casuale di $8$ caratteri fra $94$. Quale ha più bit?
 (x) Quella di $12$ lettere. | $12\log_226\approx 56{,}4$ contro $8\log_294\approx 52{,}4$: la lunghezza moltiplica, la varietà entra in un logaritmo.
 ( ) Quella di $8$ caratteri, che usa simboli e cifre. | L'alfabeto più ricco vale circa due bit in più per carattere, e mancano quattro caratteri.
 ( ) Sono uguali. | La differenza è di quattro bit, cioè un fattore sedici.
 :::
 
-::: domanda Una perdita bassa
+::: domanda Interpretazione di una perdita in bit
 La perdita di un modello sui dati nuovi scende da $2$ a $1$ bit. Che cosa è cambiato?
 ( ) Risponde giusto il doppio delle volte. | La perdita guarda la probabilità assegnata; le risposte esatte seguono altre regole.
 ( ) Ha dimezzato i parametri. | La grandezza del modello è estranea al conto.
 (x) La probabilità data in media alla risposta giusta è raddoppiata. | Si parla di media geometrica: un bit in meno per esempio è un fattore due.
 :::
 
-::: domanda Oltre la capacità
+::: domanda Trasmissione oltre la capacità
 Una linea ha capacità $0{,}5$. Un ingegnere vuole trasmettere a velocità $0{,}6$ con errori rarissimi, usando blocchi enormi. È possibile?
 ( ) Sì, se i blocchi sono abbastanza lunghi. | I blocchi lunghi aiutano sotto la capacità; sopra peggiorano la situazione.
 (x) No: sopra la capacità gli errori restano. | È la seconda metà del teorema, e vale per ogni codice, anche futuro.

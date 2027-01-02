@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The guarantee on the last digit
+::: problema Guaranteed error of an approximation
 Whoever writes the library of a computer must promise that $\sin x$ is right to the ninth digit, for every $x$ between $0$ and $\tfrac\pi4$. The true value is missing: it is exactly what is being calculated. How can one guarantee the error of a result without having the right one to compare it with?
 :::
 
@@ -29,7 +29,7 @@ The analogy of the car has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Halving the distance
+::: previsione Dependence of the remainder on the distance
 The polynomial of degree $3$ of the sine at $x=1$ is wrong by $0.0081$. How wrong is it at $x=0.5$?
 ( ) about half, $0.004$
 ( ) about one eighth, $0.001$
@@ -84,7 +84,7 @@ To use it we follow three steps: choose the centre, find $M$ on the interval of 
 
 A second form of the remainder gives up the numbers and keeps only the order of magnitude: $R_n(x)=o\big((x-c)^n\big)$, that is the remainder divided by $(x-c)^n$ tends to zero. It is **Peano's remainder**, and the next lesson lives on this form.
 
-::: approfondimento A machine that could only add
+::: approfondimento Babbage's difference engine
 In the nineteenth century navigation and astronomy depended on tables of logarithms and sines calculated by hand, full of errors. Charles Babbage designed a machine that would produce them on its own. The idea: divide the table into short stretches and on each replace the function with a polynomial, chosen so that the remainder was smaller than the last printed digit. A polynomial tabulated at equal steps is built with additions alone, starting from the differences, and additions are done with toothed wheels. The second design, from the years around 1848, used polynomials of seventh degree and thirty-one digits. Babbage never saw it built; the Science Museum in London made it in 1991, and the machine calculates as planned. Its principle, short stretches and a remainder under control, is the same as that of today's libraries.
 :::
 
@@ -100,7 +100,7 @@ The derivative of order $n+1$ of $P_n$ is zero, that of $K(t-c)^{n+1}$ is $K(n+1
 
 ## Worked examples {#esempi}
 
-::: esempio The computer's library
+::: esempio Sufficient degree for computing the sine
 Which degree guarantees $\sin x$ with error below $10^{-9}$ for $0\le x\le\tfrac\pi4$?
 
 **The ceiling.** All the derivatives of the sine lie between $-1$ and $1$: $M=1$. The polynomial of odd degree $n$ coincides with that of degree $n+1$, hence $|R|\le\tfrac{x^{n+2}}{(n+2)!}$.
@@ -110,7 +110,7 @@ Which degree guarantees $\sin x$ with error below $10^{-9}$ for $0\le x\le\tfrac
 **The result.** Degree $11$, that is six terms, is enough for all the $x$ of the interval. The other angles are brought back here with the symmetries of the circle.
 :::
 
-::: esempio Six decimals of e
+::: esempio Six decimals of the number $e$
 How many terms of $1+1+\tfrac12+\tfrac16+\dots$ are needed to have $e$ with error below $10^{-6}$?
 
 **The ceiling.** On $[0,1]$ the derivative of $e^x$ reaches $e<3$: $|R_n(1)|\le\tfrac3{(n+1)!}$.
@@ -148,21 +148,21 @@ The farther we go from the centre, the more terms are needed: degree $4$ at one 
 
 ## Common mistakes {#errori}
 
-::: errore Taking M at the centre
+::: errore Maximum of the derivatives taken at the centre
 The ceiling must hold on the whole stretch between $c$ and $x$. For $e^x$ at $x=2$ the derivative at the centre is $1$, and at the far end of the stretch exceeds $7$: using $1$ the guarantee becomes false.
 :::
 
-::: errore Confusing the ceiling with the error
+::: errore Remainder bound mistaken for the actual error
 A ceiling of $10^{-3}$ ensures that the error is at most that. It can be a thousand times smaller. Whoever needs the true value of the error must calculate more terms.
 :::
 
-::: errore Relying on the remainder beyond the border
+::: errore Raising the degree beyond the radius
 For $\ln(1+x)$ the ceiling of the derivatives grows like a factorial and cancels the one in the denominator: what remains is $\tfrac{x^{n+1}}{n+1}$, which for $x>1$ blows up. Raising the degree is then useless.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The degree for a root of e [base]
+::: esercizio Sufficient degree for $\sqrt e$ [base]
 With which degree does the polynomial of $e^x$ at zero guarantee $\sqrt e=e^{0.5}$ with error below $10^{-4}$? Use $M=2$.
 >>> soluzione
 **The ceiling.** $\tfrac{2\cdot0.5^{n+1}}{(n+1)!}$: for $n=4$ it is $5.2\cdot10^{-4}$, for $n=5$ it is $4.3\cdot10^{-5}$.
@@ -170,7 +170,7 @@ With which degree does the polynomial of $e^x$ at zero guarantee $\sqrt e=e^{0.5
 **The check.** With degree $5$ the sum is $1.648698$, against $1.648721$: error $2.3\cdot10^{-5}$.
 :::
 
-::: esercizio A guaranteed root [base]
+::: esercizio Guaranteed estimate of $\sqrt{1.1}$ [base]
 Estimate $\sqrt{1.1}$ with degree $2$ and give a ceiling on the error with the table.
 >>> soluzione
 **The value.** $1+0.05-0.00125=1.04875$.
@@ -178,7 +178,7 @@ Estimate $\sqrt{1.1}$ with degree $2$ and give a ceiling on the error with the t
 **The ceiling.** $\tfrac38\cdot\tfrac{0.1^3}{3!}=6.25\cdot10^{-5}$. The true value is $1.048809$, with error $5.9\cdot10^{-5}$: the ceiling is almost reached.
 :::
 
-::: esercizio How far the sine is the angle [medio]
+::: esercizio Validity of the approximation $\sin x\approx x$ [medio]
 Up to which angle is $\sin x\approx x$ wrong by less than $1\%$?
 >>> soluzione
 **The relative error.** $|x-\sin x|\le\tfrac{x^3}6$. Divided by $x$ it gives about $\tfrac{x^2}6$.
@@ -188,7 +188,7 @@ Up to which angle is $\sin x\approx x$ wrong by less than $1\%$?
 **The use.** It is why the laws of the pendulum and of thin lenses are stated “for small angles”: below $14°$ the error is of the order of one per cent.
 :::
 
-::: esercizio An area without an antiderivative [medio]
+::: esercizio Integral of the Gaussian function [medio]
 Calculate $\int_0^1e^{-x^2}\,dx$ by integrating the polynomial of degree $4$ in $u=-x^2$, and estimate the error.
 >>> soluzione
 **The polynomial.** $1-x^2+\tfrac{x^4}2-\tfrac{x^6}6+\tfrac{x^8}{24}$.
@@ -198,7 +198,7 @@ Calculate $\int_0^1e^{-x^2}\,dx$ by integrating the polynomial of degree $4$ in 
 **The ceiling.** For $u\le0$ we have $|e^u-P_4(u)|\le\tfrac{|u|^5}{120}$; integrating $\tfrac{x^{10}}{120}$ we obtain $\tfrac1{1320}=7.6\cdot10^{-4}$. The true value is $0.74682$, with error $6.6\cdot10^{-4}$.
 :::
 
-::: esercizio The number e is irrational [avanzato]
+::: esercizio Irrationality of the number $e$ [avanzato]
 Suppose $e=\tfrac pq$ with $p,q$ integers and $q\ge2$. Use the remainder of degree $q$ to reach a contradiction.
 >>> soluzione
 **The difference.** $e-\left(1+1+\tfrac1{2!}+\dots+\tfrac1{q!}\right)=\tfrac{e^\xi}{(q+1)!}$, with $0<\xi<1$.
@@ -210,21 +210,21 @@ Suppose $e=\tfrac pq$ with $p,q$ integers and $q\ge2$. Use the remainder of degr
 
 ## Did you get it? {#domande}
 
-::: domanda What is needed for a guarantee
+::: domanda Assumptions for the remainder estimate
 To estimate the error of the polynomial of degree $3$ of $f$ around $c$ at a point $x$ we need to know:
 ( ) The true value $f(x)$. | With that the error is measured, and the polynomial becomes superfluous.
 (x) A ceiling of $|f^{(4)}|$ between $c$ and $x$. | Lagrange's formula asks for the derivative of order $n+1$ over the whole stretch.
 ( ) The value of $f^{(3)}(c)$. | It is already inside the polynomial, and concerns a single point.
 :::
 
-::: domanda Ten times closer
+::: domanda Order of the remainder
 A polynomial of degree $4$ has an error of about $10^{-3}$ at distance $0.1$ from the centre. At distance $0.01$ the error is about:
 ( ) $10^{-4}$ | That would hold for a constant, whose error is proportional to the distance.
 ( ) $10^{-7}$ | The right exponent is $n+1=5$, one more than the degree.
 (x) $10^{-8}$ | The error goes like the fifth power: it is divided by $10^5$.
 :::
 
-::: domanda A ceiling that does not help
+::: domanda Valid but loose bound
 Someone finds the ceiling $0.5$ for an error that is really $0.001$. What can be said?
 (x) The estimate is correct and of little use: with a tighter $M$ or one more degree it improves. | A ceiling promises to lie above the error, and this one does.
 ( ) The estimate is wrong. | It would be wrong if the error exceeded $0.5$.

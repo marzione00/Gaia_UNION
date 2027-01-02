@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre punti piatti, tre risposte
+::: problema Classificazione dei punti critici
 $f=x^3-3xy+y^3$ ha gradiente zero in $(0,0)$ e in $(1,1)$. Sugli assi l'origine sembra un punto qualunque, e in $(1,1)$ il disegno suggerisce una conca. Disegnare non è una prova, e con dieci variabili disegnare è impossibile. Serve un calcolo che, dato un punto critico, dica che cos'è.
 :::
 
@@ -29,7 +29,7 @@ La ciotola ha due limiti come immagine.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il determinante negativo
+::: previsione Hessiana con determinante negativo
 In un punto critico $f_{xx}=2$, $f_{yy}=3$, $f_{xy}=4$. Che cos'è?
 ( ) un minimo, perché le due derivate pure sono positive
 (x) una sella
@@ -92,7 +92,7 @@ Somme di funzioni convesse, multipli positivi, il massimo fra due di esse e la c
 | $x^2+3xy+y^2$ | $\begin{pmatrix}2&3\\3&2\end{pmatrix}$, autovalori $-1$ e $5$ | no |
 | $e^{x+y}$ | $e^{x+y}\begin{pmatrix}1&1\\1&1\end{pmatrix}$, autovalori $0$ e $2e^{x+y}$ | sì, senza minimo |
 
-::: approfondimento Le bolle di sapone cercano minimi
+::: approfondimento Superfici minime e lamine di sapone
 Una pellicola di sapone tende a ridurre la propria area, perché ogni centimetro quadrato costa energia. Immergendo un telaio di filo e tirandolo fuori si vede apparire una superficie minima, senza alcun calcolo. Joseph Plateau, fisico belga, passò decenni a studiarle e ne descrisse le leggi nel 1873, dettando le osservazioni ad altri: aveva perso la vista molti anni prima. Fra due lastre di vetro con quattro perni la pellicola disegna la rete di strade più corta che collega quattro città, con incroci a $120$ gradi. C'è un dettaglio istruttivo: a volte la pellicola si ferma in una rete più lunga di quella migliore, e per passare all'altra serve una scossa. La natura trova minimi locali. Dimostrare che sotto un telaio qualunque esiste davvero una superficie di area minima impegnò i matematici fino al 1931.
 :::
 
@@ -108,7 +108,7 @@ Se $D>0$ i due coefficienti hanno lo stesso segno, quello di $f_{xx}$: la forma 
 
 ## Esempi svolti {#esempi}
 
-::: esempio I due punti del problema
+::: esempio Classificazione di due punti critici
 $f=x^3-3xy+y^3$.
 
 **I candidati.** $3x^2-3y=0$ e $3y^2-3x=0$: $y=x^2$, $x=y^2=x^4$, quindi $x=0$ oppure $x=1$.
@@ -118,7 +118,7 @@ $f=x^3-3xy+y^3$.
 **Le risposte.** In $(0,0)$ $D=-9$: sella. In $(1,1)$ $D=27$, $f_{xx}=6$: minimo locale, con $f=-1$. Un minimo globale manca, perché $f\to-\infty$ lungo $x\to-\infty$.
 :::
 
-::: esempio Un minimo globale garantito
+::: esempio Esistenza e calcolo di un minimo globale
 $f=x^4+y^4-4xy$.
 
 **Esiste.** I termini di quarto grado vincono lontano, $f\to+\infty$ in ogni direzione: il minimo c'è.
@@ -128,7 +128,7 @@ $f=x^4+y^4-4xy$.
 **Il confronto.** $f(0,0)=0$, $f(\pm(1,1))=-2$. I due ultimi sono entrambi minimi globali, e l'hessiana è servita soltanto per curiosità: in essi $D=128$, nell'origine $-16$.
 :::
 
-::: esempio Una retta fra i punti
+::: esempio Retta dei minimi quadrati
 Trovare $m,q$ che rendono minima $E=\sum(mx_i+q-y_i)^2$ per i punti $(0,1)$, $(1,3)$, $(2,4)$.
 
 **La convessità.** Somma di quadrati di funzioni lineari in $m$ e $q$: convessa, quindi il punto critico è il minimo globale.
@@ -171,21 +171,21 @@ x⁴ + y⁴         (0, 0)    la prova tace
 
 ## Gli errori tipici {#errori}
 
-::: errore Guardare soltanto f_xx e f_yy
+::: errore Criterio limitato alle derivate pure
 Entrambe positive lasciano la porta aperta a una sella. È $f_{xy}$ a decidere, attraverso $D$.
 :::
 
-::: errore Leggere D = 0 come «niente»
+::: errore Determinante nullo interpretato come assenza di estremo
 $D=0$ sospende il giudizio. $x^4+y^4$ ha un minimo, $-x^4-y^4$ un massimo, $x^3+y^2$ nessuno dei due, e tutte hanno $D=0$ nell'origine.
 :::
 
-::: errore Dedurre la convessità da un punto solo
+::: errore Convessità dedotta da un solo punto
 Un'hessiana positiva in $P$ dice che lì vicino c'è una conca. Per la convessità gli autovalori devono essere maggiori o uguali a zero in tutti i punti.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Classificare [base]
+::: esercizio Applicazione del criterio dell'hessiana [base]
 Trova e classifica i punti critici di $f=x^2-xy+y^2+3x$ e di $g=x^2-4xy+y^2$.
 >>> soluzione
 **La prima.** $2x-y+3=0$, $2y-x=0$: $(-2,-1)$. $D=4-1=3$, $f_{xx}=2$: minimo, $f=-3$.
@@ -193,7 +193,7 @@ Trova e classifica i punti critici di $f=x^2-xy+y^2+3x$ e di $g=x^2-4xy+y^2$.
 **La seconda.** Soltanto $(0,0)$, con $D=4-16=-12$: sella.
 :::
 
-::: esercizio Quattro punti e una tabella [base]
+::: esercizio Quattro punti critici di un polinomio [base]
 Classifica con la prova delle derivate seconde i quattro punti critici di $f=x^3-3x+y^3-12y$.
 >>> soluzione
 **L'hessiana.** $f_{xx}=6x$, $f_{yy}=6y$, $f_{xy}=0$: $D=36xy$.
@@ -201,7 +201,7 @@ Classifica con la prova delle derivate seconde i quattro punti critici di $f=x^3
 **I punti.** $(1,2)$: $D>0$, $f_{xx}>0$, minimo. $(-1,-2)$: $D>0$, $f_{xx}<0$, massimo. $(1,-2)$ e $(-1,2)$: $D<0$, selle. Coincide con l'analisi fatta separando le variabili.
 :::
 
-::: esercizio Il minimo su un quadrato [medio]
+::: esercizio Estremi globali su un quadrato [medio]
 Trova minimo e massimo globali di $f=x^2+y^2-2x$ sul quadrato $0\le x\le3$, $0\le y\le2$.
 >>> soluzione
 **Dentro.** $2x-2=0$, $2y=0$: $(1,0)$, che sta sul bordo; punti critici interni mancano.
@@ -211,7 +211,7 @@ Trova minimo e massimo globali di $f=x^2+y^2-2x$ sul quadrato $0\le x\le3$, $0\l
 **I valori.** Minimo $-1$ in $(1,0)$. Massimo nel vertice più lontano, $(3,2)$: $f=4+4-1=7$. Weierstrass garantisce che entrambi esistono.
 :::
 
-::: esercizio Quando un parametro cambia la forma [medio]
+::: esercizio Convessità al variare di un parametro [medio]
 Per quali $a$ la funzione $f=x^2+a\,xy+y^2$ è convessa? Che cosa succede nell'origine per $a=2$ e per $a=3$?
 >>> soluzione
 **L'hessiana.** $\begin{pmatrix}2&a\\a&2\end{pmatrix}$, autovalori $2\pm a$. Entrambi maggiori o uguali a zero per $-2\le a\le2$.
@@ -221,7 +221,7 @@ Per quali $a$ la funzione $f=x^2+a\,xy+y^2$ è convessa? Che cosa succede nell'o
 **$a=3$.** Autovalori $5$ e $-1$: sella. È l'esempio del laboratorio nella stazione precedente.
 :::
 
-::: esercizio Media contro media [avanzato]
+::: esercizio Disuguaglianza fra media aritmetica e geometrica [avanzato]
 Usando la convessità di $-\ln x$ dimostra che per $a,b>0$ vale $\sqrt{ab}\le\tfrac{a+b}2$. Come si estende a $n$ numeri?
 >>> soluzione
 **La convessità.** $(-\ln x)''=\tfrac1{x^2}>0$. Con $t=\tfrac12$: $-\ln\tfrac{a+b}2\le-\tfrac{\ln a+\ln b}2$.
@@ -233,21 +233,21 @@ Usando la convessità di $-\ln x$ dimostra che per $a,b>0$ vale $\sqrt{ab}\le\tf
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere l'hessiana
+::: domanda Segni degli autovalori dell'hessiana
 In un punto critico gli autovalori dell'hessiana sono $-2$ e $-7$. È:
 ( ) Un minimo, perché il prodotto è positivo. | Il prodotto positivo esclude la sella; il segno comune dice quale estremo.
 (x) Un massimo. | La superficie si piega in giù in ogni direzione.
 ( ) Una sella. | Servirebbero segni opposti.
 :::
 
-::: domanda Che cosa assicura la convessità
+::: domanda Conseguenze della convessità
 $f$ è convessa e la discesa si è fermata in un punto con gradiente zero. Allora:
 (x) Quel punto è un minimo globale. | Per una funzione convessa la tangente orizzontale è un pavimento per tutto il grafico.
 ( ) Conviene ripartire da altri punti per sicurezza. | Il valore trovato sarebbe lo stesso.
 ( ) Il minimo è sicuramente uno solo. | Il valore è unico; i punti che lo raggiungono possono essere molti.
 :::
 
-::: domanda Quando esiste un minimo
+::: domanda Condizioni di esistenza di un minimo
 Quale funzione continua ha di sicuro un minimo globale?
 ( ) Una qualunque, definita su tutto il piano. | $x$ scende senza fine.
 ( ) Una positiva su tutto il piano. | $e^x$ è positiva e il suo estremo inferiore, zero, resta irraggiunto.

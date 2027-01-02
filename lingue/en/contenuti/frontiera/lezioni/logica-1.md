@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four cards on the table
+::: problema Wason selection task
 Every card has a letter on one side and a number on the other. We see $\mathsf E$, $\mathsf K$, $4$, $7$. Someone claims: "if there is a vowel on one side, there is an even number on the other". Which cards must be turned over to find out whether the claim is right?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The wet road
+::: previsione Affirming the consequent
 "If it rains, the road is wet. The road is wet. Therefore it rains." Is the argument valid?
 ( ) Yes, because rain wets the road.
 (x) No, because the road may be wet for another reason.
@@ -80,7 +80,7 @@ The drawing contains everything. Being in the small circle guarantees being in t
 
 In $p\to q$ we say that $p$ is **sufficient** for $q$, and that $q$ is **necessary** for $p$. Being twenty years old is sufficient for being of age; being of age is necessary for being twenty. When both $p\to q$ and $q\to p$ hold we write $p\leftrightarrow q$, "$p$ if and only if $q$", and each is necessary and sufficient for the other: the two circles coincide.
 
-::: approfondimento The rule of the bar
+::: approfondimento Context and conditional reasoning
 The same game changes its face if the cards represent customers: the drink on one side, the age on the other. The rule is "if someone drinks beer, they are at least eighteen". We see beer, orange juice, $25$, $16$. Almost everyone checks the one drinking beer and the one who is sixteen, that is the right cards. The structure is identical to Wason's, and yet the percentage of correct answers rises from below ten to above seventy. Psychologists still discuss the reason: familiarity with certain rules, or a special ability to spot cheats. For those who study logic the practical lesson is another. When an abstract "if" confuses, it is worth translating it into a rule with an offender, and asking where the offender could be hiding.
 :::
 
@@ -92,7 +92,7 @@ The same game changes its face if the cards represent customers: the drink on on
 
 ## Worked examples {#esempi}
 
-::: esempio A call for applications to be read well
+::: esempio Necessary condition in a call for applications
 "Whoever obtains the scholarship has an average of at least $27$." Anna has $29$, Bruno has $25$, Carla obtained the scholarship. What can be concluded?
 
 **The form.** $p$: obtains the scholarship; $q$: average at least $27$. The sentence is $p\to q$.
@@ -104,7 +104,7 @@ The same game changes its face if the cards represent customers: the drink on on
 **Anna.** $q$ holds, and nothing follows. The average is a necessary condition; the call may ask for more.
 :::
 
-::: esempio A diagnosis made too fast
+::: esempio Diagnosis from a symptom
 "If the disk is broken, the computer does not start. The computer does not start. Therefore the disk is broken."
 
 **The form.** From $p\to q$ and $q$ we pass to $p$: the consequent is affirmed.
@@ -114,7 +114,7 @@ The same game changes its face if the cards represent customers: the drink on on
 **What remains.** The symptom makes the fault more probable than before, and Bayes' theorem measures by how much. Logic certifies only certainties.
 :::
 
-::: esempio Two rules in a row
+::: esempio Transitivity of implication
 "If the server is off, the page does not open. If the page does not open, a warning arrives." Today no warning. Is the server on?
 
 **The chain.** From $p\to q$ and $q\to r$ follows $p\to r$: server off, then warning.
@@ -149,21 +149,21 @@ The check is complete because the worlds are four. With sentences that speak of 
 
 ## Common mistakes {#errori}
 
-::: errore Confusing a sentence with its converse
+::: errore Confusion between implication and converse
 "All squares are rectangles" and "all rectangles are squares" have the same words and different meanings. Before using a theorem it is worth asking which of the two directions has been proved.
 :::
 
-::: errore Taking valid for true
+::: errore Validity confused with truth
 "All prime numbers are odd, $2$ is prime, therefore $2$ is odd" is a valid argument with a false premise. Validity concerns the step; the truth of the conclusion also requires true premises.
 :::
 
-::: errore Reading a causal link into the arrow
+::: errore Implication read as causation
 $p\to q$ says in which worlds we may find ourselves, and is silent about why. "If the barometer falls, bad weather comes" can be a reliable rule; pushing the needle with a finger leaves the sky as it was.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Translating into arrows [base]
+::: esercizio Translation into conditional form [base]
 Write in the form $p\to q$: "entry only with a ticket"; "the card is enough to get the discount"; "to pass the exam it is necessary to hand in the project".
 >>> soluzione
 **The first.** If someone enters, then they have the ticket. "Only with" introduces the necessary condition, which goes after the arrow.
@@ -173,7 +173,7 @@ Write in the form $p\to q$: "entry only with a ticket"; "the card is enough to g
 **The third.** If someone passes the exam, then they have handed in the project.
 :::
 
-::: esercizio Four forms of a sentence [base]
+::: esercizio Converse, inverse and contrapositive [base]
 Write the converse, inverse and contrapositive of "if a number ends in $0$, it is divisible by $5$", and say which are true.
 >>> soluzione
 **Converse.** If it is divisible by $5$, it ends in $0$: false, for example $15$.
@@ -183,7 +183,7 @@ Write the converse, inverse and contrapositive of "if a number ends in $0$, it i
 **Contrapositive.** If dividing it by $5$ is impossible, the last digit is different from $0$: true, like the direct form.
 :::
 
-::: esercizio The courier's cards [medio]
+::: esercizio Checking a rule with the fewest inspections [medio]
 Rule: "if a parcel is fragile, it carries the red label". We see four cards, each with the content on one side and the label on the other: glass (fragile), books (sturdy), red label, blue label. Which ones are turned over?
 >>> soluzione
 **The offender.** It is a fragile parcel with a label different from the red one.
@@ -193,7 +193,7 @@ Rule: "if a parcel is fragile, it carries the red label". We see four cards, eac
 **The others.** The books may have any label, and a red label on a sturdy parcel respects the rule.
 :::
 
-::: esercizio Necessary, sufficient [medio]
+::: esercizio Necessary and sufficient conditions [medio]
 For an integer $n$ say whether the condition is necessary, sufficient, both or neither for $n$ to be divisible by $6$: $n$ is even; $n$ is divisible by $12$; $n$ is even and divisible by $3$; $n$ is greater than $6$.
 >>> soluzione
 **Even.** Necessary, because the multiples of $6$ are even; insufficient, for example $4$.
@@ -205,7 +205,7 @@ For an integer $n$ say whether the condition is necessary, sufficient, both or n
 **Greater than $6$.** Neither: $7$ is greater and is excluded, $6$ is a multiple of itself.
 :::
 
-::: esercizio The three boxes [avanzato]
+::: esercizio Inscriptions and deduction by cases [avanzato]
 One box contains the gold, the other two are empty. On the first is written "the gold is here", on the second "the gold is not here", on the third "the gold is not in the first". Only one inscription is true. Where is the gold?
 >>> soluzione
 **The key observation.** The first and third inscriptions deny each other: one of the two is true, and one false, in every world.
@@ -217,21 +217,21 @@ One box contains the gold, the other two are empty. On the first is written "the
 
 ## Did you get it? {#domande}
 
-::: domanda The equivalent sentence
+::: domanda Equivalence with the contrapositive
 "If a function is differentiable, it is continuous." Which sentence says the same thing?
 ( ) If it is continuous, it is differentiable. | It is the converse, and the absolute value at zero refutes it.
 (x) If it is discontinuous, it has no derivative. | It is the contrapositive.
 ( ) If it has no derivative, it is discontinuous. | It is the inverse, equivalent to the converse.
 :::
 
-::: domanda What refutes a rule
+::: domanda Refutation of an implication
 A regulation says: "if the alarm sounds, we evacuate". Which fact violates it?
 ( ) We evacuate without the alarm sounding. | The rule is silent about the cases without alarm.
 (x) The alarm sounds and everyone stays. | True premise and false conclusion: the only way to violate an "if".
 ( ) The alarm is silent and everyone stays. | Here the rule is respected.
 :::
 
-::: domanda Valid and true
+::: domanda Valid reasoning with a false conclusion
 A valid argument leads to a false conclusion. What do we gather from it?
 (x) At least one premise is false. | It is the contrapositive of "all premises true, then conclusion true".
 ( ) All the premises are false. | One is enough.

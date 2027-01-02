@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dieci cifre con dieci qubit
+::: problema Cifre binarie di una fase
 Con la [prova di Hadamard](unit:stima-di-fase-1) una cifra decimale in più costa cento volte più esecuzioni. Per dieci cifre binarie ne servirebbero decine di migliaia, ciascuna con una risposta incerta. Si può leggere la fase come si legge un numero, tutte le cifre insieme e una volta sola?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la fase ha quattro cifre binarie, lette dall'ultima alla prima. La lancetta grigia è quella grezza, dopo la potenza della porta; quella colorata è la stessa dopo aver tolto le cifre già note.
 
-::: previsione Perché dall'ultima
+::: previsione Ordine di lettura delle cifre
 Perché si comincia dalla cifra meno importante?
 ( ) Perché costa meno porte delle altre.
 ( ) Per abitudine: l'ordine è indifferente.
@@ -79,7 +79,7 @@ $$2^{j-1}\varphi\;\to\;\parte{g}{0{,}c_jc_{j+1}\dots c_t}\;\xrightarrow{\ \text{
 
 **Il costo delle potenze.** Nella legge la porta agisce $2^t-1$ volte: ogni cifra in più raddoppia il lavoro. Per una porta qualunque è inevitabile. In alcuni casi, però, $U^{2^k}$ si ottiene **senza** ripetere $U$. Se $U$ moltiplica per $a$ modulo $N$, allora $U^{2^k}$ moltiplica per $a^{2^k}$, un numero che un calcolatore ordinario trova con $k$ elevamenti al quadrato. Il costo di ogni potenza è lo stesso, e il lavoro cresce come $t$ invece che come $2^t$. È la ragione per cui l'algoritmo di Shor è veloce.
 
-::: approfondimento Un limite che viene dalla fisica
+::: approfondimento Limite di Heisenberg
 Con $M$ usi della porta la fase si conosce con un errore di circa $\tfrac1M$. È il massimo possibile, perché due porte le cui fasi differiscono di $\delta$, usate $M$ volte in qualunque ordine, portano a stati che distano al più $2\pi M\delta$. È un caso della relazione fra tempo ed energia: per distinguere due energie vicine serve un tempo lungo. La prova di Hadamard ripetuta arriva a $\tfrac1{\sqrt M}$; la stima di fase raggiunge il limite.
 :::
 
@@ -91,7 +91,7 @@ Con $M$ usi della porta la fase si conosce con un errore di circa $\tfrac1M$. È
 
 ## Esempi svolti {#esempi}
 
-::: esempio Undici sedicesimi, giro per giro
+::: esempio Lettura iterativa di $\tfrac{11}{16}$
 $\varphi=\tfrac{11}{16}=0{,}1011_2$. Segui le quattro letture.
 
 **Otto porte.** $8\varphi=5+\tfrac12$: lancetta a $\tfrac12$, cifra $1$.
@@ -103,7 +103,7 @@ $\varphi=\tfrac{11}{16}=0{,}1011_2$. Segui le quattro letture.
 **Una porta.** $\varphi=\tfrac{11}{16}$. Si toglie $\tfrac04+\tfrac18+\tfrac1{16}=\tfrac3{16}$: resta $\tfrac12$, cifra $1$. Il numero è $0{,}1011_2$.
 :::
 
-::: esempio Riconoscere una porta
+::: esempio Discriminazione fra $S$ e $T$
 Una scatola contiene $S$ oppure $T$. Quanti qubit di controllo servono per dire quale, con una sola esecuzione?
 
 **Le fasi.** Sullo stato proprio $\ket1$: $\tfrac14=0{,}010_2$ e $\tfrac18=0{,}001_2$.
@@ -113,7 +113,7 @@ Una scatola contiene $S$ oppure $T$. Quanti qubit di controllo servono per dire 
 **Con meno.** L'ultima cifra distingue già i due casi: con $U^4$ la $S$ dà un giro intero, la $T$ mezzo giro. Un solo controllo e quattro usi.
 :::
 
-::: esempio Il prezzo di dodici cifre
+::: esempio Numero di porte per dodici cifre
 Vuoi dodici cifre binarie di una fase. Quante porte $U$ servono? Quante ne servirebbero con la prova di Hadamard ripetuta, per lo stesso errore?
 
 **La stima.** $2^{12}-1=4095$.
@@ -168,21 +168,21 @@ La variabile `nota` tiene il valore delle cifre già lette. A ogni giro si dimez
 
 ## Gli errori tipici {#errori}
 
-::: errore Assegnare le potenze ai qubit sbagliati
+::: errore Potenze assegnate ai qubit sbagliati
 Il controllo di peso $2^k$ deve comandare $U^{2^k}$. Con l'ordine rovesciato la trasformata inversa riceve le lancette scambiate, e la lettura non è nemmeno il numero a rovescio.
 :::
 
-::: errore Usare la trasformata diretta alla fine
+::: errore Trasformata diretta al posto dell'inversa
 Le potenze controllate hanno già prodotto $\mathrm{QFT}\ket x$. Serve l'inversa; con la diretta si legge $2^t-x$, che è la fase $1-\varphi$.
 :::
 
-::: errore Contare i qubit e dimenticare le porte
+::: errore Qubit contati senza le porte
 Venti cifre chiedono venti controlli, o uno solo riusato, e un milione di applicazioni di $U$. Il registro è la parte economica.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla lettura alla fase [base]
+::: esercizio Fase da una lettura di cinque bit [base]
 Con cinque controlli si legge $10100$. Quanto vale $\varphi$? Quante volte ha agito la porta?
 >>> soluzione
 **La fase.** $\tfrac{20}{32}=\tfrac58=0{,}625$.
@@ -190,7 +190,7 @@ Con cinque controlli si legge $10100$. Quanto vale $\varphi$? Quante volte ha ag
 **Le porte.** $2^5-1=31$. Le due ultime cifre sono zero: tre controlli bastavano.
 :::
 
-::: esercizio Le lancette prima della trasformata [base]
+::: esercizio Stato dei controlli prima della trasformata [base]
 Per $\varphi=\tfrac38$ e $t=3$ scrivi le tre lancette dei controlli. Quale stato è, prima della trasformata inversa?
 >>> soluzione
 **Le lancette.** Controllo $0$: $\tfrac38$. Controllo $1$: $\tfrac34$. Controllo $2$: $\tfrac{12}8$, cioè $\tfrac12$.
@@ -198,7 +198,7 @@ Per $\varphi=\tfrac38$ e $t=3$ scrivi le tre lancette dei controlli. Quale stato
 **Lo stato.** $\mathrm{QFT}\ket3$ su tre qubit: si leggerà $011$.
 :::
 
-::: esercizio Una cifra sbagliata [medio]
+::: esercizio Propagazione di una cifra errata [medio]
 $\varphi=0{,}1011_2$, letta una cifra alla volta. Il primo giro sbaglia, e dà $0$ al posto di $1$. Che lancetta corretta vede il secondo giro? Con quale probabilità legge $1$?
 >>> soluzione
 **La lancetta.** La grezza è $\tfrac34$. Credendo la cifra nulla la si lascia com'è, e resta $\tfrac34$.
@@ -208,7 +208,7 @@ $\varphi=0{,}1011_2$, letta una cifra alla volta. Il primo giro sbaglia, e dà $
 **La lettura.** Un errore iniziale si propaga. Nella pratica si ripete più volte il primo giro, e si prende la maggioranza.
 :::
 
-::: esercizio Potenze gratis e potenze care [medio]
+::: esercizio Costo delle potenze di una porta [medio]
 Per $20$ cifre confronta il numero di porte in due casi: $U$ è un circuito da $1000$ porte senza scorciatoie; $U$ è una moltiplicazione modulo $N$, e ogni potenza $U^{2^k}$ costa $1000$ porte.
 >>> soluzione
 **Senza scorciatoie.** $(2^{20}-1)\cdot1000\approx1{,}05\cdot10^9$.
@@ -218,7 +218,7 @@ Per $20$ cifre confronta il numero di porte in due casi: $U$ è un circuito da $
 **La lettura.** Il vantaggio enorme di Shor sta qui: sapere elevare al quadrato un numero prima di accendere la macchina quantistica.
 :::
 
-::: esercizio Il limite di un su M [avanzato]
+::: esercizio Limite inferiore al numero di applicazioni [avanzato]
 Due porte $U$ e $V$ hanno su $\ket u$ fasi $\varphi$ e $\varphi+\delta$, e coincidono altrove. Dimostra che un circuito che le usa $M$ volte porta a stati distanti al più $2\pi M\delta$. Che cosa ne segue per chi vuole distinguerle?
 >>> soluzione
 **Un uso.** $U\ket\psi$ e $V\ket\psi$ differiscono nella sola parte lungo $\ket u$, moltiplicata per $e^{2\pi i\varphi}(1-e^{2\pi i\delta})$, che ha modulo al più $2\pi\delta$.
@@ -230,21 +230,21 @@ Due porte $U$ e $V$ hanno su $\ket u$ fasi $\varphi$ e $\varphi+\delta$, e coinc
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa scrive la trasformata inversa
+::: domanda Funzione della trasformata inversa
 Prima della trasformata inversa la fase è già nel registro dei controlli. Perché la si applica?
 ( ) Per separare i controlli dal bersaglio. | Sono già separati, perché $\ket u$ è uno stato proprio.
 ( ) Per amplificare la fase. | La fase è già stata moltiplicata dalle potenze.
 (x) Perché le lancette diventino cifre leggibili. | Porta $\mathrm{QFT}\ket x$ in $\ket x$.
 :::
 
-::: domanda Una cifra in più
+::: domanda Costo di un qubit di controllo in più
 Aggiungi un qubit di controllo. Che cosa cambia nel numero di applicazioni di $U$, senza scorciatoie?
 ( ) Aumenta di una. | Il nuovo controllo comanda $2^t$ applicazioni.
 (x) Raddoppia, circa. | Da $2^t-1$ a $2^{t+1}-1$.
 ( ) Resta uguale, e le esecuzioni raddoppiano. | L'esecuzione è una sola, e diventa più lunga.
 :::
 
-::: domanda Un solo controllo
+::: domanda Riuso di un solo qubit di controllo
 Quando si può usare un solo qubit di controllo al posto di $t$?
 (x) Quando la macchina può leggere un qubit a metà circuito e decidere la rotazione successiva. | Le cifre lette sostituiscono i controlli della trasformata.
 ( ) Quando $U$ si può elevare a potenza gratis. | È una questione diversa, che riguarda il costo delle porte.

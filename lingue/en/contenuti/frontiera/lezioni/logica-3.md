@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A formula that produces prime numbers
+::: problema Euler's polynomial and counterexamples
 Take $n^2+n+41$ and try $n=0,1,2,3,\dots$ You obtain $41,43,47,53,61,71,83,\dots$, all prime. You go on up to $n=39$, and they are still all prime. Forty confirmations out of forty. Does the formula always give a prime number?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione How many trials are needed
+::: previsione Numerical verification and proof
 A claim about the integers has been verified by computer up to one billion, without exceptions. What can be said?
 ( ) It is true.
 ( ) It is true with very high probability.
@@ -80,7 +80,7 @@ The choice between direct and contrapositive depends on which of the two hypothe
 
 For the natural numbers there is a fifth road, **induction**, which proves infinitely many cases by passing truth from each to the next. It has a station of its own.
 
-::: approfondimento True and provable
+::: approfondimento Truth and provability
 A proof written out in full, with every step reduced to a rule, can be checked by a program. Systems exist that really do this, such as Lean, Rocq and Isabelle, and with them theorems hundreds of pages long have been verified. One wonders whether every true claim has a proof. Kurt Gödel gave two answers, a year apart. The first, from 1930, is encouraging: what is true in **all** the worlds in which the axioms hold can be proved from those axioms. The second, from 1931, sets a limit: if a system of axioms is consistent, can be listed by a program and is rich enough to speak of sums and products of natural numbers, then there are sentences about numbers that the system leaves without a proof, together with their negations. The two answers agree. The chosen axioms describe more than one world, and those sentences are true in some and false in others.
 :::
 
@@ -94,7 +94,7 @@ The number $N$ can be composite: $2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13+1=30031
 
 ## Worked examples {#esempi}
 
-::: esempio A direct proof, with commentary
+::: esempio Sum of two odd numbers
 The sum of two odd numbers is even.
 
 **What is supposed.** Let $m$ and $n$ be any odd numbers: $m=2a+1$, $n=2b+1$, with $a,b$ integers. Two different letters, because the two numbers may be different.
@@ -104,7 +104,7 @@ The sum of two odd numbers is even.
 **The close.** $a+b+1$ is an integer, hence $m+n$ is even, by definition. $\square$
 :::
 
-::: esempio Knowing that it exists without knowing which it is
+::: esempio Non-constructive proof
 There exist two irrational numbers $x$ and $y$ with $x^y$ rational.
 
 **A candidate.** Let $s=\sqrt2^{\sqrt2}$. There are two cases.
@@ -116,7 +116,7 @@ There exist two irrational numbers $x$ and $y$ with $x^y$ rational.
 **What remains open.** In either case the pair exists, and the proof is silent about which of the two it is. Another theorem, much harder, says that $s$ is irrational.
 :::
 
-::: esempio A proof with a hole
+::: esempio Division by zero in a proof
 Let $a=b$. Then $a^2=ab$, $a^2-b^2=ab-b^2$, $(a-b)(a+b)=b(a-b)$, hence $a+b=b$; with $a=b=1$ this reads $2=1$.
 
 **The search.** Check every step with actual numbers, $a=b=1$: $1=1$, $0=0$, $0\cdot 2=1\cdot 0$, then $2=1$.
@@ -151,15 +151,15 @@ The third is a conjecture of Christian Goldbach, less known than its famous sist
 
 ## Common mistakes {#errori}
 
-::: errore Using the thesis to prove the thesis
+::: errore Backward reasoning from the thesis
 Starting from $q$, transforming it and arriving at something true, like $0=0$, proves that truth follows from $q$, and this happens to false sentences too: $1=-1$, squared, gives $1=1$. The chain must be read in the other direction, and every step must hold that way too.
 :::
 
-::: errore Choosing the "arbitrary" element
+::: errore Particular case used as generic
 "Let $n$ be any odd number, for example $7$." From there on we speak of $7$. The generic element has only the properties declared in the hypothesis: $n=2k+1$, and nothing else.
 :::
 
-::: errore Negating wrongly when arguing by contradiction
+::: errore Wrong negation in a proof by contradiction
 To prove by contradiction "every number of a certain type is even" we suppose that **there is one** that is odd. Supposing that they are all odd is too strong a negation, and the absurdity obtained from it leaves the intermediate cases open.
 :::
 
@@ -173,7 +173,7 @@ Prove: the product of an even number and any integer is even; if $a$ divides $b$
 **The second.** $b=ah$ and $c=ak$ with $h,k$ integers, hence $b+c=a(h+k)$.
 :::
 
-::: esercizio Finding the counterexample [base]
+::: esercizio Search for counterexamples [base]
 Refute: "if $n$ is prime, $n+2$ is prime"; "if $a^2=b^2$, then $a=b$"; "the sum of two irrational numbers is irrational".
 >>> soluzione
 **The first.** $n=7$: $9=3\cdot 3$. Also $n=2$ works, with $4$.
@@ -183,7 +183,7 @@ Refute: "if $n$ is prime, $n+2$ is prime"; "if $a^2=b^2$, then $a=b$"; "the sum 
 **The third.** $\sqrt2+(-\sqrt2)=0$.
 :::
 
-::: esercizio From the side of the negated thesis [medio]
+::: esercizio Proof by contrapositive [medio]
 Prove by contrapositive: if the product $ab$ of two positive numbers exceeds $100$, at least one of the two exceeds $10$.
 >>> soluzione
 **The negation of the thesis.** "At least one exceeds $10$" is negated by "neither exceeds $10$": $0<a\le10$ and $0<b\le10$.
@@ -193,7 +193,7 @@ Prove by contrapositive: if the product $ab$ of two positive numbers exceeds $10
 **The hypothesis used.** Without "positive" it fails: $a=b=-11$ gives $121$.
 :::
 
-::: esercizio A square and the four [medio]
+::: esercizio Remainders of squares modulo four [medio]
 Prove, splitting into cases, that the square of an integer divided by $4$ leaves remainder $0$ or $1$. Deduce that $4k+3$ is never a sum of two squares.
 >>> soluzione
 **Even case.** $n=2k$: $n^2=4k^2$, remainder $0$.
@@ -203,7 +203,7 @@ Prove, splitting into cases, that the square of an integer divided by $4$ leaves
 **The sum.** Two remainders among $0$ and $1$ give $0$, $1$ or $2$. The remainder $3$ is unreachable: $7$, $11$, $2023$ cannot be written as a sum of two squares.
 :::
 
-::: esercizio Six people at a party [avanzato]
+::: esercizio Theorem on friends and strangers [avanzato]
 Among six people, any two either know each other or are strangers. Prove that there are three who all know one another, or three who are all strangers to one another.
 >>> soluzione
 **One person.** Take Ada. The others are five, divided into acquaintances and strangers: one of the two groups contains at least three.
@@ -217,21 +217,21 @@ Among six people, any two either know each other or are strangers. Prove that th
 
 ## Did you get it? {#domande}
 
-::: domanda The starting point
+::: domanda Initial assumption of a contradiction
 To prove by contradiction "if $x$ is rational and $y$ is irrational, $x+y$ is irrational" we suppose that:
 ( ) $x$ is irrational. | This changes a hypothesis; by contradiction we negate the thesis.
 (x) $x$ is rational, $y$ irrational and $x+y$ rational. | Hypotheses plus negated thesis: then $y=(x+y)-x$ is rational, absurd.
 ( ) $x+y$ is irrational. | It is the thesis: supposing it is going round in circles.
 :::
 
-::: domanda What a counterexample is worth
+::: domanda Value of a counterexample
 A student finds a number for which a "for every $n$" claim fails. A colleague objects that it works for all the other numbers tried. Who is right?
 (x) The student: the claim is false. | One exception refutes a "for every".
 ( ) The colleague: one exception is negligible. | It would be in statistics; here the sentence speaks of all.
 ( ) Neither: a general proof is needed. | To negate "for every" the single case is already a proof.
 :::
 
-::: domanda Euclid's number
+::: domanda Product of primes plus one
 We multiply the first $k$ prime numbers and add $1$. The number $N$ obtained:
 ( ) Is always prime. | $30031=59\cdot 509$ refutes it.
 (x) Has only prime divisors larger than the $k$-th. | For the first $k$ it leaves remainder $1$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Dividere per una matrice
+::: problema Equazione matriciale e inversa
 Con i numeri l'equazione $5x=20$ si risolve dividendo per $5$. Un sistema lineare ha la stessa faccia, $A\vect{x}=\vect{b}$. Si può «dividere per $A$»? Quali regole dell'algebra dei numeri restano vere per le matrici, e quali cadono?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quando il quadrato sparisce
+::: previsione Annullamento del determinante
 La matrice $\begin{pmatrix}2&1\\1&d\end{pmatrix}$ ha $d$ variabile. Per quale valore di $d$ il quadrato unitario si riduce a un segmento?
 ( ) $d=0$
 (x) $d=\tfrac12$
@@ -95,7 +95,7 @@ Dalle tre proprietà discendono tutte le altre. Le più usate dicono come si com
 | due righe uguali, o una riga nulla | vale $0$ |
 | matrice triangolare | è il prodotto degli elementi sulla diagonale |
 
-::: approfondimento Una formula con tutte le permutazioni
+::: approfondimento Formula di Leibniz
 Dalle tre proprietà si ricava anche una formula esplicita. Per una matrice $3\times 3$ è una somma di sei prodotti, ciascuno con un elemento per riga e uno per colonna: tre con il segno più e tre con il segno meno, secondo il numero di scambi che servono per rimettere in ordine le colonne. Per $n$ righe gli addendi sono $n!$, uno per ogni permutazione. Con $n=4$ sono $24$, con $n=10$ già più di tre milioni. La formula è utile per ragionare: mostra che il determinante dipende con continuità dagli elementi, e che una matrice di numeri interi ha determinante intero. Per calcolare si usano le mosse sulle righe.
 :::
 
@@ -119,7 +119,7 @@ Con $\operatorname{rg}A=n$ ogni sistema $A\vect{x}=\vect{e}_j$ ha una soluzione 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un'inversa e un sistema
+::: esempio Inversa e soluzione di un sistema
 Trovare l'inversa di $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ e risolvere $A\vect{x}=(1,4)$.
 
 **Il determinante.** $3\cdot 2-5\cdot 1=1$.
@@ -129,7 +129,7 @@ Trovare l'inversa di $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ e risolvere $A\vec
 **La soluzione.** $\vect{x}=A^{-1}(1,4)=(2-20,\;-1+12)=(-18,11)$. Controllo: $-54+55=1$ e $-18+22=4$.
 :::
 
-::: esempio Un determinante tre per tre con le mosse
+::: esempio Determinante con operazioni elementari
 Calcolare $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
 
 **Le mosse.** $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ conservano il determinante e danno le righe $(0,1,2)$ e $(0,-2,-2)$. Con $R_3\leftarrow R_3+2R_2$ la terza diventa $(0,0,2)$.
@@ -137,7 +137,7 @@ Calcolare $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
 **La lettura.** La matrice è triangolare, con $1$, $1$, $2$ sulla diagonale: il determinante è $2$. Il solido costruito sulle tre righe ha volume $2$.
 :::
 
-::: esempio L'inversa di un prodotto
+::: esempio Inversa di una composizione
 Se $A$ e $B$ sono invertibili, chi è l'inversa di $BA$?
 
 **Il ragionamento.** Chi ha infilato le calze e poi le scarpe si toglie prima le scarpe. Per annullare «prima $A$, poi $B$» si annulla prima $B$: la candidata è $A^{-1}B^{-1}$.
@@ -145,7 +145,7 @@ Se $A$ e $B$ sono invertibili, chi è l'inversa di $BA$?
 **La verifica.** $(A^{-1}B^{-1})(BA)=A^{-1}(B^{-1}B)A=A^{-1}IA=I$.
 :::
 
-::: esempio Una matrice che conta i cammini
+::: esempio Potenze della matrice di adiacenza
 Tre rifugi sono collegati da sentieri: dal primo si va al secondo e al terzo, dal secondo al terzo, dal terzo al primo. In quanti modi si va da un rifugio a un altro con due tappe esatte?
 
 **La tabella.** Si scrive $1$ nella riga $i$, colonna $j$, quando un sentiero va da $i$ a $j$: $A=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$.
@@ -159,21 +159,21 @@ $$A^2=\begin{pmatrix}1&0&1\\1&0&0\\0&1&1\end{pmatrix}.$$
 
 ## Gli errori tipici {#errori}
 
-::: errore Semplificare senza chiedere il permesso
+::: errore Cancellazione di un fattore non invertibile
 Da $AB=AC$ si conclude $B=C$ soltanto se $A$ è invertibile, moltiplicando a sinistra per $A^{-1}$. Con $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ le matrici $B=\begin{pmatrix}1&1\\2&2\end{pmatrix}$ e $C=\begin{pmatrix}1&1\\5&7\end{pmatrix}$ danno lo stesso prodotto.
 :::
 
-::: errore Sviluppare il quadrato come con i numeri
+::: errore Quadrato di una somma di matrici
 $(A+B)^2$ è $A^2+AB+BA+B^2$. I due termini centrali si riuniscono in $2AB$ soltanto quando le matrici si scambiano.
 :::
 
-::: errore Portare fuori un fattore una volta sola
+::: errore Determinante di un multiplo scalare
 Moltiplicare per $k$ tutta la matrice significa moltiplicare per $k$ ogni riga. Quindi $\det(kA)=k^n\det A$: per una matrice $3\times 3$ raddoppiata il determinante diventa otto volte più grande, come il volume di un cubo con lo spigolo doppio.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dimensioni compatibili [base]
+::: esercizio Dimensioni compatibili con il prodotto [base]
 $A$ è $2\times 3$, $B$ è $3\times 4$, $C$ è $4\times 2$. Quali prodotti di due matrici esistono e quali dimensioni hanno?
 >>> soluzione
 **La regola.** Le colonne della prima devono essere tante quante le righe della seconda.
@@ -183,7 +183,7 @@ $A$ è $2\times 3$, $B$ è $3\times 4$, $C$ è $4\times 2$. Quali prodotti di du
 **Gli altri.** $BA$, $CB$, $AC$ chiedono numeri uguali dove ce ne sono di diversi: $4$ e $2$, $2$ e $3$, $3$ e $4$.
 :::
 
-::: esercizio Invertibile o no [base]
+::: esercizio Invertibilità al variare di un parametro [base]
 Per quali $k$ la matrice $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ è invertibile?
 >>> soluzione
 **Il determinante.** $k^2-4$.
@@ -191,7 +191,7 @@ Per quali $k$ la matrice $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ è invertibile?
 **La condizione.** Si annulla per $k=2$ e $k=-2$. Per ogni altro valore la matrice è invertibile.
 :::
 
-::: esercizio Determinanti senza conti [medio]
+::: esercizio Proprietà del determinante [medio]
 Si sa che $\det A=5$, con $A$ di dimensione $3\times 3$. Trova $\det(2A)$, $\det(A^2)$, $\det(A^{-1})$ e il determinante della matrice ottenuta scambiando le prime due righe di $A$.
 >>> soluzione
 **Il doppio.** Tre righe raddoppiate: $2^3\cdot 5=40$.
@@ -203,7 +203,7 @@ Si sa che $\det A=5$, con $A$ di dimensione $3\times 3$. Trova $\det(2A)$, $\det
 **Lo scambio.** Il segno cambia: $-5$.
 :::
 
-::: esercizio Una matrice che soddisfa un'equazione [medio]
+::: esercizio Inversa da un'equazione polinomiale [medio]
 La matrice $A$ soddisfa $A^2-3A+I=0$. Mostra che è invertibile e scrivi $A^{-1}$ senza conoscere $A$.
 >>> soluzione
 **Isolare l'identità.** $I=3A-A^2=A(3I-A)$.
@@ -213,7 +213,7 @@ La matrice $A$ soddisfa $A^2-3A+I=0$. Mostra che è invertibile e scrivi $A^{-1}
 **Un esempio.** $\begin{pmatrix}1&1\\1&2\end{pmatrix}$ ha traccia $3$ e determinante $1$, e soddisfa l'equazione. La sua inversa è $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$, che è proprio $3I-A$.
 :::
 
-::: esercizio Un determinante che ricorda le radici [avanzato]
+::: esercizio Determinante di Vandermonde [avanzato]
 Mostra che $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(c-b)$.
 >>> soluzione
 **Le mosse.** Togliendo la prima riga dalle altre: $(0,\;b-a,\;b^2-a^2)$ e $(0,\;c-a,\;c^2-a^2)$. Il determinante è lo stesso.
@@ -227,21 +227,21 @@ Mostra che $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)
 
 ## Hai capito? {#domande}
 
-::: domanda Dal lato giusto
+::: domanda Posizione dell'inversa nel prodotto
 $A$ è invertibile e $AX=B$. Quanto vale $X$?
 (x) $A^{-1}B$ | Si moltiplica a sinistra: $A^{-1}AX=X$, e a destra resta $A^{-1}B$.
 ( ) $BA^{-1}$ | Sarebbe la soluzione di $XA=B$. Moltiplicando a destra, $A$ resta prigioniera a sinistra di $X$.
 ( ) $\dfrac{B}{A}$ | La scrittura è ambigua, perché confonde $A^{-1}B$ con $BA^{-1}$, che di solito sono diverse.
 :::
 
-::: domanda Righe proporzionali
+::: domanda Determinante con righe proporzionali
 In una matrice $4\times 4$ la terza riga è il doppio della prima. Che cosa se ne deduce?
 ( ) Il determinante vale $2$. | Raccogliendo il $2$ restano due righe uguali, e il determinante è $2\cdot 0$.
 ( ) Il determinante è positivo. | Il segno qui è fuori discussione, perché il valore è zero.
 (x) La matrice è priva di inversa. | Con $R_3\leftarrow R_3-2R_1$ compare una riga nulla: determinante zero e rango minore di $4$.
 :::
 
-::: domanda Somma e inversa
+::: domanda Invertibilità di una somma
 $A$ e $B$ sono invertibili. Che cosa è vero per $A+B$?
 ( ) È invertibile, con inversa $A^{-1}+B^{-1}$. | Già con i numeri $\tfrac12+\tfrac13$ è diverso da $\tfrac15$.
 (x) Può essere priva di inversa. | Con $B=-A$ la somma è la matrice nulla, benché $A$ e $-A$ siano entrambe invertibili.

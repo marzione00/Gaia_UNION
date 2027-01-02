@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A thousand keys and a thousand drawers
+::: problema Collisions in a hash table
 A program arranges a thousand keys in a thousand drawers. For each key it calculates a drawer number with a rule that looks random, and puts it there. How many drawers stay empty? How many keys end up in company?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The empty drawers
+::: previsione Fraction of empty slots
 A thousand random keys in a thousand drawers. How many stay empty, roughly?
 ( ) None or very few.
 ( ) About $100$.
@@ -79,7 +79,7 @@ With ten bits per word and $k=7$ the errors are about eight in a thousand: $\lef
 | transmissions until success | geometric | $\tfrac1p$ |
 | places for peak traffic | Poisson, tail | mean plus $2$ or $3$ square roots of the mean |
 
-::: approfondimento Bombs at random
+::: approfondimento Distribution of the bombs on London
 During the bombing of 1944 many Londoners were convinced that the missiles preferred certain districts. After the war R. D. Clarke divided the southern area of the city into $576$ equal squares and counted $537$ hits, on average $0.93$ per square. The Poisson distribution predicted $227$ untouched squares, $211$ hit once, $99$ twice, $31$ three times and about ten more often; the counts were $229$, $211$, $93$, $35$ and $8$. The clumps were those of pure chance: the missiles were incapable of aiming at a district. The human eye sees patterns in random blots, and comparison with a distribution is the way to defend ourselves.
 :::
 
@@ -93,7 +93,7 @@ During the bombing of 1944 many Londoners were convinced that the missiles prefe
 
 ## Worked examples {#esempi}
 
-::: esempio How many lines are needed
+::: esempio Dimensioning of a switchboard
 A switchboard receives three calls a minute on average, and each lasts one minute. How many lines are needed so that the traffic of a minute exceeds them less than one time in a hundred?
 
 **The distribution.** Poisson with mean $3$: we need the smallest $c$ with $P(X\le c)\ge 0.99$.
@@ -103,7 +103,7 @@ A switchboard receives three calls a minute on average, and each lasts one minut
 **The reading.** With three lines, as many as the mean, the traffic would exceed them one time in three. Sizing on the mean is the commonest mistake.
 :::
 
-::: esempio Trying three times
+::: esempio Reliability with repeated attempts
 A message arrives with probability $0.9$. The program tries again up to a maximum of three sendings. How likely is it to fail completely, and how many sendings does it make on average?
 
 **The failure.** $0.1^3=0.001$.
@@ -113,7 +113,7 @@ A message arrives with probability $0.9$. The program tries again up to a maximu
 **The reading.** Eleven hundredths of extra traffic take reliability from nine tenths to nine hundred and ninety-nine thousandths, if the errors are independent. If the network is down, trying again at once is of little use: it is better to wait longer and longer between attempts.
 :::
 
-::: esempio File fingerprints
+::: esempio Collisions between $64$-bit fingerprints
 An archive identifies a billion files with fingerprints of $64$ bits. How likely is it that two different files have the same fingerprint? And with $128$ bits?
 
 **With 64.** $m=2^{64}\approx 1.8\cdot 10^{19}$ and $\tfrac{n^2}{2m}\approx\tfrac{10^{18}}{3.7\cdot 10^{19}}\approx 0.027$: almost three cases in a hundred.
@@ -154,21 +154,21 @@ No stored word is lost, half of the bits are on, and the errors are those predic
 
 ## Common mistakes {#errori}
 
-::: errore Sizing on the mean
+::: errore Dimensioning based on the mean
 The mean says how much work arrives in a year. The service jams in the minutes above the mean, which are almost half. We design by looking at the tail of the distribution.
 :::
 
-::: errore Believing that chance is uniform
+::: errore Uniformity expected from chance
 A distribution without clumps is suspicious. True chance leaves gaps and clusters, and the Poisson distribution says how many.
 :::
 
-::: errore Confusing the two collisions
+::: errore Collision with a fixed element and any collision
 That a fixed file has a twin among $n$ is an event of probability about $\tfrac nm$. That any two coincide has probability about $\tfrac{n^2}{2m}$, much larger.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Half the keys [base]
+::: esercizio Occupancy with half as many keys [base]
 In $1000$ drawers $500$ keys are placed at random. How many stay empty on average? How many contain exactly one key?
 >>> soluzione
 **The empty ones.** Load $0.5$: $1000\,e^{-0.5}\approx 607$.
@@ -176,7 +176,7 @@ In $1000$ drawers $500$ keys are placed at random. How many stay empty on averag
 **With one key.** $1000\cdot 0.5\,e^{-0.5}\approx 303$.
 :::
 
-::: esercizio Five nines [base]
+::: esercizio Redundancy for high availability [base]
 A server is reachable with probability $0.99$. How many independent servers are needed for at least one to be reachable with probability $0.99999$?
 >>> soluzione
 **The condition.** $0.01^k\le 0.00001$, that is $10^{-2k}\le 10^{-5}$.
@@ -184,7 +184,7 @@ A server is reachable with probability $0.99$. How many independent servers are 
 **The number.** $k\ge 2.5$: three servers.
 :::
 
-::: esercizio Sizing a filter [medio]
+::: esercizio Dimensioning of a Bloom filter [medio]
 With the best choice of $k$ the error of a Bloom filter is $\left(\tfrac12\right)^k$ with $k=\tfrac mn\ln 2$. How many bits per word are needed for an error of $1\%$? How much memory for a million words?
 >>> soluzione
 **The rules.** $2^{-k}=0.01$: $k=\log_2 100\approx 6.64$.
@@ -194,7 +194,7 @@ With the best choice of $k$ the error of a Bloom filter is $\left(\tfrac12\right
 **The memory.** $9.6$ million bits, about $1.2$ megabytes, whatever the length of the words.
 :::
 
-::: esercizio Group testing [medio]
+::: esercizio Pooled sample testing [medio]
 A disease affects two people in a hundred. The samples of ten people are mixed and a single analysis is made; if it is positive all ten are analysed. How many analyses are needed on average per group?
 >>> soluzione
 **The positive group.** $1-0.98^{10}\approx 0.183$.
@@ -204,7 +204,7 @@ A disease affects two people in a hundred. The samples of ten people are mixed a
 **The history.** The idea is Robert Dorfman's, who proposed it in 1943 for examining recruits.
 :::
 
-::: esercizio The best group [avanzato]
+::: esercizio Optimal group size [avanzato]
 In the previous problem, what group size $g$ minimises the mean number of analyses per person? Find also an approximate rule for a small frequency $p$.
 >>> soluzione
 **The function.** $f(g)=\tfrac1g+1-(1-p)^g$.
@@ -218,21 +218,21 @@ In the previous problem, what group size $g$ minimises the mean number of analys
 
 ## Did you get it? {#domande}
 
-::: domanda What the filter can get wrong
+::: domanda Error types of a Bloom filter
 A Bloom filter answers that a word is new. What can we conclude?
 (x) It is certainly new. | If it had been inserted, all its bits would be on, and a bit that is on stays on.
 ( ) It is probably new. | The uncertainty concerns the opposite answer, “already seen”.
 ( ) Nothing, because the filter can be wrong. | It errs in one direction only.
 :::
 
-::: domanda Doubling the bits
+::: domanda Doubling the fingerprint length
 A fingerprint goes from $32$ to $64$ bits. The number of objects that can be handled before a likely collision:
 ( ) Doubles. | It is the bits that double; the number of possible fingerprints is squared.
 (x) Goes from about $2^{16}$ to about $2^{32}$. | It is the square root of the number of possible fingerprints.
 ( ) Goes from $2^{32}$ to $2^{64}$. | These are the possible fingerprints; the collision comes much earlier.
 :::
 
-::: domanda Three lines for three calls
+::: domanda Saturation of a switchboard
 With a mean of three calls a minute and three lines, how often does the traffic of a minute exceed the lines?
 ( ) Never, because the mean is three. | The mean hides the more crowded minutes.
 ( ) About two times in three. | This is the probability of having at most three calls.

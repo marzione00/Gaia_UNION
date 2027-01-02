@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema How closely are they linked?
+::: problema Measure of a linear relationship
 Rain and delays go together. So do height and weight, price and demand, temperature and gas consumption. Which of these links is tighter? We would need a number that allows us to compare them, the same for all even if the units are minutes, kilograms and euros.
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A perfect link
+::: previsione Dependence with zero correlation
 $X$ equals $-1$, $0$ or $1$ with the same probability, and $Y=X^2$. What is their correlation?
 ( ) $1$, because $Y$ is determined by $X$.
 (x) $0$.
@@ -85,7 +85,7 @@ A correlation of $0.5$ looks like “half”, and reduces the uncertainty on $Y$
 
 To judge a link it is best to follow an order. First we draw the cloud, which shows curves, separate groups and isolated values. Then we calculate $\rho$, if the shape is oval. Finally we look at $\rho^2$, which says how much of the variance of one variable is explained by the other.
 
-::: approfondimento Correlation is a cosine
+::: approfondimento Correlation and inner product
 Let us treat variables with zero mean as vectors, with dot product $E(XY)$. The length of $X$ is then $\sqrt{E(X^2)}=\sigma_X$, and $\rho=\tfrac{E(XY)}{\sigma_X\sigma_Y}$ is the cosine of the angle between the two. Uncorrelated variables are perpendicular vectors, the variance of the sum is Pythagoras' theorem, and the best prediction of $Y$ with a straight line is the projection onto $X$. All the geometry of the station on orthogonality carries over without changing a formula. Least squares too are the same calculation: there the vectors were lists of data, here they are random variables. The picture also explains the limit of correlation, which sees the angle between two vectors and is blind to curved functions of one of them.
 :::
 
@@ -99,7 +99,7 @@ Let us treat variables with zero mean as vectors, with dot product $E(XY)$. The 
 
 ## Worked examples {#esempi}
 
-::: esempio Rain in numbers
+::: esempio Covariance of rain and delay
 Calculate covariance and correlation for the rain table: without rain $0.50$, $0.15$, $0.05$; with rain $0.05$, $0.10$, $0.15$.
 
 **The means.** $E(X)=0.3$; $E(Y)=10\cdot 0.25+20\cdot 0.20=6.5$; $E(XY)=10\cdot 0.10+20\cdot 0.15=4$.
@@ -111,7 +111,7 @@ Calculate covariance and correlation for the rain table: without rain $0.50$, $0
 **The correlation.** $\tfrac{2.05}{\sqrt{0.21\cdot 62.75}}\approx\tfrac{2.05}{3.63}\approx 0.565$.
 :::
 
-::: esempio Sum and difference
+::: esempio Sum and difference of two dice
 Two dice are thrown. Let $S$ be the sum and $D$ the difference, first minus second. Are they correlated? Are they independent?
 
 **The covariance.** $\operatorname{Cov}(X+Y,X-Y)=\operatorname{Var}(X)-\operatorname{Var}(Y)=0$.
@@ -121,7 +121,7 @@ Two dice are thrown. Let $S$ be the sum and $D$ the difference, first minus seco
 **The reading.** Zero correlation says that the sum is useless for predicting the difference *with a straight line*.
 :::
 
-::: esempio Two investments
+::: esempio Diversification of an investment
 Two shares both have mean return $5\%$ and standard deviation $10\%$. The money is split in half. What is the standard deviation of the total if the correlation is $1$, $0$, $-0.5$?
 
 **The formula.** $\operatorname{Var}\!\left(\tfrac{X+Y}2\right)=\tfrac14\left(100+100+200\rho\right)=50(1+\rho)$, in squared percentage points.
@@ -131,7 +131,7 @@ Two shares both have mean return $5\%$ and standard deviation $10\%$. The money 
 **The reading.** The mean return stays $5\%$ in all cases. Splitting reduces risk the more the shares ignore each other, and in crises correlations tend to rise just when we would need them low.
 :::
 
-::: esempio Checking independence
+::: esempio Independence check on a table
 A site records whether a visitor arrives by phone ($X=1$) and whether they buy ($Y=1$). Out of a thousand visits: $480$ by phone without a purchase, $120$ by phone with a purchase, $320$ by computer without a purchase, $80$ by computer with a purchase. Are the device and the purchase linked?
 
 **The margins.** Phone $0.6$; purchase $0.2$.
@@ -145,21 +145,21 @@ A site records whether a visitor arrives by phone ($X=1$) and whether they buy (
 
 ## Common mistakes {#errori}
 
-::: errore Concluding “independent” from a zero correlation
+::: errore Independence inferred from zero correlation
 $Y=X^2$ with $X$ symmetric has zero correlation and total dependence. Before the number it is best to look at the cloud.
 :::
 
-::: errore Comparing covariances with different units
+::: errore Covariances in different units
 Going from minutes to seconds the covariance of the rain becomes $123$. The correlation stays $0.565$.
 :::
 
-::: errore Adding the variances of linked variables
+::: errore Variance of a sum of dependent variables
 $\operatorname{Var}(X+X)=4\operatorname{Var}(X)$, twice what the simple sum would say. The term $2\operatorname{Cov}$ must always be checked.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A two by two table [base]
+::: esercizio Covariance of two binary variables [base]
 $X$ and $Y$ equal $0$ or $1$, with $P(1,1)=0.3$, $P(1,0)=0.1$, $P(0,1)=0.2$, $P(0,0)=0.4$. Calculate covariance and correlation.
 >>> soluzione
 **The covariance.** $E(XY)=0.3$, $E(X)=0.4$, $E(Y)=0.5$: $0.3-0.2=0.1$.
@@ -167,7 +167,7 @@ $X$ and $Y$ equal $0$ or $1$, with $P(1,1)=0.3$, $P(1,0)=0.1$, $P(0,1)=0.2$, $P(
 **The correlation.** $\tfrac{0.1}{\sqrt{0.24\cdot 0.25}}\approx 0.41$.
 :::
 
-::: esercizio Three variances [base]
+::: esercizio Variances of linear combinations [base]
 $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0.5$. Calculate $\operatorname{Var}(X+Y)$ and $\operatorname{Var}(X-Y)$.
 >>> soluzione
 **The covariance.** $0.5\cdot 2\cdot 3=3$.
@@ -175,7 +175,7 @@ $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0.5$. Calculate $\op
 **The variances.** $4+9+6=19$ and $4+9-6=7$.
 :::
 
-::: esercizio Rebuilding independence [medio]
+::: esercizio Joint table under independence [medio]
 A table has rows with margins $0.2$, $0.8$ and columns with margins $0.5$, $0.3$, $0.2$. Write the table of independent variables with these margins. How many cells can be changed freely without touching the margins?
 >>> soluzione
 **The products.** First row $0.10$, $0.06$, $0.04$; second $0.40$, $0.24$, $0.16$.
@@ -183,7 +183,7 @@ A table has rows with margins $0.2$, $0.8$ and columns with margins $0.5$, $0.3$
 **The freedom.** Once two cells of the first row are fixed, the other four are forced: two. In general $(r-1)(c-1)$, the number of degrees of freedom of the chi-square test.
 :::
 
-::: esercizio The correlation of a part with the whole [medio]
+::: esercizio Correlation between an addend and the sum [medio]
 $X_1,\dots,X_n$ are independent with the same variance, and $S$ is their sum. What is the correlation between $X_1$ and $S$? Calculate it for $n=4$ and for $n=100$.
 >>> soluzione
 **The covariance.** $\operatorname{Cov}(X_1,S)=\operatorname{Var}(X_1)=\sigma^2$.
@@ -193,7 +193,7 @@ $X_1,\dots,X_n$ are independent with the same variance, and $S$ is their sum. Wh
 **The reading.** Each part explains $\tfrac1n$ of the variance of the total.
 :::
 
-::: esercizio Uncorrelated and independent, sometimes [avanzato]
+::: esercizio Uncorrelated binary variables [avanzato]
 Prove that if $X$ and $Y$ take only the values $0$ and $1$, zero covariance implies independence.
 >>> soluzione
 **The translation.** $E(XY)=P(X=1,Y=1)$, $E(X)=P(X=1)$, $E(Y)=P(Y=1)$. Zero covariance means that cell $(1,1)$ is the product of its margins.
@@ -205,21 +205,21 @@ Prove that if $X$ and $Y$ take only the values $0$ and $1$, zero covariance impl
 
 ## Did you get it? {#domande}
 
-::: domanda Changing sign
+::: domanda Correlation and change of sign
 The correlation between $X$ and $Y$ is $0.6$. What is that between $-2X+5$ and $Y$?
 ( ) $-1.2$. | Correlation stays between $-1$ and $1$: the factor $2$ cancels with the standard deviation.
 ( ) $0.6$. | The factor is negative, and reverses the direction of the link.
 (x) $-0.6$. | Only the sign of the factor counts; shifting by $5$ makes no difference.
 :::
 
-::: domanda A horseshoe cloud
+::: domanda Correlation of a symmetric relationship
 The points of a plot form a symmetric U. The correlation is about zero. What should we conclude?
 (x) There is a link and it is curved. | Correlation sees only the overall tilt, which here is nil.
 ( ) The variables are independent. | Knowing $X$ we predict $Y$ well.
 ( ) The data are wrong. | Shapes of this kind are common, for example energy consumption as temperature varies.
 :::
 
-::: domanda Variance of the sum
+::: domanda Covariance from the variance of a sum
 $X$ and $Y$ have variance $1$, and $\operatorname{Var}(X+Y)=1$. What is the correlation?
 ( ) $0$. | With zero correlation the variance of the sum would be $2$.
 (x) $-0.5$. | $1+1+2\rho=1$.

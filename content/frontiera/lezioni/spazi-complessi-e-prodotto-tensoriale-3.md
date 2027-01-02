@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una matrice troppo grande per esistere
+::: problema Applicazione di una matrice senza costruirla
 Venti sistemi a due stati, uniti, si descrivono con $2^{20}$ numeri, circa un milione. Un calcolatore li tiene in memoria senza fatica. La matrice di una trasformazione avrebbe però un milione di righe e un milione di colonne: mille miliardi di elementi. Come si applica la trasformazione senza scriverla mai?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due porte e un legame
+::: previsione Creazione di uno stato legato
 Da $(1,0,0,0)$ si applica $H$ al primo sistema e poi una porta che scambia gli stati del secondo quando il primo è nel suo secondo stato. La lista finale è $\tfrac1{\sqrt2}(1,0,0,1)$. È un prodotto?
 ( ) Sì, perché si è partiti da un prodotto.
 ( ) Sì, di $\tfrac1{\sqrt2}(1,1)$ con se stesso.
@@ -84,7 +84,7 @@ Con $B=I$ basta calcolare $AC$: si applica $A$ a ogni colonna separatamente. La 
 Ogni vettore $\vect{c}$ di un sistema composto si scrive $\vect{c}=\sum_{k=1}^{r}\sigma_k\,\vect{u}_k\otimes\vect{w}_k$, con $\sigma_1\ge\dots\ge\sigma_r>0$, i $\vect{u}_k$ ortonormali fra loro e i $\vect{w}_k$ ortonormali fra loro. Il numero $r$ è il rango della tabella, e $\vect{c}$ è un prodotto esattamente quando $r=1$. Se $\lVert\vect{c}\rVert=1$, allora $\sum\sigma_k^2=1$.
 :::
 
-::: approfondimento Quanto sono intrecciati
+::: approfondimento Entropia di intreccio
 Il rango dice se due sistemi sono legati, i valori $\sigma_k$ dicono quanto. Con $\sigma_1^2=0{,}999$ e $\sigma_2^2=0{,}001$ lo stato è quasi un prodotto; con $\sigma_1^2=\sigma_2^2=\tfrac12$ il legame è il più forte possibile fra due sistemi a due stati. I numeri $\sigma_k^2$ hanno somma $1$ e si comportano come probabilità, quindi si può misurarne la dispersione con l'entropia, la stessa che si usa per l'informazione. I programmi che simulano la materia sfruttano questo fatto: tagliano una lunga catena di particelle in due, tengono soltanto i $\sigma_k$ più grandi, e descrivono con pochi numeri stati che altrimenti ne chiederebbero più di quanti atomi ci siano sulla Terra.
 :::
 
@@ -98,7 +98,7 @@ Il rango dice se due sistemi sono legati, i valori $\sigma_k$ dicono quanto. Con
 
 ## Esempi svolti {#esempi}
 
-::: esempio Trovare i fattori
+::: esempio Fattorizzazione di una lista di quattro numeri
 La lista $(0{,}36;\;0{,}48;\;0{,}48;\;0{,}64)$ è un prodotto di due liste da due?
 
 **La piega.** $\begin{pmatrix}0{,}36&0{,}48\\0{,}48&0{,}64\end{pmatrix}$. La seconda riga è $\tfrac43$ della prima.
@@ -106,7 +106,7 @@ La lista $(0{,}36;\;0{,}48;\;0{,}48;\;0{,}64)$ è un prodotto di due liste da du
 **I fattori.** $\vect{b}$ proporzionale a $(3,4)$, $\vect{a}$ proporzionale a $\left(1,\tfrac43\right)$, cioè anche a $(3,4)$. Con lunghezza uno: $(0{,}6;\;0{,}8)\otimes(0{,}6;\;0{,}8)$.
 :::
 
-::: esempio Sei numeri, due modi di piegarli
+::: esempio Dipendenza dalla scelta delle dimensioni
 $\vect{c}=(1,2,2,4,3,6)$ descrive due sistemi. È un prodotto se il primo ha $3$ stati e il secondo $2$? E se il primo ne ha $2$ e il secondo $3$?
 
 **Tre per due.** $\begin{pmatrix}1&2\\2&4\\3&6\end{pmatrix}$: righe proporzionali. $\vect{c}=(1,2,3)\otimes(1,2)$.
@@ -116,7 +116,7 @@ $\vect{c}=(1,2,2,4,3,6)$ descrive due sistemi. È un prodotto se il primo ha $3$
 **La lettura.** Essere un prodotto riguarda la lista **insieme** alla divisione in sistemi. La stessa fila di numeri può descrivere due parti indipendenti o due parti legate, secondo dove si traccia il confine.
 :::
 
-::: esempio Il legame più forte
+::: esempio Decomposizione di Schmidt di uno stato massimamente legato
 Trovare la decomposizione di Schmidt di $\vect{c}=\tfrac12(1,1,1,-1)$.
 
 **La tabella.** $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, con righe ortogonali e $C^{\mathsf T}C=\tfrac12I$.
@@ -172,21 +172,21 @@ for n in (2, 5, 8):
 
 ## Gli errori tipici {#errori}
 
-::: errore Piegare alla lunghezza sbagliata
+::: errore Lunghezza errata delle righe
 La lunghezza di ogni riga è il numero di stati del **secondo** sistema. Con sistemi uguali l'errore passa inosservato; con sistemi diversi rovina tutto, come nell'esempio dei sei numeri.
 :::
 
-::: errore Coniugare $B$ invece di trasporla
+::: errore Coniugazione al posto della trasposizione
 Nella regola $ACB^{\mathsf T}$ compare la trasposta semplice. Con numeri complessi, usare $B^\dagger$ significa applicare al secondo sistema la matrice $\bar B$.
 :::
 
-::: errore Dedurre l'indipendenza da zeri nella lista
+::: errore Indipendenza dedotta dagli zeri
 $\tfrac1{\sqrt2}(1,0,0,1)$ ha due zeri ed è legatissimo; $(0,0,5,-5)$ ne ha due ed è un prodotto. Conta la disposizione nella tabella.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dalla casella al posto [base]
+::: esercizio Corrispondenza fra indici e posizione [base]
 Il primo sistema ha $4$ stati, il secondo $5$. Dove si trova nella lista la casella $(2,3)$? Quale casella occupa il posto $17$? Si conta da zero.
 >>> soluzione
 **Il posto.** $2\cdot5+3=13$.
@@ -194,7 +194,7 @@ Il primo sistema ha $4$ stati, il secondo $5$. Dove si trova nella lista la case
 **La casella.** $17=3\cdot5+2$: riga $3$, colonna $2$.
 :::
 
-::: esercizio Applicare senza matrice grande [base]
+::: esercizio Applicazione di $X\otimes H$ a una tabella [base]
 Calcola $(X\otimes H)\vect{c}$ per $\vect{c}=(1,1,2,0)$, usando la tabella.
 >>> soluzione
 **La tabella.** $C=\begin{pmatrix}1&1\\2&0\end{pmatrix}$.
@@ -204,7 +204,7 @@ Calcola $(X\otimes H)\vect{c}$ per $\vect{c}=(1,1,2,0)$, usando la tabella.
 **Le colonne.** $H$ su ogni riga: $\tfrac1{\sqrt2}\begin{pmatrix}2&2\\2&0\end{pmatrix}$, cioè $\sqrt2\,(1,1,1,0)$.
 :::
 
-::: esercizio Cercare i fattori [medio]
+::: esercizio Riconoscimento di liste prodotto [medio]
 Quali di queste liste sono prodotti di due sistemi a due stati: $(1,i,i,-1)$; $(1,i,-i,1)$; $(1,i,i,1)$?
 >>> soluzione
 **La prima.** $1\cdot(-1)=-1$ e $i\cdot i=-1$: sì. La seconda riga è $i$ volte la prima, quindi $(1,i)\otimes(1,i)$.
@@ -214,7 +214,7 @@ Quali di queste liste sono prodotti di due sistemi a due stati: $(1,i,i,-1)$; $(
 **La terza.** $1$ e $i\cdot i=-1$: no.
 :::
 
-::: esercizio Schmidt con numeri diversi [medio]
+::: esercizio Valori di Schmidt diversi [medio]
 Trova i valori di Schmidt di $\vect{c}=\tfrac1{\sqrt{50}}(3,0,4,5)$. Il legame è forte o debole?
 >>> soluzione
 **La tabella.** $\tfrac1{\sqrt{50}}\begin{pmatrix}3&0\\4&5\end{pmatrix}$, la matrice già decomposta nella stazione precedente.
@@ -224,7 +224,7 @@ Trova i valori di Schmidt di $\vect{c}=\tfrac1{\sqrt{50}}(3,0,4,5)$. Il legame �
 **Il giudizio.** Il legame esiste ed è lontano dal massimo, che chiederebbe $0{,}5$ e $0{,}5$. Lo stato somiglia al prodotto del primo strato, che ne spiega nove decimi.
 :::
 
-::: esercizio Un vettore scambiato [avanzato]
+::: esercizio Porta di scambio e trasposizione [avanzato]
 La porta di scambio $S$ manda $\vect{a}\otimes\vect{b}$ in $\vect{b}\otimes\vect{a}$. Che cosa fa alla tabella? Trova i suoi autovalori su due sistemi a due stati, con le dimensioni degli autospazi.
 >>> soluzione
 **La tabella.** $a_ib_j$ va nel posto $(j,i)$: $C$ diventa $C^{\mathsf T}$, e per linearità vale per ogni tabella.
@@ -238,21 +238,21 @@ La porta di scambio $S$ manda $\vect{a}\otimes\vect{b}$ in $\vect{b}\otimes\vect
 
 ## Hai capito? {#domande}
 
-::: domanda Sciogliere un legame
+::: domanda Invarianza dei valori di Schmidt
 Due sistemi sono in uno stato con due valori di Schmidt diversi da zero. Si applica una porta unitaria soltanto al primo. Lo stato può diventare un prodotto?
 ( ) Sì, scegliendo la porta adatta. | Qualunque unitaria sul primo combina le righe conservando il rango.
 (x) No. | I valori di Schmidt restano gli stessi sotto ogni azione locale unitaria.
 ( ) Sì, ma soltanto con la porta $H$. | $H$ è una unitaria come le altre.
 :::
 
-::: domanda Il costo di una porta
+::: domanda Costo di una porta locale
 Si applica una porta su un sistema a due stati, dentro un insieme di trenta. Quante coppie di numeri vengono modificate?
 ( ) Una sola. | Il sistema toccato è uno, e la sua azione si ripete per ogni stato degli altri.
 ( ) Trenta. | I numeri della lista sono $2^{30}$, molti di più.
 (x) $2^{29}$ | Ogni coppia unisce due caselle che differiscono soltanto per lo stato di quel sistema.
 :::
 
-::: domanda Righe proporzionali
+::: domanda Proporzionalità delle righe e fattorizzazione
 Nella tabella di uno stato la seconda riga è $i$ volte la prima, che è diversa da zero. Che cosa si conclude?
 (x) È un prodotto, con primo fattore proporzionale a $(1,i)$. | $c_{2j}=i\,c_{1j}$: la prima riga è $\vect{b}$ e i multipli danno $\vect{a}$.
 ( ) È intrecciato, perché compare un numero complesso. | I numeri complessi sono ammessi come multipli.

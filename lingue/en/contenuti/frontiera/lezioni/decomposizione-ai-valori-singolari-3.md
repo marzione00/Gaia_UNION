@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Too many solutions, or none
+::: problema Underdetermined and inconsistent systems
 Three engines push a platform. Two requests are known: the total thrust and the difference between the first and the third. There are three unknowns, two equations, and infinitely many solutions. Which should we choose? In another laboratory there are a hundred measurements for three unknowns, and no exact solution. Is there a single rule that gives the most sensible answer in both cases?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The shortest solution
+::: previsione Minimum-norm solution
 The system $x+2y=5$, $2x+4y=10$ has infinitely many solutions: $(5,0)$, $(3,1)$, $(1,2)$, $(-1,3)$, and all the points of a line. Which is nearest to the origin?
 ( ) $(5,0)$, because it has a zero.
 (x) $(1,2)$
@@ -85,7 +85,7 @@ Among all the vectors that minimise $\lVert A\vect{x}-\vect{b}\rVert$, $\vect{x}
 
 The four rows are a single formula, seen in different circumstances. In numerical programs it is a ready-made function, and accepts a threshold below which the singular values are considered zero.
 
-::: approfondimento Finding the first layer without polynomials
+::: approfondimento Power method
 We start from any arrow and apply $A$, then $A^{\mathsf T}$, then bring the length back to one. Repeating, the component along $\vect{v}_1$ grows at each round by a factor $\sigma_1^2$, more than all the others, and after a few dozen rounds the arrow coincides with $\vect{v}_1$. Then $\sigma_1=\lVert A\vect{v}_1\rVert$, we obtain $\vect{u}_1$, remove the layer from $A$ and start again with the second. The method is slow when two singular values are close, and has a remarkable merit: it only asks us to multiply $A$ by a vector. It therefore works even for matrices with billions of rows, almost all empty, that no memory could transform.
 :::
 
@@ -101,7 +101,7 @@ The second sum is out of our control: it is the unavoidable residual. The first 
 
 ## Worked examples {#esempi}
 
-::: esempio All the steps, for a three by two matrix
+::: esempio Decomposition of a three-by-two matrix
 Decompose $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$.
 
 **Eigenvalues.** $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $3$ with $\tfrac1{\sqrt2}(1,1)$ and $1$ with $\tfrac1{\sqrt2}(1,-1)$. Hence $\sigma_1=\sqrt3$, $\sigma_2=1$.
@@ -111,7 +111,7 @@ Decompose $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$.
 **The check.** $\tfrac12\begin{pmatrix}1&1\\1&1\\2&2\end{pmatrix}+\tfrac12\begin{pmatrix}1&-1\\-1&1\\0&0\end{pmatrix}=A$.
 :::
 
-::: esempio A matrix without an inverse
+::: esempio Pseudoinverse of a singular matrix
 Find $A^+$ for $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ and use it with $\vect{b}=(5,10)$ and with $\vect{b}=(5,0)$.
 
 **The decomposition.** $A=(1,2)^{\mathsf T}(1,2)$: a single layer, with $\sigma_1=5$ and $\vect{u}_1=\vect{v}_1=\tfrac1{\sqrt5}(1,2)$.
@@ -123,7 +123,7 @@ Find $A^+$ for $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ and use it with $\vect{b
 **Second case.** $A^+(5,0)=\left(\tfrac15,\tfrac25\right)$. The system is impossible; $A\vect{x}=(1,2)$ is the projection of $(5,0)$, and the residual $(4,-2)$ is perpendicular to $(1,2)$.
 :::
 
-::: esempio The three engines
+::: esempio Allocation of thrust among three motors
 We want $x_1+x_2+x_3=6$ and $x_1-x_3=2$ with the least sum of the squared thrusts.
 
 **The rows.** $(1,1,1)$ and $(1,0,-1)$ are orthogonal, with squares $3$ and $2$. The shortest solution is a combination of them.
@@ -133,7 +133,7 @@ We want $x_1+x_2+x_3=6$ and $x_1-x_3=2$ with the least sum of the squared thrust
 **An alternative.** $(4,0,2)$ satisfies the same requests and costs $20$. The difference, $(1,-2,1)$, lies in the null space: engines working against each other, consumption without effect.
 :::
 
-::: esempio A threshold for uncertain zeros
+::: esempio Threshold for uncertain singular values
 A matrix of measurements has singular values $8,\,3,\,0.002$, and the data $\vect{b}$ are known with an error of about $0.01$. The coordinates of $\vect{b}$ along the axes are $16,\,6,\,0.009$. Should all three layers be used?
 
 **With all of them.** The coordinates of the solution are $\tfrac{16}8=2$, $\tfrac63=2$ and $\tfrac{0.009}{0.002}=4.5$. The third dominates, and comes from a value smaller than its own error.
@@ -190,21 +190,21 @@ for A, b in (([[1, 0], [0, 1], [1, 1]], [1, 2, 6]),          # too many equation
 
 ## Common mistakes {#errori}
 
-::: errore Inverting the zeros as well
+::: errore Inversion of the zero values
 In $\Sigma^+$ the zero values stay zero. A program that calculates $\tfrac1{\sigma_i}$ with $\sigma_i=10^{-17}$, a zero soiled by rounding, produces enormous and meaningless numbers.
 :::
 
-::: errore Treating $A^+$ as a true inverse
+::: errore Pseudoinverse treated as an inverse
 $A^+A$ is the projection onto the row space, $AA^+$ the one onto the column space. They are the identity only when those spaces fill everything.
 :::
 
-::: errore Using the product rule
+::: errore Product rule for the pseudoinverse
 In general $(AB)^+\neq B^+A^+$. With $A=\begin{pmatrix}1&0\end{pmatrix}$ and $B=\begin{pmatrix}1\\1\end{pmatrix}$ we have $AB=1$, while $B^+A^+=\tfrac12$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Immediate pseudoinverses [base]
+::: esercizio Elementary pseudoinverses [base]
 Find the pseudoinverse of $\begin{pmatrix}2&0\\0&0\end{pmatrix}$ and that of the column $\begin{pmatrix}3\\4\end{pmatrix}$.
 >>> soluzione
 **The diagonal one.** We invert what is different from zero: $\begin{pmatrix}\tfrac12&0\\0&0\end{pmatrix}$.
@@ -212,7 +212,7 @@ Find the pseudoinverse of $\begin{pmatrix}2&0\\0&0\end{pmatrix}$ and that of the
 **The column.** $\tfrac{\vect{a}^{\mathsf T}}{\vect{a}\cdot\vect{a}}=\tfrac1{25}\begin{pmatrix}3&4\end{pmatrix}$. Applied to $\vect{b}$ it gives $\tfrac{\vect{a}\cdot\vect{b}}{\vect{a}\cdot\vect{a}}$, the coefficient of the projection.
 :::
 
-::: esercizio The shortest among infinitely many [base]
+::: esercizio Point of a plane nearest to the origin [base]
 Find the solution of minimum length of $x+2y+2z=18$.
 >>> soluzione
 **The direction.** The row $(1,2,2)$, with square $9$.
@@ -220,7 +220,7 @@ Find the solution of minimum length of $x+2y+2z=18$.
 **The solution.** $\tfrac{18}9(1,2,2)=(2,4,4)$, of length $6$. It is the point of the plane nearest to the origin.
 :::
 
-::: esercizio The whole decomposition [medio]
+::: esercizio Complete decomposition and pseudoinverse [medio]
 Decompose $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ and write $A^+$.
 >>> soluzione
 **On the left.** $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $\sigma_1=\sqrt3$ with $\tfrac1{\sqrt2}(1,1)$, $\sigma_2=1$ with $\tfrac1{\sqrt2}(1,-1)$.
@@ -232,7 +232,7 @@ Decompose $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ and write $A^+$.
 **The check.** $AA^+=\tfrac13\begin{pmatrix}3&0\\0&3\end{pmatrix}=I$.
 :::
 
-::: esercizio Contradictory data and excess unknowns [medio]
+::: esercizio Inconsistent and underdetermined system [medio]
 Find $A^+\vect{b}$ for the system $x+y=1$, $x+y=5$.
 >>> soluzione
 **The layer.** $A=(1,1)^{\mathsf T}(1,1)$, $\sigma_1=2$, $\vect{u}_1=\vect{v}_1=\tfrac1{\sqrt2}(1,1)$, so $A^+=\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
@@ -242,7 +242,7 @@ Find $A^+\vect{b}$ for the system $x+y=1$, $x+y=5$.
 **The reading.** The reconstructed sum is $3$, the mean of $1$ and $5$: here is the least residual. And among all the pairs with sum $3$, the one with equal numbers is the shortest.
 :::
 
-::: esercizio There, back, there [avanzato]
+::: esercizio Moore-Penrose identities [avanzato]
 Prove that $AA^+A=A$ and $A^+AA^+=A^+$, using the layers.
 >>> soluzione
 **The first product.** $A^+A=\sum_{i,j}\tfrac{\sigma_j}{\sigma_i}\vect{v}_i(\vect{u}_i^{\mathsf T}\vect{u}_j)\vect{v}_j^{\mathsf T}=\sum_i\vect{v}_i\vect{v}_i^{\mathsf T}$, because $\vect{u}_i^{\mathsf T}\vect{u}_j=0$ for $i\neq j$.
@@ -256,21 +256,21 @@ Prove that $AA^+A=A$ and $A^+AA^+=A^+$, using the layers.
 
 ## Did you get it? {#domande}
 
-::: domanda What the pseudoinverse does to zeros
+::: domanda Singular values of the pseudoinverse
 $A$ has singular values $4,\,2,\,0$. What are those of $A^+$?
 ( ) $\tfrac14,\,\tfrac12$ and infinity | Dividing by zero is forbidden, and the definition avoids it.
 (x) $\tfrac12,\,\tfrac14,\,0$ | The positive ones are inverted, the zero stays zero.
 ( ) $4,\,2,\,0$ | Those would be the ones of $A^{\mathsf T}$.
 :::
 
-::: domanda A longer solution
+::: domanda Comparison of norms of optimal solutions
 $\vect{x}^+=A^+\vect{b}$ and $\vect{z}$ are both exact solutions of $A\vect{x}=\vect{b}$. What is the angle between $\vect{x}^+$ and $\vect{z}-\vect{x}^+$?
 ( ) It depends on $\vect{z}$. | The difference always lies in the null space, $\vect{x}^+$ always in the row space.
 (x) A right angle, if $\vect{z}\neq\vect{x}^+$. | Null space and row space are orthogonal, and by Pythagoras $\vect{z}$ is longer.
 ( ) Zero: they are parallel. | Moving in that direction would change $A\vect{x}$.
 :::
 
-::: domanda Which symmetric matrix
+::: domanda Choice between $A^{\mathsf T}A$ and $AA^{\mathsf T}$
 $A$ is $2\times 100$. Which is best to diagonalise?
 ( ) $A^{\mathsf T}A$, always. | It is $100\times 100$, with $98$ zero eigenvalues.
 (x) $AA^{\mathsf T}$ | It is $2\times 2$, and has the same non-zero eigenvalues.

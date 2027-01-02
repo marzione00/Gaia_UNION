@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Copiare è vietato ¦ Copying is forbidden
+::: problema Protezione senza clonazione ¦ Protection without cloning
 Per proteggere un bit se ne scrivono tre copie e si vota a maggioranza. È il metodo più vecchio che ci sia. Con un qubit in $\alpha\ket0+\beta\ket1$ si incontrano tre ostacoli: le copie sono [vietate](unit:misura-e-regola-di-born-4), guardare il dato per votare lo distrugge, e gli errori hanno infinite sfumature, da una rotazione di un grado in su. Perché allora si dice che gli errori quantistici si possono correggere?
 @ To protect a bit, three copies of it are written and a majority vote is taken. It is the oldest method there is. With a qubit in $\alpha\ket0+\beta\ket1$ three obstacles arise: copies are [forbidden](unit:misura-e-regola-di-born-4), looking at the data in order to vote destroys it, and errors have infinitely many shades, from a rotation of one degree upwards. Why then do we say that quantum errors can be corrected?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio ci sono i tre qubit, numerati $2,1,0$ da sinistra, e fra loro le luci delle due domande: accese se i vicini sono diversi. Il cerchio verde indica il qubit che il rimedio rovescia.
 @ In the laboratory there are the three qubits, numbered $2,1,0$ from the left, and between them the lights of the two questions: on if the neighbours differ. The green circle marks the qubit that the remedy flips.
-::: previsione Quanto si guadagna ¦ How much is gained
+::: previsione Errore residuo del codice a tre qubit ¦ Residual error of the three-qubit code
 Ogni qubit si rovescia con probabilità $10\%$, indipendentemente dagli altri. Con tre qubit e la correzione, quanto spesso il dato finale è sbagliato?
 @ Each qubit is flipped with probability $10\%$, independently of the others. With three qubits and the correction, how often is the final data wrong?
 = ( ) $30\%$
@@ -97,7 +97,7 @@ Misurare la sindrome trasforma un errore qualunque, anche continuo, in uno dei p
 :::
 La misura, che sembrava il terzo ostacolo, è diventata lo strumento.
 @ Measurement, which looked like the third obstacle, has become the tool.
-::: approfondimento Quello che questo codice non vede ¦ What this code does not see
+::: approfondimento Errori di segno non rilevati ¦ Undetected phase errors
 Una $Z$ su uno qualunque dei tre qubit porta a $\alpha\ket{000}-\beta\ket{111}$. I vicini restano uguali, le domande rispondono $00$, e il dato è rovinato. Peggio: i qubit esposti sono tre, quindi il rovescio del segno è tre volte più frequente che con un qubit solo. Il codice protegge da un errore e aggrava l'altro. Nella macchina reale i due capitano insieme, e la prossima lezione mostra come curarli entrambi, mettendo un codice dentro l'altro.
 @ A $Z$ on any one of the three qubits leads to $\alpha\ket{000}-\beta\ket{111}$. The neighbours stay equal, the questions answer $00$, and the data is spoiled. Worse: the exposed qubits are three, so the reversal of the sign is three times more frequent than with a single qubit. The code protects from one error and aggravates the other. In the real machine the two occur together, and the next lesson shows how to cure both, by putting one code inside the other.
 :::
@@ -111,7 +111,7 @@ Una $Z$ su uno qualunque dei tre qubit porta a $\alpha\ket{000}-\beta\ket{111}$.
 @ **The rotations.** After the rotation the state is $\cos\tfrac\theta2\ket{\Psi}-i\sin\tfrac\theta2X_1\ket\Psi$. The two terms have different syndromes, so they are perpendicular, and the measurement chooses one with the probability given by the square of the coefficient. No trace of $\theta$ remains in the state. $\square$
 
 # esempi
-::: esempio Dalla sindrome al rimedio ¦ From the syndrome to the remedy
+::: esempio Interpretazione di una sindrome ¦ Interpretation of a syndrome
 Le domande rispondono $(0,1)$. Quale errore è avvenuto? Quale altra storia darebbe la stessa risposta?
 @ The questions answer $(0,1)$. Which error took place? What other story would give the same answer?
 **La lettura.** $2$ e $1$ sono uguali, $1$ e $0$ diversi: $X_0$.
@@ -121,7 +121,7 @@ Le domande rispondono $(0,1)$. Quale errore è avvenuto? Quale altra storia dare
 **La scelta.** Con $p=1\%$ la prima capita circa $100$ volte più spesso della seconda. Un codice scommette sulla spiegazione più semplice.
 @ **The choice.** With $p=1\%$ the first happens about $100$ times more often than the second. A code bets on the simplest explanation.
 :::
-::: esempio Una rotazione di dieci gradi ¦ A rotation of ten degrees
+::: esempio Discretizzazione di una rotazione ¦ Discretisation of a rotation
 Il qubit $1$ gira di $10°$ attorno a $x$. Con quale probabilità le domande segnalano un errore? Che cosa resta dopo la correzione?
 @ Qubit $1$ turns by $10°$ about $x$. With what probability do the questions signal an error? What is left after the correction?
 **La probabilità.** $\sin^25°\approx0{,}0076$.
@@ -131,7 +131,7 @@ Il qubit $1$ gira di $10°$ attorno a $x$. Con quale probabilità le domande seg
 **Senza codice** la rotazione resterebbe, e altre dieci uguali porterebbero a $110°$. Le domande frequenti impediscono agli errori piccoli di sommarsi.
 @ **Without the code** the rotation would stay, and ten more like it would lead to $110°$. Frequent questions prevent small errors from adding up.
 :::
-::: esempio Mille passi ¦ A thousand steps
+::: esempio Affidabilità dopo mille passi ¦ Reliability after a thousand steps
 A ogni passo ogni qubit si rovescia con probabilità $0{,}1\%$. Quanto spesso il dato resiste mille passi, con un qubit solo e con tre qubit corretti a ogni passo?
 @ At each step each qubit is flipped with probability $0.1\%$. How often does the data last a thousand steps, with a single qubit and with three qubits corrected at each step?
 **Un qubit.** Resta giusto con probabilità $\tfrac{1+(1-0{,}002)^{1000}}2\approx0{,}57$: quasi una moneta.
@@ -189,21 +189,21 @@ Dopo il rimedio le due ampiezze tornano $0{,}6$ e $0{,}8$ in ogni riga, tranne l
 @ After the remedy the two amplitudes go back to $0.6$ and $0.8$ in every row, except the last: with two errors they have swapped, and the data has become $X$ of the data.
 
 # errori
-::: errore Votare guardando i qubit ¦ Voting by looking at the qubits
+::: errore Misura diretta dei qubit di dato ¦ Direct measurement of the data qubits
 Misurare i tre qubit uno per uno e scegliere la maggioranza dà la risposta giusta alla domanda «zero o uno?», e riduce $\alpha\ket{000}+\beta\ket{111}$ a uno dei due termini. Si è salvato un bit e perso un qubit.
 @ Measuring the three qubits one by one and choosing the majority gives the right answer to the question “zero or one?”, and reduces $\alpha\ket{000}+\beta\ket{111}$ to one of the two terms. A bit has been saved and a qubit lost.
 :::
-::: errore Credere che il codice conosca l'errore ¦ Believing that the code knows the error
+::: errore Sindrome intesa come certezza ¦ Syndrome understood as certainty
 La sindrome è un indizio. Con due errori indica il qubit innocente, con piena sicurezza. Un codice abbassa la probabilità di sbagliare, e nessun codice la porta a zero.
 @ The syndrome is a clue. With two errors it points to the innocent qubit, with full confidence. A code lowers the probability of going wrong, and no code takes it to zero.
 :::
-::: errore Lasciare le domande intrecciate con il dato ¦ Leaving the questions entangled with the data
+::: errore Qubit di sindrome lasciati intrecciati ¦ Syndrome qubits left entangled
 I qubit di servizio vanno letti, oppure riportati a $\ket0$. Se se ne vanno intrecciati con l'errore, portano con sé una notizia sull'errore e nessuna sul dato: è ciò che si vuole. Se una porta sbagliata li lega al dato, lo misurano.
 @ The service qubits must be read, or brought back to $\ket0$. If they leave entangled with the error, they carry away news about the error and none about the data: that is what we want. If a wrong gate binds them to the data, they measure it.
 :::
 
 # esercizi
-::: esercizio Le quattro sindromi ¦ The four syndromes [base]
+::: esercizio Sindromi degli errori singoli ¦ Syndromes of single errors [base]
 Il dato è $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ e avviene $X_2$. Scrivi lo stato, la sindrome e il rimedio.
 @ The data is $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ and $X_2$ takes place. Write the state, the syndrome and the remedy.
 >>> soluzione
@@ -213,7 +213,7 @@ Il dato è $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ e avviene $X_2$. Scrivi lo stat
 **La sindrome.** $2$ e $1$ diversi in entrambi i termini, $1$ e $0$ uguali: $(1,0)$. Il rimedio è $X_2$.
 @ **The syndrome.** $2$ and $1$ different in both terms, $1$ and $0$ equal: $(1,0)$. The remedy is $X_2$.
 :::
-::: esercizio Cinque per cento ¦ Five per cent [base]
+::: esercizio Riduzione dell'errore per $p=5\%$ ¦ Reduction of the error for $p=5\%$ [base]
 Con $p=5\%$, quanto vale $p_3$? Di quante volte è migliorato l'errore?
 @ With $p=5\%$, what is $p_3$? By how many times has the error improved?
 >>> soluzione
@@ -223,7 +223,7 @@ Con $p=5\%$, quanto vale $p_3$? Di quante volte è migliorato l'errore?
 **Il guadagno.** $\tfrac{0{,}05}{0{,}00725}\approx6{,}9$ volte.
 @ **The gain.** $\tfrac{0.05}{0.00725}\approx6.9$ times.
 :::
-::: esercizio Cinque qubit ¦ Five qubits [medio]
+::: esercizio Codice a ripetizione con cinque qubit ¦ Repetition code with five qubits [medio]
 Con cinque qubit e quattro domande fra vicini si riparano due errori. Scrivi $p_5$ e calcolalo per $p=10\%$.
 @ With five qubits and four questions between neighbours two errors are repaired. Write $p_5$ and compute it for $p=10\%$.
 >>> soluzione
@@ -233,7 +233,7 @@ Con cinque qubit e quattro domande fra vicini si riparano due errori. Scrivi $p_
 **Il valore.** $0{,}0081+0{,}00045+0{,}00001\approx0{,}0086$, contro lo $0{,}028$ di tre qubit.
 @ **The value.** $0.0081+0.00045+0.00001\approx0.0086$, against the $0.028$ of three qubits.
 :::
-::: esercizio Che cosa rivela una domanda sbagliata ¦ What a wrong question reveals [medio]
+::: esercizio Misura di un operatore non stabilizzante ¦ Measurement of a non-stabilising operator [medio]
 Al posto di $Z_2Z_1$ qualcuno misura $Z_2$. Che risposta ottiene da $\alpha\ket{000}+\beta\ket{111}$? Che cosa resta?
 @ Instead of $Z_2Z_1$ someone measures $Z_2$. What answer is obtained from $\alpha\ket{000}+\beta\ket{111}$? What is left?
 >>> soluzione
@@ -243,7 +243,7 @@ Al posto di $Z_2Z_1$ qualcuno misura $Z_2$. Che risposta ottiene da $\alpha\ket{
 **Lo stato.** $\ket{000}$ oppure $\ket{111}$. Il dato è perduto, e i tre qubit sono ancora uguali: le domande giuste direbbero «tutto bene».
 @ **The state.** $\ket{000}$ or $\ket{111}$. The data is lost, and the three qubits are still equal: the right questions would say “all is well”.
 :::
-::: esercizio Tutti girano insieme ¦ All turn together [avanzato]
+::: esercizio Rotazioni coerenti su tutti i qubit ¦ Coherent rotations on all the qubits [avanzato]
 Tutti e tre i qubit girano di un piccolo angolo $\theta$ attorno a $x$. Con $s=\sin^2\tfrac\theta2$ trova la probabilità che la correzione fallisca. Confrontala con il caso in cui la stessa rotazione si ripete $n$ volte senza domande in mezzo.
 @ All three qubits turn by a small angle $\theta$ about $x$. With $s=\sin^2\tfrac\theta2$ find the probability that the correction fails. Compare it with the case in which the same rotation is repeated $n$ times with no questions in between.
 >>> soluzione
@@ -258,7 +258,7 @@ Tutti e tre i qubit girano di un piccolo angolo $\theta$ attorno a $x$. Con $s=\
 :::
 
 # domande
-::: domanda Che cosa dice la sindrome ¦ What the syndrome says
+::: domanda Informazione contenuta nella sindrome ¦ Information contained in the syndrome
 Le due domande rispondono $(1,1)$. Che cosa hai imparato sul dato $\alpha\ket0+\beta\ket1$?
 @ The two questions answer $(1,1)$. What have you learnt about the data $\alpha\ket0+\beta\ket1$?
 ( ) Che $|\alpha|$ e $|\beta|$ sono uguali. | Nessuna delle due domande dipende dalle ampiezze.
@@ -268,7 +268,7 @@ Le due domande rispondono $(1,1)$. Che cosa hai imparato sul dato $\alpha\ket0+\
 ( ) Che valeva $1$. | $1$ qui vuol dire «diversi», e vale per entrambi i termini.
 @ That it was $1$. | Here $1$ means “different”, and holds for both terms.
 :::
-::: domanda Una copia proibita? ¦ A forbidden copy?
+::: domanda Codifica e teorema di non clonazione ¦ Encoding and the no-cloning theorem
 Scrivere $\alpha\ket{000}+\beta\ket{111}$ viola il divieto di copiare?
 @ Does writing $\alpha\ket{000}+\beta\ket{111}$ violate the ban on copying?
 (x) No: il dato è uno solo, sparso nel legame fra tre qubit. | Presi uno per uno i qubit hanno matrice densità diagonale.
@@ -278,7 +278,7 @@ Scrivere $\alpha\ket{000}+\beta\ket{111}$ viola il divieto di copiare?
 ( ) Sì, ma il divieto vale soltanto per stati sconosciuti a chi copia. | Il circuito funziona anche se nessuno conosce $\alpha$ e $\beta$, e resta lecito.
 @ Yes, but the ban holds only for states unknown to whoever copies. | The circuit works even if nobody knows $\alpha$ and $\beta$, and is still allowed.
 :::
-::: domanda Un errore di un grado ¦ An error of one degree
+::: domanda Correzione di una rotazione piccola ¦ Correction of a small rotation
 Un qubit è girato di un grado attorno a $x$. Come lo corregge il codice?
 @ A qubit has been turned by one degree about $x$. How does the code correct it?
 ( ) È impossibile: corregge soltanto errori interi. | Li corregge perché la domanda li rende interi.

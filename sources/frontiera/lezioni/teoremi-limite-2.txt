@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Da un rettangolo a una campana ¦ From a rectangle to a bell
+::: problema Convergenza alla legge normale ¦ Convergence to the normal distribution
 Un dado ha sei valori ugualmente probabili: il suo grafico è piatto. La somma di due dadi ha un grafico a triangolo, quella di dieci una campana. Se si parte da una legge tutta sbilanciata, come un'attesa esponenziale, la campana arriva lo stesso, più lentamente. Perché tutte le strade portano alla stessa curva?
 @ A die has six equally probable values: its graph is flat. The sum of two dice has a triangular graph, that of ten a bell. If we start from a very lopsided distribution, such as an exponential wait, the bell arrives all the same, more slowly. Why do all roads lead to the same curve?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The colour vanishes in the middle before it does at the edges. The tails of the sum remember the starting distribution for a long time, and predictions about very rare events call for caution.
 
 # esperimento
-::: previsione Dieci attese ¦ Ten waits
+::: previsione Forma della media di dieci attese ¦ Shape of the mean of ten waiting times
 Si fa la media di dieci attese esponenziali di media $1$, e si ripete quattromila volte. Che forma ha l'istogramma delle medie?
 @ We average ten exponential waits with mean $1$, and repeat four thousand times. What shape does the histogram of the means have?
 ( ) Quella di un'esponenziale, più stretta.
@@ -92,7 +92,7 @@ I due teoremi guardano lo stesso oggetto a distanze diverse. Il primo dice che l
 @ | no dominant term | the sum resembles the largest |
 Il teorema centrale tace sulla velocità. Un risultato di Berry ed Esseen la precisa: l'errore dell'approssimazione è al massimo proporzionale a $\tfrac1{\sqrt n}$, con una costante che cresce con l'asimmetria della legge di partenza. Per questo l'evento raro richiede campioni molto più grandi del dado.
 @ The central theorem says nothing about speed. A result by Berry and Esseen makes it precise: the error of the approximation is at most proportional to $\tfrac1{\sqrt n}$, with a constant that grows with the asymmetry of the starting distribution. This is why the rare event requires much larger samples than the die.
-::: approfondimento Convergere in tre modi ¦ Converging in three ways
+::: approfondimento Tipi di convergenza ¦ Types of convergence
 «La media tende a $\mu$» può voler dire cose diverse. Nella legge debole si fissa un $n$ grande e si afferma che uno scarto notevole è improbabile. La legge forte dice di più: con probabilità uno l'intera successione delle medie, seguita all'infinito, converge a $\mu$, come le linee del laboratorio lasciate correre per sempre. Il teorema centrale riguarda soltanto le distribuzioni: le curve di ripartizione si avvicinano a $\Phi$, mentre i valori di $Z_n$ continuano a oscillare senza fermarsi mai. Distinguere i tre modi evita un errore comune, quello di credere che $Z_n$ «tenda» a un numero.
 @ “The mean tends to $\mu$” can mean different things. In the weak law we fix a large $n$ and state that a considerable gap is unlikely. The strong law says more: with probability one the whole sequence of means, followed to infinity, converges to $\mu$, like the lines of the laboratory left running for ever. The central theorem concerns only the distributions: the cumulative curves approach $\Phi$, while the values of $Z_n$ go on fluctuating without ever settling. Telling the three ways apart avoids a common mistake, that of believing that $Z_n$ “tends” to a number.
 :::
@@ -106,7 +106,7 @@ Il teorema centrale tace sulla velocità. Un risultato di Berry ed Esseen la pre
 @ **The central theorem, the idea of the calculation.** Let the terms have mean $0$ and variance $1$, and $M(t)=E(e^{tX})$, which we assume finite near zero. The expansion is $M(t)=1+\tfrac{t^2}2+\dots$, with later terms of order $t^3$. For $Z_n=\tfrac{X_1+\dots+X_n}{\sqrt n}$ independence turns the sum into a product: $E(e^{tZ_n})=M\!\left(\tfrac t{\sqrt n}\right)^n=\left(1+\tfrac{t^2}{2n}+\dots\right)^n\to e^{t^2/2}$, which is the same function as that of the standard normal. The terms of order $t^3$, which contain the details of the shape, become $\tfrac{t^3}{n^{3/2}}$ and are lost. A theorem of Lévy guarantees that the convergence of these functions brings with it that of the distributions. $\square$
 
 # esempi
-::: esempio Garanzia contro stima ¦ Guarantee against estimate
+::: esempio Chebyshev e approssimazione normale ¦ Chebyshev and normal approximation
 Una grandezza ha media $100$ e deviazione $10$. Quanto è probabile che la media di $25$ osservazioni disti da $100$ più di $5$?
 @ A quantity has mean $100$ and standard deviation $10$. How likely is the mean of $25$ observations to be more than $5$ away from $100$?
 **La deviazione della media.** $\tfrac{10}5=2$; la soglia sta a $2{,}5$ deviazioni.
@@ -118,7 +118,7 @@ Una grandezza ha media $100$ e deviazione $10$. Quanto è probabile che la media
 **La scelta.** La prima è una garanzia, la seconda una buona stima. Per un ponte si usa la prima, o si studiano le code.
 @ **The choice.** The first is a guarantee, the second a good estimate. For a bridge we use the first, or study the tails.
 :::
-::: esempio Un ascensore ¦ A lift
+::: esempio Carico di un ascensore ¦ Load of a lift
 Un ascensore porta $900$ kg e dodici persone. Le persone hanno peso medio $70$ kg con deviazione $12$. Quanto è probabile superare il carico con dodici persone a caso?
 @ A lift carries $900$ kg and twelve people. People have mean weight $70$ kg with standard deviation $12$. How likely are twelve random people to exceed the load?
 **La somma.** Media $840$, deviazione $12\sqrt{12}\approx 41{,}6$.
@@ -128,7 +128,7 @@ Un ascensore porta $900$ kg e dodici persone. Le persone hanno peso medio $70$ k
 **L'ipotesi.** «A caso» esclude la squadra di rugby. Passeggeri che viaggiano insieme si somigliano, e la varianza vera è più grande.
 @ **The assumption.** “At random” excludes the rugby team. Passengers who travel together resemble one another, and the true variance is larger.
 :::
-::: esempio Moltiplicare invece di sommare ¦ Multiplying instead of adding
+::: esempio Legge lognormale ¦ Lognormal distribution
 Un capitale cresce o cala ogni anno di un fattore casuale, indipendente. Quale forma ha dopo molti anni?
 @ A capital grows or shrinks every year by a random independent factor. What shape does it have after many years?
 **Il logaritmo.** Il logaritmo del capitale è la somma dei logaritmi dei fattori: per il teorema centrale è circa normale.
@@ -140,21 +140,21 @@ Un capitale cresce o cala ogni anno di un fattore casuale, indipendente. Quale f
 :::
 
 # errori
-::: errore Credere che i dati diventino normali ¦ Believing that the data become normal
+::: errore Normalità attribuita ai dati ¦ Normality attributed to the data
 Raccogliendo più redditi l'istogramma dei redditi resta asimmetrico. A diventare normale è la media di molti campioni.
 @ Collecting more incomes the histogram of the incomes stays asymmetric. What becomes normal is the mean of many samples.
 :::
-::: errore Usare la campana per eventi rarissimi ¦ Using the bell for very rare events
+::: errore Approssimazione normale nelle code ¦ Normal approximation in the tails
 L'approssimazione è buona al centro. A cinque o sei deviazioni l'errore relativo può essere enorme, anche con $n$ grande.
 @ The approximation is good at the centre. At five or six standard deviations the relative error can be enormous, even with large $n$.
 :::
-::: errore Applicare i teoremi senza controllare le ipotesi ¦ Applying the theorems without checking the assumptions
+::: errore Ipotesi dei teoremi non verificate ¦ Hypotheses of the theorems not checked
 Una media calcolata esiste sempre, perché basta sommare e dividere. Che si avvicini a qualcosa dipende dalla legge.
 @ A calculated mean always exists, because it is enough to add and divide. Whether it approaches something depends on the distribution.
 :::
 
 # esercizi
-::: esercizio Chebyshev in pratica ¦ Chebyshev in practice [base]
+::: esercizio Applicazione della disuguaglianza di Chebyshev ¦ Application of Chebyshev's inequality [base]
 Una grandezza ha media $50$ e deviazione $4$. Quale quota di valori sta sicuramente fra $38$ e $62$, qualunque sia la legge?
 @ A quantity has mean $50$ and standard deviation $4$. What share of the values certainly lies between $38$ and $62$, whatever the distribution?
 >>> soluzione
@@ -164,7 +164,7 @@ Una grandezza ha media $50$ e deviazione $4$. Quale quota di valori sta sicurame
 **La quota.** Fuori al massimo $\tfrac19$; dentro almeno $\tfrac89\approx 89\%$.
 @ **The share.** Outside at most $\tfrac19$; inside at least $\tfrac89\approx 89\%$.
 :::
-::: esercizio Sessantaquattro attese ¦ Sixty-four waits [base]
+::: esercizio Tempo medio di sessantaquattro risposte ¦ Mean time of sixty-four responses [base]
 Il tempo di risposta di un servizio ha media $200$ ms e deviazione $80$ ms. Quanto è probabile che la media di $64$ richieste superi $220$ ms?
 @ The response time of a service has mean $200$ ms and standard deviation $80$ ms. How likely is the mean of $64$ requests to exceed $220$ ms?
 >>> soluzione
@@ -174,7 +174,7 @@ Il tempo di risposta di un servizio ha media $200$ ms e deviazione $80$ ms. Quan
 **La campana.** $z=2$: circa $2{,}3\%$.
 @ **The bell.** $z=2$: about $2.3\%$.
 :::
-::: esercizio Il caso peggiore di Chebyshev ¦ Chebyshev's worst case [medio]
+::: esercizio Uguaglianza nella disuguaglianza di Chebyshev ¦ Equality in Chebyshev's inequality [medio]
 $X$ vale $-2$ e $2$ con probabilità $\tfrac18$ ciascuno, e $0$ altrimenti. Calcola $\sigma$ e $P(|X|\ge 2\sigma)$, e confronta con la disuguaglianza.
 @ $X$ equals $-2$ and $2$ with probability $\tfrac18$ each, and $0$ otherwise. Calculate $\sigma$ and $P(|X|\ge 2\sigma)$, and compare with the inequality.
 >>> soluzione
@@ -187,7 +187,7 @@ $X$ vale $-2$ e $2$ con probabilità $\tfrac18$ ciascuno, e $0$ altrimenti. Calc
 **La lettura.** Senza altre ipotesi la stima è la migliore possibile.
 @ **The reading.** Without other assumptions the estimate is the best possible.
 :::
-::: esercizio Arrotondamenti in banca ¦ Rounding at the bank [medio]
+::: esercizio Somma di arrotondamenti bancari ¦ Sum of bank roundings [medio]
 Ogni operazione viene arrotondata al centesimo, con errore uniforme fra $-0{,}5$ e $0{,}5$ centesimi. Dopo $120\,000$ operazioni quanto è probabile uno scarto totale superiore a due euro?
 @ Every transaction is rounded to the cent, with an error uniform between $-0.5$ and $0.5$ cents. After $120\,000$ transactions how likely is a total gap larger than two euros?
 >>> soluzione
@@ -200,7 +200,7 @@ Ogni operazione viene arrotondata al centesimo, con errore uniforme fra $-0{,}5$
 **Il confronto.** Se si arrotondasse sempre per difetto lo scarto sarebbe di $600$ euro, senza alcuna incertezza degna di nota.
 @ **The comparison.** If we always rounded down the gap would be $600$ euros, with no uncertainty worth mentioning.
 :::
-::: esercizio Una media che resta larga ¦ A mean that stays wide [avanzato]
+::: esercizio Legge di Cauchy ¦ Cauchy distribution [avanzato]
 Una lampada ruota davanti a un muro distante $1$, e lampeggia a un angolo $\Theta$ uniforme fra $-\tfrac\pi2$ e $\tfrac\pi2$. Il punto illuminato è $X=\tan\Theta$. Trova la densità di $X$ e mostra che il valore atteso manca.
 @ A lamp rotates in front of a wall at distance $1$, and flashes at an angle $\Theta$ uniform between $-\tfrac\pi2$ and $\tfrac\pi2$. The illuminated point is $X=\tan\Theta$. Find the density of $X$ and show that there is no expected value.
 >>> soluzione
@@ -218,7 +218,7 @@ Una lampada ruota davanti a un muro distante $1$, e lampeggia a un angolo $\Thet
 :::
 
 # domande
-::: domanda Che cosa diventa normale ¦ What becomes normal
+::: domanda Oggetto del teorema del limite centrale ¦ Object of the central limit theorem
 Si misurano i patrimoni di diecimila famiglie. Che cosa prevede il teorema del limite centrale?
 @ The fortunes of ten thousand families are measured. What does the central limit theorem predict?
 ( ) L'istogramma dei patrimoni è una campana. | L'istogramma riproduce la legge dei patrimoni, molto asimmetrica.
@@ -228,7 +228,7 @@ Si misurano i patrimoni di diecimila famiglie. Che cosa prevede il teorema del l
 ( ) Il patrimonio medio è uguale a quello vero. | Ci va vicino, con un errore di cui il teorema descrive la forma.
 @ The mean fortune equals the true one. | It comes close, with an error whose shape the theorem describes.
 :::
-::: domanda Il ruolo della radice ¦ The role of the square root
+::: domanda Scelta del fattore di scala ¦ Choice of the scale factor
 Perché $\bar X_n-\mu$ viene diviso per $\tfrac{\sigma}{\sqrt n}$?
 @ Why is $\bar X_n-\mu$ divided by $\tfrac{\sigma}{\sqrt n}$?
 (x) Per ingrandire l'errore quanto basta a vederne la forma. | Senza la divisione la distribuzione si schiaccia su un punto.
@@ -238,7 +238,7 @@ Perché $\bar X_n-\mu$ viene diviso per $\tfrac{\sigma}{\sqrt n}$?
 ( ) Per eliminare l'asimmetria. | L'asimmetria sparisce sommando molti termini, qualunque sia la scala.
 @ To remove the asymmetry. | The asymmetry disappears by adding many terms, whatever the scale.
 :::
-::: domanda Chebyshev e la campana ¦ Chebyshev and the bell
+::: domanda Garanzia generale e stima approssimata ¦ General guarantee and approximate estimate
 Per una legge sconosciuta si vuole una garanzia sulla probabilità di allontanarsi oltre tre deviazioni. Quale numero si può affermare?
 @ For an unknown distribution we want a guarantee on the probability of straying beyond three standard deviations. Which number can we state?
 ( ) $0{,}3\%$. | È il valore della normale, e la legge è sconosciuta.

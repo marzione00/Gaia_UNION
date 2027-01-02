@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una macchina con due manopole ¦ A machine with two knobs
+::: problema Rotazioni generiche da due assi ¦ Generic rotations from two axes
 Una macchina sa girare la sfera attorno a due soli assi, $z$ e $y$, di angoli a scelta. Ti chiedono la porta $H$, che gira attorno a una direzione obliqua, e poi una porta qualunque, mai vista prima. Si può fare? E quante mosse servono?
 @ A machine can turn the sphere about two axes only, $z$ and $y$, by angles of your choice. You are asked for the gate $H$, which turns about an oblique direction, and then for an arbitrary gate, never seen before. Can it be done? And how many moves are needed?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio i due cerchi vuoti dicono dove la porta voluta manda $\ket0$ e $\ket+$. I pallini pieni dicono dove li mandano le tre manopole.
 @ In the laboratory the two empty circles say where the wanted gate sends $\ket0$ and $\ket+$. The filled dots say where the three knobs send them.
-::: previsione Quale manopola sistema il polo? ¦ Which knob sets the pole?
+::: previsione Rotazione inefficace sul polo ¦ Ineffective rotation on the pole
 Si vuole portare $\ket0$ nel suo cerchio. Quale manopola è inutile per questo scopo?
 @ We want to bring $\ket0$ into its circle. Which knob is useless for this purpose?
 (x) La prima, attorno a $z$.
@@ -97,7 +97,7 @@ Se $\theta=0$ l'inclinazione manca, e i due giri attorno a $z$ si fondono: conta
 = $$U(\theta,\varphi,\lambda)=R_z(\varphi+\pi)\;\sqrt X\;R_z(\theta+\pi)\;\sqrt X\;R_z(\lambda)\qquad\text{⟦a meno di una fase¦up to a phase⟧}.$$
 Ogni porta a un qubit costa quindi due impulsi al massimo. L'angolo $\theta$, che nella ricetta era un'inclinazione, è diventato un ritardo di fase fra due impulsi sempre uguali. Una macchina che deve calibrare un impulso solo è più facile da tenere precisa di una che ne deve calibrare infiniti.
 @ Every one-qubit gate thus costs two pulses at most. The angle $\theta$, which in the recipe was a tilt, has become a phase delay between two pulses that are always the same. A machine that has to calibrate one pulse only is easier to keep precise than one that has to calibrate infinitely many.
-::: approfondimento Quando due giri non bastano ¦ When two turns are not enough
+::: approfondimento Insufficienza di due rotazioni ¦ Insufficiency of two rotations
 Due manopole danno due numeri, e una porta ne chiede tre. Con $R_y(\theta)R_z(\lambda)$, per esempio, lo stato $\ket0$ finisce sempre sul cerchio che passa per $\ket0$, $\ket+$, $\ket1$ e $\ket-$. Le porte che lo mandano altrove restano fuori. Per preparare uno **stato** a partire da $\ket0$, invece, due giri bastano: uno stato è un punto, e di numeri ne chiede due.
 @ Two knobs give two numbers, and a gate asks for three. With $R_y(\theta)R_z(\lambda)$, for example, the state $\ket0$ always ends on the circle through $\ket0$, $\ket+$, $\ket1$ and $\ket-$. The gates that send it elsewhere stay out. To prepare a **state** starting from $\ket0$, instead, two turns are enough: a state is a point, and asks for two numbers.
 :::
@@ -112,7 +112,7 @@ dove i puntini contengono $\Sigma_a$ e $\Sigma_b$, che hanno traccia zero. La tr
 @ **Three turns are enough.** Let $U$ be the wanted gate, and let $P$ be the point where it sends $\ket0$. Choose $\theta$ and $\varphi$ so that $V=R_z(\varphi)R_y(\theta)$ takes $\ket0$ to $P$: the tilt gives the height, the turn about $z$ the longitude. The gate $V^\dagger U$ then takes $\ket0$ to $P$ and back to $\ket0$. A turn that leaves $\ket0$ still has $z$ as its axis, so $V^\dagger U=R_z(\lambda)$ for some $\lambda$, and $U=V\,R_z(\lambda)$. $\square$
 
 # esempi
-::: esempio Gli angoli di H ¦ The angles of H
+::: esempio Angoli di Eulero di $H$ ¦ Euler angles of $H$
 Trova $\theta$, $\varphi$ e $\lambda$ per $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
 @ Find $\theta$, $\varphi$ and $\lambda$ for $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
 **Il primo passo.** $\cos\tfrac\theta2=\tfrac1{\sqrt2}$, quindi $\theta=90°$.
@@ -124,7 +124,7 @@ Trova $\theta$, $\varphi$ e $\lambda$ per $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\
 **Il controllo.** $H=R_y(90°)\,Z$: prima $Z$, poi un quarto di giro attorno a $y$. $\ket0$ resta fermo e poi scende in $\ket+$. $\ket+$ diventa $\ket-$ e poi sale in $\ket0$.
 @ **The check.** $H=R_y(90°)\,Z$: first $Z$, then a quarter turn about $y$. $\ket0$ stays put and then goes down to $\ket+$. $\ket+$ becomes $\ket-$ and then goes up to $\ket0$.
 :::
-::: esempio Gli angoli della radice di X ¦ The angles of the square root of X
+::: esempio Angoli di Eulero di $\sqrt X$ ¦ Euler angles of $\sqrt X$
 Fai lo stesso con $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$, che ha una fase anche nel primo numero.
 @ Do the same with $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$, which has a phase in the first number too.
 **Il modulo.** $|u_{00}|=\tfrac1{\sqrt2}$, quindi $\theta=90°$.
@@ -136,7 +136,7 @@ Fai lo stesso con $\sqrt X=\tfrac12\begin{pmatrix}1+i&1-i\\1-i&1+i\end{pmatrix}$
 **La lettura.** $\sqrt X=R_z(-90°)R_y(90°)R_z(90°)$: si gira la sfera in modo che $x$ prenda il posto di $y$, si fa il quarto di giro attorno a $y$, si rimette a posto. È il modo generale per cambiare l'asse di un giro.
 @ **The reading.** $\sqrt X=R_z(-90°)R_y(90°)R_z(90°)$: we turn the sphere so that $x$ takes the place of $y$, make the quarter turn about $y$, and put it back. It is the general way to change the axis of a turn.
 :::
-::: esempio Due quarti di giro diversi ¦ Two different quarter turns
+::: esempio Composizione di due quarti di giro ¦ Composition of two quarter turns
 Si fa un quarto di giro attorno a $x$ e poi uno attorno a $z$. Di quanto gira il risultato?
 @ We make a quarter turn about $x$ and then one about $z$. By how much does the result turn?
 **La formula.** Gli assi sono perpendicolari: $\cos\tfrac\gamma2=\cos45°\cos45°=\tfrac12$, quindi $\gamma=120°$.
@@ -188,21 +188,21 @@ Le tre colonne sono $\theta$, $\varphi$ e $\lambda$ in gradi, fra $0$ e $360$. I
 @ The three columns are $\theta$, $\varphi$ and $\lambda$ in degrees, between $0$ and $360$. The two “True” say that the gate is rebuilt both with three turns about $z$ and $y$, and with two $\sqrt X$ and three turns about $z$.
 
 # errori
-::: errore Leggere il prodotto da sinistra ¦ Reading the product from the left
+::: errore Prodotto di matrici letto da sinistra ¦ Matrix product read from the left
 In $R_z(\varphi)R_y(\theta)R_z(\lambda)$ agisce per primo $R_z(\lambda)$, che è scritto per ultimo. Nel disegno di un circuito accade il contrario: la prima porta sta a sinistra. Chi copia una formula in un circuito deve rovesciare l'ordine.
 @ In $R_z(\varphi)R_y(\theta)R_z(\lambda)$ the first to act is $R_z(\lambda)$, which is written last. In the drawing of a circuit the opposite happens: the first gate is on the left. Whoever copies a formula into a circuit must reverse the order.
 :::
-::: errore Sommare gli angoli di assi diversi ¦ Adding angles of different axes
+::: errore Somma di angoli attorno ad assi diversi ¦ Sum of angles about different axes
 $R_x(30°)$ e poi $R_y(30°)$ fanno un giro di circa $42°$, e l'asse è obliquo. La somma vale per giri attorno allo stesso asse; con angoli molto piccoli i giri si compongono quasi come vettori.
 @ $R_x(30°)$ and then $R_y(30°)$ make a turn of about $42°$, about an oblique axis. The sum holds for turns about the same axis; with very small angles turns compose almost like vectors.
 :::
-::: errore Contare le porte invece degli impulsi ¦ Counting gates instead of pulses
+::: errore Conteggio delle porte al posto degli impulsi ¦ Counting gates instead of pulses
 Un circuito con dieci porte attorno a $z$ e una $\sqrt X$ dura quanto una $\sqrt X$. Per stimare il tempo su una macchina superconduttrice si contano gli impulsi.
 @ A circuit with ten gates about $z$ and one $\sqrt X$ lasts as long as one $\sqrt X$. To estimate the time on a superconducting machine one counts the pulses.
 :::
 
 # esercizi
-::: esercizio Preparare uno stato ¦ Preparing a state [base]
+::: esercizio Preparazione di uno stato dell'equatore ¦ Preparation of an equatorial state [base]
 Partendo da $\ket0$ vuoi arrivare in $\ket i$, che sta sull'equatore a $90°$ da $\ket+$. Quali giri attorno a $y$ e a $z$ usi, e in quale ordine?
 @ Starting from $\ket0$ you want to reach $\ket i$, which is on the equator at $90°$ from $\ket+$. Which turns about $y$ and $z$ do you use, and in which order?
 >>> soluzione
@@ -212,7 +212,7 @@ Partendo da $\ket0$ vuoi arrivare in $\ket i$, che sta sull'equatore a $90°$ da
 **La longitudine.** $R_z(90°)$, cioè $S$, porta $\ket+$ in $\ket i$. Nell'ordine inverso il giro attorno a $z$ sarebbe sprecato, perché $\ket0$ sta sull'asse.
 @ **The longitude.** $R_z(90°)$, that is $S$, takes $\ket+$ to $\ket i$. In the reverse order the turn about $z$ would be wasted, because $\ket0$ is on the axis.
 :::
-::: esercizio Tre angoli per X ¦ Three angles for X [base]
+::: esercizio Angoli di Eulero di $X$ ¦ Euler angles of $X$ [base]
 Trova $\theta$, $\varphi$ e $\lambda$ per $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Il primo numero è zero: quale fase gli dai?
 @ Find $\theta$, $\varphi$ and $\lambda$ for $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. The first number is zero: which phase do you give it?
 >>> soluzione
@@ -225,7 +225,7 @@ Trova $\theta$, $\varphi$ e $\lambda$ per $X=\begin{pmatrix}0&1\\1&0\end{pmatrix
 **L'osservazione.** Quando $\theta=180°$ conta soltanto la differenza $\varphi-\lambda$: anche $\varphi=90°$, $\lambda=-90°$ va bene.
 @ **The remark.** When $\theta=180°$ only the difference $\varphi-\lambda$ matters: $\varphi=90°$, $\lambda=-90°$ works too.
 :::
-::: esercizio Cambiare asse ¦ Changing axis [medio]
+::: esercizio Rotazione attorno a $x$ con $H$ e $R_z$ ¦ Rotation about $x$ with $H$ and $R_z$ [medio]
 La macchina gira soltanto attorno a $z$ e fa la porta $H$. Scrivi un circuito per un giro di $40°$ attorno a $x$, e uno per lo stesso giro attorno a $y$ se hai anche $S$ e $S^\dagger$.
 @ The machine turns only about $z$ and can do the gate $H$. Write a circuit for a turn of $40°$ about $x$, and one for the same turn about $y$ if you also have $S$ and $S^\dagger$.
 >>> soluzione
@@ -235,7 +235,7 @@ La macchina gira soltanto attorno a $z$ e fa la porta $H$. Scrivi un circuito pe
 **Attorno a y.** $S$ porta l'asse $x$ nell'asse $y$: $R_y(40°)=S\,R_x(40°)\,S^\dagger=S\,H\,R_z(40°)\,H\,S^\dagger$. Nel circuito si parte da $S^\dagger$.
 @ **About y.** $S$ takes the $x$ axis to the $y$ axis: $R_y(40°)=S\,R_x(40°)\,S^\dagger=S\,H\,R_z(40°)\,H\,S^\dagger$. In the circuit we start from $S^\dagger$.
 :::
-::: esercizio Quanto dura? ¦ How long does it take? [medio]
+::: esercizio Durata di una sequenza di impulsi ¦ Duration of a pulse sequence [medio]
 Su una macchina $\sqrt X$ dura $30$ nanosecondi e un giro attorno a $z$ non dura nulla. Quanto dura al massimo una porta a un qubit qualunque? E $T$? E $H$? Suggerimento: con $\theta=90°$ basta un impulso, perché $R_y(90°)=R_z(90°)\sqrt X R_z(-90°)$.
 @ On a machine $\sqrt X$ lasts $30$ nanoseconds and a turn about $z$ takes no time. How long does an arbitrary one-qubit gate take at most? And $T$? And $H$? Hint: with $\theta=90°$ one pulse is enough, because $R_y(90°)=R_z(90°)\sqrt X R_z(-90°)$.
 >>> soluzione
@@ -248,7 +248,7 @@ Su una macchina $\sqrt X$ dura $30$ nanosecondi e un giro attorno a $z$ non dura
 **H.** $H=R_y(90°)Z$, e $R_y(90°)$ chiede un impulso solo: $30$ nanosecondi. Per lo stesso motivo costa un impulso ogni porta che manda $\ket0$ sull'equatore.
 @ **H.** $H=R_y(90°)Z$, and $R_y(90°)$ needs a single pulse: $30$ nanoseconds. For the same reason every gate that sends $\ket0$ to the equator costs one pulse.
 :::
-::: esercizio Con assi obliqui ¦ With oblique axes [avanzato]
+::: esercizio Scomposizione con assi obliqui ¦ Decomposition with oblique axes [avanzato]
 Una macchina gira attorno a due assi che formano un angolo di $30°$. Con tre giri si può ancora portare $\ket0$, che sta sul primo asse, in qualunque punto? Se no, come si rimedia?
 @ A machine turns about two axes that form an angle of $30°$. With three turns can $\ket0$, which lies on the first axis, still be taken to any point? If not, what is the remedy?
 >>> soluzione
@@ -263,7 +263,7 @@ Una macchina gira attorno a due assi che formano un angolo di $30°$. Con tre gi
 :::
 
 # domande
-::: domanda L'ordine che conta ¦ The order that matters
+::: domanda Coppie di porte commutanti ¦ Pairs of commuting gates
 Quale coppia di porte dà la stessa trasformazione della sfera nei due ordini?
 @ Which pair of gates gives the same transformation of the sphere in both orders?
 (x) $S$ e $T$. | Girano entrambe attorno a $z$, e gli angoli si sommano in ogni ordine.
@@ -273,7 +273,7 @@ Quale coppia di porte dà la stessa trasformazione della sfera nei due ordini?
 ( ) $H$ e $T$. | Gli assi sono diversi, e gli angoli sono diversi da mezzo giro.
 @ $H$ and $T$. | The axes are different, and one angle differs from half a turn.
 :::
-::: domanda La manopola che non si vede ¦ The knob that does not show
+::: domanda Ultima rotazione e probabilità di lettura ¦ Last rotation and reading probabilities
 Un circuito comincia da $\ket0$, applica $R_z(\varphi)R_y(\theta)R_z(\lambda)$ e misura subito, nella base $\ket0$, $\ket1$. Quali angoli influenzano le probabilità?
 @ A circuit starts from $\ket0$, applies $R_z(\varphi)R_y(\theta)R_z(\lambda)$ and measures at once, in the basis $\ket0$, $\ket1$. Which angles affect the probabilities?
 ( ) Tutti e tre. | Due agiscono attorno all'asse della misura o della preparazione.
@@ -283,7 +283,7 @@ Un circuito comincia da $\ket0$, applica $R_z(\varphi)R_y(\theta)R_z(\lambda)$ e
 ( ) $\theta$ e $\varphi$. | $\varphi$ cambia la longitudine, che questa misura ignora.
 @ $\theta$ and $\varphi$. | $\varphi$ changes the longitude, which this measurement ignores.
 :::
-::: domanda Perché due impulsi uguali ¦ Why two equal pulses
+::: domanda Ruolo dei due impulsi uguali ¦ Role of the two equal pulses
 Nella ricetta con $\sqrt X$ l'angolo $\theta$ può essere qualunque, eppure gli impulsi sono sempre due e sempre uguali. Dove si trova $\theta$?
 @ In the recipe with $\sqrt X$ the angle $\theta$ can be anything, yet the pulses are always two and always equal. Where is $\theta$?
 (x) Nella differenza di fase fra i due impulsi. | Il giro attorno a $z$ messo in mezzo decide quanto il secondo impulso aggiunge o toglie al primo.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un paio di guanti sospetto
+::: problema Correlazioni da istruzioni condivise
 Una fabbrica spedisce una scatola ad Ada, a Trieste, e una a Bruno, a Palermo. Ada apre e trova un guanto destro: sa all'istante che quello di Bruno è sinistro. Nessun mistero, era deciso in fabbrica. Con una coppia di qubit intrecciati accade qualcosa che somiglia molto: se i due strumenti sono girati allo stesso modo, le risposte sono sempre uguali. Anche questa volta era tutto deciso in fabbrica?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 La coppia è $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Ogni strumento ha un quadrante: l'angolo è quello sulla sfera, nel piano che contiene gli assi $z$ e $x$.
 
-::: previsione Sessanta gradi di differenza
+::: previsione Accordo fra strumenti ruotati
 Con gli strumenti paralleli le risposte sono uguali nel $100\%$ dei casi, con strumenti opposti nello $0\%$. Se fra i due ci sono $60°$?
 ( ) Il $66{,}7\%$: sessanta gradi sono un terzo della strada.
 (x) $75\%$
@@ -91,7 +91,7 @@ Con i qubit il primo membro è $50\%$, il secondo $2\cdot14{,}64\%\approx29{,}3\
 
 Metà contro meno di un terzo. Le risposte non possono essere tutte scritte in anticipo, a meno che una scatola sappia quale domanda viene fatta all'altra.
 
-::: approfondimento Che cosa bisogna abbandonare
+::: approfondimento Ipotesi del teorema di Bell
 Bell usa due ipotesi ragionevoli. La prima: le risposte erano determinate prima della domanda. La seconda: ciò che fa Ada non influisce all'istante su ciò che accade da Bruno. Insieme danno la disuguaglianza, e la natura la viola. Almeno una delle due va lasciata cadere, e su quale i fisici hanno opinioni diverse. L'esperimento non sceglie al posto loro.
 :::
 
@@ -105,7 +105,7 @@ Bell usa due ipotesi ragionevoli. La prima: le risposte erano determinate prima 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quante coppie per smascherare i guanti?
+::: esempio Numero di coppie per la verifica
 A $60°$ i qubit sono d'accordo nel $75\%$ dei casi, le frecce nascoste nel $66{,}7\%$. Quante coppie servono perché la differenza superi tre errori tipici?
 
 **L'errore.** Con $n$ coppie la frequenza oscilla di $\sqrt{\tfrac{0{,}75\cdot0{,}25}n}\approx\tfrac{0{,}433}{\sqrt n}$.
@@ -115,7 +115,7 @@ A $60°$ i qubit sono d'accordo nel $75\%$ dei casi, le frecce nascoste nel $66{
 **La lettura.** Poche centinaia di coppie, se la sorgente e i rivelatori sono buoni. Il difficile è averli buoni e lontani.
 :::
 
-::: esempio Un tentativo di telefonata
+::: esempio Impossibilità di segnalazione
 Ada vuole mandare un bit a Bruno: per $0$ misura lungo $z$, per $1$ lungo $x$. Bruno misura sempre lungo $z$. Che cosa vede nei due casi?
 
 **Ada lungo $z$.** Bruno ha $\ket0$ o $\ket1$, alla pari: $+$ metà delle volte.
@@ -125,7 +125,7 @@ Ada vuole mandare un bit a Bruno: per $0$ misura lungo $z$, per $1$ lungo $x$. B
 **La lettura.** Due storie diverse, la stessa moneta. Se Bruno potesse copiare il suo qubit, mille copie distinguerebbero i due casi: il divieto di copiare e il divieto di telefonare si reggono a vicenda.
 :::
 
-::: esempio Una coppia meno legata
+::: esempio Violazione con intreccio parziale
 Con $\sqrt{0{,}9}\,\ket{00}+\sqrt{0{,}1}\,\ket{11}$, quanto vale la correlazione se i due strumenti sono entrambi lungo $z$? E se sono entrambi lungo $x$?
 
 **Lungo $z$.** Sempre uguali: $E=1$, e Ada da sola legge $+$ nel $90\%$ dei casi.
@@ -176,21 +176,21 @@ Nelle ultime due righe c'è la disuguaglianza dei tre angoli: a sinistra le risp
 
 ## Gli errori tipici {#errori}
 
-::: errore Più veloce della luce
+::: errore Correlazione interpretata come segnale
 Si legge spesso che misurando un qubit l'altro «cambia all'istante». Cambia ciò che Ada può prevedere di Bruno. Le frequenze che Bruno osserva restano identiche, e per scoprire la correlazione i due devono scambiarsi i risultati con mezzi ordinari.
 :::
 
-::: errore Fermarsi agli strumenti paralleli
+::: errore Confronto limitato agli assi paralleli
 Con strumenti paralleli guanti e qubit si comportano allo stesso modo, e sembra che non ci sia nulla da spiegare. Tutta la differenza sta agli angoli intermedi: Einstein, Podolsky e Rosen guardarono i casi estremi, Bell quelli in mezzo.
 :::
 
-::: errore Usare lo stesso segno per tutte le coppie di Bell
+::: errore Segno comune a tutti gli stati di Bell
 Con $\tfrac{\ket{01}-\ket{10}}{\sqrt2}$ strumenti paralleli danno risposte sempre **opposte**, e $E=-\cos(\alpha-\beta)$. Molti libri usano quella coppia: prima di confrontare un segno si controlla lo stato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere due quaderni [base]
+::: esercizio Angolo dalla frequenza degli accordi [base]
 Su $400$ coppie Ada e Bruno hanno risposte uguali $342$ volte. Quanto vale la correlazione? Quale angolo c'è, circa, fra gli strumenti, se la coppia è quella della lezione?
 >>> soluzione
 **La correlazione.** $\tfrac{342-58}{400}=0{,}71$.
@@ -198,7 +198,7 @@ Su $400$ coppie Ada e Bruno hanno risposte uguali $342$ volte. Quanto vale la co
 **L'angolo.** $\arccos0{,}71\approx 45°$.
 :::
 
-::: esercizio Ruotare insieme [base]
+::: esercizio Invarianza per rotazioni comuni [base]
 Ada è a $20°$ e Bruno a $110°$. Con quale probabilità le risposte sono uguali? E se entrambi aggiungono $35°$?
 >>> soluzione
 **La differenza** è $90°$: $\tfrac{1+0}2=50\%$.
@@ -206,7 +206,7 @@ Ada è a $20°$ e Bruno a $110°$. Con quale probabilità le risposte sono ugual
 **Dopo la rotazione** la differenza è la stessa, e anche la probabilità.
 :::
 
-::: esercizio Tre angoli più stretti [medio]
+::: esercizio Disuguaglianza con angoli di 60 gradi [medio]
 Rifai la disuguaglianza con gli angoli $0°$, $60°$ e $120°$. Quanto valgono i due membri per i qubit? E per le frecce nascoste?
 >>> soluzione
 **I qubit.** Risposte diverse: $\tfrac{1-\cos60°}2=25\%$ e $\tfrac{1-\cos120°}2=75\%$. La disuguaglianza chiederebbe $75\%\le50\%$: violata.
@@ -214,7 +214,7 @@ Rifai la disuguaglianza con gli angoli $0°$, $60°$ e $120°$. Quanto valgono i
 **Le frecce.** $\tfrac{60}{180}=33{,}3\%$ e $\tfrac{120}{180}=66{,}7\%$: $66{,}7\%\le66{,}7\%$, rispettata al limite.
 :::
 
-::: esercizio Una sorgente rumorosa [medio]
+::: esercizio Soglia di rumore per la violazione [medio]
 Una sorgente emette la coppia giusta con probabilità $w$, e altrimenti due qubit che rispondono a caso. Quanto vale la correlazione? Per quale $w$ la disuguaglianza dei tre angoli, a $0°$, $60°$, $120°$, smette di essere violata?
 >>> soluzione
 **La correlazione.** Le coppie a caso hanno media zero: $E=w\cos\theta$.
@@ -224,7 +224,7 @@ Una sorgente emette la coppia giusta con probabilità $w$, e altrimenti due qubi
 **Una cautela.** L'argomento dei tre angoli suppone risposte sempre uguali con strumenti paralleli, e con il rumore non lo sono più. Per questo gli esperimenti veri usano la versione con quattro angoli della prossima lezione.
 :::
 
-::: esercizio Il messaggio che non passa [avanzato]
+::: esercizio Dimostrazione dell'assenza di segnale [avanzato]
 Ada applica al suo qubit una porta $U$ qualunque, e Bruno misura in una base $\ket{b_k}$. Partendo da una tabella $M$, scrivi le ampiezze dopo la porta e mostra che la probabilità di ogni risposta di Bruno resta uguale. Dove si usa che $U$ è unitaria?
 >>> soluzione
 **La tabella** diventa $UM$. La risposta $k$ di Bruno seleziona il vettore $M\bar b_k$, che diventa $UM\bar b_k$.
@@ -236,21 +236,21 @@ Ada applica al suo qubit una porta $U$ qualunque, e Bruno misura in una base $\k
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa nota Bruno?
+::: domanda Statistiche locali e scelte lontane
 A metà della serie Ada smette di misurare e va a casa. Come cambia il quaderno di Bruno?
 (x) Resta come prima, e continua a riempirsi di $+$ e $-$ alla pari. | Le sue probabilità sono indipendenti da ciò che fa Ada.
 ( ) Le risposte diventano tutte uguali. | Nulla fissa il suo qubit su una risposta.
 ( ) Le risposte diventano più casuali. | Erano già casuali al massimo.
 :::
 
-::: domanda Il punto debole dei guanti
+::: domanda Insufficienza di due soli assi
 Perché confrontare strumenti a $0°$ e $90°$ da soli non basta a escludere le istruzioni nascoste?
 ( ) Perché servono più di due qubit. | Bastano due qubit e un angolo intermedio.
 ( ) Perché a $90°$ i rivelatori sono meno precisi. | La precisione non dipende dall'angolo.
 (x) Perché $100\%$, $50\%$ e $0\%$ si ottengono anche con frecce nascoste. | Le due curve coincidono a $0°$, $90°$ e $180°$.
 :::
 
-::: domanda L'ordine delle misure
+::: domanda Ordine temporale delle misure
 Un astronauta in corsa vede Bruno misurare prima di Ada. Le probabilità delle risposte, secondo lui?
 ( ) Sono diverse, perché è Bruno a scegliere per primo. | Il conto è simmetrico nei due.
 ( ) Sono uguali solo con strumenti paralleli. | Valgono per ogni angolo.

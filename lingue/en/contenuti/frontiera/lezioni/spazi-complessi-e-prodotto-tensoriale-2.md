@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A vector of length zero
+::: problema Length of a complex vector
 In the plane the length of $(x,y)$ is $\sqrt{x^2+y^2}$. With complex numbers the same formula applied to $(1,i)$ gives $\sqrt{1+i^2}=0$: a non-zero vector would have zero length, and would be perpendicular to itself. How should lengths and angles be measured so that they make sense again?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Acting on a single wire
+::: previsione Operation on one of two systems
 Two two-state systems start from $(1,0)\otimes(1,0)=(1,0,0,0)$. On the first acts $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, on the second nothing. Which list do we obtain?
 ( ) $\tfrac1{\sqrt2}(1,1,0,0)$
 (x) $\tfrac1{\sqrt2}(1,0,1,0)$
@@ -84,7 +84,7 @@ When the sizes allow the products, $(A\otimes B)(C\otimes D)=(AC)\otimes(BD)$. I
 
 It follows that the tensor product of two unitary matrices is unitary, that of two Hermitian ones is Hermitian, and the eigenvalues of $A\otimes B$ are all the products $\lambda_i\mu_j$.
 
-::: approfondimento Unitary matrices are reversible, always
+::: approfondimento Reversibility of unitary matrices
 From $U^\dagger U=I$ it follows that every unitary matrix has an inverse, and that the inverse is obtained without effort. A quantum circuit before the measurement can therefore be run backwards, gate by gate. The circuits of ordinary computers behave differently: the AND gate receives two bits and returns one, and from the result $0$ it is impossible to trace back the inputs. To perform an ordinary calculation with unitary gates the inputs are kept beside the result, using a few extra wires. This bookkeeping appears in every quantum algorithm, and it all arises from a property of linear algebra.
 :::
 
@@ -98,7 +98,7 @@ From $U^\dagger U=I$ it follows that every unitary matrix has an inverse, and th
 
 ## Worked examples {#esempi}
 
-::: esempio Complex lengths and angles
+::: esempio Lengths and products of complex vectors
 For $\vect{u}=(1,i)$ and $\vect{v}=(1,-i)$ calculate lengths and product.
 
 **The lengths.** $|1|^2+|i|^2=2$: both have length $\sqrt2$.
@@ -108,7 +108,7 @@ For $\vect{u}=(1,i)$ and $\vect{v}=(1,-i)$ calculate lengths and product.
 **The meaning.** Divided by $\sqrt2$ they form an orthonormal basis of $\mathbb{C}^2$. They describe, for example, the two circular polarisations of light.
 :::
 
-::: esempio A Hermitian matrix with complex numbers
+::: esempio Diagonalisation of a Hermitian matrix
 Find eigenvalues and eigenvectors of $A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}$.
 
 **It is Hermitian.** The diagonal is real, and $\overline{1-i}=1+i$.
@@ -118,7 +118,7 @@ Find eigenvalues and eigenvectors of $A=\begin{pmatrix}2&1-i\\1+i&3\end{pmatrix}
 **The eigenvectors.** For $4$: $-2x+(1-i)y=0$, for example $(1-i,\;2)$. For $1$: $x+(1-i)y=0$, for example $(1-i,\;-1)$. Their product is $\overline{(1-i)}(1-i)+2\cdot(-1)=2-2=0$.
 :::
 
-::: esempio Three products compared
+::: esempio Kronecker products with $X$
 Write $X\otimes I$, $I\otimes X$ and $X\otimes X$, with $X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, and say what they do to the list $(a,b,c,d)$.
 
 **The matrices.** $\begin{pmatrix}0&0&1&0\\0&0&0&1\\1&0&0&0\\0&1&0&0\end{pmatrix}$, $\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$, $\begin{pmatrix}0&0&0&1\\0&0&1&0\\0&1&0&0\\1&0&0&0\end{pmatrix}$.
@@ -130,21 +130,21 @@ Write $X\otimes I$, $I\otimes X$ and $X\otimes X$, with $X=\begin{pmatrix}0&1\\1
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the conjugate
+::: errore Omission of the conjugate
 Without conjugating, $(1,i)$ would turn out perpendicular to itself. The warning sign is a squared length that is zero, negative or complex.
 :::
 
-::: errore Transposing without conjugating
+::: errore Transposition without conjugation
 For $U=\begin{pmatrix}1&0\\0&i\end{pmatrix}$ the transpose is $U$ itself, and $UU=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\neq I$. The inverse is $U^\dagger=\begin{pmatrix}1&0\\0&-i\end{pmatrix}$.
 :::
 
-::: errore Believing that every matrix of the composite system is a product
+::: errore Non-factorisable composite matrices
 $\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix}$ is unitary and has blocks $I$ and $X$ on the diagonal. If it were $A\otimes B$, the two blocks would be multiples of the same $B$, and $I$ and $X$ are not. It is a gate that relates the two systems.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Hermitian product [base]
+::: esercizio Computation of Hermitian products [base]
 Calculate $\langle\vect{u},\vect{v}\rangle$, $\langle\vect{v},\vect{u}\rangle$ and the lengths for $\vect{u}=(1+i,\;2)$ and $\vect{v}=(i,\;1-i)$.
 >>> soluzione
 **The first.** $(1-i)\,i+2(1-i)=i+1+2-2i=3-i$.
@@ -154,7 +154,7 @@ Calculate $\langle\vect{u},\vect{v}\rangle$, $\langle\vect{v},\vect{u}\rangle$ a
 **The lengths.** $\sqrt{2+4}=\sqrt6$ and $\sqrt{1+2}=\sqrt3$. Check with Cauchy-Schwarz: $\sqrt{10}\le\sqrt{18}$.
 :::
 
-::: esercizio Unitary or not [base]
+::: esercizio Unitarity check [base]
 Which are unitary: $\tfrac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begin{pmatrix}0&-i\\i&0\end{pmatrix}$?
 >>> soluzione
 **The first.** Columns of length $1$, product $\tfrac12(\bar1\cdot i+\bar i\cdot1)=\tfrac12(i-i)=0$: yes.
@@ -164,7 +164,7 @@ Which are unitary: $\tfrac1{\sqrt2}\begin{pmatrix}1&i\\i&1\end{pmatrix}$; $\begi
 **The third.** Yes, and it is Hermitian too. It is the Pauli matrix $Y$, with eigenvalues $1$ and $-1$.
 :::
 
-::: esercizio A Kronecker product [medio]
+::: esercizio Kronecker product of two matrices [medio]
 Calculate $\begin{pmatrix}1&2\\0&1\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&1\end{pmatrix}$ and verify the rule on $(1,1)\otimes(1,0)$.
 >>> soluzione
 **The blocks.** $\begin{pmatrix}0&1&0&2\\1&1&2&2\\0&0&0&1\\0&0&1&1\end{pmatrix}$.
@@ -174,7 +174,7 @@ Calculate $\begin{pmatrix}1&2\\0&1\end{pmatrix}\otimes\begin{pmatrix}0&1\\1&1\en
 **With the rule.** $A(1,1)=(3,1)$ and $B(1,0)=(0,1)$: $(3,1)\otimes(0,1)=(0,3,0,1)$.
 :::
 
-::: esercizio Eigenvalues of a product [medio]
+::: esercizio Eigenvalues of a Kronecker product [medio]
 $A$ has eigenvalues $1$ and $-1$, $B$ has eigenvalues $2$ and $3$. Find those of $A\otimes B$ and those of $A\otimes I+I\otimes B$.
 >>> soluzione
 **The product.** On $\vect{a}\otimes\vect{b}$, with $\vect{a}$ and $\vect{b}$ eigenvectors, we get $\lambda\mu$: $2,\,3,\,-2,\,-3$.
@@ -184,7 +184,7 @@ $A$ has eigenvalues $1$ and $-1$, $B$ has eigenvalues $2$ and $3$. Find those of
 **The meaning.** The energy of two systems that ignore each other is the sum of the energies, and the matrix that describes it is of the second type.
 :::
 
-::: esercizio Hermitian and unitary [avanzato]
+::: esercizio Eigenvalues of unitary matrices [avanzato]
 Prove that the eigenvalues of a unitary matrix have modulus $1$, and find all the matrices that are both Hermitian and unitary.
 >>> soluzione
 **The modulus.** If $U\vect{v}=\lambda\vect{v}$, then $\lVert\vect{v}\rVert=\lVert U\vect{v}\rVert=|\lambda|\lVert\vect{v}\rVert$, so $|\lambda|=1$.
@@ -198,21 +198,21 @@ Prove that the eigenvalues of a unitary matrix have modulus $1$, and find all th
 
 ## Did you get it? {#domande}
 
-::: domanda Rotating the phase of a vector
+::: domanda Invariance under a global phase
 We replace $\vect{v}$ with $e^{i\theta}\vect{v}$. What happens to $\lVert\vect{v}\rVert$ and to $\langle\vect{u},\vect{v}\rangle$?
 ( ) Both change. | The length uses $|e^{i\theta}|^2=1$, and stays the same.
 (x) The length stays the same, the product rotates by $\theta$. | $\langle\vect{u},e^{i\theta}\vect{v}\rangle=e^{i\theta}\langle\vect{u},\vect{v}\rangle$: the modulus stays the same.
 ( ) Both stay the same. | The product is a complex number, and its phase changes.
 :::
 
-::: domanda Acting on one part
+::: domanda Operation on the second system
 Which matrix applies $B$ to the second of two systems and leaves the first still?
 ( ) $B\otimes I$ | It acts on the first: the left factor belongs to the first system.
 (x) $I\otimes B$ | It has two copies of $B$ on the diagonal, one for each state of the first.
 ( ) $I+B$ | It is a matrix of the space of a single system, of too small a size.
 :::
 
-::: domanda The diagonal of a Hermitian matrix
+::: domanda Diagonal entries of a Hermitian matrix
 On the diagonal of a matrix we find $2+i$. Can it be Hermitian?
 (x) No. | An element on the diagonal stays in its place under transposition, so it must equal its own conjugate.
 ( ) Yes, if $2-i$ appears elsewhere. | Conjugate pairs concern places $(i,j)$ and $(j,i)$; on the diagonal the two places coincide.

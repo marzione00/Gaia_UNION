@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Riflettersi in uno specchio inclinato ¦ Being reflected in a tilted mirror
+::: problema Riflessione in uno specchio inclinato ¦ Reflection in an inclined mirror
 Uno specchio piano è disposto lungo la retta $y=\tfrac12x$. Dove appare l'immagine di un oggetto in $(4,-1)$? Si può calcolare con la trigonometria, con le proiezioni, con le perpendicolari. Esiste un modo che eviti quasi tutti i conti?
 @ A plane mirror lies along the line $y=\tfrac12x$. Where does the image of an object at $(4,-1)$ appear? We can calculate it with trigonometry, with projections, with perpendiculars. Is there a way that avoids almost all of the calculation?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ On a table we work better out of habit. A basis is convenient for precise reasons: its directions must be those that the transformation treats in the simplest way.
 
 # esperimento
-::: previsione La matrice nella base giusta ¦ The matrix in the right basis
+::: previsione Matrice in una base adattata ¦ Matrix in an adapted basis
 Lo specchio segue la direzione $\vect{b}_1=(2,1)$; la perpendicolare è $\vect{b}_2=(-1,2)$. Un punto ha coordinate $(3,5)$ rispetto a questa base. Quali sono le coordinate dell'immagine, nella stessa base?
 @ The mirror follows the direction $\vect{b}_1=(2,1)$; the perpendicular is $\vect{b}_2=(-1,2)$. A point has coordinates $(3,5)$ with respect to this basis. What are the coordinates of the image, in the same basis?
 ( ) $(5,3)$
@@ -108,7 +108,7 @@ $$\parte{A}{A}\vect{x}=\parte{P}{P}\,\parte{M}{M}\,\parte{i}{P^{-1}}\,\vect{x}$$
 @ | single elements | $a_{ij}$ | different in general |
 Le grandezze che restano uguali appartengono alla trasformazione, le altre alla base scelta per descriverla. Quando una formula dà un risultato che cambia con la base, si sta misurando il punto di vista.
 @ The quantities that stay the same belong to the transformation, the others to the basis chosen to describe it. When a formula gives a result that changes with the basis, we are measuring the point of view.
-::: approfondimento Tenere conto delle basi con le etichette ¦ Keeping track of the bases with labels
+::: approfondimento Notazione con le basi di partenza e di arrivo ¦ Notation with source and target bases
 Nei conti lunghi conviene scrivere accanto a ogni matrice da quale base prende le coordinate e in quale le restituisce. Una matrice $M$ che va da $\mathcal B$ a $\mathcal C$ si può moltiplicare a sinistra soltanto per una che parte da $\mathcal C$. Se le etichette combaciano il prodotto ha senso, se una stona c'è una traduzione dimenticata. È lo stesso controllo che in fisica si fa con le unità di misura: non garantisce il risultato e scopre subito gli scambi. In un robot con sette giunti, dove ogni segmento ha il proprio sistema di coordinate, è l'unico modo per non perdersi.
 @ In long calculations it is best to write beside each matrix from which basis it takes the coordinates and in which it returns them. A matrix $M$ that goes from $\mathcal B$ to $\mathcal C$ can be multiplied on the left only by one that starts from $\mathcal C$. If the labels match the product makes sense, if one is out of tune a translation has been forgotten. It is the same check made in physics with units of measurement: it gives no guarantee about the result and reveals mix-ups at once. In a robot with seven joints, where each segment has its own coordinate system, it is the only way to keep one's bearings.
 :::
@@ -122,7 +122,7 @@ Nei conti lunghi conviene scrivere accanto a ogni matrice da quale base prende l
 @ **The trace stays the same.** For any two $n\times n$ matrices $\operatorname{tr}(XY)=\sum_i\sum_k x_{ik}y_{ki}=\sum_k\sum_i y_{ki}x_{ik}=\operatorname{tr}(YX)$. With $X=P^{-1}$ and $Y=AP$ we get $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$. $\square$
 
 # esempi
-::: esempio La matrice dello specchio ¦ The matrix of the mirror
+::: esempio Matrice di una riflessione ¦ Matrix of a reflection
 Scrivere nelle coordinate consuete la riflessione rispetto a $y=\tfrac12x$.
 @ Write the reflection across $y=\tfrac12x$ in the usual coordinates.
 **Gli ingredienti.** $P=\begin{pmatrix}2&-1\\1&2\end{pmatrix}$, $P^{-1}=\tfrac15\begin{pmatrix}2&1\\-1&2\end{pmatrix}$, $M=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
@@ -132,7 +132,7 @@ Scrivere nelle coordinate consuete la riflessione rispetto a $y=\tfrac12x$.
 **I controlli.** $A(2,1)=(2,1)$: lo specchio resta fermo. $A(4,-1)=\tfrac15(8,19)=(1{,}6,\;3{,}8)$, come nel laboratorio. Traccia $0$ e determinante $-1$, gli stessi di $M$.
 @ **The checks.** $A(2,1)=(2,1)$: the mirror stays still. $A(4,-1)=\tfrac15(8,19)=(1.6,\;3.8)$, as in the laboratory. Trace $0$ and determinant $-1$, the same as those of $M$.
 :::
-::: esempio La derivata come matrice ¦ The derivative as a matrix
+::: esempio Matrice della derivata fra polinomi ¦ Matrix of the derivative between polynomials
 Scrivere la matrice di $D:\mathcal P_3\to\mathcal P_2$ rispetto alle basi $1,x,x^2,x^3$ e $1,x,x^2$.
 @ Write the matrix of $D:\mathcal P_3\to\mathcal P_2$ with respect to the bases $1,x,x^2,x^3$ and $1,x,x^2$.
 **Le immagini.** $D(1)=0$, $D(x)=1$, $D(x^2)=2x$, $D(x^3)=3x^2$.
@@ -142,7 +142,7 @@ Scrivere la matrice di $D:\mathcal P_3\to\mathcal P_2$ rispetto alle basi $1,x,x
 **Una prova.** Per $5-x+4x^3$ le coordinate sono $(5,-1,0,4)$, e il prodotto dà $(-1,0,12)$, cioè $-1+12x^2$: la derivata giusta.
 @ **A test.** For $5-x+4x^3$ the coordinates are $(5,-1,0,4)$, and the product gives $(-1,0,12)$, that is $-1+12x^2$: the right derivative.
 :::
-::: esempio Una proiezione nello spazio ¦ A projection in space
+::: esempio Proiezione ortogonale su un piano ¦ Orthogonal projection onto a plane
 Trovare la matrice della proiezione perpendicolare sul piano $x+y+z=0$.
 @ Find the matrix of the perpendicular projection onto the plane $x+y+z=0$.
 **L'idea.** La direzione $\vect{n}=(1,1,1)$ è perpendicolare al piano. Da ogni vettore si toglie la sua parte lungo $\vect{n}$, che è $\tfrac{x+y+z}{3}\,\vect{n}$.
@@ -153,7 +153,7 @@ Trovare la matrice della proiezione perpendicolare sul piano $x+y+z=0$.
 @ **The matrix.** $\tfrac13\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}$. Trace $2$, as much as the dimension of the plane: in a suitable basis the projection has $1,1,0$ on the diagonal.
 :::
 
-::: esempio Una proiezione con i raggi inclinati ¦ A projection with slanted rays
+::: esempio Proiezione parallela a una direzione obliqua ¦ Projection along an oblique direction
 La luce arriva nella direzione $(1,-2)$ e proietta i punti del piano sulla retta $y=0$. Scrivere la matrice.
 @ The light arrives in the direction $(1,-2)$ and projects the points of the plane onto the line $y=0$. Write the matrix.
 **Le direzioni comode.** I punti della retta restano fermi: $\vect{b}_1=(1,0)$. I vettori paralleli ai raggi si riducono a zero: $\vect{b}_2=(1,-2)$. Nella base scelta $M=\begin{pmatrix}1&0\\0&0\end{pmatrix}$.
@@ -165,21 +165,21 @@ La luce arriva nella direzione $(1,-2)$ e proietta i punti del piano sulla retta
 :::
 
 # errori
-::: errore Invertire $P$ e $P^{-1}$ ¦ Swapping $P$ and $P^{-1}$
+::: errore Scambio fra $P$ e $P^{-1}$ ¦ Swap of $P$ and $P^{-1}$
 Il fattore più a destra agisce per primo, e il primo compito è leggere le coordinate comode: accanto a $\vect{x}$ va $P^{-1}$. Un controllo rapido: $A\vect{b}_1$ deve dare ciò che $T$ fa davvero a $\vect{b}_1$.
 @ The rightmost factor acts first, and the first task is to read the convenient coordinates: next to $\vect{x}$ goes $P^{-1}$. A quick check: $A\vect{b}_1$ must give what $T$ really does to $\vect{b}_1$.
 :::
-::: errore Scrivere le immagini nella base sbagliata ¦ Writing the images in the wrong basis
+::: errore Immagini espresse nella base sbagliata ¦ Images expressed in the wrong basis
 Se la base di arrivo è $\mathcal C$, nelle colonne vanno le coordinate rispetto a $\mathcal C$. Copiare le componenti consuete è corretto soltanto se $\mathcal C$ è la base $\vect{e}_1,\dots,\vect{e}_m$.
 @ If the arrival basis is $\mathcal C$, the columns must contain the coordinates with respect to $\mathcal C$. Copying the usual components is correct only if $\mathcal C$ is the basis $\vect{e}_1,\dots,\vect{e}_m$.
 :::
-::: errore Dedurre la somiglianza da determinante e traccia ¦ Deducing similarity from determinant and trace
+::: errore Somiglianza dedotta da determinante e traccia ¦ Similarity inferred from determinant and trace
 Matrici simili hanno stesso determinante e stessa traccia. Il viceversa è falso: $I$ e $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ li hanno uguali, e l'unica matrice simile a $I$ è $I$, perché $P^{-1}IP=I$.
 @ Similar matrices have the same determinant and the same trace. The converse is false: $I$ and $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ have them equal, and the only matrix similar to $I$ is $I$, because $P^{-1}IP=I$.
 :::
 
 # esercizi
-::: esercizio Una matrice da costruire ¦ A matrix to build [base]
+::: esercizio Matrice nelle basi canoniche ¦ Matrix in the standard bases [base]
 Scrivi la matrice di $T(x,y,z)=(2x-z,\;x+3y)$ nelle basi consuete.
 @ Write the matrix of $T(x,y,z)=(2x-z,\;x+3y)$ in the usual bases.
 >>> soluzione
@@ -189,7 +189,7 @@ Scrivi la matrice di $T(x,y,z)=(2x-z,\;x+3y)$ nelle basi consuete.
 **La matrice.** $\begin{pmatrix}2&0&-1\\1&3&0\end{pmatrix}$. Sulle righe si ritrovano i coefficienti delle due formule.
 @ **The matrix.** $\begin{pmatrix}2&0&-1\\1&3&0\end{pmatrix}$. The rows contain the coefficients of the two formulas.
 :::
-::: esercizio Derivare in un'altra base ¦ Differentiating in another basis [base]
+::: esercizio Derivata in una base diversa ¦ Derivative in a different basis [base]
 Scrivi la matrice della derivata $D:\mathcal P_2\to\mathcal P_2$ nella base $1,\,x-1,\,(x-1)^2$ in partenza e in arrivo.
 @ Write the matrix of the derivative $D:\mathcal P_2\to\mathcal P_2$ in the basis $1,\,x-1,\,(x-1)^2$ at the start and at the arrival.
 >>> soluzione
@@ -199,7 +199,7 @@ Scrivi la matrice della derivata $D:\mathcal P_2\to\mathcal P_2$ nella base $1,\
 **La matrice.** $\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$, la stessa che si ha con $1,x,x^2$: la derivata ignora gli spostamenti.
 @ **The matrix.** $\begin{pmatrix}0&1&0\\0&0&2\\0&0&0\end{pmatrix}$, the same we get with $1,x,x^2$: the derivative ignores shifts.
 :::
-::: esercizio Nella base suggerita ¦ In the suggested basis [medio]
+::: esercizio Diagonalizzazione in una base assegnata ¦ Diagonalisation in a given basis [medio]
 Trova la matrice di $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ nella base $(1,1)$, $(2,1)$.
 @ Find the matrix of $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ in the basis $(1,1)$, $(2,1)$.
 >>> soluzione
@@ -212,7 +212,7 @@ Trova la matrice di $A=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ nella base $(1,1)$
 **La matrice.** $M=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Controllo: traccia $5$ e determinante $6$ per entrambe.
 @ **The matrix.** $M=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Check: trace $5$ and determinant $6$ for both.
 :::
-::: esercizio Allungare in diagonale ¦ Stretching diagonally [medio]
+::: esercizio Dilatazione lungo una direzione obliqua ¦ Stretching along an oblique direction [medio]
 Una lastra di gomma viene allungata del triplo lungo la direzione $(1,1)$ e resta uguale lungo $(1,-1)$. Scrivi la matrice consueta e trova dove va $(1,0)$.
 @ A rubber sheet is stretched to three times its length along the direction $(1,1)$ and stays the same along $(1,-1)$. Write the usual matrix and find where $(1,0)$ goes.
 >>> soluzione
@@ -225,7 +225,7 @@ Una lastra di gomma viene allungata del triplo lungo la direzione $(1,1)$ e rest
 **L'immagine.** $(1,0)$ va in $(2,1)$. La lastra si allunga in diagonale, e la freccia orizzontale viene trascinata verso l'alto.
 @ **The image.** $(1,0)$ goes to $(2,1)$. The sheet stretches diagonally, and the horizontal arrow is dragged upwards.
 :::
-::: esercizio Ruotare attorno a un asse inclinato ¦ Rotating about a tilted axis [avanzato]
+::: esercizio Rotazione attorno a un asse inclinato ¦ Rotation about an inclined axis [avanzato]
 Trova la matrice della rotazione di $120°$ attorno alla retta di $(1,1,1)$ che porta $\vect{e}_1$ in $\vect{e}_2$. Quanto vale il suo cubo?
 @ Find the matrix of the rotation by $120°$ about the line of $(1,1,1)$ that takes $\vect{e}_1$ to $\vect{e}_2$. What is its cube?
 >>> soluzione
@@ -243,7 +243,7 @@ Trova la matrice della rotazione di $120°$ attorno alla retta di $(1,1,1)$ che 
 :::
 
 # domande
-::: domanda Una base di autovettori ¦ A basis of eigenvectors
+::: domanda Significato di una matrice diagonale ¦ Meaning of a diagonal matrix
 Nella base $\mathcal B$ la matrice di $T$ è diagonale. Che cosa dicono i vettori di $\mathcal B$?
 @ In the basis $\mathcal B$ the matrix of $T$ is diagonal. What do the vectors of $\mathcal B$ tell us?
 ( ) Che $T$ li lascia tutti fermi. | Succede soltanto se tutti gli elementi della diagonale valgono $1$.
@@ -253,7 +253,7 @@ Nella base $\mathcal B$ la matrice di $T$ è diagonale. Che cosa dicono i vettor
 ( ) Che sono perpendicolari fra loro. | Una matrice diagonale non impone alcun angolo ai vettori della base.
 @ That they are perpendicular to one another. | A diagonal matrix imposes no angle on the vectors of the basis.
 :::
-::: domanda Che cosa si conserva ¦ What is preserved
+::: domanda Invarianti per somiglianza ¦ Similarity invariants
 Due matrici simili hanno sempre uguale:
 @ Two similar matrices always have the same:
 ( ) La prima colonna. | La prima colonna dipende dalla base.
@@ -263,7 +263,7 @@ Due matrici simili hanno sempre uguale:
 ( ) La somma di tutti gli elementi. | Si conserva la somma della diagonale; con $\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ e $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ le somme totali sono $4$ e $5$.
 @ Sum of all the elements. | The sum of the diagonal is preserved; with $\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ and $\begin{pmatrix}2&0\\0&3\end{pmatrix}$ the total sums are $4$ and $5$.
 :::
-::: domanda L'ordine dei fattori ¦ The order of the factors
+::: domanda Ordine dei fattori nel cambiamento di base ¦ Order of the factors in a change of basis
 Conosci $M$, la matrice semplice nella base delle colonne di $P$. Come ottieni la matrice consueta?
 @ You know $M$, the simple matrix in the basis of the columns of $P$. How do you obtain the usual matrix?
 (x) $PMP^{-1}$ | Prima $P^{-1}$ traduce, poi $M$ agisce, infine $P$ ritraduce.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A million knobs
+::: problema Gradient of a neural network
 A neural network that recognises images has millions of adjustable numbers, the weights. It shows an error, and we need to know in which direction to turn each knob to reduce it. Trying them one at a time would require a million complete calculations for a single adjustment. Networks can be trained because there is a way of knowing all the partial derivatives for the price of two calculations. What is it?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which way the heat goes
+::: previsione Fourier's law of heat
 A plate is hot at the centre and cold at the edges. At a point the gradient of the temperature is $\nabla T$. The heat flows:
 ( ) in the direction of $\nabla T$
 (x) in the opposite direction
@@ -81,7 +81,7 @@ Every operation knows only its own derivative: a sum passes the value equally to
 
 The Laplacian measures how much a point differs from the mean of those around it. If it is colder than its neighbours, $\Delta u>0$ and it warms up. At equilibrium the difference is zero everywhere, and this is why the steady plate has no internal maxima: a maximum would exceed the mean of its neighbours.
 
-::: approfondimento A rule rediscovered many times
+::: approfondimento History of backpropagation
 Travelling the chain backwards is an idea many have had. Seppo Linnainmaa described it in 1970 in his thesis in Helsinki, to estimate how rounding errors accumulate. Paul Werbos proposed in 1974 to use it to train models. In 1986 David Rumelhart, Geoffrey Hinton and Ronald Williams showed in a short article that with it a network with several layers learns useful representations, and the method became popular under the name of backpropagation. It remained slow for the computers of the time. Twenty-five years later graphics cards, born for video games, did the rest. Today every machine learning library contains a differentiator that builds the return path by itself, whatever program it is given.
 :::
 
@@ -95,7 +95,7 @@ $$\frac{u(x+h,y)+u(x-h,y)+u(x,y+h)+u(x,y-h)}4-u(x,y)=\frac{h^2}4\,\Delta u+o(h^2
 
 ## Worked examples {#esempi}
 
-::: esempio Which instrument to buy
+::: esempio Contributions to the uncertainty of a measurement
 We measure $g$ with a pendulum: $\ell=1.000\pm0.002$ m, $T=2.007\pm0.005$ s, $g=\tfrac{4\pi^2\ell}{T^2}$.
 
 **The value.** $g=9.80$ m/s².
@@ -105,7 +105,7 @@ We measure $g$ with a pendulum: $\ell=1.000\pm0.002$ m, $T=2.007\pm0.005$ s, $g=
 **The total.** $\sqrt{0.20^2+0.50^2}=0.54\%$, hence $\pm0.05$. A perfect ruler would lead to $0.50\%$, a minimal gain. It pays to time ten oscillations: the error on $T$ is divided by ten.
 :::
 
-::: esempio Two neurons, by hand
+::: esempio Backpropagation on two neurons
 $a=\sigma(w_1x+b_1)$, $y=\sigma(w_2a+b_2)$, $E=(y-t)^2$, with $\sigma(z)=\tfrac1{1+e^{-z}}$ and $\sigma'=\sigma(1-\sigma)$. Values: $x=2$, $t=1$, $w_1=0.5$, $b_1=0.1$, $w_2=-1.2$, $b_2=0.3$.
 
 **Forwards.** $z_1=1.1$, $a=0.750$; $z_2=-0.600$, $y=0.354$; $E=0.417$.
@@ -158,21 +158,21 @@ The two columns coincide: the first cost one trip there and back, the second eig
 
 ## Common mistakes {#errori}
 
-::: errore Adding random errors as if they joined forces
+::: errore Direct sum of independent errors
 For independent errors $\sigma_z=\sqrt{(f_x\sigma_x)^2+(f_y\sigma_y)^2}$. The simple sum is the worst case, and is used when a guarantee is wanted.
 :::
 
-::: errore Forgetting that a quantity is used twice
+::: errore Contributions of a quantity used twice
 If a weight enters at two points of the network, its derivative is the **sum** of the contributions of the two paths. Overwriting the first with the second is the most frequent mistake in programs written by hand.
 :::
 
-::: errore Believing that a small gradient means a good result
+::: errore Small gradient and quality of the result
 With $\sigma$ very close to $0$ or to $1$ its derivative is almost zero, and the signal dies out going back through the layers. The network stops learning even if it is very wrong.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The density of a cube [base]
+::: esercizio Uncertainty on the density of a cube [base]
 A cube has mass $m=540\pm2$ g and side $\ell=5.00\pm0.05$ cm. Find the density and its uncertainty. Which measurement is it better to improve?
 >>> soluzione
 **The value.** $\rho=\tfrac{540}{125}=4.32$ g/cm³.
@@ -182,7 +182,7 @@ A cube has mass $m=540\pm2$ g and side $\ell=5.00\pm0.05$ cm. Find the density a
 **The total.** $3.0\%$, that is $\pm0.13$ g/cm³. The scale is already excellent: a better calliper is needed.
 :::
 
-::: esercizio The heat flow [base]
+::: esercizio Direction of the heat flow [base]
 $T=100-x^2-4y^2$ in degrees, with $x,y$ in centimetres. In which direction does heat flow at $(3,1)$, and where is the flow more intense between $(3,1)$ and $(1,2)$?
 >>> soluzione
 **The gradient.** $(-2x,-8y)$: at $(3,1)$ it is $(-6,-8)$. Heat goes towards $(6,8)$, that is $(0.6;\,0.8)$.
@@ -190,7 +190,7 @@ $T=100-x^2-4y^2$ in degrees, with $x,y$ in centimetres. In which direction does 
 **The comparison.** At $(3,1)$ the length is $10$ degrees per centimetre, at $(1,2)$ it is $\sqrt{4+256}=16.1$: there the flow is more intense, although the point is closer to the centre.
 :::
 
-::: esercizio A grid of temperatures [medio]
+::: esercizio Laplace equation on a grid [medio]
 Four internal points of a square plate, arranged in a square, each have two internal neighbours and two on the border. The upper border is at $100$ degrees, the others at $0$. Find the temperatures at equilibrium.
 >>> soluzione
 **The symmetry.** The two upper points have the same temperature $a$, the two lower ones $b$.
@@ -200,7 +200,7 @@ Four internal points of a square plate, arranged in a square, each have two inte
 **The solution.** From the second $a=3b$; in the first $9b=100+b$, hence $b=12.5$ and $a=37.5$. With many points we get a large linear system: this is how heat in an engine part is calculated.
 :::
 
-::: esercizio Heat that spreads [medio]
+::: esercizio Solution of the heat equation [medio]
 Check that $u(x,t)=\tfrac1{\sqrt t}\,e^{-x^2/4t}$ solves $u_t=u_{xx}$ for $t>0$.
 >>> soluzione
 **In t.** $u_t=u\left(-\tfrac1{2t}+\tfrac{x^2}{4t^2}\right)$.
@@ -210,7 +210,7 @@ Check that $u(x,t)=\tfrac1{\sqrt t}\,e^{-x^2/4t}$ solves $u_t=u_{xx}$ for $t>0$.
 **The reading.** It is a bell curve whose width grows like $\sqrt t$: to spread twice as far heat takes four times as long.
 :::
 
-::: esercizio The cost of a gradient [avanzato]
+::: esercizio Cost of computing a gradient [avanzato]
 A calculation has $n$ inputs, one output and $m$ operations, each with at most two operands. Estimate the cost of the gradient with finite differences, with the chain travelled forwards and backwards.
 >>> soluzione
 **Finite differences.** One calculation per input, plus the starting one: about $(n+1)m$, with a truncation error.
@@ -222,21 +222,21 @@ A calculation has $n$ inputs, one output and $m$ operations, each with at most t
 
 ## Did you get it? {#domande}
 
-::: domanda Two uncertainties
+::: domanda Combination of uncertainties in quadrature
 In a measurement the two contributions to the uncertainty are $3\%$ and $4\%$, independent. The total is:
 ( ) $7\%$ | That is the worst case, which independent errors rarely reach.
 (x) $5\%$ | $\sqrt{3^2+4^2}$.
 ( ) $4\%$ | The larger dominates, and the other still weighs.
 :::
 
-::: domanda The hottest point
+::: domanda Maximum principle
 A plate without internal sources is in thermal equilibrium. The hottest point:
 ( ) Is at the centre, far from the cold borders. | At the centre the temperature is the mean of the neighbours: exceeding them all is impossible.
 (x) Is on the border. | Every internal point is the mean of those around it.
 ( ) Can be anywhere. | It would be so with an internal source.
 :::
 
-::: domanda Why backwards
+::: domanda Advantage of the reverse mode
 Backpropagation is better than the forward chain when:
 (x) The inputs are many and the results few. | A single journey back serves all the inputs.
 ( ) The inputs are few and the results many. | In that case it is better to start from the inputs.

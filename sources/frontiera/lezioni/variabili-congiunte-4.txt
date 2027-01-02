@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La cura che perde vincendo ¦ The treatment that loses while winning
+::: problema Confronto fra due cure per i calcoli renali ¦ Comparison of two treatments for kidney stones
 Due cure per i calcoli renali furono confrontate su settecento pazienti. La cura A riusciva di più nei calcoli piccoli, e anche in quelli grandi. Nel totale riusciva di più la cura B. Le cifre erano corrette. Quale cura scegliere?
 @ Two treatments for kidney stones were compared on seven hundred patients. Treatment A was more successful for small stones, and also for large ones. In the total treatment B was more successful. The figures were correct. Which treatment should be chosen?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ Holding a puppet still is easy, assigning an illness or an income at random is impossible or unjust. In those cases we look for comparisons between similar groups, with caution.
 
 # esperimento
-::: previsione Vincere due volte e perdere ¦ Winning twice and losing
+::: previsione Paradosso di Simpson ¦ Simpson's paradox
 La cura A riesce nel $93\%$ dei calcoli piccoli e nel $73\%$ dei grandi; la cura B nell'$87\%$ e nel $69\%$. Può B avere un totale migliore?
 @ Treatment A succeeds in $93\%$ of small stones and $73\%$ of large ones; treatment B in $87\%$ and $69\%$. Can B have a better total?
 ( ) No, è aritmeticamente impossibile.
@@ -90,7 +90,7 @@ Il modo migliore di eliminare i confondenti, noti e ignoti, è l'assegnazione a 
 Se si osserva $X'=X+\varepsilon$, con rumore indipendente di varianza $\sigma_\varepsilon^2$, allora $\rho(X',Y)=\rho(X,Y)\,\sqrt{\dfrac{\sigma_X^2}{\sigma_X^2+\sigma_\varepsilon^2}}$.
 @ If we observe $X'=X+\varepsilon$, with independent noise of variance $\sigma_\varepsilon^2$, then $\rho(X',Y)=\rho(X,Y)\,\sqrt{\dfrac{\sigma_X^2}{\sigma_X^2+\sigma_\varepsilon^2}}$.
 :::
-::: approfondimento Legami creati dalla porta d'ingresso ¦ Links created by the entrance door
+::: approfondimento Paradosso di Berkson ¦ Berkson's paradox
 Nel 1946 Joseph Berkson notò che fra i ricoverati di un ospedale due malattie indipendenti possono apparire legate. Per essere ricoverati basta averne una: chi è in ospedale senza la prima ha quasi certamente la seconda, e ne nasce una correlazione negativa. La porta d'ingresso seleziona, e la selezione produce il legame. Lo stesso accade fra talento e fortuna in chi ha avuto successo, fra bellezza e bravura degli attori famosi, fra velocità e precisione dei programmi che si continuano a usare. Fuori dalla porta il legame svanisce. Prima di interpretare una correlazione conviene chiedersi come quei dati sono arrivati sul tavolo.
 @ In 1946 Joseph Berkson noticed that among the patients of a hospital two independent diseases can look linked. To be admitted one is enough: whoever is in hospital without the first almost certainly has the second, and a negative correlation arises. The entrance door selects, and the selection produces the link. The same happens between talent and luck in those who have been successful, between beauty and skill in famous actors, between speed and accuracy in the programs that people go on using. Outside the door the link vanishes. Before interpreting a correlation it is best to ask how those data arrived on the table.
 :::
@@ -104,7 +104,7 @@ Nel 1946 Joseph Berkson notò che fra i ricoverati di un ospedale due malattie i
 @ **A single confounder.** If $X=aZ+\varepsilon_1$ and $Y=bZ+\varepsilon_2$, with independent noises, then $\operatorname{Cov}(X,Y)=ab\operatorname{Var}(Z)$, different from zero although neither of the two acts on the other. With $Z$ fixed, only the noises remain and the covariance disappears. $\square$
 
 # esempi
-::: esempio I due ospedali ¦ The two hospitals
+::: esempio Mortalità e gravità dei pazienti ¦ Mortality and severity of the patients
 Un ospedale grande ha una mortalità del $3\%$, uno piccolo del $2\%$. Nel grande $600$ pazienti su mille sono gravi, con mortalità $4{,}5\%$, e gli altri hanno mortalità $0{,}75\%$; nel piccolo i gravi sono $100$ su mille, con mortalità $6{,}5\%$, e gli altri hanno mortalità $1{,}5\%$. Quale è più sicuro?
 @ A large hospital has a mortality of $3\%$, a small one of $2\%$. In the large one $600$ patients in a thousand are serious, with mortality $4.5\%$, and the others have mortality $0.75\%$; in the small one the serious are $100$ in a thousand, with mortality $6.5\%$, and the others have mortality $1.5\%$. Which is safer?
 **I totali.** Grande: $27+3=30$ su mille. Piccolo: $6{,}5+13{,}5=20$ su mille.
@@ -114,7 +114,7 @@ Un ospedale grande ha una mortalità del $3\%$, uno piccolo del $2\%$. Nel grand
 **La lettura.** Una classifica fatta sui totali premierebbe chi cura casi facili, e spingerebbe gli ospedali a evitare quelli gravi.
 @ **The reading.** A ranking based on the totals would reward whoever treats easy cases, and would push hospitals to avoid serious ones.
 :::
-::: esempio Quanto nasconde il rumore ¦ How much noise hides
+::: esempio Attenuazione dovuta al rumore di misura ¦ Attenuation due to measurement noise
 Le ore di sonno e la prontezza dei riflessi hanno correlazione $0{,}6$. Il sonno viene misurato con un questionario impreciso: l'errore ha la stessa varianza della grandezza. Quale correlazione si osserva?
 @ Hours of sleep and quickness of reflexes have correlation $0.6$. Sleep is measured with an imprecise questionnaire: the error has the same variance as the quantity. What correlation is observed?
 **Il fattore.** $\sqrt{\tfrac{1}{1+1}}\approx 0{,}707$.
@@ -124,7 +124,7 @@ Le ore di sonno e la prontezza dei riflessi hanno correlazione $0{,}6$. Il sonno
 **Il rimedio.** Con la media di quattro misure indipendenti la varianza dell'errore scende a un quarto, e la correlazione osservata risale a $0{,}6\sqrt{0{,}8}\approx 0{,}54$.
 @ **The remedy.** With the mean of four independent measurements the variance of the error drops to a quarter, and the observed correlation climbs back to $0.6\sqrt{0.8}\approx 0.54$.
 :::
-::: esempio Cercare in mille coppie ¦ Searching in a thousand pairs
+::: esempio Correlazioni spurie in confronti multipli ¦ Spurious correlations in multiple comparisons
 Si confrontano mille coppie di grandezze che nella realtà si ignorano, e si chiama «interessante» ogni coppia con un legame così forte che per caso capiterebbe una volta su cento. Quante ne risultano?
 @ A thousand pairs of quantities that in reality ignore each other are compared, and every pair with a link so strong that it would occur by chance one time in a hundred is called “interesting”. How many turn up?
 **La media.** $1000\cdot 0{,}01=10$ scoperte, tutte false.
@@ -161,21 +161,21 @@ Nella popolazione il legame è nullo. Fra i famosi chi ha poco talento ha avuto 
 @ In the population there is no link. Among the famous those with little talent have had a lot of luck, and the correlation is strongly negative.
 
 # errori
-::: errore Dividere sempre in gruppi ¦ Always splitting into groups
+::: errore Stratificazione per una conseguenza ¦ Stratification by a consequence
 Separare per $Z$ aiuta se $Z$ è una causa comune. Se $Z$ è una conseguenza di $X$ e di $Y$, come il ricovero, separare crea il legame che si voleva evitare. La scelta dipende da come funziona il fenomeno, e i soli numeri la lasciano aperta.
 @ Separating by $Z$ helps if $Z$ is a common cause. If $Z$ is a consequence of $X$ and $Y$, like admission to hospital, separating creates the link we wanted to avoid. The choice depends on how the phenomenon works, and the numbers alone leave it open.
 :::
-::: errore Prendere $\rho$ per la grandezza di un effetto ¦ Taking $\rho$ for the size of an effect
+::: errore Correlazione confusa con grandezza dell'effetto ¦ Correlation confused with effect size
 Una correlazione di $0{,}95$ può accompagnare un effetto minuscolo, misurato con grande precisione. La grandezza sta nella pendenza della retta.
 @ A correlation of $0.95$ can accompany a tiny effect, measured with great precision. The size is in the slope of the line.
 :::
-::: errore Concludere che una correlazione debole escluda una causa ¦ Concluding that a weak correlation rules out a cause
+::: errore Assenza di causa dedotta da una correlazione debole ¦ Absence of cause inferred from a weak correlation
 Il rumore di misura la abbassa, e un effetto forte in pochi casi si diluisce nella media.
 @ Measurement noise lowers it, and an effect that is strong in a few cases is diluted in the mean.
 :::
 
 # esercizi
-::: esercizio Trovare il burattinaio ¦ Finding the puppeteer [base]
+::: esercizio Individuazione di una causa comune ¦ Identification of a common cause [base]
 Proponi una causa comune plausibile per ciascuna coppia. (a) Numero di pompieri accorsi e danni dell'incendio. (b) Misura delle scarpe dei bambini e bravura nella lettura. (c) Numero di cicogne e di nascite nelle regioni d'Europa.
 @ Propose a plausible common cause for each pair. (a) Number of firefighters called and damage from the fire. (b) Children's shoe size and reading ability. (c) Number of storks and of births in the regions of Europe.
 >>> soluzione
@@ -188,7 +188,7 @@ Proponi una causa comune plausibile per ciascuna coppia. (a) Numero di pompieri 
 **(c)** L'estensione della regione, e la vita in campagna: territori grandi hanno più di tutto.
 @ **(c)** The area of the region, and life in the countryside: large territories have more of everything.
 :::
-::: esercizio Rifare la media ¦ Redoing the mean [base]
+::: esercizio Standardizzazione di un confronto ¦ Standardisation of a comparison [base]
 Il metodo A riesce in $18$ casi facili su $20$ e in $40$ difficili su $80$; B in $64$ facili su $80$ e in $8$ difficili su $20$. Confronta i totali e i singoli gruppi, poi ricalcola con pesi uguali per facili e difficili.
 @ Method A succeeds in $18$ easy cases out of $20$ and in $40$ hard ones out of $80$; B in $64$ easy out of $80$ and in $8$ hard out of $20$. Compare the totals and the single groups, then recalculate with equal weights for easy and hard.
 >>> soluzione
@@ -201,7 +201,7 @@ Il metodo A riesce in $18$ casi facili su $20$ e in $40$ difficili su $80$; B in
 **Con pesi uguali.** A $70\%$, B $60\%$.
 @ **With equal weights.** A $70\%$, B $60\%$.
 :::
-::: esercizio Correlazione da un confondente ¦ Correlation from a confounder [medio]
+::: esercizio Correlazione prodotta da un confondente ¦ Correlation produced by a confounder [medio]
 $Z$, $\varepsilon_1$, $\varepsilon_2$ sono indipendenti con varianza $1$; $X=Z+\varepsilon_1$ e $Y=Z+\varepsilon_2$. Quanto vale la correlazione fra $X$ e $Y$? E con $X=2Z+\varepsilon_1$?
 @ $Z$, $\varepsilon_1$, $\varepsilon_2$ are independent with variance $1$; $X=Z+\varepsilon_1$ and $Y=Z+\varepsilon_2$. What is the correlation between $X$ and $Y$? And with $X=2Z+\varepsilon_1$?
 >>> soluzione
@@ -214,7 +214,7 @@ $Z$, $\varepsilon_1$, $\varepsilon_2$ sono indipendenti con varianza $1$; $X=Z+\
 **La lettura.** Una correlazione notevole, e nessuna delle due agisce sull'altra.
 @ **The reading.** A considerable correlation, and neither of the two acts on the other.
 :::
-::: esercizio Due malattie in corsia ¦ Two diseases in the ward [medio]
+::: esercizio Correlazione indotta dalla selezione ¦ Correlation induced by selection [medio]
 Due malattie indipendenti colpiscono ciascuna il $10\%$ delle persone. È ricoverato chi ne ha almeno una. Fra i ricoverati, quanto è probabile avere la seconda per chi ha la prima? E per chi è senza la prima?
 @ Two independent diseases each affect $10\%$ of people. Whoever has at least one is admitted to hospital. Among the patients, how likely is it to have the second for those who have the first? And for those without the first?
 >>> soluzione
@@ -227,7 +227,7 @@ Due malattie indipendenti colpiscono ciascuna il $10\%$ delle persone. È ricove
 **La conclusione.** Dentro l'ospedale la prima malattia sembra proteggere dalla seconda. Fuori sono indipendenti.
 @ **The conclusion.** Inside the hospital the first disease seems to protect from the second. Outside they are independent.
 :::
-::: esercizio Rovesciare un totale ¦ Reversing a total [avanzato]
+::: esercizio Costruzione di un'inversione di Simpson ¦ Construction of a Simpson reversal [avanzato]
 Nei casi facili A riesce con probabilità $0{,}9$ e B con $0{,}8$; nei difficili $0{,}5$ e $0{,}4$. Sia $f$ la quota di casi facili trattati con A e $g$ quella con B. Per quali $f$ e $g$ il totale di B supera quello di A?
 @ In easy cases A succeeds with probability $0.9$ and B with $0.8$; in hard ones $0.5$ and $0.4$. Let $f$ be the share of easy cases treated with A and $g$ that with B. For which $f$ and $g$ does the total of B exceed that of A?
 >>> soluzione
@@ -245,7 +245,7 @@ Nei casi facili A riesce con probabilità $0{,}9$ e B con $0{,}8$; nei difficili
 :::
 
 # domande
-::: domanda A che serve la moneta ¦ What the coin is for
+::: domanda Funzione dell'assegnazione casuale ¦ Function of random assignment
 In uno studio la cura viene assegnata lanciando una moneta. Perché?
 @ In a study the treatment is assigned by tossing a coin. Why?
 ( ) Per avere due gruppi della stessa grandezza. | La grandezza uguale si può ottenere anche scegliendo; il caso serve a qualcos'altro.
@@ -255,7 +255,7 @@ In uno studio la cura viene assegnata lanciando una moneta. Perché?
 ( ) Per escludere che il risultato sia dovuto al caso. | Le oscillazioni casuali restano, e si valutano con la statistica.
 @ To rule out that the result is due to chance. | Random fluctuations remain, and are assessed with statistics.
 :::
-::: domanda Fra i laureati di un corso difficile ¦ Among the graduates of a hard course
+::: domanda Condizionamento su un effetto comune ¦ Conditioning on a common effect
 Fra i laureati di un corso molto selettivo chi ha studiato meno risulta più dotato. Nella popolazione i due tratti sono indipendenti. La spiegazione?
 @ Among the graduates of a very selective course those who studied less turn out to be more gifted. In the population the two traits are independent. The explanation?
 ( ) Studiare riduce il talento. | Il legame nasce dalla selezione, e fuori dal corso manca.
@@ -265,7 +265,7 @@ Fra i laureati di un corso molto selettivo chi ha studiato meno risulta più dot
 (x) Si laurea chi ha abbastanza dell'uno o dell'altro. | Fra i selezionati, poco studio rivela molto talento.
 @ Those who graduate have enough of one or the other. | Among those selected, little study reveals a lot of talent.
 :::
-::: domanda Misure imprecise ¦ Imprecise measurements
+::: domanda Effetto del rumore sulla correlazione ¦ Effect of noise on the correlation
 Uno strumento rumoroso misura $X$. Rispetto alla correlazione vera, in media quella osservata è:
 @ A noisy instrument measures $X$. Compared with the true correlation, on average the observed one is:
 (x) Più vicina a zero. | Il rumore aumenta la varianza di $X$ e lascia uguale la covarianza.

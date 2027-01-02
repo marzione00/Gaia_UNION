@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Convincere chi non si fida
+::: problema Certificazione di una coppia intrecciata
 Un'azienda ti offre l'uso di una macchina e assicura che i suoi qubit si intrecciano davvero. Tu puoi soltanto spedirle circuiti e ricevere conteggi. Quali circuiti mandi, quante volte li fai eseguire, e quale risultato ti convincerebbe?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la macchina ha due difetti: alcune coppie si guastano e rispondono a caso, e ogni lettura sbaglia con una certa probabilità. In basso la somma misurata, con la sua barra d'errore.
 
-::: previsione Prima la qualità o la quantità?
+::: previsione Qualità delle coppie e numero di esecuzioni
 Con metà delle coppie guaste e diecimila esecuzioni per circuito, la somma supererà $2$?
 ( ) Sì, perché le esecuzioni sono tantissime.
 ( ) Sì, ma la barra d'errore sarà larga.
@@ -87,7 +87,7 @@ $$\sigma_S=\sqrt{\textstyle\sum_k\frac{1-E_k^2}N}\ \approx\ \frac{1{,}57}{\sqrt 
 
 **Correggere le letture.** Preparando $00$ e contando quante volte si legge altro si trova $r$. Dividere ogni media per $(1-2r)^2$ dà il valore che si leggerebbe con strumenti perfetti, e **allarga** la barra dello stesso fattore. È utile per stimare un'energia. Per convincere uno scettico si presentano i dati senza correzione, perché la correzione presuppone di sapere come sbaglia la macchina.
 
-::: approfondimento Che cosa resta possibile
+::: approfondimento Scappatoie su un processore
 Su un processore i due qubit distano meno di un millimetro, e un segnale potrebbe passare dall'uno all'altro durante la misura. Superare $2$ esclude quindi gli accordi, e lascia aperta la comunicazione nascosta. Per chiudere anche quella strada bisogna allontanare i qubit abbastanza da battere la luce. Un gruppo del Politecnico di Zurigo lo ha fatto nel $2023$ con due circuiti superconduttori collegati da un tubo freddo lungo $30$ metri: oltre un milione di prove, $S=2{,}0747\pm0{,}0033$.
 :::
 
@@ -101,7 +101,7 @@ Su un processore i due qubit distano meno di un millimetro, e un segnale potrebb
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quante esecuzioni ordinare
+::: esempio Numero di esecuzioni per cinque scarti
 Ci si aspetta $S\approx2{,}48$. Si vuole stare $5$ scarti sopra la soglia.
 
 **La distanza.** $2{,}476-2=0{,}476$, quindi $\sigma_S\le0{,}095$.
@@ -111,7 +111,7 @@ Ci si aspetta $S\approx2{,}48$. Si vuole stare $5$ scarti sopra la soglia.
 **La prudenza.** Se la macchina fosse un po' peggiore del previsto, con $S=2{,}2$, ne servirebbero circa $1700$. Se ne ordinano $2000$ per circuito: in tutto costano due secondi.
 :::
 
-::: esempio Un collaudo prima del gioco
+::: esempio Calibrazione degli errori di lettura
 Preparando $00$ per $5000$ volte si legge $01$ $98$ volte, $10$ $104$ volte e $11$ $2$ volte. Quanto vale $r$? Quale $S$ massimo permettono le letture?
 
 **Gli errori.** Il qubit $0$ sbaglia $98+2=100$ volte, il qubit $1$ $104+2=106$: in media $\tfrac{103}{5000}\approx2{,}1\%$.
@@ -121,7 +121,7 @@ Preparando $00$ per $5000$ volte si legge $01$ $98$ volte, $10$ $104$ volte e $1
 **La lettura.** Le due letture sbagliano insieme $2$ volte su $5000$, come ci si aspetta se gli errori sono indipendenti: $5000\cdot0{,}0206^2\approx2{,}1$.
 :::
 
-::: esempio Scrivere la conclusione
+::: esempio Formulazione di una conclusione
 Con $2000$ esecuzioni per circuito si trova $S=2{,}44\pm0{,}04$. Che cosa si può scrivere?
 
 **Si può scrivere.** «La somma supera di undici scarti il limite degli accordi. I conteggi di questa macchina non si spiegano con risposte decise in anticipo da qubit isolati.»
@@ -183,21 +183,21 @@ I conteggi sono nell'ordine $00$, $01$, $10$, $11$. La funzione che finge la mac
 
 ## Gli errori tipici {#errori}
 
-::: errore Scegliere la soglia dopo
+::: errore Soglia scelta dopo i dati
 Chi guarda i dati e poi decide quale combinazione sommare trova sempre qualcosa di notevole. Angoli, segni e numero di esecuzioni si scrivono prima.
 :::
 
-::: errore Scartare le esecuzioni strane
+::: errore Selezione delle esecuzioni sgradite
 Togliere i risultati che non piacciono può far superare $2$ anche a un accordo. Se una parte dei dati va scartata, la regola non deve guardare le risposte.
 :::
 
-::: errore Credere che la correzione crei informazione
+::: errore Informazione attribuita alla correzione
 Dividere per $(1-2r)^2$ sposta il centro e allarga la barra: la distanza da zero, in scarti, resta la stessa. Con molti qubit il fattore diventa minuscolo, e la barra corretta così larga da non dire più nulla.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dai conteggi alla media [base]
+::: esercizio Correlazione dai conteggi [base]
 Per una scelta di angoli i conteggi di $00,01,10,11$ sono $410,95,85,410$. Quanto vale $E$, con la sua incertezza?
 >>> soluzione
 **La media.** $\tfrac{410+410-95-85}{1000}=0{,}64$.
@@ -205,7 +205,7 @@ Per una scelta di angoli i conteggi di $00,01,10,11$ sono $410,95,85,410$. Quant
 **L'incertezza.** $\sqrt{\tfrac{1-0{,}64^2}{1000}}\approx0{,}024$.
 :::
 
-::: esercizio Sopra la soglia? [base]
+::: esercizio Confronto con la soglia classica [base]
 Tre macchine danno $2{,}30\pm0{,}20$, $2{,}12\pm0{,}03$ e $1{,}95\pm0{,}01$. Che cosa concludi per ognuna, chiedendo tre scarti?
 >>> soluzione
 **La prima.** $\tfrac{0{,}30}{0{,}20}=1{,}5$ scarti: servono altri dati.
@@ -215,7 +215,7 @@ Tre macchine danno $2{,}30\pm0{,}20$, $2{,}12\pm0{,}03$ e $1{,}95\pm0{,}01$. Che
 **La terza.** Sta sotto $2$, e il gioco tace. Anche una coppia intrecciata, con abbastanza guasti, dà quel valore.
 :::
 
-::: esercizio Quanto può sbagliare la lettura [medio]
+::: esercizio Errore di lettura tollerabile [medio]
 Con il $95\%$ di coppie intatte, quale errore di lettura $r$ porta $S$ esattamente a $2$?
 >>> soluzione
 **La condizione.** $0{,}95\,(1-2r)^2=\tfrac1{\sqrt2}$, quindi $(1-2r)^2\approx0{,}744$.
@@ -225,7 +225,7 @@ Con il $95\%$ di coppie intatte, quale errore di lettura $r$ porta $S$ esattamen
 **La verifica.** Nel laboratorio, al $7\%$ la somma tende a poco meno di $2$.
 :::
 
-::: esercizio Dove finisce il tempo [medio]
+::: esercizio Tempo di misura e valore di $S$ [medio]
 Due macchine hanno $S=2{,}5$ e $S=2{,}1$. Per stare $5$ scarti sopra $2$, quante volte più esecuzioni chiede la seconda? Usa $\sigma_S=\sqrt{\tfrac{4-S^2/4}N}$.
 >>> soluzione
 **La formula.** $N=\tfrac{25\,(4-S^2/4)}{(S-2)^2}$.
@@ -235,7 +235,7 @@ Due macchine hanno $S=2{,}5$ e $S=2{,}1$. Per stare $5$ scarti sopra $2$, quante
 **Il rapporto.** Circa trenta volte. Una macchina migliore risparmia più tempo di una macchina più veloce.
 :::
 
-::: esercizio Un progetto tuo [avanzato]
+::: esercizio Verifica di uno stato GHZ [avanzato]
 Vuoi verificare che una macchina prepari $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$ e non una mescolanza a metà di $000$ e $111$. Quali circuiti mandi? Quale numero separa i due casi? Quante esecuzioni servono per stare $5$ scarti dalla mescolanza, se la macchina ha qualità $0{,}8$?
 >>> soluzione
 **Leggere Z.** Entrambi danno $000$ e $111$ in parti uguali: è necessario, e insufficiente.
@@ -249,21 +249,21 @@ Vuoi verificare che una macchina prepari $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$ 
 
 ## Hai capito? {#domande}
 
-::: domanda Una barra sottile al posto sbagliato
+::: domanda Errore sistematico con piccola incertezza
 Dopo un milione di esecuzioni una macchina dà $S=1{,}80\pm0{,}002$. L'azienda propone di farne altre dieci milioni. Che cosa rispondi?
 (x) Rifiuto: vanno ridotti i guasti. | Il valore a cui si tende dipende solo da coppie e letture.
 ( ) Accetto: con più dati la somma salirà. | I dati stringono la barra e lasciano il centro dov'è.
 ( ) Rifiuto: è dimostrato che i qubit sono separabili. | Sotto $2$ il gioco tace, e altre prove potrebbero rivelare un legame.
 :::
 
-::: domanda Il dato corretto
+::: domanda Uso corretto di un dato mitigato
 Uno studente trova $S=1{,}95\pm0{,}03$, corregge gli errori di lettura e ottiene $2{,}25\pm0{,}035$. Può annunciare di avere escluso gli accordi?
 ( ) No, perché correggere i dati è sempre scorretto. | Per stimare una grandezza la correzione è lecita e utile, se dichiarata.
 (x) Può dire che il dato è compatibile con coppie buone lette male. | L'esclusione vale solo con i conteggi che la macchina ha davvero restituito.
 ( ) Sì: sono sette scarti sopra $2$. | Il numero è giusto se è giusto il modello degli errori, che uno scettico può contestare.
 :::
 
-::: domanda Che cosa si è provato
+::: domanda Conclusioni lecite da una violazione
 Una macchina con due qubit vicinissimi dà $S=2{,}6\pm0{,}01$. Quale affermazione è sostenuta dai dati?
 ( ) I due qubit si scambiano messaggi. | Le letture di ognuno, da sole, restano monete: nessun messaggio passa.
 (x) Senza uno scambio di segnali fra i qubit, nessun accordo spiega i conteggi. | È esattamente ciò che la soglia $2$ esclude.

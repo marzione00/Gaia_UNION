@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two spots instead of a stripe
+::: problema Stern-Gerlach experiment
 In Frankfurt, in $1922$, Otto Stern and Walther Gerlach send silver atoms through a magnet and collect them on a plate. Each atom is a small magnet, pointing in any direction. The magnet deflects more those that point up, less those that are tilted, the other way those that point down. A continuous stripe is expected. On the plate two separate marks appear, and nothing in between. What became of the tilted atoms?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 An instrument writes $+1$ when the qubit answers along its axis, $-1$ when it answers on the opposite side. The state is at $60°$ from the axis, on the Bloch sphere.
 
-::: previsione Two hundred readings
+::: previsione Sample mean of two hundred readings
 What, more or less, is the mean of two hundred readings?
 ( ) $1$, because the state is closer to $+1$.
 (x) $0.5$
@@ -92,7 +92,7 @@ When $\theta=0$ the answer is certain, and $\Delta A=0$. When $\theta=90°$ the 
 
 A state in which $\Delta A=0$ is called an **eigenstate** of $A$, and the value it always gives is its **eigenvalue**. The names come from linear algebra, and the next lesson explains why.
 
-::: approfondimento A result understood three years later
+::: approfondimento Discovery of spin
 Stern and Gerlach wanted to test a rule of Bohr's atom, and thought they had confirmed it. Silver, however, according to that rule should have given a different number of spots. In $1925$ George Uhlenbeck and Samuel Goudsmit proposed that every electron had a momentum of its own, the **spin**, with only two values along any axis. The two spots were the first photograph of a qubit.
 :::
 
@@ -108,7 +108,7 @@ $$p_a(a-\mu)^2+p_b(\mu-b)^2=\frac{(a-\mu)(\mu-b)\bigl[(a-\mu)+(\mu-b)\bigr]}{a-b
 
 ## Worked examples {#esempi}
 
-::: esempio The energy of a qubit
+::: esempio Mean energy of a qubit
 A superconducting circuit has two levels separated by $hf$ with $f=5$ gigahertz. The qubit is in $\tfrac{\sqrt3}2\ket0+\tfrac12\ket1$. What energies are read? What are the mean and the deviation?
 
 **The readings.** $0$ in $75\%$ of cases, $hf=6.63\cdot10^{-34}\cdot5\cdot10^9\approx 3.3\cdot10^{-24}$ joules in $25\%$.
@@ -118,7 +118,7 @@ A superconducting circuit has two levels separated by $hf$ with $f=5$ gigahertz.
 **The reading.** Whoever reads $hf$ finds four times the mean. The extra energy comes from the instrument, which exchanges energy with the qubit at every measurement.
 :::
 
-::: esempio How many readings for a mean?
+::: esempio Number of readings for a given precision
 With the state at $60°$ the mean of $Z$ is wanted with typical error $0.01$. How many copies are needed? And with the state at $5°$?
 
 **The rule.** The error of the mean of $n$ readings is $\tfrac{\Delta A}{\sqrt n}$, so $n=\tfrac{(\Delta A)^2}{\varepsilon^2}$.
@@ -128,7 +128,7 @@ With the state at $60°$ the mean of $Z$ is wanted with typical error $0.01$. Ho
 **At $5°$.** $\sin^25°\approx0.0076$: $76$ are enough. Close to an eigenstate the readings are almost all equal.
 :::
 
-::: esempio An instrument with awkward numbers
+::: esempio Instrument with arbitrary values
 An instrument writes $5$ or $-1$, and its axis is at $20°$ from the state, on the sphere. What are the mean and the deviation?
 
 **The probabilities.** $\tfrac{1+\cos20°}2\approx 0.970$ and $0.030$.
@@ -162,21 +162,21 @@ The last column lists the values that appeared: two, with ten readings as with a
 
 ## Common mistakes {#errori}
 
-::: errore Calling the mean “the value”
+::: errore Mean mistaken for a value
 Saying that $Z$ is $0.5$ is handy and misleading. No reading gives $0.5$, and a calculation using it as the value of a single atom would get everything wrong: for instance $Z^2$ is always $1$, while $0.5^2=0.25$.
 :::
 
-::: errore Blaming the instrument for the deviation
+::: errore Deviation attributed to the instrument
 $\Delta A$ remains even with a perfect instrument. A defect of the instrument comes on top, and is recognized by measuring an eigenstate: there the spread should be zero.
 :::
 
-::: errore Counting repeated readings as copies
+::: errore Repeated readings counted as copies
 Reading the same qubit a hundred times gives the same number a hundred times, with zero deviation. The mean of those readings is the first answer, repeated.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio On the other side [base]
+::: esercizio Mean for a state at 120 degrees [base]
 A state is at $120°$ from the axis. With what probability is $+1$ read? What are the mean and the deviation?
 >>> soluzione
 **The probability.** $\tfrac{1+\cos120°}2=\tfrac14$.
@@ -184,7 +184,7 @@ A state is at $120°$ from the axis. With what probability is $+1$ read? What ar
 **The mean** is $\cos120°=-0.5$, the deviation $\sin120°\approx 0.866$, the same as at $60°$.
 :::
 
-::: esercizio Back to the angle [base]
+::: esercizio Estimate of the angle from the counts [base]
 Out of $1000$ readings $+1$ appeared $640$ times. Estimate the mean, the angle on the sphere and the typical error of the mean.
 >>> soluzione
 **The mean.** $0.64-0.36=0.28$.
@@ -194,7 +194,7 @@ Out of $1000$ readings $+1$ appeared $640$ times. Estimate the mean, the angle o
 **The error.** $\Delta A=\sqrt{1-0.28^2}=0.96$, and $\tfrac{0.96}{\sqrt{1000}}\approx 0.03$.
 :::
 
-::: esercizio Counting the ones [medio]
+::: esercizio Number of ones in a register [medio]
 Ten independent qubits are all at $60°$ from $\ket0$. The quantity “number of ones” is the sum of the ten bits. What values can it take? What are the mean and the deviation?
 >>> soluzione
 **The values.** The integers from $0$ to $10$.
@@ -204,7 +204,7 @@ Ten independent qubits are all at $60°$ from $\ket0$. The quantity “number of
 **The deviation.** The variances of independent qubits add up: $\sqrt{10\cdot0.25\cdot0.75}\approx 1.37$.
 :::
 
-::: esercizio When is the deviation largest? [medio]
+::: esercizio Maximum of the standard deviation [medio]
 An instrument writes $a$ or $b$, with $a>b$. For what mean is the deviation largest, and what is it? Apply the result to $a=5$ and $b=-1$.
 >>> soluzione
 **The maximum.** $(a-\mu)(\mu-b)$ is a parabola in $\mu$ with zeros at $a$ and $b$: it is largest halfway, $\mu=\tfrac{a+b}2$.
@@ -212,7 +212,7 @@ An instrument writes $a$ or $b$, with $a>b$. For what mean is the deviation larg
 **The value.** $\Delta A=\tfrac{a-b}2$. With $5$ and $-1$: mean $2$, deviation $3$.
 :::
 
-::: esercizio A misleading mean [avanzato]
+::: esercizio Different sources with the same mean [avanzato]
 Two sources both give mean zero for $Z$. The first always emits $\ket+$. The second tosses a coin and emits $\ket0$ or $\ket1$. Show that the readings of $Z$ have the same mean and the same deviation. What other quantity separates them, and with what means?
 >>> soluzione
 **$Z$.** In both cases $+1$ and $-1$ are equally probable: mean $0$, deviation $1$.
@@ -224,21 +224,21 @@ Two sources both give mean zero for $Z$. The first always emits $\ket+$. The sec
 
 ## Did you get it? {#domande}
 
-::: domanda An impossible reading
+::: domanda Possible readings and mean
 An instrument has values $+1$ and $-1$, and the predicted mean is $0.2$. Can $0.2$ appear in a reading?
 ( ) Yes, it is the most probable value. | It has probability zero.
 ( ) Yes, but only with a precise instrument. | Precision adds no possible answers.
 (x) No: only $+1$ appears, in $60\%$ of cases, and $-1$. | The mean is born afterwards, by adding.
 :::
 
-::: domanda Turning the magnet
+::: domanda Rotation of the measurement axis
 The magnet of Stern and Gerlach is turned by $90°$. How many spots are seen, with the same atoms from the oven?
 ( ) Four. | The two previous answers were not asked for.
 (x) Still two, lined up along the new axis. | Two is the number of answers for any axis.
 ( ) Only one, in the centre. | It would mean a mean read in a single go.
 :::
 
-::: domanda Zero deviation
+::: domanda Meaning of a zero deviation
 A thousand copies all give the same reading $-1$. What is concluded about the state, with respect to that axis?
 (x) That it is, up to tiny errors, the eigenstate of value $-1$. | Zero deviation characterizes eigenstates.
 ( ) That the mean is zero. | The mean is $-1$.

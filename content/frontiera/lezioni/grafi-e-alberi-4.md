@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre strade o cinque
+::: problema Percorso minimo con archi pesati
 Il navigatore deve portarti da $A$ a $H$. C'è un percorso di tre strade che richiede $25$ minuti, e uno di cinque che ne richiede $23$. Quale propone? E come fa a essere sicuro che fra tutti i percorsi della città non ce ne sia uno migliore?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un semaforo su ogni strada
+::: previsione Effetto di un costo aggiuntivo per arco
 In città il percorso più veloce da $A$ a $H$ dura $23$ minuti. Si aggiunge un semaforo su **ogni** strada, e ogni strada richiede due minuti in più. Il percorso più veloce resta lo stesso?
 ( ) Sì, perché tutte le strade peggiorano allo stesso modo.
 (x) Può cambiare.
@@ -83,7 +83,7 @@ $$\parte{c}{r_A}=\frac{1-d}4+d\left(\parte{i}{\frac{r_C}2+r_D}\right)$$
 
 Dietro la formula c'è un navigatore distratto. Da ogni pagina, con probabilità $d$ segue un rimando a caso; con probabilità $1-d$ si stanca e salta su una pagina qualsiasi. Dopo molto tempo, $r_v$ è la probabilità di trovarlo su $v$. Con le matrici la definizione dice che $\vect r$ è un autovettore: la stessa idea delle vibrazioni e delle popolazioni, applicata a miliardi di pagine.
 
-::: approfondimento Piccoli mondi
+::: approfondimento Reti di piccolo mondo
 Negli anni Sessanta lo psicologo Stanley Milgram affidò alcune lettere a persone scelte nel Midwest, con la regola di passarle soltanto a conoscenti, fino a un agente di cambio di Boston. Arrivarono meno di un terzo delle lettere, con cinque o sei passaggi in media: di lì vengono i «sei gradi di separazione». Nel 2011 uno studio su $721$ milioni di utenti di una rete sociale trovò una distanza media di $4{,}74$. Il conto grossolano è incoraggiante: con cento conoscenti a testa, in cinque passaggi si raggiungono $100^5=10^{10}$ persone. In realtà i conoscenti di una persona si conoscono fra loro, e i passaggi si sprecano. Duncan Watts e Steven Strogatz mostrarono nel 1998 che bastano pochissimi legami lontani, aggiunti a una rete tutta locale, per far crollare le distanze. La stessa struttura rende veloci le notizie e le epidemie.
 :::
 
@@ -95,7 +95,7 @@ Negli anni Sessanta lo psicologo Stanley Milgram affidò alcune lettere a person
 
 ## Esempi svolti {#esempi}
 
-::: esempio La tabella del navigatore
+::: esempio Esecuzione dell'algoritmo di Dijkstra
 Città del laboratorio, da $A$ a $H$. Ogni riga fissa un nodo; si scrivono soltanto i numeri che cambiano.
 
 | Fissato | Aggiornamenti | Aperti dopo |
@@ -113,7 +113,7 @@ Città del laboratorio, da $A$ a $H$. Ogni riga fissa un nodo; si scrivono solta
 **Il regalo.** La stessa tabella contiene i percorsi migliori da $A$ verso tutti gli altri nodi.
 :::
 
-::: esempio Dove si spezza la rete
+::: esempio Ponti e punti di articolazione
 Sei uffici: $1,2,3$ collegati ad anello, $4,5,6$ collegati ad anello, e un solo cavo fra $3$ e $4$.
 
 **Gli archi critici.** Uno, $34$: è l'unico fuori dai cicli.
@@ -123,7 +123,7 @@ Sei uffici: $1,2,3$ collegati ad anello, $4,5,6$ collegati ad anello, e un solo 
 **Il rimedio.** Un cavo fra $1$ e $6$. Ora $34$ sta sul ciclo $1\,3\,4\,6$, e togliendo un nodo qualsiasi gli altri restano uniti. Un cavo fra $3$ e $5$ avrebbe salvato l'arco e lasciato critico il nodo $3$.
 :::
 
-::: esempio Importanza con carta e penna
+::: esempio Calcolo del PageRank
 Le quattro pagine della lettura, con $d=1$: $A$ rimanda a $B$ e $C$, $B$ a $C$, $C$ ad $A$ e $D$, $D$ ad $A$.
 
 **Le equazioni.** $r_B=\tfrac{r_A}2$, $\;r_D=\tfrac{r_C}2$, $\;r_C=\tfrac{r_A}2+r_B=r_A$, $\;r_A=\tfrac{r_C}2+r_D=r_C$.
@@ -183,21 +183,21 @@ Il navigatore parte sempre da $B$, e la partenza sparisce dal risultato. Con $d$
 
 ## Gli errori tipici {#errori}
 
-::: errore Usare Dijkstra con pesi negativi
+::: errore Algoritmo di Dijkstra con pesi negativi
 Archi orientati $A\to B$ di costo $2$, $A\to C$ di costo $3$, $C\to B$ di costo $-2$. L'algoritmo fissa $B$ a $2$, mentre passando da $C$ costa $1$. Con guadagni lungo la strada servono altri metodi, come quello di Bellman e Ford, che ricontrolla tutti gli archi più volte.
 :::
 
-::: errore Confondere albero minimo e cammini minimi
+::: errore Albero minimo e cammini minimi
 L'albero di costo minimo rende minima la spesa totale della rete. Dentro quell'albero la strada fra due nodi può essere molto più lunga del necessario. Sono due domande, e due algoritmi.
 :::
 
-::: errore Credere che molti rimandi facciano una pagina importante
+::: errore Importanza misurata dal numero di rimandi
 Un rimando da una pagina autorevole che ne fa pochi vale più di cento rimandi da pagine che nessuno visita. Il PageRank misura inoltre quanto una pagina è citata: se dica il vero è un'altra questione.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un navigatore a mano [base]
+::: esercizio Cammino minimo con tabella [base]
 Strade: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Trova con Dijkstra le distanze da $A$ e il percorso migliore fino a $D$. Quante volte cambia il numero di $B$?
 >>> soluzione
 **Si fissa $A$.** $B\,4$, $C\,1$.
@@ -209,7 +209,7 @@ Strade: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Trova con Dijkstra le dista
 **Il percorso.** $A\,C\,B\,D$, lungo $8$. Il numero di $B$ passa da $\infty$ a $4$ a $3$: due cambiamenti.
 :::
 
-::: esercizio Il cavo indispensabile [base]
+::: esercizio Archi critici di una rete [base]
 Una rete ha i cavi $AB,BC,CA,CD,DE,EF,FD$. Quali cavi sono critici, e quali nodi? Aggiungi un solo cavo in modo che nessun nodo sia più critico.
 >>> soluzione
 **I cavi.** Soltanto $CD$, fuori dai due triangoli.
@@ -219,7 +219,7 @@ Una rete ha i cavi $AB,BC,CA,CD,DE,EF,FD$. Quali cavi sono critici, e quali nodi
 **Il cavo nuovo.** Uno fra $\{A,B\}$ e $\{E,F\}$, per esempio $BE$. Senza $C$ si passa da $BE$, e lo stesso senza $D$.
 :::
 
-::: esercizio Tre pagine [medio]
+::: esercizio PageRank di tre pagine [medio]
 $A$ rimanda a $B$ e a $C$, $B$ rimanda a $C$, $C$ rimanda ad $A$. Calcola l'importanza con $d=1$. $B$ e $A$ ricevono un rimando ciascuna: perché $A$ è più importante?
 >>> soluzione
 **Le equazioni.** $r_B=\tfrac{r_A}2$, $r_C=\tfrac{r_A}2+r_B=r_A$, $r_A=r_C$.
@@ -229,7 +229,7 @@ $A$ rimanda a $B$ e a $C$, $B$ rimanda a $C$, $C$ rimanda ad $A$. Calcola l'impo
 **Il motivo.** $A$ riceve tutta l'importanza di $C$, $B$ soltanto metà di quella di $A$.
 :::
 
-::: esercizio Il percorso più affidabile [medio]
+::: esercizio Cammino di massima affidabilità [medio]
 Ogni collegamento funziona con una certa probabilità, indipendente dagli altri: $AB\;0{,}9$, $BD\;0{,}9$, $AC\;0{,}99$, $CD\;0{,}8$, $AD\;0{,}75$. Quale percorso da $A$ a $D$ ha la probabilità più alta? Come si può usare Dijkstra, che somma e cerca il minimo?
 >>> soluzione
 **A mano.** $ABD$: $0{,}81$. $ACD$: $0{,}792$. $AD$: $0{,}75$. Vince $ABD$.
@@ -239,7 +239,7 @@ Ogni collegamento funziona con una certa probabilità, indipendente dagli altri:
 **I pesi sono leciti.** Con $0<p\le1$ vale $-\log p\ge0$, e la somma più piccola corrisponde al prodotto più grande.
 :::
 
-::: esercizio Una fattoria di rimandi [avanzato]
+::: esercizio Manipolazione del PageRank [avanzato]
 In una rete di $n$ pagine qualcuno ne crea $k$ finte. Ognuna rimanda soltanto alla pagina $X$, e $X$ rimanda soltanto a loro. Nessun altro cita queste pagine. Calcola $r_X$ e confrontalo con l'importanza media $\tfrac1n$ quando $k=100$ e $d=0{,}85$. Come si difende un motore di ricerca?
 >>> soluzione
 **Una pagina finta.** Riceve da $X$ una parte su $k$: $f=\tfrac{1-d}n+\tfrac{d\,r_X}k$.
@@ -255,21 +255,21 @@ In una rete di $n$ pagine qualcuno ne crea $k$ finte. Ognuna rimanda soltanto al
 
 ## Hai capito? {#domande}
 
-::: domanda Quando basta l'ampiezza
+::: domanda Equivalenza fra ampiezza e Dijkstra
 In quale caso la visita in ampiezza e l'algoritmo di Dijkstra danno di sicuro le stesse distanze?
 (x) Quando tutti gli archi pesano $1$. | La somma dei pesi coincide con il numero di archi.
 ( ) Quando il grafo è connesso. | Con pesi diversi le distanze cambiano anche in un grafo connesso.
 ( ) Quando i pesi sono tutti positivi. | È la condizione perché Dijkstra funzioni; l'ampiezza i pesi li ignora.
 :::
 
-::: domanda Un nodo fissato
+::: domanda Invariante dell'algoritmo di Dijkstra
 In Dijkstra, perché il numero di un nodo fissato resta fermo?
 ( ) Perché tutti i suoi vicini sono già stati fissati. | Di solito alcuni sono ancora aperti.
 ( ) Perché l'algoritmo smette di guardarlo, anche se si potrebbe migliorare. | Migliorarlo è impossibile, e la dimostrazione lo garantisce.
 (x) Perché ogni altra strada passa da un nodo aperto, che dista almeno altrettanto. | Con pesi non negativi il resto della strada può soltanto aggiungere.
 :::
 
-::: domanda Due rimandi
+::: domanda Contributi di due rimandi
 Una pagina riceve un rimando da $P$, importanza $0{,}10$ e due rimandi in uscita, e uno da $Q$, importanza $0{,}20$ e cento rimandi in uscita. Quale conta di più?
 ( ) Quello di $Q$, che è più importante. | La sua importanza si divide per cento: $0{,}002$.
 (x) Quello di $P$. | $\tfrac{0{,}10}2=0{,}05$, venticinque volte l'altro.

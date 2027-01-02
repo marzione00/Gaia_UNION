@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two light bulbs
+::: problema Residual lifetime of two bulbs
 A new light bulb lasts a thousand hours on average. An identical one has already been on for a thousand hours and still works. Which of the two will last longer? And if there were two cars instead of the bulbs?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A thousand hours later
+::: previsione Survival beyond the mean lifetime
 For a bulb with an exponential lifetime of mean a thousand hours, how likely is one that has been on for a thousand hours to last another thousand?
 ( ) Almost zero: it has already reached the mean.
 ( ) Half the probability of a new one.
@@ -81,7 +81,7 @@ The values of $\Phi$ for negative $z$ follow from symmetry: $\Phi(-z)=1-\Phi(z)$
 If $X$ and $Y$ are normal and independent, $X+Y$ is normal, with mean $\mu_X+\mu_Y$ and variance $\sigma_X^2+\sigma_Y^2$. Also $aX+b$ is normal, with mean $a\mu_X+b$ and standard deviation $|a|\sigma_X$.
 :::
 
-::: approfondimento Where pi comes from
+::: approfondimento History of the normal distribution
 The bell appeared in 1733 in a pamphlet by Abraham de Moivre, who was approximating the probabilities of many coin tosses. Gauss found it again in 1809 while looking for the law of errors for which the arithmetic mean is the best estimate, and used it to follow the asteroid Ceres. The $\pi$ in the constant is surprising, because there is no circle in sight. The circle appears when two independent errors are considered together: the density of a pair $(x,y)$ depends only on $x^2+y^2$, hence on the distance from the centre, and the level curves are circles. The constant is calculated in just this way, by moving to polar coordinates.
 :::
 
@@ -97,7 +97,7 @@ The bell appeared in 1733 in a pamphlet by Abraham de Moivre, who was approximat
 
 ## Worked examples {#esempi}
 
-::: esempio The next packet
+::: esempio Interval between two requests
 A server receives thirty requests a minute on average. How likely is it that more than five seconds pass without requests?
 
 **The rate.** $\lambda=0.5$ per second, mean wait two seconds.
@@ -107,7 +107,7 @@ A server receives thirty requests a minute on average. How likely is it that mor
 **The reading.** A silence of five seconds happens one wait in twelve. One of thirty seconds would have probability $e^{-15}\approx 3\cdot 10^{-7}$, and signals a fault.
 :::
 
-::: esempio A part within tolerance
+::: esempio Fraction of parts within tolerance
 The diameter of a pin is normal with mean $10$ mm and standard deviation $0.02$ mm. It is accepted between $9.95$ and $10.05$. How many are rejected?
 
 **In standard deviations.** $z=\tfrac{0.05}{0.02}=2.5$ on both sides.
@@ -117,7 +117,7 @@ The diameter of a pin is normal with mean $10$ mm and standard deviation $0.02$ 
 **If the machine drifts.** With mean $10.02$ the two limits are at $1.5$ and $3.5$ standard deviations, and the rejects rise to about $6.7\%$: drifting by one standard deviation multiplies them by five.
 :::
 
-::: esempio Two weighings
+::: esempio Difference of two normal variables
 The weight of a full box is normal with mean $500$ g and standard deviation $6$; that of the empty box is normal with mean $50$ g and standard deviation $2.5$, independent of the contents. What is the weight $S$ of the contents alone, knowing that full equals empty plus contents?
 
 **The mean.** $500-50=450$ g.
@@ -127,7 +127,7 @@ The weight of a full box is normal with mean $500$ g and standard deviation $6$;
 **The caution.** The full weight and the empty weight are dependent, and adding $36$ and $6.25$ would be wrong. The independence is between empty box and contents.
 :::
 
-::: esempio What time to leave
+::: esempio Departure time for a given risk
 The journey to the station takes $35$ minutes on average with standard deviation $5$, and the delays come from many lights and junctions: the normal is reasonable. The train leaves at nine. What time should you leave home to miss it at most one time in a hundred?
 
 **The threshold.** $\Phi(2.33)\approx 0.990$: we need $35+2.33\cdot 5\approx 46.7$ minutes.
@@ -139,21 +139,21 @@ The journey to the station takes $35$ minutes on average with standard deviation
 
 ## Common mistakes {#errori}
 
-::: errore Confusing rate and mean
+::: errore Rate confused with mean
 A rate of $0.5$ per second corresponds to a mean wait of $2$ seconds. Many programs ask for one, others for the other: it is best to check with an easy probability.
 :::
 
-::: errore Using the normal for everything
+::: errore Normal distribution applied to skewed data
 Incomes, durations, file sizes have long tails on one side only. A bell fitted to those data assigns probability to negative incomes and judges impossible values that are seen every day.
 :::
 
-::: errore Dividing by the variance
+::: errore Standardisation by the variance
 $z=\tfrac{x-\mu}{\sigma}$ uses the standard deviation. If the problem gives a variance of $25$, we divide by $5$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio At the till [base]
+::: esercizio Exponential service time [base]
 The service time at a till is exponential with mean $4$ minutes. How likely is it to exceed $8$ minutes? And to be below one minute?
 >>> soluzione
 **Beyond eight.** $e^{-8/4}=e^{-2}\approx 0.135$.
@@ -161,7 +161,7 @@ The service time at a till is exponential with mean $4$ minutes. How likely is i
 **Below one.** $1-e^{-1/4}\approx 0.221$.
 :::
 
-::: esercizio Heights [base]
+::: esercizio Percentages of a normal distribution [base]
 The heights in a group are normal with mean $175$ cm and standard deviation $7$ cm. How many people exceed $189$ cm? How many are between $168$ and $182$?
 >>> soluzione
 **Beyond 189.** $z=2$: half of what lies outside two standard deviations, $\tfrac{1-0.954}{2}\approx 2.3\%$.
@@ -169,7 +169,7 @@ The heights in a group are normal with mean $175$ cm and standard deviation $7$ 
 **Between 168 and 182.** One standard deviation on both sides: $68.3\%$.
 :::
 
-::: esercizio The halving time [medio]
+::: esercizio Median and half-life [medio]
 Find the median of an exponential with rate $\lambda$. An isotope has a half-life of $5730$ years: what is the mean lifetime of one of its atoms?
 >>> soluzione
 **The median.** $e^{-\lambda t}=\tfrac12$ gives $t=\tfrac{\ln 2}{\lambda}$.
@@ -179,7 +179,7 @@ Find the median of an exponential with rate $\lambda$. An isotope has a half-lif
 **The reading.** This is carbon $14$. The mean exceeds the median because some atoms last a very long time.
 :::
 
-::: esercizio A threshold from below [medio]
+::: esercizio Score corresponding to a percentile [medio]
 A test has normal scores with mean $60$ and standard deviation $12$. We want to reward the best $10\%$. From what score?
 >>> soluzione
 **From the table.** $\Phi(1.28)\approx 0.900$.
@@ -187,7 +187,7 @@ A test has normal scores with mean $60$ and standard deviation $12$. We want to 
 **The score.** $60+1.28\cdot 12\approx 75.4$.
 :::
 
-::: esercizio Where the bell changes its bend [avanzato]
+::: esercizio Inflection points of the normal density [avanzato]
 Prove that the standard normal density has inflection points at $z=\pm 1$, and that for $z>0$ the tail satisfies $1-\Phi(z)<\tfrac1z\,\varphi(z)$, where $\varphi$ is the density. Compare with the true value for $z=3$.
 >>> soluzione
 **The inflections.** $\varphi'(z)=-z\varphi(z)$ and $\varphi''(z)=(z^2-1)\varphi(z)$, which changes sign at $z=\pm1$.
@@ -201,21 +201,21 @@ Prove that the standard normal density has inflection points at $z=\pm 1$, and t
 
 ## Did you get it? {#domande}
 
-::: domanda Which distribution
+::: domanda Choice between exponential and normal distribution
 Which of these quantities is best described by an exponential?
 ( ) The age at which a car breaks down. | Wear makes failure more likely with age, and memory matters.
 (x) The time between two radioactive decays. | Atoms ignore how much time has passed.
 ( ) The sum of the errors of a hundred measurements. | A sum of many contributions leads to the normal.
 :::
 
-::: domanda Comparing two marks
+::: domanda Comparison of standardised scores
 In an exam with mean $24$ and standard deviation $2$ you scored $27$; in one with mean $20$ and standard deviation $4$ you scored $25$. Where did you do better compared with the others?
 (x) In the first: $z=1.5$ against $1.25$. | What counts is the distance from the mean in standard deviations.
 ( ) In the second, because you are five points above the mean. | Five points are a lot where marks are close together, less where they are spread out.
 ( ) It is the same: both are above the mean. | The distances in standard deviations are different.
 :::
 
-::: domanda Below the mean
+::: domanda Fraction below the mean
 What part of the exponential waits is shorter than the mean?
 ( ) Half. | This holds for symmetric distributions, such as the normal.
 ( ) It depends on the mean. | The ratio to the mean is the same for every rate.

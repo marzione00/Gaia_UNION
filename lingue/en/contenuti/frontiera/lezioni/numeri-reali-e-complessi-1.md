@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The diagonal of a tile
+::: problema Diagonal of the square and irrational numbers
 A square tile has a side of one metre. How long is the diagonal? A folding ruler measures it very well. Is there a fraction that states that number exactly?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Fractions that settle, but where?
+::: previsione Sequence of fractions with an irrational limit
 We calculate $\left(1+\tfrac1n\right)^n$ for $n=1$, $2$, $3$ and so on. Every value is a fraction. What do these values do?
 ( ) They grow beyond every bound.
 ( ) They approach $1$, because the base approaches $1$.
@@ -81,7 +81,7 @@ The distance between two points of the line is the **absolute value** of the dif
 
 An irrational can still be named precisely: through an equation, like $\sqrt2$, a procedure that produces its digits, or a figure. Its infinite decimal expansion is only one of the possible descriptions.
 
-::: approfondimento More numerous than the fractions
+::: approfondimento Uncountability of the reals
 The fractions can be lined up and numbered: first those whose numerator and denominator add up to $2$, then to $3$, and so on. The reals cannot. Georg Cantor proved it with an idea that can be told in three lines. Suppose we have a list of all the numbers between $0$ and $1$, written in digits. We build a number whose first digit differs from the first digit of the first number, the second from the second of the second, and so on, using only the digits $4$ and $5$. This number differs from each of those listed, so the list was incomplete. Infinities have different sizes, and that of the reals is larger than that of the fractions. The same idea, applied to programs, will prove that there are problems no computer solves.
 :::
 
@@ -93,7 +93,7 @@ The fractions can be lined up and numbered: first those whose numerator and deno
 
 ## Worked examples {#esempi}
 
-::: esempio Roots with pen and paper
+::: esempio Babylonian method for roots
 A method almost four thousand years old: for $\sqrt2$, if $x$ is too large then $\tfrac2x$ is too small, and their mean does better than both.
 
 **Start.** $x=\tfrac32$. Then $\tfrac2x=\tfrac43$, and the mean is $\tfrac{17}{12}\approx 1.41667$.
@@ -103,7 +103,7 @@ A method almost four thousand years old: for $\sqrt2$, if $x$ is too large then 
 **Third round.** $\tfrac{665857}{470832}$: eleven correct decimals. Every value is a fraction, the number sought stays outside all of them.
 :::
 
-::: esempio What 0.999… is worth
+::: esempio Double writing of a decimal number
 Many people feel that $0.999\dots$ is slightly less than $1$. How much less?
 
 **The calculation.** If $x=0.999\dots$, then $10x-x=9$, hence $x=1$.
@@ -113,7 +113,7 @@ Many people feel that $0.999\dots$ is slightly less than $1$. How much less?
 **The reading.** A number can have two decimal expansions. The number is the point, the digits are its address.
 :::
 
-::: esempio A measurement error
+::: esempio Propagation of a measurement error
 A length is $x=12.4$ cm with an error of at most $0.05$; another is $y=7.8$ cm with the same error. How wrong can the sum be? And the difference?
 
 **In symbols.** If $a$ and $b$ are the true values, $|x-a|\le 0.05$ and $|y-b|\le 0.05$.
@@ -146,21 +146,21 @@ The correct digits double at every turn, and the excess never reaches zero.
 
 ## Common mistakes {#errori}
 
-::: errore Writing an irrational number with one equals sign too many
+::: errore Equality in place of an approximation
 $\sqrt2=1.41$ is false, $\sqrt2\approx 1.41$ is true. In a long calculation it is best to keep $\sqrt2$ to the end and round only once.
 :::
 
-::: errore Believing that dense means complete
+::: errore Density confused with completeness
 Between two fractions there is always another, and the holes remain. Density concerns pairs, completeness concerns processes that tighten without end.
 :::
 
-::: errore Losing a sign with the root of a square
+::: errore Root of a square and absolute value
 $\sqrt{x^2}=|x|$. With $x=-3$ it is $3$. Writing $\sqrt{x^2}=x$ works on half of the line.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the period to the fraction [base]
+::: esercizio Fraction of a repeating decimal [base]
 Write as fractions $0.454545\dots$ and $0.1666\dots$.
 >>> soluzione
 **The first.** $100x-x=45$, hence $x=\tfrac{45}{99}=\tfrac5{11}$.
@@ -176,7 +176,7 @@ Describe as intervals the $x$ for which $|x-3|<0.5$ and those for which $|2x+1|\
 **The second.** $-5\le 2x+1\le 5$, hence $-3\le x\le 2$. It is the zone at distance at most $\tfrac52$ from $-\tfrac12$.
 :::
 
-::: esercizio Sums of irrationals [medio]
+::: esercizio Sum of rationals and irrationals [medio]
 Can the sum of a rational and an irrational be rational? And the sum of two irrationals?
 >>> soluzione
 **The first.** If $r+x=s$ with $r$ and $s$ rational, then $x=s-r$ is rational. Hence never.
@@ -184,7 +184,7 @@ Can the sum of a rational and an irrational be rational? And the sum of two irra
 **The second.** Yes: $\sqrt2+(3-\sqrt2)=3$. It can also be irrational, like $\sqrt2+\sqrt2$.
 :::
 
-::: esercizio The same argument for three [medio]
+::: esercizio Irrationality of $\sqrt3$ [medio]
 Prove that $\sqrt3$ is irrational. Where does the proof get stuck if we try it with $\sqrt4$?
 >>> soluzione
 **The fact needed.** If $3$ divides $p^2$, it divides $p$: a number with remainder $1$ or $2$ has a square with remainder $1$.
@@ -194,7 +194,7 @@ Prove that $\sqrt3$ is irrational. Where does the proof get stuck if we try it w
 **With four.** From $p^2=4q^2$ it follows only that $p$ is even: $2^2$ is divisible by $4$ and $2$ is not. The step stops, as it must, because $\sqrt4=2$.
 :::
 
-::: esercizio Fractions chasing a number [avanzato]
+::: esercizio Dirichlet's approximation theorem [avanzato]
 Prove that for every real $x$ and every positive integer $N$ there is a fraction $\tfrac pq$ with $1\le q\le N$ and $\left|x-\tfrac pq\right|\le\tfrac1{qN}$.
 >>> soluzione
 **The fractional parts.** Consider the fractional parts of $0,x,2x,\dots,Nx$: they are $N+1$ numbers between $0$ and $1$.
@@ -208,21 +208,21 @@ Prove that for every real $x$ and every positive integer $N$ there is a fraction
 
 ## Did you get it? {#domande}
 
-::: domanda Recognising a rational
+::: domanda Recognition of a rational number
 Which of these numbers is rational?
 ( ) $\sqrt{10}$ | $10$ has no whole root, and its root is irrational.
 (x) $0.123123123\dots$ | The digits repeat: it is $\tfrac{123}{999}=\tfrac{41}{333}$.
 ( ) $0.101001000100001\dots$ | There is a rule, and the blocks of zeros grow longer: no period.
 :::
 
-::: domanda What completeness adds
+::: domanda Properties exclusive to the reals
 Which statement is true for the reals and false for the rationals?
 ( ) Between two different numbers there is always another. | It holds in both: the mean is enough.
 ( ) Every number different from zero has an inverse. | It holds in both.
 (x) Closed intervals, one inside the other and ever shorter, have a point in common. | With fractions the intervals around $\sqrt2$ tighten on an empty place.
 :::
 
-::: domanda A distance
+::: domanda Triangle inequality
 $|x-2|<0.1$ and $|y-2|<0.1$. How far apart can $x$ and $y$ be at most?
 (x) Less than $0.2$. | $|x-y|\le|x-2|+|2-y|$: we go through the centre.
 ( ) Less than $0.1$. | They can lie on the two opposite sides of $2$.

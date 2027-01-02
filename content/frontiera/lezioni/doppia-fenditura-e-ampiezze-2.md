@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La macchia nera della bolla
+::: problema Interferenza nelle lamine sottili
 Una bolla di sapone diventa sottile in cima, e un attimo prima di scoppiare lì compare una macchia nera. L'acqua saponata c'è ancora: la bolla è intera. Eppure in quel punto non riflette più nulla. Ognuna delle due facce della pellicola, da sola, riflette il $2\%$ della luce. Come fanno due specchi deboli, messi insieme, a diventare nessuno specchio?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Ogni strada ha una freccia della stessa lunghezza, e ognuna è girata di un angolo $\varphi$ rispetto alla precedente. Le lunghezze sono scelte in modo che, con le frecce tutte allineate, la probabilità sia $1$.
 
-::: previsione Tre strade a un terzo di giro
+::: previsione Tre ampiezze sfasate di 120 gradi
 Le strade sono tre, e la fase fra una e la seguente è $120°$. Da sola, ogni strada darebbe $\tfrac19$. Quanto danno insieme?
 ( ) $\tfrac13$
 ( ) $1$
@@ -90,7 +90,7 @@ $$P=\left(\frac{\sin(N\varphi/2)}{N\sin(\varphi/2)}\right)^2.$$
 
 **Fasi in disordine.** Se le fasi cambiano a caso da una prova all'altra, le frecce formano una passeggiata senza meta. In media il quadrato della distanza è la somma dei quadrati dei passi, cioè la somma delle probabilità. Le regole della probabilità ordinaria tornano da sole, ogni volta che le fasi vengono rimescolate. Questo è il mondo di ogni giorno.
 
-::: approfondimento Quale strada è la più breve?
+::: approfondimento Principio del tempo minimo
 Fra una lampada e l'occhio la luce ha infinite strade, comprese quelle che fanno giri assurdi. Attorno alla strada più rapida, però, quelle vicine hanno quasi la stessa durata, e quindi quasi la stessa fase: le frecce si allineano. Lontano da lì strade vicine hanno fasi molto diverse, e le frecce girano in tondo. Resta il contributo della strada più rapida e delle sue vicine. Che la luce «scelga» il percorso più veloce, come diceva Fermat, è il risultato di questa somma.
 :::
 
@@ -108,7 +108,7 @@ Se le fasi sono indipendenti e uniformi sul cerchio, ogni coseno ha media zero. 
 
 ## Esempi svolti {#esempi}
 
-::: esempio La bolla, con i numeri
+::: esempio Riflessione di una lamina d'acqua saponata
 Ogni faccia riflette il $2\%$, e l'acqua ha indice $n=1{,}33$. Quanta luce verde, $\lambda=550$ nanometri, può tornare indietro al massimo? Per quale spessore? E per quale ne torna zero?
 
 **Il massimo.** Le due frecce sono lunghe $r=\sqrt{0{,}02}\approx0{,}141$. Allineate danno $(2r)^2=4\cdot0{,}02=0{,}08$: l'$8\%$, il doppio della somma.
@@ -118,7 +118,7 @@ Ogni faccia riflette il $2\%$, e l'acqua ha indice $n=1{,}33$. Quanta luce verde
 **Gli zeri.** Per $e=\tfrac\lambda{2n}\approx207$ nanometri, e per $e$ vicino a zero. Nel secondo caso si spengono tutti i colori insieme: è la macchia nera.
 :::
 
-::: esempio Due tappe, due finali
+::: esempio Ampiezze lungo percorsi con una tappa intermedia
 Da una sorgente si raggiungono due stazioni con ampiezze $0{,}6$ e $0{,}8$. Dalla prima si va al finale $X$ con ampiezza $0{,}8$ e al finale $Y$ con $0{,}6$; dalla seconda a $X$ con $-0{,}6$ e a $Y$ con $0{,}8$. Quanto sono probabili i due finali? E se una spia annota la stazione?
 
 **Senza spia.** Per $X$: $0{,}6\cdot0{,}8-0{,}8\cdot0{,}6=0$. Per $Y$: $0{,}6\cdot0{,}6+0{,}8\cdot0{,}8=1$. Si arriva sempre in $Y$.
@@ -128,7 +128,7 @@ Da una sorgente si raggiungono due stazioni con ampiezze $0{,}6$ e $0{,}8$. Dall
 **La lettura.** Nel primo caso si sono moltiplicate due matrici, nel secondo si sono moltiplicate le tabelle dei quadrati. Danno risultati diversi perché il quadrato di una somma è diverso dalla somma dei quadrati.
 :::
 
-::: esempio I colori di un disco
+::: esempio Diffrazione da un compact disc
 Le piste di un compact disc distano $1{,}6$ micrometri. A quale angolo dalla perpendicolare si rinforzano tutte, per la luce rossa di $650$ nanometri e per quella blu di $450$?
 
 **La condizione.** Piste vicine hanno strade che differiscono di $g\sin\vartheta$, con $g=1{,}6\ \mu\text{m}$. Le frecce si allineano quando la differenza vale $\lambda$.
@@ -167,21 +167,21 @@ A $5$ nanometri la pellicola è nera per tutti i colori. A $100$ li riflette qua
 
 ## Gli errori tipici {#errori}
 
-::: errore Elevare al quadrato troppo presto
+::: errore Quadrato calcolato prima della somma
 Calcolare la probabilità di ogni strada e poi sommare è la terza regola, che vale per finali distinguibili. Prima di fare il conto conviene chiedersi: potrei sapere, guardando ovunque, quale strada è stata percorsa? Se la risposta è no, si sommano le ampiezze.
 :::
 
-::: errore Sommare le lunghezze delle frecce
+::: errore Somma dei moduli al posto delle ampiezze
 Due frecce lunghe $0{,}3$ e $0{,}4$ possono dare una somma di qualunque lunghezza fra $0{,}1$ e $0{,}7$. A metà strada, se sono perpendicolari, dà $0{,}5$: lì la probabilità coincide con quella ordinaria.
 :::
 
-::: errore Dove finisce la luce che manca?
+::: errore Conservazione della luce in un minimo
 Quando la pellicola riflette lo $0\%$, tutta la luce passa oltre. L'interferenza sposta la probabilità da un finale all'altro, e la somma su tutti i finali resta $1$. Un conto che dà un totale diverso ha dimenticato una strada o un segno.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due frecce [base]
+::: esercizio Probabilità di due ampiezze sfasate [base]
 Due strade hanno ampiezze di modulo $0{,}3$ ciascuna. Quanto vale la probabilità se la fase fra le due è $0°$, $90°$, $180°$? In quale caso coincide con quella ordinaria?
 >>> soluzione
 **A $0°$** la somma è lunga $0{,}6$: $P=0{,}36$. **A $180°$** è zero.
@@ -189,7 +189,7 @@ Due strade hanno ampiezze di modulo $0{,}3$ ciascuna. Quanto vale la probabilit�
 **A $90°$**, per Pitagora, $P=0{,}3^2+0{,}3^2=0{,}18$: è il valore ordinario.
 :::
 
-::: esercizio Quante strade ci sono? [base]
+::: esercizio Numero di percorsi attraverso due pareti [base]
 Fra la sorgente e lo schermo si mettono due pareti, la prima con due fenditure e la seconda con tre. Quante strade portano a un punto dello schermo? Quanti prodotti di ampiezze servono, se ogni strada ha tre tappe? E con dieci pareti da due fenditure?
 >>> soluzione
 **Le strade** sono $2\cdot3=6$. Ognuna moltiplica tre ampiezze: sorgente e prima parete, prima e seconda, seconda e schermo.
@@ -197,7 +197,7 @@ Fra la sorgente e lo schermo si mettono due pareti, la prima con due fenditure e
 **Con dieci pareti** le strade sono $2^{10}=1024$. Il prodotto di matrici evita di elencarle: tiene due numeri per volta, uno per fenditura.
 :::
 
-::: esercizio Occhiali senza riflessi [medio]
+::: esercizio Strato antiriflesso [medio]
 Su una lente si deposita uno strato di indice $1{,}38$, compreso fra quello dell'aria e quello del vetro. Le due riflessioni aggiungono entrambe mezzo giro. Quale spessore minimo spegne i riflessi verdi, $\lambda=550$ nanometri? Perché le lenti trattate hanno un riflesso violaceo?
 >>> soluzione
 **La condizione.** I due mezzi giri si compensano: conta solo la strada in più, $2ne$. Per annullare serve mezza lunghezza d'onda: $2ne=\tfrac\lambda2$.
@@ -207,7 +207,7 @@ Su una lente si deposita uno strato di indice $1{,}38$, compreso fra quello dell
 **Il colore.** Per il rosso e per il blu l'annullamento è incompleto. Insieme danno il viola.
 :::
 
-::: esercizio Cento lampadine o un laser [medio]
+::: esercizio Sorgenti coerenti e incoerenti [medio]
 Cento sorgenti uguali mandano ciascuna un'ampiezza di modulo $a$ sullo stesso punto. Quanto è intensa la luce, rispetto a una sola, se le fasi sono tutte uguali? E se cambiano a caso? Che cosa accade altrove, nel primo caso?
 >>> soluzione
 **Fasi uguali.** $(100a)^2=10\,000\,a^2$: diecimila volte.
@@ -217,7 +217,7 @@ Cento sorgenti uguali mandano ciascuna un'ampiezza di modulo $a$ sullo stesso pu
 **Altrove** la luce manca: l'energia totale è la stessa, concentrata in un'area cento volte più piccola. È ciò che rende sottile un raggio laser.
 :::
 
-::: esercizio Due strade dentro una matrice [avanzato]
+::: esercizio Ampiezze composte con il prodotto di matrici [avanzato]
 Un apparato trasforma le ampiezze di due stazioni con $M=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$. Partendo dalla prima stazione, calcola la probabilità di trovarsi nella seconda dopo un apparato e dopo due. Confrontala, per $\alpha=30°$, con quella che si otterrebbe registrando la stazione fra i due. Per quale numero di apparati si arriva alla seconda con certezza?
 >>> soluzione
 **Le ampiezze.** $M^2$ è la rotazione di $2\alpha$. Le probabilità sono $\sin^2\alpha$ e $\sin^22\alpha$: a $30°$ valgono $\tfrac14$ e $\tfrac34$.
@@ -229,21 +229,21 @@ Un apparato trasforma le ampiezze di due stazioni con $M=\begin{pmatrix}\cos\alp
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si somma?
+::: domanda Grandezza sommata fra percorsi alternativi
 Un fotone può arrivare a un rivelatore per due strade di pari lunghezza. Su una delle due un filtro gli cambia la polarizzazione, che il rivelatore ignora. Come si calcola la probabilità?
 (x) Sommando le probabilità, se le due polarizzazioni sono perpendicolari. | I due finali si potrebbero distinguere con un altro strumento.
 ( ) Moltiplicando le ampiezze delle due strade. | Si moltiplicano le tappe di una stessa strada.
 ( ) Sommando le ampiezze, perché il rivelatore non distingue. | La polarizzazione porta la traccia, anche se quel rivelatore la ignora.
 :::
 
-::: domanda Più strade, meno luce
+::: domanda Attenuazione prodotta da una terza strada
 Con due strade aperte un punto è illuminato. Se ne apre una terza e diventa buio. È possibile?
 ( ) No, una strada in più aggiunge sempre probabilità. | Vale per finali distinguibili.
 ( ) Sì, ma solo se la terza strada assorbe luce. | Basta la fase giusta, senza alcun assorbimento.
 (x) Sì, se la terza freccia riporta le prime due alla partenza. | Accade con tre frecce uguali a $120°$.
 :::
 
-::: domanda Il mondo di ogni giorno
+::: domanda Assenza di interferenza fra lampadine ordinarie
 Perché due lampadine sullo stesso muro non fanno strisce?
 (x) Perché la fase fra le due cambia di continuo, e in media le strisce si cancellano. | Resta la somma delle due luci.
 ( ) Perché sono troppo deboli. | Le strisce si formano anche con un fotone alla volta.

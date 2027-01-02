@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Disegnare senza calcolatrice
+::: problema Informazioni ricavabili dalle derivate
 Un programma disegna un grafico calcolando mille punti. Una persona può fare di meglio con cinque. Quali cinque informazioni bastano per disegnare a mano $f(x)=\tfrac x{x^2+1}$, e per essere certi che niente di importante sia rimasto fuori dallo schermo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Derivata nulla
+::: previsione Significato di una derivata nulla
 In un punto interno la derivata vale zero. Che cosa si può concludere?
 ( ) C'è un massimo.
 ( ) C'è un massimo oppure un minimo.
@@ -82,7 +82,7 @@ Per il massimo assoluto su un intervallo chiuso si confrontano pochi valori: que
 
 La derivata seconda serve anche per stimare quanto conta un errore attorno a un minimo: vicino a $c$ si ha $f(x)\approx f(c)+\tfrac12f''(c)(x-c)^2$. Un minimo con $f''$ grande è una valle stretta, dove sbagliare costa; con $f''$ piccola è un fondo largo, dove molte scelte sono quasi equivalenti.
 
-::: approfondimento Leggere una curva sul giornale
+::: approfondimento Derivata seconda nel linguaggio comune
 «L'aumento dei prezzi rallenta» è una frase sulla derivata seconda, e viene spesso letta come se i prezzi calassero. Se $P(t)$ è il livello dei prezzi, l'inflazione è legata a $P'$. Un'inflazione che scende dal $5\%$ al $3\%$ significa $P''<0$ con $P'>0$: i prezzi salgono ancora, meno in fretta. Lo stesso equivoco accompagna le notizie su debiti, contagi e consumi di energia. Durante un'epidemia il flesso della curva dei casi totali è il momento in cui i nuovi casi giornalieri raggiungono il massimo: chi guarda il totale vede ancora una salita ripida, chi guarda la pendenza sa che il peggio, in termini di velocità, è lì. Distinguere una grandezza dalla sua variazione, e la variazione dalla sua variazione, è uno degli usi più quotidiani di questa lezione.
 :::
 
@@ -96,7 +96,7 @@ La derivata seconda serve anche per stimare quanto conta un errore attorno a un 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Uno studio completo
+::: esempio Studio di una funzione razionale
 Studiare $f(x)=\dfrac x{x^2+1}$.
 
 **Dominio, simmetria, limiti.** Esiste ovunque, è dispari, $f\to0$ per $x\to\pm\infty$: l'asse orizzontale è un asintoto.
@@ -108,7 +108,7 @@ Studiare $f(x)=\dfrac x{x^2+1}$.
 **Il disegno.** Arriva da sotto l'asse, scende a $-\tfrac12$, attraversa l'origine con pendenza $1$, sale a $\tfrac12$ e si riavvicina all'asse. Cinque punti, nessuna sorpresa fuori dallo schermo.
 :::
 
-::: esempio Contare le soluzioni
+::: esempio Numero di soluzioni al variare di un parametro
 Quante soluzioni ha $x\,e^{-x}=k$, al variare di $k$?
 
 **Lo studio.** $f'=(1-x)e^{-x}$: sale fino a $f(1)=\tfrac1e\approx0{,}368$ e poi scende. $f\to-\infty$ a sinistra e $f\to0^+$ a destra.
@@ -118,7 +118,7 @@ Quante soluzioni ha $x\,e^{-x}=k$, al variare di $k$?
 **La lettura.** Il numero di soluzioni si legge sul grafico, anche quando risolvere l'equazione con una formula è impossibile.
 :::
 
-::: esempio Massimo assoluto
+::: esempio Estremi assoluti su un intervallo
 Trovare massimo e minimo di $f(x)=x^4-2x^2$ su $[-1,2]$.
 
 **I punti stazionari.** $4x^3-4x=4x(x-1)(x+1)$: $-1$, $0$, $1$.
@@ -156,21 +156,21 @@ x^4 - 2 x^2
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiamare estremo ogni punto stazionario
+::: errore Punto stazionario scambiato per estremo
 In $x^3$ la derivata si annulla e la funzione continua a salire. Decide il cambio di segno di $f'$.
 :::
 
-::: errore Trascurare spigoli ed estremi
+::: errore Punti angolosi ed estremi del dominio trascurati
 Il minimo di $|x|$ è in $0$, dove la derivata manca. Il massimo di $x$ su $[0,1]$ è in $1$, dove vale $1$. Entrambi sfuggono a chi risolve soltanto $f'=0$.
 :::
 
-::: errore Fidarsi della finestra
+::: errore Affidamento alla scala del grafico
 Il grafico di $x+\tfrac{\sin(50x)}{100}$ su $[-10,10]$ sembra una retta. Ingrandito mostra oscillazioni con pendenza che va da $0{,}5$ a $1{,}5$. La derivata le vede subito.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere le derivate [base]
+::: esercizio Crescita e concavità di un polinomio [base]
 Studia crescita e curvatura di $f(x)=x^3-3x^2+2$: estremi locali, flesso, disegno.
 >>> soluzione
 **Prima.** $3x(x-2)$: massimo locale in $0$, $f=2$; minimo locale in $2$, $f=-2$.
@@ -178,7 +178,7 @@ Studia crescita e curvatura di $f(x)=x^3-3x^2+2$: estremi locali, flesso, disegn
 **Seconda.** $6x-6$: concava prima di $1$, convessa dopo. Flesso in $(1,0)$, che è anche uno zero.
 :::
 
-::: esercizio Massimo e minimo su un intervallo [base]
+::: esercizio Estremi di $x+\tfrac4x$ su un intervallo [base]
 Trova massimo e minimo di $f(x)=x+\tfrac4x$ su $[1,5]$.
 >>> soluzione
 **Il punto stazionario.** $1-\tfrac4{x^2}=0$ dà $x=2$, $f=4$.
@@ -186,7 +186,7 @@ Trova massimo e minimo di $f(x)=x+\tfrac4x$ su $[1,5]$.
 **Gli estremi.** $f(1)=5$, $f(5)=5{,}8$. Minimo $4$, massimo $5{,}8$.
 :::
 
-::: esercizio Una crescita con un tetto [medio]
+::: esercizio Flesso della curva logistica [medio]
 La diffusione di un prodotto segue $f(t)=\dfrac{1000}{1+9e^{-t}}$, con $t$ in mesi. Quanti utenti all'inizio e alla fine? Quando si cresce più in fretta?
 >>> soluzione
 **Gli estremi.** $f(0)=100$; $f\to1000$.
@@ -196,7 +196,7 @@ La diffusione di un prodotto segue $f(t)=\dfrac{1000}{1+9e^{-t}}$, con $t$ in me
 **L'istante.** $9e^{-t}=1$, $t=\ln9\approx2{,}2$ mesi, con $250$ utenti in più al mese. È il flesso.
 :::
 
-::: esercizio Funzioni e parametri [medio]
+::: esercizio Invertibilità al variare di un parametro [medio]
 Per quali $a$ la funzione $f(x)=x^3+ax$ è invertibile su tutta la retta? Che cosa accade ai due estremi quando $a$ sale verso $0$?
 >>> soluzione
 **La derivata.** $3x^2+a$: positiva o nulla ovunque se $a\ge0$, e la funzione cresce.
@@ -206,7 +206,7 @@ Per quali $a$ la funzione $f(x)=x^3+ax$ è invertibile su tutta la retta? Che co
 **Il passaggio.** Per $a\to0^-$ massimo e minimo si avvicinano e si annullano a vicenda nell'origine. Questo incontro si chiama biforcazione, e descrive come un sistema perde due stati di equilibrio in un colpo.
 :::
 
-::: esercizio Medie e convessità [avanzato]
+::: esercizio Disuguaglianza delle medie per funzioni convesse [avanzato]
 Dimostra che se $f$ è convessa allora $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)+f(b)}2$. Usalo con $f=-\ln x$ per confrontare media aritmetica e geometrica.
 >>> soluzione
 **Il punto medio.** Sia $m=\tfrac{a+b}2$. La curva sta sopra la tangente in $m$: $f(a)\ge f(m)+f'(m)(a-m)$, e lo stesso per $b$.
@@ -220,21 +220,21 @@ Dimostra che se $f$ è convessa allora $f\left(\tfrac{a+b}2\right)\le\tfrac{f(a)
 
 ## Hai capito? {#domande}
 
-::: domanda Una notizia da tradurre
+::: domanda Segni delle prime due derivate
 «Il debito cresce ancora, sempre più lentamente.» In simboli:
 ( ) $D'<0$ | Il debito cala: la frase dice il contrario.
 (x) $D'>0$ e $D''<0$ | Cresce, con pendenza che diminuisce.
 ( ) $D'>0$ e $D''>0$ | Crescerebbe sempre più in fretta.
 :::
 
-::: domanda Il criterio che tace
+::: domanda Criterio della derivata seconda inconcludente
 In $c$ si ha $f'(c)=0$ e $f''(c)=0$. Allora $c$:
 ( ) È un flesso. | $x^4$ in zero ha entrambe nulle, e un minimo.
 ( ) È un minimo. | $x^3$ in zero ha entrambe nulle, e un flesso.
 (x) Va studiato guardando il segno di $f'$ attorno. | Le due derivate in quel punto lasciano aperte tutte le possibilità.
 :::
 
-::: domanda Il vantaggio della convessità
+::: domanda Convessità e minimi globali
 Perché in ottimizzazione si cercano funzioni convesse?
 (x) Un punto stazionario trovato vicino è anche il minimo di tutta la funzione. | La curva sta sopra la tangente orizzontale ovunque.
 ( ) Hanno sempre un minimo. | $e^x$ è convessa e si avvicina a zero senza raggiungerlo.

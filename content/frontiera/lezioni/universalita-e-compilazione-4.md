@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Mille qubit su un portatile
+::: problema Simulazione classica di circuiti di Clifford
 Un circuito usa mille qubit, migliaia di $H$, $S$ e CNOT, e finisce con mille misure. Il suo stato intermedio ha $2^{1000}$ ampiezze, un numero di $302$ cifre. Eppure un portatile ne simula le misure in pochi secondi, senza approssimare nulla. Dove sono finite tutte quelle ampiezze?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio ogni riga è una misura di gruppo con esito certo. Una lettera per qubit: $Z$, $X$, $Y$, oppure $I$ se quel qubit non partecipa. Il segno è l'esito.
 
-::: previsione Quante righe per tre qubit?
+::: previsione Descrizione con generatori
 Lo stato di tre qubit ha otto ampiezze. Quante righe servono per individuarlo, se una descrizione a righe esiste?
 ( ) Otto, una per ampiezza.
 ( ) Sei, due per qubit.
@@ -88,7 +88,7 @@ Il teorema dice qualcosa di sorprendente. Questi circuiti creano sovrapposizioni
 | Toffoli, con un qubit di servizio e una misura a metà circuito | $4$ |
 | giro qualunque, a meno di $10^{-10}$ | circa $100$ |
 
-::: approfondimento Perché una T corretta costa tanto
+::: approfondimento Costo della porta $T$ corretta
 Per proteggere un calcolo ogni qubit viene scritto su molti qubit fisici. Bryan Eastin ed Emanuel Knill hanno dimostrato nel $2009$ che nessun codice di questo tipo permette di eseguire **tutte** le porte nel modo più semplice e sicuro, agendo su ogni qubit fisico per conto suo. Nei codici più usati la porta che resta fuori è la $T$.
 
 La si ottiene consumando uno stato preparato a parte, detto **stato magico**, che va raffinato: Sergey Bravyi e Alexei Kitaev mostrarono nel $2005$ come ricavare da $15$ copie con errore $p$ una copia con errore circa $35\,p^3$. Per anni la fabbrica degli stati magici ha occupato gran parte della macchina immaginata. Metodi più recenti la rimpiccioliscono, e per questo le stime scendono: per rompere una chiave RSA da $2048$ bit si parlava nel $2019$ di venti milioni di qubit per otto ore, e nel $2025$ di meno di un milione per meno di una settimana.
@@ -110,7 +110,7 @@ Ne segue che in questi circuiti ogni bit letto è o certo o una moneta equa. Una
 
 ## Esempi svolti {#esempi}
 
-::: esempio Seguire tre qubit
+::: esempio Evoluzione dei generatori di uno stato GHZ
 Parti da $\ket{000}$ e applica $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$.
 
 **La partenza.** $ZII$, $IZI$, $IIZ$.
@@ -124,7 +124,7 @@ Parti da $\ket{000}$ e applica $H_2$, $\mathrm{CNOT}_{21}$, $\mathrm{CNOT}_{10}$
 **La lettura.** $ZZI$ e $IZZ$ dicono che i tre bit sono sempre uguali, $XXX$ che la somma dei due casi ha il segno più: è $\tfrac1{\sqrt2}(\ket{000}+\ket{111})$.
 :::
 
-::: esempio Una fabbrica di stati magici
+::: esempio Distillazione di stati magici
 Le $T$ fisiche sbagliano una volta su mille. Un calcolo ne richiede $10^{9}$, e si accetta un errore complessivo dell'$1\%$. Quanti giri di raffinazione servono? Quante copie si consumano?
 
 **L'errore ammesso.** $\tfrac{0{,}01}{10^9}=10^{-11}$ per ogni $T$.
@@ -136,7 +136,7 @@ Le $T$ fisiche sbagliano una volta su mille. Un calcolo ne richiede $10^{9}$, e 
 **Il costo.** $15\cdot15=225$ copie per ogni $T$ buona. Si capisce perché chi scrive algoritmi le conta.
 :::
 
-::: esempio Riconoscere un circuito facile
+::: esempio Riconoscimento di un circuito simulabile
 Il circuito che crea la coppia più intrecciata, e poi la usa per trasportare uno stato, contiene $H$, CNOT e correzioni $X$ e $Z$. Si può simulare con le righe?
 
 **Le porte.** $Z=SS$ e $X=HZH$: tutte appartengono all'elenco.
@@ -189,21 +189,21 @@ La prima riga è l'elenco del laboratorio. Le altre riguardano mille qubit in ca
 
 ## Gli errori tipici {#errori}
 
-::: errore Pensare che la forza venga solo dall'entanglement
+::: errore Vantaggio attribuito al solo intreccio
 I circuiti di $H$, $S$ e CNOT ne producono quanto se ne vuole, e si simulano facilmente. L'entanglement è necessario, e da solo è insufficiente.
 :::
 
-::: errore Contare la T come le altre porte
+::: errore Porta $T$ contata come le altre
 Sulle macchine di oggi, senza correzione, un giro attorno a $z$ è quasi gratuito e il costo sta nelle porte doppie. Sulle macchine corrette il conto si capovolge. Prima di accorciare un circuito bisogna sapere per quale macchina.
 :::
 
-::: errore Leggere le stime come date
+::: errore Stime di risorse lette come previsioni
 «Meno di un milione di qubit» descrive una macchina che si potrebbe costruire se ogni parte funzionasse come previsto. Le stime sono scese di molto in pochi anni, e dicono quanto è grande il problema; il giorno in cui sarà risolto resta un'altra domanda.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Aggiornare le righe [base]
+::: esercizio Aggiornamento dei generatori [base]
 Parti da $\ket{00}$, con le righe $ZI$ e $IZ$. Applica $H_1$, $\mathrm{CNOT}_{10}$, $S_1$. Quali righe ottieni?
 >>> soluzione
 **Dopo la H.** $XI$, $IZ$.
@@ -213,7 +213,7 @@ Parti da $\ket{00}$, con le righe $ZI$ e $IZ$. Applica $H_1$, $\mathrm{CNOT}_{10
 **Dopo la S.** Sul qubit $1$ la $X$ diventa $Y$ e la $Z$ resta: $YX$, $ZZ$.
 :::
 
-::: esercizio Che cosa si legge [base]
+::: esercizio Letture previste dai generatori [base]
 Uno stato di due qubit ha le righe $-ZZ$ e $+XX$. Che cosa si legge misurando i due qubit? E il primo da solo?
 >>> soluzione
 **I due insieme.** $-ZZ$ dice che i bit sono sempre diversi: $01$ o $10$.
@@ -221,7 +221,7 @@ Uno stato di due qubit ha le righe $-ZZ$ e $+XX$. Che cosa si legge misurando i 
 **Il primo da solo.** $ZI$ cambia segno scambiandosi con $XX$: è una moneta equa.
 :::
 
-::: esercizio Il preventivo di un sommatore [medio]
+::: esercizio Risorse per mille somme [medio]
 Un algoritmo esegue mille somme di numeri da $64$ bit. Ogni somma usa circa $64$ Toffoli. Quante $T$ servono con la Toffoli da sette? E con quella da quattro? A una $T$ ogni microsecondo, quanto dura il calcolo nei due casi?
 >>> soluzione
 **Le Toffoli.** $1000\cdot64=64\,000$.
@@ -231,7 +231,7 @@ Un algoritmo esegue mille somme di numeri da $64$ bit. Ogni somma usa circa $64$
 **Il tempo.** $0{,}45$ secondi e $0{,}26$ secondi. Il confronto con un processore ordinario, che fa mille somme in meno di un milionesimo di secondo, ricorda che il vantaggio va cercato altrove.
 :::
 
-::: esercizio Righe che non possono stare insieme [medio]
+::: esercizio Compatibilità dei generatori [medio]
 Può esistere uno stato con le righe $+ZI$ e $+XI$? E uno con $+XX$ e $+ZZ$ e $+YY$?
 >>> soluzione
 **Il primo caso.** $X$ e $Z$ sullo stesso qubit cambiano segno scambiandosi. Se fossero vere entrambe si avrebbe $\ket\psi=XZ\ket\psi=-ZX\ket\psi=-\ket\psi$: impossibile.
@@ -239,7 +239,7 @@ Può esistere uno stato con le righe $+ZI$ e $+XI$? E uno con $+XX$ e $+ZZ$ e $+
 **Il secondo.** $XX$ e $ZZ$ si scambiano, e il loro prodotto è $(XZ)(XZ)=(-iY)(-iY)=-YY$. La terza riga è quindi obbligata: deve essere $-YY$, e $+YY$ è impossibile.
 :::
 
-::: esercizio Una T che si può spostare [avanzato]
+::: esercizio Iniezione di uno stato magico [avanzato]
 Vuoi applicare $T$ a un qubit nello stato $a\ket0+b\ket1$ usando soltanto $H$, $S$, CNOT, una misura e un secondo qubit già preparato in $\ket A=\tfrac1{\sqrt2}(\ket0+e^{i\pi/4}\ket1)$. Applica un CNOT dal qubit dei dati a quello preparato, e misura quest'ultimo. Che cosa resta sul primo nei due casi? Come si rimedia?
 >>> soluzione
 **Dopo il CNOT.** Con $\omega=e^{i\pi/4}$: $\tfrac1{\sqrt2}\bigl(a\ket{00}+a\omega\ket{01}+b\ket{11}+b\omega\ket{10}\bigr)$.
@@ -253,21 +253,21 @@ Vuoi applicare $T$ a un qubit nello stato $a\ket0+b\ket1$ usando soltanto $H$, $
 
 ## Hai capito? {#domande}
 
-::: domanda Mille qubit e un vantaggio
+::: domanda Valutazione di un vantaggio dichiarato
 Un'azienda annuncia un calcolo su mille qubit, fatto di sole porte $H$, $S$ e CNOT, e sostiene che nessun calcolatore ordinario potrebbe rifarlo. Che cosa rispondi?
 (x) È falso: bastano mille righe di lettere, aggiornate porta per porta. | È il teorema di Gottesman e Knill.
 ( ) È vero: le ampiezze sono $2^{1000}$. | Le ampiezze sono tante, e una descrizione breve ne fa a meno.
 ( ) Dipende da quanto entanglement si crea. | Con queste porte si simula facilmente anche il più forte.
 :::
 
-::: domanda Una probabilità rivelatrice
+::: domanda Probabilità incompatibili con circuiti di Clifford
 Un circuito con partenza a zero legge $1$ su un qubit nel $15\%$ dei casi. Che cosa si può concludere, se la macchina è perfetta?
 ( ) Usa molti CNOT. | I CNOT da soli producono certezze o monete eque.
 ( ) Le esecuzioni sono poche. | La domanda riguarda la probabilità vera, che non dipende da quante volte si prova.
 (x) Contiene porte oltre a $H$, $S$ e CNOT. | Con quelle sole le probabilità di un bit sono $0$, $\tfrac12$ e $1$.
 :::
 
-::: domanda Dove risparmiare
+::: domanda Priorità con correzione degli errori
 Un circuito per una macchina con correzione degli errori ha $400$ CNOT e $300$ $T$. Puoi scegliere fra togliere $200$ CNOT e togliere $100$ $T$. Che cosa scegli?
 (x) Togliere le $T$. | Ognuna consuma uno stato magico raffinato, e i CNOT sono relativamente economici.
 ( ) Togliere i CNOT, che sono di più. | Il numero conta insieme al costo di ciascuna porta.

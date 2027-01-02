@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La rata giusta
+::: problema Ammortamento di un prestito
 Una banca presta $150\,000$ euro al $3\%$ annuo, da restituire in $25$ anni con rate mensili tutte uguali. Dividendo il capitale per $300$ mesi la rata sarebbe $500$ euro. Quanto si paga davvero, e perché tanto di più?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Gradini a uno o a due
+::: previsione Salite di una scala a passi di uno o due
 Una scala ha $10$ gradini. A ogni passo se ne sale uno, oppure due. In quanti modi si può salire?
 ( ) $10$
 ( ) $55$
@@ -78,7 +78,7 @@ Contare i modi. La regola dell'ultimo passo produce ricorrenze di ordine diverso
 
 Nell'ultima riga l'indice si dimezza, invece di diminuire di uno. Si riporta al caso noto ponendo $n=2^k$ e $b_k=T(2^k)$: allora $b_k=2b_{k-1}+2^k$, e la soluzione $b_k=k\,2^k$ dà $T(n)=n\log_2n$. Il numero delle divisioni a metà, $\log_2n$, moltiplica il lavoro di un livello.
 
-::: approfondimento I conigli di Leonardo
+::: approfondimento Problema dei conigli di Fibonacci
 Nel *Liber abaci*, scritto nel 1202, Leonardo Pisano chiede quante coppie di conigli si avranno in un anno partendo da una, se ogni coppia ne genera un'altra ogni mese a partire dal secondo mese di vita, e nessuna muore. Le coppie del mese $n$ sono quelle del mese prima, più una nuova per ciascuna coppia che c'era già due mesi prima: ecco la regola. Il modello è ingenuo di proposito, e basta poco per renderlo utile. Si dividono gli individui in classi di età, a ciascuna si danno una fertilità e una probabilità di sopravvivere, e il conto diventa una moltiplicazione per una matrice, introdotta da Patrick Leslie negli anni Quaranta. L'autovalore più grande dice se la popolazione cresce o si estingue, e l'autovettore la proporzione stabile fra giovani e adulti. I demografi e i biologi che proteggono le specie rare usano ancora questo schema. I matematici indiani conoscevano la stessa successione molti secoli prima, contando i versi composti di sillabe brevi e lunghe: è il problema della scala a passi da uno e da due.
 :::
 
@@ -90,7 +90,7 @@ Nel *Liber abaci*, scritto nel 1202, Leonardo Pisano chiede quante coppie di con
 
 ## Esempi svolti {#esempi}
 
-::: esempio La risposta della banca
+::: esempio Calcolo di una rata costante
 $D_0=150\,000$, $i=0{,}0025$, $N=300$.
 
 **La rata.** $\dfrac{375}{1-1{,}0025^{-300}}\approx711{,}32$ euro.
@@ -102,7 +102,7 @@ $D_0=150\,000$, $i=0{,}0025$, $N=300$.
 **La soglia.** Con una rata di $375$ euro il debito resterebbe fermo per sempre.
 :::
 
-::: esempio Password senza cifre uguali vicine
+::: esempio Parole binarie prive di uni consecutivi
 Quante parole di $n$ cifre binarie evitano due $1$ consecutivi? E quante sono, su tutte, per $n=10$?
 
 **La regola.** Finisce con $0$: il resto è una qualsiasi parola buona di $n-1$ cifre. Finisce con $1$: prima c'è uno $0$, e il resto ne ha $n-2$.
@@ -112,7 +112,7 @@ Quante parole di $n$ cifre binarie evitano due $1$ consecutivi? E quante sono, s
 **La quota.** $\tfrac{144}{1024}\approx14\%$, e cala di circa un quinto a ogni cifra in più, perché $\tfrac\varphi2\approx0{,}81$.
 :::
 
-::: esempio Tutti con il cappello sbagliato
+::: esempio Permutazioni senza punti fissi
 Dieci persone riprendono a caso il cappello. Con quale probabilità nessuno trova il proprio?
 
 **La ricorrenza.** $d_1=0$, $d_2=1$, $d_3=2(1+0)=2$, $d_4=3(2+1)=9$, $d_5=44$, $\dots$, $d_{10}=1\,334\,961$.
@@ -156,21 +156,21 @@ Con $400$ euro al mese ci si libera del debito in più di novant'anni, pagando i
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare lo stesso caso due volte
+::: errore Doppio conteggio in una tassellazione
 Nel corridoio, dire «l'ultimo quadrato $2\times2$ si riempie in tre modi: piastra, due sdraiate, due in piedi» conta due volte le configurazioni che finiscono con una tessera in piedi. I casi finali devono escludersi a vicenda.
 :::
 
-::: errore Sbagliare il caso zero
+::: errore Valore iniziale errato
 $s_0=0$ per la scala darebbe $s_2=1$ invece di $2$. Zero gradini si salgono in un modo solo, stando fermi, e il controllo sui primi casi lo rivela subito.
 :::
 
-::: errore Confondere tasso annuo e mensile
+::: errore Tasso annuo e tasso mensile
 $3\%$ annuo diviso per dodici dà $0{,}25\%$ al mese, che composto fa $1{,}0025^{12}-1\approx3{,}04\%$. Le banche dichiarano entrambi i numeri, con nomi diversi: conviene sapere quale si sta leggendo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una scala più lunga [base]
+::: esercizio Salite con passi fino a tre gradini [base]
 Con passi da $1$, $2$ o $3$ gradini, in quanti modi si sale una scala di $7$ gradini?
 >>> soluzione
 **I primi valori.** $s_0=1$, $s_1=1$, $s_2=2$.
@@ -180,7 +180,7 @@ Con passi da $1$, $2$ o $3$ gradini, in quanti modi si sale una scala di $7$ gra
 **La risposta.** $s_7=44$.
 :::
 
-::: esercizio Risparmiare ogni mese [base]
+::: esercizio Accumulo con versamenti mensili [base]
 Si versano $100$ euro alla fine di ogni mese in un conto che rende lo $0{,}2\%$ al mese. Scrivi la ricorrenza e calcola il saldo dopo $10$ anni.
 >>> soluzione
 **La regola.** $S_n=1{,}002\,S_{n-1}+100$, $S_0=0$.
@@ -190,7 +190,7 @@ Si versano $100$ euro alla fine di ogni mese in un conto che rende lo $0{,}2\%$ 
 **Dopo $120$ mesi.** $50\,000\,(1{,}270944-1)\approx13\,547$ euro, di cui $12\,000$ versati.
 :::
 
-::: esercizio Tessere colorate [medio]
+::: esercizio Tassellazioni con tessere colorate [medio]
 Una striscia di $n$ caselle si copre con tessere lunghe $1$, rosse o blu, e tessere lunghe $2$, verdi. Trova la ricorrenza, i primi cinque valori, e la velocità di crescita.
 >>> soluzione
 **L'ultima tessera.** Rossa o blu: $2t_{n-1}$. Verde: $t_{n-2}$. Quindi $t_n=2t_{n-1}+t_{n-2}$.
@@ -200,7 +200,7 @@ Una striscia di $n$ caselle si copre con tessere lunghe $1$, rosse o blu, e tess
 **La crescita.** $x^2=2x+1$, radice dominante $1+\sqrt2\approx2{,}414$: $\tfrac{29}{12}\approx2{,}417$.
 :::
 
-::: esercizio Dividere per tre [medio]
+::: esercizio Ricorrenza di un algoritmo ternario [medio]
 Un algoritmo risolve un problema di misura $n$ dividendolo in $3$ parti di misura $\tfrac n3$, più un lavoro $n$. Risolvi $T(n)=3T(\tfrac n3)+n$, $T(1)=0$, per $n=3^k$. Che cosa cambia se le parti da risolvere sono soltanto $2$?
 >>> soluzione
 **La sostituzione.** $b_k=T(3^k)$: $b_k=3b_{k-1}+3^k$. Dividendo per $3^k$, $c_k=c_{k-1}+1$, quindi $c_k=k$.
@@ -210,7 +210,7 @@ Un algoritmo risolve un problema di misura $n$ dividendolo in $3$ parti di misur
 **Con due parti.** $b_k=2b_{k-1}+3^k$. Si prova $b_k=\alpha3^k+\beta2^k$: $\alpha=\tfrac23\alpha+1$ dà $\alpha=3$, e $b_0=0$ dà $\beta=-3$. Quindi $T(n)<3n$: il lavoro si concentra al primo livello.
 :::
 
-::: esercizio Le buste e il numero e [avanzato]
+::: esercizio Frazione limite di permutazioni senza punti fissi [avanzato]
 Da $d_n=(n-1)(d_{n-1}+d_{n-2})$ ricava che $d_n-n\,d_{n-1}=(-1)^n$, e deduci che $\dfrac{d_n}{n!}=1-\dfrac1{1!}+\dfrac1{2!}-\dots+\dfrac{(-1)^n}{n!}$.
 >>> soluzione
 **Una quantità che cambia segno.** Sia $u_n=d_n-n\,d_{n-1}$. Dalla regola $u_n=-d_{n-1}+(n-1)d_{n-2}=-u_{n-1}$.
@@ -224,21 +224,21 @@ Da $d_n=(n-1)(d_{n-1}+d_{n-2})$ ricava che $d_n-n\,d_{n-1}=(-1)^n$, e deduci che
 
 ## Hai capito? {#domande}
 
-::: domanda La rata più alta
+::: domanda Effetto di una rata maggiore
 Per lo stesso prestito si aumenta un poco la rata mensile. Che cosa succede al totale degli interessi?
 ( ) Aumenta, perché si paga di più ogni mese. | Si paga di più, e per molto meno tempo.
 (x) Diminuisce, e il tempo si accorcia. | Il debito scende prima, e gli interessi si calcolano su un debito più piccolo.
 ( ) Resta uguale: dipende soltanto dal tasso. | Dipende dal tasso e da quanto a lungo resta il debito.
 :::
 
-::: domanda Scrivere la regola
+::: domanda Ricorrenza per parole con vincoli
 Quante sequenze di lettere $A$ e $B$ lunghe $n$ evitano tre $B$ di fila? La regola giusta è:
 ( ) $b_n=b_{n-1}+b_{n-2}$ | È quella che evita due $B$ di fila.
 (x) $b_n=b_{n-1}+b_{n-2}+b_{n-3}$ | Finisce con $A$, con $AB$ oppure con $ABB$.
 ( ) $b_n=2b_{n-1}-1$ | Le sequenze da scartare crescono con $n$: una sola è insufficiente.
 :::
 
-::: domanda Il punto fisso del debito
+::: domanda Debito stazionario
 Con tasso mensile dello $0{,}5\%$ e rata di $600$ euro, quale debito resterebbe costante per sempre?
 ( ) $3000$ euro | È $600$ diviso $0{,}2$: il tasso è un altro.
 ( ) Nessuno: pagando, il debito scende sempre. | Se la rata copre soltanto gli interessi, il debito resta com'è.

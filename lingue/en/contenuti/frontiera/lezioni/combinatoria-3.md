@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three languages, one classroom
+::: problema Cardinality of the union of three sets
 Among those enrolled in a course, $42$ know Python, $35$ Java, $30$ C. Fifteen know Python and Java, twelve Python and C, ten Java and C, six all three. How many know at least one language?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Multiples of two, of three, of five
+::: previsione Multiples of at least one given number
 Among the numbers from $1$ to $100$, how many are divisible by at least one of $2$, $3$ and $5$?
 ( ) $103$
 ( ) $71$
@@ -78,7 +78,7 @@ Counting in two ways produces identities. Each of the following reads as two des
 
 Another form of the same spirit is the generalised **pigeonhole principle**. If $N$ objects are in $m$ drawers, the mean is $\tfrac Nm$, and at least one drawer contains $\lceil N/m\rceil$ of them: if all were below the mean, the total would be less than $N$. Fewer than $200\,000$ hairs grow on a head. In a city with $1.4$ million inhabitants there are therefore at least seven with the same number of hairs, and nobody will ever know who.
 
-::: approfondimento Equalities that can be seen
+::: approfondimento Proofs by double counting
 An algebraic proof of $\sum_kk\binom nk=n2^{n-1}$ takes a few lines of simplifications, and in the end one is convinced without knowing why. The proof with the captain can be told aloud: on the left choose a team of $k$ people and then its captain; on the right choose the captain and then, for each of the other $n-1$ people, whether they belong. The teams with a captain are the same. Mathematicians call proofs of this kind **bijective**, and look for them even for formulas already proved, because they reveal a reason. Some are still missing: there are identities known to be true for decades, verified with algebra or by computer, for which nobody has found a correspondence that makes them evident.
 :::
 
@@ -90,7 +90,7 @@ An algebraic proof of $\sum_kk\binom nk=n2^{n-1}$ takes a few lines of simplific
 
 ## Worked examples {#esempi}
 
-::: esempio Counting the primes up to a hundred
+::: esempio Number of primes below one hundred
 A composite number less than or equal to $100$ has a prime divisor at most $10$: one of $2,3,5,7$.
 
 **The sums.** $S_1=50+33+20+14=117$, $S_2=16+10+7+6+4+2=45$, $S_3=3+2+1+0=6$, $S_4=0$.
@@ -100,7 +100,7 @@ A composite number less than or equal to $100$ has a prime divisor at most $10$:
 **The corrections.** $22$ numbers remain. Among them is $1$, to be removed; $2,3,5,7$ are missing, to be added: $22-1+4=25$ primes.
 :::
 
-::: esempio Everyone gets something
+::: esempio Number of surjective functions
 $5$ different presents to $3$ children, and nobody must be left without. In how many ways?
 
 **Without constraint.** Every present chooses its child: $3^5=243$.
@@ -110,7 +110,7 @@ $5$ different presents to $3$ children, and nobody must be left without. In how 
 **The result.** $243-96+3=150$. These are the surjective functions from $5$ to $3$ elements.
 :::
 
-::: esempio Sums along a diagonal
+::: esempio Hockey-stick identity
 Calculate $\binom22+\binom32+\binom42+\dots+\binom{10}2$ without adding.
 
 **The set.** The trios of numbers between $1$ and $11$.
@@ -151,21 +151,21 @@ With divisors that have common factors, like $4,6,10$, the intersection is found
 
 ## Common mistakes {#errori}
 
-::: errore Stopping at the pairs
+::: errore Inclusion-exclusion stopped at the pairs
 $|A|+|B|+|C|$ minus the three intersections removes the centre altogether. The element-by-element check reveals it: balance $3-3=0$.
 :::
 
-::: errore Confusing "only" with "also"
+::: errore Exclusive intersection and full intersection
 "Fifteen know Python and Java" includes those who also know C. The zones of the drawing with exactly two languages are smaller: $15-6=9$.
 :::
 
-::: errore Two counts of different sets
+::: errore Double counting of different sets
 Before writing the equality check that the two counts describe **the same** objects. Counting teams on the left and teams with a captain on the right produces a false identity.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two sets [base]
+::: esercizio Union of two sets [base]
 In a group of $80$ people $50$ speak English, $30$ French and $12$ neither language. How many speak both? How many only English?
 >>> soluzione
 **At least one.** $80-12=68$.
@@ -175,7 +175,7 @@ In a group of $80$ people $50$ speak English, $30$ French and $12$ neither langu
 **Only English.** $50-12=38$.
 :::
 
-::: esercizio Drawers [base]
+::: esercizio Pigeonhole principle [base]
 How many people are needed to be certain that at least two have their birthday in the same month? And at least four?
 >>> soluzione
 **At least two.** $13$, one more than the months.
@@ -183,7 +183,7 @@ How many people are needed to be certain that at least two have their birthday i
 **At least four.** With $36$ people they may be three per month. $37$ are needed.
 :::
 
-::: esercizio Passwords with all the types [medio]
+::: esercizio Words with at least one symbol of each type [medio]
 How many words of $4$ symbols from the alphabet $\{a,b,c,1,2\}$ contain at least one letter and at least one digit? And how many contain each of the three letters at least once?
 >>> soluzione
 **The first.** All $5^4=625$; without letters $2^4=16$; without digits $3^4=81$; without anything $0$: $625-97=528$.
@@ -193,7 +193,7 @@ How many words of $4$ symbols from the alphabet $\{a,b,c,1,2\}$ contain at least
 **The balance.** $625-768+243-16=84$. The check: one doubled letter, $3\cdot\tfrac{4!}{2!}=36$, or one digit, $2\cdot4!=48$.
 :::
 
-::: esercizio An identity to be told [medio]
+::: esercizio Combinatorial proof of an identity [medio]
 Prove, by counting in two ways, that $\binom{2n}2=2\binom n2+n^2$. Then find the analogous formula for $\binom{3n}2$.
 >>> soluzione
 **The set.** The pairs among $2n$ people, split into $n$ in a red shirt and $n$ in a blue one.
@@ -203,7 +203,7 @@ Prove, by counting in two ways, that $\binom{2n}2=2\binom n2+n^2$. Then find the
 **With three colours.** $3\binom n2+3n^2$: three groups, and three pairs of groups.
 :::
 
-::: esercizio Couples that quarrel [avanzato]
+::: esercizio Arrangements without adjacent couples [avanzato]
 Three couples sit in a row on $6$ chairs. In how many ways is nobody next to their own partner?
 >>> soluzione
 **The sets.** $A_i$: couple $i$ is adjacent. An adjacent couple is treated as a block, which can be turned in $2$ ways.
@@ -217,21 +217,21 @@ Three couples sit in a row on $6$ chairs. In how many ways is nobody next to the
 
 ## Did you get it? {#domande}
 
-::: domanda The balance of an element
+::: domanda Count of an element common to four sets
 An element is in exactly four sets. How many times is it counted in $S_2$?
 ( ) $4$ | It is the count in $S_1$.
 ( ) $2$ | $2$ is the number of sets per intersection.
 (x) $6$ | The pairs of sets that contain it: $\binom42$.
 :::
 
-::: domanda Impossible data
+::: domanda Consistency of survey data
 A survey of $100$ people declares: $70$ use the train, $60$ the bus, $20$ both. What can we deduce?
 (x) The data contain a mistake. | The union would have $110$ people, more than the total.
 ( ) Everyone uses at least one means. | It would take a union of $100$.
 ( ) $10$ people use nothing. | $70+60-20$ exceeds $100$: the count goes beyond the total.
 :::
 
-::: domanda Why the identity holds
+::: domanda Sum of the binomial coefficients
 $\binom n0+\binom n1+\dots+\binom nn=2^n$ because:
 ( ) The coefficients double from one row to the next. | The sum doubles; the single ones do not.
 ( ) Every coefficient is a power of two. | $\binom42=6$ refutes it.

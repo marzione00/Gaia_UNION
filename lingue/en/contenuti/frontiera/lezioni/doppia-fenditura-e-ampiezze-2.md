@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The black patch of the bubble
+::: problema Interference in thin films
 A soap bubble grows thin at the top, and a moment before bursting a black patch appears there. The soapy water is still there: the bubble is whole. And yet at that point it no longer reflects anything. Each of the two faces of the film, alone, reflects $2\%$ of the light. How can two weak mirrors, put together, become no mirror at all?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 Each path has an arrow of the same length, and each is turned by an angle $\varphi$ with respect to the previous one. The lengths are chosen so that, with all the arrows aligned, the probability is $1$.
 
-::: previsione Three paths a third of a turn apart
+::: previsione Three amplitudes 120 degrees apart
 There are three paths, and the phase between one and the next is $120°$. Alone, each path would give $\tfrac19$. What do they give together?
 ( ) $\tfrac13$
 ( ) $1$
@@ -90,7 +90,7 @@ $$P=\left(\frac{\sin(N\varphi/2)}{N\sin(\varphi/2)}\right)^2.$$
 
 **Phases in disorder.** If the phases change at random from one run to the next, the arrows form an aimless walk. On average the square of the distance is the sum of the squares of the steps, that is the sum of the probabilities. The rules of ordinary probability come back by themselves, whenever the phases are shuffled. This is the everyday world.
 
-::: approfondimento Which path is the shortest?
+::: approfondimento Principle of least time
 Between a lamp and the eye light has infinitely many paths, including those that make absurd detours. Around the fastest path, however, the nearby ones take almost the same time, and so have almost the same phase: the arrows line up. Far from there nearby paths have very different phases, and the arrows go round in circles. What remains is the contribution of the fastest path and its neighbours. That light “chooses” the quickest route, as Fermat said, is the result of this sum.
 :::
 
@@ -108,7 +108,7 @@ If the phases are independent and uniform on the circle, every cosine has mean z
 
 ## Worked examples {#esempi}
 
-::: esempio The bubble, with numbers
+::: esempio Reflection from a soap film
 Each face reflects $2\%$, and water has index $n=1.33$. How much green light, $\lambda=550$ nanometres, can come back at most? For what thickness? And for what thickness does none come back?
 
 **The maximum.** The two arrows have length $r=\sqrt{0.02}\approx0.141$. Aligned they give $(2r)^2=4\cdot0.02=0.08$: $8\%$, twice the sum.
@@ -118,7 +118,7 @@ Each face reflects $2\%$, and water has index $n=1.33$. How much green light, $\
 **The zeros.** For $e=\tfrac\lambda{2n}\approx207$ nanometres, and for $e$ close to zero. In the second case all the colours go dark together: it is the black patch.
 :::
 
-::: esempio Two stages, two endings
+::: esempio Amplitudes along paths with an intermediate stop
 From a source two stations are reached with amplitudes $0.6$ and $0.8$. From the first one goes to ending $X$ with amplitude $0.8$ and to ending $Y$ with $0.6$; from the second to $X$ with $-0.6$ and to $Y$ with $0.8$. How probable are the two endings? And if a spy notes the station?
 
 **Without a spy.** For $X$: $0.6\cdot0.8-0.8\cdot0.6=0$. For $Y$: $0.6\cdot0.6+0.8\cdot0.8=1$. One always arrives at $Y$.
@@ -128,7 +128,7 @@ From a source two stations are reached with amplitudes $0.6$ and $0.8$. From the
 **The reading.** In the first case two matrices were multiplied, in the second the tables of the squares. They give different results because the square of a sum differs from the sum of the squares.
 :::
 
-::: esempio The colours of a disc
+::: esempio Diffraction from a compact disc
 The tracks of a compact disc are $1.6$ micrometres apart. At what angle from the perpendicular do they all reinforce each other, for red light of $650$ nanometres and for blue light of $450$?
 
 **The condition.** Neighbouring tracks have paths that differ by $g\sin\vartheta$, with $g=1.6\ \mu\text{m}$. The arrows line up when the difference is $\lambda$.
@@ -167,21 +167,21 @@ At $5$ nanometres the film is black for every colour. At $100$ it reflects almos
 
 ## Common mistakes {#errori}
 
-::: errore Squaring too soon
+::: errore Squaring before summing
 Calculating the probability of each path and then adding is the third rule, which holds for endings that can be told apart. Before doing the sum it pays to ask: could I know, by looking everywhere, which path was taken? If the answer is no, the amplitudes are added.
 :::
 
-::: errore Adding the lengths of the arrows
+::: errore Adding moduli instead of amplitudes
 Two arrows of length $0.3$ and $0.4$ can give a sum of any length between $0.1$ and $0.7$. If they are perpendicular it gives $0.5$: there the probability coincides with the ordinary one.
 :::
 
-::: errore Where does the missing light go?
+::: errore Conservation of light at a minimum
 When the film reflects $0\%$, all the light goes through. Interference moves probability from one ending to another, and the sum over all the endings stays $1$. A calculation giving a different total has forgotten a path or a sign.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Two arrows [base]
+::: esercizio Probability from two amplitudes out of phase [base]
 Two paths have amplitudes of modulus $0.3$ each. What is the probability if the phase between the two is $0°$, $90°$, $180°$? In which case does it coincide with the ordinary one?
 >>> soluzione
 **At $0°$** the sum has length $0.6$: $P=0.36$. **At $180°$** it is zero.
@@ -189,7 +189,7 @@ Two paths have amplitudes of modulus $0.3$ each. What is the probability if the 
 **At $90°$**, by Pythagoras, $P=0.3^2+0.3^2=0.18$: it is the ordinary value.
 :::
 
-::: esercizio How many paths are there? [base]
+::: esercizio Number of paths through two walls [base]
 Between the source and the screen two walls are placed, the first with two slits and the second with three. How many paths lead to a point of the screen? How many amplitudes are multiplied along each path? And how many paths are there with ten walls of two slits?
 >>> soluzione
 **The paths** are $2\cdot3=6$. Each multiplies three amplitudes: source to first wall, first to second, second to screen.
@@ -197,7 +197,7 @@ Between the source and the screen two walls are placed, the first with two slits
 **With ten walls** the paths are $2^{10}=1024$. The product of matrices avoids listing them: it keeps two numbers at a time, one per slit.
 :::
 
-::: esercizio Glasses without reflections [medio]
+::: esercizio Antireflection coating [medio]
 On a lens a layer is deposited with index $1.38$, between that of air and that of glass. The two reflections both add half a turn. What minimum thickness turns off green reflections, $\lambda=550$ nanometres? Why do treated lenses have a purplish reflection?
 >>> soluzione
 **The condition.** The two half turns compensate: only the extra path counts, $2ne$. To cancel we need half a wavelength: $2ne=\tfrac\lambda2$.
@@ -207,7 +207,7 @@ On a lens a layer is deposited with index $1.38$, between that of air and that o
 **The colour.** For red and for blue the cancellation is incomplete. Together they give purple.
 :::
 
-::: esercizio A hundred bulbs or a laser [medio]
+::: esercizio Coherent and incoherent sources [medio]
 A hundred equal sources each send an amplitude of modulus $a$ to the same point. How intense is the light, compared with a single one, if the phases are all equal? And if they change at random? What happens elsewhere, in the first case?
 >>> soluzione
 **Equal phases.** $(100a)^2=10\,000\,a^2$: ten thousand times.
@@ -217,7 +217,7 @@ A hundred equal sources each send an amplitude of modulus $a$ to the same point.
 **Elsewhere** light is missing: the total energy is the same, concentrated in an area a hundred times smaller. This is what makes a laser beam thin.
 :::
 
-::: esercizio Two paths inside a matrix [avanzato]
+::: esercizio Amplitudes composed by matrix product [avanzato]
 An apparatus transforms the amplitudes of two stations with $M=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$. Starting from the first station, compute the probability of being in the second after one apparatus and after two. Compare it, for $\alpha=30°$, with the one obtained by recording the station between the two. For what number of apparatuses is the second reached with certainty?
 >>> soluzione
 **The amplitudes.** $M^2$ is the rotation by $2\alpha$. The probabilities are $\sin^2\alpha$ and $\sin^22\alpha$: at $30°$ they are $\tfrac14$ and $\tfrac34$.
@@ -229,21 +229,21 @@ An apparatus transforms the amplitudes of two stations with $M=\begin{pmatrix}\c
 
 ## Did you get it? {#domande}
 
-::: domanda What is added?
+::: domanda Quantity added over alternative paths
 A photon can reach a detector along two paths of equal length. On one of the two a filter changes its polarization, which the detector ignores. How is the probability calculated?
 (x) By adding the probabilities, if the two polarizations are perpendicular. | The two endings could be told apart with another instrument.
 ( ) By multiplying the amplitudes of the two paths. | It is the stages of one same path that are multiplied.
 ( ) By adding the amplitudes, because the detector does not distinguish. | The polarization carries the trace, even if that detector ignores it.
 :::
 
-::: domanda More paths, less light
+::: domanda Dimming caused by a third path
 With two paths open a point is lit. A third is opened and it goes dark. Is this possible?
 ( ) No, an extra path always adds probability. | This holds for endings that can be told apart.
 ( ) Yes, but only if the third path absorbs light. | The right phase is enough, with no absorption.
 (x) Yes, if the third arrow brings the first two back to the start. | It happens with three equal arrows at $120°$.
 :::
 
-::: domanda The everyday world
+::: domanda Absence of interference between ordinary bulbs
 Why do two light bulbs on the same wall make no stripes?
 (x) Because the phase between the two keeps changing, and on average the stripes wash out. | What remains is the sum of the two lights.
 ( ) Because they are too weak. | Stripes form even with one photon at a time.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema What the speedometer shows
+::: problema Average speed and instantaneous speed
 A car covers $150$ km in two hours. The mean is $75$ km/h, and the speedometer showed $30$ in town and $130$ on the motorway. What does the speedometer measure, if in one instant the car covers zero kilometres?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The secant draws near
+::: previsione Secants and tangent
 For $f(x)=x^2$ the line through the points with x-coordinates $1$ and $1+h$ has slope $2+h$. What slope does the line that grazes the curve at $x=1$ have?
 ( ) $1$
 (x) $2$
@@ -83,7 +83,7 @@ Differentiating $f'$ we obtain the **second derivative** $f''$, which measures h
 
 The derivative has a unit of measurement: that of $f$ divided by that of $x$. Metres per second, euros per kilogram, degrees per kilometre. Checking it uncovers many mistakes before calculating.
 
-::: approfondimento Two notations, two men
+::: approfondimento Newton's and Leibniz's notations
 Newton wrote $\dot x$ and thought of quantities flowing in time. Leibniz wrote $\tfrac{dy}{dx}$ and thought of tiny differences between neighbouring terms. The two schools quarrelled for decades over the priority of the invention, which today is attributed to both independently. Leibniz's notation won on the continent, because it suggests the rules by itself: in the derivative of a composite function, $\tfrac{dy}{dx}=\tfrac{dy}{du}\cdot\tfrac{du}{dx}$ looks like a cancellation between fractions. The resemblance helps memory and needs a proof, which comes in the next lesson. English mathematicians, faithful to Newton's dot, fell behind for a century: good writing too is part of mathematics.
 :::
 
@@ -99,7 +99,7 @@ Newton wrote $\dot x$ and thought of quantities flowing in time. Leibniz wrote $
 
 ## Worked examples {#esempi}
 
-::: esempio A tangent
+::: esempio Tangent line and linear approximation
 Find the tangent to $f(x)=x^3$ at $x=2$ and use it to estimate $2.01^3$.
 
 **The derivative.** $f'(x)=3x^2$, $f'(2)=12$.
@@ -109,7 +109,7 @@ Find the tangent to $f(x)=x^3$ at $x=2$ and use it to estimate $2.01^3$.
 **The estimate.** $8+12\cdot0.01=8.12$. The true value is $8.120601$: the error is six hundred millionths.
 :::
 
-::: esempio Reading a derivative with units
+::: esempio Units of a derivative
 The cost of producing $q$ kilograms is $C(q)=500+12q-0.01q^2$ euros. What is $C'(100)$ and what does it say?
 
 **The derivative.** $C'(q)=12-0.02q$, hence $C'(100)=10$ euros per kilogram.
@@ -119,7 +119,7 @@ The cost of producing $q$ kilograms is $C(q)=500+12q-0.01q^2$ euros. What is $C'
 **The difference from the mean.** The mean cost is $\tfrac{1600}{100}=16$ euros. To decide whether to produce more what counts is the cost of the next one, which is the derivative.
 :::
 
-::: esempio The cooling coffee
+::: esempio Law of cooling
 The temperature of a cup is $T(t)=20+70\,e^{-t/20}$ degrees, with $t$ in minutes. How fast does it cool at the start and after $20$ minutes?
 
 **The derivative.** $T'(t)=-3.5\,e^{-t/20}$: the factor $-\tfrac1{20}$ comes out of the exponent, as the chain rule will explain.
@@ -129,7 +129,7 @@ The temperature of a cup is $T(t)=20+70\,e^{-t/20}$ degrees, with $t$ in minutes
 **A hidden rule.** $T'=-\tfrac1{20}(T-20)$: the rate is proportional to the difference from the room. Many laws of nature are written like this, as links between a quantity and its derivative.
 :::
 
-::: esempio A curve without a tangent
+::: esempio Points without a derivative
 Study the derivative of $f(x)=\sqrt[3]x$ and of $g(x)=|x|$ at zero.
 
 **The cube root.** $\dfrac{\sqrt[3]h}h=\dfrac1{\sqrt[3]{h^2}}\to+\infty$: the tangent is vertical, and the derivative as a number is missing.
@@ -159,21 +159,21 @@ Reducing $h$ ten times the first error is divided by ten, the second by a hundre
 
 ## Common mistakes {#errori}
 
-::: errore Confusing the value with the slope
+::: errore Confusion between value and slope
 A function can be extremely high and flat, or be zero and extremely steep. $f(c)$ says where we are, $f'(c)$ says how we are moving.
 :::
 
-::: errore Substituting h = 0 in the quotient
+::: errore Premature substitution of $h=0$
 We get $\tfrac00$. First we simplify, with $h$ different from zero, then we take the limit.
 :::
 
-::: errore Using the power rule with the exponential
+::: errore Power rule applied to the exponential
 The derivative of $x^3$ is $3x^2$; that of $3^x$ is $3^x\ln3$. In the first case the base varies, in the second the exponent.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the definition [base]
+::: esercizio Derivative from the definition [base]
 Calculate with the difference quotient the derivative of $f(x)=\tfrac1x$ and of $g(x)=5x-3$.
 >>> soluzione
 **The first.** $\dfrac1h\left(\dfrac1{x+h}-\dfrac1x\right)=\dfrac{-1}{x(x+h)}\to-\dfrac1{x^2}$.
@@ -181,7 +181,7 @@ Calculate with the difference quotient the derivative of $f(x)=\tfrac1x$ and of 
 **The second.** $\dfrac{5h}h=5$: a line coincides with its own tangent.
 :::
 
-::: esercizio Tangents [base]
+::: esercizio Equations of tangent lines [base]
 Write the tangent to $e^x$ at $0$ and to $\sin x$ at $\pi$. Use the first to estimate $e^{0.03}$.
 >>> soluzione
 **The lines.** $y=1+x$; $y=-(x-\pi)$, because $\cos\pi=-1$.
@@ -189,7 +189,7 @@ Write the tangent to $e^x$ at $0$ and to $\sin x$ at $\pi$. Use the first to est
 **The estimate.** $1.03$, against $1.030455$.
 :::
 
-::: esercizio A tangent from an outside point [medio]
+::: esercizio Tangents from an external point [medio]
 Find the tangents to the parabola $y=x^2$ that pass through $(1,-3)$.
 >>> soluzione
 **The general tangent.** At $a$: $y=a^2+2a(x-a)=2ax-a^2$.
@@ -199,7 +199,7 @@ Find the tangents to the parabola $y=x^2$ that pass through $(1,-3)$.
 **The lines.** $y=6x-9$ and $y=-2x-1$.
 :::
 
-::: esercizio Joining two roads [medio]
+::: esercizio Differentiable joining of two functions [medio]
 $f(x)=x^2$ for $x\le1$ and $f(x)=ax+b$ for $x>1$. Find $a$ and $b$ so that the curve has neither jumps nor corners.
 >>> soluzione
 **No jump.** $a+b=1$.
@@ -209,7 +209,7 @@ $f(x)=x^2$ for $x\le1$ and $f(x)=ax+b$ for $x>1$. Find $a$ and $b$ so that the c
 **The rest.** The curvature changes suddenly from $2$ to $0$: a train driver would feel it, and this is why railway transitions are more elaborate.
 :::
 
-::: esercizio Differentiable with an oscillating derivative [avanzato]
+::: esercizio Discontinuous derivative [avanzato]
 $f(x)=x^2\sin\tfrac1x$ for $x\neq0$, $f(0)=0$. Prove that it is differentiable at $0$, and that $f'$ has no limit for $x\to0$. Use that for $x\neq0$ we have $f'(x)=2x\sin\tfrac1x-\cos\tfrac1x$.
 >>> soluzione
 **At zero.** $\dfrac{h^2\sin(1/h)}h=h\sin\tfrac1h$, between $-|h|$ and $|h|$: it tends to $0$, hence $f'(0)=0$.
@@ -221,21 +221,21 @@ $f(x)=x^2\sin\tfrac1x$ for $x\neq0$, $f(0)=0$. Prove that it is differentiable a
 
 ## Did you get it? {#domande}
 
-::: domanda Reading a sign
+::: domanda Interpretation of the sign of the derivative
 At a point $f(c)=5$ and $f'(c)=-2$. What happens just to the right of $c$?
 ( ) $f$ is negative. | It is about $5$: it is the slope that is negative.
 (x) $f$ is slightly less than $5$. | It goes down by about $2$ for every unit.
 ( ) $f$ is $3$. | That would be the estimate at distance $1$, far from the point.
 :::
 
-::: domanda Continuous or differentiable
+::: domanda Continuity without differentiability
 Which function is continuous at $0$ without being differentiable there?
 ( ) $\operatorname{sgn}x$ | It has a jump: continuity is already missing.
 ( ) $x|x|$ | The difference quotient is $|h|\to0$: it is differentiable.
 (x) $\sqrt{|x|}$ | Continuous, with slopes that grow without bound on the two sides.
 :::
 
-::: domanda The right unit
+::: domanda Physical meaning of a derivative
 $T(h)$ is the temperature in degrees at altitude $h$ in metres. $T'(1000)=-0.0065$ means that:
 (x) At a thousand metres the temperature drops by about $6.5$ degrees per kilometre. | Unit of the derivative: degrees per metre.
 ( ) At a thousand metres it is $-0.0065$ degrees. | That would be $T(1000)$.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Four ice creams that look the same
+::: problema Order and repetition in a selection
 An ice-cream shop has $10$ flavours. We want an ice cream with $3$ scoops. How many different ice creams are there?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Larger, more choices?
+::: previsione Maximum of the binomial coefficient
 From $20$ people a group is chosen. For which size are there more possible groups?
 ( ) $19$, because it is the most numerous.
 (x) $10$
@@ -84,7 +84,7 @@ When there are more than two groups to form we use the **multinomial coefficient
 
 To calculate $\binom nk$ by hand it is best to write $k$ factors above and $k$ below, starting from $n$ and from $k$, and simplify before multiplying: $\binom{12}4=\tfrac{12\cdot11\cdot10\cdot9}{4\cdot3\cdot2\cdot1}=495$. If $k$ is more than half of $n$ use the symmetry.
 
-::: approfondimento A triangle with many names
+::: approfondimento History of the arithmetical triangle
 In Italy the triangle bears the name of Niccolò Fontana, known as Tartaglia, who published it in the sixteenth century. In France and in English-speaking countries it is Blaise Pascal's, who in the seventeenth century wrote a treatise on it and used it for gambling problems. In Iran it is Omar Khayyam's, a mathematician and poet of the eleventh century; in China Yang Hui's, who in the thirteenth century attributed it to a still earlier author, Jia Xian. In India the rule for building it appears in medieval commentaries on an ancient text on the metre of verse. The same object has been found several times because several questions lead to it: extracting roots, counting the rhythms of a poem, expanding a power, dividing the stakes of an interrupted game. It is a good clue to the importance of a mathematical idea.
 :::
 
@@ -98,7 +98,7 @@ In Italy the triangle bears the name of Niccolò Fontana, known as Tartaglia, wh
 
 ## Worked examples {#esempi}
 
-::: esempio The four ice creams
+::: esempio Four counts for three scoops
 $n=10$ flavours, $k=3$ scoops.
 
 **Cone, flavours possibly repeated.** $10^3=1000$.
@@ -110,7 +110,7 @@ $n=10$ flavours, $k=3$ scoops.
 **Cup, flavours possibly repeated.** $\binom{12}3=220$. The check: three different flavours $120$, one double and one single $10\cdot9=90$, three equal $10$. The sum is $220$.
 :::
 
-::: esempio A committee
+::: esempio Composition of a committee
 From $8$ teachers and $12$ students a committee is formed with $2$ teachers and $3$ students, one of whom acts as spokesperson.
 
 **The teachers.** Without order: $\binom82=28$.
@@ -120,7 +120,7 @@ From $8$ teachers and $12$ students a committee is formed with $2$ teachers and 
 **The total.** $28\cdot660=18\,480$. Two roads with the same result are the best check.
 :::
 
-::: esempio Solutions of an equation
+::: esempio Integer solutions of an equation
 How many triples of natural numbers satisfy $x+y+z=10$? And if each must be at least $1$?
 
 **Balls and bars.** Ten units, two bars: $\binom{12}2=66$.
@@ -166,21 +166,21 @@ The functions of `itertools` have a name for each cell, and `math.comb` calculat
 
 ## Common mistakes {#errori}
 
-::: errore Applying the formula before the two questions
+::: errore Formula chosen without analysing the problem
 "Three prizes to $20$ competitors" may mean three equal prizes, three different prizes, prizes that can be accumulated. The answers go from $1140$ to $8000$. First write an example of an outcome, then swap two elements and see whether it has changed.
 :::
 
-::: errore Dividing $n^k$ by $k!$
+::: errore Factorial used with repetitions
 For the cup with repetitions we would get $\tfrac{1000}6$. The classes are unequal: three different flavours are rearranged in $6$ ways, three equal ones in one. Balls and bars are needed.
 :::
 
-::: errore Forgetting the mixed terms in a power
+::: errore Mixed terms omitted in a power
 $(a+b)^2=a^2+b^2$ loses $2ab$. With $a=b=1$ it is seen at once: $4$ on one side, $2$ on the other.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Recognising the cell [base]
+::: esercizio Classification of selection problems [base]
 For each say whether the order counts and whether repetition is allowed, then calculate: the podium of a race among $12$; a pair drawn from $90$ numbers; a $4$-digit code for a suitcase; $5$ pastries from a tray with $4$ types.
 >>> soluzione
 **Podium.** Order yes, repetition no: $12\cdot11\cdot10=1320$.
@@ -192,7 +192,7 @@ For each say whether the order counts and whether repetition is allowed, then ca
 **Pastries.** Order no, repetition yes: $\binom{4+5-1}5=56$.
 :::
 
-::: esercizio Expanding a power [base]
+::: esercizio Coefficients of a binomial power [base]
 Write $(x+2)^4$ and find the coefficient of $x^3$ in $(1+2x)^7$.
 >>> soluzione
 **The first.** Row $1,4,6,4,1$: $x^4+8x^3+24x^2+32x+16$.
@@ -200,7 +200,7 @@ Write $(x+2)^4$ and find the coefficient of $x^3$ in $(1+2x)^7$.
 **The second.** $\binom73\cdot2^3=35\cdot8=280$.
 :::
 
-::: esercizio Routes with a stop [medio]
+::: esercizio Paths with a compulsory stop [medio]
 We go from $(0,0)$ to $(7,5)$ with steps of one to the right or upwards. How many routes? How many pass through $(4,2)$? How many avoid it?
 >>> soluzione
 **All.** $\binom{12}5=792$.
@@ -210,7 +210,7 @@ We go from $(0,0)$ to $(7,5)$ with steps of one to the right or upwards. How man
 **Avoiding it.** $792-300=492$.
 :::
 
-::: esercizio Books on the shelves [medio]
+::: esercizio Distribution of books on three shelves [medio]
 $9$ different books go on three shelves, $4$ on the first, $3$ on the second, $2$ on the third. How many ways, if only which book is on which shelf counts? And if the order on the shelf counts too?
 >>> soluzione
 **Only the shelf.** $\dfrac{9!}{4!\,3!\,2!}=\dfrac{362\,880}{288}=1260$.
@@ -218,7 +218,7 @@ $9$ different books go on three shelves, $4$ on the first, $3$ on the second, $2
 **The order too.** We go back to $9!=362\,880$: it is enough to line the books up and cut after the fourth and the seventh.
 :::
 
-::: esercizio Far from one another [avanzato]
+::: esercizio Selections without adjacent elements [avanzato]
 In how many ways are $k$ chairs chosen from a row of $n$ so that no two chosen ones are adjacent? Apply the result to $n=10$, $k=3$, and sum over all $k$ for $n=5$.
 >>> soluzione
 **Start from the empty ones.** The empty chairs are $n-k$, in a row. They leave $n-k+1$ gaps, ends included.
@@ -232,21 +232,21 @@ In how many ways are $k$ chairs chosen from a row of $n$ so that no two chosen o
 
 ## Did you get it? {#domande}
 
-::: domanda What the coefficient counts
+::: domanda Meaning of $\binom{15}4$
 $\binom{15}4$ is the number of:
 ( ) Rankings of the first four among $15$. | In a ranking the order counts: $15\cdot14\cdot13\cdot12$.
 (x) Groups of four people among $15$. | No roles and no repetition.
 ( ) Codes of $4$ letters with an alphabet of $15$. | Letters may repeat: $15^4$.
 :::
 
-::: domanda Symmetry
+::: domanda Symmetry of the binomial coefficients
 Why is $\binom{100}{98}=\binom{100}2$?
 (x) Choosing $98$ elements is equivalent to choosing the $2$ excluded. | Between the two choices there is a one-to-one correspondence.
 ( ) It is a coincidence of large numbers. | It holds for every $n$ and $k$.
 ( ) Because $98!$ is almost equal to $100!$. | $100!$ is $9900$ times larger.
 :::
 
-::: domanda Balls and bars
+::: domanda Distribution of identical objects
 Six equal sweets are distributed among three children, and someone may get none. The ways are:
 ( ) $3^6=729$ | It would be right with six different sweets.
 ( ) $\binom63=20$ | It chooses three sweets out of six: it is another question.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre linguaggi, un'aula ¦ Three languages, one classroom
+::: problema Cardinalità dell'unione di tre insiemi ¦ Cardinality of the union of three sets
 Fra gli iscritti a un corso, $42$ conoscono Python, $35$ Java, $30$ il C. Quindici conoscono Python e Java, dodici Python e C, dieci Java e C, sei tutti e tre. Quanti conoscono almeno un linguaggio?
 @ Among those enrolled in a course, $42$ know Python, $35$ Java, $30$ C. Fifteen know Python and Java, twelve Python and C, ten Java and C, six all three. How many know at least one language?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A table has two ways of being read. A set may have many, and finding the useful one takes experience.
 
 # esperimento
-::: previsione Multipli di due, di tre, di cinque ¦ Multiples of two, of three, of five
+::: previsione Multipli di almeno un numero assegnato ¦ Multiples of at least one given number
 Fra i numeri da $1$ a $100$, quanti sono divisibili per almeno uno fra $2$, $3$ e $5$?
 @ Among the numbers from $1$ to $100$, how many are divisible by at least one of $2$, $3$ and $5$?
 ( ) $103$
@@ -88,7 +88,7 @@ Contare in due modi produce identità. Ognuna delle seguenti si legge come due d
 @ | $\binom kk+\binom{k+1}k+\dots+\binom nk=\binom{n+1}{k+1}$ | subsets of $k+1$ numbers, split according to the largest |
 Un'altra forma dello stesso spirito è il **principio dei cassetti** generalizzato. Se $N$ oggetti stanno in $m$ cassetti, la media è $\tfrac Nm$, e almeno un cassetto ne contiene $\lceil N/m\rceil$: se tutti stessero sotto la media, il totale sarebbe minore di $N$. Sulla testa crescono meno di $200\,000$ capelli. In una città con $1{,}4$ milioni di abitanti ce ne sono dunque almeno sette con lo stesso numero di capelli, e nessuno saprà mai chi.
 @ Another form of the same spirit is the generalised **pigeonhole principle**. If $N$ objects are in $m$ drawers, the mean is $\tfrac Nm$, and at least one drawer contains $\lceil N/m\rceil$ of them: if all were below the mean, the total would be less than $N$. Fewer than $200\,000$ hairs grow on a head. In a city with $1.4$ million inhabitants there are therefore at least seven with the same number of hairs, and nobody will ever know who.
-::: approfondimento Uguaglianze che si vedono ¦ Equalities that can be seen
+::: approfondimento Dimostrazioni per doppio conteggio ¦ Proofs by double counting
 Una dimostrazione algebrica di $\sum_kk\binom nk=n2^{n-1}$ occupa qualche riga di semplificazioni, e alla fine si è convinti senza sapere perché. La dimostrazione con il capitano si racconta a voce: a sinistra si sceglie una squadra di $k$ persone e poi il suo capitano; a destra si sceglie il capitano e poi, per ciascuna delle altre $n-1$ persone, se farne parte. Le squadre con capitano sono le stesse. I matematici chiamano **biiettive** le dimostrazioni di questo tipo, e le cercano anche per formule già dimostrate, perché rivelano una ragione. Alcune mancano ancora: ci sono identità vere da decenni, verificate con l'algebra o al calcolatore, di cui nessuno ha trovato una corrispondenza che le renda evidenti.
 @ An algebraic proof of $\sum_kk\binom nk=n2^{n-1}$ takes a few lines of simplifications, and in the end one is convinced without knowing why. The proof with the captain can be told aloud: on the left choose a team of $k$ people and then its captain; on the right choose the captain and then, for each of the other $n-1$ people, whether they belong. The teams with a captain are the same. Mathematicians call proofs of this kind **bijective**, and look for them even for formulas already proved, because they reveal a reason. Some are still missing: there are identities known to be true for decades, verified with algebra or by computer, for which nobody has found a correspondence that makes them evident.
 :::
@@ -100,7 +100,7 @@ Una dimostrazione algebrica di $\sum_kk\binom nk=n2^{n-1}$ occupa qualche riga d
 @ **All the envelopes wrong.** Let $A_i$ be the set of orderings in which letter $i$ is in its place. An intersection of $j$ of them has $(n-j)!$ elements, and there are $\binom nj$ of them: $S_j=\tfrac{n!}{j!}$. The orderings that avoid them all are $n!\left(1-\tfrac1{1!}+\tfrac1{2!}-\dots\pm\tfrac1{n!}\right)$, the result that the previous station obtained with a recurrence. $\square$
 
 # esempi
-::: esempio Contare i numeri primi fino a cento ¦ Counting the primes up to a hundred
+::: esempio Numero dei primi minori di cento ¦ Number of primes below one hundred
 Un numero composto minore o uguale a $100$ ha un divisore primo al più $10$: uno fra $2,3,5,7$.
 @ A composite number less than or equal to $100$ has a prime divisor at most $10$: one of $2,3,5,7$.
 **Le somme.** $S_1=50+33+20+14=117$, $S_2=16+10+7+6+4+2=45$, $S_3=3+2+1+0=6$, $S_4=0$.
@@ -110,7 +110,7 @@ Un numero composto minore o uguale a $100$ ha un divisore primo al più $10$: un
 **Le correzioni.** Restano $22$ numeri. Fra essi c'è $1$, da togliere; mancano $2,3,5,7$, da aggiungere: $22-1+4=25$ primi.
 @ **The corrections.** $22$ numbers remain. Among them is $1$, to be removed; $2,3,5,7$ are missing, to be added: $22-1+4=25$ primes.
 :::
-::: esempio Tutti ricevono qualcosa ¦ Everyone gets something
+::: esempio Numero di funzioni suriettive ¦ Number of surjective functions
 $5$ regali diversi a $3$ bambini, e nessuno deve restare senza. In quanti modi?
 @ $5$ different presents to $3$ children, and nobody must be left without. In how many ways?
 **Senza vincolo.** Ogni regalo sceglie il bambino: $3^5=243$.
@@ -120,7 +120,7 @@ $5$ regali diversi a $3$ bambini, e nessuno deve restare senza. In quanti modi?
 **Il risultato.** $243-96+3=150$. Sono le funzioni suriettive da $5$ a $3$ elementi.
 @ **The result.** $243-96+3=150$. These are the surjective functions from $5$ to $3$ elements.
 :::
-::: esempio Somme lungo una diagonale ¦ Sums along a diagonal
+::: esempio Identità della mazza da hockey ¦ Hockey-stick identity
 Calcolare $\binom22+\binom32+\binom42+\dots+\binom{10}2$ senza sommare.
 @ Calculate $\binom22+\binom32+\binom42+\dots+\binom{10}2$ without adding.
 **L'insieme.** I terzetti di numeri fra $1$ e $11$.
@@ -160,21 +160,21 @@ Con divisori che hanno fattori comuni, come $4,6,10$, l'intersezione si trova co
 @ With divisors that have common factors, like $4,6,10$, the intersection is found with the least common multiple: multiplying them would give a wrong number. The last two lines are the wrong envelopes, $9$ and $1\,334\,961$.
 
 # errori
-::: errore Fermarsi alle coppie ¦ Stopping at the pairs
+::: errore Inclusione ed esclusione interrotta alle coppie ¦ Inclusion-exclusion stopped at the pairs
 $|A|+|B|+|C|$ meno le tre intersezioni toglie il centro del tutto. Il controllo elemento per elemento lo rivela: saldo $3-3=0$.
 @ $|A|+|B|+|C|$ minus the three intersections removes the centre altogether. The element-by-element check reveals it: balance $3-3=0$.
 :::
-::: errore Confondere «soltanto» con «anche» ¦ Confusing "only" with "also"
+::: errore Intersezione esclusiva e intersezione piena ¦ Exclusive intersection and full intersection
 «Quindici conoscono Python e Java» comprende chi conosce anche il C. Le zone del disegno con esattamente due linguaggi sono più piccole: $15-6=9$.
 @ "Fifteen know Python and Java" includes those who also know C. The zones of the drawing with exactly two languages are smaller: $15-6=9$.
 :::
-::: errore Due conti di insiemi diversi ¦ Two counts of different sets
+::: errore Doppio conteggio di insiemi diversi ¦ Double counting of different sets
 Prima di scrivere l'uguaglianza si controlla che i due conti descrivano **gli stessi** oggetti. Contare le squadre a sinistra e le squadre con capitano a destra produce un'identità falsa.
 @ Before writing the equality check that the two counts describe **the same** objects. Counting teams on the left and teams with a captain on the right produces a false identity.
 :::
 
 # esercizi
-::: esercizio Due insiemi ¦ Two sets [base]
+::: esercizio Unione di due insiemi ¦ Union of two sets [base]
 In un gruppo di $80$ persone $50$ parlano inglese, $30$ francese e $12$ nessuna delle due lingue. Quante le parlano entrambe? Quante soltanto l'inglese?
 @ In a group of $80$ people $50$ speak English, $30$ French and $12$ neither language. How many speak both? How many only English?
 >>> soluzione
@@ -187,7 +187,7 @@ In un gruppo di $80$ persone $50$ parlano inglese, $30$ francese e $12$ nessuna 
 **Soltanto inglese.** $50-12=38$.
 @ **Only English.** $50-12=38$.
 :::
-::: esercizio Cassetti ¦ Drawers [base]
+::: esercizio Principio dei cassetti ¦ Pigeonhole principle [base]
 Quante persone servono per essere certi che almeno due compiano gli anni nello stesso mese? E almeno quattro?
 @ How many people are needed to be certain that at least two have their birthday in the same month? And at least four?
 >>> soluzione
@@ -197,7 +197,7 @@ Quante persone servono per essere certi che almeno due compiano gli anni nello s
 **Almeno quattro.** Con $36$ persone possono essere tre per mese. Ne servono $37$.
 @ **At least four.** With $36$ people they may be three per month. $37$ are needed.
 :::
-::: esercizio Password con tutti i tipi ¦ Passwords with all the types [medio]
+::: esercizio Parole con almeno un simbolo di ogni tipo ¦ Words with at least one symbol of each type [medio]
 Quante parole di $4$ simboli dall'alfabeto $\{a,b,c,1,2\}$ contengono almeno una lettera e almeno una cifra? E quante contengono ciascuna delle tre lettere almeno una volta?
 @ How many words of $4$ symbols from the alphabet $\{a,b,c,1,2\}$ contain at least one letter and at least one digit? And how many contain each of the three letters at least once?
 >>> soluzione
@@ -210,7 +210,7 @@ Quante parole di $4$ simboli dall'alfabeto $\{a,b,c,1,2\}$ contengono almeno una
 **Il saldo.** $625-768+243-16=84$. Il controllo: una lettera doppia, $3\cdot\tfrac{4!}{2!}=36$, oppure una cifra, $2\cdot4!=48$.
 @ **The balance.** $625-768+243-16=84$. The check: one doubled letter, $3\cdot\tfrac{4!}{2!}=36$, or one digit, $2\cdot4!=48$.
 :::
-::: esercizio Un'identità da raccontare ¦ An identity to be told [medio]
+::: esercizio Dimostrazione combinatoria di un'identità ¦ Combinatorial proof of an identity [medio]
 Dimostra, contando in due modi, che $\binom{2n}2=2\binom n2+n^2$. Poi trova la formula analoga per $\binom{3n}2$.
 @ Prove, by counting in two ways, that $\binom{2n}2=2\binom n2+n^2$. Then find the analogous formula for $\binom{3n}2$.
 >>> soluzione
@@ -223,7 +223,7 @@ Dimostra, contando in due modi, che $\binom{2n}2=2\binom n2+n^2$. Poi trova la f
 **Con tre colori.** $3\binom n2+3n^2$: tre gruppi, e tre coppie di gruppi.
 @ **With three colours.** $3\binom n2+3n^2$: three groups, and three pairs of groups.
 :::
-::: esercizio Coppie che si odiano ¦ Couples that quarrel [avanzato]
+::: esercizio Disposizioni senza coppie adiacenti ¦ Arrangements without adjacent couples [avanzato]
 Tre coppie si siedono in fila su $6$ sedie. In quanti modi nessuno sta accanto al proprio compagno?
 @ Three couples sit in a row on $6$ chairs. In how many ways is nobody next to their own partner?
 >>> soluzione
@@ -241,7 +241,7 @@ Tre coppie si siedono in fila su $6$ sedie. In quanti modi nessuno sta accanto a
 :::
 
 # domande
-::: domanda Il saldo di un elemento ¦ The balance of an element
+::: domanda Conteggio di un elemento comune a quattro insiemi ¦ Count of an element common to four sets
 Un elemento sta in esattamente quattro insiemi. Quante volte è contato in $S_2$?
 @ An element is in exactly four sets. How many times is it counted in $S_2$?
 ( ) $4$ | È il conto in $S_1$.
@@ -251,7 +251,7 @@ Un elemento sta in esattamente quattro insiemi. Quante volte è contato in $S_2$
 (x) $6$ | Le coppie di insiemi che lo contengono: $\binom42$.
 @ $6$ | The pairs of sets that contain it: $\binom42$.
 :::
-::: domanda Dati impossibili ¦ Impossible data
+::: domanda Coerenza di dati campionari ¦ Consistency of survey data
 Un sondaggio su $100$ persone dichiara: $70$ usano il treno, $60$ l'autobus, $20$ entrambi. Che cosa se ne deduce?
 @ A survey of $100$ people declares: $70$ use the train, $60$ the bus, $20$ both. What can we deduce?
 (x) I dati contengono un errore. | L'unione avrebbe $110$ persone, più del totale.
@@ -261,7 +261,7 @@ Un sondaggio su $100$ persone dichiara: $70$ usano il treno, $60$ l'autobus, $20
 ( ) $10$ persone non usano nulla. | $70+60-20$ supera $100$: il conto va oltre il totale.
 @ $10$ people use nothing. | $70+60-20$ exceeds $100$: the count goes beyond the total.
 :::
-::: domanda Perché vale l'identità ¦ Why the identity holds
+::: domanda Somma dei coefficienti binomiali ¦ Sum of the binomial coefficients
 $\binom n0+\binom n1+\dots+\binom nn=2^n$ perché:
 @ $\binom n0+\binom n1+\dots+\binom nn=2^n$ because:
 ( ) I coefficienti raddoppiano da una riga all'altra. | Raddoppia la somma; i singoli no.

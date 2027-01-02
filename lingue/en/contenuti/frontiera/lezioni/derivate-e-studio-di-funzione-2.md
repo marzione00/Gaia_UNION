@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Average speed cameras
+::: problema Average speed between two checkpoints
 Two gantries photograph the same car $10$ km apart, four minutes from each other. The limit is $130$ km/h. Nobody has measured the speed at an instant. Can we state with certainty that the limit was exceeded?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Differentiating a product
+::: previsione Derivative of a product
 $x\cdot x=x^2$ has derivative $2x$. If we multiplied the derivatives of the two factors, what would we get?
 ( ) $2x$, as it should be.
 (x) $1$, hence the derivative of a product follows another rule.
@@ -84,7 +84,7 @@ Three consequences on an interval: if $f'>0$ the function increases; if $f'=0$ e
 
 The last consequence is the one most often used in programs. If we know that the derivative stays between $-K$ and $K$, we know in advance how much an error on the input can grow in passing through the function, without trying it on any data. It is also the quick way of checking that a function is a contraction: it is enough that the derivative stay, in absolute value, below a number less than $1$. For the cosine near its fixed point the number is $0.84$, and the repeated calculation converges.
 
-::: approfondimento A machine that differentiates by itself
+::: approfondimento Automatic differentiation
 A program can calculate exact derivatives without formulas and without small $h$. It is enough to replace every number with a pair: the value and the derivative. Adding two pairs adds both parts; multiplying them applies the product rule; going inside a sine applies the chain. Letting the pairs flow through the program, at the end the result and its derivative come out together, with the same precision. This is called **automatic differentiation**, and the laboratory above works in this way. Neural networks use the version that goes through the chain backwards, from the result to the inputs: with a single pass it obtains the derivatives with respect to millions of parameters, at the cost of a few evaluations of the function. This is **backpropagation**, that is the chain rule applied in an orderly way.
 :::
 
@@ -100,7 +100,7 @@ A program can calculate exact derivatives without formulas and without small $h$
 
 ## Worked examples {#esempi}
 
-::: esempio Four derivatives
+::: esempio Application of the differentiation rules
 Differentiate $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ and $\ln(\cos x)$.
 
 **Product.** $2x\,e^x+x^2e^x=x(x+2)e^x$.
@@ -110,7 +110,7 @@ Differentiate $x^2e^x$, $\dfrac x{x^2+1}$, $\sqrt{1+x^2}$ and $\ln(\cos x)$.
 **Chain, twice.** $\dfrac{2x}{2\sqrt{1+x^2}}=\dfrac x{\sqrt{1+x^2}}$. $\dfrac{-\sin x}{\cos x}=-\tan x$.
 :::
 
-::: esempio A sliding ladder
+::: esempio Related rates
 A ladder $5$ m long leans against a wall. Its foot moves away at $0.5$ m/s. At what speed does the top descend when the foot is $3$ m from the wall?
 
 **The link.** $x^2+y^2=25$, with $x$ and $y$ depending on time. At that instant $y=4$.
@@ -120,7 +120,7 @@ A ladder $5$ m long leans against a wall. Its foot moves away at $0.5$ m/s. At w
 **The value.** $-\tfrac34\cdot0.5=-0.375$ m/s. Approaching the ground the ratio $\tfrac xy$ grows, and the top speeds up.
 :::
 
-::: esempio Differentiating with the logarithm
+::: esempio Logarithmic differentiation
 Differentiate $f(x)=x^x$ for $x>0$, and find where it is smallest.
 
 **The logarithm.** $\ln f=x\ln x$, hence $\tfrac{f'}f=\ln x+1$.
@@ -130,7 +130,7 @@ Differentiate $f(x)=x^x$ for $x>0$, and find where it is smallest.
 **The minimum.** $\ln x=-1$, that is $x=\tfrac1e\approx0.368$, where $f\approx0.692$. Before it decreases, after it increases.
 :::
 
-::: esempio A free inequality
+::: esempio Inequality proved by the derivative
 Prove that $\ln(1+x)\le x$ for every $x>-1$.
 
 **The difference function.** $g(x)=x-\ln(1+x)$, with $g(0)=0$ and $g'(x)=1-\tfrac1{1+x}=\tfrac x{1+x}$.
@@ -173,21 +173,21 @@ formula = 9.3197018077
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the inner derivative
+::: errore Omission of the inner derivative
 The derivative of $e^{-x^2}$ is $-2x\,e^{-x^2}$. Without the factor $-2x$ the bell curve would increase forever.
 :::
 
-::: errore Deducing growth on a broken domain
+::: errore Monotonicity on a disconnected domain
 $-\tfrac1x$ has derivative $\tfrac1{x^2}>0$ wherever it is defined, and $f(-1)=1>f(1)=-1$. The theorem holds on an interval, and here there are two.
 :::
 
-::: errore Swapping the terms of the quotient
+::: errore Order of the terms in the quotient
 $f'g-fg'$, in this order. A quick check: for $\tfrac1x$ a negative quantity must come out.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Practice [base]
+::: esercizio Derivatives of composite functions [base]
 Differentiate $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ and $\arctan(2x)$.
 >>> soluzione
 **The first two.** $15(3x+1)^4$; $\ln x+1-1=\ln x$.
@@ -195,7 +195,7 @@ Differentiate $(3x+1)^5$, $x\ln x-x$, $e^{-x}\cos x$ and $\arctan(2x)$.
 **The others.** $-e^{-x}(\cos x+\sin x)$; $\dfrac2{1+4x^2}$.
 :::
 
-::: esercizio Where it increases [base]
+::: esercizio Intervals of increase [base]
 Find the intervals in which $f(x)=x^3-6x^2+9x$ increases.
 >>> soluzione
 **The derivative.** $3x^2-12x+9=3(x-1)(x-3)$.
@@ -203,7 +203,7 @@ Find the intervals in which $f(x)=x^3-6x^2+9x$ increases.
 **The sign.** Positive for $x<1$ and for $x>3$: there it increases. Between $1$ and $3$ it decreases.
 :::
 
-::: esercizio A balloon [medio]
+::: esercizio Rate of growth of a radius [medio]
 A spherical balloon is inflated at $100$ cm³ per second. At what rate does the radius grow when it is $5$ cm? And $10$ cm?
 >>> soluzione
 **The link.** $V=\tfrac43\pi r^3$, hence $V'=4\pi r^2\,r'$.
@@ -211,7 +211,7 @@ A spherical balloon is inflated at $100$ cm³ per second. At what rate does the 
 **The values.** $r'=\dfrac{100}{4\pi\cdot25}\approx0.318$ cm/s; with twice the radius a quarter, $0.080$ cm/s.
 :::
 
-::: esercizio Differentiating an inverse [medio]
+::: esercizio Derivative of the inverse function [medio]
 $f(x)=x^3+x$ is invertible. What is the derivative of the inverse at $y=2$?
 >>> soluzione
 **The rule.** From $g(f(x))=x$ the chain gives $g'(f(x))=\dfrac1{f'(x)}$.
@@ -233,21 +233,21 @@ Let $f(c)=g(c)=0$, with $f$ and $g$ differentiable near $c$ and $g'\neq0$ for $x
 
 ## Did you get it? {#domande}
 
-::: domanda The right chain
+::: domanda Derivative of $\sin^2x$
 The derivative of $\sin^2x$ is:
 (x) $2\sin x\cos x$ | The outer function is the square, the inner one the sine.
 ( ) $\cos^2x$ | The derivative of the square is missing.
 ( ) $2x\cos(x^2)$ | That is the derivative of $\sin(x^2)$, with the roles swapped.
 :::
 
-::: domanda What the mean value theorem says
+::: domanda Consequences of the mean value theorem
 A hiker climbs $600$ m in two hours. What can we state?
 ( ) At every instant she was climbing at $300$ m/h. | She might have run and then rested.
 ( ) Half way through she was climbing at $300$ m/h. | The instant exists, and the theorem is silent about where it is.
 (x) At least at one instant she was climbing at exactly $300$ m/h. | The derivative reaches the mean slope.
 :::
 
-::: domanda Two functions with the same derivative
+::: domanda Functions with the same derivative
 $f'=g'$ on an interval. Then:
 ( ) $f=g$ | $x^2$ and $x^2+7$ have the same derivative.
 (x) $f-g$ is constant. | The difference has zero derivative everywhere, and the mean value theorem concludes.

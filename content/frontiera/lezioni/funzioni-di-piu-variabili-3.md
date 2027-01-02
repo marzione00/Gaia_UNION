@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema La temperatura sentita da chi cammina
+::: problema Derivata lungo un percorso
 In una sala la temperatura $T(x,y)$ dipende dal posto. Una persona attraversa la sala seguendo una traiettoria $(x(t),y(t))$, e un termometro nella sua tasca segna un numero che cambia nel tempo. Con quale ritmo? La sala è ferma, la persona si muove: il ritmo dipende insieme dalla pendenza del campo e dalla velocità.
 :::
 
@@ -31,7 +31,7 @@ L'analogia dei prezzi ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una sella che non sembra una sella
+::: previsione Punto di sella con derivate pure positive
 $f=x^2+3xy+y^2$. Lungo l'asse $x$ è una parabola che sale, lungo l'asse $y$ anche. Che cos'è l'origine?
 ( ) un minimo, perché sale in entrambe le direzioni
 ( ) un massimo
@@ -93,7 +93,7 @@ Il termine quadratico è $\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)$: una forma qu
 | pendenza di una curva $F=0$ | $-F_x/F_y$ |
 | curvatura nella direzione $\mathbf u$ | $\mathbf u^TH\,\mathbf u$ |
 
-::: approfondimento Un'uguaglianza che i fisici usano al buio
+::: approfondimento Relazioni di Maxwell
 L'energia libera $F(T,V)$ di un gas dipende da temperatura e volume, e le sue derivate sono l'entropia, $S=-F_T$, e la pressione, $p=-F_V$. Il teorema di Schwarz dice che $F_{TV}=F_{VT}$, cioè $\tfrac{\partial S}{\partial V}=\tfrac{\partial p}{\partial T}$. A sinistra c'è una grandezza che nessuno strumento misura, a destra una che si legge scaldando un recipiente chiuso con un manometro. James Clerk Maxwell pubblicò quattro uguaglianze di questo tipo nel 1871, e gli ingegneri le usano ancora per compilare le tavole del vapore. Un fatto di pura analisi, l'ordine di derivazione è irrilevante, permette di conoscere una cosa misurandone un'altra.
 :::
 
@@ -105,7 +105,7 @@ L'energia libera $F(T,V)$ di un gas dipende da temperatura e volume, e le sue de
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il termometro in tasca
+::: esempio Variazione di temperatura lungo una traiettoria
 $T(x,y)=20+0{,}5x-0{,}1y^2$ in gradi, con $x$ e $y$ in metri. Si passa per $(2,3)$ con velocità $(1,\,0{,}5)$ metri al secondo.
 
 **Il campo.** $\nabla T=(0{,}5,\,-0{,}2y)=(0{,}5,\,-0{,}6)$ gradi al metro.
@@ -115,7 +115,7 @@ $T(x,y)=20+0{,}5x-0{,}1y^2$ in gradi, con $x$ e $y$ in metri. Si passa per $(2,3
 **Se anche la sala si scalda.** Con $T(x,y,t)$ si aggiunge una terza strada, $\tfrac{\partial T}{\partial t}$. Meteorologi e fluidodinamici chiamano la somma derivata materiale: è il ritmo sentito da chi si muove con l'aria.
 :::
 
-::: esempio Una pendenza senza ricavare y
+::: esempio Derivazione implicita
 La curva $x^3+y^3=6xy$ passa per $(3,3)$. Qual è la tangente?
 
 **La funzione.** $F=x^3+y^3-6xy$: $F_x=3x^2-6y=9$, $F_y=3y^2-6x=9$.
@@ -125,7 +125,7 @@ La curva $x^3+y^3=6xy$ passa per $(3,3)$. Qual è la tangente?
 **Dove il metodo si ferma.** Nell'origine $F_x=F_y=0$: la curva si incrocia con sé stessa, e una tangente sola manca.
 :::
 
-::: esempio Una seconda approssimazione
+::: esempio Polinomio di Taylor del secondo ordine
 Approssimare $f=e^x\ln(1+y)$ vicino a $(0,0)$ fino al secondo ordine.
 
 **Le derivate.** $f_x=0$, $f_y=1$; $f_{xx}=0$, $f_{xy}=1$, $f_{yy}=-1$.
@@ -159,21 +159,21 @@ A ogni giro le due equazioni si sostituiscono con i loro piani tangenti e si ris
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare una strada
+::: errore Contributo trascurato nella regola della catena
 Per $f(x,y)$ con $y=x^2$ la derivata totale è $f_x+2x\,f_y$. Scrivere soltanto $f_x$ tiene ferma $y$, che invece si muove con $x$.
 :::
 
-::: errore Perdere il segno nella funzione implicita
+::: errore Segno nella derivazione implicita
 $y'=-\tfrac{F_x}{F_y}$: il segno meno viene dal portare un termine dall'altra parte. Per il cerchio $x^2+y^2=1$ si ottiene $-\tfrac xy$, che nel primo quadrante scende, come deve.
 :::
 
-::: errore Giudicare la curvatura dai soli assi
+::: errore Curvatura giudicata dai soli assi
 $f_{xx}>0$ e $f_{yy}>0$ lasciano aperta la possibilità di una sella. Decide il determinante $f_{xx}f_{yy}-f_{xy}^2$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una catena da due lati [base]
+::: esercizio Derivata di una funzione composta [base]
 $z=x^2y$ con $x=\cos t$, $y=\sin t$. Calcola $\tfrac{dz}{dt}$ con la catena e controlla sostituendo prima.
 >>> soluzione
 **La catena.** $2xy(-\sin t)+x^2\cos t=-2\cos t\sin^2t+\cos^3t$.
@@ -181,7 +181,7 @@ $z=x^2y$ con $x=\cos t$, $y=\sin t$. Calcola $\tfrac{dz}{dt}$ con la catena e co
 **Il controllo.** $z=\cos^2t\sin t$, con derivata $-2\cos t\sin^2t+\cos^3t$. Coincidono.
 :::
 
-::: esercizio Le quattro seconde [base]
+::: esercizio Matrice hessiana e teorema di Schwarz [base]
 Calcola l'hessiana di $f=x^3y+y^2$ e verifica Schwarz. Quanto vale in $(1,2)$?
 >>> soluzione
 **Le prime.** $f_x=3x^2y$, $f_y=x^3+2y$.
@@ -191,7 +191,7 @@ Calcola l'hessiana di $f=x^3y+y^2$ e verifica Schwarz. Quanto vale in $(1,2)$?
 **Nel punto.** $\begin{pmatrix}12&3\\3&2\end{pmatrix}$, con determinante $15$.
 :::
 
-::: esercizio Un gas che si scalda e si espande [medio]
+::: esercizio Variazione di pressione di un gas [medio]
 Per una mole di gas ideale $p=\tfrac{RT}V$. In un istante $T=300$ K cresce di $2$ K/s e $V=0{,}025$ m³ cresce di $10^{-4}$ m³/s. La pressione sale o scende? ($R=8{,}314$)
 >>> soluzione
 **Le due strade.** $p'=\tfrac RV\,T'-\tfrac{RT}{V^2}\,V'$.
@@ -201,7 +201,7 @@ Per una mole di gas ideale $p=\tfrac{RT}V$. In un istante $T=300$ K cresce di $2
 **Il bilancio.** $p'=266$ Pa/s: sale, perché il riscaldamento prevale sull'espansione.
 :::
 
-::: esercizio Derivare in polari [medio]
+::: esercizio Gradiente in coordinate polari [medio]
 Con $x=r\cos\theta$, $y=r\sin\theta$ esprimi $f_r$ e $\tfrac1rf_\theta$ con $f_x$ e $f_y$, e mostra che $f_r^2+\tfrac1{r^2}f_\theta^2=|\nabla f|^2$.
 >>> soluzione
 **La catena.** $f_r=f_x\cos\theta+f_y\sin\theta$; $f_\theta=-f_xr\sin\theta+f_yr\cos\theta$.
@@ -211,7 +211,7 @@ Con $x=r\cos\theta$, $y=r\sin\theta$ esprimi $f_r$ e $\tfrac1rf_\theta$ con $f_x
 **La somma.** Elevando al quadrato i termini misti si cancellano e resta $f_x^2+f_y^2$. La lunghezza di un vettore è la stessa in ogni base ortonormale.
 :::
 
-::: esercizio Onde che viaggiano [avanzato]
+::: esercizio Equazione delle onde [avanzato]
 Mostra che $u(x,t)=g(x-ct)+h(x+ct)$, con $g$ e $h$ lisce qualunque, risolve $u_{tt}=c^2u_{xx}$. Che cosa rappresentano i due pezzi?
 >>> soluzione
 **In x.** $u_x=g'+h'$, $u_{xx}=g''+h''$.
@@ -223,21 +223,21 @@ Mostra che $u(x,t)=g(x-ct)+h(x+ct)$, con $g$ e $h$ lisce qualunque, risolve $u_{
 
 ## Hai capito? {#domande}
 
-::: domanda Contare le strade
+::: domanda Numero di contributi nella regola della catena
 $w$ dipende da $x,y,z$, e ciascuna dipende da $s$ e $t$. Quanti termini ha $\tfrac{\partial w}{\partial s}$?
 ( ) Due. | Sono le variabili finali, $s$ e $t$; i termini corrispondono alle intermedie.
 (x) Tre. | Uno per ogni variabile intermedia attraverso cui $s$ agisce.
 ( ) Sei. | Sono le strade in totale, contando anche quelle di $t$.
 :::
 
-::: domanda Il teorema di Schwarz
+::: domanda Simmetria delle derivate miste
 Uno studente calcola $f_{xy}=2x$ e $f_{yx}=2y$ per un polinomio. Che cosa si conclude?
 ( ) Il polinomio viola il teorema. | I polinomi hanno derivate di ogni ordine continue.
 (x) C'è un errore nei conti. | Le due miste devono coincidere: il confronto è un controllo gratuito.
 ( ) Vanno bene entrambe, dipende dall'ordine. | Per funzioni così regolari l'ordine è irrilevante.
 :::
 
-::: domanda Dove la curva è verticale
+::: domanda Punti a tangente verticale
 Per la curva $F(x,y)=0$, in un punto $F_y=0$ e $F_x\neq0$. Allora:
 ( ) La curva ha una tangente orizzontale. | Succede quando è $F_x$ a essere zero.
 ( ) Vicino al punto la curva manca. | Il punto è regolare: basta scambiare i ruoli delle variabili.

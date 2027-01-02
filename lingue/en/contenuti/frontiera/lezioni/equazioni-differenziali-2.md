@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An empty bucket
+::: problema Emptying of a bucket and uniqueness
 You find a bucket with a hole in the bottom, empty. How long ago did it stop leaking? It may have emptied a minute ago or yesterday: from the present it is impossible to know. The law of emptying is a differential equation, $y'=-\sqrt y$, and looked at backwards it has many solutions passing through the same point. When can we be certain that a law and an initial state fix a single destiny?
 :::
 
@@ -31,7 +31,7 @@ The comparison with roads has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two almost equal equations
+::: previsione Finite-time blow-up
 $y'=y$ and $y'=y^2$, both with $y(0)=1$. The first gives $e^x$. What does the second do at $x=1$?
 ( ) it is $e^2$
 ( ) it is $2$
@@ -85,7 +85,7 @@ It is the same structure as linear systems $A\mathbf x=\mathbf b$: any one solut
 | $y'=y^2$ | no | yes | no |
 | $y'=2\sqrt y$ | no | no, from $y_0=0$ | yes |
 
-::: approfondimento Determined and unpredictable
+::: approfondimento Determinism and unpredictability
 Laplace wrote in 1814 that an intelligence able to know the positions and velocities of all bodies would have the future before its eyes like the past. It is the uniqueness theorem turned into philosophy. A detail is missing: two almost equal states stay distinct, and nothing forbids them to move apart fast. In 1961 the meteorologist Edward Lorenz restarted a simulation typing $0.506$ in place of $0.506127$; after a couple of simulated months the weather was completely different. The system is determined, and long-term prediction is impossible, because every error multiplies at regular intervals. It is called chaos, and it coexists with uniqueness without contradiction.
 :::
 
@@ -101,7 +101,7 @@ The function $u\,e^{-2Lx}$ starts from zero and can only decrease, staying posit
 
 ## Worked examples {#esempi}
 
-::: esempio The bucket and its past
+::: esempio Multiple solutions of Torricelli's law
 The level follows $y'=-\sqrt y$. Find all the histories leading to $y(0)=0$.
 
 **A family.** For $c\le0$ set $y=\left(\tfrac{c-x}2\right)^2$ for $x\le c$ and $y=0$ afterwards. Differentiating, $y'=-\tfrac{c-x}2=-\sqrt y$.
@@ -111,7 +111,7 @@ The level follows $y'=-\sqrt y$. Find all the histories leading to $y(0)=0$.
 **The future.** Forwards, from $y_0>0$, the solution is unique: as long as $y>0$ the theorem holds. Uniqueness fails at the point where the derivative of $\sqrt y$ is infinite.
 :::
 
-::: esempio Composing instead of solving
+::: esempio Combination of fundamental solutions
 $y''+y=0$. Find the solution with $y(0)=2$ and $y'(0)=-3$.
 
 **Two solutions.** $\cos x$ and $\sin x$ are both fine, and neither is a multiple of the other: they form a basis.
@@ -149,21 +149,21 @@ Every round adds a term of the series of $e^x$. The same procedure works for equ
 
 ## Common mistakes {#errori}
 
-::: errore Confusing “I cannot write it” with “it does not exist”
+::: errore Existence confused with explicit expression
 $y'=e^{-x^2}+\sin y$ has no solution in formula. The theorem ensures that there is one and it is unique, and a numerical method calculates it with the desired precision.
 :::
 
-::: errore Adding solutions of a complete equation
+::: errore Superposition for a non-homogeneous equation
 If $y_1$ and $y_2$ solve $y'+y=1$, their sum solves $y'+y=2$. Superposition holds for the homogeneous equation; in the complete one we add a particular solution and a homogeneous one.
 :::
 
-::: errore Simulating beyond the explosion
+::: errore Simulation beyond the blow-up
 With step $h=0.1$ Euler crosses $x=1$ in $y'=y^2$, $y(0)=1$ and returns a finite number at $x=1.1$. It is meaningless: the solution ended before. When the values grow a lot, we halve the step and compare.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Does the theorem apply? [base]
+::: esercizio Checking the hypotheses of the theorem [base]
 Say whether the theorem guarantees existence and uniqueness for $y'=\sqrt[3]{y}$ from $y(0)=0$, for $y'=x\,y^2$ from $y(0)=5$, for $y'=\tfrac yx$ from $y(0)=1$.
 >>> soluzione
 **The first.** The function is continuous and the derivative with respect to $y$ is infinite at $0$: existence yes, uniqueness without guarantee.
@@ -173,7 +173,7 @@ Say whether the theorem guarantees existence and uniqueness for $y'=\sqrt[3]{y}$
 **The third.** At $x=0$ the function has no value, and the theorem is silent. In fact the solutions $y=Cx$ all pass through the origin and none through $(0,1)$.
 :::
 
-::: esercizio From second order to system [base]
+::: esercizio Reduction to a first-order system [base]
 Write as a system $x''+0.2x'+4x=\cos t$ and give the initial state of a body at rest at $x=1$.
 >>> soluzione
 **The system.** $x'=v$, $v'=\cos t-0.2v-4x$.
@@ -181,7 +181,7 @@ Write as a system $x''+0.2x'+4x=\cos t$ and give the initial state of a body at 
 **The state.** $(x,v)=(1,0)$. In this form every first order method applies without changes.
 :::
 
-::: esercizio The moment of the explosion [medio]
+::: esercizio Blow-up time [medio]
 Check that $y=\tfrac{y_0}{1-y_0x}$ solves $y'=y^2$ with $y(0)=y_0$. For which $y_0$ does the solution live for every $x\ge0$?
 >>> soluzione
 **The check.** $y'=\tfrac{y_0^2}{(1-y_0x)^2}=y^2$, and $y(0)=y_0$.
@@ -191,7 +191,7 @@ Check that $y=\tfrac{y_0}{1-y_0x}$ solves $y'=y^2$ with $y(0)=y_0$. For which $y
 **The answer.** For $y_0\le0$ the solution lives for ever, and tends to zero from below.
 :::
 
-::: esercizio One particular and all the others [medio]
+::: esercizio Particular solution and general solution [medio]
 Check that $y_p=x-1$ solves $y'+y=x$ and write all the solutions. What do they have in common for large $x$?
 >>> soluzione
 **The particular one.** $1+(x-1)=x$.
@@ -201,7 +201,7 @@ Check that $y_p=x-1$ solves $y'+y=x$ and write all the solutions. What do they h
 **For large $x$.** The term with $C$ vanishes and all settle on the line $x-1$: the initial condition is forgotten.
 :::
 
-::: esercizio How far apart two histories drift [avanzato]
+::: esercizio Grönwall's inequality [avanzato]
 Two solutions of $y'=f(x,y)$ with $\left|\tfrac{\partial f}{\partial y}\right|\le L$ start at distance $\delta$. Show that after a time $x$ they are at most $\delta\,e^{Lx}$ apart. If $L=1$ and the initial error is $10^{-6}$, until when does the prediction have error below $0.1$?
 >>> soluzione
 **The same inequality.** With $u=(y-z)^2$ we have $u'\le2Lu$, hence $u\,e^{-2Lx}$ decreases and $u(x)\le\delta^2e^{2Lx}$.
@@ -213,21 +213,21 @@ Two solutions of $y'=f(x,y)$ with $\left|\tfrac{\partial f}{\partial y}\right|\l
 
 ## Did you get it? {#domande}
 
-::: domanda Curves that cross
+::: domanda Intersection of integral curves
 Two solutions of the same first order equation, with $f$ regular, have graphs that cross at a point. Then:
 ( ) One of the two must have the wrong sign. | The sign is irrelevant: what matters is that they pass through the same point.
 (x) They are the same solution. | From that point only one starts, forwards and backwards.
 ( ) It is normal, as for two motions of a pendulum. | The pendulum has a second order equation: there the velocity counts too.
 :::
 
-::: domanda What the theorem promises
+::: domanda Local character of the theorem
 $f$ is regular in the whole plane. The theorem guarantees that the solution from $(0,1)$:
 ( ) Exists for every $x$. | $y'=y^2$ is regular everywhere and blows up at $x=1$.
 ( ) Can be written with a formula. | Existence and formula are different things.
 (x) Exists and is unique on an interval around $0$. | The length of the interval depends on the case.
 :::
 
-::: domanda The sum of two solutions
+::: domanda Linearity and superposition principle
 For which equation is the sum of two solutions still a solution?
 ( ) $y'=y^2$ | $(y_1+y_2)^2$ contains the double product: the law lacks linearity.
 (x) $y''+x\,y=0$ | It is linear and homogeneous; the coefficient $x$ may vary freely.

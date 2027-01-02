@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una differenza quasi invisibile
+::: problema Differenza di ordine elevato
 Vicino a zero $\sin(\tan x)$ e $\tan(\sin x)$ sembrano la stessa funzione: in $x=0{,}3$ valgono $0{,}304426$ e $0{,}304435$. Sono davvero diverse? Se sì, di quanto, e quale delle due è più grande?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Chi vince
+::: previsione Ordine principale di una somma
 Vicino a zero, che cosa resta di $e^x\cos x-1-x$?
 ( ) un termine in $x^2$
 (x) un termine in $x^3$
@@ -85,7 +85,7 @@ Due scorciatoie fanno risparmiare molti conti. La prima è la **parità**: se $f
 
 Lo stesso ragionamento chiude il criterio che nella stazione sulle derivate taceva. Se in $c$ le derivate sono nulle fino alla $(n-1)$-esima e $f^{(n)}(c)\neq0$, allora $f(x)-f(c)\approx\tfrac{f^{(n)}(c)}{n!}(x-c)^n$. Con $n$ pari il segno è costante: minimo se $f^{(n)}(c)>0$, massimo se è negativa. Con $n$ dispari il segno cambia: un flesso orizzontale.
 
-::: approfondimento Perché la regola di de l'Hôpital è più lenta
+::: approfondimento Confronto con la regola di de l'Hôpital
 La regola di de l'Hôpital calcola un limite $\tfrac00$ derivando numeratore e denominatore. È uno sviluppo fatto un gradino alla volta: ogni applicazione toglie una potenza di $x$ a entrambi. Per $\tfrac{x-\sin x}{x^3}$ servono tre passaggi, ognuno con la verifica che la forma sia ancora indeterminata. Con lo sviluppo $\sin x=x-\tfrac{x^3}6+o(x^3)$ il risultato $\tfrac16$ si legge. Quando le funzioni sono composte la differenza diventa grande: le derivate si allungano a ogni passo, i polinomi si accorciano. La regola porta il nome del marchese che la pubblicò nel 1696, nel primo manuale di calcolo differenziale; l'aveva trovata Johann Bernoulli, che lui pagava per le sue lezioni. Resta comoda quando il rapporto è semplice e le derivate si scrivono a vista, come in $\tfrac{\ln x}{x-1}$ per $x\to1$; negli altri casi conviene chiedersi prima quale potenza comanda, e lo sviluppo lo dice subito.
 :::
 
@@ -99,7 +99,7 @@ Per l'unicità, uno sviluppo trovato con qualunque mezzo è quello di Taylor: ca
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un logaritmo composto
+::: esempio Sviluppo di $\ln(\cos x)$
 Sviluppare $\ln(\cos x)$ fino a $x^4$.
 
 **La funzione interna.** $\cos x=1+u$ con $u=-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$, che in zero vale $0$.
@@ -111,7 +111,7 @@ Sviluppare $\ln(\cos x)$ fino a $x^4$.
 **La prova.** In $x=0{,}3$: $-0{,}045675$ contro $-0{,}045692$.
 :::
 
-::: esempio Un limite in tre righe
+::: esempio Limite di un quoziente di infinitesimi
 $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
 
 **Il denominatore.** $\tfrac{x^3}6+o(x^3)$: si lavora all'ordine $3$.
@@ -121,7 +121,7 @@ $\displaystyle\lim_{x\to0}\frac{e^x-e^{-x}-2x}{x-\sin x}$
 **Il rapporto.** $\tfrac{1/3}{1/6}=2$. Con la calcolatrice, in $x=0{,}1$ si ottiene $2{,}002$.
 :::
 
-::: esempio Una differenza fra infiniti
+::: esempio Forma indeterminata $\infty-\infty$
 $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
 
 **Raccogliere.** $x\left(\sqrt{1+\tfrac1x}-1\right)$: la quantità piccola è $t=\tfrac1x$.
@@ -131,7 +131,7 @@ $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+x}-x\right)$
 **Il risultato.** $x\left(\tfrac1{2x}-\tfrac1{8x^2}+\dots\right)=\tfrac12-\tfrac1{8x}+\dots\to\tfrac12$. Il secondo termine racconta come ci si arriva: dal basso, con uno scarto che a $x=100$ è circa un millesimo.
 :::
 
-::: esempio Quale curva sta sopra
+::: esempio Confronto locale fra due funzioni
 Vicino a zero, quale è più grande fra $\cos x$ e $e^{-x^2/2}$?
 
 **Gli sviluppi.** $\cos x=1-\tfrac{x^2}2+\tfrac{x^4}{24}+o(x^4)$; $e^{-x^2/2}=1-\tfrac{x^2}2+\tfrac{x^4}8+o(x^4)$.
@@ -177,21 +177,21 @@ Le due funzioni coincidono fino a $x^6$ e si separano alla settima potenza: $\si
 
 ## Gli errori tipici {#errori}
 
-::: errore Fermarsi troppo presto
+::: errore Ordine di sviluppo insufficiente
 In $\tfrac{x-\sin x}{x^3}$ mettere $\sin x\approx x$ dà $\tfrac0{x^3}$ e sembra dire zero. L'informazione sta nel termine buttato via. Prima di sostituire si guarda l'ordine del denominatore.
 :::
 
-::: errore Comporre quando g(0) è diverso da zero
+::: errore Composizione con valore iniziale non nullo
 Lo sviluppo di $e^u$ in zero serve per $u$ piccolo. Per $e^{\cos x}$ si raccoglie: $e\cdot e^{\cos x-1}$, e ora l'esponente tende a zero.
 :::
 
-::: errore Cancellare gli o piccoli
+::: errore Cancellazione dei simboli di o piccolo
 $o(x^2)-o(x^2)$ resta $o(x^2)$. Ogni simbolo sta per una quantità ignota: due ignoti differenti hanno una differenza ignota.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Prodotti e sostituzioni [base]
+::: esercizio Sviluppi di prodotti e composizioni [base]
 Sviluppa fino a $x^3$: $\dfrac{\sin x}{1-x}$ e $\sqrt{1+2x}$.
 >>> soluzione
 **Il primo.** $\left(x-\tfrac{x^3}6\right)(1+x+x^2)=x+x^2+\tfrac56x^3+o(x^3)$.
@@ -199,7 +199,7 @@ Sviluppa fino a $x^3$: $\dfrac{\sin x}{1-x}$ e $\sqrt{1+2x}$.
 **Il secondo.** $\sqrt{1+u}=1+\tfrac u2-\tfrac{u^2}8+\tfrac{u^3}{16}$ con $u=2x$: $1+x-\tfrac{x^2}2+\tfrac{x^3}2$.
 :::
 
-::: esercizio Due limiti [base]
+::: esercizio Limiti con sviluppi di ordine due e tre [base]
 Calcola $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ e $\lim_{x\to0}\dfrac{\tan x-\sin x}{x^3}$.
 >>> soluzione
 **Il primo.** $\dfrac{-x^2/2+o(x^2)}{x^2}\to-\dfrac12$.
@@ -207,7 +207,7 @@ Calcola $\lim_{x\to0}\dfrac{\ln(1+x)-x}{x^2}$ e $\lim_{x\to0}\dfrac{\tan x-\sin 
 **Il secondo.** $\tan x=x+\tfrac{x^3}3+o(x^3)$, quindi $\tfrac13+\tfrac16=\tfrac12$.
 :::
 
-::: esercizio Una potenza che si stringe [medio]
+::: esercizio Forma indeterminata $1^\infty$ con gli sviluppi [medio]
 Calcola $\lim_{x\to0}(\cos x)^{1/x^2}$.
 >>> soluzione
 **Il logaritmo.** $(\cos x)^{1/x^2}=e^{\ln(\cos x)/x^2}$.
@@ -217,7 +217,7 @@ Calcola $\lim_{x\to0}(\cos x)^{1/x^2}$.
 **Il risultato.** $e^{-1/2}\approx0{,}6065$. In $x=0{,}1$ la calcolatrice dà $0{,}6060$.
 :::
 
-::: esercizio Che cosa c'è in zero [medio]
+::: esercizio Natura di un punto stazionario [medio]
 Decidi se in $0$ la funzione $f(x)=x^2-2+2\cos x$ ha un massimo, un minimo o un flesso.
 >>> soluzione
 **Lo sviluppo.** $2\cos x=2-x^2+\tfrac{x^4}{12}+o(x^4)$, quindi $f(x)=\tfrac{x^4}{12}+o(x^4)$.
@@ -225,7 +225,7 @@ Decidi se in $0$ la funzione $f(x)=x^2-2+2\cos x$ ha un massimo, un minimo o un 
 **La lettura.** Prima potenza pari e coefficiente positivo: minimo, con $f(0)=0$. Le derivate seconda e terza sono nulle, e il criterio della derivata seconda taceva.
 :::
 
-::: esercizio Quanto è veloce Newton [avanzato]
+::: esercizio Convergenza quadratica del metodo di Newton [avanzato]
 Sia $f(r)=0$ con $f'(r)\neq0$, e $e_n=x_n-r$ l'errore del metodo di Newton. Sviluppa $f$ e $f'$ attorno a $r$ e mostra che $e_{n+1}\approx\dfrac{f''(r)}{2f'(r)}\,e_n^2$.
 >>> soluzione
 **Gli sviluppi.** Con $e=e_n$: $f(x_n)=f'(r)e+\tfrac12f''(r)e^2+o(e^2)$, $f'(x_n)=f'(r)+f''(r)e+o(e)$.
@@ -237,21 +237,21 @@ Sia $f(r)=0$ con $f'(r)\neq0$, e $e_n=x_n-r$ l'errore del metodo di Newton. Svil
 
 ## Hai capito? {#domande}
 
-::: domanda Fin dove sviluppare
+::: domanda Scelta dell'ordine di sviluppo
 Il denominatore di un limite è $x\,(1-\cos x)$. A quale ordine va sviluppato il numeratore?
 ( ) Al primo. | $x$ è soltanto un fattore: l'altro comincia da $x^2$.
 ( ) Al secondo. | È l'ordine di $1-\cos x$, e manca il fattore $x$.
 (x) Al terzo. | $x\cdot\tfrac{x^2}2=\tfrac{x^3}2$: servono i termini fino a $x^3$.
 :::
 
-::: domanda Che cosa è trascurabile
+::: domanda Termini trascurabili
 Per $x\to0$ quale di queste quantità è $o(x^2)$?
 ( ) $5x^2$ | Diviso per $x^2$ dà $5$.
 (x) $1000\,x^3$ | Diviso per $x^2$ dà $1000x$, che tende a zero: il fattore grande è irrilevante.
 ( ) $x\sin x$ | È equivalente a $x^2$.
 :::
 
-::: domanda Leggere uno sviluppo
+::: domanda Comportamento locale da uno sviluppo
 Attorno a zero $f(x)=3-2x^5+o(x^5)$. In zero $f$ ha:
 ( ) Un massimo, perché il coefficiente è negativo. | Conta anche la parità: $-2x^5$ è positivo a sinistra e negativo a destra.
 (x) Un flesso con tangente orizzontale. | La prima potenza presente è dispari: la funzione scende prima e dopo.

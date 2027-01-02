@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un bit scritto in due direzioni vicine ¦ A bit written in two close directions
+::: problema Codifica di un bit in stati non ortogonali ¦ Encoding of a bit in non-orthogonal states
 Qualcuno ti manda un bit dentro un solo fotone. Se è $0$, il fotone è polarizzato a $0°$. Se è $1$, a $45°$. I due casi sono ugualmente frequenti. Puoi usare qualunque strumento, una volta sola. Quante volte indovinerai? E se ti fosse vietato sbagliare, ma potessi rispondere «non so»?
 @ Someone sends you a bit inside a single photon. If it is $0$, the photon is polarized at $0°$. If it is $1$, at $45°$. The two cases are equally frequent. You may use any instrument, just once. How often will you guess right? And if errors were forbidden, but you could answer “I don't know”?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Il primo tentativo che viene in mente è mettere il braccio «primo» esattamente sul primo stato. Se esce l'altra risposta, il fotone era certamente il secondo.
 @ The first attempt that comes to mind is to put the arm “first” exactly on the first state. If the other answer comes out, the photon was certainly the second.
-::: previsione La croce allineata ¦ The aligned cross
+::: previsione Errore con la base allineata a uno stato ¦ Error with the basis aligned to one state
 Con quella scelta, quanto spesso si sbaglia in media?
 @ With that choice, how often does one err on average?
 ( ) Mai: una delle due risposte è sicura.
@@ -89,7 +89,7 @@ Uno strumento a tre risposte per un qubit solo sembra impossibile, perché una b
 @ An instrument with three answers for a single qubit seems impossible, because a basis of the plane has two vectors. We add an auxiliary qubit in $\ket0$, let a gate act on both, and measure the pair, which has four answers.
 **Avere più copie.** Se lo stesso stato arriva $n$ volte, lo stato complessivo è un prodotto tensoriale, e il ricoprimento diventa $c^n$: tende a zero, e i due casi diventano perpendicolari a tutti gli effetti. L'errore cala in modo esponenziale. Per questo le proprietà di uno stato si imparano da molte copie, e mai da una sola.
 @ **Having more copies.** If the same state arrives $n$ times, the overall state is a tensor product, and the overlap becomes $c^n$: it tends to zero, and the two cases become perpendicular for all practical purposes. The error falls exponentially. This is why the properties of a state are learnt from many copies, and never from a single one.
-::: approfondimento Una spia ha lo stesso problema ¦ A spy has the same problem
+::: approfondimento Applicazione alla distribuzione di chiavi ¦ Application to key distribution
 Nella distribuzione di chiavi segrete chi intercetta un fotone deve capire in quale di quattro stati si trova. Con l'asse a $22{,}5°$ fra le due basi usate indovina il bit $85$ volte su $100$, come in questa lezione. E dopo averlo misurato deve spedirne uno nuovo, che porta i segni del suo asse. Chi riceve se ne accorge dagli errori. La sicurezza poggia su un teorema di geometria; nei sistemi consueti poggia su un calcolo difficile da eseguire.
 @ In the distribution of secret keys whoever intercepts a photon must work out which of four states it is in. With the axis at $22.5°$, between the two bases used, the bit is guessed $85$ times out of $100$, as in this lesson. And after measuring it a new one must be sent, which bears the marks of that axis. The receiver notices from the errors. The security rests on a theorem of geometry; in ordinary systems it rests on a calculation that is hard to carry out.
 :::
@@ -106,7 +106,7 @@ Il minimo si ha per $\vartheta+2x=90°$, cioè $x=45°-\tfrac\vartheta2$, e vale
 @ **Certainty has a limit.** A gate with an auxiliary takes $\ket{\psi_1}$ to $\sqrt s\,\ket{\text{1}}+\sqrt{1-s}\,\ket{\text{0}}$ and $\ket{\psi_2}$ to $\sqrt s\,\ket{\text{2}}+\sqrt{1-s}\,\ket{\text{0}}$, where $\ket{\text{0}}$ is the outcome “I don't know”. The inner product must stay $c$, and here it is $1-s$. So $s=1-c$. $\square$
 
 # esempi
-::: esempio Tre strategie per lo stesso fotone ¦ Three strategies for the same photon
+::: esempio Tre strategie di discriminazione ¦ Three discrimination strategies
 Per i due stati a $45°$ del problema, confronta tre comportamenti su $1000$ fotoni: croce allineata, croce migliore, tre risposte.
 @ For the two states at $45°$ of the problem, compare three behaviours on $1000$ photons: aligned cross, best cross, three answers.
 **Allineata.** $750$ risposte giuste e $250$ sbagliate. Un quarto delle risposte, quelle «secondo», è sicuro.
@@ -118,7 +118,7 @@ Per i due stati a $45°$ del problema, confronta tre comportamenti su $1000$ fot
 **La lettura.** Quale conviene dipende da quanto costa un errore e quanto costa un silenzio.
 @ **The reading.** Which is best depends on how much an error costs and how much a silence costs.
 :::
-::: esempio Cinque copie insieme o una per volta ¦ Five copies together or one at a time
+::: esempio Misure individuali e misure collettive ¦ Individual and collective measurements
 Dello stesso bit arrivano cinque fotoni uguali. Li si può misurare uno per uno, ciascuno con la croce migliore, e votare a maggioranza. Oppure si fa una misura sola sull'insieme. Quanto si sbaglia nei due casi?
 @ Five equal photons arrive for the same bit. They can be measured one by one, each with the best cross, taking a majority vote. Or a single measurement is made on the whole set. How often does one err in the two cases?
 **A maggioranza.** Servono almeno tre errori su cinque, ognuno con probabilità $0{,}146$: la somma fa circa $2{,}5\%$.
@@ -128,7 +128,7 @@ Dello stesso bit arrivano cinque fotoni uguali. Li si può misurare uno per uno,
 **La lettura.** La misura collettiva sbaglia tre volte meno. Richiede porte fra i cinque fotoni, e interroga il gruppo su una proprietà che nessuno di loro possiede da solo.
 @ **The reading.** The collective measurement errs three times less. It requires gates among the five photons, and questions the group about a property that none of them has alone.
 :::
-::: esempio Quando uno dei due è raro ¦ When one of the two is rare
+::: esempio Stati con probabilità a priori diverse ¦ States with unequal prior probabilities
 Con gli stessi stati, il primo arriva l'$80\%$ delle volte. Quanto si sbaglia al minimo? E rispondendo sempre «primo»?
 @ With the same states, the first arrives $80\%$ of the time. What is the smallest error? And answering always “first”?
 **Il minimo.** $4q_1q_2c^2=4\cdot0{,}8\cdot0{,}2\cdot0{,}5=0{,}32$, quindi $E=\tfrac{1-\sqrt{0{,}68}}2\approx 8{,}8\%$.
@@ -173,21 +173,21 @@ La ricerca prova $1801$ assi e ritrova la formula. L'asse è sempre a metà fra 
 @ The search tries $1801$ axes and recovers the formula. The axis is always at $45°-\tfrac\vartheta2$. With twenty copies the error is below one in a million, and rounds to zero.
 
 # errori
-::: errore Cercare un rivelatore più preciso ¦ Looking for a more precise detector
+::: errore Limite attribuito all'imperfezione del rivelatore ¦ Limit attributed to detector imperfection
 Il limite di Helstrom vale per strumenti perfetti. Un rivelatore reale fa peggio, uno ideale lo raggiunge, e nessuno lo supera. L'incertezza sta negli stati, ed è la stessa per chiunque.
 @ The Helstrom bound holds for perfect instruments. A real detector does worse, an ideal one reaches it, and none beats it. The uncertainty lies in the states, and it is the same for everyone.
 :::
-::: errore Misurare più volte lo stesso fotone ¦ Measuring the same photon several times
+::: errore Misure ripetute sullo stesso fotone ¦ Repeated measurements on the same photon
 Dopo la prima misura il fotone sta sull'asse scelto, e ogni altra domanda riguarda quell'asse. Per guadagnare informazione servono altre copie preparate da capo.
 @ After the first measurement the photon lies on the chosen axis, and any further question concerns that axis. To gain information more copies prepared afresh are needed.
 :::
-::: errore Scambiare «diversi» con «distinguibili» ¦ Mistaking “different” for “distinguishable”
+::: errore Stati diversi creduti distinguibili ¦ Different states believed distinguishable
 Due stati a $1°$ sono diversi, e su miliardi di copie danno frequenze diverse. Con una copia sola la probabilità di indovinare è il $50{,}9\%$. Distinguibili con certezza sono soltanto gli stati perpendicolari.
 @ Two states at $1°$ are different, and over billions of copies they give different frequencies. With a single copy the probability of guessing is $50.9\%$. Only perpendicular states can be told apart with certainty.
 :::
 
 # esercizi
-::: esercizio Trenta gradi ¦ Thirty degrees [base]
+::: esercizio Errore minimo per stati a 30 gradi ¦ Minimum error for states 30 degrees apart [base]
 Due stati ugualmente probabili formano un angolo di $30°$. Quanto vale l'errore minimo? Quante risposte sicure, al massimo, con lo strumento a tre risposte?
 @ Two equally probable states form an angle of $30°$. What is the smallest error? How many certain answers, at most, with the three-answer instrument?
 >>> soluzione
@@ -197,7 +197,7 @@ Due stati ugualmente probabili formano un angolo di $30°$. Quanto vale l'errore
 **Le risposte sicure.** $1-\cos30°\approx 13{,}4\%$.
 @ **The certain answers.** $1-\cos30°\approx 13.4\%$.
 :::
-::: esercizio Dove metto la croce? ¦ Where do I put the cross? [base]
+::: esercizio Orientazione della misura ottimale ¦ Orientation of the optimal measurement [base]
 Due stati sono a $0°$ e a $60°$. A quali angoli vanno messi i due bracci della misura migliore? Con quale probabilità ciascuno stato dà la risposta giusta?
 @ Two states are at $0°$ and at $60°$. At what angles must the two arms of the best measurement be placed? With what probability does each state give the right answer?
 >>> soluzione
@@ -207,7 +207,7 @@ Due stati sono a $0°$ e a $60°$. A quali angoli vanno messi i due bracci della
 **La probabilità.** $\cos^215°\approx 93{,}3\%$ per entrambi.
 @ **The probability.** $\cos^215°\approx 93.3\%$ for both.
 :::
-::: esercizio Un codice affidabile ¦ A reliable code [medio]
+::: esercizio Angolo minimo per un errore assegnato ¦ Minimum angle for a given error [medio]
 Vuoi scrivere un bit in un fotone in modo che chi legge sbagli meno di una volta su cento, con due casi alla pari. Quanto deve essere grande almeno l'angolo? Perché allora non usare sempre $90°$?
 @ You want to write a bit in a photon so that the reader errs less than once in a hundred, with two even cases. How large must the angle be at least? Why then not always use $90°$?
 >>> soluzione
@@ -217,7 +217,7 @@ Vuoi scrivere un bit in un fotone in modo che chi legge sbagli meno di una volta
 **Perché no.** A $90°$ legge senza errori anche chi intercetta, e può rispedire una copia perfetta. Due stati vicini rendono difficile la vita a chi legge e a chi spia.
 @ **Why not.** At $90°$ an interceptor also reads without errors, and can send on a perfect copy. Two close states make life hard for the reader and for the spy.
 :::
-::: esercizio Quante copie servono? ¦ How many copies are needed? [medio]
+::: esercizio Numero di copie per un errore assegnato ¦ Number of copies for a given error [medio]
 Due stati formano un angolo di $20°$. Quante copie servono, misurate insieme, perché l'errore scenda sotto l'$1\%$?
 @ Two states form an angle of $20°$. How many copies are needed, measured together, for the error to fall below $1\%$?
 >>> soluzione
@@ -230,7 +230,7 @@ Due stati formano un angolo di $20°$. Quante copie servono, misurate insieme, p
 **Il confronto.** Con una copia l'errore era il $32{,}9\%$.
 @ **The comparison.** With one copy the error was $32.9\%$.
 :::
-::: esercizio La formula con probabilità diverse ¦ The formula with unequal probabilities [avanzato]
+::: esercizio Limite di Helstrom con probabilità generiche ¦ Helstrom bound with generic probabilities [avanzato]
 Con probabilità $q_1$ e $q_2$ l'errore è $E(x)=q_1\sin^2x+q_2\cos^2(\vartheta+x)$. Riscrivilo con gli angoli doppi e trova il minimo. Controlla che per $q_1=1$ sia zero. Quanto vale $x$ quando $q_1$ è molto maggiore di $q_2$?
 @ With probabilities $q_1$ and $q_2$ the error is $E(x)=q_1\sin^2x+q_2\cos^2(\vartheta+x)$. Rewrite it with double angles and find the minimum. Check that for $q_1=1$ it is zero. What is $x$ when $q_1$ is much larger than $q_2$?
 >>> soluzione
@@ -245,7 +245,7 @@ Con probabilità $q_1$ e $q_2$ l'errore è $E(x)=q_1\sin^2x+q_2\cos^2(\vartheta+
 :::
 
 # domande
-::: domanda Una risposta sempre sicura ¦ An answer that is always certain
+::: domanda Impossibilità di una discriminazione certa ¦ Impossibility of certain discrimination
 Un collega dice di avere uno strumento che distingue $\ket0$ da $\ket+$ senza errori e senza «non so», su un solo qubit. Che cosa pensi?
 @ A colleague claims to have an instrument that tells $\ket0$ from $\ket+$ without errors and without “I don't know”, on a single qubit. What do you think?
 (x) Che è impossibile, perché i due stati hanno prodotto interno diverso da zero. | Solo stati perpendicolari danno risposte sempre diverse.
@@ -255,7 +255,7 @@ Un collega dice di avere uno strumento che distingue $\ket0$ da $\ket+$ senza er
 ( ) Che funziona solo a bassa temperatura. | Il limite vale per strumenti ideali.
 @ That it works only at low temperature. | The bound holds for ideal instruments.
 :::
-::: domanda Prima una porta ¦ First a gate
+::: domanda Invarianza dell'angolo sotto porte unitarie ¦ Invariance of the angle under unitary gates
 Prima di misurare si applica ai due stati la stessa porta unitaria, scelta bene. L'errore minimo può scendere?
 @ Before measuring, the same well-chosen unitary gate is applied to the two states. Can the smallest error fall?
 ( ) Sì, ma solo con una porta su più qubit. | Anche con un ausiliario il prodotto interno resta uguale.
@@ -265,7 +265,7 @@ Prima di misurare si applica ai due stati la stessa porta unitaria, scelta bene.
 ( ) Sì, se la porta li allontana. | Una porta conserva i prodotti interni, quindi gli angoli.
 @ Yes, if the gate moves them apart. | A gate preserves inner products, and so angles.
 :::
-::: domanda Il valore del «non so» ¦ The value of “I don't know”
+::: domanda Discriminazione senza ambiguità ¦ Unambiguous discrimination
 Con due stati a $60°$, su $1000$ fotoni lo strumento a tre risposte dà $500$ «non so». Le altre $500$ risposte come sono?
 @ With two states at $60°$, on $1000$ photons the three-answer instrument gives $500$ “I don't know”. What are the other $500$ answers like?
 ( ) Giuste a metà. | Chi tira a caso avrebbe questa quota.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un errore di misura in due direzioni ¦ A measurement error in two directions
+::: problema Errore su un volume cilindrico ¦ Error on a cylindrical volume
 Un serbatoio cilindrico ha raggio $5$ metri e altezza $10$. Il raggio è misurato con un errore fino a $5$ centimetri, l'altezza con uno fino a $10$. Di quanto può sbagliare il volume? Per una variabile la risposta è la retta tangente. Con due serve un piano, e prima di usarlo occorre sapere quando una superficie ne possiede uno.
 @ A cylindrical tank has radius $5$ metres and height $10$. The radius is measured with an error of up to $5$ centimetres, the height with one of up to $10$. How wrong can the volume be? For one variable the answer is the tangent line. With two we need a plane, and before using it we must know when a surface has one.
 :::
@@ -29,7 +29,7 @@ L'analogia della piastrella ha due limiti.
 @ A floor is laid almost level. The tangent plane can be very steep, and we always measure it vertically, on the height.
 
 # esperimento
-::: previsione Dieci volte più vicino ¦ Ten times closer
+::: previsione Ordine dell'errore del piano tangente ¦ Order of the tangent-plane error
 Per una superficie liscia il piano tangente a distanza $0{,}1$ dal punto sbaglia di $0{,}02$. A distanza $0{,}01$ sbaglia di circa:
 @ For a smooth surface the tangent plane at distance $0.1$ from the point is wrong by $0.02$. At distance $0.01$ it is wrong by about:
 ( ) $0{,}002$
@@ -95,7 +95,7 @@ Polinomi, esponenziali, seni, e tutto ciò che si ottiene componendoli lontano d
 @ | differentiable | slopes in every direction | $\tfrac{x^2y}{x^2+y^2}$ at the origin |
 Il differenziale è lo strumento delle stime. Per piccole variazioni $\Delta f\approx f_x\,\Delta x+f_y\,\Delta y$: ogni variabile contribuisce per conto suo, e i contributi si sommano. L'errore dell'approssimazione è di secondo ordine.
 @ The differential is the tool of estimates. For small changes $\Delta f\approx f_x\,\Delta x+f_y\,\Delta y$: every variable contributes on its own, and the contributions add up. The error of the approximation is of second order.
-::: approfondimento Che cosa conserva un ingrandimento ¦ What a magnification preserves
+::: approfondimento Matrice jacobiana ¦ Jacobian matrix
 Una funzione che manda il piano nel piano, $(x,y)\mapsto(u,v)$, ha quattro derivate parziali, che stanno in una matrice: la **jacobiana**. Da molto vicino la trasformazione somiglia a quella matrice, e tutto ciò che si sa delle applicazioni lineari diventa utile per quelle curve: il determinante dice di quanto si dilatano le aree, gli autovalori se un punto fisso attrae o respinge. Le carte geografiche ne sono un esempio antico. Quella di Mercatore, del 1569, stira le regioni lontane dall'equatore, e in ogni punto la sua jacobiana è un multiplo di una rotazione: le forme piccole e gli angoli della bussola si conservano, le aree no. Gauss dimostrò nel 1827 che una carta senza alcuna deformazione è impossibile, perché la curvatura della sfera si misura restando sulla superficie, e un foglio ne è privo.
 @ A function sending the plane into the plane, $(x,y)\mapsto(u,v)$, has four partial derivatives, which sit in a matrix: the **Jacobian**. From very close the transformation resembles that matrix, and everything we know about linear maps becomes useful for curved ones: the determinant says by how much areas expand, the eigenvalues whether a fixed point attracts or repels. Geographical maps are an ancient example. Mercator's, from 1569, stretches the regions far from the equator, and at every point its Jacobian is a multiple of a rotation: small shapes and the angles of the compass are preserved, areas are not. Gauss proved in 1827 that a map without any distortion is impossible, because the curvature of the sphere can be measured while staying on the surface, and a sheet has none.
 :::
@@ -108,7 +108,7 @@ A ogni parentesi si applica il teorema del valor medio per una variabile: la pri
 @ To each bracket we apply the mean value theorem for one variable: the first is $f_x(\xi,b+k)\,h$, the second $f_y(a,\eta)\,k$, with $\xi$ between $a$ and $a+h$ and $\eta$ between $b$ and $b+k$. For $(h,k)\to0$ the two points tend to $(a,b)$, and by continuity $f_x(\xi,b+k)=f_x(a,b)+o(1)$, $f_y(a,\eta)=f_y(a,b)+o(1)$. The deviation from the plane is therefore $o(1)\,h+o(1)\,k=o\left(\sqrt{h^2+k^2}\right)$. $\square$
 
 # esempi
-::: esempio Il serbatoio ¦ The tank
+::: esempio Differenziale del volume di un cilindro ¦ Differential of the volume of a cylinder
 $V=\pi r^2h$ con $r=5$, $h=10$, errori $\Delta r=0{,}05$ e $\Delta h=0{,}1$.
 @ $V=\pi r^2h$ with $r=5$, $h=10$, errors $\Delta r=0.05$ and $\Delta h=0.1$.
 **Le parziali.** $V_r=2\pi rh=314$, $V_h=\pi r^2=78{,}5$.
@@ -118,7 +118,7 @@ $V=\pi r^2h$ con $r=5$, $h=10$, errori $\Delta r=0{,}05$ e $\Delta h=0{,}1$.
 **Dove investire.** Il raggio pesa il doppio, pur essendo misurato meglio. In termini relativi $\tfrac{\Delta V}V\approx2\tfrac{\Delta r}r+\tfrac{\Delta h}h=2\%+1\%$: l'esponente diventa un moltiplicatore.
 @ **Where to invest.** The radius weighs twice as much, although it is measured better. In relative terms $\tfrac{\Delta V}V\approx2\tfrac{\Delta r}r+\tfrac{\Delta h}h=2\%+1\%$: the exponent becomes a multiplier.
 :::
-::: esempio Una radice a memoria ¦ A root from memory
+::: esempio Stima di una radice con il differenziale ¦ Estimate of a root by the differential
 Stimare $\sqrt{3{,}02^2+3{,}97^2}$ senza calcolatrice.
 @ Estimate $\sqrt{3.02^2+3.97^2}$ without a calculator.
 **Il punto comodo.** $f=\sqrt{x^2+y^2}$ in $(3,4)$ vale $5$; $f_x=\tfrac x f=0{,}6$, $f_y=\tfrac y f=0{,}8$.
@@ -128,7 +128,7 @@ Stimare $\sqrt{3{,}02^2+3{,}97^2}$ senza calcolatrice.
 **La stima.** $4{,}988$. Il valore vero è $4{,}98812$, con uno scarto di un decimillesimo.
 @ **The estimate.** $4.988$. The true value is $4.98812$, a difference of one ten-thousandth.
 :::
-::: esempio Un limite negato e uno dimostrato ¦ A limit denied and one proved
+::: esempio Esistenza di limiti in due variabili ¦ Existence of limits in two variables
 Studiare in $(0,0)$ le funzioni $f=\tfrac{x^2y}{x^4+y^2}$ e $g=\tfrac{x^2y}{x^2+y^2}$.
 @ Study at $(0,0)$ the functions $f=\tfrac{x^2y}{x^4+y^2}$ and $g=\tfrac{x^2y}{x^2+y^2}$.
 **La prima, lungo le rette.** Con $y=mx$ si ha $\tfrac{mx}{x^2+m^2}\to0$: ogni retta dà zero.
@@ -168,21 +168,21 @@ La prima supera l'esame. Il cono no, con qualunque piano. La terza è la più is
 @ The first passes the exam. The cone does not, with any plane. The third is the most instructive: it has both partials equal to zero, it is continuous, and the horizontal plane they indicate is always wrong by the same fraction.
 
 # errori
-::: errore Dedurre la continuità dalle parziali ¦ Deducing continuity from the partials
+::: errore Continuità dedotta dalle derivate parziali ¦ Continuity inferred from the partial derivatives
 In una variabile derivabile implica continua. In due le parziali possono esistere e la funzione saltare: serve la differenziabilità, o parziali continue.
 @ In one variable differentiable implies continuous. In two the partials may exist and the function jump: differentiability is needed, or continuous partials.
 :::
-::: errore Controllare un limite soltanto lungo le rette ¦ Checking a limit only along lines
+::: errore Limite verificato soltanto lungo rette ¦ Limit checked along lines only
 $\tfrac{x^2y}{x^4+y^2}$ dà zero su ogni retta e $\tfrac12$ sulla parabola. Le strade servono a smentire; per confermare serve una maggiorazione.
 @ $\tfrac{x^2y}{x^4+y^2}$ gives zero on every line and $\tfrac12$ on the parabola. Roads serve to refute; to confirm we need a bound.
 :::
-::: errore Usare il piano lontano dal punto ¦ Using the plane far from the point
+::: errore Piano tangente usato lontano dal punto ¦ Tangent plane used far from the point
 Per il serbatoio con un errore di un metro sul raggio il differenziale dà $314$ metri cubi, il conto esatto $346$. Il secondo ordine cresce con il quadrato.
 @ For the tank with an error of one metre on the radius the differential gives $314$ cubic metres, the exact calculation $346$. The second order grows with the square.
 :::
 
 # esercizi
-::: esercizio Scrivere un piano tangente ¦ Writing a tangent plane [base]
+::: esercizio Equazione di un piano tangente ¦ Equation of a tangent plane [base]
 Trova il piano tangente a $z=x^2+3xy$ in $(1,2)$ e usalo per stimare $f(1{,}1;\,1{,}9)$.
 @ Find the tangent plane to $z=x^2+3xy$ at $(1,2)$ and use it to estimate $f(1.1;\,1.9)$.
 >>> soluzione
@@ -192,7 +192,7 @@ Trova il piano tangente a $z=x^2+3xy$ in $(1,2)$ e usalo per stimare $f(1{,}1;\,
 **La stima.** $7+0{,}8-0{,}3=7{,}5$. Il valore esatto è $1{,}21+6{,}27=7{,}48$.
 @ **The estimate.** $7+0.8-0.3=7.5$. The exact value is $1.21+6.27=7.48$.
 :::
-::: esercizio Errori relativi ¦ Relative errors [base]
+::: esercizio Propagazione degli errori relativi ¦ Propagation of relative errors [base]
 La resistenza si misura come $R=\tfrac VI$, con $V$ incerto del $2\%$ e $I$ del $3\%$. Quanto può essere l'incertezza relativa su $R$?
 @ Resistance is measured as $R=\tfrac VI$, with $V$ uncertain by $2\%$ and $I$ by $3\%$. How large can the relative uncertainty on $R$ be?
 >>> soluzione
@@ -202,7 +202,7 @@ La resistenza si misura come $R=\tfrac VI$, con $V$ incerto del $2\%$ e $I$ del 
 **In relativo.** Dividendo per $R$: $\tfrac{\Delta R}R\approx\tfrac{\Delta V}V-\tfrac{\Delta I}I$. Nel caso peggiore i due errori hanno segno opposto e si sommano: $5\%$.
 @ **In relative terms.** Dividing by $R$: $\tfrac{\Delta R}R\approx\tfrac{\Delta V}V-\tfrac{\Delta I}I$. In the worst case the two errors have opposite signs and add up: $5\%$.
 :::
-::: esercizio Due limiti nell'origine ¦ Two limits at the origin [medio]
+::: esercizio Limiti nell'origine ¦ Limits at the origin [medio]
 Studia per $(x,y)\to(0,0)$ le funzioni $\tfrac{x^2-y^2}{x^2+y^2}$ e $\tfrac{x^3+y^3}{x^2+y^2}$.
 @ Study for $(x,y)\to(0,0)$ the functions $\tfrac{x^2-y^2}{x^2+y^2}$ and $\tfrac{x^3+y^3}{x^2+y^2}$.
 >>> soluzione
@@ -212,7 +212,7 @@ Studia per $(x,y)\to(0,0)$ le funzioni $\tfrac{x^2-y^2}{x^2+y^2}$ e $\tfrac{x^3+
 **La seconda.** In polari è $r(\cos^3\theta+\sin^3\theta)$, in valore assoluto al massimo $2r$: tende a $0$.
 @ **The second.** In polar form it is $r(\cos^3\theta+\sin^3\theta)$, at most $2r$ in absolute value: it tends to $0$.
 :::
-::: esercizio La normale a una superficie ¦ The normal to a surface [medio]
+::: esercizio Vettore normale a una superficie ¦ Normal vector to a surface [medio]
 La sfera $x^2+y^2+z^2=14$ passa per $(1,2,3)$. Trova un vettore perpendicolare e il piano tangente in quel punto.
 @ The sphere $x^2+y^2+z^2=14$ passes through $(1,2,3)$. Find a perpendicular vector and the tangent plane at that point.
 >>> soluzione
@@ -225,7 +225,7 @@ La sfera $x^2+y^2+z^2=14$ passa per $(1,2,3)$. Trova un vettore perpendicolare e
 **Il piano.** $1(x-1)+2(y-2)+3(z-3)=0$, cioè $x+2y+3z=14$.
 @ **The plane.** $1(x-1)+2(y-2)+3(z-3)=0$, that is $x+2y+3z=14$.
 :::
-::: esercizio Tutte le direzioni, e nessun piano ¦ All directions, and no plane [avanzato]
+::: esercizio Derivate direzionali senza differenziabilità ¦ Directional derivatives without differentiability [avanzato]
 Per $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calcola la derivata in ogni direzione nell'origine e mostra che $g$ non è differenziabile lì.
 @ For $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calculate the derivative in every direction at the origin and show that $g$ is not differentiable there.
 >>> soluzione
@@ -240,7 +240,7 @@ Per $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calcola la derivata in ogni direzione
 :::
 
 # domande
-::: domanda Che cosa garantisce il criterio ¦ What the criterion guarantees
+::: domanda Criterio di differenziabilità ¦ Differentiability criterion
 $f_x$ e $f_y$ sono continue in tutto il piano. Allora:
 @ $f_x$ and $f_y$ are continuous in the whole plane. Then:
 (x) $f$ è differenziabile ovunque, e quindi anche continua. | È il criterio di riconoscimento.
@@ -250,7 +250,7 @@ $f_x$ e $f_y$ sono continue in tutto il piano. Allora:
 ( ) $f$ è continua, e per la differenziabilità serve altro. | Le parziali continue bastano per entrambe.
 @ $f$ is continuous, and for differentiability something more is needed. | Continuous partials are enough for both.
 :::
-::: domanda Smentire un limite ¦ Refuting a limit
+::: domanda Confutazione di un limite ¦ Refutation of a limit
 Si trovano due curve per l'origine lungo le quali $f$ tende a $1$ e a $1{,}001$. Si conclude che:
 @ We find two curves through the origin along which $f$ tends to $1$ and to $1.001$. We conclude that:
 ( ) Il limite è circa $1$. | Un limite è un numero solo, e qui i candidati sono due.
@@ -260,7 +260,7 @@ Si trovano due curve per l'origine lungo le quali $f$ tende a $1$ e a $1{,}001$.
 ( ) Servono altre strade per decidere. | Per smentire ne bastano due.
 @ More roads are needed to decide. | To refute, two are enough.
 :::
-::: domanda Il peso di un esponente ¦ The weight of an exponent
+::: domanda Esponenti ed errore relativo ¦ Exponents and relative error
 Il periodo di un pendolo è $T=2\pi\sqrt{\tfrac\ell g}$. Un errore dell'$1\%$ su $\ell$ produce su $T$ un errore di circa:
 @ The period of a pendulum is $T=2\pi\sqrt{\tfrac\ell g}$. An error of $1\%$ on $\ell$ produces on $T$ an error of about:
 ( ) $1\%$ | Varrebbe per una proporzionalità diretta.

@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una casella piena ¦ A full mailbox
+::: problema Filtro per messaggi indesiderati ¦ Spam filter
 Su cento messaggi ricevuti quaranta sono indesiderati. Nessuna parola basta a riconoscerli: «gratis» compare anche in qualche messaggio onesto, «riunione» in qualche truffa. Come può un programma mettere insieme decine di indizi così deboli e decidere in un millesimo di secondo?
 @ Out of a hundred messages received forty are unwanted. No single word is enough to recognise them: “free” also appears in some honest messages, “meeting” in some scams. How can a program put together dozens of such weak clues and decide in a thousandth of a second?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The assembly decides by majority. Here the threshold depends on how much the two kinds of error cost.
 
 # esperimento
-::: previsione Due parole contrarie ¦ Two opposing words
+::: previsione Combinazione di due parole ¦ Combination of two words
 «Gratis» compare in trenta indesiderati su cento e in due buoni su cento; «riunione» in un indesiderato su cento e in dieci buoni su cento. Un messaggio le contiene entrambe, e gli indesiderati sono quaranta su cento. Quanto è probabile che lo sia?
 @ “Free” appears in thirty unwanted messages in a hundred and in two good ones in a hundred; “meeting” in one unwanted in a hundred and in ten good in a hundred. A message contains both, and the unwanted are forty in a hundred. How likely is it to be unwanted?
 ( ) Circa $90\%$: «gratis» è un segnale forte.
@@ -90,7 +90,7 @@ Se nascondere un messaggio buono costa $c$ volte più che lasciare passare un in
 @ | surgery | disease | symptoms, tests | depends on the disease and the treatment |
 | tribunale | colpevolezza | prove, testimoni | condannare un innocente |
 @ | courtroom | guilt | evidence, witnesses | convicting an innocent person |
-::: approfondimento Un quadrato di troppo ¦ One square too many
+::: approfondimento Caso di Sally Clark ¦ Sally Clark case
 In Inghilterra, alla fine degli anni Novanta, una madre perse due figli nella culla e fu accusata di averli uccisi. Un esperto disse alla giuria che la probabilità di due morti naturali era una su $73$ milioni: aveva elevato al quadrato la stima di una su $8543$ valida per un caso. Gli errori erano due. Le due morti potevano avere una causa familiare comune, quindi il quadrato era illecito. Inoltre quel numero era la probabilità del fatto se l'imputata era innocente, e fu ascoltato come la probabilità che fosse innocente. Anche un doppio omicidio è rarissimo, e il confronto andava fatto fra le due rarità. La Royal Statistical Society protestò pubblicamente nel 2001; la condanna fu annullata nel 2003.
 @ In England, at the end of the 1990s, a mother lost two children in the cot and was accused of having killed them. An expert told the jury that the probability of two natural deaths was one in $73$ million: he had squared the estimate of one in $8543$ valid for a single case. The errors were two. The two deaths could have a common family cause, so the square was illegitimate. Moreover that number was the probability of the fact if the accused was innocent, and it was heard as the probability that she was innocent. A double murder is extremely rare too, and the comparison had to be made between the two rarities. The Royal Statistical Society protested publicly in 2001; the conviction was quashed in 2003.
 :::
@@ -104,7 +104,7 @@ In Inghilterra, alla fine degli anni Novanta, una madre perse due figli nella cu
 @ **The correction $\tfrac{k+1}{n+2}$.** If before counting every frequency $x$ between $0$ and $1$ is equally credible, after $k$ occurrences in $n$ the credibility of $x$ is proportional to $x^k(1-x)^{n-k}$. The probability of the next occurrence is the mean of $x$ with these weights, $\tfrac{\int_0^1x^{k+1}(1-x)^{n-k}dx}{\int_0^1x^k(1-x)^{n-k}dx}$. With the formula $\int_0^1x^a(1-x)^b\,dx=\tfrac{a!\,b!}{(a+b+1)!}$ the quotient equals $\tfrac{k+1}{n+2}$. $\square$
 
 # esempi
-::: esempio Un'impronta in una grande città ¦ A match in a large city
+::: esempio Coincidenza di una traccia genetica ¦ Match of a genetic trace
 Una traccia genetica coincide con quella di una persona su un milione. In una città di due milioni di abitanti si trova qualcuno che coincide, cercando a caso in un archivio e senza altri indizi. Quanto è probabile che sia la fonte della traccia?
 @ A genetic trace matches that of one person in a million. In a city of two million inhabitants someone who matches is found, searching at random in an archive and with no other clues. How likely are they to be the source of the trace?
 **La folla.** Supponiamo che la fonte abiti in città. Oltre a lei ci si aspetta che coincidano altre $\tfrac{2\,000\,000-1}{1\,000\,000}\approx 2$ persone.
@@ -114,7 +114,7 @@ Una traccia genetica coincide con quella di una persona su un milione. In una ci
 **Il confronto.** «Una su un milione» descrive la rarità della coincidenza. Bastano pochi indizi ordinari, come la presenza sul posto, per portare la quota molto in alto: la prova genetica è fortissima insieme ad altro, debole da sola.
 @ **The comparison.** “One in a million” describes the rarity of the match. A few ordinary clues, such as presence at the scene, are enough to raise the odds a great deal: genetic evidence is very strong together with something else, weak alone.
 :::
-::: esempio Quando nascondere un messaggio ¦ When to hide a message
+::: esempio Soglia di decisione con costi diversi ¦ Decision threshold with unequal costs
 Perdere un messaggio buono costa quanto leggere cinquanta indesiderati. Con «gratis» la fiducia è $90{,}9\%$. Conviene nasconderlo?
 @ Losing a good message costs as much as reading fifty unwanted ones. With “free” the confidence is $90.9\%$. Should it be hidden?
 **La soglia.** Quota maggiore di $50$, cioè probabilità maggiore di $\tfrac{50}{51}\approx 98\%$.
@@ -124,7 +124,7 @@ Perdere un messaggio buono costa quanto leggere cinquanta indesiderati. Con «gr
 **Un altro indizio.** Una seconda parola con fattore $6$ porterebbe la quota a $60$, sopra la soglia.
 @ **Another clue.** A second word with a factor of $6$ would take the odds to $60$, above the threshold.
 :::
-::: esempio Cercare nel posto giusto ¦ Looking in the right place
+::: esempio Ricerca bayesiana di un oggetto disperso ¦ Bayesian search for a lost object
 Una nave ha perso un contenitore: nella zona A con probabilità $0{,}6$, nella B con probabilità $0{,}4$. Ogni giorno si può esplorare una zona, e se il contenitore è lì lo si trova con probabilità $0{,}8$. In quale ordine conviene cercare?
 @ A ship has lost a container: in zone A with probability $0.6$, in zone B with probability $0.4$. Every day one zone can be explored, and if the container is there it is found with probability $0.8$. In what order should we search?
 **Il primo giorno.** In A il successo ha probabilità $0{,}48$, in B $0{,}32$: si comincia da A.
@@ -169,21 +169,21 @@ La funzione $\tfrac1{1+e^{-x}}$, che riporta il peso totale a una probabilità, 
 @ The function $\tfrac1{1+e^{-x}}$, which turns the total weight back into a probability, is the same one met in logistic regression and in neural networks.
 
 # errori
-::: errore Contare parole gemelle come indizi separati ¦ Counting twin words as separate clues
+::: errore Parole dipendenti contate separatamente ¦ Dependent words counted separately
 «Premio» e «vinci» arrivano spesso insieme. Il filtro ingenuo somma due voti pieni e diventa troppo sicuro. L'ordine fra i messaggi resta di solito buono, e le probabilità dichiarate vanno prese con cautela.
 @ “Prize” and “win” often come together. The naive filter adds two full votes and becomes overconfident. The ranking of the messages usually stays good, and the declared probabilities should be taken with caution.
 :::
-::: errore Lasciare uno zero nelle stime ¦ Leaving a zero in the estimates
+::: errore Stime nulle da dati assenti ¦ Zero estimates from missing data
 Una parola assente dall'archivio dei buoni avrebbe probabilità zero, e un solo nome proprio condannerebbe qualunque lettera. L'osservazione finta aggiunta a ogni conteggio evita il problema.
 @ A word absent from the archive of good messages would have probability zero, and a single proper name would condemn any letter. The imaginary observation added to every count avoids the problem.
 :::
-::: errore Presentare la rarità di un fatto come prova di colpa ¦ Presenting the rarity of a fact as proof of guilt
+::: errore Fallacia del procuratore ¦ Prosecutor's fallacy
 Un fatto raro se l'imputato è innocente può esserlo anche se è colpevole. Conta il rapporto fra le due rarità, e poi la quota di partenza.
 @ A fact that is rare if the accused is innocent may be rare even if they are guilty. What counts is the ratio between the two rarities, and then the starting odds.
 :::
 
 # esercizi
-::: esercizio Tre parole ¦ Three words [base]
+::: esercizio Prodotto di tre fattori ¦ Product of three factors [base]
 Quota di partenza $2:3$. Un messaggio contiene tre parole con fattori $15$, $4$ e $0{,}5$. Quanto è probabile che sia indesiderato?
 @ Starting odds $2:3$. A message contains three words with factors $15$, $4$ and $0.5$. How likely is it to be unwanted?
 >>> soluzione
@@ -193,7 +193,7 @@ Quota di partenza $2:3$. Un messaggio contiene tre parole con fattori $15$, $4$ 
 **La probabilità.** $\tfrac{20}{21}\approx 95{,}2\%$.
 @ **The probability.** $\tfrac{20}{21}\approx 95.2\%$.
 :::
-::: esercizio Mai visto ¦ Never seen [base]
+::: esercizio Regola di successione di Laplace ¦ Laplace's rule of succession [base]
 Un componente ha superato dieci collaudi su dieci. Quale probabilità di guasto al prossimo collaudo dà la regola $\tfrac{k+1}{n+2}$? E dopo cento collaudi superati?
 @ A component has passed ten tests out of ten. What probability of failure at the next test does the rule $\tfrac{k+1}{n+2}$ give? And after a hundred tests passed?
 >>> soluzione
@@ -203,7 +203,7 @@ Un componente ha superato dieci collaudi su dieci. Quale probabilità di guasto 
 **Cento.** $\tfrac1{102}\approx 1\%$. L'assenza di guasti rassicura in proporzione al numero delle prove, e mai del tutto.
 @ **A hundred.** $\tfrac1{102}\approx 1\%$. The absence of failures reassures in proportion to the number of trials, and never completely.
 :::
-::: esercizio La soglia di un allarme ¦ The threshold of an alarm [medio]
+::: esercizio Soglia ottimale per un allarme ¦ Optimal threshold for an alarm [medio]
 Fermare un impianto sano costa $2000$ euro; lasciare in funzione un impianto guasto costa $100\,000$ euro. Da quale probabilità di guasto conviene fermarlo?
 @ Stopping a sound plant costs $2000$ euros; leaving a faulty plant running costs $100\,000$ euros. From what probability of a fault is it worth stopping it?
 >>> soluzione
@@ -216,7 +216,7 @@ Fermare un impianto sano costa $2000$ euro; lasciare in funzione un impianto gua
 **La lettura.** Qui si agisce anche quando il guasto è improbabile, al contrario della posta.
 @ **The reading.** Here we act even when the fault is unlikely, the opposite of the mail.
 :::
-::: esercizio Le due rarità ¦ The two rarities [medio]
+::: esercizio Confronto fra due spiegazioni rare ¦ Comparison of two rare explanations [medio]
 Un fatto ha probabilità $10^{-6}$ se l'imputato è innocente e $10^{-7}$ se è colpevole. L'accusa dice: «la spiegazione innocente ha una probabilità su un milione». Che cosa dice il rapporto?
 @ A fact has probability $10^{-6}$ if the accused is innocent and $10^{-7}$ if guilty. The prosecution says: “the innocent explanation has one chance in a million”. What does the ratio say?
 >>> soluzione
@@ -226,7 +226,7 @@ Un fatto ha probabilità $10^{-6}$ se l'imputato è innocente e $10^{-7}$ se è 
 **La conclusione.** La prova scagiona, pur essendo rarissima la spiegazione innocente.
 @ **The conclusion.** The evidence clears the accused, although the innocent explanation is extremely rare.
 :::
-::: esercizio Due parole gemelle ¦ Two twin words [avanzato]
+::: esercizio Correzione per parole correlate ¦ Correction for correlated words [avanzato]
 Fra gli indesiderati «premio» e «vinci» compaiono sempre insieme, in trenta messaggi su cento; fra i buoni compaiono sempre insieme, in due su cento. Confronta la quota vera e quella del filtro ingenuo per un messaggio che le contiene, partendo da $2:3$.
 @ Among the unwanted “prize” and “win” always appear together, in thirty messages in a hundred; among the good they always appear together, in two in a hundred. Compare the true odds and those of the naive filter for a message that contains them, starting from $2:3$.
 >>> soluzione
@@ -241,7 +241,7 @@ Fra gli indesiderati «premio» e «vinci» compaiono sempre insieme, in trenta 
 :::
 
 # domande
-::: domanda Che cosa suppone il filtro ¦ What the filter assumes
+::: domanda Ipotesi del classificatore ingenuo ¦ Assumption of the naive classifier
 Il filtro ingenuo suppone che le parole siano:
 @ The naive filter assumes that words are:
 ( ) Indipendenti nella casella intera. | Se fossero indipendenti lì, le parole tipiche degli indesiderati sarebbero sparse a caso, e inutili.
@@ -251,7 +251,7 @@ Il filtro ingenuo suppone che le parole siano:
 ( ) Ugualmente frequenti nei due gruppi. | In questo caso ogni peso sarebbe zero.
 @ Equally frequent in the two groups. | In this case every weight would be zero.
 :::
-::: domanda Costi più alti ¦ Higher costs
+::: domanda Soglia al variare dei costi ¦ Threshold as the costs vary
 Il costo di perdere un messaggio buono raddoppia. Che cosa cambia?
 @ The cost of losing a good message doubles. What changes?
 ( ) La probabilità che un messaggio sia indesiderato. | Le probabilità descrivono i fatti; i costi riguardano la scelta.
@@ -261,7 +261,7 @@ Il costo di perdere un messaggio buono raddoppia. Che cosa cambia?
 (x) La soglia, che raddoppia in quota. | Da $c$ a $2c$: servono indizi più forti per nascondere.
 @ The threshold, whose odds double. | From $c$ to $2c$: stronger clues are needed to hide.
 :::
-::: domanda La parola neutra ¦ The neutral word
+::: domanda Parola priva di valore informativo ¦ Word without informative value
 «Il» compare in novanta indesiderati su cento e in novanta buoni su cento. Quanto pesa?
 @ “The” appears in ninety unwanted messages in a hundred and in ninety good ones in a hundred. How much does it weigh?
 (x) Zero: $\ln 1=0$. | Conta il confronto fra i gruppi, e qui sono uguali.

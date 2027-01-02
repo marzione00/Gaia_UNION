@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A box with the least cardboard
+::: problema Box of minimum surface
 We need a box without a lid holding $32$ litres. Length, width and height can be chosen freely, and the volume ties one to the other two. Which shape uses the least cardboard? With one variable we would set the derivative to zero. With two the surface to be minimised is a landscape, and we must find its lowest point.
 :::
 
@@ -31,7 +31,7 @@ The analogy of the drop has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Lengthening the step
+::: previsione Excessive step in the descent
 We go down on $x^2+4y^2$ with step $\eta=0.1$ and approach the bottom. Tripling the step, $\eta=0.3$:
 ( ) we arrive three times sooner
 ( ) we arrive at the same point with less precision
@@ -84,7 +84,7 @@ The candidates for a global minimum are three families: the internal critical po
 | maximum | closed ovals | leaves, in every direction |
 | saddle | cross like an X | comes closer, then escapes sideways |
 
-::: approfondimento Why with a thousand variables there are almost only saddles
+::: approfondimento Saddle points in many variables
 At a critical point of a function of $n$ variables the surface can bend upwards or downwards in each of the $n$ principal directions. A minimum asks it to bend upwards in all of them. If every sign were decided by a coin, the probability would be $\tfrac1{2^n}$: with two variables one in four, with twenty one in a million. Real functions have a structure and coins are a rough image, yet the message holds. In neural networks, where $n$ is counted in millions, those who feared being trapped in poor minima discovered that the most common obstacles are saddles and long, almost flat plateaus. The good news is that one can leave a saddle: a little noise is enough, and methods that use randomly chosen data have plenty of it.
 :::
 
@@ -96,7 +96,7 @@ At a critical point of a function of $n$ variables the surface can bend upwards 
 
 ## Worked examples {#esempi}
 
-::: esempio The box
+::: esempio Optimal dimensions of a box
 Volume $32$ dm³, base $x\times y$, height $z=\tfrac{32}{xy}$. The cardboard is $S=xy+2xz+2yz$.
 
 **The function.** Substituting $z$: $S(x,y)=xy+\tfrac{64}y+\tfrac{64}x$.
@@ -108,7 +108,7 @@ Volume $32$ dm³, base $x\times y$, height $z=\tfrac{32}{xy}$. The cardboard is 
 **Is it a minimum?** For $x$ or $y$ close to zero or very large $S$ blows up, and the critical point is unique: the lowest value is there.
 :::
 
-::: esempio The point that satisfies everyone
+::: esempio Minimum of the sum of squared distances
 Where to put a warehouse serving the shops at $(0,0)$, $(6,0)$, $(0,9)$, making the sum of the squares of the distances as small as possible?
 
 **The function.** $f=\sum\big((x-x_i)^2+(y-y_i)^2\big)$.
@@ -146,21 +146,21 @@ From the two starts we reach the same point, from which the shops are seen at an
 
 ## Common mistakes {#errori}
 
-::: errore Stopping at zero gradient
+::: errore Critical point accepted as a minimum
 $\nabla f=\mathbf0$ produces candidates. For $x^2-y^2$ the only candidate is a saddle, and there is no minimum at all.
 :::
 
-::: errore Forgetting the border
+::: errore Neglected boundary of the domain
 On a closed domain the minimum can be on the border, with non-zero gradient. The lowest temperature of a room is often at the window.
 :::
 
-::: errore Dividing and losing solutions
+::: errore Solutions lost in a division
 In $2xy=0$, $x^2+y^2=1$, simplifying the first by $x$ makes the points with $x=0$ disappear. We factorise and treat the cases one by one.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Finding the candidates [base]
+::: esercizio Search for critical points [base]
 Find the critical points of $f=x^2+y^2-4x+6y$ and of $g=x^2+xy+y^2-3x$.
 >>> soluzione
 **The first.** $2x-4=0$, $2y+6=0$: $(2,-3)$. Completing the squares, $f=(x-2)^2+(y+3)^2-13$: it is a minimum.
@@ -168,7 +168,7 @@ Find the critical points of $f=x^2+y^2-4x+6y$ and of $g=x^2+xy+y^2-3x$.
 **The second.** $2x+y=3$, $x+2y=0$: $x=2$, $y=-1$.
 :::
 
-::: esercizio One step of descent [base]
+::: esercizio Gradient descent steps [base]
 For $f=x^2+4y^2$ start from $(2,1)$ and take two steps with $\eta=0.1$. What is $f$ each time?
 >>> soluzione
 **The start.** $f=8$, $\nabla f=(4,8)$.
@@ -178,7 +178,7 @@ For $f=x^2+4y^2$ start from $(2,1)$ and take two steps with $\eta=0.1$. What is 
 **The second.** $(1.28;\,0.04)$, $f=1.64$. The steep direction is already exhausted, the gentle one advances slowly.
 :::
 
-::: esercizio Two competing products [medio]
+::: esercizio Optimal prices of two products [medio]
 A company sells two products at prices $p$ and $q$, with sales $40-2p+q$ and $30+p-2q$. Which prices make the revenue largest?
 >>> soluzione
 **The revenue.** $R=p(40-2p+q)+q(30+p-2q)=40p+30q-2p^2-2q^2+2pq$.
@@ -188,7 +188,7 @@ A company sells two products at prices $p$ and $q$, with sales $40-2p+q$ and $30
 **The maximum.** The quadratic terms pull downwards in every direction, and $R\approx617$.
 :::
 
-::: esercizio Candidates in pairs [medio]
+::: esercizio Critical points of a separable polynomial [medio]
 Find the critical points of $f=x^3-3x+y^3-12y$. Without other tools, which can be a minimum?
 >>> soluzione
 **The system.** $3x^2=3$ and $3y^2=12$: $x=\pm1$, $y=\pm2$, four points.
@@ -198,7 +198,7 @@ Find the critical points of $f=x^3-3x+y^3-12y$. Without other tools, which can b
 **The answer.** Local minimum at $(1,2)$, local maximum at $(-1,-2)$, two saddles at the others. There is no global minimum: for $x\to-\infty$ $f$ goes down without end.
 :::
 
-::: esercizio A single candidate, and the maximum elsewhere [avanzato]
+::: esercizio Unique local maximum that is not global [avanzato]
 Show that $f=3xe^y-x^3-e^{3y}$ has a single critical point, which is a local maximum, and that $f$ is unbounded above. Could this happen with one variable?
 >>> soluzione
 **The system.** $f_x=3e^y-3x^2=0$, $f_y=3xe^y-3e^{3y}=0$. From the first $e^y=x^2$; in the second $x\cdot x^2=x^6$, hence $x=1$ (with $x=0$ excluded), $y=0$.
@@ -210,21 +210,21 @@ Show that $f=3xe^y-x^3-e^{3y}$ has a single critical point, which is a local max
 
 ## Did you get it? {#domande}
 
-::: domanda What a zero gradient says
+::: domanda Conclusions from a zero gradient
 At $P$ we have $\nabla f=\mathbf0$. We can state that:
 ( ) $P$ is a minimum or a maximum. | It could be a saddle.
 (x) Moving a little from $P$, the change of $f$ is of second order. | The linear term is missing, and the quadratic one is in command.
 ( ) $f$ is constant around $P$. | It is constant only at first order.
 :::
 
-::: domanda The descent that oscillates
+::: domanda Oscillations during the descent
 During a descent the value of $f$ goes up and down from one step to the next, and on average grows. What should we try?
 (x) Reducing $\eta$. | The steps leap over the valley: shorter ones go down.
 ( ) Increasing $\eta$ to arrive sooner. | They would jump even farther.
 ( ) Starting from another point. | In this bowl the problem would recur everywhere.
 :::
 
-::: domanda Where to look for the global minimum
+::: domanda Candidates for the global minimum
 $f$ is smooth on a closed disc. The candidates for the global minimum are:
 ( ) The internal critical points. | The border is missing, where the gradient can be non-zero.
 ( ) The points of the border. | The internal ones are missing.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Swapping without a third place
+::: problema Exchange of two bits without extra memory
 Two boxes contain one bit each. You want to swap the contents, and you have no third box where one of them could be put down. The only move allowed is this: if one box contains $1$, change the bit in the other. Can you do it? In how many moves?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory each row is a configuration of the two bits, written with qubit $1$ on the left and qubit $0$ on the right. Every gate moves some configurations. “CNOT 1 0” means: control $1$, target $0$.
 
-::: previsione How many moves for the swap?
+::: previsione Number of CNOTs in a swap
 The swap must take $01$ to $10$ and vice versa, and leave $00$ and $11$ where they are. With CNOTs only, how many are needed at least?
 ( ) One, with the right control.
 ( ) Two, one in each direction.
@@ -86,7 +86,7 @@ $$\mathrm{CNOT}_{10}\,(\alpha\ket0+\beta\ket1)\ket0=\alpha\ket{00}+\beta\ket{11}
 
 The target changed in one term and stayed still in the other. The result, if $\alpha$ and $\beta$ are both nonzero, is an [entangled](unit:sistemi-composti-ed-entanglement-2) state. The gate has “decided” in two ways together, and the decision has remained written in the bond between the two qubits.
 
-::: approfondimento The wire that splits
+::: approfondimento Difference between a CNOT and a branching wire
 In an electrical circuit a wire splits into two, and the bit is copied for free. In a quantum circuit wires do not split, because splitting would mean copying. A CNOT with the target at $0$ takes its place: it copies $\ket0$ and $\ket1$, and entangles everything else, as explained in the lesson on [copies and banknotes](unit:misura-e-regola-di-born-4).
 :::
 
@@ -98,7 +98,7 @@ In an electrical circuit a wire splits into two, and the bit is copied for free.
 
 ## Worked examples {#esempi}
 
-::: esempio Counting round
+::: esempio Modulo-four counter
 Find a circuit that takes $00\to01\to10\to11\to00$, that is, one that adds $1$ to a two-bit number.
 
 **The left bit.** It must change when the right one is at $1$, because then there is a carry: $\mathrm{CNOT}_{01}$.
@@ -108,7 +108,7 @@ Find a circuit that takes $00\to01\to10\to11\to00$, that is, one that adds $1$ t
 **The order.** First the CNOT, because the carry depends on the starting value. With the reverse order one would get the countdown.
 :::
 
-::: esempio Three bits into one
+::: esempio Parity of three bits
 Write in qubit $0$ the sum without carry of the three bits $x_2$, $x_1$, $x_0$, without changing the other two.
 
 **The circuit.** $\mathrm{CNOT}_{20}$ and $\mathrm{CNOT}_{10}$, in either order: qubit $0$ becomes $x_0\oplus x_2\oplus x_1$.
@@ -118,7 +118,7 @@ Write in qubit $0$ the sum without carry of the three bits $x_2$, $x_1$, $x_0$, 
 **The reading.** This sum is called **parity**: it says whether the $1$s are odd in number. A single bit sums up a property of all of them, without revealing any: it is the basic tool to [detect errors](unit:gruppi-anelli-e-campi-finiti-4).
 :::
 
-::: esempio A chain that spreads
+::: esempio Preparation of a GHZ state
 Three qubits start from $\ket{000}$. We apply $H$ to qubit $2$, then $\mathrm{CNOT}_{21}$ and $\mathrm{CNOT}_{10}$. Which state do we get?
 
 **After H.** $\tfrac1{\sqrt2}(\ket{000}+\ket{100})$.
@@ -162,21 +162,21 @@ Each line gives the number of bits, the tables reached and all the possible ones
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the CNOT reads the control
+::: errore CNOT understood as reading the control
 If it read it, the control would go from $\alpha\ket0+\beta\ket1$ to one of the two values, and the result would be $\ket{00}$ or $\ket{11}$. The gate keeps both terms, with their amplitudes.
 :::
 
-::: errore Confusing control and target when reading the numbers
+::: errore Swap of control and target
 In $\mathrm{CNOT}_{10}$ the first index is the control. In drawings the control is the filled dot, the target the circle with the cross. With the opposite order the configurations that get swapped are $01$ and $11$, instead of $10$ and $11$.
 :::
 
-::: errore Undoing a circuit in the same order
+::: errore Inversion of a circuit in the same order
 Every CNOT is its own inverse. A circuit of several CNOTs is undone from the last to the first, as shoes come off before socks.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Following a configuration [base]
+::: esercizio Evolution of a configuration [base]
 A register of three qubits is in $\ket{110}$. We apply $\mathrm{CNOT}_{21}$ and then $\mathrm{CNOT}_{10}$. Where does it end up? And if the order of the gates were the opposite?
 >>> soluzione
 **In the given order.** Qubit $2$ is $1$: qubit $1$ goes from $1$ to $0$, giving $\ket{100}$. Now qubit $1$ is $0$: the second CNOT is silent. Result $\ket{100}$.
@@ -184,7 +184,7 @@ A register of three qubits is in $\ket{110}$. We apply $\mathrm{CNOT}_{21}$ and 
 **In the opposite order.** First qubit $1$, which is $1$, changes qubit $0$: $\ket{111}$. Then qubit $2$ changes qubit $1$: $\ket{101}$.
 :::
 
-::: esercizio A reading and its consequence [base]
+::: esercizio Reading the control after a CNOT [base]
 The control is in $\tfrac35\ket0+\tfrac45\ket1$ and the target in $\ket0$. After a CNOT the target is measured. With what probability does $1$ come out? In which state is the control left?
 >>> soluzione
 **The state.** $\tfrac35\ket{00}+\tfrac45\ket{11}$.
@@ -192,7 +192,7 @@ The control is in $\tfrac35\ket0+\tfrac45\ket1$ and the target in $\ket0$. After
 **The reading.** $1$ comes out with probability $\tfrac{16}{25}=64\%$, and then the control is in $\ket1$. In the remaining $36\%$ it is in $\ket0$. Reading the target amounts to reading the control.
 :::
 
-::: esercizio The inverse circuit [medio]
+::: esercizio Inverse circuit [medio]
 A circuit runs $\mathrm{CNOT}_{10}$, then $X$ on qubit $1$, then $\mathrm{CNOT}_{01}$. Write the circuit that undoes it, and check it on the configuration $00$.
 >>> soluzione
 **The inverse.** The three gates are their own inverses; the order is reversed: $\mathrm{CNOT}_{01}$, $X$ on qubit $1$, $\mathrm{CNOT}_{10}$.
@@ -202,7 +202,7 @@ A circuit runs $\mathrm{CNOT}_{10}$, then $X$ on qubit $1$, then $\mathrm{CNOT}_
 **The way back.** $10\to10\to00\to00$.
 :::
 
-::: esercizio Which CNOTs can be swapped? [medio]
+::: esercizio Commutativity between CNOTs [medio]
 Two CNOTs are applied one after the other. In which of these cases does the order not matter? (a) Same control, different targets. (b) Same target, different controls. (c) The target of the first is the control of the second.
 >>> soluzione
 **(a) and (b).** In the first case the control never changes, so the two decisions are independent. In the second two bits are added to the target, and the order of a sum does not matter.
@@ -210,7 +210,7 @@ Two CNOTs are applied one after the other. In which of these cases does the orde
 **(c).** The order matters: the first exercise shows it, where $\ket{110}$ ends in $\ket{100}$ or in $\ket{101}$.
 :::
 
-::: esercizio Where 1344 comes from [avanzato]
+::: esercizio Number of affine circuits on three bits [avanzato]
 With CNOTs only on three bits every output is a sum of inputs. The circuit is described by three rows of three bits, which say which inputs enter each output. How many choices are possible, if the circuit must be undoable? And adding $X$?
 >>> soluzione
 **The first row.** Any row other than $000$: $7$ choices.
@@ -224,21 +224,21 @@ With CNOTs only on three bits every output is a sum of inputs. The circuit is de
 
 ## Did you get it? {#domande}
 
-::: domanda Twice the same gate
+::: domanda Involutivity of the CNOT
 The same CNOT is applied twice in a row to an arbitrary state of two qubits. What happens?
 ( ) The two qubits are swapped. | The swap needs three CNOTs with alternating controls.
 (x) The state returns to the starting one. | The target receives the same bit twice, and $x\oplus x=0$; by linearity it holds for every state.
 ( ) The two qubits stay entangled. | The second CNOT undoes the bond created by the first.
 :::
 
-::: domanda The two rows of the matrix
+::: domanda Matrix of the CNOT
 With the configurations in the order $00,01,10,11$, which does $\mathrm{CNOT}_{01}$ swap, that is control $0$ and target $1$?
 ( ) $01$ and $10$. | That is the swap of the two qubits.
 (x) $01$ and $11$. | The right bit is $1$ in both, and the left one changes.
 ( ) $10$ and $11$. | That is $\mathrm{CNOT}_{10}$, with the control on the left.
 :::
 
-::: domanda What is missing
+::: domanda Limits of linear circuits
 With $X$ and CNOT, on three bits, which of these tasks is impossible?
 ( ) Changing the third bit when the first two are different. | It is the sum of the first two: two CNOTs.
 ( ) Swapping the first bit with the third. | Three CNOTs between those two are enough.

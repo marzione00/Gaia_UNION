@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A line for four points that refuse to line up
+::: problema Optimal line for four points
 Four measurements give the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$. Theory predicts a line $y=q+mx$. No line passes through all four. Which should we choose, and with what procedure that also works with a thousand points and ten unknowns?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which line wins
+::: previsione Comparison of candidate lines
 For the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, which line minimises the sum of the squared vertical residuals?
 ( ) $y=\tfrac43x-\tfrac13$, which passes through the first and last points.
 (x) $y=1.1x$
@@ -85,7 +85,7 @@ Reading the procedure backwards, every $\vect{a}_k$ is a combination of $\vect{q
 
 The model may contain any known function, provided the unknowns appear in it linearly. $y=a+bx+cx^2$ and $y=a+b\cos t+c\sin t$ are treated in the same way as the line: every function becomes a column of $A$.
 
-::: approfondimento Why programs prefer QR
+::: approfondimento Numerical stability of the QR factorisation
 Forming $A^{\mathsf T}A$ seems harmless and costs precision. If two columns are almost equal, for example $(1,1)$ and $(1,\,1+\varepsilon)$ with $\varepsilon=10^{-9}$, in the matrix $A^{\mathsf T}A$ the difference appears as $\varepsilon^2=10^{-18}$, smaller than what an ordinary computer number can record next to $2$. The matrix becomes singular for the program, although the columns are independent. The QR factorisation works directly on $A$, where the difference is still $10^{-9}$ and can be seen clearly.
 :::
 
@@ -99,7 +99,7 @@ Forming $A^{\mathsf T}A$ seems harmless and costs precision. If two columns are 
 
 ## Worked examples {#esempi}
 
-::: esempio The line of the four points
+::: esempio Least-squares line
 Find $q$ and $m$ for the points of the problem.
 
 **The sums.** $n=4$, $\sum x=10$, $\sum x^2=30$, $\sum y=11$, $\sum xy=1+6+6+20=33$.
@@ -109,7 +109,7 @@ Find $q$ and $m$ for the points of the problem.
 **The result.** $q=0$, $m=1.1$. The residuals $-0.1$; $0.8$; $-1.3$; $0.6$ add up to $0$, and weighted by $x$ they give $-0.1+1.6-3.9+2.4=0$.
 :::
 
-::: esempio Straightening three vectors
+::: esempio Orthogonalisation of three vectors
 Apply Gram-Schmidt to $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
 
 **The first.** $\vect{v}_1=(1,1,0)$, with $\vect{v}_1\cdot\vect{v}_1=2$.
@@ -121,7 +121,7 @@ Apply Gram-Schmidt to $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
 **The lengths at the end.** $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt6}(1,-1,2)$, $\tfrac1{\sqrt3}(-1,1,1)$. Postponing the roots to the last step avoids most of the errors.
 :::
 
-::: esempio A parabola among five points
+::: esempio Fitting a parabola
 Find the best $y=a+cx^2$ for $x=-2,-1,0,1,2$ and $y=9,3,1,2,10$.
 
 **The columns.** $(1,1,1,1,1)$ and $(4,1,0,1,4)$.
@@ -131,7 +131,7 @@ Find the best $y=a+cx^2$ for $x=-2,-1,0,1,2$ and $y=9,3,1,2,10$.
 **The solution.** Subtracting twice the first: $14c=31$, $c\approx 2.21$ and $a=5-2c\approx 0.57$. The residuals, about $-0.43$; $0.21$; $0.43$; $-0.79$; $0.57$, have mixed signs: the chosen form is suitable.
 :::
 
-::: esempio A tide with only two extra unknowns
+::: esempio Sinusoidal model of a tide
 The water level in a harbour is read every three hours: $2.0$; $3.4$; $4.0$; $2.6$ metres. The cycle lasts twelve hours. Find the best $y=a+b\cos\omega t+c\sin\omega t$, with $\omega t=0°,90°,180°,270°$.
 
 **The columns.** $(1,1,1,1)$, $(1,0,-1,0)$, $(0,1,0,-1)$. They are pairwise orthogonal, so every unknown is found on its own, with a projection.
@@ -181,21 +181,21 @@ QR: 0.0 1.1
 
 ## Common mistakes {#errori}
 
-::: errore Multiplying by the inverse of a rectangular matrix
+::: errore Inverse of a rectangular matrix
 $A$ has more rows than columns, so it has no inverse, and writing $\hat{\vect{x}}=A^{-1}\vect{b}$ is meaningless. The invertible object is $A^{\mathsf T}A$.
 :::
 
-::: errore Removing the projections onto the wrong vectors
+::: errore Projections on the non-orthogonalised vectors
 In Gram-Schmidt we subtract the projections onto the already straightened $\vect{v}_j$. Using the original $\vect{a}_j$, still slanted, the result is not orthogonal.
 :::
 
-::: errore Making a model linear without thinking
+::: errore Logarithmic linearisation and weights
 For $y=ae^{kx}$ one often moves to logarithms, $\ln y=\ln a+kx$. The calculation becomes linear, and the residuals being minimised are those of the logarithms: the small values of $y$ acquire great weight.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A line for three points [base]
+::: esercizio Line for three points [base]
 Find the least squares line for $(0,1)$, $(1,2)$, $(2,6)$.
 >>> soluzione
 **The sums.** $n=3$, $\sum x=3$, $\sum x^2=5$, $\sum y=9$, $\sum xy=14$.
@@ -205,7 +205,7 @@ Find the least squares line for $(0,1)$, $(1,2)$, $(2,6)$.
 **The line.** $m=2.5$, $q=0.5$. Residuals: $0.5$; $-1$; $0.5$.
 :::
 
-::: esercizio Straightening two vectors [base]
+::: esercizio Orthogonalisation of two vectors [base]
 Apply Gram-Schmidt to $(3,4)$ and $(5,10)$.
 >>> soluzione
 **The first.** $\vect{v}_1=(3,4)$, square $25$, $\vect{q}_1=\left(\tfrac35,\tfrac45\right)$.
@@ -215,7 +215,7 @@ Apply Gram-Schmidt to $(3,4)$ and $(5,10)$.
 **The result.** $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$.
 :::
 
-::: esercizio An impossible system [medio]
+::: esercizio Inconsistent system by least squares [medio]
 Find the least squares solution of $x=1$, $y=2$, $x+y=6$.
 >>> soluzione
 **The matrix.** $A=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix}$, $A^{\mathsf T}A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, $A^{\mathsf T}\vect{b}=(7,8)$.
@@ -225,7 +225,7 @@ Find the least squares solution of $x=1$, $y=2$, $x+y=6$.
 **The residuals.** $(-1,-1,1)$. The three equations share the disagreement in equal parts: the expected sum was $3$, the measured one $6$.
 :::
 
-::: esercizio The line passes through the centroid [medio]
+::: esercizio Passage through the centroid [medio]
 Show that the least squares line always passes through the point $(\bar x,\bar y)$ of the means.
 >>> soluzione
 **The first equation.** $nq+m\sum x_i=\sum y_i$.
@@ -235,7 +235,7 @@ Show that the least squares line always passes through the point $(\bar x,\bar y
 **A use.** Measuring the $x$ values from their mean, $\sum x_i=0$ and the system separates: $q=\bar y$ and $m=\tfrac{\sum x_iy_i}{\sum x_i^2}$. The two columns have become orthogonal.
 :::
 
-::: esercizio The matrix that projects [avanzato]
+::: esercizio Projection matrix [avanzato]
 Let $A$ have independent columns. Write the matrix $\Pi$ that takes $\vect{b}$ to its projection onto the column space, and show that $\Pi^2=\Pi$ and $\Pi^{\mathsf T}=\Pi$.
 >>> soluzione
 **The formula.** $\hat{\vect{b}}=A\hat{\vect{x}}=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}\vect{b}$, so $\Pi=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$.
@@ -249,21 +249,21 @@ Let $A$ have independent columns. Write the matrix $\Pi$ that takes $\vect{b}$ t
 
 ## Did you get it? {#domande}
 
-::: domanda What the residuals say
+::: domanda Orthogonality of the residuals
 The vector of the residuals of a least squares solution is always:
 ( ) Zero. | It is so only when the system has an exact solution.
 (x) Orthogonal to every column of $A$. | It is the content of the normal equations, $A^{\mathsf T}\vect{r}=\vect{0}$.
 ( ) Orthogonal to $\vect{b}$. | $\vect{r}\cdot\vect{b}=\lVert\vect{r}\rVert^2$, zero only if $\vect{r}=\vect{0}$.
 :::
 
-::: domanda Two equal columns
+::: domanda Dependent columns in the model
 In a model two columns of $A$ coincide. What happens to the least squares solution?
 ( ) It does not exist. | The nearest point always exists; what is missing is the uniqueness of the unknowns that produce it.
 ( ) It is unique as always. | $A^{\mathsf T}A$ has two equal rows and zero determinant.
 (x) There are infinitely many. | Weight can be moved from one column to the other without changing $A\vect{x}$.
 :::
 
-::: domanda Which model is linear
+::: domanda Models linear in the parameters
 For which model can the normal equations in the unknowns $a$ and $b$ be written directly?
 (x) $y=a\sin x+b\ln x$ | The unknowns multiply known functions: the columns are $\sin x_i$ and $\ln x_i$.
 ( ) $y=a\sin(bx)$ | $b$ is inside the sine, and doubling it does not double anything.

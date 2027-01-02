@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il milionesimo termine ¦ The millionth term
+::: problema Formula chiusa dei numeri di Fibonacci ¦ Closed formula for the Fibonacci numbers
 $0,1,1,2,3,5,8,13,21,\dots$ Ogni numero di Fibonacci è la somma dei due che lo precedono. Quanto è grande il centesimo? E a quale velocità crescono?
 @ $0,1,1,2,3,5,8,13,21,\dots$ Every Fibonacci number is the sum of the two that precede it. How large is the hundredth? And at what speed do they grow?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A chord can be composed at will. Here the doses are forced by the first two terms, and are two precise numbers.
 
 # esperimento
-::: previsione Il rapporto fra vicini ¦ The ratio between neighbours
+::: previsione Rapporto aureo come limite ¦ Golden ratio as a limit
 I rapporti fra numeri di Fibonacci consecutivi sono $\tfrac21,\tfrac32,\tfrac53,\tfrac85,\tfrac{13}8,\dots$ Che cosa fanno?
 @ The ratios between consecutive Fibonacci numbers are $\tfrac21,\tfrac32,\tfrac53,\tfrac85,\tfrac{13}8,\dots$ What do they do?
 ( ) Crescono senza limite.
@@ -98,7 +98,7 @@ Quando il termine aggiunto dipende da $n$, $a_n=p\,a_{n-1}+q\,a_{n-2}+f(n)$, si 
 @ | a power $c^n$ | $\alpha c^n$ | if $c$ is a root, $\alpha n c^n$ |
 Per esempio $a_n=2a_{n-1}+n$ con $a_0=0$. Si prova $\alpha n+\beta$, e sostituendo si trova $-n-2$. La soluzione generale è $A\,2^n-n-2$, e $a_0=0$ dà $A=2$: $a_n=2^{n+1}-n-2$, cioè $0,1,4,11,26,\dots$ L'avvertimento nella terza colonna è lo stesso della radice doppia: quando il tentativo è già una soluzione senza $f$, si annulla da solo, e va moltiplicato per $n$. Una verifica sui primi due o tre termini, fatta con la regola di partenza, scopre subito gli errori di conto.
 @ For example $a_n=2a_{n-1}+n$ with $a_0=0$. Try $\alpha n+\beta$, and by substituting we find $-n-2$. The general solution is $A\,2^n-n-2$, and $a_0=0$ gives $A=2$: $a_n=2^{n+1}-n-2$, that is $0,1,4,11,26,\dots$ The warning in the third column is the same as for the double root: when the attempt is already a solution without $f$, it cancels itself out, and must be multiplied by $n$. A check on the first two or three terms, made with the starting rule, reveals calculation mistakes at once.
-::: approfondimento Una matrice al posto di una regola ¦ A matrix in place of a rule
+::: approfondimento Forma matriciale di una ricorrenza ¦ Matrix form of a recurrence
 La coppia $(F_{n+1},F_n)$ si ottiene dalla precedente con una moltiplicazione: $\begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}F_n\\F_{n-1}\end{pmatrix}$. Quindi $n$ passi equivalgono alla potenza $n$ della matrice. Da qui vengono due vantaggi. Il primo è di calcolo: una potenza si ottiene per quadrati successivi, con circa $2\log_2n$ moltiplicazioni, e il milionesimo numero di Fibonacci costa una quarantina di prodotti invece di un milione di somme. Il secondo è di comprensione: l'equazione caratteristica della ricorrenza è quella della matrice, $\varphi$ e $\psi$ sono i suoi autovalori, e le «note pure» i suoi autovettori. Ogni ricorrenza lineare, di qualunque ordine, si legge così.
 @ The pair $(F_{n+1},F_n)$ is obtained from the previous one by a multiplication: $\begin{pmatrix}F_{n+1}\\F_n\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}F_n\\F_{n-1}\end{pmatrix}$. Hence $n$ steps are equivalent to the $n$-th power of the matrix. Two advantages come from here. The first is computational: a power is obtained by successive squaring, with about $2\log_2n$ multiplications, and the millionth Fibonacci number costs some forty products instead of a million sums. The second is conceptual: the characteristic equation of the recurrence is that of the matrix, $\varphi$ and $\psi$ are its eigenvalues, and the "pure notes" its eigenvectors. Every linear recurrence, of any order, can be read this way.
 :::
@@ -112,7 +112,7 @@ La coppia $(F_{n+1},F_n)$ si ottiene dalla precedente con una moltiplicazione: $
 @ **The double root.** If $x_1$ is double, $p=2x_1$ and $q=-x_1^2$. Then $p(n-1)x_1^{n-1}+q(n-2)x_1^{n-2}=x_1^n\big(2(n-1)-(n-2)\big)=n\,x_1^n$: $n\,x_1^n$ is a solution too. $\square$
 
 # esempi
-::: esempio Due radici intere ¦ Two integer roots
+::: esempio Ricorrenza con radici intere ¦ Recurrence with integer roots
 $a_0=1$, $a_1=8$, $a_n=2a_{n-1}+8a_{n-2}$.
 @ $a_0=1$, $a_1=8$, $a_n=2a_{n-1}+8a_{n-2}$.
 **L'equazione.** $x^2=2x+8$, radici $4$ e $-2$.
@@ -122,7 +122,7 @@ $a_0=1$, $a_1=8$, $a_n=2a_{n-1}+8a_{n-2}$.
 **Il controllo.** $a_n=\tfrac{5\cdot4^n-2(-2)^n}3$ dà $a_2=\tfrac{80-8}3=24$, e la regola $2\cdot8+8\cdot1=24$.
 @ **The check.** $a_n=\tfrac{5\cdot4^n-2(-2)^n}3$ gives $a_2=\tfrac{80-8}3=24$, and the rule $2\cdot8+8\cdot1=24$.
 :::
-::: esempio Radici complesse, termini interi ¦ Complex roots, integer terms
+::: esempio Radici complesse e periodicità ¦ Complex roots and periodicity
 $a_0=1$, $a_1=1$, $a_n=a_{n-1}-a_{n-2}$.
 @ $a_0=1$, $a_1=1$, $a_n=a_{n-1}-a_{n-2}$.
 **I termini.** $1,1,0,-1,-1,0,1,1,\dots$: si ripetono ogni sei.
@@ -132,7 +132,7 @@ $a_0=1$, $a_1=1$, $a_n=a_{n-1}-a_{n-2}$.
 **L'accordo.** Modulo $1$: nessuna crescita. Sei rotazioni di $60°$ fanno un giro: periodo $6$.
 @ **The agreement.** Modulus $1$: no growth. Six rotations of $60°$ make one turn: period $6$.
 :::
-::: esempio Verso un punto fisso ¦ Towards a fixed point
+::: esempio Ricorrenza affine e punto fisso ¦ Affine recurrence and fixed point
 Una vasca perde ogni ora un quinto dell'acqua e ne riceve $30$ litri. Parte con $50$. Che cosa accade?
 @ A tank loses a fifth of its water every hour and receives $30$ litres. It starts with $50$. What happens?
 **La ricorrenza.** $a_n=0{,}8\,a_{n-1}+30$, punto fisso $\tfrac{30}{0{,}2}=150$.
@@ -142,7 +142,7 @@ Una vasca perde ogni ora un quinto dell'acqua e ne riceve $30$ litri. Parte con 
 **L'equilibrio.** A $150$ litri ne escono $30$ e ne entrano $30$. Partendo da $200$ si scenderebbe allo stesso livello.
 @ **The equilibrium.** At $150$ litres $30$ go out and $30$ come in. Starting from $200$ we would come down to the same level.
 :::
-::: esempio Una passeggiata fra due porte ¦ A walk between two doors
+::: esempio Rovina del giocatore ¦ Gambler's ruin
 Un corridoio ha $5$ mattonelle numerate da $0$ a $4$. Dalla $1$, dalla $2$ e dalla $3$ si va a destra con probabilità $\tfrac23$ e a sinistra con $\tfrac13$. Chi arriva alla $4$ esce, chi arriva alla $0$ cade. Con quale probabilità si esce partendo dalla $1$?
 @ A corridor has $5$ tiles numbered from $0$ to $4$. From $1$, $2$ and $3$ one goes right with probability $\tfrac23$ and left with $\tfrac13$. Whoever reaches $4$ gets out, whoever reaches $0$ falls. With what probability does one get out starting from $1$?
 **La ricorrenza.** Guardando il **primo** passo, $u_k=\tfrac23u_{k+1}+\tfrac13u_{k-1}$, con $u_0=0$ e $u_4=1$.
@@ -186,21 +186,21 @@ La formula è esatta sulla carta e approssimata in una macchina che conserva sed
 @ The formula is exact on paper and approximate in a machine that keeps sixteen digits. The function that halves uses only integers, and gets to term $n$ in some twenty steps even when $n$ is one million. The last line uses Binet the other way round: $\log_{10}\varphi\approx0.209$ says how many digits are added at every term.
 
 # errori
-::: errore Dimenticare la seconda radice ¦ Forgetting the second root
+::: errore Seconda radice omessa ¦ Omitted second root
 $a_n=A\varphi^n$ è una soluzione della regola di Fibonacci e, con una costante sola, manca uno dei due termini iniziali. La seconda radice pesa poco alla lunga, e all'inizio decide.
 @ $a_n=A\varphi^n$ is a solution of Fibonacci's rule and, with a single constant, it misses one of the two initial terms. The second root weighs little in the long run, and at the beginning it decides.
 :::
-::: errore Trattare una radice doppia come due radici uguali ¦ Treating a double root as two equal roots
+::: errore Radice doppia trattata come semplice ¦ Double root treated as simple
 $Ax_1^n+Bx_1^n=(A+B)x_1^n$ contiene una costante soltanto. Serve la seconda soluzione $n\,x_1^n$.
 @ $Ax_1^n+Bx_1^n=(A+B)x_1^n$ contains only one constant. The second solution $n\,x_1^n$ is needed.
 :::
-::: errore Usare l'equazione caratteristica con coefficienti variabili ¦ Using the characteristic equation with variable coefficients
+::: errore Equazione caratteristica con coefficienti variabili ¦ Characteristic equation with variable coefficients
 In $a_n=n\,a_{n-1}$ il coefficiente cambia a ogni passo, e la soluzione è $n!\,a_0$, che cresce più di ogni potenza. Il metodo richiede coefficienti costanti.
 @ In $a_n=n\,a_{n-1}$ the coefficient changes at every step, and the solution is $n!\,a_0$, which grows faster than any power. The method requires constant coefficients.
 :::
 
 # esercizi
-::: esercizio Prime soluzioni ¦ First solutions [base]
+::: esercizio Ricorrenza di secondo ordine ¦ Second-order recurrence [base]
 Risolvi $a_n=7a_{n-1}-10a_{n-2}$ con $a_0=2$, $a_1=7$, e verifica $a_2$.
 @ Solve $a_n=7a_{n-1}-10a_{n-2}$ with $a_0=2$, $a_1=7$, and check $a_2$.
 >>> soluzione
@@ -213,7 +213,7 @@ Risolvi $a_n=7a_{n-1}-10a_{n-2}$ con $a_0=2$, $a_1=7$, e verifica $a_2$.
 **La verifica.** $4+25=29$ e $7\cdot7-10\cdot2=29$.
 @ **The check.** $4+25=29$ and $7\cdot7-10\cdot2=29$.
 :::
-::: esercizio Un punto fisso ¦ A fixed point [base]
+::: esercizio Punto fisso e formula chiusa ¦ Fixed point and closed formula [base]
 $a_0=10$, $a_n=\tfrac12a_{n-1}+3$. Trova il punto fisso, la formula e il limite.
 @ $a_0=10$, $a_n=\tfrac12a_{n-1}+3$. Find the fixed point, the formula and the limit.
 >>> soluzione
@@ -226,7 +226,7 @@ $a_0=10$, $a_n=\tfrac12a_{n-1}+3$. Trova il punto fisso, la formula e il limite.
 **Il limite.** $6$, con lo scarto che si dimezza a ogni passo.
 @ **The limit.** $6$, with the deviation halving at every step.
 :::
-::: esercizio Una radice doppia ¦ A double root [medio]
+::: esercizio Soluzione con radice doppia ¦ Solution with a double root [medio]
 Risolvi $a_n=6a_{n-1}-9a_{n-2}$ con $a_0=1$, $a_1=9$.
 @ Solve $a_n=6a_{n-1}-9a_{n-2}$ with $a_0=1$, $a_1=9$.
 >>> soluzione
@@ -239,7 +239,7 @@ Risolvi $a_n=6a_{n-1}-9a_{n-2}$ con $a_0=1$, $a_1=9$.
 **La verifica.** $a_n=(1+2n)3^n$ dà $a_2=45$, e la regola $54-9=45$.
 @ **The check.** $a_n=(1+2n)3^n$ gives $a_2=45$, and the rule $54-9=45$.
 :::
-::: esercizio Trovare la regola ¦ Finding the rule [medio]
+::: esercizio Ricorrenza da una formula assegnata ¦ Recurrence from a given formula [medio]
 Una successione è $a_n=3\cdot2^n+(-1)^n$. Scrivi la ricorrenza del secondo ordine che la genera, con i termini iniziali.
 @ A sequence is $a_n=3\cdot2^n+(-1)^n$. Write the second-order recurrence that generates it, with the initial terms.
 >>> soluzione
@@ -252,7 +252,7 @@ Una successione è $a_n=3\cdot2^n+(-1)^n$. Scrivi la ricorrenza del secondo ordi
 **La verifica.** $a_2=5+8=13$, e $3\cdot4+1=13$.
 @ **The check.** $a_2=5+8=13$, and $3\cdot4+1=13$.
 :::
-::: esercizio Somme di Fibonacci ¦ Fibonacci sums [avanzato]
+::: esercizio Identità dei numeri di Fibonacci ¦ Fibonacci identities [avanzato]
 Dimostra che $F_0+F_1+\dots+F_n=F_{n+2}-1$ e che $F_{n-1}F_{n+1}-F_n^2=(-1)^n$ per $n\ge1$.
 @ Prove that $F_0+F_1+\dots+F_n=F_{n+2}-1$ and that $F_{n-1}F_{n+1}-F_n^2=(-1)^n$ for $n\ge1$.
 >>> soluzione
@@ -270,7 +270,7 @@ Dimostra che $F_0+F_1+\dots+F_n=F_{n+2}-1$ e che $F_{n-1}F_{n+1}-F_n^2=(-1)^n$ p
 :::
 
 # domande
-::: domanda Leggere le radici ¦ Reading the roots
+::: domanda Comportamento asintotico dalle radici ¦ Asymptotic behaviour from the roots
 Una ricorrenza ha radici $0{,}9$ e $-1{,}1$, entrambe presenti nella soluzione. A lungo andare i termini:
 @ A recurrence has roots $0.9$ and $-1.1$, both present in the solution. In the long run the terms:
 ( ) Si spengono. | La seconda radice supera $1$ in valore assoluto.
@@ -280,7 +280,7 @@ Una ricorrenza ha radici $0{,}9$ e $-1{,}1$, entrambe presenti nella soluzione. 
 ( ) Crescono, sempre positivi. | La base dominante è negativa.
 @ Grow, always positive. | The dominant base is negative.
 :::
-::: domanda Quante costanti ¦ How many constants
+::: domanda Costanti della soluzione generale ¦ Constants of the general solution
 La soluzione generale di $a_n=a_{n-1}+a_{n-2}+a_{n-3}$ contiene:
 @ The general solution of $a_n=a_{n-1}+a_{n-2}+a_{n-3}$ contains:
 ( ) Due costanti. | Accade quando la regola guarda indietro di due posti.
@@ -290,7 +290,7 @@ La soluzione generale di $a_n=a_{n-1}+a_{n-2}+a_{n-3}$ contiene:
 ( ) Una costante per ogni $n$. | Fissati i primi termini tutto il resto è obbligato.
 @ One constant for every $n$. | Once the first terms are fixed everything else is forced.
 :::
-::: domanda Dallo stesso punto fisso ¦ From the same fixed point
+::: domanda Stabilità di un punto fisso ¦ Stability of a fixed point
 $a_n=1{,}2\,a_{n-1}-10$, con punto fisso $50$. Partendo da $51$:
 @ $a_n=1.2\,a_{n-1}-10$, with fixed point $50$. Starting from $51$:
 ( ) Si torna a $50$. | Lo scarto si moltiplica per $1{,}2$ a ogni passo.

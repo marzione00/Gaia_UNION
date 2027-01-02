@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il prezzo dell'infinito
+::: problema Lavoro su una distanza infinita
 Un razzo deve allontanarsi dalla Terra senza più tornare. La gravità lo tira sempre, a qualunque distanza, e la strada è infinita: il lavoro da fare è una somma di infiniti contributi positivi. Eppure alla partenza basta una velocità di $11{,}2$ chilometri al secondo. Come può una spesa che continua per sempre avere un totale finito?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un milione di passi
+::: previsione Divergenza logaritmica
 L'area sotto $\tfrac1x$ da $1$ a $1\,000\,000$ vale circa:
 ( ) $1$
 (x) $14$
@@ -81,7 +81,7 @@ Un integrale con più difficoltà si divide in pezzi con una difficoltà ciascun
 
 Lo stesso confronto lega integrali e serie. Se $f$ è positiva e decrescente, $\sum f(n)$ e $\int_1^\infty f(x)\,dx$ convergono insieme o divergono insieme: le strisce larghe uno a destra stanno sotto la curva, quelle a sinistra sopra. Per questo $\sum\tfrac1n$ diverge come il logaritmo e $\sum\tfrac1{n^2}$ converge.
 
-::: approfondimento La tromba di Torricelli
+::: approfondimento Solido di Torricelli
 Facendo ruotare $y=\tfrac1x$, per $x\ge1$, attorno all'asse si ottiene una tromba lunga all'infinito. Il suo volume è $\int_1^\infty\tfrac\pi{x^2}dx=\pi$; la sua superficie supera $2\pi\int_1^\infty\tfrac{dx}x$, che è infinita. Si può riempire di vernice e manca la vernice per dipingerla. Evangelista Torricelli scoprì il risultato nel 1641, e i filosofi ne furono turbati: Hobbes scrisse che per capirlo occorreva essere pazzi, più che logici o geometri. Il paradosso si scioglie guardando le unità: il volume si misura in metri cubi, la superficie in metri quadrati, e per dipingere si usa uno strato di spessore costante, che dopo un certo punto è più largo della tromba stessa.
 :::
 
@@ -95,7 +95,7 @@ Facendo ruotare $y=\tfrac1x$, per $x\ge1$, attorno all'asse si ottiene una tromb
 
 ## Esempi svolti {#esempi}
 
-::: esempio La velocità di fuga
+::: esempio Velocità di fuga
 Quanto lavoro serve per portare una massa $m$ dalla superficie della Terra, di raggio $R=6371$ km, infinitamente lontano?
 
 **L'integrale.** La forza a distanza $r$ è $mg\tfrac{R^2}{r^2}$, con $g=9{,}81$ m/s². $L=\int_R^\infty mg\tfrac{R^2}{r^2}\,dr=mgR^2\left[-\tfrac1r\right]_R^\infty=mgR$.
@@ -105,7 +105,7 @@ Quanto lavoro serve per portare una massa $m$ dalla superficie della Terra, di r
 **La velocità.** $\tfrac12mv^2=mgR$ dà $v=\sqrt{2gR}=11{,}2$ km/s, uguale per un sasso e per un'astronave. Il conto trascura l'aria, che per un lancio vero aggiunge una spesa consistente nei primi chilometri.
 :::
 
-::: esempio Quanto vive in media un atomo
+::: esempio Vita media di un nucleo radioattivo
 Un nucleo di carbonio 14 decade con densità di probabilità $\lambda e^{-\lambda t}$, e metà dei nuclei decade in $5730$ anni. Qual è la vita media?
 
 **Il totale.** $\int_0^\infty\lambda e^{-\lambda t}dt=\big[-e^{-\lambda t}\big]_0^\infty=1$: prima o poi ogni nucleo decade.
@@ -115,7 +115,7 @@ Un nucleo di carbonio 14 decade con densità di probabilità $\lambda e^{-\lambd
 **Il numero.** Da $e^{-5730\lambda}=\tfrac12$ si ha $\tfrac1\lambda=\tfrac{5730}{\ln2}=8267$ anni, più della metà vita: i pochi nuclei longevi alzano la media.
 :::
 
-::: esempio Un confronto ben scelto
+::: esempio Criterio del confronto
 Converge $\int_1^\infty\tfrac{\sqrt x+3}{x^2+\sin x}\,dx$? E quanto pesa la coda dopo $x=10\,000$?
 
 **Il termine dominante.** Lontano il numeratore si comporta come $\sqrt x$, il denominatore come $x^2$: il rapporto con $x^{-3/2}$ tende a $1$. Poiché $\tfrac32>1$, converge.
@@ -149,21 +149,21 @@ Con $L=4$ le sette cifre scritte sono già tutte giuste. Il valore $\tfrac{\sqrt
 
 ## Gli errori tipici {#errori}
 
-::: errore «Tende a zero, quindi l'area è finita»
+::: errore Integrando infinitesimo e convergenza
 $\tfrac1x$ tende a zero e la sua area è infinita. Andare a zero è necessario nei casi ordinari e resta insufficiente: conta la velocità.
 :::
 
-::: errore Compensare due infiniti
+::: errore Compensazione di due infiniti
 $\int_{-\infty}^\infty x\,dx$ sembra zero per simmetria. La definizione chiede che le due metà convergano ciascuna per conto suo, e qui entrambe divergono: l'integrale non esiste.
 :::
 
-::: errore Perdere un punto cattivo in mezzo
+::: errore Singolarità interna trascurata
 $\int_0^3\tfrac{dx}{(x-1)^2}$ è improprio in $x=1$, dentro l'intervallo. Si divide lì, e ciascun pezzo diverge. Gli estremi sono soltanto il primo posto in cui guardare.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due calcoli diretti [base]
+::: esercizio Calcolo di due integrali impropri [base]
 Calcola $\int_0^\infty e^{-3x}dx$ e $\int_0^1\tfrac{dx}{\sqrt x}$.
 >>> soluzione
 **Il primo.** $\left[-\tfrac13e^{-3x}\right]_0^b=\tfrac13(1-e^{-3b})\to\tfrac13$.
@@ -171,7 +171,7 @@ Calcola $\int_0^\infty e^{-3x}dx$ e $\int_0^1\tfrac{dx}{\sqrt x}$.
 **Il secondo.** $\big[2\sqrt x\big]_c^1=2-2\sqrt c\to2$ per $c\to0^+$.
 :::
 
-::: esercizio Converge o diverge [base]
+::: esercizio Studio della convergenza [base]
 Decidi senza calcolare: $\int_1^\infty\tfrac{dx}{x^2+\sqrt x}$, $\int_1^\infty\tfrac{x}{x^2+5}\,dx$, $\int_0^1\tfrac{\cos x}{x^{1/3}}\,dx$.
 >>> soluzione
 **Il primo.** Sta sotto $\tfrac1{x^2}$: converge.
@@ -181,7 +181,7 @@ Decidi senza calcolare: $\int_1^\infty\tfrac{dx}{x^2+\sqrt x}$, $\int_1^\infty\t
 **Il terzo.** Vicino a zero è come $x^{-1/3}$, con $p=\tfrac13<1$: converge.
 :::
 
-::: esercizio L'energia di un condensatore [medio]
+::: esercizio Energia dissipata da un condensatore [medio]
 Un condensatore di capacità $C$, carico alla tensione $V$, si scarica su una resistenza $R$. La potenza dissipata è $P(t)=\tfrac{V^2}Re^{-2t/RC}$. Trova l'energia totale. Che ruolo ha $R$?
 >>> soluzione
 **L'integrale.** $\int_0^\infty\tfrac{V^2}Re^{-2t/RC}dt=\tfrac{V^2}R\cdot\tfrac{RC}2=\tfrac12CV^2$.
@@ -189,7 +189,7 @@ Un condensatore di capacità $C$, carico alla tensione $V$, si scarica su una re
 **La lettura.** $R$ si cancella: decide in quanto tempo l'energia esce, mentre il totale era già scritto nella carica iniziale.
 :::
 
-::: esercizio Il fattoriale come integrale [medio]
+::: esercizio Funzione Gamma e fattoriale [medio]
 Mostra che $\Gamma_n=\int_0^\infty x^ne^{-x}dx$ soddisfa $\Gamma_n=n\,\Gamma_{n-1}$ e deduci $\Gamma_n=n!$.
 >>> soluzione
 **Le parti.** $\big[-x^ne^{-x}\big]_0^\infty+n\int_0^\infty x^{n-1}e^{-x}dx$, e il primo termine è zero perché l'esponenziale batte ogni potenza.
@@ -199,7 +199,7 @@ Mostra che $\Gamma_n=\int_0^\infty x^ne^{-x}dx$ soddisfa $\Gamma_n=n\,\Gamma_{n-
 **Il guadagno.** L'integrale ha senso anche per $n=\tfrac12$: il fattoriale si estende ai numeri che stanno fra gli interi, e $\Gamma_{1/2}=\tfrac{\sqrt\pi}2$.
 :::
 
-::: esercizio Convergere grazie ai segni [avanzato]
+::: esercizio Integrale di Dirichlet [avanzato]
 Dimostra per parti che $\int_1^\infty\tfrac{\sin x}x\,dx$ converge. Perché il confronto con $\tfrac1x$ da solo lascia la domanda aperta?
 >>> soluzione
 **Le parti.** $\int_1^b\tfrac{\sin x}x\,dx=\left[-\tfrac{\cos x}x\right]_1^b-\int_1^b\tfrac{\cos x}{x^2}\,dx$.
@@ -211,21 +211,21 @@ Dimostra per parti che $\int_1^\infty\tfrac{\sin x}x\,dx$ converge. Perché il c
 
 ## Hai capito? {#domande}
 
-::: domanda Un tetto finito
+::: domanda Maggiorazione e valore dell'integrale
 $0\le f(x)\le\tfrac5{x^3}$ per $x\ge1$, con $f$ continua. Che cosa si sa di $\int_1^\infty f(x)\,dx$?
 ( ) Vale $\tfrac52$. | Quello è il valore del tetto, e l'integrale di $f$ può essere più piccolo.
 (x) Converge, a un valore fra $0$ e $\tfrac52$. | Il confronto dà la convergenza e un tetto: $5\cdot\tfrac12$.
 ( ) Niente, finché manca una primitiva. | Il confronto serve proprio a farne a meno.
 :::
 
-::: domanda Vicino a zero
+::: domanda Divergenza vicino a zero
 Quale di questi integrali fra $0$ e $1$ diverge?
 ( ) $\int_0^1x^{-0{,}9}dx$ | $p=0{,}9<1$: converge a $10$.
 (x) $\int_0^1x^{-1{,}1}dx$ | $p=1{,}1>1$: vicino a zero sale troppo in fretta.
 ( ) $\int_0^1\ln x\,dx$ | Il logaritmo sale più piano di ogni potenza: vale $-1$.
 :::
 
-::: domanda La somma e l'area
+::: domanda Criterio dell'integrale
 Sapendo che $\int_2^\infty\tfrac{dx}{x\ln x}$ diverge, che cosa si conclude su $\sum_{n\ge2}\tfrac1{n\ln n}$?
 (x) Diverge anche la serie. | La funzione è positiva e decrescente: integrale e serie hanno lo stesso destino.
 ( ) La serie converge, perché somma soltanto punti isolati. | Ogni termine vale quanto una striscia larga uno.

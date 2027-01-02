@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema La temperatura sentita da chi cammina ¦ The temperature felt by someone walking
+::: problema Derivata lungo un percorso ¦ Derivative along a path
 In una sala la temperatura $T(x,y)$ dipende dal posto. Una persona attraversa la sala seguendo una traiettoria $(x(t),y(t))$, e un termometro nella sua tasca segna un numero che cambia nel tempo. Con quale ritmo? La sala è ferma, la persona si muove: il ritmo dipende insieme dalla pendenza del campo e dalla velocità.
 @ In a hall the temperature $T(x,y)$ depends on the place. A person crosses the hall following a trajectory $(x(t),y(t))$, and a thermometer in their pocket shows a number that changes in time. At what rate? The hall is still, the person moves: the rate depends on both the slope of the field and the velocity.
 :::
@@ -29,7 +29,7 @@ L'analogia dei prezzi ha due limiti.
 @ The roads of an economy can form cycles. In the chain rule the path goes from the variables to the result without returns.
 
 # esperimento
-::: previsione Una sella che non sembra una sella ¦ A saddle that does not look like one
+::: previsione Punto di sella con derivate pure positive ¦ Saddle point with positive pure derivatives
 $f=x^2+3xy+y^2$. Lungo l'asse $x$ è una parabola che sale, lungo l'asse $y$ anche. Che cos'è l'origine?
 @ $f=x^2+3xy+y^2$. Along the $x$ axis it is a parabola going up, along the $y$ axis too. What is the origin?
 ( ) un minimo, perché sale in entrambe le direzioni
@@ -95,7 +95,7 @@ Il termine quadratico è $\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)$: una forma qu
 @ | slope of a curve $F=0$ | $-F_x/F_y$ |
 | curvatura nella direzione $\mathbf u$ | $\mathbf u^TH\,\mathbf u$ |
 @ | curvature in the direction $\mathbf u$ | $\mathbf u^TH\,\mathbf u$ |
-::: approfondimento Un'uguaglianza che i fisici usano al buio ¦ An equality physicists use in the dark
+::: approfondimento Relazioni di Maxwell ¦ Maxwell relations
 L'energia libera $F(T,V)$ di un gas dipende da temperatura e volume, e le sue derivate sono l'entropia, $S=-F_T$, e la pressione, $p=-F_V$. Il teorema di Schwarz dice che $F_{TV}=F_{VT}$, cioè $\tfrac{\partial S}{\partial V}=\tfrac{\partial p}{\partial T}$. A sinistra c'è una grandezza che nessuno strumento misura, a destra una che si legge scaldando un recipiente chiuso con un manometro. James Clerk Maxwell pubblicò quattro uguaglianze di questo tipo nel 1871, e gli ingegneri le usano ancora per compilare le tavole del vapore. Un fatto di pura analisi, l'ordine di derivazione è irrilevante, permette di conoscere una cosa misurandone un'altra.
 @ The free energy $F(T,V)$ of a gas depends on temperature and volume, and its derivatives are the entropy, $S=-F_T$, and the pressure, $p=-F_V$. Schwarz's theorem says that $F_{TV}=F_{VT}$, that is $\tfrac{\partial S}{\partial V}=\tfrac{\partial p}{\partial T}$. On the left there is a quantity no instrument measures, on the right one that is read by heating a closed vessel with a pressure gauge. James Clerk Maxwell published four equalities of this kind in 1871, and engineers still use them to compile steam tables. A fact of pure analysis, that the order of differentiation is irrelevant, makes it possible to know one thing by measuring another.
 :::
@@ -107,7 +107,7 @@ L'energia libera $F(T,V)$ di un gas dipende da temperatura e volume, e le sue de
 @ **Taylor from one variable.** Set $\varphi(t)=f(a+th,b+tk)$. By the chain rule $\varphi'(t)=f_xh+f_yk$ and $\varphi''(t)=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$, where Schwarz has been used. Taylor's formula for $\varphi$ between $0$ and $1$, $\varphi(1)=\varphi(0)+\varphi'(0)+\tfrac12\varphi''(\xi)$, is the one we want; the continuity of the second derivatives lets us replace $\xi$ with $0$ up to $o(|\mathbf h|^2)$. $\square$
 
 # esempi
-::: esempio Il termometro in tasca ¦ The thermometer in the pocket
+::: esempio Variazione di temperatura lungo una traiettoria ¦ Temperature change along a trajectory
 $T(x,y)=20+0{,}5x-0{,}1y^2$ in gradi, con $x$ e $y$ in metri. Si passa per $(2,3)$ con velocità $(1,\,0{,}5)$ metri al secondo.
 @ $T(x,y)=20+0.5x-0.1y^2$ in degrees, with $x$ and $y$ in metres. We pass through $(2,3)$ with velocity $(1,\,0.5)$ metres per second.
 **Il campo.** $\nabla T=(0{,}5,\,-0{,}2y)=(0{,}5,\,-0{,}6)$ gradi al metro.
@@ -117,7 +117,7 @@ $T(x,y)=20+0{,}5x-0{,}1y^2$ in gradi, con $x$ e $y$ in metri. Si passa per $(2,3
 **Se anche la sala si scalda.** Con $T(x,y,t)$ si aggiunge una terza strada, $\tfrac{\partial T}{\partial t}$. Meteorologi e fluidodinamici chiamano la somma derivata materiale: è il ritmo sentito da chi si muove con l'aria.
 @ **If the hall warms up too.** With $T(x,y,t)$ a third road is added, $\tfrac{\partial T}{\partial t}$. Meteorologists and fluid dynamicists call the sum the material derivative: it is the rate felt by whoever moves with the air.
 :::
-::: esempio Una pendenza senza ricavare y ¦ A slope without solving for y
+::: esempio Derivazione implicita ¦ Implicit differentiation
 La curva $x^3+y^3=6xy$ passa per $(3,3)$. Qual è la tangente?
 @ The curve $x^3+y^3=6xy$ passes through $(3,3)$. What is the tangent?
 **La funzione.** $F=x^3+y^3-6xy$: $F_x=3x^2-6y=9$, $F_y=3y^2-6x=9$.
@@ -127,7 +127,7 @@ La curva $x^3+y^3=6xy$ passa per $(3,3)$. Qual è la tangente?
 **Dove il metodo si ferma.** Nell'origine $F_x=F_y=0$: la curva si incrocia con sé stessa, e una tangente sola manca.
 @ **Where the method stops.** At the origin $F_x=F_y=0$: the curve crosses itself, and there is no single tangent.
 :::
-::: esempio Una seconda approssimazione ¦ A second approximation
+::: esempio Polinomio di Taylor del secondo ordine ¦ Second-order Taylor polynomial
 Approssimare $f=e^x\ln(1+y)$ vicino a $(0,0)$ fino al secondo ordine.
 @ Approximate $f=e^x\ln(1+y)$ near $(0,0)$ up to second order.
 **Le derivate.** $f_x=0$, $f_y=1$; $f_{xx}=0$, $f_{xy}=1$, $f_{yy}=-1$.
@@ -160,21 +160,21 @@ A ogni giro le due equazioni si sostituiscono con i loro piani tangenti e si ris
 @ At every round the two equations are replaced by their tangent planes and a linear system is solved. The correct digits double, as in one variable.
 
 # errori
-::: errore Dimenticare una strada ¦ Forgetting a road
+::: errore Contributo trascurato nella regola della catena ¦ Neglected contribution in the chain rule
 Per $f(x,y)$ con $y=x^2$ la derivata totale è $f_x+2x\,f_y$. Scrivere soltanto $f_x$ tiene ferma $y$, che invece si muove con $x$.
 @ For $f(x,y)$ with $y=x^2$ the total derivative is $f_x+2x\,f_y$. Writing only $f_x$ keeps $y$ fixed, while it moves with $x$.
 :::
-::: errore Perdere il segno nella funzione implicita ¦ Losing the sign in the implicit function
+::: errore Segno nella derivazione implicita ¦ Sign in implicit differentiation
 $y'=-\tfrac{F_x}{F_y}$: il segno meno viene dal portare un termine dall'altra parte. Per il cerchio $x^2+y^2=1$ si ottiene $-\tfrac xy$, che nel primo quadrante scende, come deve.
 @ $y'=-\tfrac{F_x}{F_y}$: the minus sign comes from moving a term to the other side. For the circle $x^2+y^2=1$ we obtain $-\tfrac xy$, which in the first quadrant goes down, as it must.
 :::
-::: errore Giudicare la curvatura dai soli assi ¦ Judging curvature from the axes alone
+::: errore Curvatura giudicata dai soli assi ¦ Curvature judged from the axes alone
 $f_{xx}>0$ e $f_{yy}>0$ lasciano aperta la possibilità di una sella. Decide il determinante $f_{xx}f_{yy}-f_{xy}^2$.
 @ $f_{xx}>0$ and $f_{yy}>0$ leave open the possibility of a saddle. The determinant $f_{xx}f_{yy}-f_{xy}^2$ decides.
 :::
 
 # esercizi
-::: esercizio Una catena da due lati ¦ A chain from two sides [base]
+::: esercizio Derivata di una funzione composta ¦ Derivative of a composite function [base]
 $z=x^2y$ con $x=\cos t$, $y=\sin t$. Calcola $\tfrac{dz}{dt}$ con la catena e controlla sostituendo prima.
 @ $z=x^2y$ with $x=\cos t$, $y=\sin t$. Calculate $\tfrac{dz}{dt}$ with the chain rule and check by substituting first.
 >>> soluzione
@@ -184,7 +184,7 @@ $z=x^2y$ con $x=\cos t$, $y=\sin t$. Calcola $\tfrac{dz}{dt}$ con la catena e co
 **Il controllo.** $z=\cos^2t\sin t$, con derivata $-2\cos t\sin^2t+\cos^3t$. Coincidono.
 @ **The check.** $z=\cos^2t\sin t$, with derivative $-2\cos t\sin^2t+\cos^3t$. They agree.
 :::
-::: esercizio Le quattro seconde ¦ The four second derivatives [base]
+::: esercizio Matrice hessiana e teorema di Schwarz ¦ Hessian matrix and Schwarz's theorem [base]
 Calcola l'hessiana di $f=x^3y+y^2$ e verifica Schwarz. Quanto vale in $(1,2)$?
 @ Calculate the Hessian of $f=x^3y+y^2$ and check Schwarz. What is it at $(1,2)$?
 >>> soluzione
@@ -197,7 +197,7 @@ Calcola l'hessiana di $f=x^3y+y^2$ e verifica Schwarz. Quanto vale in $(1,2)$?
 **Nel punto.** $\begin{pmatrix}12&3\\3&2\end{pmatrix}$, con determinante $15$.
 @ **At the point.** $\begin{pmatrix}12&3\\3&2\end{pmatrix}$, with determinant $15$.
 :::
-::: esercizio Un gas che si scalda e si espande ¦ A gas that heats up and expands [medio]
+::: esercizio Variazione di pressione di un gas ¦ Pressure change of a gas [medio]
 Per una mole di gas ideale $p=\tfrac{RT}V$. In un istante $T=300$ K cresce di $2$ K/s e $V=0{,}025$ m³ cresce di $10^{-4}$ m³/s. La pressione sale o scende? ($R=8{,}314$)
 @ For one mole of ideal gas $p=\tfrac{RT}V$. At an instant $T=300$ K grows by $2$ K/s and $V=0.025$ m³ grows by $10^{-4}$ m³/s. Does the pressure rise or fall? ($R=8.314$)
 >>> soluzione
@@ -210,7 +210,7 @@ Per una mole di gas ideale $p=\tfrac{RT}V$. In un istante $T=300$ K cresce di $2
 **Il bilancio.** $p'=266$ Pa/s: sale, perché il riscaldamento prevale sull'espansione.
 @ **The balance.** $p'=266$ Pa/s: it rises, because heating prevails over expansion.
 :::
-::: esercizio Derivare in polari ¦ Differentiating in polar form [medio]
+::: esercizio Gradiente in coordinate polari ¦ Gradient in polar coordinates [medio]
 Con $x=r\cos\theta$, $y=r\sin\theta$ esprimi $f_r$ e $\tfrac1rf_\theta$ con $f_x$ e $f_y$, e mostra che $f_r^2+\tfrac1{r^2}f_\theta^2=|\nabla f|^2$.
 @ With $x=r\cos\theta$, $y=r\sin\theta$ express $f_r$ and $\tfrac1rf_\theta$ by means of $f_x$ and $f_y$, and show that $f_r^2+\tfrac1{r^2}f_\theta^2=|\nabla f|^2$.
 >>> soluzione
@@ -223,7 +223,7 @@ Con $x=r\cos\theta$, $y=r\sin\theta$ esprimi $f_r$ e $\tfrac1rf_\theta$ con $f_x
 **La somma.** Elevando al quadrato i termini misti si cancellano e resta $f_x^2+f_y^2$. La lunghezza di un vettore è la stessa in ogni base ortonormale.
 @ **The sum.** Squaring, the mixed terms cancel and $f_x^2+f_y^2$ remains. The length of a vector is the same in every orthonormal basis.
 :::
-::: esercizio Onde che viaggiano ¦ Travelling waves [avanzato]
+::: esercizio Equazione delle onde ¦ Wave equation [avanzato]
 Mostra che $u(x,t)=g(x-ct)+h(x+ct)$, con $g$ e $h$ lisce qualunque, risolve $u_{tt}=c^2u_{xx}$. Che cosa rappresentano i due pezzi?
 @ Show that $u(x,t)=g(x-ct)+h(x+ct)$, with $g$ and $h$ any smooth functions, solves $u_{tt}=c^2u_{xx}$. What do the two pieces represent?
 >>> soluzione
@@ -238,7 +238,7 @@ Mostra che $u(x,t)=g(x-ct)+h(x+ct)$, con $g$ e $h$ lisce qualunque, risolve $u_{
 :::
 
 # domande
-::: domanda Contare le strade ¦ Counting the roads
+::: domanda Numero di contributi nella regola della catena ¦ Number of contributions in the chain rule
 $w$ dipende da $x,y,z$, e ciascuna dipende da $s$ e $t$. Quanti termini ha $\tfrac{\partial w}{\partial s}$?
 @ $w$ depends on $x,y,z$, and each depends on $s$ and $t$. How many terms does $\tfrac{\partial w}{\partial s}$ have?
 ( ) Due. | Sono le variabili finali, $s$ e $t$; i termini corrispondono alle intermedie.
@@ -248,7 +248,7 @@ $w$ dipende da $x,y,z$, e ciascuna dipende da $s$ e $t$. Quanti termini ha $\tfr
 ( ) Sei. | Sono le strade in totale, contando anche quelle di $t$.
 @ Six. | Those are the roads in total, counting also those of $t$.
 :::
-::: domanda Il teorema di Schwarz ¦ Schwarz's theorem
+::: domanda Simmetria delle derivate miste ¦ Symmetry of mixed derivatives
 Uno studente calcola $f_{xy}=2x$ e $f_{yx}=2y$ per un polinomio. Che cosa si conclude?
 @ A student calculates $f_{xy}=2x$ and $f_{yx}=2y$ for a polynomial. What do we conclude?
 ( ) Il polinomio viola il teorema. | I polinomi hanno derivate di ogni ordine continue.
@@ -258,7 +258,7 @@ Uno studente calcola $f_{xy}=2x$ e $f_{yx}=2y$ per un polinomio. Che cosa si con
 ( ) Vanno bene entrambe, dipende dall'ordine. | Per funzioni così regolari l'ordine è irrilevante.
 @ Both are fine, it depends on the order. | For functions this regular the order is irrelevant.
 :::
-::: domanda Dove la curva è verticale ¦ Where the curve is vertical
+::: domanda Punti a tangente verticale ¦ Points with a vertical tangent
 Per la curva $F(x,y)=0$, in un punto $F_y=0$ e $F_x\neq0$. Allora:
 @ For the curve $F(x,y)=0$, at a point $F_y=0$ and $F_x\neq0$. Then:
 ( ) La curva ha una tangente orizzontale. | Succede quando è $F_x$ a essere zero.

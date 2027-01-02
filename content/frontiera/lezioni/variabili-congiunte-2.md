@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quanto sono legati?
+::: problema Misura di un legame lineare
 La pioggia e i ritardi vanno insieme. Anche l'altezza e il peso, il prezzo e la domanda, la temperatura e il consumo di gas. Quale di questi legami è più stretto? Servirebbe un numero che permetta di confrontarli, uguale per tutti anche se le unità sono minuti, chilogrammi ed euro.
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un legame perfetto
+::: previsione Dipendenza con correlazione nulla
 $X$ vale $-1$, $0$ o $1$ con la stessa probabilità, e $Y=X^2$. Quanto vale la loro correlazione?
 ( ) $1$, perché $Y$ è determinata da $X$.
 (x) $0$.
@@ -85,7 +85,7 @@ Una correlazione di $0{,}5$ sembra «metà», e riduce l'incertezza su $Y$ di po
 
 Per giudicare un legame conviene seguire un ordine. Prima si disegna la nuvola, che mostra curve, gruppi separati e valori isolati. Poi si calcola $\rho$, se la forma è ovale. Infine si guarda $\rho^2$, che dice quanta varianza di una variabile si spiega con l'altra.
 
-::: approfondimento La correlazione è un coseno
+::: approfondimento Correlazione e prodotto scalare
 Trattiamo le variabili di media zero come vettori, con prodotto scalare $E(XY)$. La lunghezza di $X$ è allora $\sqrt{E(X^2)}=\sigma_X$, e $\rho=\tfrac{E(XY)}{\sigma_X\sigma_Y}$ è il coseno dell'angolo fra i due. Variabili scorrelate sono vettori perpendicolari, la varianza della somma è il teorema di Pitagora, e la previsione migliore di $Y$ con una retta è la proiezione su $X$. Tutta la geometria della stazione sull'ortogonalità si trasferisce senza cambiare una formula. Anche i minimi quadrati sono lo stesso calcolo: là i vettori erano elenchi di dati, qui sono variabili aleatorie. Il disegno spiega anche il limite della correlazione, che vede l'angolo fra due vettori ed è cieca alle funzioni curve di uno dei due.
 :::
 
@@ -99,7 +99,7 @@ Trattiamo le variabili di media zero come vettori, con prodotto scalare $E(XY)$.
 
 ## Esempi svolti {#esempi}
 
-::: esempio La pioggia in numeri
+::: esempio Covarianza di pioggia e ritardo
 Calcolare covarianza e correlazione per la tabella della pioggia: senza pioggia $0{,}50$, $0{,}15$, $0{,}05$; con pioggia $0{,}05$, $0{,}10$, $0{,}15$.
 
 **Le medie.** $E(X)=0{,}3$; $E(Y)=10\cdot 0{,}25+20\cdot 0{,}20=6{,}5$; $E(XY)=10\cdot 0{,}10+20\cdot 0{,}15=4$.
@@ -111,7 +111,7 @@ Calcolare covarianza e correlazione per la tabella della pioggia: senza pioggia 
 **La correlazione.** $\tfrac{2{,}05}{\sqrt{0{,}21\cdot 62{,}75}}\approx\tfrac{2{,}05}{3{,}63}\approx 0{,}565$.
 :::
 
-::: esempio Somma e differenza
+::: esempio Somma e differenza di due dadi
 Si lanciano due dadi. Sia $S$ la somma e $D$ la differenza, primo meno secondo. Sono correlate? Sono indipendenti?
 
 **La covarianza.** $\operatorname{Cov}(X+Y,X-Y)=\operatorname{Var}(X)-\operatorname{Var}(Y)=0$.
@@ -121,7 +121,7 @@ Si lanciano due dadi. Sia $S$ la somma e $D$ la differenza, primo meno secondo. 
 **La lettura.** La correlazione zero dice che la somma è inutile per prevedere la differenza *con una retta*.
 :::
 
-::: esempio Due investimenti
+::: esempio Diversificazione di un investimento
 Due titoli hanno entrambi rendimento medio $5\%$ e deviazione $10\%$. Si divide il denaro a metà. Quanto vale la deviazione del totale se la correlazione è $1$, $0$, $-0{,}5$?
 
 **La formula.** $\operatorname{Var}\!\left(\tfrac{X+Y}2\right)=\tfrac14\left(100+100+200\rho\right)=50(1+\rho)$, in punti percentuali al quadrato.
@@ -131,7 +131,7 @@ Due titoli hanno entrambi rendimento medio $5\%$ e deviazione $10\%$. Si divide 
 **La lettura.** Il rendimento medio resta $5\%$ in tutti i casi. Dividere riduce il rischio quanto più i titoli si ignorano, e nelle crisi le correlazioni tendono a salire proprio quando servirebbero basse.
 :::
 
-::: esempio Verificare l'indipendenza
+::: esempio Verifica di indipendenza su una tabella
 Un sito registra se un visitatore arriva dal telefono ($X=1$) e se compra ($Y=1$). Su mille visite: $480$ dal telefono senza acquisto, $120$ dal telefono con acquisto, $320$ dal computer senza acquisto, $80$ dal computer con acquisto. Il dispositivo e l'acquisto sono legati?
 
 **I margini.** Telefono $0{,}6$; acquisto $0{,}2$.
@@ -145,21 +145,21 @@ Un sito registra se un visitatore arriva dal telefono ($X=1$) e se compra ($Y=1$
 
 ## Gli errori tipici {#errori}
 
-::: errore Concludere «indipendenti» da una correlazione nulla
+::: errore Indipendenza dedotta da correlazione nulla
 $Y=X^2$ con $X$ simmetrica ha correlazione zero e dipendenza totale. Prima del numero conviene guardare la nuvola.
 :::
 
-::: errore Confrontare covarianze con unità diverse
+::: errore Covarianze in unità diverse
 Passando dai minuti ai secondi la covarianza della pioggia diventa $123$. La correlazione resta $0{,}565$.
 :::
 
-::: errore Sommare varianze di variabili legate
+::: errore Varianza di una somma di variabili dipendenti
 $\operatorname{Var}(X+X)=4\operatorname{Var}(X)$, il doppio di quanto direbbe la somma semplice. Il termine $2\operatorname{Cov}$ va sempre controllato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una tabella due per due [base]
+::: esercizio Covarianza di due variabili binarie [base]
 $X$ e $Y$ valgono $0$ o $1$, con $P(1,1)=0{,}3$, $P(1,0)=0{,}1$, $P(0,1)=0{,}2$, $P(0,0)=0{,}4$. Calcola covarianza e correlazione.
 >>> soluzione
 **La covarianza.** $E(XY)=0{,}3$, $E(X)=0{,}4$, $E(Y)=0{,}5$: $0{,}3-0{,}2=0{,}1$.
@@ -167,7 +167,7 @@ $X$ e $Y$ valgono $0$ o $1$, con $P(1,1)=0{,}3$, $P(1,0)=0{,}1$, $P(0,1)=0{,}2$,
 **La correlazione.** $\tfrac{0{,}1}{\sqrt{0{,}24\cdot 0{,}25}}\approx 0{,}41$.
 :::
 
-::: esercizio Tre varianze [base]
+::: esercizio Varianze di combinazioni lineari [base]
 $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0{,}5$. Calcola $\operatorname{Var}(X+Y)$ e $\operatorname{Var}(X-Y)$.
 >>> soluzione
 **La covarianza.** $0{,}5\cdot 2\cdot 3=3$.
@@ -175,7 +175,7 @@ $\operatorname{Var}(X)=4$, $\operatorname{Var}(Y)=9$, $\rho=0{,}5$. Calcola $\op
 **Le varianze.** $4+9+6=19$ e $4+9-6=7$.
 :::
 
-::: esercizio Ricostruire l'indipendenza [medio]
+::: esercizio Tabella congiunta sotto indipendenza [medio]
 Una tabella ha righe con margini $0{,}2$, $0{,}8$ e colonne con margini $0{,}5$, $0{,}3$, $0{,}2$. Scrivi la tabella delle variabili indipendenti con questi margini. Quante caselle si possono cambiare liberamente senza toccare i margini?
 >>> soluzione
 **I prodotti.** Prima riga $0{,}10$, $0{,}06$, $0{,}04$; seconda $0{,}40$, $0{,}24$, $0{,}16$.
@@ -183,7 +183,7 @@ Una tabella ha righe con margini $0{,}2$, $0{,}8$ e colonne con margini $0{,}5$,
 **La libertà.** Fissate due caselle della prima riga, le altre quattro sono obbligate: due. In generale $(r-1)(c-1)$, il numero di gradi di libertà del test chi quadrato.
 :::
 
-::: esercizio La correlazione di un pezzo con il tutto [medio]
+::: esercizio Correlazione fra un addendo e la somma [medio]
 $X_1,\dots,X_n$ sono indipendenti con la stessa varianza, e $S$ è la loro somma. Quanto vale la correlazione fra $X_1$ e $S$? Calcolala per $n=4$ e per $n=100$.
 >>> soluzione
 **La covarianza.** $\operatorname{Cov}(X_1,S)=\operatorname{Var}(X_1)=\sigma^2$.
@@ -193,7 +193,7 @@ $X_1,\dots,X_n$ sono indipendenti con la stessa varianza, e $S$ è la loro somma
 **La lettura.** Ogni pezzo spiega $\tfrac1n$ della varianza del totale.
 :::
 
-::: esercizio Scorrelate e indipendenti, a volte [avanzato]
+::: esercizio Variabili binarie non correlate [avanzato]
 Dimostra che se $X$ e $Y$ assumono soltanto i valori $0$ e $1$, covarianza zero implica indipendenza.
 >>> soluzione
 **La traduzione.** $E(XY)=P(X=1,Y=1)$, $E(X)=P(X=1)$, $E(Y)=P(Y=1)$. Covarianza zero significa che la casella $(1,1)$ è il prodotto dei suoi margini.
@@ -205,21 +205,21 @@ Dimostra che se $X$ e $Y$ assumono soltanto i valori $0$ e $1$, covarianza zero 
 
 ## Hai capito? {#domande}
 
-::: domanda Cambiare segno
+::: domanda Correlazione e cambio di segno
 La correlazione fra $X$ e $Y$ è $0{,}6$. Quanto vale quella fra $-2X+5$ e $Y$?
 ( ) $-1{,}2$. | La correlazione resta fra $-1$ e $1$: il fattore $2$ si semplifica con la deviazione standard.
 ( ) $0{,}6$. | Il fattore è negativo, e rovescia il verso del legame.
 (x) $-0{,}6$. | Conta soltanto il segno del fattore; spostare di $5$ è indifferente.
 :::
 
-::: domanda Una nuvola a ferro di cavallo
+::: domanda Correlazione di una relazione simmetrica
 I punti di un grafico formano una U simmetrica. La correlazione è circa zero. Che cosa conviene concludere?
 (x) Il legame c'è ed è curvo. | La correlazione vede soltanto l'inclinazione complessiva, che qui è nulla.
 ( ) Le variabili sono indipendenti. | Conoscendo $X$ si prevede bene $Y$.
 ( ) I dati sono sbagliati. | Forme di questo tipo sono comuni, per esempio il consumo di energia al variare della temperatura.
 :::
 
-::: domanda Varianza della somma
+::: domanda Covarianza dalla varianza di una somma
 $X$ e $Y$ hanno varianza $1$, e $\operatorname{Var}(X+Y)=1$. Quanto vale la correlazione?
 ( ) $0$. | Con correlazione zero la varianza della somma sarebbe $2$.
 (x) $-0{,}5$. | $1+1+2\rho=1$.

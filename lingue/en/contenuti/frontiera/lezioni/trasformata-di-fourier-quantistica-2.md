@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Sixteen hands or four?
+::: problema Compact description of a transformed state
 The state $\mathrm{QFT}\ket3$ on four qubits has sixteen terms, each with its own phase: sixteen hands, advancing by $\tfrac3{16}$ of a turn from one term to the next. Are sixteen numbers really needed to describe it? And sixteen gates to build it?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory at the top there are the sixteen phases of $\mathrm{QFT}\ket x$, one per term. At the bottom the four hands of the qubits. Choosing a term $y$ lights up in orange the hands of the qubits that are $1$ in $y$.
 
-::: previsione The fastest wheel
+::: previsione Phase of the most significant qubit
 Qubit $3$ has a hand that can be in only two positions, $0$ and $\tfrac12$ turn. What does it depend on?
 ( ) On the highest bit of $x$.
 (x) On the lowest bit of $x$: even or odd.
@@ -86,7 +86,7 @@ $$\frac{\ket0+e^{2\pi i\,x\,2^k/2^n}\ket1}{\sqrt2}.$$
 
 **Beware of superpositions.** The product holds for a single $\ket x$. The transform of a superposition is a sum of products, and in general it is entangled: a rhythm becomes a comb, which cannot be written as separate qubits.
 
-::: approfondimento Twice, four times
+::: approfondimento Powers of the transform
 Applying the transform twice gives $\ket x\to\ket{-x}$, where $-x$ is $N-x$ and zero stays still: the register is read backwards. Four applications lead back to the start. A matrix with $\mathrm{QFT}^4=I$ can have only four eigenvalues, $1,-1,i,-i$. The Fourier transform is thus a kind of quarter turn, which leads from positions to frequencies, from frequencies to positions with the sign changed, and so on.
 :::
 
@@ -104,7 +104,7 @@ Each factor concerns a single qubit: it is $1$ if $y_k=0$, and $e^{2\pi i\,x2^k/
 
 ## Worked examples {#esempi}
 
-::: esempio The hands of eleven
+::: esempio Phases of the qubits for $x=11$
 $x=11=1011_2$ on four qubits. Write the four hands.
 
 **Qubit 0.** $\tfrac{11}{16}=0.1011_2$.
@@ -116,7 +116,7 @@ $x=11=1011_2$ on four qubits. Write the four hands.
 **The reading.** From one hand to the next the leftmost bit drops. The hands of $11$ and of $3$ coincide on qubits $1$, $2$ and $3$: the two numbers differ in the bit of weight $8$, and only qubit $0$ sees it.
 :::
 
-::: esempio A phase, by adding
+::: esempio Computation of a single phase
 For $x=3$ find the phase of the term $\ket{1010}$ of $\mathrm{QFT}\ket3$ in two ways.
 
 **With the definition.** $y=10$: $\tfrac{3\cdot10}{16}=\tfrac{30}{16}=1+\tfrac78$. The phase is $\tfrac78$ of a turn.
@@ -126,7 +126,7 @@ For $x=3$ find the phase of the term $\ket{1010}$ of $\mathrm{QFT}\ket3$ in two 
 **The reading.** The second way uses two addends already available, and works in the same way for any term.
 :::
 
-::: esempio How much room the matrix takes
+::: esempio Memory occupied by the matrix
 The matrix of the transform on $20$ qubits has $2^{20}$ rows and as many columns. How much memory is needed to write it? And for the product form of a column?
 
 **The matrix.** $2^{40}\approx1.1\cdot10^{12}$ complex numbers of $16$ bytes: almost $18$ thousand billion bytes.
@@ -175,21 +175,21 @@ The matrix written from the definition, the product of hands and the ready-made 
 
 ## Common mistakes {#errori}
 
-::: errore Believing that the transform always entangles
+::: errore Entanglement attributed to every transform
 From a single $\ket x$ independent qubits come out. Entanglement appears when there is a superposition at the input, and in that case the circuit creates or dissolves it.
 :::
 
-::: errore Swapping QFT and inverse
+::: errore Confusion between transform and inverse
 They differ in the direction of the hands. On the readings of a rhythm the difference disappears, because the probabilities are the same; when on the other hand we want to recover $x$ from $\mathrm{QFT}\ket x$ the wrong transform gives $N-x$.
 :::
 
-::: errore Numbering the qubits backwards
+::: errore Reverse numbering of the qubits
 Qubit $0$ carries all the bits of $x$, the highest one only the last. Books and programs use different orders: it is wise to try with $x=1$ and look at which qubit has its hand at half a turn.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A column of four [base]
+::: esercizio Transform on four places [base]
 Write $\mathrm{QFT}_4\ket2$ and recognise the two qubits that make it up.
 >>> soluzione
 **The column.** $\tfrac12(1,-1,1,-1)$: $\tfrac12\bigl(\ket{00}-\ket{01}+\ket{10}-\ket{11}\bigr)$.
@@ -197,7 +197,7 @@ Write $\mathrm{QFT}_4\ket2$ and recognise the two qubits that make it up.
 **The qubits.** Qubit $0$ has hand $\tfrac24=\tfrac12$: $\ket-$. Qubit $1$ has $\tfrac44=1$, that is zero: $\ket+$. The product is $\ket+\ket-$.
 :::
 
-::: esercizio From the hands to the number [base]
+::: esercizio Reconstruction of the number from the phases [base]
 On four qubits the hands are, from qubit $3$ to qubit $0$: $0$, $\tfrac12$, $\tfrac14$, $\tfrac58$. What is $x$?
 >>> soluzione
 **From qubit 0.** $\tfrac x{16}=\tfrac58$: $x=10$.
@@ -205,7 +205,7 @@ On four qubits the hands are, from qubit $3$ to qubit $0$: $0$, $\tfrac12$, $\tf
 **The check.** $\tfrac{20}{16}\to\tfrac14$, $\tfrac{40}{16}\to\tfrac12$, $\tfrac{80}{16}\to0$. The other hands repeat parts of the first.
 :::
 
-::: esercizio When they coincide [medio]
+::: esercizio Coincidence with the Hadamard transform [medio]
 Find an $x\neq0$ for which $\mathrm{QFT}\ket x$ is equal to $H^{\otimes n}$ applied to a number of the basis. Which number?
 >>> soluzione
 **The condition.** All the hands must be at $0$ or $\tfrac12$. The most demanding is that of qubit $0$: $\tfrac x{2^n}=\tfrac12$, that is $x=2^{n-1}$.
@@ -215,7 +215,7 @@ Find an $x\neq0$ for which $\mathrm{QFT}\ket x$ is equal to $H^{\otimes n}$ appl
 **The number.** Only qubit $0$ is in $\ket-$: it is $H^{\otimes n}\ket{0\cdots01}$. The transform of $\ket{10\cdots0}$ and the $H$ on $\ket{0\cdots01}$ give the same state, with alternating signs.
 :::
 
-::: esercizio The circuit that reads [medio]
+::: esercizio Reading the transform one qubit at a time [medio]
 You have many copies of $\mathrm{QFT}\ket x$ and can measure one qubit at a time, each in the basis $\ket+,\ket-$. Which bit of $x$ is found with certainty by measuring qubit $n-1$? Why is something more needed with the others?
 >>> soluzione
 **The highest qubit.** The hand is $0.x_0$: $\ket+$ if the last bit is $0$, $\ket-$ if it is $1$. The measurement reveals it.
@@ -225,7 +225,7 @@ You have many copies of $\mathrm{QFT}\ket x$ and can measure one qubit at a time
 **The remedy.** Knowing $x_0$ already, we turn the hand back by $\tfrac{x_0}4$: $0.x_1$ is left, and the measurement is certain again. Going on like this the whole of $x$ is read, one digit at a time.
 :::
 
-::: esercizio Four eigenvalues [avanzato]
+::: esercizio Eigenvalues of the transform [avanzato]
 Prove that $\mathrm{QFT}^4=I$ and that the eigenvalues are among $1,-1,i,-i$. For $N=2$ which appear?
 >>> soluzione
 **Four times.** $\mathrm{QFT}^2$ takes $\ket x$ to $\ket{-x}$, with the numbers counted modulo $N$. Repeating, $\ket{-(-x)}=\ket x$.
@@ -237,21 +237,21 @@ Prove that $\mathrm{QFT}^4=I$ and that the eigenvalues are among $1,-1,i,-i$. Fo
 
 ## Did you get it? {#domande}
 
-::: domanda A column of the matrix
+::: domanda Number of independent angles
 Why are $n$ angles enough to describe $\mathrm{QFT}\ket x$?
 (x) Because the phase of each term is the sum of the hands of its qubits that are on. | The state is a product of $n$ qubits.
 ( ) Because the other phases are all zero. | Almost all are different from zero.
 ( ) Because after the measurement $n$ bits are left. | The product form holds before any measurement.
 :::
 
-::: domanda Changing a bit
+::: domanda Dependence of the phases on the highest bit
 You change the **highest** bit of $x$. Which hands of $\mathrm{QFT}\ket x$ move?
 (x) Only that of qubit $0$, by half a turn. | The others make extra whole turns.
 ( ) Only that of the highest qubit. | That one depends on the lowest bit of $x$.
 ( ) All of them, by different amounts. | This happens when the lowest bit changes.
 :::
 
-::: domanda The wrong transform
+::: domanda Double application of the transform
 To $\mathrm{QFT}\ket5$, on four qubits, you apply the QFT again instead of the inverse. What do you read?
 (x) $11$. | Two transforms take $x$ to $16-x$.
 ( ) $5$, because the probabilities do not change. | Here the place where the amplitude sits changes.

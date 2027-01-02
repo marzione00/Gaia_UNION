@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Sommare senza riporti ¦ Adding without carries
+::: problema Addizione tramite fasi ¦ Addition through phases
 Per sommare due numeri si parte dalle unità e si portano avanti i riporti. Un addizionatore quantistico fatto così ha bisogno di qubit in più per tenerli, e di disfare tutto alla fine. Si può aggiungere $6$ a un registro senza scrivere nessun riporto, e senza un solo qubit di servizio?
 @ To add two numbers one starts from the units and carries forward. A quantum adder made this way needs extra qubits to hold the carries, and must undo everything at the end. Can we add $6$ to a register without writing any carry, and without a single service qubit?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la prima riga mostra le lancette di $x$, la seconda di quanto si gira ognuna per aggiungere $b$, la terza il risultato. I qubit vanno dal $3$ al $0$, da sinistra a destra.
 @ In the laboratory the first row shows the hands of $x$, the second how much each is turned to add $b$, the third the result. The qubits go from $3$ to $0$, left to right.
-::: previsione Oltre il quindici ¦ Beyond fifteen
+::: previsione Aritmetica modulo la dimensione ¦ Arithmetic modulo the dimension
 Con quattro qubit $x=12$, e aggiungi $b=7$. Che numero segnano le lancette alla fine?
 @ With four qubits $x=12$, and you add $b=7$. What number do the hands show at the end?
 ( ) $19$.
@@ -84,7 +84,7 @@ Per aggiungere un numero noto $b$ a un registro di $n$ qubit bastano la $\mathrm
 Una lettura dopo la trasformata dà una frequenza $y$ con probabilità $|\hat a_y|^2$. Le ampiezze $\hat a_y$, le loro fasi e l'elenco completo delle frequenze restano nello stato. Per stimare una sola probabilità con errore $\varepsilon$ servono circa $\tfrac1{\varepsilon^2}$ preparazioni.
 @ A reading after the transform gives a frequency $y$ with probability $|\hat a_y|^2$. The amplitudes $\hat a_y$, their phases and the complete list of frequencies stay in the state. To estimate a single probability with error $\varepsilon$ about $\tfrac1{\varepsilon^2}$ preparations are needed.
 :::
-::: approfondimento Periodi in gruppi più strani ¦ Periods in stranger groups
+::: approfondimento Sottogruppi nascosti ¦ Hidden subgroups
 Simon cerca un periodo fra stringhe di bit, Shor fra numeri interi, e in entrambi i casi l'ordine in cui si sommano due spostamenti è indifferente. Lo stesso problema si può porre per le permutazioni, dove l'ordine conta. Una soluzione veloce direbbe se due reti sono la stessa disegnata in modo diverso. Decenni di tentativi non l'hanno trovata, e la trasformata di Fourier da sola, in quel caso, si è dimostrata insufficiente. Il confine fra periodi facili e difficili è uno dei temi aperti della materia.
 @ Simon looks for a period among strings of bits, Shor among integers, and in both cases the order in which two shifts are added is irrelevant. The same problem can be posed for permutations, where the order matters. A fast solution would say whether two networks are the same one drawn differently. Decades of attempts have not found it, and the Fourier transform alone, in that case, has been shown to be insufficient. The border between easy and hard periods is one of the open themes of the subject.
 :::
@@ -98,7 +98,7 @@ Simon cerca un periodo fra stringhe di bit, Shor fra numeri interi, e in entramb
 @ **Only one fraction.** Two different fractions with denominators at most $R$ are at least $\tfrac1{R^2}$ apart, because $\bigl|\tfrac ab-\tfrac cd\bigr|=\tfrac{|ad-bc|}{bd}\ge\tfrac1{bd}$. If $N\ge R^2$, in the interval of length $\tfrac1N$ around $\tfrac yN$ there is at most one. $\square$
 
 # esempi
-::: esempio Cinque più sei ¦ Five plus six
+::: esempio Somma di cinque e sei ¦ Sum of five and six
 Quattro qubit, $x=5$, $b=6$. Controlla la lancetta del qubit $1$ e quella del qubit $0$.
 @ Four qubits, $x=5$, $b=6$. Check the hand of qubit $1$ and that of qubit $0$.
 **Qubit 1.** Parte da $\tfrac{10}{16}=\tfrac58$, gira di $\tfrac{12}{16}=\tfrac34$: $\tfrac{11}8$, cioè $\tfrac38$. Per $x+b=11$ deve essere $\tfrac{22}{16}=1+\tfrac38$: giusto.
@@ -108,7 +108,7 @@ Quattro qubit, $x=5$, $b=6$. Controlla la lancetta del qubit $1$ e quella del qu
 **La lettura.** Il riporto della somma in colonna è diventato il giro intero che si butta via.
 @ **The reading.** The carry of the column addition has become the whole turn that is thrown away.
 :::
-::: esempio Passo sei in sessantaquattro posti ¦ Step six in sixty-four places
+::: esempio Periodo non divisore della lunghezza ¦ Period not dividing the length
 Un ritmo di passo $6$ in un registro di $64$ posti dà la lettura $53$. Qual è il passo, sapendo che è al più $8$?
 @ A rhythm of step $6$ in a register of $64$ places gives the reading $53$. What is the step, knowing that it is at most $8$?
 **La frazione.** $\tfrac{53}{64}=0{,}828125$.
@@ -118,7 +118,7 @@ Un ritmo di passo $6$ in un registro di $64$ posti dà la lettura $53$. Qual è 
 **La lettura.** Il passo è $6$. $64=8^2$ è proprio la lunghezza che garantisce un solo candidato.
 @ **The reading.** The step is $6$. $64=8^2$ is exactly the length that guarantees a single candidate.
 :::
-::: esempio Quando conviene la somma con le fasi ¦ When adding with phases pays
+::: esempio Convenienza delle addizioni ripetute ¦ Advantage for repeated additions
 Vuoi sommare venti numeri noti, uno dopo l'altro, a un registro di $32$ qubit. Quante porte, traducendo una volta sola?
 @ You want to add twenty known numbers, one after the other, to a register of $32$ qubits. How many gates, translating only once?
 **La traduzione.** $\tfrac{32\cdot33}2=528$ porte all'andata e $528$ al ritorno.
@@ -175,21 +175,21 @@ Il costrutto `within … apply` traduce, gira le lancette e ritraduce. Un numero
 @ The construct `within … apply` translates, turns the hands and translates back. A negative number turns the other way, and subtraction comes for free.
 
 # errori
-::: errore Leggere le lancette senza ritradurre ¦ Reading the hands without translating back
+::: errore Trasformata inversa omessa ¦ Omitted inverse transform
 Dopo le rotazioni il risultato è nelle fasi. Misurando subito si ottengono bit a caso, ciascuno $0$ o $1$ alla pari. Serve la trasformata inversa.
 @ After the rotations the result is in the phases. Measuring at once gives random bits, each $0$ or $1$ evenly. The inverse transform is needed.
 :::
-::: errore Usare un registro lungo quanto il periodo ¦ Using a register as long as the period
+::: errore Registro troppo corto per il periodo ¦ Register too short for the period
 Con $N\approx r$ i picchi distano circa un posto e si confondono. Serve $N\ge r^2$, cioè il doppio dei bit: è la ragione per cui nell'algoritmo di Shor il registro di controllo è lungo il doppio del numero da scomporre.
 @ With $N\approx r$ the peaks are about one place apart and blur together. We need $N\ge r^2$, that is twice the bits: it is the reason why in Shor's algorithm the control register is twice as long as the number to be factored.
 :::
-::: errore Aspettarsi una compressione dei dati ¦ Expecting a compression of the data
+::: errore Trasformata intesa come compressione ¦ Transform understood as compression
 Un registro di $30$ qubit ha un miliardo di ampiezze trasformate, e una lettura consegna $30$ bit. Per immagini e suoni serve l'elenco intero, e la trasformata veloce ordinaria resta lo strumento giusto.
 @ A register of $30$ qubits has a billion transformed amplitudes, and one reading delivers $30$ bits. For images and sounds the whole list is needed, and the ordinary fast transform remains the right tool.
 :::
 
 # esercizi
-::: esercizio Aggiungere uno ¦ Adding one [base]
+::: esercizio Incremento unitario ¦ Unit increment [base]
 Di quanto girano le quattro lancette per aggiungere $1$ su quattro qubit? E per togliere $1$?
 @ By how much do the four hands turn to add $1$ on four qubits? And to subtract $1$?
 >>> soluzione
@@ -199,7 +199,7 @@ Di quanto girano le quattro lancette per aggiungere $1$ su quattro qubit? E per 
 **Togliere.** Gli stessi angoli al contrario. Per il qubit $3$ mezzo giro è uguale nei due versi.
 @ **Subtracting.** The same angles the other way. For qubit $3$ half a turn is the same in both directions.
 :::
-::: esercizio Raddoppiare ¦ Doubling [base]
+::: esercizio Raddoppio con una costante ¦ Doubling with a constant [base]
 Su quattro qubit, quale $b$ bisogna aggiungere a $x=6$ per avere $12$? E a $x=11$ per avere $22$? Che cosa si legge nel secondo caso?
 @ On four qubits, which $b$ must be added to $x=6$ to have $12$? And to $x=11$ to have $22$? What is read in the second case?
 >>> soluzione
@@ -209,7 +209,7 @@ Su quattro qubit, quale $b$ bisogna aggiungere a $x=6$ per avere $12$? E a $x=11
 **La lettura.** $22-16=6$. Serve un quinto qubit per non perdere il riporto finale.
 @ **The reading.** $22-16=6$. A fifth qubit is needed in order not to lose the final carry.
 :::
-::: esercizio Riconoscere il passo ¦ Recognising the step [medio]
+::: esercizio Periodo da una lettura in $256$ posti ¦ Period from a reading in $256$ places [medio]
 Un registro di $256$ posti contiene un ritmo di passo al più $16$. Escono le letture $98$ e $118$. Quale passo spiega entrambe?
 @ A register of $256$ places contains a rhythm of step at most $16$. The readings $98$ and $118$ come out. Which step explains both?
 >>> soluzione
@@ -222,7 +222,7 @@ Un registro di $256$ posti contiene un ritmo di passo al più $16$. Escono le le
 **Il passo.** $13$. Il registro ha $16^2$ posti, quindi ogni lettura vicina a un picco indica una frazione sola.
 @ **The step.** $13$. The register has $16^2$ places, so each reading close to a peak points to a single fraction.
 :::
-::: esercizio Una somma controllata ¦ A controlled addition [medio]
+::: esercizio Addizione controllata ¦ Controlled addition [medio]
 Vuoi aggiungere $b$ soltanto se un qubit $c$ vale $1$. Quali porte vanno controllate, e quali possono restare libere?
 @ You want to add $b$ only if a qubit $c$ is $1$. Which gates must be controlled, and which can stay free?
 >>> soluzione
@@ -235,7 +235,7 @@ Vuoi aggiungere $b$ soltanto se un qubit $c$ vale $1$. Quali porte vanno control
 **Il risparmio.** $n$ porte controllate invece di circa $n^2$. È la mossa che rende praticabile l'aritmetica dentro l'algoritmo di Shor.
 @ **The saving.** $n$ controlled gates instead of about $n^2$. It is the move that makes arithmetic inside Shor's algorithm feasible.
 :::
-::: esercizio Uno spostamento in un colpo ¦ A shift at one stroke [avanzato]
+::: esercizio Ricerca di una traslazione nascosta ¦ Search for a hidden translation [avanzato]
 Una scatola, con l'uscita in uno stato opportuno, applica $\ket x\to e^{2\pi i\,sx/N}\ket x$, dove $s$ è un intero nascosto. Trova $s$ con una sola domanda, e dimostra che la risposta è certa.
 @ A box, with the output in a suitable state, applies $\ket x\to e^{2\pi i\,sx/N}\ket x$, where $s$ is a hidden integer. Find $s$ with a single question, and prove that the answer is certain.
 >>> soluzione
@@ -250,7 +250,7 @@ Una scatola, con l'uscita in uno stato opportuno, applica $\ket x\to e^{2\pi i\,
 :::
 
 # domande
-::: domanda Dove sono i riporti ¦ Where the carries are
+::: domanda Trattamento implicito dei riporti ¦ Implicit handling of the carries
 Nell'addizionatore con le fasi nessun qubit tiene i riporti. Dove finiscono?
 @ In the adder with phases no qubit holds the carries. Where do they end up?
 ( ) In un qubit di servizio nascosto nella trasformata. | La trasformata agisce soltanto sui qubit del registro.
@@ -260,7 +260,7 @@ Nell'addizionatore con le fasi nessun qubit tiene i riporti. Dove finiscono?
 (x) Nei giri interi delle lancette e nella trasformata inversa, che ricompone le cifre. | Un angolo oltre un giro ricomincia da capo.
 @ In the whole turns of the hands and in the inverse transform, which recomposes the digits. | An angle beyond one turn starts again.
 :::
-::: domanda La lunghezza del registro ¦ The length of the register
+::: domanda Dimensione del registro e periodo massimo ¦ Register size and maximum period
 Cerchi un periodo che può arrivare a mille. Quanti qubit dai al registro da trasformare?
 @ You look for a period that can be as large as a thousand. How many qubits do you give to the register to be transformed?
 ( ) Mille, uno per ogni valore possibile. | Un registro di mille qubit ha $2^{1000}$ posti: molto più del necessario.
@@ -270,7 +270,7 @@ Cerchi un periodo che può arrivare a mille. Quanti qubit dai al registro da tra
 ( ) Dieci, perché $2^{10}=1024$. | I picchi disterebbero circa un posto.
 @ Ten, because $2^{10}=1024$. | The peaks would be about one place apart.
 :::
-::: domanda Lo spettro di un suono ¦ The spectrum of a sound
+::: domanda Spettro di un segnale assegnato ¦ Spectrum of a given signal
 Un collega vuole usare la $\mathrm{QFT}$ per calcolare più in fretta lo spettro di una registrazione. Qual è l'obiezione principale?
 @ A colleague wants to use the $\mathrm{QFT}$ to compute the spectrum of a recording faster. What is the main objection?
 ( ) La $\mathrm{QFT}$ è meno precisa. | La precisione è la stessa; manca il modo di leggere il risultato.

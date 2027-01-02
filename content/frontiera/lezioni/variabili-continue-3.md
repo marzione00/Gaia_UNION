@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Il calcolatore sa fare un solo dado
+::: problema Generazione di variabili con legge assegnata
 Un calcolatore produce numeri a caso uniformi fra zero e uno, e nient'altro. Un simulatore di traffico ha bisogno di attese esponenziali, un videogioco di altezze normali, un fisico di direzioni nello spazio. Come si ottengono da quell'unica sorgente?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il quadrato di un numero a caso
+::: previsione Distribuzione del quadrato di un'uniforme
 $U$ è uniforme fra $0$ e $1$. Quanto è probabile che $U^2$ sia minore di $0{,}25$?
 ( ) $0{,}25$, perché anche $U^2$ sta fra $0$ e $1$.
 (x) $0{,}5$.
@@ -79,7 +79,7 @@ $$\parte{x}{x}=F^{-1}(\parte{u}{u})=-\parte{m}{m}\,\ln(1-\parte{u}{u})$$
 
 I numeri «a caso» del calcolatore vengono in realtà da una formula deterministica: partendo da un valore iniziale, il seme, ogni numero si ricava dal precedente. Lo stesso seme ridà la stessa sequenza, e questo permette di ripetere un esperimento e di cercare un errore. Per simulazioni e giochi basta che la sequenza superi molti test statistici. Per le chiavi crittografiche serve di più: chi osserva alcuni numeri deve essere incapace di prevedere i successivi, e si usano generatori diversi.
 
-::: approfondimento Due normali da un cerchio
+::: approfondimento Metodo di Box e Muller
 La ripartizione normale è priva di un'inversa semplice, e nel 1958 George Box e Mervin Muller trovarono una scorciatoia. Due normali indipendenti, viste come coordinate di un punto del piano, hanno una densità che dipende soltanto dalla distanza dal centro. La direzione è quindi uniforme, e il quadrato della distanza è esponenziale di media $2$. Da due numeri uniformi si costruiscono la distanza, $\sqrt{-2\ln(1-U_1)}$, e l'angolo, $2\pi U_2$; tornando alle coordinate cartesiane si ottengono due normali standard indipendenti. È uno dei casi in cui il problema a due dimensioni è più facile di quello a una. Il laboratorio delle variabili congiunte disegna le sue nuvole in questo modo.
 :::
 
@@ -93,7 +93,7 @@ La ripartizione normale è priva di un'inversa semplice, e nel 1958 George Box e
 
 ## Esempi svolti {#esempi}
 
-::: esempio La densità del quadrato
+::: esempio Densità di $U^2$
 $U$ è uniforme fra $0$ e $1$ e $Y=U^2$. Trovare densità e media di $Y$.
 
 **La ripartizione.** $P(U^2\le y)=P(U\le\sqrt y)=\sqrt y$.
@@ -103,7 +103,7 @@ $U$ è uniforme fra $0$ e $1$ e $Y=U^2$. Trovare densità e media di $Y$.
 **La media.** Senza passare dalla densità: $E(U^2)=\int_0^1u^2du=\tfrac13$. Per una media basta integrare $g(u)$ con la densità di partenza.
 :::
 
-::: esempio Velocità media, tempo medio
+::: esempio Tempo medio a velocità casuale
 Un percorso di $120$ km si fa a una velocità uniforme fra $60$ e $120$ km all'ora. Quanto dura in media il viaggio?
 
 **La tentazione.** Velocità media $90$, tempo $\tfrac{120}{90}\approx 1{,}33$ ore.
@@ -113,7 +113,7 @@ Un percorso di $120$ km si fa a una velocità uniforme fra $60$ e $120$ km all'o
 **La lettura.** Tre minuti in più: i viaggi lenti pesano più di quanto i veloci recuperino. Per una funzione curva la media della funzione e la funzione della media sono diverse.
 :::
 
-::: esempio Punti a caso in un cerchio
+::: esempio Punti uniformi in un cerchio
 Si vogliono punti uniformi in un cerchio di raggio $1$. Come si genera la distanza dal centro?
 
 **La ripartizione.** In proporzione all'area, $F(r)=r^2$.
@@ -149,25 +149,25 @@ Si usa $1-U$ al posto di $U$ perché molti generatori possono restituire zero, e
 
 ## Gli errori tipici {#errori}
 
-::: errore Trasformare soltanto l'argomento
+::: errore Fattore di trasformazione omesso
 Sostituire $x=g^{-1}(y)$ in $f_X$ lasciando fuori $\left|\tfrac{dx}{dy}\right|$ dà una curva la cui area è diversa da uno. L'area è il controllo più rapido.
 :::
 
-::: errore Scambiare la media con la funzione
+::: errore Scambio fra media e funzione
 $E(g(X))=g(E(X))$ vale per le funzioni lineari. Per l'inverso, il quadrato, il logaritmo la differenza può essere grande.
 :::
 
-::: errore Dimenticare un ramo
+::: errore Ramo omesso in una trasformazione
 Con $Y=X^2$ e $X$ anche negativa, $P(Y\le y)=P(-\sqrt y\le X\le\sqrt y)$. I due rami contribuiscono entrambi alla densità.
 :::
 
-::: errore Riusare lo stesso numero due volte
+::: errore Riuso dello stesso numero casuale
 Distanza e angolo di un punto a caso richiedono due numeri diversi. Con lo stesso $U$ per entrambi i punti si dispongono su una spirale.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due ricette [base]
+::: esercizio Trasformazioni di un'uniforme [base]
 Da $U$ uniforme fra $0$ e $1$ costruisci un numero uniforme fra $5$ e $8$ e un evento di probabilità $0{,}35$. Che cosa danno per $U=0{,}2$?
 >>> soluzione
 **Il numero.** $5+3U$, che per $U=0{,}2$ vale $5{,}6$.
@@ -175,7 +175,7 @@ Da $U$ uniforme fra $0$ e $1$ costruisci un numero uniforme fra $5$ e $8$ e un e
 **L'evento.** $U<0{,}35$: con $0{,}2$ accade.
 :::
 
-::: esercizio Leggere la ripartizione al contrario [base]
+::: esercizio Metodo dell'inversione [base]
 $X$ ha ripartizione $F(x)=\tfrac{x^2}{16}$ fra $0$ e $4$. Scrivi la ricetta per generarla e il valore che si ottiene da $U=0{,}25$.
 >>> soluzione
 **L'inversa.** $u=\tfrac{x^2}{16}$ dà $x=4\sqrt u$.
@@ -183,7 +183,7 @@ $X$ ha ripartizione $F(x)=\tfrac{x^2}{16}$ fra $0$ e $4$. Scrivi la ricetta per 
 **Il valore.** $4\cdot 0{,}5=2$, il punto sotto il quale sta un quarto dell'area.
 :::
 
-::: esercizio Il logaritmo [medio]
+::: esercizio Esponenziale di una variabile esponenziale [medio]
 $X$ è esponenziale di tasso $1$. Trova la densità di $Y=e^X$. Il suo valore atteso esiste?
 >>> soluzione
 **La coda.** Per $y\ge 1$, $P(Y>y)=P(X>\ln y)=e^{-\ln y}=\tfrac1y$.
@@ -193,7 +193,7 @@ $X$ è esponenziale di tasso $1$. Trova la densità di $Y=e^X$. Il suo valore at
 **La media.** $\int_1^\infty y\cdot\tfrac1{y^2}dy=\int_1^\infty\tfrac{dy}y$ diverge: manca un valore atteso. L'esponenziale di un'attesa ordinaria produce già una coda pesante.
 :::
 
-::: esercizio Il quadrato di una normale [medio]
+::: esercizio Legge chi quadro con un grado di libertà [medio]
 $Z$ è normale standard e $Y=Z^2$. Calcola $P(Y\le 1)$, $P(Y\le 4)$ ed $E(Y)$.
 >>> soluzione
 **Le probabilità.** $P(-1\le Z\le 1)\approx 0{,}683$ e $P(-2\le Z\le 2)\approx 0{,}954$.
@@ -203,7 +203,7 @@ $Z$ è normale standard e $Y=Z^2$. Calcola $P(Y\le 1)$, $P(Y\le 4)$ ed $E(Y)$.
 **Il nome.** È la legge chi quadrato con un grado di libertà, molto usata nei test statistici.
 :::
 
-::: esercizio Generare per tentativi [avanzato]
+::: esercizio Metodo del rifiuto [avanzato]
 Si vuole la densità $f(x)=6x(1-x)$ fra $0$ e $1$, che vale al massimo $\tfrac32$. Si estraggono $x$ uniforme fra $0$ e $1$ e un'altezza $h$ uniforme fra $0$ e $\tfrac32$; se $h\le f(x)$ si tiene $x$, altrimenti si ricomincia. Perché funziona? Quanti tentativi servono in media?
 >>> soluzione
 **La figura.** $(x,h)$ è un punto a caso in un rettangolo di area $\tfrac32$, e si tengono i punti sotto la curva.
@@ -217,21 +217,21 @@ Si vuole la densità $f(x)=6x(1-x)$ fra $0$ e $1$, che vale al massimo $\tfrac32
 
 ## Hai capito? {#domande}
 
-::: domanda Cambiare unità
+::: domanda Densità dopo un cambio di unità
 $X$ in metri ha densità $f$. In centimetri, $Y=100X$, la densità in $y$ è:
 ( ) $f\!\left(\tfrac y{100}\right)$. | Manca il fattore: l'area diventerebbe $100$.
 ( ) $100\,f(100y)$. | È il cambio opposto, dai centimetri ai metri.
 (x) $\tfrac1{100}f\!\left(\tfrac y{100}\right)$. | Il tratto è cento volte più lungo, l'altezza cento volte più bassa.
 :::
 
-::: domanda Da uniforme a esponenziale
+::: domanda Valori che generano attese lunghe
 Applicando $-m\ln(1-U)$, da quali valori di $U$ nascono le attese più lunghe?
 (x) Dai valori vicini a $1$. | Lì $1-U$ è piccolissimo e il logaritmo molto negativo.
 ( ) Dai valori vicini a $0$. | Con $U=0$ l'attesa è zero.
 ( ) Da tutti allo stesso modo. | La funzione è crescente: ogni $U$ più grande dà un'attesa più lunga.
 :::
 
-::: domanda Media di un inverso
+::: domanda Disuguaglianza di Jensen per l'inverso
 $X$ è positiva e varia. Rispetto a $\tfrac1{E(X)}$, il valore di $E\!\left(\tfrac1X\right)$ è:
 ( ) Uguale. | Vale soltanto se $X$ è costante.
 (x) Maggiore. | La curva $\tfrac1x$ è convessa: i valori piccoli di $X$ alzano la media più di quanto i grandi la abbassino.

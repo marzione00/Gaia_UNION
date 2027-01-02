@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un nome nell'elenco sbagliato
+::: problema Ricerca in un elenco non ordinato
 Hai un numero di telefono e un elenco ordinato per cognome, con un milione di voci. Vuoi sapere di chi è il numero. L'ordine è di un altro tipo, e ogni riga può essere quella giusta quanto le altre. Quante righe devi guardare?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Il laboratorio mostra le ampiezze di sedici casi, una colonna per caso. Un passo ha due tempi: la scatola cambia segno alla soluzione, poi tutte le colonne si ribaltano attorno alla loro media, la linea tratteggiata. Il secondo tempo si chiama **inversione rispetto alla media**.
 
-::: previsione Troppi passi
+::: previsione Eccesso di iterazioni
 Con sedici casi e una soluzione, dopo tre passi si legge la soluzione con probabilità $96\%$. Che cosa accade facendone altri tre?
 ( ) La probabilità sale ancora un po'.
 ( ) Resta uguale: il massimo è raggiunto.
@@ -81,7 +81,7 @@ $$R=H^{\otimes n}\bigl(2\ket{0\cdots0}\bra{0\cdots0}-I\bigr)H^{\otimes n}.$$
 
 Il segno su tutto spento si costruisce con $X$ su ogni filo, una $Z$ con $n-1$ controlli, e ancora $X$ su ogni filo. Produce il segno opposto, cioè meno su $\ket{0\cdots0}$ soltanto, e la differenza è una fase comune.
 
-::: approfondimento L'elenco del telefono, onestamente
+::: approfondimento Limiti dell'esempio della base di dati
 L'esempio dell'elenco si trova ovunque, e inganna. La scatola deve rispondere anche quando $x$ è una sovrapposizione di tutte le righe, quindi l'elenco intero deve stare in una memoria leggibile da porte quantistiche. Caricarlo richiede un milione di operazioni, e a quel punto tanto vale cercare durante il caricamento. L'algoritmo serve quando $f(x)$ si **calcola**: «questa chiave decifra il messaggio?», «questo orario rispetta tutti i vincoli?». Lì i casi esistono soltanto come numeri, e nessun elenco va caricato.
 :::
 
@@ -97,7 +97,7 @@ $$R\ket\psi=2\sqrt N\,m\ket u-\ket\psi=\sum_x\bigl(2m-a_x\bigr)\ket x.\qquad\squ
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro casi, un passo
+::: esempio Ricerca fra quattro casi
 Con $N=4$ e una soluzione, segui le ampiezze per un passo.
 
 **La partenza.** Tutte $\tfrac12$.
@@ -109,7 +109,7 @@ Con $N=4$ e una soluzione, segui le ampiezze per un passo.
 **La lettura.** Una domanda sola, e la risposta è certa. Con carte coperte ne servono in media $2{,}25$.
 :::
 
-::: esempio Otto casi
+::: esempio Ricerca fra otto casi
 Con $N=8$, quale probabilità si ha dopo uno, due e tre passi?
 
 **Primo passo.** Ampiezza iniziale $a=\tfrac1{\sqrt8}$, media dopo il segno $\tfrac{7a-a}8=\tfrac34a$. La soluzione va in $\tfrac32a+a=\tfrac52a$, gli altri in $\tfrac32a-a=\tfrac12a$. Probabilità $\tfrac{25}4\cdot\tfrac18=\tfrac{25}{32}\approx78\%$.
@@ -119,7 +119,7 @@ Con $N=8$, quale probabilità si ha dopo uno, due e tre passi?
 **Terzo passo.** Gli altri valgono $\tfrac14a-\tfrac12a=-\tfrac14a$, e la media dopo il segno è $\tfrac{-7/4-11/4}8a=-\tfrac9{16}a$. La soluzione va in $\tfrac{11}4a-\tfrac98a=\tfrac{13}8a$: probabilità $\tfrac{169}{512}\approx33\%$. Conveniva fermarsi a due.
 :::
 
-::: esempio Un codice di sei cifre
+::: esempio Ricerca di un codice di sei cifre
 Un programma controlla se un codice di sei cifre è valido, e uno solo lo è. Quante esecuzioni del controllo servono, nei due modi?
 
 **Ordinario.** Un milione di codici: in media $500\,000$ prove.
@@ -168,21 +168,21 @@ Le probabilità dei primi passi sono quelle dell'esempio, $\tfrac{25}{32}$, $\tf
 
 ## Gli errori tipici {#errori}
 
-::: errore Fare qualche passo in più per sicurezza
+::: errore Iterazioni aggiunte per prudenza
 Una ricerca ordinaria migliora con ogni tentativo. Qui la probabilità sale e poi scende: il numero di passi va calcolato prima di partire.
 :::
 
-::: errore Misurare a ogni passo per vedere se è finita
+::: errore Misura dopo ogni iterazione
 La lettura distrugge lo stato, e si riparte da capo. Leggendo dopo ogni singolo passo si ha ogni volta circa $\tfrac9N$ di probabilità: servono di nuovo un numero di domande proporzionale a $N$.
 :::
 
-::: errore Pensare che la scatola contenga la soluzione
+::: errore Oracolo ritenuto depositario della soluzione
 La scatola sa **riconoscere**. Chi scrive il programma che controlla un sudoku ignora la soluzione, e il programma la riconosce quando la vede.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Ribaltare quattro numeri [base]
+::: esercizio Inversione rispetto alla media [base]
 Le ampiezze sono $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. Che cosa diventano dopo il ribaltamento attorno alla media? E ribaltando ancora?
 >>> soluzione
 **La media.** È zero: ogni ampiezza va nella sua opposta, $-\tfrac12,-\tfrac12,\tfrac12,\tfrac12$.
@@ -190,7 +190,7 @@ Le ampiezze sono $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. Che cosa diventano dop
 **Di nuovo.** La media è ancora zero, e si torna alla partenza. Con metà dei casi buoni la ricerca è inutile, perché la probabilità resta $\tfrac12$ a ogni passo.
 :::
 
-::: esercizio Quanti passi [base]
+::: esercizio Numero di iterazioni e dimensione [base]
 Stima i passi $\tfrac\pi4\sqrt N$ per $n=10$, $n=30$ e $n=40$ qubit. Di quanto crescono aggiungendo due qubit?
 >>> soluzione
 **I valori.** $\sqrt{2^{10}}=32$: circa $25$. $\sqrt{2^{30}}=32\,768$: circa $25\,700$. $\sqrt{2^{40}}=1\,048\,576$: circa $824\,000$.
@@ -198,7 +198,7 @@ Stima i passi $\tfrac\pi4\sqrt N$ per $n=10$, $n=30$ e $n=40$ qubit. Di quanto c
 **Due qubit in più.** I casi si moltiplicano per quattro, i passi per due.
 :::
 
-::: esercizio Quattro soluzioni su sedici [medio]
+::: esercizio Iterazione con quattro soluzioni [medio]
 Con $N=16$ e quattro soluzioni, calcola le ampiezze dopo un passo. Che cosa hanno in comune questo caso e quello con $N=4$?
 >>> soluzione
 **Dopo il segno.** Dodici ampiezze $\tfrac14$ e quattro $-\tfrac14$: media $\tfrac{3-1}{16}=\tfrac18$.
@@ -208,7 +208,7 @@ Con $N=16$ e quattro soluzioni, calcola le ampiezze dopo un passo. Che cosa hann
 **In comune.** La quota di soluzioni, un quarto. I passi dipendono da quella, qualunque sia il numero di casi.
 :::
 
-::: esercizio Leggere dopo ogni passo [medio]
+::: esercizio Strategie con misure intermedie [medio]
 Confronta, per $N=10^6$ e una soluzione, due strategie: ripetere «un passo e una lettura» finché si trova, oppure fare $785$ passi e una lettura. Quante domande in media? Dopo un passo la probabilità è circa $\tfrac9N$.
 >>> soluzione
 **Un passo alla volta.** In media $\tfrac N9\approx111\,000$ ripetizioni di una domanda. È nove volte meglio di tirare a sorte, che ne chiede in media un milione.
@@ -216,7 +216,7 @@ Confronta, per $N=10^6$ e una soluzione, due strategie: ripetere «un passo e un
 **Tutti insieme.** $785$ domande, e la probabilità di fallire è circa uno su un milione. Le ampiezze si sommano soltanto finché nessuno guarda.
 :::
 
-::: esercizio Un passo riporta indietro? [avanzato]
+::: esercizio Inversa dell'iterazione di Grover [avanzato]
 Sia $G=RO$ un passo di ricerca. Trova il circuito che lo disfa. Poi spiega perché $G$ non è mai l'inverso di sé stesso, se la quota di soluzioni è diversa da $0$, da $\tfrac12$ e da $1$.
 >>> soluzione
 **L'inverso.** $R$ e $O$ disfano sé stessi: $(RO)^{-1}=OR$, cioè prima il ribaltamento e poi la scatola.
@@ -228,21 +228,21 @@ Sia $G=RO$ un passo di ricerca. Trova il circuito che lo disfa. Poi spiega perch
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa fa crescere la soluzione
+::: domanda Amplificazione tramite la media
 Dopo la scatola la soluzione ha ampiezza negativa. Perché il ribaltamento la fa salire?
 (x) Perché è sotto la media, e finisce sopra di altrettanto. | Va in $2m+a_s$, più di prima.
 ( ) Perché il ribaltamento riconosce la soluzione. | Tratta tutti i casi nello stesso modo.
 ( ) Perché il ribaltamento toglie tutti i segni. | Un'ampiezza sopra il doppio della media diventa negativa.
 :::
 
-::: domanda Due qubit in più
+::: domanda Scala del costo con il numero di bit
 Un problema passa da $20$ a $22$ bit, con una sola soluzione. Come cambiano le domande?
 ( ) Restano quasi uguali per la macchina quantistica. | Crescono come la radice di $N$.
 ( ) Raddoppiano per entrambe le macchine. | Quelle ordinarie si moltiplicano per quattro.
 (x) Quattro volte tante per l'ordinaria, due volte per la quantistica. | $N$ si moltiplica per quattro, $\sqrt N$ per due.
 :::
 
-::: domanda Quale problema si presta
+::: domanda Problemi adatti alla ricerca quantistica
 Per quale compito la ricerca di Grover è adatta?
 ( ) Trovare una parola in un libro di carta. | Il libro andrebbe prima copiato in una memoria quantistica.
 ( ) Trovare un cognome in un elenco ordinato. | Dimezzando l'elenco bastano una ventina di passi ordinari su un milione di voci.

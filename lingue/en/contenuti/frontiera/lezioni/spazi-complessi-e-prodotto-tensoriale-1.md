@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two waves and two coins
+::: problema Interference and composite systems
 Two loudspeakers emit the same note. At one point of the room the sound is loud, one step further it almost disappears. By adding only two positive intensities this is impossible. What kind of numbers describes a wave? Second question: two biased coins are tossed together. How many numbers are needed to describe all the possibilities, and are the two numbers of the single coins always enough?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A table that can be explained?
+::: previsione Non-factorisable joint distribution
 Two coins give these results: heads-heads half of the time, tails-tails the other half, the other two never. Can the table $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ be described by giving each coin its own probabilities and multiplying?
 ( ) Yes, with $\tfrac12$ and $\tfrac12$ for each.
 ( ) Yes, with suitably biased coins.
@@ -86,7 +86,7 @@ A vector $(c_{11},c_{12},c_{21},c_{22})$ is a product $\vect{a}\otimes\vect{b}$ 
 
 The condition is a zero determinant: the $2\times 2$ table of the $c_{ij}$ has rank at most $1$.
 
-::: approfondimento Why nature uses numbers with a direction
+::: approfondimento Origin and use of complex numbers
 Complex numbers were born in the sixteenth century as a device for solving equations of third degree, and for centuries they were called imaginary with a certain suspicion. Electrical engineering adopted them because an alternating current has an amplitude and a delay, just as an arrow has length and angle. In these cases they are a convenience: we could work with sines and cosines. In quantum mechanics they have a deeper role. The states of a system are described by complex amplitudes, probabilities are the squares of the moduli, and the phases, invisible when we look at a single amplitude, decide what happens when several amplitudes are added.
 :::
 
@@ -100,7 +100,7 @@ Conversely, suppose $c_{11}c_{22}=c_{12}c_{21}$. If the table is all zero it is 
 
 ## Worked examples {#esempi}
 
-::: esempio Two loudspeakers
+::: esempio Sum of two waves out of phase
 At one point the two waves arrive with amplitude $1$ and a phase difference $\theta$. How loud is the sound for $\theta=0°$, $90°$, $180°$?
 
 **The sum.** $1+e^{i\theta}$, with intensity $|1+e^{i\theta}|^2=(1+\cos\theta)^2+\sin^2\theta=2+2\cos\theta$.
@@ -110,7 +110,7 @@ At one point the two waves arrive with amplitude $1$ and a phase difference $\th
 **The reading.** On average over the points of the room we find $2$, the sum of the intensities. Interference moves energy from one place to another, without creating it.
 :::
 
-::: esempio Multiplying with arrows
+::: esempio Power in polar form
 Calculate $(1+i)^8$.
 
 **The polar form.** $|1+i|=\sqrt2$ and the angle is $45°$: $1+i=\sqrt2\,e^{i\pi/4}$.
@@ -120,7 +120,7 @@ Calculate $(1+i)^8$.
 **The check.** $(1+i)^2=2i$, $(2i)^2=-4$, $(-4)^2=16$.
 :::
 
-::: esempio A coin and a three-sided die
+::: esempio Joint distribution of a coin and a die
 The coin has probabilities $(0.6;\;0.4)$, the die $(0.5;\;0.3;\;0.2)$. Write the description of the pair, if they ignore each other.
 
 **The product.** $(0.30;\;0.18;\;0.12;\;0.20;\;0.12;\;0.08)$: six numbers, with sum $1$.
@@ -132,21 +132,21 @@ The coin has probabilities $(0.6;\;0.4)$, the die $(0.5;\;0.3;\;0.2)$. Write the
 
 ## Common mistakes {#errori}
 
-::: errore Adding the moduli instead of the numbers
+::: errore Sum of the moduli
 $|z+w|$ is in general smaller than $|z|+|w|$. With $z=1$ and $w=-1$ the sum is zero, while the moduli give $2$. The difference is the whole of interference.
 :::
 
-::: errore Adding the dimensions of two systems
+::: errore Sum of the dimensions of two systems
 Three bits have $2\cdot2\cdot2=8$ configurations. Whoever thinks of $6$ is counting the drawers, while what we need is the combinations of what they contain.
 :::
 
-::: errore Swapping the order of the factors
+::: errore Order of the factors in the tensor product
 $(1,2)\otimes(3,4)=(3,4,6,8)$ and $(3,4)\otimes(1,2)=(3,6,4,8)$. The numbers are the same and are in different places: we must decide at the start which system comes first.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Basic operations [base]
+::: esercizio Elementary operations on complex numbers [base]
 With $z=3+4i$ and $w=1-2i$ calculate $z+w$, $zw$, $|z|$ and $\tfrac zw$.
 >>> soluzione
 **Sum and modulus.** $4+2i$ and $\sqrt{9+16}=5$.
@@ -156,7 +156,7 @@ With $z=3+4i$ and $w=1-2i$ calculate $z+w$, $zw$, $|z|$ and $\tfrac zw$.
 **The quotient.** We multiply above and below by $\bar w=1+2i$: $\tfrac{(3+4i)(1+2i)}{5}=\tfrac{3+6i+4i-8}{5}=-1+2i$.
 :::
 
-::: esercizio A tensor product [base]
+::: esercizio Computation of a tensor product [base]
 Calculate $(2,-1)\otimes(1,0,3)$ and state the dimension.
 >>> soluzione
 **The calculation.** Two copies of the second, multiplied by $2$ and by $-1$: $(2,0,6,-1,0,-3)$.
@@ -164,7 +164,7 @@ Calculate $(2,-1)\otimes(1,0,3)$ and state the dimension.
 **The dimension.** $2\cdot3=6$.
 :::
 
-::: esercizio Product or not? [medio]
+::: esercizio Recognition of product vectors [medio]
 Which of these vectors are products: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? Find the factors when they exist.
 >>> soluzione
 **The first.** $2\cdot6=4\cdot3$: yes. $(2,3)\otimes(1,2)$.
@@ -174,7 +174,7 @@ Which of these vectors are products: $(2,4,3,6)$; $(1,1,1,-1)$; $(0,0,5,-5)$? Fi
 **The third.** $0=0$: yes. $(0,1)\otimes(5,-5)$.
 :::
 
-::: esercizio The roots of unity [medio]
+::: esercizio Fourth roots of unity [medio]
 Find the four complex numbers with $z^4=1$ and calculate their sum. What changes with $z^n=1$?
 >>> soluzione
 **The solutions.** Length $1$, angle that multiplied by $4$ gives a multiple of $360°$: $1,\,i,\,-1,\,-i$.
@@ -184,7 +184,7 @@ Find the four complex numbers with $z^4=1$ and calculate their sum. What changes
 **In general.** With $\omega=e^{2\pi i/n}$ the solutions are $1,\omega,\dots,\omega^{n-1}$, the vertices of a regular polygon. The sum $S$ satisfies $\omega S=S$, because multiplying by $\omega$ permutes them, and with $\omega\neq1$ we get $S=0$.
 :::
 
-::: esercizio How many products there are [avanzato]
+::: esercizio Parameters of product vectors [avanzato]
 A vector of $\mathbb{C}^4$ is described by four complex numbers. How many free complex numbers are needed to describe a product $\vect{a}\otimes\vect{b}$ with $\vect{a},\vect{b}$ in $\mathbb{C}^2$? And for $n$ two-state systems?
 >>> soluzione
 **The naive count.** Two for $\vect{a}$ and two for $\vect{b}$: four.
@@ -198,21 +198,21 @@ A vector of $\mathbb{C}^4$ is described by four complex numbers. How many free c
 
 ## Did you get it? {#domande}
 
-::: domanda A length that stays
+::: domanda Invariance of the modulus under rotation
 A complex number is multiplied by $e^{i\theta}$. What changes?
 ( ) The length of the arrow. | $|e^{i\theta}|=\sqrt{\cos^2\theta+\sin^2\theta}=1$, so the modulus stays the same.
 (x) The angle of the arrow. | The phase increases by $\theta$.
 ( ) Nothing. | This happens only when $\theta$ is a multiple of $360°$.
 :::
 
-::: domanda Ten systems
+::: domanda Dimension of ten joined systems
 Ten systems are joined, each with three states. What is the dimension of the overall space?
 ( ) $30$ | It is the sum, which holds when lists are placed side by side.
 ( ) $1000$ | That would be $10^3$, that is three systems with ten states.
 (x) $59\,049$ | $3^{10}$: every system triples the combinations.
 :::
 
-::: domanda Equal parts, different wholes
+::: domanda Equal marginals and different distributions
 Two pairs of coins have the same probabilities for every single coin. Do the two pairs behave in the same way?
 ( ) Yes, because the parts determine the whole. | The parts give only the row and column sums of the table.
 (x) Not necessarily. | $\begin{pmatrix}\tfrac14&\tfrac14\\\tfrac14&\tfrac14\end{pmatrix}$ and $\begin{pmatrix}\tfrac12&0\\0&\tfrac12\end{pmatrix}$ have the same sums and different contents.

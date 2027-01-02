@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sessanta euro da spendere
+::: problema Scelta ottima con un vincolo di bilancio
 Avete $60$ euro per due beni, a $3$ e a $2$ euro l'uno. Il piacere che ne ricavate cresce con entrambi, e senza un limite di spesa vorreste comprarne all'infinito. Il gradiente non si annulla mai. Eppure la scelta migliore esiste, e sta dove il denaro finisce. Come la si trova, e quanto varrebbe un euro in più?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il punto più alto sul cerchio
+::: previsione Massimo di una funzione lineare su un cerchio
 $f=x+2y$ è un piano inclinato. Fra i punti del cerchio di raggio $1$, dove $f$ è più grande?
 ( ) in $(0,1)$, perché $y$ conta di più
 ( ) a $45°$, in $(0{,}71;\,0{,}71)$
@@ -87,7 +87,7 @@ Se il vincolo è $g(x,y)=c$ e $V(c)$ è il valore ottimo, allora $V'(c)=\lambda$
 | vincolo attivo | diverso da zero | allentarlo migliora il risultato |
 | vincolo inattivo | zero | allentarlo è inutile |
 
-::: approfondimento La tensione dentro l'equazione
+::: approfondimento Moltiplicatori e forze vincolari
 Lagrange introdusse i moltiplicatori nella *Meccanica analitica* del 1788, un libro che si vantava di essere senza figure: la meccanica ridotta ad algebra. Il problema era un corpo costretto a muoversi su una superficie o legato a un filo. Le equazioni del moto libero vanno corrette con una forza che nessuno conosce in anticipo, la reazione del vincolo. Lagrange la inserì come incognita moltiplicata per il gradiente del vincolo, e risolvendo trovò insieme il moto e la forza. Il moltiplicatore di un pendolo è la tensione del filo. Un secolo e mezzo dopo, negli anni della seconda guerra mondiale, Leonid Kantorovič in Unione Sovietica e Tjalling Koopmans negli Stati Uniti ritrovarono gli stessi numeri organizzando fabbriche di compensato e carichi di navi: dicevano quanto vale un'ora di macchina o una stiva in più. Nel 1975 ebbero insieme il premio Nobel per l'economia.
 :::
 
@@ -103,7 +103,7 @@ Anche $g(\mathbf r(t))=0$ per ogni $t$, quindi $\nabla g(P)\cdot\mathbf r'(0)=0$
 
 ## Esempi svolti {#esempi}
 
-::: esempio I sessanta euro
+::: esempio Ripartizione ottima di una spesa
 Rendere massimo $U=x^{0{,}6}y^{0{,}4}$ con $3x+2y=60$.
 
 **I gradienti.** $U_x=0{,}6\,\tfrac Ux=3\lambda$, $U_y=0{,}4\,\tfrac Uy=2\lambda$.
@@ -113,7 +113,7 @@ Rendere massimo $U=x^{0{,}6}y^{0{,}4}$ con $3x+2y=60$.
 **L'euro in più.** $\lambda=\tfrac U{60}=\tfrac{12}{60}=0{,}2$. Rifacendo il conto con $61$ euro $U$ passa da $12$ a $12{,}2$: è esattamente ciò che $\lambda$ prometteva.
 :::
 
-::: esempio Dividere un investimento
+::: esempio Portafoglio di varianza minima
 Due titoli indipendenti hanno varianza $0{,}04$ e $0{,}01$. Come dividere un capitale, $x+y=1$, per avere il rischio minimo?
 
 **La funzione.** $V=0{,}04x^2+0{,}01y^2$.
@@ -123,7 +123,7 @@ Due titoli indipendenti hanno varianza $0{,}04$ e $0{,}01$. Come dividere un cap
 **Il risultato.** $V=0{,}008$, meno del titolo più tranquillo da solo. Le quote sono inversamente proporzionali alle varianze, la stessa regola con cui si combinano due misure di precisione diversa.
 :::
 
-::: esempio Un limite che a volte tace
+::: esempio Vincolo attivo e vincolo inattivo
 Minimizzare $f=(x-3)^2+(y-2)^2$ con $x+y\le c$, per $c=6$ e per $c=3$.
 
 **$c=6$.** Il minimo libero è $(3,2)$, con somma $5\le6$: permesso. Il vincolo è inattivo.
@@ -159,21 +159,21 @@ Con questa funzione il valore dell'euro in più è lo stesso a ogni bilancio, pe
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare il vincolo nel sistema
+::: errore Vincolo omesso dal sistema
 $\nabla f=\lambda\nabla g$ da sola dà una curva di punti. L'equazione $g=0$ ne sceglie alcuni, e fa parte del sistema.
 :::
 
-::: errore Dividere per una quantità che può essere zero
+::: errore Divisione per una quantità forse nulla
 Da $2x=2\lambda x$ si ricava $\lambda=1$ **oppure** $x=0$. Cancellare $x$ elimina metà dei candidati, spesso quella giusta.
 :::
 
-::: errore Usare le derivate seconde libere sul vincolo
+::: errore Hessiana libera applicata al problema vincolato
 L'hessiana di $f$ guarda tutte le direzioni, e sul vincolo ne sono permesse alcune soltanto. $xy$ ha una sella nell'origine, e su $x+y=10$ ha un massimo in $(5,5)$. Per decidere si confrontano i valori.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il recinto accanto al fiume [base]
+::: esercizio Recinto su tre lati con i moltiplicatori [base]
 Con $40$ metri di rete si recinta un rettangolo su tre lati, il quarto è il fiume: $x+2y=40$. Trova l'area massima e il valore di un metro di rete in più.
 >>> soluzione
 **Lagrange.** $A=xy$: $y=\lambda$, $x=2\lambda$.
@@ -183,7 +183,7 @@ Con $40$ metri di rete si recinta un rettangolo su tre lati, il quarto è il fiu
 **Il metro in più.** Vale circa $10$ m². Con $41$ metri l'area è $\tfrac{41^2}8=210{,}1$.
 :::
 
-::: esercizio La distanza da un piano [base]
+::: esercizio Distanza di un punto da un piano [base]
 Trova il punto del piano $x+2y+2z=9$ più vicino all'origine.
 >>> soluzione
 **La funzione.** Conviene minimizzare $f=x^2+y^2+z^2$, il quadrato della distanza.
@@ -193,7 +193,7 @@ Trova il punto del piano $x+2y+2z=9$ più vicino all'origine.
 **Il punto.** $\tfrac\lambda2\cdot9=9$: $(1,2,2)$, a distanza $3$. La direzione è quella della normale, come ci si aspetta.
 :::
 
-::: esercizio Il più grande e il più piccolo sul cerchio [medio]
+::: esercizio Forma quadratica sul cerchio unitario [medio]
 Trova massimo e minimo di $f=x^2+4xy+y^2$ sul cerchio $x^2+y^2=1$. Che cosa sono i valori di $\lambda$?
 >>> soluzione
 **Il sistema.** $2x+4y=2\lambda x$, $4x+2y=2\lambda y$, cioè $\begin{pmatrix}1&2\\2&1\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\lambda\begin{pmatrix}x\\y\end{pmatrix}$.
@@ -203,7 +203,7 @@ Trova massimo e minimo di $f=x^2+4xy+y^2$ sul cerchio $x^2+y^2=1$. Che cosa sono
 **I valori.** Lì $f=\lambda$: massimo $3$, minimo $-1$. Gli autovalori di una matrice simmetrica sono i valori estremi della sua forma sul cerchio, e così si dimostra che esistono.
 :::
 
-::: esercizio Il pacco postale [medio]
+::: esercizio Pacco di volume massimo [medio]
 Un corriere accetta pacchi in cui lunghezza più contorno, $x+2y+2z$, è al massimo $300$ cm. Quale scatola ha il volume maggiore?
 >>> soluzione
 **Il vincolo è attivo.** Una scatola più grande contiene di più, quindi $x+2y+2z=300$.
@@ -213,7 +213,7 @@ Un corriere accetta pacchi in cui lunghezza più contorno, $x+2y+2z$, è al mass
 **La forma.** $x=100$, $y=z=50$: $250$ litri. I tre termini del vincolo risultano uguali, come accade sempre quando si massimizza un prodotto con somma fissata.
 :::
 
-::: esercizio La distribuzione meno impegnativa [avanzato]
+::: esercizio Principio di massima entropia [avanzato]
 Fra le probabilità $p_1,\dots,p_n$ con $\sum p_i=1$ trova quella con entropia $H=-\sum p_i\ln p_i$ massima. Che forma prende se si fissa anche la media $\sum p_ix_i=\mu$?
 >>> soluzione
 **Un vincolo.** $-\ln p_i-1=\lambda$ per ogni $i$: tutti i $p_i$ sono uguali, $p_i=\tfrac1n$. Senza altre informazioni si distribuisce in parti uguali.
@@ -225,21 +225,21 @@ Fra le probabilità $p_1,\dots,p_n$ con $\sum p_i=1$ trova quella con entropia $
 
 ## Hai capito? {#domande}
 
-::: domanda La curva che attraversa
+::: domanda Tangenza alle curve di livello
 In un punto del vincolo la curva di livello di $f$ lo attraversa con un angolo di $30°$. Quel punto:
 ( ) È un massimo vincolato. | Attraversando, da una parte $f$ cresce e dall'altra cala.
 (x) Può essere scartato. | In un estremo vincolato le due curve sono tangenti.
 ( ) È un estremo se $\nabla f$ è grande. | Conta la direzione del gradiente rispetto al vincolo.
 :::
 
-::: domanda Il prezzo zero
+::: domanda Significato di un moltiplicatore nullo
 In un piano di produzione il moltiplicatore del vincolo sulle ore di tornio è zero. Che cosa conviene fare?
 ( ) Comprare altre ore di tornio. | Il loro valore, sul momento, è nullo.
 ( ) Smettere di usare il tornio. | Serve quanto serve: è la parte in più a essere superflua.
 (x) Cercare un altro collo di bottiglia. | Il tornio avanza già, e a frenare è un vincolo con moltiplicatore diverso da zero.
 :::
 
-::: domanda Quante equazioni
+::: domanda Numero di equazioni del sistema
 Si cerca il minimo di una funzione di $5$ variabili con $2$ vincoli di uguaglianza. Il sistema di Lagrange ha:
 ( ) $5$ equazioni in $5$ incognite. | Mancano i moltiplicatori e i vincoli.
 (x) $7$ equazioni in $7$ incognite. | Cinque dal gradiente, due dai vincoli; cinque variabili e due moltiplicatori.

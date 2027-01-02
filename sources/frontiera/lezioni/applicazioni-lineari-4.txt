@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Spostare senza uscire dalle matrici ¦ Shifting without leaving matrices
+::: problema Traslazioni in forma matriciale ¦ Translations in matrix form
 Un videogioco muove migliaia di oggetti sessanta volte al secondo. Ogni oggetto ruota, si ingrandisce, si sposta. Rotazioni e ingrandimenti sono prodotti per una matrice, e si fondono in una matrice sola. Lo spostamento sfugge, perché muove l'origine. Esiste un modo per trattare anche le traslazioni come matrici?
 @ A video game moves thousands of objects sixty times per second. Each object rotates, is enlarged, is shifted. Rotations and enlargements are products by a matrix, and they merge into a single matrix. Shifting escapes, because it moves the origin. Is there a way to treat translations as matrices too?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ The items of a bill can be swapped. Movements cannot: rotating and then shifting differs from shifting and then rotating.
 
 # esperimento
-::: previsione Ruotare e spostare ¦ Rotating and shifting
+::: previsione Ordine di rotazione e traslazione ¦ Order of rotation and translation
 Un oggetto sta nell'origine. Primo programma: lo si ruota di $90°$ in senso antiorario e poi lo si sposta di $(3,0)$. Secondo programma: lo si sposta di $(3,0)$ e poi lo si ruota di $90°$ attorno all'origine. Dove si trova alla fine?
 @ An object is at the origin. First program: rotate it by $90°$ anticlockwise and then shift it by $(3,0)$. Second program: shift it by $(3,0)$ and then rotate it by $90°$ about the origin. Where does it end up?
 ( ) In $(3,0)$ in entrambi i casi.
@@ -86,7 +86,7 @@ Nella tabella $T_{\vect{c}}$ è la traslazione di $\vect{c}$, $R$ una rotazione,
 @ In the table $T_{\vect{c}}$ is the translation by $\vect{c}$, $R$ a rotation, $S$ an enlargement about the origin. The first row is again “translate, act, translate back”: bring the centre to the origin, rotate, bring the centre back to its place.
 **Filtri.** Le applicazioni lineari non riguardano soltanto la geometria. Una fila di $n$ campioni di un segnale, o una riga di pixel, è un vettore di $\mathbb{R}^n$. Sostituire ogni valore con la media dei suoi vicini è lineare, e così la differenza fra un valore e il successivo. Il primo filtro sfuma, il secondo mette in evidenza i bordi, e applicarne due di seguito significa moltiplicare le loro matrici.
 @ **Filters.** Linear maps are at work outside geometry too. A row of $n$ samples of a signal, or a row of pixels, is a vector of $\mathbb{R}^n$. Replacing every value with the average of its neighbours is linear, and so is the difference between a value and the next. The first filter blurs, the second brings out the edges, and applying two in a row means multiplying their matrices.
-::: approfondimento La prospettiva in una riga ¦ Perspective in one row
+::: approfondimento Trasformazioni prospettiche ¦ Perspective transformations
 Quando l'ultima riga della matrice è diversa da $(0,0,1)$, la terza coordinata del risultato può essere un numero $w$ diverso da $1$. Si stabilisce allora che $(x,y,w)$ rappresenti il punto $\left(\tfrac xw,\tfrac yw\right)$. Dividere per $w$ fa apparire più piccoli gli oggetti lontani, e due binari paralleli possono incontrarsi in un punto dell'orizzonte. Le schede grafiche eseguono questa divisione per ogni vertice: la trasformazione completa resta un prodotto di matrici, e l'unico passaggio curvo arriva per ultimo.
 @ When the last row of the matrix differs from $(0,0,1)$, the third coordinate of the result can be a number $w$ different from $1$. We then agree that $(x,y,w)$ represents the point $\left(\tfrac xw,\tfrac yw\right)$. Dividing by $w$ makes distant objects look smaller, and two parallel rails can meet at a point of the horizon. Graphics cards perform this division for every vertex: the complete transformation remains a product of matrices, and the only curved step comes last.
 :::
@@ -100,7 +100,7 @@ Quando l'ultima riga della matrice è diversa da $(0,0,1)$, la terza coordinata 
 @ **Every rotation with a shift has a fixed point.** Let $L$ be a rotation by an angle $\theta$ that is not a multiple of $360°$. The fixed point solves $L\vect{x}+\vect{t}=\vect{x}$, that is $(I-L)\vect{x}=\vect{t}$. The determinant of $I-L$ is $(1-\cos\theta)^2+\sin^2\theta=2-2\cos\theta$, different from zero. There is therefore a single fixed point, and the movement is a rotation about it. $\square$
 
 # esempi
-::: esempio Ruotare attorno a un punto ¦ Rotating about a point
+::: esempio Rotazione attorno a un punto generico ¦ Rotation about a generic point
 Scrivere la rotazione di $90°$ in senso antiorario attorno a $\vect{c}=(4,1)$ e applicarla a $(6,1)$.
 @ Write the anticlockwise rotation by $90°$ about $\vect{c}=(4,1)$ and apply it to $(6,1)$.
 **La parte lineare.** $L=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
@@ -110,7 +110,7 @@ Scrivere la rotazione di $90°$ in senso antiorario attorno a $\vect{c}=(4,1)$ e
 **Il punto.** $L(6,1)+\vect{t}=(-1,6)+(5,-3)=(4,3)$. Era due unità a destra del centro, ora sta due unità sopra. E $\vect{c}$ va in $(-1,4)+(5,-3)=(4,1)$: resta fermo.
 @ **The point.** $L(6,1)+\vect{t}=(-1,6)+(5,-3)=(4,3)$. It was two units to the right of the centre, now it is two units above. And $\vect{c}$ goes to $(-1,4)+(5,-3)=(4,1)$: it stays still.
 :::
-::: esempio Un braccio con due giunti ¦ An arm with two joints
+::: esempio Cinematica di un braccio a due giunti ¦ Kinematics of a two-joint arm
 Un braccio ha segmenti lunghi $3$ e $2$. Il primo giunto ruota di $\alpha=90°$, il secondo di $\beta=-90°$ rispetto al primo segmento. Dove sta la mano?
 @ An arm has segments of length $3$ and $2$. The first joint rotates by $\alpha=90°$, the second by $\beta=-90°$ with respect to the first segment. Where is the hand?
 **Da destra.** Nel sistema della mano il punto è l'origine. $T_{(2,0)}$ la porta in $(2,0)$, $R_{\beta}$ in $(0,-2)$, $T_{(3,0)}$ in $(3,-2)$, $R_{\alpha}$ in $(2,3)$.
@@ -120,7 +120,7 @@ Un braccio ha segmenti lunghi $3$ e $2$. Il primo giunto ruota di $\alpha=90°$,
 **Il vantaggio.** Per un braccio con sette giunti si moltiplicano sette coppie di matrici, sempre con la stessa regola.
 @ **The advantage.** For an arm with seven joints we multiply seven pairs of matrices, always with the same rule.
 :::
-::: esempio Trovare il bordo di un'immagine ¦ Finding the edge of an image
+::: esempio Rivelazione di un contorno ¦ Edge detection
 Una riga di pixel vale $(2,2,2,9,9)$. Il filtro restituisce la differenza fra ogni pixel e il precedente, a partire dal secondo.
 @ A row of pixels has values $(2,2,2,9,9)$. The filter returns the difference between each pixel and the previous one, starting from the second.
 **La matrice.** $\begin{pmatrix}-1&1&0&0&0\\0&-1&1&0&0\\0&0&-1&1&0\\0&0&0&-1&1\end{pmatrix}$, e il risultato è $(0,0,7,0)$.
@@ -165,7 +165,7 @@ for ⟦beta¦beta⟧ in (-90, 0, 60, 180):
 180 (0.0, 1.0)
 ```
 
-::: esempio Quante operazioni si risparmiano ¦ How many operations are saved
+::: esempio Costo di una catena di trasformazioni ¦ Cost of a chain of transformations
 Un modello ha $50\,000$ vertici e subisce una catena di dieci movimenti nello spazio. Conviene applicarli uno alla volta oppure fonderli prima?
 @ A model has $50\,000$ vertices and undergoes a chain of ten movements in space. Is it better to apply them one at a time or to merge them first?
 **Uno alla volta.** Un prodotto di una matrice $4\times 4$ per un vettore chiede $16$ moltiplicazioni: in tutto $50\,000\cdot 10\cdot 16=8\,000\,000$.
@@ -176,21 +176,21 @@ Un modello ha $50\,000$ vertici e subisce una catena di dieci movimenti nello sp
 @ **The reason.** It is associativity: $(M_{10}\cdots M_1)\vect{x}$ and $M_{10}(\cdots(M_1\vect{x}))$ give the same point. An abstract property of the product is translated here into frames per second.
 :::
 # errori
-::: errore Scrivere la catena nell'ordine in cui si parla ¦ Writing the chain in the order in which we speak
+::: errore Ordine delle trasformazioni in una catena ¦ Order of the transformations in a chain
 «Ruota, poi sposta» si scrive $TR$, con la rotazione a destra, accanto al vettore. Scrivere $RT$ sposta l'oggetto per primo e poi fa girare anche lo spostamento.
 @ “Rotate, then shift” is written $TR$, with the rotation on the right, next to the vector. Writing $RT$ shifts the object first and then makes the shift turn as well.
 :::
-::: errore Trattare allo stesso modo punti e frecce ¦ Treating points and arrows in the same way
+::: errore Punti e direzioni trattati allo stesso modo ¦ Points and directions treated alike
 Una velocità o una direzione resta uguale quando si trasla il sistema. Per i vettori liberi si usa la terza coordinata $0$, e lo spostamento li lascia intatti: $(x,y,0)$ diventa $(L(x,y),0)$.
 @ A velocity or a direction does not change when the system is shifted. For free vectors the third coordinate $0$ is used, and the shift leaves them untouched: $(x,y,0)$ becomes $(L(x,y),0)$.
 :::
-::: errore Accumulare arrotondamenti a ogni fotogramma ¦ Accumulating rounding at every frame
+::: errore Accumulo degli arrotondamenti ¦ Accumulation of rounding errors
 Moltiplicando ogni volta la matrice precedente per una piccola rotazione, dopo migliaia di fotogrammi l'oggetto risulta deformato. Conviene conservare l'angolo totale e ricostruire la matrice, oppure correggerla di tanto in tanto.
 @ By multiplying the previous matrix by a small rotation each time, after thousands of frames the object turns out deformed. It is best to keep the total angle and rebuild the matrix, or to correct it from time to time.
 :::
 
 # esercizi
-::: esercizio Una matrice affine ¦ An affine matrix [base]
+::: esercizio Omotetia in coordinate omogenee ¦ Homothety in homogeneous coordinates [base]
 Scrivi la matrice $3\times 3$ che raddoppia le lunghezze attorno all'origine e poi sposta di $(-1,5)$. Dove va $(3,2)$?
 @ Write the $3\times 3$ matrix that doubles lengths about the origin and then shifts by $(-1,5)$. Where does $(3,2)$ go?
 >>> soluzione
@@ -200,7 +200,7 @@ Scrivi la matrice $3\times 3$ che raddoppia le lunghezze attorno all'origine e p
 **Il punto.** $(6-1,\;4+5)=(5,9)$.
 @ **The point.** $(6-1,\;4+5)=(5,9)$.
 :::
-::: esercizio Annullare un movimento ¦ Undoing a movement [base]
+::: esercizio Inversa di un movimento rigido ¦ Inverse of a rigid motion [base]
 Un oggetto è stato ruotato di $90°$ in senso antiorario e poi spostato di $(2,-1)$. Scrivi il movimento inverso.
 @ An object was rotated by $90°$ anticlockwise and then shifted by $(2,-1)$. Write the inverse movement.
 >>> soluzione
@@ -213,7 +213,7 @@ Un oggetto è stato ruotato di $90°$ in senso antiorario e poi spostato di $(2,
 **Il controllo.** L'origine era finita in $(2,-1)$; ora $L^{-1}(2,-1)+(1,2)=(-1,-2)+(1,2)=(0,0)$.
 @ **The check.** The origin had ended up at $(2,-1)$; now $L^{-1}(2,-1)+(1,2)=(-1,-2)+(1,2)=(0,0)$.
 :::
-::: esercizio Ingrandire una finestra ¦ Enlarging a window [medio]
+::: esercizio Ingrandimento attorno a un punto ¦ Scaling about a point [medio]
 Un programma di disegno triplica le dimensioni di una finestra tenendo fermo il vertice $(2,5)$. Scrivi la matrice e trova dove va $(4,6)$.
 @ A drawing program triples the size of a window while keeping the vertex $(2,5)$ still. Write the matrix and find where $(4,6)$ goes.
 >>> soluzione
@@ -226,7 +226,7 @@ Un programma di disegno triplica le dimensioni di una finestra tenendo fermo il 
 **Il punto.** $(12-4,\;18-10)=(8,8)$. La distanza dal vertice fermo, $(2,1)$, è diventata $(6,3)$.
 @ **The point.** $(12-4,\;18-10)=(8,8)$. The displacement from the still vertex, $(2,1)$, has become $(6,3)$.
 :::
-::: esercizio Il centro nascosto ¦ The hidden centre [medio]
+::: esercizio Centro di una rotazione composta ¦ Centre of a composite rotation [medio]
 Il movimento $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)$ è una rotazione attorno a un punto. Quale?
 @ The movement $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)$ is a rotation about a point. Which one?
 >>> soluzione
@@ -239,7 +239,7 @@ Il movimento $\vect{x}\mapsto\begin{pmatrix}0&-1\\1&0\end{pmatrix}\vect{x}+(2,4)
 **Il controllo.** $(-1,3)$ va in $(-3,-1)+(2,4)=(-1,3)$.
 @ **The check.** $(-1,3)$ goes to $(-3,-1)+(2,4)=(-1,3)$.
 :::
-::: esercizio Due riflessioni ¦ Two reflections [avanzato]
+::: esercizio Composizione di due riflessioni assiali ¦ Composition of two axial reflections [avanzato]
 Si riflette prima rispetto alla retta con angolo $\alpha$ e poi rispetto a quella con angolo $\beta$, entrambe per l'origine. Che movimento si ottiene?
 @ We reflect first across the line with angle $\alpha$ and then across the one with angle $\beta$, both through the origin. What movement do we obtain?
 >>> soluzione
@@ -257,7 +257,7 @@ Si riflette prima rispetto alla retta con angolo $\alpha$ e poi rispetto a quell
 :::
 
 # domande
-::: domanda Il ruolo dell'uno ¦ The role of the one
+::: domanda Funzione della terza coordinata ¦ Function of the third coordinate
 Perché al punto $(x,y)$ si aggiunge un terzo numero uguale a $1$?
 @ Why is a third number equal to $1$ added to the point $(x,y)$?
 ( ) Per indicare che il punto sta nello spazio. | Il punto resta nel piano; la terza coordinata è uno strumento di calcolo.
@@ -267,7 +267,7 @@ Perché al punto $(x,y)$ si aggiunge un terzo numero uguale a $1$?
 ( ) Per rendere quadrata la matrice delle rotazioni. | Le rotazioni del piano hanno già matrice quadrata, $2\times 2$.
 @ To make the matrix of rotations square. | The rotations of the plane already have a square matrix, $2\times 2$.
 :::
-::: domanda Una catena da leggere ¦ A chain to read
+::: domanda Interpretazione di un prodotto di tre matrici ¦ Interpretation of a product of three matrices
 Che cosa fa $T_{(5,0)}\,R\,T_{(-5,0)}$, con $R$ rotazione attorno all'origine?
 @ What does $T_{(5,0)}\,R\,T_{(-5,0)}$ do, with $R$ a rotation about the origin?
 ( ) Niente, perché le due traslazioni si cancellano. | Si cancellerebbero se fossero vicine; in mezzo c'è una rotazione, con cui in generale non si scambiano.
@@ -277,7 +277,7 @@ Che cosa fa $T_{(5,0)}\,R\,T_{(-5,0)}$, con $R$ rotazione attorno all'origine?
 ( ) Ruota attorno al punto $(-5,0)$. | Il punto $(-5,0)$ va in $(-10,0)$, viene ruotato e finisce altrove.
 @ It rotates about the point $(-5,0)$. | The point $(-5,0)$ goes to $(-10,0)$, is rotated and ends up elsewhere.
 :::
-::: domanda Una traslazione è lineare? ¦ Is a translation linear?
+::: domanda Traslazione e linearità ¦ Translation and linearity
 La traslazione del piano di $(3,0)$, senza coordinate omogenee, è un'applicazione lineare?
 @ Is the translation of the plane by $(3,0)$, without homogeneous coordinates, a linear map?
 (x) No, perché sposta l'origine. | $T(\vect{0})=(3,0)$, mentre un'applicazione lineare tiene ferma l'origine.

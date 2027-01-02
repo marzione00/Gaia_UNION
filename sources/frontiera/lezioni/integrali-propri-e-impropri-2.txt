@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Contachilometri e tachimetro ¦ Odometer and speedometer
+::: problema Relazione fra distanza e velocità ¦ Relation between distance and speed
 Sul cruscotto ci sono due strumenti. Uno segna la strada fatta, l'altro la velocità. Chi vede soltanto il tachimetro può ricostruire i chilometri? E chi vede soltanto il contachilometri può ricostruire la velocità? Le due domande sembrano di natura diversa: una chiede una somma infinita, l'altra il limite di un rapporto.
 @ On the dashboard there are two instruments. One shows the road travelled, the other the speed. Can someone who sees only the speedometer reconstruct the kilometres? And can someone who sees only the odometer reconstruct the speed? The two questions seem of a different nature: one asks for an infinite sum, the other for the limit of a ratio.
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 @ If the tap opens abruptly the level remains continuous, with a corner. At that point the accumulated area exists and has no derivative.
 
 # esperimento
-::: previsione Il massimo dell'area ¦ The maximum of the area
+::: previsione Massimo della funzione integrale ¦ Maximum of the integral function
 $A(x)$ è l'area con segno di una curva $f$ da $0$ fino a $x$. La curva parte positiva, attraversa l'asse in $x=2$ e poi resta negativa. Dove $A(x)$ è massima?
 @ $A(x)$ is the signed area of a curve $f$ from $0$ to $x$. The curve starts positive, crosses the axis at $x=2$ and then stays negative. Where is $A(x)$ largest?
 ( ) dove $f$ è massima
@@ -87,7 +87,7 @@ Il teorema si legge in due versi.
 @ | from $F$ to $f$ | $F(b)-F(a)=\int_a^bF'(x)\,dx$ | reconstruct a total change from a rate |
 La seconda riga è la legge di ogni bilancio: la variazione di una popolazione, di una carica elettrica, di un conto è l'integrale del suo ritmo di crescita. Quando il bordo superiore è una funzione $g(x)$, la regola della catena dà $\tfrac d{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))\,g'(x)$.
 @ The second row is the law of every balance: the change of a population, of an electric charge, of an account is the integral of its rate of growth. When the upper end is a function $g(x)$, the chain rule gives $\tfrac d{dx}\int_a^{g(x)}f(t)\,dt=f(g(x))\,g'(x)$.
-::: approfondimento Una lite durata una generazione ¦ A quarrel that lasted a generation
+::: approfondimento Barrow, Newton e Leibniz ¦ Barrow, Newton and Leibniz
 Isaac Barrow, maestro di Newton a Cambridge, pubblicò nel 1670 un teorema geometrico che lega tangenti e aree: per noi è il teorema fondamentale, per lui era una curiosità fra molte. Newton ne fece un metodo attorno al 1666 e lo mostrò a pochi. Leibniz arrivò alle stesse idee per conto suo nel 1675, con i simboli $\int$ e $dx$ che usiamo ancora, e pubblicò per primo, nel 1684. Seguì una contesa aspra: nel 1712 la Royal Society, presieduta da Newton, diede ragione a Newton con un rapporto scritto in larga parte da Newton stesso. I matematici inglesi rimasero fedeli per un secolo alla notazione del loro campione, più scomoda, e si isolarono dagli sviluppi del continente. Oggi si riconosce che le due scoperte furono indipendenti.
 @ Isaac Barrow, Newton's teacher at Cambridge, published in 1670 a geometric theorem linking tangents and areas: for us it is the fundamental theorem, for him it was one curiosity among many. Newton made a method of it around 1666 and showed it to few. Leibniz reached the same ideas on his own in 1675, with the symbols $\int$ and $dx$ that we still use, and was the first to publish, in 1684. A bitter dispute followed: in 1712 the Royal Society, presided over by Newton, decided in Newton's favour with a report written largely by Newton himself. English mathematicians remained faithful for a century to the notation of their champion, which was less handy, and cut themselves off from developments on the continent. Today it is recognised that the two discoveries were independent.
 :::
@@ -101,7 +101,7 @@ Isaac Barrow, maestro di Newton a Cambridge, pubblicò nel 1670 un teorema geome
 @ **The formula for calculation.** If $F'=f=A'$, the difference $F-A$ has zero derivative on an interval, hence it is constant by the mean value theorem. Then $F(b)-F(a)=A(b)-A(a)=\int_a^bf-0$. $\square$
 
 # esempi
-::: esempio Tre aree in tre righe ¦ Three areas in three lines
+::: esempio Integrali definiti elementari ¦ Elementary definite integrals
 Calcolare $\int_0^1x^2dx$, $\int_0^\pi\sin x\,dx$, $\int_1^e\tfrac{dx}x$.
 @ Calculate $\int_0^1x^2dx$, $\int_0^\pi\sin x\,dx$, $\int_1^e\tfrac{dx}x$.
 **La parabola.** $\left[\tfrac{x^3}3\right]_0^1=\tfrac13$, il numero di Archimede.
@@ -111,7 +111,7 @@ Calcolare $\int_0^1x^2dx$, $\int_0^\pi\sin x\,dx$, $\int_1^e\tfrac{dx}x$.
 **L'iperbole.** $\big[\ln x\big]_1^e=1$. Il numero $e$ si può definire così: il punto in cui l'area sotto $\tfrac1x$, partendo da $1$, raggiunge l'unità.
 @ **The hyperbola.** $\big[\ln x\big]_1^e=1$. The number $e$ can be defined in this way: the point at which the area under $\tfrac1x$, starting from $1$, reaches one.
 :::
-::: esempio Il lavoro di una molla e di un gas ¦ The work of a spring and of a gas
+::: esempio Lavoro di una molla e di un gas ¦ Work of a spring and of a gas
 Una molla con costante $200$ N/m viene allungata di $5$ cm. Una mole di gas a $300$ K raddoppia di volume a temperatura costante. Quanto valgono i due lavori?
 @ A spring with constant $200$ N/m is stretched by $5$ cm. One mole of gas at $300$ K doubles in volume at constant temperature. What are the two works?
 **La molla.** La forza è $kx$ e cresce lungo il tragitto: $L=\int_0^{0{,}05}200\,x\,dx=\left[100x^2\right]_0^{0{,}05}=0{,}25$ J.
@@ -121,7 +121,7 @@ Una molla con costante $200$ N/m viene allungata di $5$ cm. Una mole di gas a $3
 **Il confronto.** In entrambi i casi «forza per spostamento» è l'altezza per la base di una striscia, e la primitiva fa la somma.
 @ **The comparison.** In both cases “force times displacement” is the height times the base of a strip, and the antiderivative does the sum.
 :::
-::: esempio Lo spazio di frenata ¦ The braking distance
+::: esempio Spazio di frenata ¦ Braking distance
 Un'auto a $25$ m/s frena perdendo $5$ m/s ogni secondo. In quanto spazio si ferma?
 @ A car at $25$ m/s brakes, losing $5$ m/s every second. In what distance does it stop?
 **La velocità.** $v(t)=25-5t$, nulla dopo $5$ s.
@@ -155,21 +155,21 @@ La seconda e la terza colonna coincidono, e così la quarta e la quinta: accumul
 @ The second and third columns coincide, and so do the fourth and fifth: accumulating and then measuring the rate leads back to the starting point.
 
 # errori
-::: errore Saltare un punto in cui la funzione esplode ¦ Jumping over a point where the function blows up
+::: errore Formula applicata oltre una singolarità ¦ Formula applied across a singularity
 $\int_{-1}^1\tfrac{dx}{x^2}$ con la formula darebbe $\left[-\tfrac1x\right]_{-1}^1=-2$, un numero negativo per una funzione positiva. In $0$ la funzione è illimitata e il teorema tace. Prima di applicarlo si controlla la continuità su tutto l'intervallo, estremi compresi; l'ultima lezione della stazione tratta i casi in cui manca.
 @ $\int_{-1}^1\tfrac{dx}{x^2}$ with the formula would give $\left[-\tfrac1x\right]_{-1}^1=-2$, a negative number for a positive function. At $0$ the function is unbounded and the theorem is silent. Before applying it we check continuity over the whole interval, end points included; the last lesson of the station treats the cases in which it is missing.
 :::
-::: errore Usare la stessa lettera per bordo e variabile ¦ Using the same letter for end and variable
+::: errore Variabile di integrazione ed estremo ¦ Variable of integration and limit
 In $\int_0^xf(x)\,dx$ la stessa $x$ è insieme ferma e in movimento. Si scrive $\int_0^xf(t)\,dt$.
 @ In $\int_0^xf(x)\,dx$ the same $x$ is both fixed and moving. We write $\int_0^xf(t)\,dt$.
 :::
-::: errore Dimenticare la costante quando conta ¦ Forgetting the constant when it matters
+::: errore Omissione della costante di integrazione ¦ Omission of the constant of integration
 Da $v(t)=9{,}8\,t$ segue $s(t)=4{,}9\,t^2+C$. Se la caduta comincia a $20$ m di quota, $C$ e il verso dell'asse decidono la risposta.
 @ From $v(t)=9.8\,t$ it follows that $s(t)=4.9\,t^2+C$. If the fall starts from a height of $20$ m, $C$ and the direction of the axis decide the answer.
 :::
 
 # esercizi
-::: esercizio Primitive a vista ¦ Antiderivatives at sight [base]
+::: esercizio Integrali di potenze ¦ Integrals of powers [base]
 Calcola $\int_1^4\sqrt x\,dx$ e $\int_0^2(3x^2-4x+1)\,dx$.
 @ Calculate $\int_1^4\sqrt x\,dx$ and $\int_0^2(3x^2-4x+1)\,dx$.
 >>> soluzione
@@ -179,7 +179,7 @@ Calcola $\int_1^4\sqrt x\,dx$ e $\int_0^2(3x^2-4x+1)\,dx$.
 **Il polinomio.** $\big[x^3-2x^2+x\big]_0^2=8-8+2=2$.
 @ **The polynomial.** $\big[x^3-2x^2+x\big]_0^2=8-8+2=2$.
 :::
-::: esercizio Il valore medio della corrente ¦ The mean value of the current [base]
+::: esercizio Valore medio di una corrente alternata ¦ Mean value of an alternating current [base]
 Una corrente vale $i(t)=I\sin t$. Trova la sua media su mezzo periodo, da $0$ a $\pi$, e su un periodo intero.
 @ A current is $i(t)=I\sin t$. Find its mean over half a period, from $0$ to $\pi$, and over a whole period.
 >>> soluzione
@@ -189,7 +189,7 @@ Una corrente vale $i(t)=I\sin t$. Trova la sua media su mezzo periodo, da $0$ a 
 **Il periodo intero.** L'integrale è zero, e zero è la media: la carica che va avanti torna indietro.
 @ **The whole period.** The integral is zero, and zero is the mean: the charge that goes forward comes back.
 :::
-::: esercizio Derivare un'area ¦ Differentiating an area [medio]
+::: esercizio Derivata con estremo variabile ¦ Derivative with a variable limit [medio]
 Deriva $G(x)=\int_0^{x^2}\sin t\,dt$ in due modi: con la regola della catena e calcolando prima l'integrale.
 @ Differentiate $G(x)=\int_0^{x^2}\sin t\,dt$ in two ways: with the chain rule and by first calculating the integral.
 >>> soluzione
@@ -199,7 +199,7 @@ Deriva $G(x)=\int_0^{x^2}\sin t\,dt$ in due modi: con la regola della catena e c
 **Il calcolo diretto.** $G(x)=1-\cos(x^2)$, con derivata $2x\sin(x^2)$. In $x=1$ entrambi danno $1{,}683$.
 @ **The direct calculation.** $G(x)=1-\cos(x^2)$, with derivative $2x\sin(x^2)$. At $x=1$ both give $1.683$.
 :::
-::: esercizio L'area fra due curve ¦ The area between two curves [medio]
+::: esercizio Area fra due curve ¦ Area between two curves [medio]
 Trova l'area della regione limitata fra $y=x^3$ e $y=x$.
 @ Find the area of the bounded region between $y=x^3$ and $y=x$.
 >>> soluzione
@@ -212,7 +212,7 @@ Trova l'area della regione limitata fra $y=x^3$ e $y=x$.
 **Il totale.** Per simmetria l'altra metà è uguale: $\tfrac12$. Integrare $x-x^3$ da $-1$ a $1$ senza dividere darebbe zero.
 @ **The total.** By symmetry the other half is equal: $\tfrac12$. Integrating $x-x^3$ from $-1$ to $1$ without dividing would give zero.
 :::
-::: esercizio Il logaritmo costruito con un'area ¦ The logarithm built with an area [avanzato]
+::: esercizio Definizione integrale del logaritmo ¦ Integral definition of the logarithm [avanzato]
 Si definisca $L(x)=\int_1^x\tfrac{dt}t$ per $x>0$. Usando soltanto il teorema fondamentale mostra che $L(ab)=L(a)+L(b)$.
 @ Define $L(x)=\int_1^x\tfrac{dt}t$ for $x>0$. Using only the fundamental theorem show that $L(ab)=L(a)+L(b)$.
 >>> soluzione
@@ -227,7 +227,7 @@ Si definisca $L(x)=\int_1^x\tfrac{dt}t$ per $x>0$. Usando soltanto il teorema fo
 :::
 
 # domande
-::: domanda La pendenza dell'area ¦ The slope of the area
+::: domanda Derivata della funzione integrale ¦ Derivative of the integral function
 $A(x)=\int_2^x\sqrt{1+t^3}\,dt$. Quanto vale $A'(2)$?
 @ $A(x)=\int_2^x\sqrt{1+t^3}\,dt$. What is $A'(2)$?
 ( ) $0$ | Zero è $A(2)$, perché l'intervallo è vuoto. La pendenza è un'altra cosa.
@@ -237,7 +237,7 @@ $A(x)=\int_2^x\sqrt{1+t^3}\,dt$. Quanto vale $A'(2)$?
 ( ) Non si può sapere, perché manca una primitiva elementare. | Il teorema assicura che $A$ è una primitiva, elementare o meno.
 @ It cannot be known, because there is no elementary antiderivative. | The theorem ensures that $A$ is an antiderivative, elementary or otherwise.
 :::
-::: domanda Due primitive ¦ Two antiderivatives
+::: domanda Primitive diverse per una costante ¦ Antiderivatives differing by a constant
 Uno studente trova $\sin^2x$, un altro $-\cos^2x$ come primitiva di $2\sin x\cos x$. Chi ha ragione?
 @ One student finds $\sin^2x$, another $-\cos^2x$ as an antiderivative of $2\sin x\cos x$. Who is right?
 ( ) Soltanto il primo. | Si derivi la seconda: $2\cos x\sin x$.
@@ -247,7 +247,7 @@ Uno studente trova $\sin^2x$, un altro $-\cos^2x$ come primitiva di $2\sin x\cos
 (x) Tutti e due. | Differiscono per una costante: $\sin^2x-(-\cos^2x)=1$.
 @ Both. | They differ by a constant: $\sin^2x-(-\cos^2x)=1$.
 :::
-::: domanda Dal ritmo al totale ¦ From the rate to the total
+::: domanda Interpretazione di un integrale di crescita ¦ Interpretation of a growth integral
 Una popolazione cresce al ritmo $r(t)$ individui all'anno. Che cosa rappresenta $\int_0^{10}r(t)\,dt$?
 @ A population grows at the rate $r(t)$ individuals per year. What does $\int_0^{10}r(t)\,dt$ represent?
 ( ) La popolazione dopo dieci anni. | Manca il valore iniziale.

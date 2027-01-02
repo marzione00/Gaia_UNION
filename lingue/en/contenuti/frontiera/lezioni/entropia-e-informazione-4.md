@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Which password holds out
+::: problema Strength of two passwords
 The first is a common word with a capital letter, two letters replaced by digits, the year and an exclamation mark: thirteen characters of every kind. The second is made of five words drawn with dice from a list. Which one holds out longer against someone who knows all the tricks?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A line that makes mistakes
+::: previsione Capacity of a channel with $11\%$ error
 A line flips $11\%$ of the bits, at random. How many useful bits can be passed, with errors as rare as we like, for every hundred bits transmitted?
 ( ) Eighty-nine.
 (x) Fifty.
@@ -75,7 +75,7 @@ For every rate below $C$ there are codes with a probability of error as small as
 
 Neural networks usually use the natural logarithm: the loss is measured in **nats**, and one bit is worth $\ln 2\approx 0.693$ nats. The unit changes, the ranking of the models stays.
 
-::: approfondimento A perfect secret
+::: approfondimento Perfect secrecy
 A message $M$ of $n$ bits is added, digit by digit and without carries, to a key $K$ of $n$ bits drawn at random. The ciphertext $Z$ is uniform whatever the message, hence $I(M;Z)=0$: whoever intercepts it learns exactly nothing, even with a computer of unlimited power. Shannon also proved the converse: perfect secrecy requires $H(K)\ge H(M)$, a key as long as everything to be protected, used only once. When it is reused, the sum of two ciphertexts makes the key vanish and leaves the sum of the two messages. Everyday ciphers accept keys of $128$ or $256$ bits and a different guarantee, founded on the labour of computation.
 :::
 
@@ -89,7 +89,7 @@ A message $M$ of $n$ bits is added, digit by digit and without carries, to a key
 
 ## Worked examples {#esempi}
 
-::: esempio The count of passwords
+::: esempio Search time of three secrets
 Compare three secrets against an adversary who makes ten billion attempts per second: $8$ random lower-case letters, $8$ random characters out of $94$, $5$ random words from a list of $7776$.
 
 **The bits.** $37.6$; $52.4$; $64.6$.
@@ -99,7 +99,7 @@ Compare three secrets against an adversary who makes ten billion attempts per se
 **The disguised word.** A word among the $10\,000$ most used, about twenty common substitutions, fifty possible years, ten final marks: $10^8$ combinations, less than $27$ bits. It falls in a hundredth of a second. The calculation concerns the way it was chosen, whatever it looks like.
 :::
 
-::: esempio The loss of three predictions
+::: esempio Log loss of three predictions
 A model gives the right answer probability $0.9$, $0.7$ and $0.05$ on three images. What is the loss?
 
 **The surprises.** $0.152$, $0.515$, $4.322$ bits.
@@ -109,7 +109,7 @@ A model gives the right answer probability $0.9$, $0.7$ and $0.05$ on three imag
 **A translation.** $2^{1.663}\approx 3.2$: on average the model hesitates like someone who must choose between just over three equal alternatives. This number is called **perplexity** and is used for language models.
 :::
 
-::: esempio Which question to ask an email
+::: esempio Choice of a node in a decision tree
 Out of $16$ messages, $8$ are spam. Seven contain a suspicious link, and $6$ of these are spam. Eight arrive at night, and $5$ of these are spam. Which clue should we look at first?
 
 **Before looking.** $h\!\left(\tfrac12\right)=1$ bit.
@@ -144,21 +144,21 @@ With nine copies the error is about one in a thousand and the rate has fallen to
 
 ## Common mistakes {#errori}
 
-::: errore Measuring a password by its looks
+::: errore Entropy estimated from appearance
 The formula $n\log_2N$ holds for characters chosen at random. People choose dates, names and keyboard patterns, and adversaries try those first. A password manager or dice make the choice for us.
 :::
 
-::: errore Wanting a loss equal to zero
+::: errore Zero loss as a goal
 On the training data it can be obtained, by learning them by heart. On new data the loss stays above the true entropy, and a lower value almost always indicates that the answers have leaked into the test data.
 :::
 
-::: errore Thinking that a fifty per cent error is the average case
+::: errore Error of fifty per cent
 It is the worst case. A line that is always wrong has capacity $1$: it is enough to flip everything that arrives.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The phone code [base]
+::: esercizio Entropy of a numeric code [base]
 How many bits are there in a random code of $4$ digits? And of $6$? Why are so few enough to unlock a phone?
 >>> soluzione
 **The bits.** $4\log_210\approx 13.3$ and $6\log_210\approx 19.9$.
@@ -166,7 +166,7 @@ How many bits are there in a random code of $4$ digits? And of $6$? Why are so f
 **The reason.** The phone limits the attempts. With ten attempts the probability of guessing six digits is $10^{-5}$. If someone copied the memory and tried elsewhere, a million cases would be over in an instant.
 :::
 
-::: esercizio Three lines [base]
+::: esercizio Capacity of three lines [base]
 How many useful bits per second do three lines of one million bits per second carry at most, with error $0.01$, $0.5$ and $1$?
 >>> soluzione
 **The first.** $1-h(0.01)\approx 0.919$: about $919\,000$ bits per second.
@@ -174,7 +174,7 @@ How many useful bits per second do three lines of one million bits per second ca
 **The others.** Zero the second, one million the third.
 :::
 
-::: esercizio Which model to choose [medio]
+::: esercizio Comparison of two classifiers [medio]
 Model A gives $0.99$ to the right answer in $95\%$ of cases and $0.001$ in the others. Model B gives $0.9$ in $93\%$ of cases and $0.3$ in the others. Calculate the losses. Who has more correct answers? Which would you choose for a diagnosis?
 >>> soluzione
 **A.** $0.95\cdot 0.0145+0.05\cdot 9.97\approx 0.512$ bits.
@@ -184,7 +184,7 @@ Model A gives $0.99$ to the right answer in $95\%$ of cases and $0.001$ in the o
 **The choice.** A is wrong less often, and when it is wrong it is extremely sure. B flags the doubtful cases, and a doctor can check them again. Accuracy and loss measure different qualities.
 :::
 
-::: esercizio How many words [medio]
+::: esercizio Length of a passphrase [medio]
 How many random words from a list of $7776$ are needed for at least $77$ bits? And if a person chooses four words “at random” among the hundred that come to mind?
 >>> soluzione
 **With dice.** Every word is worth $\log_27776\approx 12.92$ bits, five rolls of a die: $\tfrac{77}{12.92}\approx 5.96$, hence $6$ words.
@@ -192,7 +192,7 @@ How many random words from a list of $7776$ are needed for at least $77$ bits? A
 **By heart.** At most $4\log_2100\approx 26.6$ bits: a little more than two words really drawn at random.
 :::
 
-::: esercizio Knowing where it is missing [avanzato]
+::: esercizio Erasure channel [avanzato]
 A network loses every packet with probability $e$, and the receiver knows which are missing. Calculate the capacity per bit. Compare $e=0.1$ with a line that secretly flips $10\%$ of the bits.
 >>> soluzione
 **The uncertainty after the arrival.** If the bit has arrived, zero. If it is missing, the whole $H(X)$. Hence $H(X\mid Y)=e\,H(X)$.
@@ -204,21 +204,21 @@ A network loses every packet with probability $e$, and the receiver knows which 
 
 ## Did you get it? {#domande}
 
-::: domanda Lengthening or complicating
+::: domanda Length and alphabet of a password
 A random password of $12$ lower-case letters is compared with a random one of $8$ characters out of $94$. Which has more bits?
 (x) The one with $12$ letters. | $12\log_226\approx 56.4$ against $8\log_294\approx 52.4$: length multiplies, variety enters a logarithm.
 ( ) The one with $8$ characters, which uses symbols and digits. | The richer alphabet is worth about two more bits per character, and four characters are missing.
 ( ) They are equal. | The difference is four bits, that is a factor of sixteen.
 :::
 
-::: domanda A low loss
+::: domanda Interpretation of a loss in bits
 The loss of a model on new data drops from $2$ to $1$ bit. What has changed?
 ( ) It answers correctly twice as often. | The loss looks at the probability assigned; correct answers follow other rules.
 ( ) It has halved its parameters. | The size of the model has no part in the calculation.
 (x) The probability given on average to the right answer has doubled. | This is a geometric mean: one bit less per example is a factor of two.
 :::
 
-::: domanda Beyond capacity
+::: domanda Transmission beyond the capacity
 A line has capacity $0.5$. An engineer wants to transmit at rate $0.6$ with extremely rare errors, using enormous blocks. Is it possible?
 ( ) Yes, if the blocks are long enough. | Long blocks help below capacity; above it they make things worse.
 (x) No: above capacity the errors remain. | It is the second half of the theorem, and holds for every code, even future ones.

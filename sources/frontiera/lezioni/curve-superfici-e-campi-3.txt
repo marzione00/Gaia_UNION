@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Due strade per la stessa cima ¦ Two roads to the same summit
+::: problema Lavoro su percorsi diversi ¦ Work along different paths
 Dal rifugio alla cima si sale per la cresta o per il bosco. Il peso dello zaino compie lo stesso lavoro nei due casi. Il vento, che gira attorno alla montagna, aiuta su una strada e ostacola sull'altra. Che cosa distingue i due campi? Si può capirlo **prima** di partire, guardando soltanto le formule?
 @ From the refuge to the summit we can climb along the ridge or through the woods. The weight of the rucksack does the same work in both cases. The wind, which circles round the mountain, helps on one road and hinders on the other. What distinguishes the two fields? Can we tell **before** setting out, looking only at the formulas?
 :::
@@ -29,7 +29,7 @@ L'immagine del fiume ha due limiti.
 @ A field may look calm at every point and have a whirlpool hidden in a hole of the region. The last exercise shows one.
 
 # esperimento
-::: previsione Due strade nel gorgo ¦ Two roads in the whirlpool
+::: previsione Circuitazione di un campo rotatorio ¦ Circulation of a rotational field
 Nel campo $\mathbf F=(-y,x)$ si va da $(0,0)$ a $(1,1)$ prima sulla retta $y=x$, poi sulla parabola $y=x^2$. Il lavoro è:
 @ In the field $\mathbf F=(-y,x)$ we go from $(0,0)$ to $(1,1)$ first along the line $y=x$, then along the parabola $y=x^2$. The work is:
 ( ) lo stesso, perché gli estremi sono gli stessi
@@ -92,7 +92,7 @@ $$\parte{b}{\oint_C\mathbf F\cdot d\mathbf r}=\sum\parte{m}{\text{⟦piccoli gir
 La quantità $Q_x-P_y$ si chiama **rotore** del campo piano: è la circolazione per unità di area, il tema della prossima lezione. Per $\mathbf F=(-y,x)$ vale $2$ ovunque, e la circolazione è il doppio dell'area. Ne segue una formula inattesa: si può misurare un'area camminando sul suo bordo,
 @ The quantity $Q_x-P_y$ is called the **curl** of the plane field: it is the circulation per unit of area, the subject of the next lesson. For $\mathbf F=(-y,x)$ it equals $2$ everywhere, and the circulation is twice the area. An unexpected formula follows: an area can be measured by walking along its border,
 $$|D|=\frac12\oint_Cx\,dy-y\,dx.$$
-::: approfondimento Un mugnaio di Nottingham ¦ A miller from Nottingham
+::: approfondimento George Green e il suo teorema ¦ George Green and his theorem
 George Green lasciò la scuola a nove anni per lavorare nel mulino del padre. Studiò da solo, di notte, all'ultimo piano del mulino a vento. Nel 1828 pubblicò a proprie spese un saggio sull'applicazione della matematica all'elettricità, venduto per sottoscrizione a cinquantadue persone, molte delle quali con ogni probabilità non ne capirono una pagina. Vi si trovano la parola «potenziale» e le idee da cui viene il teorema che porta il suo nome. Morì nel 1841 quasi sconosciuto. Quattro anni dopo il giovane William Thomson, il futuro lord Kelvin, trovò una copia del saggio e la portò a Parigi, dove i matematici ne furono sbalorditi. Intanto a Sciaffusa Jakob Amsler nel 1854 trasformava lo stesso principio in uno strumento, il **planimetro**: un braccio articolato con una rotella, che seguendo il contorno di una mappa ne segnava l'area.
 @ George Green left school at nine to work in his father's mill. He studied alone, at night, on the top floor of the windmill. In 1828 he published at his own expense an essay on the application of mathematics to electricity, sold by subscription to fifty-two people, many of whom in all probability did not understand a page of it. In it are found the word “potential” and the ideas from which comes the theorem bearing his name. He died in 1841 almost unknown. Four years later the young William Thomson, the future Lord Kelvin, found a copy of the essay and took it to Paris, where the mathematicians were astonished. Meanwhile in Schaffhausen Jakob Amsler in 1854 turned the same principle into an instrument, the **planimeter**: a jointed arm with a small wheel, which by following the outline on a map recorded its area.
 :::
@@ -109,7 +109,7 @@ $$\iint_DQ_x\,dA=\int_c^d\big(Q(b,y)-Q(a,y)\big)\,dy.$$
 @ **From a rectangle to a region.** Placing two rectangles side by side the common side is travelled twice in opposite directions, and disappears: the formula holds for every union of rectangles. A region with piecewise regular border is approximated by ever finer unions, and the limit preserves the equality. $\square$
 
 # esempi
-::: esempio Costruire un potenziale ¦ Building a potential
+::: esempio Costruzione di un potenziale ¦ Construction of a potential
 Il campo $\mathbf F=(2xy+3,\;x^2-2y)$ è conservativo? Quanto lavoro fa da $(0,0)$ a $(2,1)$?
 @ Is the field $\mathbf F=(2xy+3,\;x^2-2y)$ conservative? How much work does it do from $(0,0)$ to $(2,1)$?
 **Il controllo.** $P_y=2x$, $Q_x=2x$: uguali, su tutto il piano.
@@ -119,7 +119,7 @@ Il campo $\mathbf F=(2xy+3,\;x^2-2y)$ è conservativo? Quanto lavoro fa da $(0,0
 **Il lavoro.** $U(2,1)-U(0,0)=4+6-1=9$, per qualunque strada.
 @ **The work.** $U(2,1)-U(0,0)=4+6-1=9$, along any road.
 :::
-::: esempio Un'ellisse misurata dal bordo ¦ An ellipse measured from its border
+::: esempio Area dell'ellisse con il teorema di Green ¦ Area of the ellipse by Green's theorem
 Trovare l'area dell'ellisse $\mathbf r=(a\cos t,b\sin t)$.
 @ Find the area of the ellipse $\mathbf r=(a\cos t,b\sin t)$.
 **La formula.** $\tfrac12\int_0^{2\pi}\big(a\cos t\cdot b\cos t+b\sin t\cdot a\sin t\big)dt=\tfrac12\int_0^{2\pi}ab\,dt=\pi ab$.
@@ -151,21 +151,21 @@ Pochi prodotti contro trentaseimila controlli, che danno lo stesso valore a meno
 @ A few products against thirty-six thousand checks, which give the same value to within one part in a thousand. It is the calculation a satellite navigator makes when it gives the area of a plot after we have walked round it.
 
 # errori
-::: errore Controllare le derivate e dimenticare il buco ¦ Checking the derivatives and forgetting the hole
+::: errore Campo irrotazionale su una regione con un foro ¦ Irrotational field on a region with a hole
 $Q_x=P_y$ garantisce un potenziale se la regione è senza buchi. Attorno a un punto in cui il campo manca, la circolazione può essere diversa da zero.
 @ $Q_x=P_y$ guarantees a potential if the region has no holes. Around a point where the field is missing, the circulation can be non-zero.
 :::
-::: errore Usare Green su una curva aperta ¦ Using Green on an open curve
+::: errore Teorema di Green su una curva aperta ¦ Green's theorem on an open curve
 Il teorema parla del bordo **chiuso** di una regione. Una curva aperta si può chiudere con un tratto comodo, a patto di togliere poi il suo contributo.
 @ The theorem is about the **closed** border of a region. An open curve can be closed with a convenient stretch, provided its contribution is then removed.
 :::
-::: errore Dimenticare il verso ¦ Forgetting the direction
+::: errore Verso di percorrenza trascurato ¦ Neglected direction of traversal
 Percorrendo la curva al contrario il lavoro cambia segno. Un'area negativa dalla formula del bordo dice che si è girato in senso orario.
 @ Travelling the curve backwards the work changes sign. A negative area from the border formula says that we went clockwise.
 :::
 
 # esercizi
-::: esercizio Un lavoro diretto ¦ A direct work [base]
+::: esercizio Lavoro lungo un segmento ¦ Work along a segment [base]
 Calcola il lavoro di $\mathbf F=(y,2x)$ lungo il segmento da $(0,0)$ a $(1,3)$. Il campo è conservativo?
 @ Calculate the work of $\mathbf F=(y,2x)$ along the segment from $(0,0)$ to $(1,3)$. Is the field conservative?
 >>> soluzione
@@ -178,7 +178,7 @@ Calcola il lavoro di $\mathbf F=(y,2x)$ lungo il segmento da $(0,0)$ a $(1,3)$. 
 **Il controllo.** $Q_x=2$ e $P_y=1$: diversi. Un'altra strada darebbe un altro numero.
 @ **The check.** $Q_x=2$ and $P_y=1$: different. Another road would give another number.
 :::
-::: esercizio Lo zaino ¦ The rucksack [base]
+::: esercizio Lavoro del peso ¦ Work of gravity [base]
 Il peso di un'escursionista è $\mathbf F=(0,-mg)$, con $m=70$ kg. Trova un potenziale e il lavoro del peso in una salita di $800$ m di dislivello, comunque sia il sentiero.
 @ The weight of a hiker is $\mathbf F=(0,-mg)$, with $m=70$ kg. Find a potential and the work of the weight in a climb of $800$ m of altitude, whatever the path.
 >>> soluzione
@@ -188,7 +188,7 @@ Il peso di un'escursionista è $\mathbf F=(0,-mg)$, con $m=70$ kg. Trova un pote
 **Il lavoro.** $-70\cdot9{,}81\cdot800=-549\,000$ J: circa $131$ chilocalorie, che i muscoli devono fornire almeno quattro volte, vista la loro efficienza.
 @ **The work.** $-70\cdot9.81\cdot800=-549\,000$ J: about $131$ kilocalories, which the muscles must supply at least four times over, given their efficiency.
 :::
-::: esercizio Un potenziale con un esponenziale ¦ A potential with an exponential [medio]
+::: esercizio Potenziale con termine esponenziale ¦ Potential with an exponential term [medio]
 Mostra che $\mathbf F=(e^y,\;xe^y+1)$ è conservativo e calcola il lavoro da $(0,0)$ a $(1,1)$.
 @ Show that $\mathbf F=(e^y,\;xe^y+1)$ is conservative and calculate the work from $(0,0)$ to $(1,1)$.
 >>> soluzione
@@ -201,7 +201,7 @@ Mostra che $\mathbf F=(e^y,\;xe^y+1)$ è conservativo e calcola il lavoro da $(0
 **Il lavoro.** $U(1,1)-U(0,0)=e+1=3{,}72$.
 @ **The work.** $U(1,1)-U(0,0)=e+1=3.72$.
 :::
-::: esercizio Un giro evitato ¦ A turn avoided [medio]
+::: esercizio Circuitazione con il teorema di Green ¦ Circulation by Green's theorem [medio]
 Calcola $\oint(x^2-y)\,dx+(x+y^2)\,dy$ sul cerchio di raggio $2$, in senso antiorario.
 @ Calculate $\oint(x^2-y)\,dx+(x+y^2)\,dy$ on the circle of radius $2$, anticlockwise.
 >>> soluzione
@@ -211,7 +211,7 @@ Calcola $\oint(x^2-y)\,dx+(x+y^2)\,dy$ sul cerchio di raggio $2$, in senso antio
 **Il risultato.** $2\cdot4\pi=8\pi=25{,}1$. I termini $x^2$ e $y^2$ sono spariti: sono la parte conservativa del campo, e su un giro completo contano zero.
 @ **The result.** $2\cdot4\pi=8\pi=25.1$. The terms $x^2$ and $y^2$ have disappeared: they are the conservative part of the field, and over a complete turn they count zero.
 :::
-::: esercizio Il gorgo nascosto ¦ The hidden whirlpool [avanzato]
+::: esercizio Campo del vortice ¦ Vortex field [avanzato]
 Per $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ verifica che $Q_x=P_y$ fuori dall'origine. Poi calcola la circolazione sul cerchio unitario. Come si conciliano i due fatti?
 @ For $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ check that $Q_x=P_y$ away from the origin. Then calculate the circulation on the unit circle. How are the two facts reconciled?
 >>> soluzione
@@ -226,7 +226,7 @@ Per $\mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac x{x^2+y^2}\right)$ verifica che 
 :::
 
 # domande
-::: domanda Andata e ritorno ¦ There and back
+::: domanda Lavoro su andata e ritorno ¦ Work on an outward and return path
 In un campo **qualunque** si va da $A$ a $B$ e si torna per la stessa strada. Il lavoro totale:
 @ In **any** field we go from $A$ to $B$ and come back along the same road. The total work:
 (x) È zero. | Al ritorno ogni tratto è percorso al contrario, con segno opposto.
@@ -236,7 +236,7 @@ In un campo **qualunque** si va da $A$ a $B$ e si torna per la stessa strada. Il
 ( ) È il doppio di quello di andata. | Accadrebbe con una quantità che ignora il verso, come la strada percorsa.
 @ Is twice that of the outward journey. | That would happen with a quantity that ignores the direction, such as the distance travelled.
 :::
-::: domanda Un controllo fallito ¦ A failed check
+::: domanda Conseguenza di derivate miste diverse ¦ Consequence of different mixed derivatives
 Per un certo campo $Q_x\neq P_y$ in un punto. Allora:
 @ For a certain field $Q_x\neq P_y$ at a point. Then:
 ( ) Potrebbe esistere un potenziale complicato. | Se esistesse, le derivate miste coinciderebbero.
@@ -246,7 +246,7 @@ Per un certo campo $Q_x\neq P_y$ in un punto. Allora:
 ( ) Il lavoro è diverso da zero su ogni curva chiusa. | Su alcune curve i contributi possono compensarsi.
 @ The work is non-zero on every closed curve. | On some curves the contributions may cancel.
 :::
-::: domanda Un'area dal bordo ¦ An area from the border
+::: domanda Area da un integrale di linea ¦ Area from a line integral
 Percorrendo un confine in senso antiorario si trova $\oint x\,dy-y\,dx=600$ m². L'area del terreno è:
 @ Going anticlockwise round a boundary we find $\oint x\,dy-y\,dx=600$ m². The area of the plot is:
 ( ) $1200$ m² | Il campo ha rotore $2$, quindi la circolazione è già il doppio dell'area.

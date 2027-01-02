@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two digits that check the others
+::: problema IBAN check digits
 An Italian IBAN has $27$ characters. Someone who copies it swapping two adjacent digits, or getting one wrong, immediately receives a warning: the code does not exist. The bank has not yet looked for the account in any archive. How does it know?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Which error escapes
+::: previsione Errors undetected by the ISBN
 The code of books, the $13$-digit ISBN, uses alternating weights $1$ and $3$ and requires the sum to be a multiple of $10$. Which error can go unnoticed?
 ( ) One wrong digit.
 (x) The swap of two adjacent digits like $1$ and $6$.
@@ -82,7 +82,7 @@ Finding $d$ knowing $p$ and $q$ takes an instant, with Euclid. Knowing only $n$ 
 
 **Calendars.** A common year has $365\equiv1\pmod7$ days: the same date moves forward by one day of the week, and by two if there is a $29$ February in between. In the Gregorian calendar leap years are those divisible by $4$, excluding those divisible by $100$ and not by $400$.
 
-::: approfondimento Friday the thirteenth is favoured
+::: approfondimento Distribution of Friday the thirteenth
 In four hundred Gregorian years there are $97$ leap years, hence $400\cdot365+97=146\,097$ days. This number is divisible by $7$: after four centuries the calendar starts again identical, days of the week included. The consequence is curious. The months of four centuries are $4800$, and $4800$ divided by $7$ leaves a remainder. The $13$ths are therefore impossible to distribute in equal parts among the seven days of the week, and counting them we find that the most frequent is Friday: $688$ times, against $684$ for Thursday and Saturday. For the same reason $1$ January of a year that closes a century always falls on the same four days of the week, and never on the other three. A calendar seems an irregular object, and it is a precise arithmetical construction.
 :::
 
@@ -94,7 +94,7 @@ In four hundred Gregorian years there are $97$ leap years, hence $400\cdot365+97
 
 ## Worked examples {#esempi}
 
-::: esempio The thirteenth digit
+::: esempio Check digit of an ISBN
 The first twelve digits of an ISBN are $978162345678$. Find the last.
 
 **The weighted sum.** $9+3\cdot7+8+3\cdot1+6+3\cdot2+3+3\cdot4+5+3\cdot6+7+3\cdot8=122$.
@@ -104,7 +104,7 @@ The first twelve digits of an ISBN are $978162345678$. Find the last.
 **The code.** $9781623456788$.
 :::
 
-::: esempio Encrypting by hand
+::: esempio RSA encryption with small numbers
 $p=5$, $q=11$, $e=3$, message $m=7$.
 
 **The keys.** $n=55$, $\varphi=40$. From $3d\equiv1\pmod{40}$: $d=27$, because $81=2\cdot40+1$.
@@ -116,7 +116,7 @@ $p=5$, $q=11$, $e=3$, message $m=7$.
 **Beware.** With numbers this small anyone factors $55$. The example shows the mechanism, and security requires primes of hundreds of digits, besides precise rules for preparing the message.
 :::
 
-::: esempio A distant day
+::: esempio Computation of a future date
 $25$ December $2026$ is a Friday. What day will $25$ December $2030$ be? And in which year will it be a Friday again?
 
 **The steps.** From one Christmas to the next we move forward by $1$, or by $2$ if the February in between has $29$ days, as in $2028$.
@@ -162,21 +162,21 @@ The function `iban` moves the first four characters to the end and translates th
 
 ## Common mistakes {#errori}
 
-::: errore Believing that a valid code exists
+::: errore Formal validity of a code
 The check says that the number is written coherently. The IBAN in the program passes it, and it is invented.
 :::
 
-::: errore Using RSA as in the example
+::: errore RSA without random padding
 Encrypting the same message twice would give the same result, and an eavesdropper could try the probable messages one by one. In practice random bits are added according to well-studied schemes, and libraries checked by many people are used.
 :::
 
-::: errore Counting leap years every four
+::: errore Incomplete leap-year rule
 $1900$ was a common year, $2000$ a leap year. A program that divides only by $4$ works from $1901$ to $2099$, long enough to hide the bug.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Checking a code [base]
+::: esercizio Verification of two codes [base]
 Does the code $9788806219451$ respect the rule for books? And the same code with the last two digits swapped?
 >>> soluzione
 **The weighted sum.** Odd places: $9+8+8+6+1+4+1=37$. Even places: $7+8+0+2+9+5=31$, times $3$ makes $93$.
@@ -186,7 +186,7 @@ Does the code $9788806219451$ respect the rule for books? And the same code with
 **With the swap.** The sum changes by $2(5-1)=8$: the error is seen.
 :::
 
-::: esercizio Small keys [base]
+::: esercizio RSA keys and decryption [base]
 With $p=3$, $q=11$, $e=7$ find $n$, $\varphi$, $d$, then encrypt and decrypt $m=5$.
 >>> soluzione
 **The keys.** $n=33$, $\varphi=20$, $d=3$ because $7\cdot3=21\equiv1$.
@@ -196,7 +196,7 @@ With $p=3$, $q=11$, $e=7$ find $n$, $\varphi$, $d$, then encrypt and decrypt $m=
 **Decrypt.** $14^3=2744=83\cdot33+5$.
 :::
 
-::: esercizio The right weight [medio]
+::: esercizio Choice of the weights of a code [medio]
 A code uses digits $x_1,\dots,x_6$ with weights $1,2,3,4,5,6$ and modulus $11$. Does it see all single errors? All swaps, even between distant places? With modulus $10$ what would change?
 >>> soluzione
 **Single errors.** Weight and difference lie between $1$ and $9$ in absolute value, and $11$ is prime: the product is different from zero.
@@ -206,7 +206,7 @@ A code uses digits $x_1,\dots,x_6$ with weights $1,2,3,4,5,6$ and modulus $11$. 
 **With $10$.** Weight $5$ confuses two digits that differ by an even number, the even weights those that differ by $5$.
 :::
 
-::: esercizio On what day [medio]
+::: esercizio Weekday of a historical date [medio]
 $1$ January $2000$ was a Saturday. On what day does $1$ January $2100$ fall? Show that in the Gregorian calendar $1$ January of a year $400k$ is always a Saturday.
 >>> soluzione
 **The hundred years.** From $2000$ to $2099$ there are $25$ leap years, $2000$ included. The days are $36\,500+25=36\,525$.
@@ -216,7 +216,7 @@ $1$ January $2000$ was a Saturday. On what day does $1$ January $2100$ fall? Sho
 **The four centuries.** $146\,097=7\cdot20\,871$: we return to the same day.
 :::
 
-::: esercizio When secrets touch [avanzato]
+::: esercizio Factorisation from $\varphi(n)$ [avanzato]
 Prove that whoever knows $n=pq$ and $\varphi(n)$ immediately obtains $p$ and $q$. Apply it to $n=391$, $\varphi=352$. What follows about the secrecy of $\varphi$?
 >>> soluzione
 **The sum.** $\varphi=(p-1)(q-1)=n-(p+q)+1$, hence $p+q=n+1-\varphi$.
@@ -230,21 +230,21 @@ Prove that whoever knows $n=pq$ and $\varphi(n)$ immediately obtains $p$ and $q$
 
 ## Did you get it? {#domande}
 
-::: domanda Why a prime modulus
+::: domanda Advantages of a prime modulus
 A prime modulus like $97$ is convenient for check codes because:
 ( ) Prime numbers are secret. | The modulus is public and the same for all.
 (x) A product of numbers different from zero stays different from zero. | So weight and error, multiplied, are always visible.
 ( ) The calculations are faster. | The speed is the same with $96$ or with $100$.
 :::
 
-::: domanda Who can do what
+::: domanda Use of the public key and the private key
 In RSA, Bruno publishes $(n,e)$ and keeps $d$ secret. Ada wants to send him a message. Which key does she use?
 (x) Bruno's public key. | So only he can open it, with $d$.
 ( ) Her own secret key. | Anyone could open it with Ada's public key: it is the principle of the signature.
 ( ) Bruno's secret key. | Only Bruno knows it.
 :::
 
-::: domanda The same day
+::: domanda Twenty-eight-year cycle
 A person was born on a Wednesday. On turning $28$, with no century years in between, the birthday falls on:
 ( ) A Thursday. | It would be so after a common year.
 (x) A Wednesday. | $28$ years with $7$ leap years give $28+7=35\equiv0$.

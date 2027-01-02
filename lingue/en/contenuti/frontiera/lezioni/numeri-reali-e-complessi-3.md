@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Three roots for a single number
+::: problema Complex cube roots
 The equation $x^3=-8$ has an evident solution, $-2$. A polynomial of degree three should have three. Where are the other two, and why do they all fall at the same distance from zero?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A high power
+::: previsione Power of a complex number
 What is $(1+i)^8$? Before calculating, think of the arrow: length $\sqrt2$, angle $45°$.
 ( ) $1+i^8=2$
 ( ) $8+8i$
@@ -86,7 +86,7 @@ The geometry of the plane too is quickly written. $|z-w|$ is the distance betwee
 
 With the complex numbers the search ends: to solve polynomial equations no further enlargement is needed. A price is paid: among complex numbers the relation “less than” is lost, because with an order compatible with the operations every square would be positive or zero, and $i^2=-1$.
 
-::: approfondimento Imaginary numbers for real answers
+::: approfondimento Cardano's formula and imaginary numbers
 In the sixteenth century the Italian algebraists found a formula for equations of degree three. Applied to $x^3=15x+4$, which has the solution $x=4$, Cardano's formula gives $\sqrt[3]{2+\sqrt{-121}}+\sqrt[3]{2-\sqrt{-121}}$. Rafael Bombelli, an engineer who drained marshes, had the courage to treat $\sqrt{-1}$ as a number and checked that $(2+i)^3=2+11i$. The sum becomes $(2+i)+(2-i)=4$. The result is real, the road goes through the complex numbers, and nobody found a way to avoid it. Centuries later it was understood why: when the three solutions are all real, a formula with roots of real numbers alone is impossible.
 :::
 
@@ -100,7 +100,7 @@ In the sixteenth century the Italian algebraists found a formula for equations o
 
 ## Worked examples {#esempi}
 
-::: esempio Solving all the way
+::: esempio Cube roots of a negative number
 Find all the solutions of $x^3=-8$.
 
 **The exponential form.** $-8=8e^{i\pi}$.
@@ -110,7 +110,7 @@ Find all the solutions of $x^3=-8$.
 **In algebraic form.** $1+i\sqrt3$, $-2$, $1-i\sqrt3$. Their sum is zero, as it must be: the term in $x^2$ is missing.
 :::
 
-::: esempio An equation with negative discriminant
+::: esempio Equations with negative discriminant
 Solve $x^2-4x+13=0$ and factor $x^3-3x^2+4x-2$.
 
 **The first.** $x=2\pm\sqrt{4-13}=2\pm3i$. Check: sum $4$, product $4+9=13$.
@@ -120,7 +120,7 @@ Solve $x^2-4x+13=0$ and factor $x^3-3x^2+4x-2$.
 **The factorisation.** $(x-1)(x-1-i)(x-1+i)$; with real numbers alone we stop at $(x-1)(x^2-2x+2)$.
 :::
 
-::: esempio A shell
+::: esempio Discrete logarithmic spiral
 A point starts from $1$ and at every step is multiplied by $q=0.9\,e^{i\pi/6}$. Where is it after twelve steps? How long is the whole path, if it goes on forever?
 
 **After twelve steps.** The angle is $12\cdot 30°=360°$: back on the starting half-line, at distance $0.9^{12}\approx 0.282$ from zero.
@@ -130,7 +130,7 @@ A point starts from $1$ and at every step is multiplied by $q=0.9\,e^{i\pi/6}$. 
 **The path.** Every step is nine tenths of the previous one: in all $\tfrac{0.501}{1-0.9}\approx 5.01$. Infinitely many steps, a finite road, and a spiral around zero.
 :::
 
-::: esempio Formulas you need not remember
+::: esempio Trigonometric formulas from complex powers
 Obtain $\cos3\theta$ in terms of $\cos\theta$.
 
 **The idea.** $(\cos\theta+i\sin\theta)^3=\cos3\theta+i\sin3\theta$: the real part of the left side is what we want.
@@ -168,21 +168,21 @@ z = 16j, n = 4
 
 ## Common mistakes {#errori}
 
-::: errore Reading the angle only with the arctangent
+::: errore Argument computed with the arctangent alone
 $\arctan\tfrac yx$ gives the same value for $1+i$ and for $-1-i$, which point in opposite directions. We must look at the quadrant; in programs we use `atan2(y, x)`.
 :::
 
-::: errore Using the rules of roots with negative numbers
+::: errore Rules of roots with negative radicands
 $\sqrt{-1}\cdot\sqrt{-1}=i\cdot i=-1$, while $\sqrt{(-1)(-1)}=1$. The rule $\sqrt a\sqrt b=\sqrt{ab}$ holds for positive or zero numbers.
 :::
 
-::: errore Stopping at the first root
+::: errore Complex roots neglected
 A computer returns a single cube root of $-8$, and often chooses $1+1.732i$ instead of $-2$. The others are obtained by turning by $120°$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From one form to the other [base]
+::: esercizio Conversion between algebraic and exponential form [base]
 Write $3+4i$ and $-1+i$ in exponential form, and $2e^{i\pi/6}$ in algebraic form.
 >>> soluzione
 **The first two.** $3+4i=5e^{i\theta}$ with $\theta\approx 53.1°$, that is $0.927$ radians. $-1+i=\sqrt2\,e^{i3\pi/4}$: second quadrant, $135°$.
@@ -190,7 +190,7 @@ Write $3+4i$ and $-1+i$ in exponential form, and $2e^{i\pi/6}$ in algebraic form
 **The last.** $2\cos30°+2i\sin30°=\sqrt3+i$.
 :::
 
-::: esercizio Dividing [base]
+::: esercizio Division of complex numbers [base]
 Calculate $\dfrac{3+i}{1-2i}$ and check the result with the moduli.
 >>> soluzione
 **The conjugate.** $\dfrac{(3+i)(1+2i)}{1+4}=\dfrac{3+6i+i-2}5=\dfrac{1+7i}5$.
@@ -198,7 +198,7 @@ Calculate $\dfrac{3+i}{1-2i}$ and check the result with the moduli.
 **The check.** $\dfrac{\sqrt{10}}{\sqrt5}=\sqrt2$ and $\dfrac{\sqrt{50}}5=\sqrt2$.
 :::
 
-::: esercizio Four vertices [medio]
+::: esercizio Fourth roots and real factorisation [medio]
 Find the four solutions of $x^4=-4$ and factor $x^4+4$ into two polynomials of degree two with integer coefficients.
 >>> soluzione
 **The roots.** Modulus $\sqrt[4]4=\sqrt2$, angles $45°$, $135°$, $225°$, $315°$: $\pm1\pm i$.
@@ -208,7 +208,7 @@ Find the four solutions of $x^4=-4$ and factor $x^4+4$ into two polynomials of d
 **The check.** $(x^2+2)^2-(2x)^2=x^4+4$.
 :::
 
-::: esercizio Sine and cosine from exponentials [medio]
+::: esercizio Euler's formulas for sine and cosine [medio]
 Prove that $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$ and use it to write $\cos^2\theta$ without squares.
 >>> soluzione
 **The first.** $e^{-i\theta}$ is the conjugate of $e^{i\theta}$: adding, the imaginary parts cancel and $2\cos\theta$ remains.
@@ -218,7 +218,7 @@ Prove that $\cos\theta=\dfrac{e^{i\theta}+e^{-i\theta}}2$ and use it to write $\
 **The use.** This form can be integrated at once, and will return in Fourier series.
 :::
 
-::: esercizio The roots of unity cancel [avanzato]
+::: esercizio Sum of the roots of unity [avanzato]
 Let $\omega=e^{2\pi i/n}$. Prove that $1+\omega^k+\omega^{2k}+\dots+\omega^{(n-1)k}$ is $n$ if $k$ is a multiple of $n$ and zero in the other cases. Why is it useful?
 >>> soluzione
 **The simple case.** If $k$ is a multiple of $n$, $\omega^k=1$ and we add $n$ ones.
@@ -230,21 +230,21 @@ Let $\omega=e^{2\pi i/n}$. Prove that $1+\omega^k+\omega^{2k}+\dots+\omega^{(n-1
 
 ## Did you get it? {#domande}
 
-::: domanda The direction of a multiplication
+::: domanda Rotation produced by a factor
 Multiplying by $-i$ turns every arrow by:
 ( ) $90°$ anticlockwise. | That is the effect of $i$.
 (x) $90°$ clockwise. | $-i=e^{-i\pi/2}$: negative angle, modulus $1$.
 ( ) $180°$. | That is the effect of $-1$.
 :::
 
-::: domanda Roots of a real polynomial
+::: domanda Conjugate roots of a real polynomial
 A polynomial of degree three with real coefficients has the root $2+i$. What are the others?
 (x) $2-i$ and a real number. | Roots off the real line come in pairs, so the third lies on the line.
 ( ) $-2-i$ and a real number. | The pair is formed by the conjugate, which changes the sign of the imaginary part alone.
 ( ) Any two other complex numbers. | The real coefficients tie the roots to one another.
 :::
 
-::: domanda A large power
+::: domanda Periodicity of the powers of $i$
 What is $i^{2026}$?
 ( ) $1$ | The exponent would have to be a multiple of $4$, and $2026=4\cdot506+2$.
 ( ) $i$ | That is the case of remainder $1$.

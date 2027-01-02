@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un prato fra il sentiero e il fiume
+::: problema Area di una regione fra due curve
 Un prato è chiuso fra un sentiero dritto e un'ansa del fiume. La semina è più fitta verso est. Quanti semi servono? Le fette nord-sud hanno lunghezze tutte diverse, e gli estremi dell'integrale interno cambiano da una all'altra. E se si affettasse in direzione est-ovest?
 :::
 
@@ -31,7 +31,7 @@ L'immagine della freccia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Girare la freccia
+::: previsione Inversione dell'ordine di integrazione
 La regione sta fra $y=x^2$ e $y=x$, con $x$ da $0$ a $1$. Affettando in orizzontale, all'altezza $y$ la fetta va:
 ( ) da $x=y^2$ a $x=y$
 (x) da $x=y$ a $x=\sqrt y$
@@ -87,7 +87,7 @@ Per invertire l'ordine si procede così.
 | nella direzione in cui la regione si scrive in un pezzo solo | l'altra direzione ne chiede due o tre |
 | lungo la variabile che nell'integrando manca o è semplice | l'altra dà primitive introvabili |
 
-::: approfondimento Il teorema di un esule
+::: approfondimento Guido Fubini e il suo teorema
 Per le funzioni continue lo scambio dell'ordine era noto dal Settecento. Guido Fubini, veneziano, professore a Torino, nel 1907 lo dimostrò per una classe enormemente più vasta di funzioni, usando l'integrale che Lebesgue aveva appena inventato. L'ipotesi essenziale riguarda la grandezza: il volume di $|f|$ deve essere finito. Due anni dopo Leonida Tonelli aggiunse che per le funzioni positive si può sempre scambiare, e che se un ordine dà un numero finito lo dà anche l'altro. Insieme i due risultati sono il lasciapassare che i matematici usano ogni giorno, spesso senza nominarlo. Nel 1938 le leggi razziali tolsero a Fubini la cattedra. Emigrò negli Stati Uniti, all'Institute for Advanced Study di Princeton, e morì a New York nel 1943.
 :::
 
@@ -105,7 +105,7 @@ perché fuori da $[g(x),h(x)]$ l'integrando è zero. $\square$
 
 ## Esempi svolti {#esempi}
 
-::: esempio Fra parabola e retta
+::: esempio Integrale fra parabola e retta
 Calcolare $\iint_Dxy\,dA$ con $D$ fra $y=x^2$ e $y=x$.
 
 **Prima in $y$.** $\int_{x^2}^xxy\,dy=\tfrac x2(x^2-x^4)=\tfrac{x^3-x^5}2$.
@@ -115,7 +115,7 @@ Calcolare $\iint_Dxy\,dA$ con $D$ fra $y=x^2$ e $y=x$.
 **L'altro ordine.** $\int_y^{\sqrt y}xy\,dx=\tfrac y2(y-y^2)$, e $\int_0^1\tfrac{y^2-y^3}2\,dy=\tfrac12\left(\tfrac13-\tfrac14\right)=\tfrac1{24}$.
 :::
 
-::: esempio L'integrale impossibile
+::: esempio Integrale risolubile con lo scambio dell'ordine
 Calcolare $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
 
 **Le disuguaglianze.** $y\le x\le1$, $0\le y\le1$: il triangolo sotto la retta $y=x$, chiuso da $x=1$.
@@ -125,7 +125,7 @@ Calcolare $\int_0^1\int_y^1e^{x^2}\,dx\,dy$.
 **Il conto.** $\big[\tfrac12e^{x^2}\big]_0^1=\tfrac{e-1}2=0{,}859$. Il fattore $x$, la lunghezza della fetta, è esattamente ciò che mancava alla sostituzione.
 :::
 
-::: esempio Due pezzi o uno
+::: esempio Scelta dell'ordine su un triangolo
 $D$ è il triangolo di vertici $(0,0)$, $(2,0)$, $(1,1)$. Calcolare $\iint_Dx\,dA$.
 
 **In verticale.** Il bordo superiore è $y=x$ fino a $1$, poi $y=2-x$: due integrali, $\int_0^1x^2\,dx+\int_1^2x(2-x)\,dx=\tfrac13+\tfrac23=1$.
@@ -135,7 +135,7 @@ $D$ è il triangolo di vertici $(0,0)$, $(2,0)$, $(1,1)$. Calcolare $\iint_Dx\,d
 **Il controllo.** L'area è $1$, quindi la media di $x$ è $1$: la simmetria lo diceva già.
 :::
 
-::: esempio Una piramide tagliata dagli assi
+::: esempio Volume di un tetraedro
 Trovare il volume sotto il piano $\tfrac x2+\tfrac y3+\tfrac z4=1$ dove $x$, $y$ e $z$ sono tutte positive.
 
 **Il tetto e la base.** $z=4-2x-\tfrac43y$. Il tetto tocca terra sulla retta $\tfrac x2+\tfrac y3=1$, che chiude la base: $0\le y\le3-\tfrac32x$, $0\le x\le2$.
@@ -175,21 +175,21 @@ I due ordini danno lo stesso numero, come promette il teorema. Il calcolatore so
 
 ## Gli errori tipici {#errori}
 
-::: errore Una variabile negli estremi esterni
+::: errore Variabile negli estremi esterni
 $\int_0^x\int_0^1f\,dy\,dx$ è privo di senso: il risultato conterrebbe $x$, che è già stata sommata. Gli estremi esterni sono numeri.
 :::
 
-::: errore Scambiare gli estremi come su un rettangolo
+::: errore Scambio meccanico degli estremi
 Da $\int_0^1\int_{x^2}^x$ passare a $\int_{x^2}^x\int_0^1$ è un errore di forma e di sostanza. Si torna al disegno e si descrive la regione da capo.
 :::
 
-::: errore Curve scritte nell'ordine sbagliato
+::: errore Ordine errato delle curve di bordo
 Fra $0$ e $1$ è $x^2\le x$: la retta sta sopra. Scambiandole l'integrale cambia segno. Un'area negativa è il segnale più comodo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Un triangolo [base]
+::: esercizio Integrale su un triangolo [base]
 Calcola $\iint_Dx\,dA$ sul triangolo di vertici $(0,0)$, $(2,0)$, $(2,4)$.
 >>> soluzione
 **La regione.** $0\le x\le2$, $0\le y\le2x$.
@@ -199,7 +199,7 @@ Calcola $\iint_Dx\,dA$ sul triangolo di vertici $(0,0)$, $(2,0)$, $(2,4)$.
 **Il controllo.** L'area è $4$ e la media di $x$ è $\tfrac43$: due terzi della base, spostata verso il lato alto.
 :::
 
-::: esercizio Girare gli estremi [base]
+::: esercizio Riscrittura degli estremi [base]
 Scrivi nell'altro ordine $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
 >>> soluzione
 **Le disuguaglianze.** $\sqrt y\le x\le2$ con $0\le y\le4$, cioè $y\le x^2$.
@@ -207,7 +207,7 @@ Scrivi nell'altro ordine $\int_0^4\int_{\sqrt y}^2f(x,y)\,dx\,dy$.
 **L'altra descrizione.** $0\le x\le2$, $0\le y\le x^2$: $\int_0^2\int_0^{x^2}f\,dy\,dx$.
 :::
 
-::: esercizio Un denominatore ostile [medio]
+::: esercizio Integrale con denominatore $1+x^3$ [medio]
 Usa l'esercizio precedente per calcolare $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}{1+x^3}$.
 >>> soluzione
 **L'ordine nuovo.** $\int_0^2\int_0^{x^2}\tfrac{dy\,dx}{1+x^3}=\int_0^2\tfrac{x^2}{1+x^3}\,dx$.
@@ -215,7 +215,7 @@ Usa l'esercizio precedente per calcolare $\int_0^4\int_{\sqrt y}^2\dfrac{dx\,dy}
 **La sostituzione.** $u=1+x^3$: $\tfrac13\ln u\Big|_1^9=\tfrac{\ln9}3=0{,}732$.
 :::
 
-::: esercizio La distanza media fra due numeri [medio]
+::: esercizio Distanza media fra due numeri casuali [medio]
 Si scelgono a caso due numeri fra $0$ e $1$. Quanto distano in media? Calcola $\iint_{[0,1]^2}|x-y|\,dA$.
 >>> soluzione
 **La simmetria.** I triangoli sopra e sotto la diagonale contribuiscono in parti uguali: $2\int_0^1\int_0^x(x-y)\,dy\,dx$.
@@ -225,7 +225,7 @@ Si scelgono a caso due numeri fra $0$ e $1$. Quanto distano in media? Calcola $\
 **L'osservazione.** Il valore assoluto si toglie dividendo la regione dove l'espressione cambia segno.
 :::
 
-::: esercizio Un integrale ordinario che ne nasconde uno doppio [avanzato]
+::: esercizio Integrale di Frullani [avanzato]
 Calcola $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Suggerimento: l'integrando è $\int_1^3e^{-xy}\,dy$.
 >>> soluzione
 **Il doppio.** $\int_0^\infty\int_1^3e^{-xy}\,dy\,dx$, con un integrando positivo: per Tonelli l'ordine si può scambiare.
@@ -237,21 +237,21 @@ Calcola $\displaystyle\int_0^\infty\frac{e^{-x}-e^{-3x}}x\,dx$. Suggerimento: l'
 
 ## Hai capito? {#domande}
 
-::: domanda Il pezzo mancante
+::: domanda Estremo interno dopo lo scambio
 $\int_0^2\int_0^{4-2x}f\,dy\,dx$ si riscrive $\int_0^4\int_0^{?}f\,dx\,dy$. Al posto del punto interrogativo va:
 ( ) $4-2y$ | È l'espressione di prima con la lettera cambiata, e descrive un'altra retta.
 (x) $2-\tfrac y2$ | Si risolve $y=4-2x$ rispetto a $x$.
 ( ) $2$ | Così si coprirebbe tutto il rettangolo, il doppio del triangolo.
 :::
 
-::: domanda Che cosa può contenere una variabile
+::: domanda Variabili ammesse negli estremi
 In $\iint_Df\,dA$ scritto come $\int\!\int f\,dx\,dy$, gli estremi dell'integrale interno possono contenere:
 ( ) $x$ | È la variabile che si sta sommando: ai suoi estremi non può comparire.
 (x) $y$ | La fetta orizzontale cambia lunghezza salendo.
 ( ) Soltanto numeri. | Accade quando la regione è un rettangolo.
 :::
 
-::: domanda Che cosa misura uno
+::: domanda Area come integrale doppio
 $\iint_D1\,dA$ con $D$ il disco di raggio $3$ vale:
 ( ) $1$ | Sarebbe la media della funzione.
 ( ) $6\pi$ | È la lunghezza del bordo.

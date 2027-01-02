@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Copiare è vietato
+::: problema Protezione senza clonazione
 Per proteggere un bit se ne scrivono tre copie e si vota a maggioranza. È il metodo più vecchio che ci sia. Con un qubit in $\alpha\ket0+\beta\ket1$ si incontrano tre ostacoli: le copie sono [vietate](unit:misura-e-regola-di-born-4), guardare il dato per votare lo distrugge, e gli errori hanno infinite sfumature, da una rotazione di un grado in su. Perché allora si dice che gli errori quantistici si possono correggere?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio ci sono i tre qubit, numerati $2,1,0$ da sinistra, e fra loro le luci delle due domande: accese se i vicini sono diversi. Il cerchio verde indica il qubit che il rimedio rovescia.
 
-::: previsione Quanto si guadagna
+::: previsione Errore residuo del codice a tre qubit
 Ogni qubit si rovescia con probabilità $10\%$, indipendentemente dagli altri. Con tre qubit e la correzione, quanto spesso il dato finale è sbagliato?
 ( ) $30\%$
 ( ) $10\%$
@@ -99,7 +99,7 @@ Misurare la sindrome trasforma un errore qualunque, anche continuo, in uno dei p
 
 La misura, che sembrava il terzo ostacolo, è diventata lo strumento.
 
-::: approfondimento Quello che questo codice non vede
+::: approfondimento Errori di segno non rilevati
 Una $Z$ su uno qualunque dei tre qubit porta a $\alpha\ket{000}-\beta\ket{111}$. I vicini restano uguali, le domande rispondono $00$, e il dato è rovinato. Peggio: i qubit esposti sono tre, quindi il rovescio del segno è tre volte più frequente che con un qubit solo. Il codice protegge da un errore e aggrava l'altro. Nella macchina reale i due capitano insieme, e la prossima lezione mostra come curarli entrambi, mettendo un codice dentro l'altro.
 :::
 
@@ -113,7 +113,7 @@ Una $Z$ su uno qualunque dei tre qubit porta a $\alpha\ket{000}-\beta\ket{111}$.
 
 ## Esempi svolti {#esempi}
 
-::: esempio Dalla sindrome al rimedio
+::: esempio Interpretazione di una sindrome
 Le domande rispondono $(0,1)$. Quale errore è avvenuto? Quale altra storia darebbe la stessa risposta?
 
 **La lettura.** $2$ e $1$ sono uguali, $1$ e $0$ diversi: $X_0$.
@@ -123,7 +123,7 @@ Le domande rispondono $(0,1)$. Quale errore è avvenuto? Quale altra storia dare
 **La scelta.** Con $p=1\%$ la prima capita circa $100$ volte più spesso della seconda. Un codice scommette sulla spiegazione più semplice.
 :::
 
-::: esempio Una rotazione di dieci gradi
+::: esempio Discretizzazione di una rotazione
 Il qubit $1$ gira di $10°$ attorno a $x$. Con quale probabilità le domande segnalano un errore? Che cosa resta dopo la correzione?
 
 **La probabilità.** $\sin^25°\approx0{,}0076$.
@@ -133,7 +133,7 @@ Il qubit $1$ gira di $10°$ attorno a $x$. Con quale probabilità le domande seg
 **Senza codice** la rotazione resterebbe, e altre dieci uguali porterebbero a $110°$. Le domande frequenti impediscono agli errori piccoli di sommarsi.
 :::
 
-::: esempio Mille passi
+::: esempio Affidabilità dopo mille passi
 A ogni passo ogni qubit si rovescia con probabilità $0{,}1\%$. Quanto spesso il dato resiste mille passi, con un qubit solo e con tre qubit corretti a ogni passo?
 
 **Un qubit.** Resta giusto con probabilità $\tfrac{1+(1-0{,}002)^{1000}}2\approx0{,}57$: quasi una moneta.
@@ -192,21 +192,21 @@ Dopo il rimedio le due ampiezze tornano $0{,}6$ e $0{,}8$ in ogni riga, tranne l
 
 ## Gli errori tipici {#errori}
 
-::: errore Votare guardando i qubit
+::: errore Misura diretta dei qubit di dato
 Misurare i tre qubit uno per uno e scegliere la maggioranza dà la risposta giusta alla domanda «zero o uno?», e riduce $\alpha\ket{000}+\beta\ket{111}$ a uno dei due termini. Si è salvato un bit e perso un qubit.
 :::
 
-::: errore Credere che il codice conosca l'errore
+::: errore Sindrome intesa come certezza
 La sindrome è un indizio. Con due errori indica il qubit innocente, con piena sicurezza. Un codice abbassa la probabilità di sbagliare, e nessun codice la porta a zero.
 :::
 
-::: errore Lasciare le domande intrecciate con il dato
+::: errore Qubit di sindrome lasciati intrecciati
 I qubit di servizio vanno letti, oppure riportati a $\ket0$. Se se ne vanno intrecciati con l'errore, portano con sé una notizia sull'errore e nessuna sul dato: è ciò che si vuole. Se una porta sbagliata li lega al dato, lo misurano.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Le quattro sindromi [base]
+::: esercizio Sindromi degli errori singoli [base]
 Il dato è $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ e avviene $X_2$. Scrivi lo stato, la sindrome e il rimedio.
 >>> soluzione
 **Lo stato.** $\tfrac{\ket{100}+\ket{011}}{\sqrt2}$.
@@ -214,7 +214,7 @@ Il dato è $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ e avviene $X_2$. Scrivi lo stat
 **La sindrome.** $2$ e $1$ diversi in entrambi i termini, $1$ e $0$ uguali: $(1,0)$. Il rimedio è $X_2$.
 :::
 
-::: esercizio Cinque per cento [base]
+::: esercizio Riduzione dell'errore per $p=5\%$ [base]
 Con $p=5\%$, quanto vale $p_3$? Di quante volte è migliorato l'errore?
 >>> soluzione
 **Il valore.** $3\cdot0{,}0025-2\cdot0{,}000125=0{,}00725$.
@@ -222,7 +222,7 @@ Con $p=5\%$, quanto vale $p_3$? Di quante volte è migliorato l'errore?
 **Il guadagno.** $\tfrac{0{,}05}{0{,}00725}\approx6{,}9$ volte.
 :::
 
-::: esercizio Cinque qubit [medio]
+::: esercizio Codice a ripetizione con cinque qubit [medio]
 Con cinque qubit e quattro domande fra vicini si riparano due errori. Scrivi $p_5$ e calcolalo per $p=10\%$.
 >>> soluzione
 **La formula.** Tre, quattro o cinque errori: $10p^3(1-p)^2+5p^4(1-p)+p^5$.
@@ -230,7 +230,7 @@ Con cinque qubit e quattro domande fra vicini si riparano due errori. Scrivi $p_
 **Il valore.** $0{,}0081+0{,}00045+0{,}00001\approx0{,}0086$, contro lo $0{,}028$ di tre qubit.
 :::
 
-::: esercizio Che cosa rivela una domanda sbagliata [medio]
+::: esercizio Misura di un operatore non stabilizzante [medio]
 Al posto di $Z_2Z_1$ qualcuno misura $Z_2$. Che risposta ottiene da $\alpha\ket{000}+\beta\ket{111}$? Che cosa resta?
 >>> soluzione
 **La risposta.** $+1$ con probabilità $|\alpha|^2$, $-1$ con probabilità $|\beta|^2$: è la domanda «zero o uno?».
@@ -238,7 +238,7 @@ Al posto di $Z_2Z_1$ qualcuno misura $Z_2$. Che risposta ottiene da $\alpha\ket{
 **Lo stato.** $\ket{000}$ oppure $\ket{111}$. Il dato è perduto, e i tre qubit sono ancora uguali: le domande giuste direbbero «tutto bene».
 :::
 
-::: esercizio Tutti girano insieme [avanzato]
+::: esercizio Rotazioni coerenti su tutti i qubit [avanzato]
 Tutti e tre i qubit girano di un piccolo angolo $\theta$ attorno a $x$. Con $s=\sin^2\tfrac\theta2$ trova la probabilità che la correzione fallisca. Confrontala con il caso in cui la stessa rotazione si ripete $n$ volte senza domande in mezzo.
 >>> soluzione
 **I termini.** Il prodotto delle tre rotazioni contiene un termine per ogni insieme di qubit colpiti, con ampiezza di modulo $\cos^{3-k}\tfrac\theta2\sin^k\tfrac\theta2$ per $k$ colpiti.
@@ -250,21 +250,21 @@ Tutti e tre i qubit girano di un piccolo angolo $\theta$ attorno a $x$. Con $s=\
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa dice la sindrome
+::: domanda Informazione contenuta nella sindrome
 Le due domande rispondono $(1,1)$. Che cosa hai imparato sul dato $\alpha\ket0+\beta\ket1$?
 ( ) Che $|\alpha|$ e $|\beta|$ sono uguali. | Nessuna delle due domande dipende dalle ampiezze.
 (x) Niente. | La risposta sarebbe la stessa per ogni $\alpha$ e $\beta$: riguarda solo l'errore.
 ( ) Che valeva $1$. | $1$ qui vuol dire «diversi», e vale per entrambi i termini.
 :::
 
-::: domanda Una copia proibita?
+::: domanda Codifica e teorema di non clonazione
 Scrivere $\alpha\ket{000}+\beta\ket{111}$ viola il divieto di copiare?
 (x) No: il dato è uno solo, sparso nel legame fra tre qubit. | Presi uno per uno i qubit hanno matrice densità diagonale.
 ( ) Sì: ci sono tre qubit al posto di uno. | Conta lo stato di ciascuno, e nessuno è in $\alpha\ket0+\beta\ket1$.
 ( ) Sì, ma il divieto vale soltanto per stati sconosciuti a chi copia. | Il circuito funziona anche se nessuno conosce $\alpha$ e $\beta$, e resta lecito.
 :::
 
-::: domanda Un errore di un grado
+::: domanda Correzione di una rotazione piccola
 Un qubit è girato di un grado attorno a $x$. Come lo corregge il codice?
 ( ) È impossibile: corregge soltanto errori interi. | Li corregge perché la domanda li rende interi.
 (x) La misura della sindrome quasi sempre annulla la rotazione, e di rado la trasforma in uno scambio completo che poi si ripara. | La sovrapposizione di due errori diventa uno dei due.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema When to stop
+::: problema Stopping criterion for a series
 A program calculates $e$ by adding $1+1+\tfrac12+\tfrac16+\tfrac1{24}+\dots$ After how many terms can it stop, with the guarantee of having ten correct digits? The same question, for $1+\tfrac14+\tfrac19+\tfrac1{16}+\dots$, has a very different answer. Why?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Three series, ten terms
+::: previsione Speed of convergence of three series
 Which of these sums, stopped after ten terms, is closest to its final value?
 ( ) $\sum\tfrac1{n^2}$
 ( ) $\sum\tfrac1{2^n}$
@@ -89,7 +89,7 @@ To find our bearings a scale of speeds is enough. For large $n$, $\ln n\ll n^p\l
 
 For powers too the remainder can be estimated in one line. For $\sum\tfrac1{n^p}$ with $p>1$, what is missing after term $n$ is about $\dfrac1{(p-1)\,n^{p-1}}$. With $p=2$ we find $\tfrac1n$: one more digit requires ten times more terms. With $p=4$ we find $\tfrac1{3n^3}$, and ten times more terms give three digits. The difference from a geometric series, where every digit costs a fixed number of terms, is enormous, and explains why for computing we look for series with exponentials or factorials.
 
-::: approfondimento A sum that obeys the order
+::: approfondimento Rearrangement of a convergent series
 $1-\tfrac12+\tfrac13-\tfrac14+\dots=\ln2\approx 0.693$. The same terms, taken in another order, two positive and one negative at a time, $1+\tfrac13-\tfrac12+\tfrac15+\tfrac17-\tfrac14+\dots$, give $\tfrac32\ln2\approx 1.040$. No term has been added or removed. Bernhard Riemann proved that a conditionally convergent series can be rearranged so as to give any sum we like: the positive part and the negative part are both infinite, and we can dose how much to take from each. With absolute convergence the phenomenon disappears. The commutative property, which seems part of the nature of addition, holds for finite sums and for absolutely convergent series.
 :::
 
@@ -103,7 +103,7 @@ $1-\tfrac12+\tfrac13-\tfrac14+\dots=\ln2\approx 0.693$. The same terms, taken in
 
 ## Worked examples {#esempi}
 
-::: esempio Three verdicts
+::: esempio Application of three criteria
 Study $\sum\tfrac{n+3}{n^3+1}$, $\sum\tfrac{n^2}{3^n}$ and $\sum\tfrac{2n}{5n+1}$.
 
 **The first.** For large $n$ it resembles $\tfrac n{n^3}=\tfrac1{n^2}$, and the ratio to $\tfrac1{n^2}$ tends to $1$: it converges.
@@ -113,7 +113,7 @@ Study $\sum\tfrac{n+3}{n^3+1}$, $\sum\tfrac{n^2}{3^n}$ and $\sum\tfrac{2n}{5n+1}
 **The third.** The terms tend to $\tfrac25$: it diverges.
 :::
 
-::: esempio Signs that help
+::: esempio Alternating series
 Study $\sum\dfrac{(-1)^n}{\sqrt n}$ and $\sum\dfrac{(-1)^n\,n}{n^3+1}$.
 
 **The absolute values of the first.** $\tfrac1{\sqrt n}$ has $p=\tfrac12$: it diverges. Absolute convergence is missing.
@@ -123,7 +123,7 @@ Study $\sum\dfrac{(-1)^n}{\sqrt n}$ and $\sum\dfrac{(-1)^n\,n}{n^3+1}$.
 **The second.** The absolute values resemble $\tfrac1{n^2}$: it converges absolutely, and Leibniz becomes superfluous.
 :::
 
-::: esempio Ten digits of e
+::: esempio Ten digits of the number $e$
 How many terms of $\sum\tfrac1{n!}$ are needed for the error to be below $10^{-10}$?
 
 **The remainder.** After $\tfrac1{n!}$, the first neglected term is $\tfrac1{(n+1)!}$ and each following one is at most $\tfrac1{n+2}$ times the previous one.
@@ -133,7 +133,7 @@ How many terms of $\sum\tfrac1{n!}$ are needed for the error to be below $10^{-1
 **The result.** It is enough to reach $\tfrac1{13!}$: fourteen terms.
 :::
 
-::: esempio Repairing a slow series
+::: esempio Correction of the remainder by an integral
 Calculate $\sum\tfrac1{n^2}$ with ten terms and an error of one ten-thousandth.
 
 **The partial sum.** $S_{10}\approx 1.5498$: a good deal is missing, almost one tenth.
@@ -169,21 +169,21 @@ for tolerance in (1e-3, 1e-6, 1e-10):
 
 ## Common mistakes {#errori}
 
-::: errore Using the ratio with powers of n
+::: errore Ratio test on powers of $n$
 For $\tfrac1n$ and for $\tfrac1{n^2}$ the ratio tends to $1$, and the first diverges while the second converges. When the limit is $1$ we change test.
 :::
 
-::: errore Comparing on the wrong side
+::: errore Comparison in the ineffective direction
 Lying below a series that diverges, or above one that converges, leaves everything open. $\tfrac1{n^2}\le\tfrac1n$ is true and useless.
 :::
 
-::: errore Stopping when a term is small
+::: errore Small term mistaken for a small remainder
 In the series $\sum\tfrac1{n^2}$, when the term is $10^{-6}$ the error is $10^{-3}$: a thousand times more. A small term is a guarantee only together with an estimate of the remainder.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Four series [base]
+::: esercizio Study of four series [base]
 Does it converge or diverge? $\sum\tfrac1{\sqrt{n^3}}$; $\sum\tfrac{3^n}{n!}$; $\sum\tfrac{n}{n^2+4}$; $\sum\left(1+\tfrac1n\right)$.
 >>> soluzione
 **The first two.** $p=\tfrac32>1$: it converges. Ratio $\tfrac3{n+1}\to0$: it converges.
@@ -191,7 +191,7 @@ Does it converge or diverge? $\sum\tfrac1{\sqrt{n^3}}$; $\sum\tfrac{3^n}{n!}$; $
 **The others.** It resembles $\tfrac1n$: it diverges. The terms tend to $1$: it diverges.
 :::
 
-::: esercizio A guaranteed error [base]
+::: esercizio Remainder estimate for alternating signs [base]
 How many terms of $1-\tfrac13+\tfrac15-\tfrac17+\dots=\tfrac\pi4$ are needed to know $\tfrac\pi4$ with error below $0.001$?
 >>> soluzione
 **Leibniz's test.** After $n$ terms the first neglected one is $\tfrac1{2n+1}$.
@@ -199,7 +199,7 @@ How many terms of $1-\tfrac13+\tfrac15-\tfrac17+\dots=\tfrac\pi4$ are needed to 
 **The condition.** $\tfrac1{2n+1}<0.001$ gives $n\ge500$. It is an elegant series and a dreadful one for computing.
 :::
 
-::: esercizio With a parameter [medio]
+::: esercizio Convergence set of a series [medio]
 For which $x$ does $\sum\dfrac{x^n}{n}$ converge?
 >>> soluzione
 **The ratio.** $|x|\tfrac n{n+1}\to|x|$: it converges for $|x|<1$, diverges for $|x|>1$.
@@ -209,7 +209,7 @@ For which $x$ does $\sum\dfrac{x^n}{n}$ converge?
 **The result.** $-1\le x<1$. All power series are studied in this way.
 :::
 
-::: esercizio A useful sum [medio]
+::: esercizio Arithmetico-geometric series [medio]
 Calculate $\sum_{n=1}^\infty\dfrac n{2^n}$ by writing it as a sum of geometric series.
 >>> soluzione
 **The idea.** $\tfrac n{2^n}$ is $\tfrac1{2^n}$ repeated $n$ times. We add the columns: the first is $\tfrac12+\tfrac14+\dots=1$.
@@ -219,7 +219,7 @@ Calculate $\sum_{n=1}^\infty\dfrac n{2^n}$ by writing it as a sum of geometric s
 **The total.** $1+\tfrac12+\tfrac14+\dots=2$: the mean number of tosses to obtain the first heads.
 :::
 
-::: esercizio At the border [avanzato]
+::: esercizio Bertrand series [avanzato]
 Study $\sum\dfrac1{n(\ln n)^p}$, from $n=2$, by grouping the terms by powers of two.
 >>> soluzione
 **The block.** Between $2^k$ and $2^{k+1}$ there are $2^k$ terms, each between $\dfrac1{2^{k+1}((k+1)\ln2)^p}$ and $\dfrac1{2^k(k\ln2)^p}$.
@@ -231,21 +231,21 @@ Study $\sum\dfrac1{n(\ln n)^p}$, from $n=2$, by grouping the terms by powers of 
 
 ## Did you get it? {#domande}
 
-::: domanda Choosing the test
+::: domanda Choice of the criterion
 Which test is best for $\sum\dfrac{n^5}{2^n}$?
 ( ) The term test. | The terms tend to zero, so it is silent.
 (x) The ratio. | $\tfrac12\left(1+\tfrac1n\right)^5\to\tfrac12<1$: it converges.
 ( ) Leibniz. | It is for alternating signs, which are absent here.
 :::
 
-::: domanda Knowing little
+::: domanda Inconclusive comparison with the harmonic series
 For every $n$ we have $0\le a_n\le\tfrac1n$. The series $\sum a_n$:
 ( ) Converges, because $a_n\to0$. | $a_n=\tfrac1n$ too satisfies the condition, and diverges.
 ( ) Diverges, because $\sum\tfrac1n$ diverges. | $a_n=\tfrac1{n^2}$ too satisfies the condition, and converges.
 (x) Can do either. | Lying below a divergent series leaves both possibilities open.
 :::
 
-::: domanda Changing the order
+::: domanda Absolute convergence and rearrangement
 When can a series be freely rearranged without changing its sum?
 (x) When it converges absolutely. | In that case what is left out is small however it is ordered.
 ( ) Always: addition is commutative. | It is for finite sums. With infinitely many terms the order can matter.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Uguali o diverse?
+::: problema Confronto fra i due valori di una funzione
 Una scatola chiusa calcola una funzione $f$ che prende un bit e restituisce un bit. Il calcolo dura un'ora. Ti interessa una cosa soltanto: $f(0)$ e $f(1)$ sono uguali oppure diversi? Con una macchina ordinaria servono due ore, perché vanno calcolati entrambi. Si può fare in una?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio la scatola $U_f$ sta in mezzo al circuito. Il qubit $1$ porta l'ingresso, il qubit $0$ l'uscita. Si scelgono i due valori di $f$ e si avanza un tempo alla volta: i dischetti mostrano le quattro ampiezze, con il loro segno.
 
-::: previsione Che cosa si legge
+::: previsione Lettura per la funzione identità
 La scatola calcola $f(x)=x$. Dopo la scatola e l'ultima $H$ si misura il qubit $1$. Che cosa esce?
 ( ) $0$ o $1$ alla pari, perché l'ingresso era una sovrapposizione.
 ( ) Sempre $0$.
@@ -83,7 +83,7 @@ Il segno davanti allo stato finale vale $(-1)^{f(0)}$. Sarebbe l'informazione ma
 
 **Quanto vale il vantaggio.** Una scatola reversibile si costruisce [calcolando e poi disfacendo](unit:porte-a-piu-qubit-3), quindi contiene circa il doppio delle porte del programma ordinario. Una domanda quantistica costa allora quanto due ordinarie, e in questo caso il guadagno pratico è nullo. Il risultato conta per un'altra ragione: dimostra che il numero di domande può scendere sotto un limite che per le macchine ordinarie è invalicabile. Nelle prossime lezioni la distanza cresce fino a diventare enorme.
 
-::: approfondimento La versione del 1985
+::: approfondimento Formulazione originale di Deutsch
 Nell'articolo originale di Deutsch l'uscita partiva da $\ket0$, e il metodo rispondeva soltanto metà delle volte. Quando rispondeva, la risposta era certa; nell'altra metà bisognava ricominciare. La forma con $\ket-$, che riesce sempre, comparve nel 1998 in un lavoro di Cleve, Ekert, Macchiavello e Mosca. In tredici anni la macchina è rimasta la stessa ed è cambiato lo stato di partenza di un qubit.
 :::
 
@@ -101,7 +101,7 @@ La frazione è $\ket+$ se le risposte sono uguali e $\ket-$ se sono diverse. L'u
 
 ## Esempi svolti {#esempi}
 
-::: esempio La scatola che nega, passo per passo
+::: esempio Esecuzione con la funzione negazione
 Segui i due qubit per $f(x)=1-x$.
 
 **La preparazione.** $X$ sull'uscita, poi $H$ su entrambi: $\ket+\ket-$.
@@ -111,7 +111,7 @@ Segui i due qubit per $f(x)=1-x$.
 **L'ultima H.** $-\ket1$. Si legge $1$: le risposte sono diverse.
 :::
 
-::: esempio Due copie di un archivio
+::: esempio Confronto fra due copie di un archivio
 Un archivio è conservato in due copie, e un programma calcola un bit di controllo per ciascuna: $f(0)$ per la prima, $f(1)$ per la seconda. Vuoi sapere se i bit coincidono. Che cosa deve saper fare la scatola quantistica?
 
 **La scatola.** Deve leggere la copia indicata dal qubit di ingresso, anche quando questo è in $\ket+$. Entrambi gli archivi devono quindi essere raggiungibili da porte quantistiche.
@@ -121,7 +121,7 @@ Un archivio è conservato in due copie, e un programma calcola un bit di control
 **La lettura.** Contare le domande è onesto quando la scatola costa molto più di tutto il resto. Qui il costo vero sta nel rendere quantistico l'accesso ai dati.
 :::
 
-::: esempio Un qubit che si può riusare
+::: esempio Riuso del qubit di uscita
 Devi confrontare le risposte di due scatole diverse, $f$ e $g$. Quanti qubit di uscita servono?
 
 **Dopo la prima scatola.** L'uscita è ancora in $\ket-$, separata dall'ingresso.
@@ -165,21 +165,21 @@ La colonna di $P(1)$ separa le funzioni bilanciate dalle costanti. L'ultima colo
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che la macchina abbia calcolato i due valori
+::: errore Calcolo simultaneo dei due valori
 Se li avesse calcolati, qualcuno potrebbe leggerli. Lo stato dopo la scatola contiene due segni, e dei due si riesce a estrarre soltanto il confronto. Chi legge troppo presto trova un ingresso a caso e basta.
 :::
 
-::: errore Dimenticare la X sull'uscita
+::: errore Preparazione omessa del qubit di uscita
 Senza $X$ l'uscita va in $\ket+$, che la scatola lascia sempre identico: nessun segno, e si legge $0$ per tutte e quattro le funzioni. Il programma funziona, e risponde «uguali» a qualunque domanda.
 :::
 
-::: errore Misurare l'uscita invece dell'ingresso
+::: errore Misura del qubit di uscita
 L'uscita finisce in $\ket-$ in tutti i casi, e letta dà $0$ o $1$ a caso. La risposta è comparsa sul filo che, nella descrizione ordinaria, la scatola lascia com'è.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio La costante uno [base]
+::: esercizio Evoluzione per la funzione costante [base]
 Scrivi lo stato dei due qubit dopo ogni tempo per $f=1$. Che cosa si legge, e quale segno resta davanti?
 >>> soluzione
 **Fino alla scatola.** $\ket0\ket0\to\ket0\ket1\to\ket+\ket-$.
@@ -189,7 +189,7 @@ Scrivi lo stato dei due qubit dopo ogni tempo per $f=1$. Che cosa si legge, e qu
 **Alla fine.** $-\ket0\ket-$: si legge $0$, con un segno meno davanti a tutto che nessuno vedrà.
 :::
 
-::: esercizio Costruire le scatole [base]
+::: esercizio Circuiti delle quattro funzioni [base]
 Scrivi per ciascuna delle quattro funzioni un circuito di sole $X$ e CNOT che realizza $U_f$, con l'ingresso sul qubit $1$. Quante porte servono al più?
 >>> soluzione
 **Le costanti.** $f=0$: nessuna porta. $f=1$: una $X$ sull'uscita, qualunque sia l'ingresso.
@@ -199,7 +199,7 @@ Scrivi per ciascuna delle quattro funzioni un circuito di sole $X$ e CNOT che re
 **Al più.** Due porte. Chi vede il circuito conosce già la risposta: il problema ha senso quando la scatola è chiusa, o quando capirla costa più che eseguirla.
 :::
 
-::: esercizio Con l'uscita a zero [medio]
+::: esercizio Uscita preparata in $\ket0$ [medio]
 Prepara l'uscita in $\ket0$ e l'ingresso in $\ket+$, usa la scatola una volta, applica $H$ all'ingresso e misuralo. Con quale probabilità si legge $1$ per una funzione costante? E per una bilanciata? Quando la lettura è una prova certa?
 >>> soluzione
 **Costante.** L'uscita è la stessa per i due termini: l'ingresso resta $\ket+$ e si legge sempre $0$.
@@ -209,7 +209,7 @@ Prepara l'uscita in $\ket0$ e l'ingresso in $\ket+$, usa la scatola una volta, a
 **La prova.** Un $1$ dimostra che le risposte sono diverse. Uno $0$ lascia il dubbio, e si ricomincia. Con $\ket-$ in uscita il dubbio scompare.
 :::
 
-::: esercizio Una scatola capricciosa [medio]
+::: esercizio Oracolo con errori casuali [medio]
 Una scatola calcola $f(x)=x$, e ogni volta con probabilità $q$ dimentica di agire e lascia tutto com'è. Con quale probabilità l'algoritmo dà la risposta corretta? Con $q=0{,}2$, la maggioranza su tre esecuzioni sbaglia meno dell'$11\%$ delle volte?
 >>> soluzione
 **Una volta.** Se la scatola dorme, si comporta come $f=0$ e si legge $0$. La risposta è corretta con probabilità $1-q$.
@@ -219,7 +219,7 @@ Una scatola calcola $f(x)=x$, e ogni volta con probabilità $q$ dimentica di agi
 **La risposta.** Tre ripetizioni bastano: il $10{,}4\%$ sta sotto l'$11\%$.
 :::
 
-::: esercizio Quattro valori, due domande [avanzato]
+::: esercizio Parità di quattro valori [avanzato]
 $f$ prende due bit e restituisce un bit. Vuoi sapere se la somma $f(00)+f(01)+f(10)+f(11)$ è pari o dispari. Trova un metodo che usa la scatola due volte, e spiega quante domande servono a una macchina ordinaria.
 >>> soluzione
 **Due confronti.** Fissando il primo bit a $0$ si ha una funzione di un bit solo: l'algoritmo di Deutsch dà $f(00)\oplus f(01)$ con una domanda. Con il primo bit a $1$ dà $f(10)\oplus f(11)$.
@@ -231,21 +231,21 @@ $f$ prende due bit e restituisce un bit. Vuoi sapere se la somma $f(00)+f(01)+f(
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa si è imparato
+::: domanda Informazione ottenuta dalla lettura
 Hai eseguito l'algoritmo e hai letto $0$. Quale affermazione è giustificata?
 ( ) $f(0)=f(1)=0$, perché si è letto $0$. | Il numero letto è il confronto, $f(0)\oplus f(1)$.
 ( ) $f(0)=0$. | Anche $f=1$ dà la lettura $0$.
 (x) $f(0)$ e $f(1)$ sono uguali, e il loro valore resta ignoto. | $f=0$ e $f=1$ danno la stessa lettura.
 :::
 
-::: domanda A che serve l'ultima H
+::: domanda Funzione dell'ultima porta di Hadamard
 Togli l'ultima $H$ e misuri l'ingresso. Che cosa succede?
 ( ) Si legge il valore di $f$ in un ingresso a caso. | I valori sono finiti nei segni, e l'uscita è sempre $\ket-$.
 (x) Si legge $0$ o $1$ alla pari, qualunque sia $f$. | $\ket+$ e $\ket-$ danno le stesse probabilità.
 ( ) Si legge ancora la risposta giusta. | I segni sono presenti, e le probabilità sono tutte uguali.
 :::
 
-::: domanda Il conto delle domande
+::: domanda Criterio del numero di interrogazioni
 Perché si contano le domande alla scatola invece delle porte?
 ( ) Perché le porte $H$ sono gratuite. | Costano anche loro, e si contano a parte.
 ( ) Perché la scatola contiene una porta sola. | Può contenerne milioni.

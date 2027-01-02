@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema One formula for every power
+::: problema Generic power of a matrix
 A system changes at each step according to the matrix $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$. To know its state after $n$ steps we need the power $M^n$. Computing it for $n=2$ takes eight multiplications; for $n=50$ the direct calculation is long and hides the behaviour. Is there a formula that gives $M^n$ for any $n$?
 :::
 
@@ -35,7 +35,7 @@ The analogy has two limits.
 
 Before the calculation it is worth observing what happens when the same matrix is applied many times. In the lab the button “Put v where Av is” moves $\vect{v}$ to the direction of its image, bringing the length back to $1$. The green dots mark the positions it has gone through.
 
-::: previsione Where it ends up
+::: previsione Limiting direction of an orbit
 The matrix $M$ has eigenvectors $(2,1)$, with eigenvalue $3$, and $(1,1)$, with eigenvalue $2$. We start from $\vect{v}$ at $100°$ and apply $M$ many times. Towards which line does $\vect{v}$ go?
 ( ) That of $(1,1)$, because it is the closest.
 (x) That of $(2,1)$.
@@ -113,13 +113,13 @@ $PD$ too is read by columns: multiplying on the right by a diagonal matrix multi
 
 **From the factorisation to the eigenvectors.** Let $A=PDP^{-1}$. Then $AP=PD$. The $i$-th column of this equality says $A\vect{p}_i=d_i\vect{p}_i$, where $\vect{p}_i$ is the $i$-th column of $P$. The columns of an invertible matrix are independent and therefore non-zero: they are $n$ independent eigenvectors. $\square$
 
-::: approfondimento A criterion with the multiplicities
+::: approfondimento Diagonalisability criterion
 Eigenspaces of different eigenvalues share only the zero vector, and the union of their bases is an independent set. The independent eigenvectors are therefore as many as the sum of the geometric multiplicities. Over the complex numbers the sum of the algebraic multiplicities is $n$. The matrix is diagonalisable exactly when, for every eigenvalue, the two multiplicities coincide.
 :::
 
 ## Worked examples {#esempi}
 
-::: esempio The formula for the powers of M
+::: esempio Closed formula for $M^n$
 Diagonalise $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ and derive $M^n$.
 
 **Eigenvalues and eigenvectors.** The previous lesson found $\lambda=3$ with $(2,1)$ and $\lambda=2$ with $(1,1)$. The eigenvalues are distinct, so the eigenvectors are independent and the procedure goes through.
@@ -141,7 +141,7 @@ $$M^n=P\begin{pmatrix}3^n&0\\0&2^n\end{pmatrix}P^{-1}=\begin{pmatrix}2\cdot 3^n-
 **What we read in it.** For large $n$ the terms with $3^n$ dominate. The two columns become almost multiples of $(2,1)$, the eigenvector of the larger eigenvalue: this is what the lab has shown.
 :::
 
-::: esempio A double eigenvalue that behaves well
+::: esempio Diagonalisable matrix with a double eigenvalue
 Diagonalise $A=\begin{pmatrix}2&0&0\\1&2&1\\-1&0&1\end{pmatrix}$.
 
 **The polynomial.** Expanding along the first row, which contains two zeros, $p(\lambda)=(2-\lambda)\big[(2-\lambda)(1-\lambda)-0\big]=(2-\lambda)^2(1-\lambda)$. The eigenvalue $2$ is double, so its directions have to be counted.
@@ -159,21 +159,21 @@ $$P=\begin{pmatrix}0&1&0\\1&0&1\\0&-1&-1\end{pmatrix},\qquad D=\begin{pmatrix}2&
 
 ## Common mistakes {#errori}
 
-::: errore Different orders in P and in D
+::: errore Different orders in $P$ and in $D$
 If the first column of $P$ is the eigenvector of $3$ and the first number of $D$ is $2$, the product $PDP^{-1}$ gives another matrix. The order can be chosen freely, provided it is the same in the two matrices. The check $AP=PD$ reveals the swap at once.
 :::
 
-::: errore Swapping $PDP^{-1}$ with $P^{-1}DP$
+::: errore Swap of $PDP^{-1}$ and $P^{-1}DP$
 The two expressions look equivalent and give different results. To remember the right order it is enough to follow the vector: it first meets $P^{-1}$, which takes it to the coordinates of the eigenvectors, and so $P^{-1}$ stands on the right.
 :::
 
-::: errore Confusing diagonalisable with invertible
+::: errore Diagonalisability confused with invertibility
 They are independent properties. The shear $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ is invertible and resists diagonalisation. The projection $\begin{pmatrix}1/2&1/2\\1/2&1/2\end{pmatrix}$ can be diagonalised and has no inverse, because it has eigenvalue $0$. Invertibility depends on the absence of the eigenvalue zero; diagonalisability on the number of eigenvectors.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the three matrices to the original one [base]
+::: esercizio Matrix from a given diagonalisation [base]
 Compute $A=PDP^{-1}$ with $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and $D=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
 >>> soluzione
 **The inverse.** $\det P=-1-1=-2$, so $P^{-1}=-\tfrac12\begin{pmatrix}-1&-1\\-1&1\end{pmatrix}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
@@ -183,7 +183,7 @@ Compute $A=PDP^{-1}$ with $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ and $D=\begi
 **The second product.** $PDP^{-1}=\tfrac12\begin{pmatrix}3+1&3-1\\3-1&3+1\end{pmatrix}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. It is the matrix with which the station began.
 :::
 
-::: esercizio Diagonalising from scratch [base]
+::: esercizio Complete diagonalisation [base]
 Diagonalise $B=\begin{pmatrix}4&1\\2&3\end{pmatrix}$, writing $P$, $D$ and $P^{-1}$.
 >>> soluzione
 **The eigenvalues.** Trace $7$, determinant $10$: $\lambda^2-7\lambda+10=(\lambda-5)(\lambda-2)$, so $5$ and $2$.
@@ -195,7 +195,7 @@ Diagonalise $B=\begin{pmatrix}4&1\\2&3\end{pmatrix}$, writing $P$, $D$ and $P^{-
 **The inverse.** $\det P=-3$, so $P^{-1}=-\tfrac13\begin{pmatrix}-2&-1\\-1&1\end{pmatrix}=\tfrac13\begin{pmatrix}2&1\\1&-1\end{pmatrix}$.
 :::
 
-::: esercizio A cube through the eigenvalues [medio]
+::: esercizio Third power by diagonalisation [medio]
 Use the previous diagonalisation to compute $B^3$. Compare with the direct calculation.
 >>> soluzione
 **The powers of the numbers.** $D^3$ has $5^3=125$ and $2^3=8$ on the diagonal.
@@ -207,7 +207,7 @@ Use the previous diagonalisation to compute $B^3$. Compare with the direct calcu
 **The comparison.** $B^2=\begin{pmatrix}18&7\\14&11\end{pmatrix}$ and $B^2B=\begin{pmatrix}72+14&18+21\\56+22&14+33\end{pmatrix}=\begin{pmatrix}86&39\\78&47\end{pmatrix}$. The results agree.
 :::
 
-::: esercizio The square root of a matrix [medio]
+::: esercizio Square root of a matrix [medio]
 Find a matrix $R$ such that $R^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
 >>> soluzione
 **The idea.** If $A=PDP^{-1}$ and $E$ is a diagonal matrix with $E^2=D$, then $R=PEP^{-1}$ satisfies $R^2=PE^2P^{-1}=A$. It is enough to take the root of the eigenvalues.
@@ -219,7 +219,7 @@ Find a matrix $R$ such that $R^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
 **The result.** $P=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ is the matrix of the first exercise, and $E$ coincides with its $D$. So $R=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Indeed $R^2=\begin{pmatrix}4+1&2+2\\2+2&1+4\end{pmatrix}$. Choosing $-3$ or $-1$ gives three more roots.
 :::
 
-::: esercizio A matrix annihilates its own polynomial [avanzato]
+::: esercizio Cayley-Hamilton theorem [avanzato]
 Let $A$ be diagonalisable with characteristic polynomial $p$. Prove that $p(A)$ is the zero matrix, where in $p(A)$ the constant term is multiplied by $I$. Use the result to compute $M^{-1}$ when $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$.
 >>> soluzione
 **The polynomial and the diagonalisation.** Since $A^k=PD^kP^{-1}$, adding up the terms we have $p(A)=P\,p(D)\,P^{-1}$.
@@ -233,21 +233,21 @@ Let $A$ be diagonalisable with characteristic polynomial $p$. Prove that $p(A)$ 
 
 ## Did you get it? {#domande}
 
-::: domanda The shear
+::: domanda Non-diagonalisability of the shear
 Why does the matrix $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ have no diagonalisation?
 ( ) Because its determinant is $1$. | The determinant has nothing to do with it: the identity matrix has determinant $1$ and is already diagonal.
 ( ) Because symmetry is absent. | $M=\begin{pmatrix}4&-2\\1&1\end{pmatrix}$ lacks symmetry too, and yet it can be diagonalised. Symmetry guarantees diagonalisation, and many other matrices admit it.
 (x) Because the eigenvectors all lie on a single line. | The only eigenvalue is $1$, and its eigenspace is the line of $(1,0)$. A basis of the plane needs two directions.
 :::
 
-::: domanda Swapping two columns
+::: domanda Permutation of the columns of $P$
 In a correct diagonalisation $A=PDP^{-1}$ the first and second columns of $P$ are swapped. What must be done for the equality to stay true?
 (x) Swap the first and second numbers on the diagonal of $D$ as well. | Each eigenvalue must occupy the same place as its eigenvector. $P^{-1}$ must also be recomputed from the new $P$.
 ( ) Change the sign of $D$. | Swapping the columns changes the sign of the determinant of $P$, and the eigenvalues stay the same.
 ( ) Nothing: the order of the columns does not matter. | The order can be chosen freely, provided it is the same in $P$ and in $D$. Changing it in $P$ alone breaks the correspondence.
 :::
 
-::: domanda The long-run behaviour
+::: domanda Asymptotic behaviour of the powers
 A $2\times 2$ matrix is written $PDP^{-1}$ with $D=\begin{pmatrix}1&0\\0&\tfrac12\end{pmatrix}$. What happens to $A^n$ as $n$ grows?
 ( ) It tends to the zero matrix. | Only the part tied to $\tfrac12$ tends to zero. The eigenvalue $1$ stays $1$ at every power.
 (x) It tends to a matrix that preserves the vectors along the first eigendirection and annihilates those along the second. | $D^n$ tends to $\begin{pmatrix}1&0\\0&0\end{pmatrix}$, and $PD^nP^{-1}$ tends to the projection onto the first eigendirection, parallel to the second.

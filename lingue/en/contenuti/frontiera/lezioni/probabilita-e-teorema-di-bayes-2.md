@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two bets that look the same
+::: problema Chevalier de Méré's bets
 A gambler of the seventeenth century won by betting that he would get at least one six in four throws of a die. He moved to a bet that seemed identical to him: at least one double six in twenty-four throws of two dice. The double six is six times rarer, and the throws are six times as many. Yet he began to lose. Why?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Four and twenty-four
+::: previsione Four throws and twenty-four double throws
 Which of the two bets exceeds one half?
 ( ) Both, with the same value: $\tfrac46=\tfrac{24}{36}$.
 (x) Only the first, by a little.
@@ -81,7 +81,7 @@ If the events $H_1,\dots,H_n$ are disjoint and cover $\Omega$, then $P(E)=\sum_i
 | $A$ and $B$ | $P(A\mid B)\,P(B)$ | always |
 | at least one of $n$ | $1-(1-p)^n$ | independent, all with probability $p$ |
 
-::: approfondimento What a probability measures
+::: approfondimento Interpretations of probability
 For some, probability is a frequency: the share approached by the number of successes when the experiment is repeated many times. For others it is a degree of confidence, the one a coherent person translates into acceptable bets. The first reading suits dice and the parts from a factory; the second also applies to unique facts, such as the outcome of a trial or the presence of water on a certain planet. The axioms, written by Kolmogorov in 1933, hold for both: Bruno de Finetti showed that whoever bets while violating them can be led to a certain loss. The disagreement concerns the meaning of the numbers, and the rules of calculation remain shared.
 :::
 
@@ -97,7 +97,7 @@ For some, probability is a frequency: the share approached by the number of succ
 
 ## Worked examples {#esempi}
 
-::: esempio Three servers and an error
+::: esempio Total probability and cause of an error
 A site distributes its requests to three servers: $50\%$ to the first, $30\%$ to the second, $20\%$ to the third. The requests that fail are one in a thousand, five in a thousand and twenty in a thousand. How many fail in all? A request has failed: where does it come from?
 
 **The total.** $0.5\cdot 0.001+0.3\cdot 0.005+0.2\cdot 0.02=0.0005+0.0015+0.004=0.006$.
@@ -107,7 +107,7 @@ A site distributes its requests to three servers: $50\%$ to the first, $30\%$ to
 **The decision.** It is best to repair the third, which receives a fifth of the traffic and causes two thirds of the failures.
 :::
 
-::: esempio Independent in pairs, linked in three
+::: esempio Pairwise and mutual independence
 Two fair coins are tossed. $A$: the first gives heads. $B$: the second gives heads. $C$: the two coins give the same result. Are they independent?
 
 **The pairs.** Each event has probability $\tfrac12$. $A\cap B$, $A\cap C$ and $B\cap C$ coincide with “heads and heads”, of probability $\tfrac14=\tfrac12\cdot\tfrac12$: two by two they are independent.
@@ -117,7 +117,7 @@ Two fair coins are tossed. $A$: the first gives heads. $B$: the second gives hea
 **The use.** Disk arrays with a parity bit rely on this property: each disk, alone, says nothing about the contents of the others, and two together rebuild the third.
 :::
 
-::: esempio Backup copies
+::: esempio Reliability of multiple copies
 A disk fails within a year with probability $0.02$. With three copies on independent disks, how likely is it to lose everything? And if the three disks were in the same room, with one fire a year in a thousand?
 
 **Independent.** $0.02^3=0.000008$: eight cases in a million.
@@ -129,21 +129,21 @@ A disk fails within a year with probability $0.02$. With three copies on indepen
 
 ## Common mistakes {#errori}
 
-::: errore Confusing disjoint and independent
+::: errore Disjoint events believed independent
 Two disjoint events of positive probability are as linked as they can be: if one happens, the other becomes impossible. Independence requires their common part to have weight $P(A)P(B)$, greater than zero.
 :::
 
-::: errore Adding the probabilities of overlapping events
+::: errore Sum of probabilities of overlapping events
 The sum $P(A)+P(B)$ is always an upper limit for $P(A\cup B)$, and can exceed one. For “at least one” it is almost always best to go through the opposite, “none”.
 :::
 
-::: errore Multiplying out of habit
+::: errore Product rule without independence
 The product rule is an assumption about the world. Before using it we ask whether there is a cause capable of moving the two events together: the same electric supply, the same weather, the same programmer.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Hearts or picture cards [base]
+::: esercizio Union of two events on a deck [base]
 From a pack of $52$ cards, with three picture cards per suit, one card is drawn. How likely is it to be a heart or a picture card? Are the two events independent?
 >>> soluzione
 **The union.** $\tfrac{13}{52}+\tfrac{12}{52}-\tfrac{3}{52}=\tfrac{22}{52}=\tfrac{11}{26}$.
@@ -151,7 +151,7 @@ From a pack of $52$ cards, with three picture cards per suit, one card is drawn.
 **Independence.** $\tfrac14\cdot\tfrac{12}{52}=\tfrac{3}{52}$, exactly the common part: they are independent, because each suit has the same share of picture cards.
 :::
 
-::: esercizio Ten packets [base]
+::: esercizio Packet loss in a sequence [base]
 Each data packet is lost with probability $0.02$, independently of the others. How likely is it that out of ten at least one is lost?
 >>> soluzione
 **The opposite.** They all arrive: $0.98^{10}\approx 0.817$.
@@ -159,7 +159,7 @@ Each data packet is lost with probability $0.02$, independently of the others. H
 **The answer.** About $0.183$. The sum $10\cdot 0.02=0.2$ is an upper limit, close because double losses are rare.
 :::
 
-::: esercizio Finding the intersection [medio]
+::: esercizio Independence from the intersection [medio]
 $P(A)=0.5$, $P(B)=0.4$, $P(A\cup B)=0.7$. Are the two events independent? What is $P(A\mid B^c)$?
 >>> soluzione
 **The intersection.** $0.5+0.4-0.7=0.2$.
@@ -169,7 +169,7 @@ $P(A)=0.5$, $P(B)=0.4$, $P(A\cup B)=0.7$. Are the two events independent? What i
 **The conditional.** $P(A\mid B^c)=\tfrac{0.5-0.2}{0.6}=0.5$, as it must be.
 :::
 
-::: esercizio Three ten per cent risks [medio]
+::: esercizio Bounds on the probability of a union [medio]
 Three failures have probability $0.1$ each. Between which values can the probability that at least one happens lie? What is it if they are independent?
 >>> soluzione
 **The largest.** Disjoint: $0.3$.
@@ -179,7 +179,7 @@ Three failures have probability $0.1$ each. Between which values can the probabi
 **Independent.** $1-0.9^3=0.271$.
 :::
 
-::: esercizio Birthdays [avanzato]
+::: esercizio Birthday paradox [avanzato]
 In a class of $23$ people, with $365$ equally likely days, how likely is it that two celebrate on the same day? Find also a simple approximation for $n$ people.
 >>> soluzione
 **The opposite.** All different: the second person avoids one day, the third two, and so on. $\prod_{k=1}^{22}\left(1-\tfrac{k}{365}\right)\approx 0.493$.
@@ -193,21 +193,21 @@ In a class of $23$ people, with $365$ equally likely days, how likely is it that
 
 ## Did you get it? {#domande}
 
-::: domanda Disjoint
+::: domanda Properties of two disjoint events
 $A$ and $B$ are disjoint, with $P(A)=0.3$ and $P(B)=0.2$. What can we say?
 ( ) They are independent, because they have nothing in common. | If $A$ happens, the probability of $B$ goes from $0.2$ to zero: the link is strong.
 (x) $P(A\cup B)=0.5$, and they are dependent. | The sum holds because they are disjoint; $P(A\cap B)=0$ differs from $0.06$.
 ( ) $P(A\cup B)=0.44$. | This would be the value for independent events: $0.5-0.06$.
 :::
 
-::: domanda Ten heads in a row
+::: domanda Absence of memory in coin tosses
 A fair coin has given heads ten times in a row. How likely is heads at the eleventh toss?
 ( ) Less than $\tfrac12$: tails is overdue. | The coin has no memory: the tosses are independent.
 (x) $\tfrac12$. | Fairness is given as certain. If it were in doubt, ten heads would cast suspicion on the coin.
 ( ) $\tfrac1{2^{11}}$. | It is the probability, calculated at the beginning, of eleven heads; ten have already happened.
 :::
 
-::: domanda At least one
+::: domanda Probability of at least one success
 A target is hit with probability $0.2$ at each shot, independently. How likely is it to be hit at least once in three shots?
 ( ) $0.6$. | It is the mean number of hits; it counts the lucky series two or three times.
 ( ) $0.008$. | It is the probability of three hits out of three.

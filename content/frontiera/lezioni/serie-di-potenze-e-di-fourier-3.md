@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Lo stesso la, due strumenti
+::: problema Timbro e contenuto armonico
 Un flauto e un violino suonano la stessa nota, $440$ vibrazioni al secondo. L'orecchio li distingue in un istante. Le due onde si ripetono con lo stesso periodo e hanno forma diversa: morbida la prima, spigolosa la seconda. Come si descrive una forma con dei numeri, in modo da poterla misurare, trasmettere e ricostruire?
 :::
 
@@ -31,7 +31,7 @@ L'analogia dell'altalena ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Fabbricare uno spigolo
+::: previsione Onda quadra come somma di seni
 L'onda quadra vale $1$ per mezzo periodo e $-1$ per l'altro mezzo. Ha angoli retti, i seni sono lisci. Quali armoniche servono?
 ( ) soltanto la prima
 ( ) tutte, con lo stesso peso
@@ -90,7 +90,7 @@ La serie converge a $f$? Il **teorema di Dirichlet** dà una risposta comoda: se
 | dente di sega: $x$ su $(-\pi,\pi)$ | $2\left(\sin x-\tfrac{\sin2x}2+\tfrac{\sin3x}3-\dots\right)$ |
 | triangolare: $\lvert x\rvert$ su $[-\pi,\pi]$ | $\tfrac\pi2-\tfrac4\pi\left(\cos x+\tfrac{\cos3x}9+\tfrac{\cos5x}{25}+\dots\right)$ |
 
-::: approfondimento Il prefetto che scaldava anelli
+::: approfondimento Fourier e la propagazione del calore
 Joseph Fourier studiava come si raffredda un anello di metallo scaldato in un punto. Nel 1807 presentò all'Accademia di Parigi un'idea scandalosa: qualunque distribuzione di temperatura, anche con salti, è una somma di seni e coseni. Lagrange si oppose con forza, perché una somma di funzioni lisce gli sembrava incapace di fare uno spigolo. Fourier intanto era prefetto dell'Isère, faceva bonificare paludi e curava l'edizione dei materiali raccolti in Egitto con Napoleone. Il suo trattato uscì soltanto nel 1822. Aveva ragione nella sostanza e torto nelle dimostrazioni, e per rimediare Dirichlet, Riemann, Cantor e Lebesgue dovettero chiarire che cosa sono una funzione, un integrale e un insieme infinito. Poche idee pratiche hanno prodotto tanta teoria.
 :::
 
@@ -102,7 +102,7 @@ Joseph Fourier studiava come si raffredda un anello di metallo scaldato in un pu
 
 ## Esempi svolti {#esempi}
 
-::: esempio L'onda quadra
+::: esempio Coefficienti dell'onda quadra
 $f(x)=1$ su $(0,\pi)$, $-1$ su $(-\pi,0)$.
 
 **La parità.** È dispari: $a_n=0$ per ogni $n$. Per $b_n$ il prodotto di due dispari è pari, e basta il doppio di mezza area.
@@ -114,7 +114,7 @@ $f(x)=1$ su $(0,\pi)$, $-1$ su $(-\pi,0)$.
 **Un controllo gratuito.** In $x=\tfrac\pi2$ la serie dà $1=\tfrac4\pi\left(1-\tfrac13+\tfrac15-\dots\right)$, che è la formula di Leibniz per $\tfrac\pi4$.
 :::
 
-::: esempio Il dente di sega di un violino
+::: esempio Onda a dente di sega
 La corda di un violino, trascinata dall'archetto, segue quasi un dente di sega: $f(x)=x$ su $(-\pi,\pi)$. Quali sono i coefficienti?
 
 **La parità.** Ancora dispari: soltanto seni.
@@ -159,21 +159,21 @@ Per l'onda mista gli ingredienti escono esatti. Per le altre due cento campioni 
 
 ## Gli errori tipici {#errori}
 
-::: errore Dimenticare la metà di a₀
+::: errore Coefficiente $a_0$ e valore medio
 $a_0=\tfrac1\pi\int f$ è il doppio della media. Nella serie compare $\tfrac{a_0}2$, così che la formula degli $a_n$ valga anche per $n=0$.
 :::
 
-::: errore Integrare su un tratto che non è un periodo
+::: errore Ortogonalità fuori da un periodo intero
 Su $[0,\pi]$ il seno e il coseno hanno prodotto con integrale diverso da zero in molti casi. Il setaccio funziona su un periodo intero.
 :::
 
-::: errore Aspettarsi il valore della funzione in un salto
+::: errore Valore della serie in un salto
 In $x=0$ la serie dell'onda quadra vale $0$, qualunque valore si sia assegnato a $f(0)$. Nei salti la serie sceglie sempre il punto a metà.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Leggere senza integrare [base]
+::: esercizio Coefficienti letti direttamente [base]
 Trova i coefficienti di Fourier di $f(x)=3+2\sin x-\cos4x$ e di $g(x)=\sin^2x$.
 >>> soluzione
 **La prima.** È già scritta come serie: $a_0=6$, $b_1=2$, $a_4=-1$, gli altri zero.
@@ -181,7 +181,7 @@ Trova i coefficienti di Fourier di $f(x)=3+2\sin x-\cos4x$ e di $g(x)=\sin^2x$.
 **La seconda.** $\sin^2x=\tfrac12-\tfrac12\cos2x$: $a_0=1$, $a_2=-\tfrac12$. Un'identità vale quanto un integrale.
 :::
 
-::: esercizio Che cosa manca [base]
+::: esercizio Parità e coefficienti nulli [base]
 Senza calcolare, di' quali coefficienti sono nulli per $x^3$ su $(-\pi,\pi)$, per $|\sin x|$ e per $x\cos x$ su $(-\pi,\pi)$.
 >>> soluzione
 **La prima e la terza.** Sono dispari: tutti gli $a_n$ sono zero, media compresa.
@@ -189,7 +189,7 @@ Senza calcolare, di' quali coefficienti sono nulli per $x^3$ su $(-\pi,\pi)$, pe
 **La seconda.** È pari: $b_n=0$. Inoltre si ripete ogni $\pi$, quindi mancano le armoniche dispari: restano $\cos2x,\cos4x,\dots$ e la media $\tfrac2\pi$.
 :::
 
-::: esercizio Un impulso ripetuto [medio]
+::: esercizio Treno di impulsi rettangolari [medio]
 $f$ vale $1$ per $|x|<\tfrac\pi6$ e $0$ nel resto del periodo. Trova i coefficienti. Quale armonica sparisce per prima?
 >>> soluzione
 **La media.** $\tfrac1{2\pi}\cdot\tfrac\pi3=\tfrac16$.
@@ -199,7 +199,7 @@ $f$ vale $1$ per $|x|<\tfrac\pi6$ e $0$ nel resto del periodo. Trova i coefficie
 **Lo zero.** $\sin\tfrac{n\pi}6=0$ la prima volta per $n=6$: in un impulso largo un sesto di periodo sta esattamente un'oscillazione intera di $\cos6x$, che si annulla da sola. Un impulso più stretto sposta lo zero più in alto: segnali brevi occupano molte frequenze.
 :::
 
-::: esercizio Cambiare periodo [medio]
+::: esercizio Spettro di un'onda quadra da $1$ kHz [medio]
 Un'onda quadra tra $-5$ V e $5$ V ha frequenza $1$ kHz. Quali frequenze contiene, e con quali ampiezze le prime tre?
 >>> soluzione
 **Le frequenze.** I multipli dispari: $1$, $3$, $5$ kHz e così via.
@@ -207,7 +207,7 @@ Un'onda quadra tra $-5$ V e $5$ V ha frequenza $1$ kHz. Quali frequenze contiene
 **Le ampiezze.** $5\cdot\tfrac4{\pi n}$: $6{,}37$ V, $2{,}12$ V, $1{,}27$ V. La prima armonica è più alta dell'onda stessa, e le altre la correggono.
 :::
 
-::: esercizio La somma di Eulero [avanzato]
+::: esercizio Problema di Basilea [avanzato]
 Calcola la serie di Fourier di $f(x)=x^2$ su $[-\pi,\pi]$ e, scegliendo un punto, trova $\sum_{n\ge1}\tfrac1{n^2}$.
 >>> soluzione
 **La media.** $\tfrac1{2\pi}\int_{-\pi}^\pi x^2dx=\tfrac{\pi^2}3$.
@@ -221,21 +221,21 @@ Calcola la serie di Fourier di $f(x)=x^2$ su $[-\pi,\pi]$ e, scegliendo un punto
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa misura un coefficiente
+::: domanda Significato di un coefficiente nullo
 $b_7=0$ per una certa onda. Che cosa significa?
 ( ) L'onda si annulla sette volte in un periodo. | Il coefficiente è una media, e tace sugli zeri.
 (x) L'onda è perpendicolare a $\sin7x$. | Il prodotto delle due ha media zero su un periodo.
 ( ) La frequenza $7$ è assente del tutto. | Potrebbe esserci $\cos7x$: serve anche $a_7=0$.
 :::
 
-::: domanda Regolarità e velocità
+::: domanda Regolarità e decadimento dei coefficienti
 Di due onde, una ha coefficienti che calano come $\tfrac1n$, l'altra come $\tfrac1{n^3}$. Quale ha un salto?
 (x) La prima. | Un salto lascia nella ricetta un calo lento come $\tfrac1n$.
 ( ) La seconda. | Coefficienti che calano in fretta indicano un'onda molto liscia.
 ( ) Impossibile dirlo. | La velocità del calo è proprio l'impronta della regolarità.
 :::
 
-::: domanda La somma parziale
+::: domanda Migliore approssimazione quadratica
 Si vuole approssimare $f$ con $\alpha+\beta\sin x$ rendendo minimo lo scarto quadratico medio. Quali valori scegliere?
 ( ) Quelli che fanno passare la curva per due punti di $f$. | La curva passerebbe per i due punti e potrebbe sbagliare molto altrove.
 (x) La media di $f$ e $b_1$. | I coefficienti di Fourier sono la proiezione, e la proiezione è il punto più vicino.

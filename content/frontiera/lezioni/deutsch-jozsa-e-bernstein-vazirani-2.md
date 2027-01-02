@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quante domande per esserne sicuri?
+::: problema Certezza sul tipo di una funzione
 Una funzione $f$ prende $20$ bit e restituisce $0$ o $1$. Ti garantiscono che appartiene a uno di due tipi: vale lo stesso per tutti gli ingressi, oppure vale $0$ esattamente per metà e $1$ per l'altra metà. Chiedi il valore in $500\,000$ ingressi, e trovi sempre $0$. Puoi concludere che è costante?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Il laboratorio ha tre qubit di ingresso e quindi otto valori di $f$. In alto si scelgono i valori toccando le caselle, sotto si vede che cosa si legge alla fine, con la sua probabilità.
 
-::: previsione Un solo uno
+::: previsione Funzione con un solo valore unitario
 Questa $f$ vale $1$ in un ingresso solo degli otto, quindi non mantiene la promessa. Con quale probabilità si legge $000$?
 ( ) Zero, perché $f$ è diversa da una costante.
 ( ) $\tfrac78$, cioè la quota degli zeri.
@@ -83,7 +83,7 @@ $$\widehat f(y)=\frac1{2^n}\sum_x(-1)^{f(x)\oplus x\cdot y},\qquad P(y)=\widehat
 
 Il numero $\widehat f(y)$ misura quanto $f$ somiglia alla parità $x\cdot y$: vale $\pm1$ se coincidono sempre o mai, $0$ se coincidono metà delle volte. L'insieme di questi $2^n$ numeri è la **trasformata di Walsh** di $f$, usata da decenni nella teoria dei codici e nei cifrari.
 
-::: approfondimento Un vantaggio che svanisce con una moneta
+::: approfondimento Algoritmi casuali e vantaggio reale
 Il confronto fra $1$ e $2^{n-1}+1$ riguarda chi pretende la certezza. Accettando un piccolo rischio, una macchina ordinaria sceglie ingressi a caso. Se $f$ è divisa a metà, dopo $k$ domande le risposte sono tutte uguali con probabilità di circa $2^{1-k}$: con $k=21$ il rischio è uno su un milione, qualunque sia $n$. Venti domande contro una sono un guadagno modesto. Il risultato di Deutsch e Jozsa separa le macchine quantistiche da quelle che non sbagliano mai; per separarle da quelle che possono tirare monete serve il problema di Simon, [due lezioni più avanti](unit:deutsch-jozsa-e-bernstein-vazirani-4).
 :::
 
@@ -101,7 +101,7 @@ Per $y=0\cdots0$ il prodotto $x\cdot y$ è sempre $0$ e resta la somma dei segni
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quattro ingressi, a mano
+::: esempio Funzione di due bit divisa a metà
 $f$ ha due bit e valori $f=(0,1,1,0)$ per $x=00,01,10,11$. Quale coppia si legge?
 
 **I segni.** $+,-,-,+$.
@@ -111,7 +111,7 @@ $f$ ha due bit e valori $f=(0,1,1,0)$ per $x=00,01,10,11$. Quale coppia si legge
 **La lettura.** Si legge sempre $11$. La funzione è infatti $x_1\oplus x_0=x\cdot11$, e la lettura la nomina.
 :::
 
-::: esempio Un controllo di qualità
+::: esempio Rivelazione di un guasto
 Un circuito dovrebbe dare sempre $0$ su $30$ bit. Il guasto che si teme lo fa sbagliare su esattamente metà degli ingressi. Con quante prove a caso, su una macchina ordinaria, il rischio di non accorgersene scende sotto uno su un miliardo?
 
 **Una prova.** Un ingresso a caso rivela il guasto metà delle volte.
@@ -121,7 +121,7 @@ Un circuito dovrebbe dare sempre $0$ su $30$ bit. Il guasto che si teme lo fa sb
 **La lettura.** Trenta prove di una scatola ordinaria sono poca cosa. Nella pratica nessuno sceglierebbe qui una macchina quantistica.
 :::
 
-::: esempio Fuori dalla promessa
+::: esempio Probabilità fuori dalla promessa
 Su $n$ bit, $f$ vale $1$ in $m$ ingressi. Quale probabilità ha la lettura $0\cdots0$? Che cosa si sa se la si legge, senza nessuna promessa?
 
 **La somma.** $(2^n-m)-m=2^n-2m$, quindi $P=\Bigl(1-\dfrac{2m}{2^n}\Bigr)^2$.
@@ -168,21 +168,21 @@ La prima colonna è la probabilità di leggere $000$: uno per la costante, zero 
 
 ## Gli errori tipici {#errori}
 
-::: errore Dire che è esponenzialmente più veloce di ogni macchina ordinaria
+::: errore Vantaggio esteso agli algoritmi casuali
 Lo è rispetto alle macchine a cui è vietato sbagliare. Una macchina ordinaria che sceglie ingressi a caso risponde con venti domande e un rischio trascurabile.
 :::
 
-::: errore Leggere un solo qubit
+::: errore Lettura di un solo qubit
 La risposta «costante» richiede che siano a zero **tutti** gli $n$ qubit. Una funzione divisa a metà può lasciare a zero molti di essi, come $f(x)=x_0$, che dà sempre $0\cdots01$.
 :::
 
-::: errore Usare l'algoritmo senza la promessa
+::: errore Applicazione senza la promessa
 Se $f$ può essere qualunque, leggere $0\cdots0$ dice poco: capita spesso con le funzioni quasi costanti. Una lettura diversa, invece, dimostra sempre che $f$ è variabile.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio I segni di uno stato [base]
+::: esercizio Segni di una trasformata di Hadamard [base]
 Scrivi $H^{\otimes3}\ket{101}$. Quali configurazioni hanno il segno meno?
 >>> soluzione
 **La regola.** Il segno è $(-1)^{101\cdot y}=(-1)^{y_2+y_0}$: conta soltanto se il primo e l'ultimo bit di $y$ sono diversi.
@@ -190,7 +190,7 @@ Scrivi $H^{\otimes3}\ket{101}$. Quali configurazioni hanno il segno meno?
 **L'elenco.** Meno per $001$, $011$, $100$, $110$; più per $000$, $010$, $101$, $111$. Ogni termine ha modulo $\tfrac1{\sqrt8}$.
 :::
 
-::: esercizio Tre uno su otto [base]
+::: esercizio Funzione con tre valori unitari [base]
 $f$ su tre bit vale $1$ in tre ingressi. Con quale probabilità si legge $000$? E se gli uno sono cinque?
 >>> soluzione
 **Tre.** La media dei segni è $\tfrac{5-3}8=\tfrac14$: probabilità $\tfrac1{16}$.
@@ -198,7 +198,7 @@ $f$ su tre bit vale $1$ in tre ingressi. Con quale probabilità si legge $000$? 
 **Cinque.** La media è $\tfrac{3-5}8=-\tfrac14$: la probabilità è la stessa. Scambiare gli $0$ con gli $1$ cambia un segno comune.
 :::
 
-::: esercizio Il prodotto di due bit [medio]
+::: esercizio Spettro del prodotto di due bit [medio]
 Sia $f(x_1,x_0)=x_1x_0$. Calcola la probabilità delle quattro letture. A quale parità somiglia di più questa funzione?
 >>> soluzione
 **I segni.** $+,+,+,-$.
@@ -208,7 +208,7 @@ Sia $f(x_1,x_0)=x_1x_0$. Calcola la probabilità delle quattro letture. A quale 
 **La risposta.** Ogni lettura ha probabilità $\tfrac14$: $f$ è alla stessa distanza da tutte le parità. Funzioni di questo tipo sono preziose nei cifrari, perché nessuna regola lineare le approssima bene.
 :::
 
-::: esercizio Rischio e domande [medio]
+::: esercizio Rischio di un algoritmo casuale [medio]
 Una macchina ordinaria fa $k$ domande a caso a una funzione divisa a metà e dichiara «costante» se le risposte sono tutte uguali. Dimostra che sbaglia con probabilità $2^{1-k}$, se gli ingressi possono ripetersi. Con quante domande il rischio scende sotto l'$1\%$?
 >>> soluzione
 **Il conto.** La prima risposta è qualunque. Ognuna delle altre $k-1$ è uguale a quella con probabilità $\tfrac12$: in tutto $\left(\tfrac12\right)^{k-1}=2^{1-k}$.
@@ -216,7 +216,7 @@ Una macchina ordinaria fa $k$ domande a caso a una funzione divisa a metà e dic
 **L'un per cento.** $2^{1-k}<0{,}01$ chiede $2^{k-1}>100$, cioè $k-1\ge7$: bastano $8$ domande, con rischio $\tfrac1{128}\approx0{,}8\%$.
 :::
 
-::: esercizio Letture certe [avanzato]
+::: esercizio Identità di Parseval e letture certe [avanzato]
 Dimostra che la somma di tutte le $\widehat f(y)^2$ è $1$. Poi mostra che se una stringa $y$ esce con certezza, allora $f(x)=x\cdot y$ per tutti gli $x$, oppure $f(x)=x\cdot y\oplus1$ per tutti gli $x$.
 >>> soluzione
 **La somma.** $\widehat f(y)$ sono le ampiezze finali, e le porte conservano la lunghezza dello stato: la somma dei quadrati è $1$.
@@ -228,21 +228,21 @@ Dimostra che la somma di tutte le $\widehat f(y)^2$ è $1$. Poi mostra che se un
 
 ## Hai capito? {#domande}
 
-::: domanda Dopo la lettura
+::: domanda Conclusione da una lettura non nulla
 Sai che $f$ è costante oppure divisa a metà, e leggi $0100$. Che cosa concludi?
 (x) Che $f$ è divisa a metà, con certezza. | Una costante dà sempre $0000$.
 ( ) Che $f$ vale $1$ nell'ingresso $0100$. | La stringa nasce dalle ultime $H$, e nessuno l'ha scelta come ingresso.
 ( ) Che $f$ è probabilmente divisa a metà. | Una costante dà $0100$ con probabilità zero, e la conclusione è certa.
 :::
 
-::: domanda Un confronto onesto
+::: domanda Formulazione corretta del vantaggio
 Qual è il modo corretto di descrivere il vantaggio?
 (x) Una domanda contro $2^{n-1}+1$ per avere la certezza, poche decine se si accetta un piccolo rischio. | I due confronti rispondono a pretese diverse.
 ( ) Nessun vantaggio, perché le macchine ordinarie possono tirare monete. | Resta la certezza con una domanda sola.
 ( ) Una domanda contro $2^{n-1}+1$, per qualunque macchina ordinaria. | Con le scelte casuali ne bastano poche decine.
 :::
 
-::: domanda Che cosa sente la casella 000
+::: domanda Ampiezza della configurazione nulla
 Due funzioni su tre bit valgono $1$ in quattro ingressi, ma in posti diversi. Che cosa hanno in comune le loro letture?
 ( ) Nulla, perché ogni funzione ha letture sue. | La casella $000$ dipende soltanto da quanti sono gli uno.
 (x) $000$ non esce per nessuna delle due. | La somma dei segni è zero in entrambi i casi.

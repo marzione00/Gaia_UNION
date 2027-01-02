@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Tre strade o cinque ¦ Three roads or five
+::: problema Percorso minimo con archi pesati ¦ Shortest path with weighted edges
 Il navigatore deve portarti da $A$ a $H$. C'è un percorso di tre strade che richiede $25$ minuti, e uno di cinque che ne richiede $23$. Quale propone? E come fa a essere sicuro che fra tutti i percorsi della città non ce ne sia uno migliore?
 @ The navigator must take you from $A$ to $H$. There is a route of three roads that takes $25$ minutes, and one of five that takes $23$. Which does it suggest? And how can it be sure that among all the routes of the city there is no better one?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A pipe has a positive length. If an edge had a negative cost, a gain, the reasoning "whoever is nearest is settled" would collapse.
 
 # esperimento
-::: previsione Un semaforo su ogni strada ¦ A traffic light on every road
+::: previsione Effetto di un costo aggiuntivo per arco ¦ Effect of an extra cost per edge
 In città il percorso più veloce da $A$ a $H$ dura $23$ minuti. Si aggiunge un semaforo su **ogni** strada, e ogni strada richiede due minuti in più. Il percorso più veloce resta lo stesso?
 @ In the city the fastest route from $A$ to $H$ takes $23$ minutes. A traffic light is added on **every** road, and every road takes two minutes more. Does the fastest route stay the same?
 ( ) Sì, perché tutte le strade peggiorano allo stesso modo.
@@ -88,7 +88,7 @@ $$\parte{c}{r_A}=\frac{1-d}4+d\left(\parte{i}{\frac{r_C}2+r_D}\right)$$
 :::
 Dietro la formula c'è un navigatore distratto. Da ogni pagina, con probabilità $d$ segue un rimando a caso; con probabilità $1-d$ si stanca e salta su una pagina qualsiasi. Dopo molto tempo, $r_v$ è la probabilità di trovarlo su $v$. Con le matrici la definizione dice che $\vect r$ è un autovettore: la stessa idea delle vibrazioni e delle popolazioni, applicata a miliardi di pagine.
 @ Behind the formula there is an absent-minded surfer. From every page, with probability $d$ they follow a random reference; with probability $1-d$ they tire and jump to any page. After a long time, $r_v$ is the probability of finding them on $v$. With matrices the definition says that $\vect r$ is an eigenvector: the same idea as vibrations and populations, applied to billions of pages.
-::: approfondimento Piccoli mondi ¦ Small worlds
+::: approfondimento Reti di piccolo mondo ¦ Small-world networks
 Negli anni Sessanta lo psicologo Stanley Milgram affidò alcune lettere a persone scelte nel Midwest, con la regola di passarle soltanto a conoscenti, fino a un agente di cambio di Boston. Arrivarono meno di un terzo delle lettere, con cinque o sei passaggi in media: di lì vengono i «sei gradi di separazione». Nel 2011 uno studio su $721$ milioni di utenti di una rete sociale trovò una distanza media di $4{,}74$. Il conto grossolano è incoraggiante: con cento conoscenti a testa, in cinque passaggi si raggiungono $100^5=10^{10}$ persone. In realtà i conoscenti di una persona si conoscono fra loro, e i passaggi si sprecano. Duncan Watts e Steven Strogatz mostrarono nel 1998 che bastano pochissimi legami lontani, aggiunti a una rete tutta locale, per far crollare le distanze. La stessa struttura rende veloci le notizie e le epidemie.
 @ In the nineteen-sixties the psychologist Stanley Milgram entrusted some letters to people chosen in the Midwest, with the rule of passing them only to acquaintances, up to a stockbroker in Boston. Fewer than a third of the letters arrived, with five or six steps on average: from there come the "six degrees of separation". In 2011 a study of $721$ million users of a social network found a mean distance of $4.74$. The rough count is encouraging: with a hundred acquaintances each, in five steps we reach $100^5=10^{10}$ people. In reality a person's acquaintances know one another, and the steps are wasted. Duncan Watts and Steven Strogatz showed in 1998 that very few distant links, added to an entirely local network, are enough to make the distances collapse. The same structure makes news and epidemics fast.
 :::
@@ -100,7 +100,7 @@ Negli anni Sessanta lo psicologo Stanley Milgram affidò alcune lettere a person
 @ **PageRank exists and is unique.** Let $F(\vect r)$ be the right-hand side of the definition, and measure the distance between two vectors by $\|\vect r-\vect q\|=\sum_v|r_v-q_v|$. Every page redistributes its own difference without increasing it, hence $\|F(\vect r)-F(\vect q)\|\le d\,\|\vect r-\vect q\|$. If there were two solutions, their distance $D$ would satisfy $D\le dD$ with $d<1$, that is $D=0$. Starting from any vector with sum $1$ and applying $F$ several times, two successive iterations get closer and closer, like the terms of a geometric series of ratio $d$: the sequence converges to a solution, and after $k$ rounds the error is at most $2d^k$. $\square$
 
 # esempi
-::: esempio La tabella del navigatore ¦ The navigator's table
+::: esempio Esecuzione dell'algoritmo di Dijkstra ¦ Execution of Dijkstra's algorithm
 Città del laboratorio, da $A$ a $H$. Ogni riga fissa un nodo; si scrivono soltanto i numeri che cambiano.
 @ Town of the laboratory, from $A$ to $H$. Every row fixes a node; only the numbers that change are written.
 | Fissato | Aggiornamenti | Aperti dopo |
@@ -126,7 +126,7 @@ Città del laboratorio, da $A$ a $H$. Ogni riga fissa un nodo; si scrivono solta
 **Il regalo.** La stessa tabella contiene i percorsi migliori da $A$ verso tutti gli altri nodi.
 @ **The gift.** The same table contains the best routes from $A$ to all the other nodes.
 :::
-::: esempio Dove si spezza la rete ¦ Where the network splits
+::: esempio Ponti e punti di articolazione ¦ Bridges and articulation points
 Sei uffici: $1,2,3$ collegati ad anello, $4,5,6$ collegati ad anello, e un solo cavo fra $3$ e $4$.
 @ Six offices: $1,2,3$ connected in a ring, $4,5,6$ connected in a ring, and a single cable between $3$ and $4$.
 **Gli archi critici.** Uno, $34$: è l'unico fuori dai cicli.
@@ -136,7 +136,7 @@ Sei uffici: $1,2,3$ collegati ad anello, $4,5,6$ collegati ad anello, e un solo 
 **Il rimedio.** Un cavo fra $1$ e $6$. Ora $34$ sta sul ciclo $1\,3\,4\,6$, e togliendo un nodo qualsiasi gli altri restano uniti. Un cavo fra $3$ e $5$ avrebbe salvato l'arco e lasciato critico il nodo $3$.
 @ **The remedy.** A cable between $1$ and $6$. Now $34$ lies on the cycle $1\,3\,4\,6$, and removing any node the others stay joined. A cable between $3$ and $5$ would have saved the edge and left node $3$ critical.
 :::
-::: esempio Importanza con carta e penna ¦ Importance with pen and paper
+::: esempio Calcolo del PageRank ¦ PageRank computation
 Le quattro pagine della lettura, con $d=1$: $A$ rimanda a $B$ e $C$, $B$ a $C$, $C$ ad $A$ e $D$, $D$ ad $A$.
 @ The four pages of the reading, with $d=1$: $A$ refers to $B$ and $C$, $B$ to $C$, $C$ to $A$ and $D$, $D$ to $A$.
 **Le equazioni.** $r_B=\tfrac{r_A}2$, $\;r_D=\tfrac{r_C}2$, $\;r_C=\tfrac{r_A}2+r_B=r_A$, $\;r_A=\tfrac{r_C}2+r_D=r_C$.
@@ -195,21 +195,21 @@ Il navigatore parte sempre da $B$, e la partenza sparisce dal risultato. Con $d$
 @ The surfer always starts from $B$, and the start disappears from the result. With a smaller $d$ it is forgotten sooner, and the pages resemble one another more: $0.85$ is a compromise between speed and the ability to distinguish.
 
 # errori
-::: errore Usare Dijkstra con pesi negativi ¦ Using Dijkstra with negative weights
+::: errore Algoritmo di Dijkstra con pesi negativi ¦ Dijkstra's algorithm with negative weights
 Archi orientati $A\to B$ di costo $2$, $A\to C$ di costo $3$, $C\to B$ di costo $-2$. L'algoritmo fissa $B$ a $2$, mentre passando da $C$ costa $1$. Con guadagni lungo la strada servono altri metodi, come quello di Bellman e Ford, che ricontrolla tutti gli archi più volte.
 @ Directed edges $A\to B$ of cost $2$, $A\to C$ of cost $3$, $C\to B$ of cost $-2$. The algorithm fixes $B$ at $2$, while going through $C$ it costs $1$. With gains along the road other methods are needed, such as that of Bellman and Ford, which rechecks all the edges several times.
 :::
-::: errore Confondere albero minimo e cammini minimi ¦ Confusing minimum tree and shortest paths
+::: errore Albero minimo e cammini minimi ¦ Minimum tree and shortest paths
 L'albero di costo minimo rende minima la spesa totale della rete. Dentro quell'albero la strada fra due nodi può essere molto più lunga del necessario. Sono due domande, e due algoritmi.
 @ The minimum-cost tree minimises the total cost of the network. Inside that tree the road between two nodes may be much longer than necessary. They are two questions, and two algorithms.
 :::
-::: errore Credere che molti rimandi facciano una pagina importante ¦ Believing that many references make an important page
+::: errore Importanza misurata dal numero di rimandi ¦ Importance measured by the number of links
 Un rimando da una pagina autorevole che ne fa pochi vale più di cento rimandi da pagine che nessuno visita. Il PageRank misura inoltre quanto una pagina è citata: se dica il vero è un'altra questione.
 @ A reference from an authoritative page that makes few is worth more than a hundred references from pages nobody visits. PageRank moreover measures how much a page is cited: whether it tells the truth is another matter.
 :::
 
 # esercizi
-::: esercizio Un navigatore a mano ¦ A navigator by hand [base]
+::: esercizio Cammino minimo con tabella ¦ Shortest path with a table [base]
 Strade: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Trova con Dijkstra le distanze da $A$ e il percorso migliore fino a $D$. Quante volte cambia il numero di $B$?
 @ Roads: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Find with Dijkstra the distances from $A$ and the best route to $D$. How many times does the number of $B$ change?
 >>> soluzione
@@ -225,7 +225,7 @@ Strade: $AB\,4$, $AC\,1$, $CB\,2$, $BD\,5$, $CD\,8$. Trova con Dijkstra le dista
 **Il percorso.** $A\,C\,B\,D$, lungo $8$. Il numero di $B$ passa da $\infty$ a $4$ a $3$: due cambiamenti.
 @ **The route.** $A\,C\,B\,D$, of length $8$. The number of $B$ goes from $\infty$ to $4$ to $3$: two changes.
 :::
-::: esercizio Il cavo indispensabile ¦ The indispensable cable [base]
+::: esercizio Archi critici di una rete ¦ Critical edges of a network [base]
 Una rete ha i cavi $AB,BC,CA,CD,DE,EF,FD$. Quali cavi sono critici, e quali nodi? Aggiungi un solo cavo in modo che nessun nodo sia più critico.
 @ A network has the cables $AB,BC,CA,CD,DE,EF,FD$. Which cables are critical, and which nodes? Add a single cable so that no node is critical any more.
 >>> soluzione
@@ -238,7 +238,7 @@ Una rete ha i cavi $AB,BC,CA,CD,DE,EF,FD$. Quali cavi sono critici, e quali nodi
 **Il cavo nuovo.** Uno fra $\{A,B\}$ e $\{E,F\}$, per esempio $BE$. Senza $C$ si passa da $BE$, e lo stesso senza $D$.
 @ **The new cable.** One between $\{A,B\}$ and $\{E,F\}$, for example $BE$. Without $C$ we go through $BE$, and likewise without $D$.
 :::
-::: esercizio Tre pagine ¦ Three pages [medio]
+::: esercizio PageRank di tre pagine ¦ PageRank of three pages [medio]
 $A$ rimanda a $B$ e a $C$, $B$ rimanda a $C$, $C$ rimanda ad $A$. Calcola l'importanza con $d=1$. $B$ e $A$ ricevono un rimando ciascuna: perché $A$ è più importante?
 @ $A$ refers to $B$ and to $C$, $B$ refers to $C$, $C$ refers to $A$. Calculate the importance with $d=1$. $B$ and $A$ receive one reference each: why is $A$ more important?
 >>> soluzione
@@ -251,7 +251,7 @@ $A$ rimanda a $B$ e a $C$, $B$ rimanda a $C$, $C$ rimanda ad $A$. Calcola l'impo
 **Il motivo.** $A$ riceve tutta l'importanza di $C$, $B$ soltanto metà di quella di $A$.
 @ **The reason.** $A$ receives all the importance of $C$, $B$ only half of that of $A$.
 :::
-::: esercizio Il percorso più affidabile ¦ The most reliable route [medio]
+::: esercizio Cammino di massima affidabilità ¦ Path of maximum reliability [medio]
 Ogni collegamento funziona con una certa probabilità, indipendente dagli altri: $AB\;0{,}9$, $BD\;0{,}9$, $AC\;0{,}99$, $CD\;0{,}8$, $AD\;0{,}75$. Quale percorso da $A$ a $D$ ha la probabilità più alta? Come si può usare Dijkstra, che somma e cerca il minimo?
 @ Every link works with a certain probability, independent of the others: $AB\;0.9$, $BD\;0.9$, $AC\;0.99$, $CD\;0.8$, $AD\;0.75$. Which route from $A$ to $D$ has the highest probability? How can Dijkstra, which adds and looks for the minimum, be used?
 >>> soluzione
@@ -264,7 +264,7 @@ Ogni collegamento funziona con una certa probabilità, indipendente dagli altri:
 **I pesi sono leciti.** Con $0<p\le1$ vale $-\log p\ge0$, e la somma più piccola corrisponde al prodotto più grande.
 @ **The weights are allowed.** With $0<p\le1$ we have $-\log p\ge0$, and the smallest sum corresponds to the largest product.
 :::
-::: esercizio Una fattoria di rimandi ¦ A link farm [avanzato]
+::: esercizio Manipolazione del PageRank ¦ Manipulation of PageRank [avanzato]
 In una rete di $n$ pagine qualcuno ne crea $k$ finte. Ognuna rimanda soltanto alla pagina $X$, e $X$ rimanda soltanto a loro. Nessun altro cita queste pagine. Calcola $r_X$ e confrontalo con l'importanza media $\tfrac1n$ quando $k=100$ e $d=0{,}85$. Come si difende un motore di ricerca?
 @ In a network of $n$ pages someone creates $k$ fake ones. Each refers only to page $X$, and $X$ refers only to them. Nobody else cites these pages. Calculate $r_X$ and compare it with the mean importance $\tfrac1n$ when $k=100$ and $d=0.85$. How does a search engine defend itself?
 >>> soluzione
@@ -285,7 +285,7 @@ In una rete di $n$ pagine qualcuno ne crea $k$ finte. Ognuna rimanda soltanto al
 :::
 
 # domande
-::: domanda Quando basta l'ampiezza ¦ When breadth-first is enough
+::: domanda Equivalenza fra ampiezza e Dijkstra ¦ Equivalence of breadth-first search and Dijkstra
 In quale caso la visita in ampiezza e l'algoritmo di Dijkstra danno di sicuro le stesse distanze?
 @ In which case do the breadth-first visit and Dijkstra's algorithm certainly give the same distances?
 (x) Quando tutti gli archi pesano $1$. | La somma dei pesi coincide con il numero di archi.
@@ -295,7 +295,7 @@ In quale caso la visita in ampiezza e l'algoritmo di Dijkstra danno di sicuro le
 ( ) Quando i pesi sono tutti positivi. | È la condizione perché Dijkstra funzioni; l'ampiezza i pesi li ignora.
 @ When the weights are all positive. | It is the condition for Dijkstra to work; breadth-first ignores the weights.
 :::
-::: domanda Un nodo fissato ¦ A fixed node
+::: domanda Invariante dell'algoritmo di Dijkstra ¦ Invariant of Dijkstra's algorithm
 In Dijkstra, perché il numero di un nodo fissato resta fermo?
 @ In Dijkstra, why does the number of a fixed node stay still?
 ( ) Perché tutti i suoi vicini sono già stati fissati. | Di solito alcuni sono ancora aperti.
@@ -305,7 +305,7 @@ In Dijkstra, perché il numero di un nodo fissato resta fermo?
 (x) Perché ogni altra strada passa da un nodo aperto, che dista almeno altrettanto. | Con pesi non negativi il resto della strada può soltanto aggiungere.
 @ Because every other road goes through an open node, which is at least as far. | With non-negative weights the rest of the road can only add.
 :::
-::: domanda Due rimandi ¦ Two references
+::: domanda Contributi di due rimandi ¦ Contributions of two links
 Una pagina riceve un rimando da $P$, importanza $0{,}10$ e due rimandi in uscita, e uno da $Q$, importanza $0{,}20$ e cento rimandi in uscita. Quale conta di più?
 @ A page receives a reference from $P$, importance $0.10$ with two outgoing references, and one from $Q$, importance $0.20$ with a hundred outgoing references. Which counts more?
 ( ) Quello di $Q$, che è più importante. | La sua importanza si divide per cento: $0{,}002$.

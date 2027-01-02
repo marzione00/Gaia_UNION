@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un litro con due recipienti
+::: problema Problema dei recipienti e identità di Bézout
 Si hanno un recipiente da $7$ litri e uno da $5$, senza tacche, e una fontana. Si può ottenere esattamente $1$ litro? E con recipienti da $6$ e da $4$?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Quanti passi
+::: previsione Numero di passi dell'algoritmo di Euclide
 Due numeri di $20$ cifre. Quante divisioni servono, al massimo, per trovare il massimo comune divisore con il metodo di Euclide?
 ( ) Circa $10^{10}$.
 ( ) Circa un milione.
@@ -87,7 +87,7 @@ Quando $\operatorname{MCD}(a,n)=d>1$ l'equazione $ax\equiv b\pmod n$ ha due dest
 
 Se $n=p$ è primo, tutti i numeri da $1$ a $p-1$ sono invertibili. In $\mathbb Z_p$ si divide per qualunque elemento diverso da zero, come fra le frazioni. È un **campo**, e su di esso valgono i metodi dell'algebra lineare. In $\mathbb Z_{12}$ si dividono soltanto $1,5,7,11$.
 
-::: approfondimento L'unicità della scomposizione
+::: approfondimento Unicità della fattorizzazione
 Che $60=2^2\cdot3\cdot5$ si possa scrivere in un modo soltanto sembra evidente, perché lo si è imparato presto. È invece un teorema, e la sua dimostrazione passa per l'identità di Bézout. Il punto è questo: se un primo $p$ divide un prodotto $ab$, divide $a$ oppure $b$. Per capire che serve una ragione basta un mondo in cui è falso. Si prendano soltanto i numeri pari, $2,4,6,8,\dots$, e si chiamino «primi» quelli che sono fuori dalla portata di un prodotto di due pari: $2,6,10,14,18,30,\dots$ Allora $180=6\cdot30=10\cdot18$, due scomposizioni in «primi» diversi. Fra i pari manca il numero $1$, manca Bézout, e con essi l'unicità. Nell'Ottocento la scoperta che l'unicità fallisce in certi sistemi di numeri fermò alcuni tentativi di dimostrare l'ultimo teorema di Fermat, e portò alla nascita dell'algebra moderna.
 :::
 
@@ -103,7 +103,7 @@ Che $60=2^2\cdot3\cdot5$ si possa scrivere in un modo soltanto sembra evidente, 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tutti i passi, per 240 e 46
+::: esempio Algoritmo di Euclide esteso
 Trovare $d=\operatorname{MCD}(240,46)$ e scriverlo come combinazione.
 
 **Le divisioni.** $240=5\cdot46+10$; $46=4\cdot10+6$; $10=1\cdot6+4$; $6=1\cdot4+2$; $4=2\cdot2+0$. Quindi $d=2$.
@@ -113,7 +113,7 @@ Trovare $d=\operatorname{MCD}(240,46)$ e scriverlo come combinazione.
 **Si finisce.** $=2\cdot46-9(240-5\cdot46)=47\cdot46-9\cdot240$. Controllo: $2162-2160=2$.
 :::
 
-::: esempio Una congruenza da risolvere
+::: esempio Soluzione di una congruenza lineare
 $17x\equiv10\pmod{43}$.
 
 **L'inverso.** Dalla lettura, $17^{-1}\equiv38$. Controllo: $17\cdot38=646=15\cdot43+1$.
@@ -123,7 +123,7 @@ $17x\equiv10\pmod{43}$.
 **La verifica.** $17\cdot36=612=14\cdot43+10$.
 :::
 
-::: esempio Monete da combinare
+::: esempio Importi ottenibili con due gettoni
 Un distributore accetta soltanto gettoni da $15$ e da $21$, e dà il resto con gli stessi gettoni. Quali importi si possono pagare esattamente?
 
 **Il divisore.** $\operatorname{MCD}(15,21)=3$: ogni importo è un multiplo di $3$.
@@ -164,21 +164,21 @@ Da Python $3.8$ in poi `pow(a, -1, n)` dà l'inverso, e solleva un errore quando
 
 ## Gli errori tipici {#errori}
 
-::: errore Dividere il numero e dimenticare il modulo
+::: errore Divisione senza ridurre il modulo
 Da $6x\equiv4\pmod{10}$ si passa a $3x\equiv2\pmod5$. Scrivere $3x\equiv2\pmod{10}$ perde la soluzione $x=9$.
 :::
 
-::: errore Cercare l'inverso scomponendo in fattori
+::: errore Inverso cercato con la fattorizzazione
 Il massimo comune divisore si trova anche dalle scomposizioni, e per numeri grandi è una strada chiusa: scomporre è difficile, Euclide è rapido. La crittografia vive di questa differenza.
 :::
 
-::: errore Credere che la combinazione sia unica
+::: errore Unicità attribuita ai coefficienti di Bézout
 $1=3\cdot5-2\cdot7$ e anche $1=-4\cdot5+3\cdot7$. Si può sempre aggiungere $7$ al primo coefficiente e togliere $5$ dal secondo. Unico è l'inverso modulo $7$: $3\equiv-4$.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Divisori comuni [base]
+::: esercizio Massimo comune divisore e coefficienti [base]
 Con l'algoritmo di Euclide trova $\operatorname{MCD}(1071,462)$ e $\operatorname{MCD}(97,35)$.
 >>> soluzione
 **Il primo.** $1071=2\cdot462+147$; $462=3\cdot147+21$; $147=7\cdot21$: $21$.
@@ -186,7 +186,7 @@ Con l'algoritmo di Euclide trova $\operatorname{MCD}(1071,462)$ e $\operatorname
 **Il secondo.** Resti $27,8,3,2,1$: sono primi fra loro.
 :::
 
-::: esercizio Tabella degli inversi [base]
+::: esercizio Inversi modulo sette e modulo otto [base]
 Trova l'inverso di ogni elemento diverso da zero modulo $7$. Poi risolvi $3x\equiv5\pmod7$.
 >>> soluzione
 **La tabella.** $1\to1$, $2\to4$, $3\to5$, $4\to2$, $5\to3$, $6\to6$.
@@ -194,7 +194,7 @@ Trova l'inverso di ogni elemento diverso da zero modulo $7$. Poi risolvi $3x\equ
 **L'equazione.** $x\equiv5\cdot5=25\equiv4$. Controllo: $3\cdot4=12\equiv5$.
 :::
 
-::: esercizio Con e senza soluzioni [medio]
+::: esercizio Numero di soluzioni di una congruenza [medio]
 Quante soluzioni hanno, modulo il numero indicato: $4x\equiv6\pmod{14}$; $4x\equiv5\pmod{14}$; $15x\equiv9\pmod{24}$?
 >>> soluzione
 **La prima.** $d=2$ divide $6$: $2x\equiv3\pmod7$, $x\equiv5$. Due soluzioni, $5$ e $12$.
@@ -204,7 +204,7 @@ Quante soluzioni hanno, modulo il numero indicato: $4x\equiv6\pmod{14}$; $4x\equ
 **La terza.** $d=3$: $5x\equiv3\pmod8$, inverso di $5$ è $5$, $x\equiv15\equiv7$. Tre soluzioni: $7,15,23$.
 :::
 
-::: esercizio Una cassa di arance [medio]
+::: esercizio Equazione diofantea con soluzioni positive [medio]
 Si vendono arance in sacchi da $12$ e da $17$. Un negozio ne ha ordinate $200$ in tutto. Quanti sacchi di ciascun tipo?
 >>> soluzione
 **L'equazione.** $12x+17y=200$. Modulo $12$: $5y\equiv200\equiv8$.
@@ -214,7 +214,7 @@ Si vendono arance in sacchi da $12$ e da $17$. Un negozio ne ha ordinate $200$ i
 **I sacchi.** $y=4$ dà $12x=132$, $x=11$. Con $y=16$ le arance sarebbero già $272$: soluzione unica.
 :::
 
-::: esercizio Il caso peggiore [avanzato]
+::: esercizio Teorema di Lamé [avanzato]
 Dimostra che se Euclide, partendo da $a>b$, fa $k$ divisioni, allora $b\ge F_{k+1}$, dove $F_1=F_2=1$ sono i numeri di Fibonacci. Che cosa ne segue per il numero di passi?
 >>> soluzione
 **Si leggono i resti dal fondo.** L'ultimo resto non nullo è almeno $1=F_2$. Quello prima, che ne è un multiplo più grande, almeno $2=F_3$.
@@ -228,21 +228,21 @@ Dimostra che se Euclide, partendo da $a>b$, fa $k$ divisioni, allora $b\ge F_{k+
 
 ## Hai capito? {#domande}
 
-::: domanda Chi ha un inverso
+::: domanda Elementi invertibili modulo $30$
 Quale di questi numeri ha un inverso modulo $30$?
 ( ) $9$ | Ha in comune con $30$ il fattore $3$.
 (x) $7$ | $7\cdot13=91=3\cdot30+1$.
 ( ) $25$ | Ha in comune il fattore $5$.
 :::
 
-::: domanda Leggere Bézout
+::: domanda Inverso dall'identità di Bézout
 Si sa che $4\cdot25-9\cdot11=1$. Qual è l'inverso di $11$ modulo $25$?
 ( ) $9$ | Il segno conta: $11\cdot9=99\equiv-1$.
 ( ) $4$ | È il coefficiente di $25$, che modulo $25$ sparisce.
 (x) $16$ | $-9\equiv16$, e $11\cdot16=176=7\cdot25+1$.
 :::
 
-::: domanda Semplificare
+::: domanda Cancellazione di un fattore coprimo
 Da $5x\equiv5y\pmod{12}$ si può concludere $x\equiv y\pmod{12}$?
 (x) Sì, perché $5$ e $12$ sono primi fra loro. | Si moltiplica per l'inverso di $5$, che è $5$.
 ( ) Sì, perché $5$ è un numero primo. | Con $n=10$ il $5$ resta primo e la semplificazione fallisce.

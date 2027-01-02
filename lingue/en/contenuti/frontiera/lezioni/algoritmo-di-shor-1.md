@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Two numbers hidden in one
+::: problema Factorisation of a three-digit number
 $391$ is the product of two prime numbers. Which? With a few attempts they are found. For a number of six hundred digits the attempts would never end, and even the best known methods would take longer than the age of the universe. On this difficulty rest the [RSA keys](unit:aritmetica-modulare-4) that protect a good part of communications.
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory a number to factor and a base $a$ are chosen. The drawing shows the remainder of $a^x$ divided by $n$ as $x$ grows. The dashed lines fall where the remainder is $1$ again.
 
-::: previsione Half of the bases
+::: previsione Fraction of useful bases
 With $n=21$ the bases with no factors in common with $21$ are twelve. How many lead to the factors?
 ( ) All: the method is exact.
 ( ) None, except by chance.
@@ -82,7 +82,7 @@ If $r$ is even and $a^{r/2}\not\equiv-1\pmod n$, the numbers $\gcd\bigl(a^{r/2}-
 
 **What remains hard.** The greatest common divisor and the powers modulo $n$ are computed in an instant even with six hundred digits, with Euclid's algorithm and with [repeated squaring](unit:aritmetica-modulare-3). The period is not: it can be almost as long as $n$, and finding it by listing the powers would take $10^{600}$ steps. All the difficulty has gathered at a single point, and that is where the quantum machine comes in.
 
-::: approfondimento Reading the message without factoring
+::: approfondimento Decryption without factoring
 Mermin observes that for RSA the factors are not even needed. Whoever intercepts the encrypted message $c\equiv m^e$ can look for the period $r$ of $c$ modulo $n$. The message $m$ is a power of $c$, and $c$ a power of $m$, so they have the same period. It is then enough to find $d'$ with $ed'\equiv1\pmod r$: $c^{d'}\equiv m^{ed'}\equiv m$. With the key of the lesson on RSA, $n=391$, $e=3$ and $c=189$, the period of $189$ is $88$; the inverse of $3$ modulo $88$ is $59$, and $189^{59}\equiv42$, the message. The quantum machine has worked once, on the encrypted text, and the secret key remains unknown.
 :::
 
@@ -98,7 +98,7 @@ It remains to see that equality happens at most half of the time. The remainders
 
 ## Worked examples {#esempi}
 
-::: esempio Twenty-one with base two
+::: esempio Factorisation of $21$ with base $2$
 Factor $21$ using $a=2$.
 
 **The powers.** $1,2,4,8,16,11$ and then $22\equiv1$: period $6$.
@@ -108,7 +108,7 @@ Factor $21$ using $a=2$.
 **The factors.** $\gcd(7,21)=7$ and $\gcd(9,21)=3$.
 :::
 
-::: esempio Two bases that fail
+::: esempio Ineffective bases for $21$
 Why do the bases $4$ and $5$ give nothing with $n=21$?
 
 **Four.** $4,16,64\equiv1$: period $3$, odd. Halfway there is no power.
@@ -118,7 +118,7 @@ Why do the bases $4$ and $5$ give nothing with $n=21$?
 **The reading.** We throw away the base and take another. The period found was right, and entirely useless.
 :::
 
-::: esempio Three hundred and ninety-one
+::: esempio Factorisation of $391$
 With $n=391$ and $a=2$ the period is $88$, and $2^{44}\equiv254$. Find the factors.
 
 **The check.** $254^2=64\,516=165\cdot391+1$.
@@ -179,21 +179,21 @@ The good bases are always at least half. The last line reads the message using o
 
 ## Common mistakes {#errori}
 
-::: errore Using an odd period by dividing it anyway
+::: errore Odd period
 $a^{r/2}$ with $r$ odd does not exist among the integer remainders. Rounding $\tfrac r2$ gives a number whose square is not $1$, and the greatest common divisor will almost always be $1$.
 :::
 
-::: errore Believing that a failure concerns the number
+::: errore Failure attributed to the number
 A failed attempt concerns the base chosen. With ten random bases the probability of always failing is below one in a thousand.
 :::
 
-::: errore Forgetting the easy cases
+::: errore Elementary cases neglected
 If $n$ is even, or a power of a single prime, the method may work with no base. These are cases recognised in an instant with ordinary methods, and are checked beforehand.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Fifteen with base two [base]
+::: esercizio Period and factors of $15$ [base]
 Find the period of $2$ modulo $15$ and the factors. What happens with $a=14$?
 >>> soluzione
 **Base two.** $2,4,8,16\equiv1$: $r=4$, $b=4$, and $\gcd(3,15)=3$, $\gcd(5,15)=5$.
@@ -201,7 +201,7 @@ Find the period of $2$ modulo $15$ and the factors. What happens with $a=14$?
 **Base fourteen.** $14\equiv-1$: $r=2$ and $b=14\equiv-1$. It fails, and it is the only base between $2$ and $14$ to do so.
 :::
 
-::: esercizio Thirty-five [base]
+::: esercizio Factors of $35$ from the period [base]
 $8$ modulo $35$ has period $4$. Find the factors.
 >>> soluzione
 **Halfway.** $8^2=64\equiv29$. Check: $29\equiv-6$ and $36\equiv1$.
@@ -209,7 +209,7 @@ $8$ modulo $35$ has period $4$. Find the factors.
 **The divisors.** $\gcd(28,35)=7$ and $\gcd(30,35)=5$.
 :::
 
-::: esercizio Decrypting with the period [medio]
+::: esercizio RSA message decrypted with the period [medio]
 The public key is $n=55$, $e=3$, and the encrypted message is $c=13$. Find the period of $13$ modulo $55$, and then the message.
 >>> soluzione
 **The powers.** $13^2=169\equiv4$, $13^4\equiv16$, $13^5\equiv208\equiv43$, $13^{10}\equiv43^2=1849\equiv34$, $13^{20}\equiv34^2=1156\equiv1$. No smaller divisor of $20$ gives $1$: $r=20$.
@@ -219,7 +219,7 @@ The public key is $n=55$, $e=3$, and the encrypted message is $c=13$. Find the p
 **The message.** $13^7=13^4\cdot13^2\cdot13\equiv16\cdot4\cdot13=832\equiv7$. Check: $7^3=343\equiv13$.
 :::
 
-::: esercizio How many attempts [medio]
+::: esercizio Number of bases to try [medio]
 A base is good with probability at least $\tfrac12$. How many bases are needed for the probability of failing to fall below one in a million? And with $n=391$, where the share is $93.75\%$?
 >>> soluzione
 **In the worst case.** $2^{-k}<10^{-6}$: $k=20$.
@@ -227,7 +227,7 @@ A base is good with probability at least $\tfrac12$. How many bases are needed f
 **With 391.** $0.0625^k=2^{-4k}<10^{-6}$: $k=5$. The share is high because $16$ contains $2$ four times and $22$ only once.
 :::
 
-::: esercizio A power of a prime [avanzato]
+::: esercizio Power of an odd prime [avanzato]
 Let $n=p^2$ with $p$ an odd prime. Prove that if $b^2\equiv1\pmod n$ then $b\equiv\pm1$. What follows for the method?
 >>> soluzione
 **One factor only.** $p^2$ divides $(b-1)(b+1)$. The two numbers differ by $2$, and $p$ is odd: $p$ divides only one of them.
@@ -239,21 +239,21 @@ Let $n=p^2$ with $p$ an odd prime. Prove that if $b^2\equiv1\pmod n$ then $b\equ
 
 ## Did you get it? {#domande}
 
-::: domanda The hard step
+::: domanda Step intractable for a classical computer
 In the method of the period, which step can an ordinary machine not do quickly for numbers of six hundred digits?
 ( ) The greatest common divisor. | Euclid's algorithm takes a few thousand steps.
 ( ) Computing $a^x$ for huge $x$. | With repeated squaring a few thousand multiplications are enough.
 (x) Finding the period. | It can be almost as long as the number itself.
 :::
 
-::: domanda The value halfway
+::: domanda Non-trivial roots of unity
 Why does the value $b$ halfway through the period reveal the factors?
 ( ) Because $b$ is half of $n$. | Half refers to the exponent.
 ( ) Because $b$ is one of the factors. | In the case of $15$ it is $4$.
 (x) Because $b^2\equiv1$ without $b$ being $\pm1$, and this is possible only if $n$ has several factors. | It is $1$ with respect to one and $-1$ with respect to the other.
 :::
 
-::: domanda An unlucky base
+::: domanda Root equal to minus one
 You have found $r=10$, and $a^5\equiv-1\pmod n$. What do you do?
 ( ) You conclude that $n$ is prime. | It also happens with composite numbers, like $21$ with base $5$.
 ( ) You try with $a^{2}$ modulo $n$. | It gives divisors only by chance.

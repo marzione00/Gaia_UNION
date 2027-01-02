@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Su un dito solo
+::: problema Punto di equilibrio di un vassoio
 Un cameriere tiene in equilibrio su un dito un vassoio a forma di mezzo disco. Dove deve appoggiarlo? Una regista deve sapere con quale probabilità due attori, che arrivano a caso nell'ora, si incrociano sul set. Un geofisico conosce la densità della Terra strato per strato e ne vuole la massa. Sono tre domande diverse?
 :::
 
@@ -29,7 +29,7 @@ L'analogia fra massa e probabilità ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il dito sotto il vassoio
+::: previsione Baricentro di un semidisco
 Il vassoio è mezzo disco di raggio $30$ cm, uniforme. A quale distanza dal lato dritto sta il punto di equilibrio?
 ( ) $15$ cm, a metà altezza
 (x) circa $12{,}7$ cm
@@ -72,7 +72,7 @@ $$\bar y=\frac1{|D|}\iint_Dy\,dA=\frac1{|D|}\int_0^R\parte{h}{y}\cdot\parte{s}{2
 
 **Molte dimensioni.** Con $n$ divisioni per lato una griglia in $d$ dimensioni ha $n^d$ celle: con $d=10$ e $n=10$ sono dieci miliardi. Il metodo **Monte Carlo** lascia la griglia e sceglie $N$ punti a caso. La media dei valori di $f$, per il volume della regione, stima l'integrale con un errore che cala come $\tfrac1{\sqrt N}$ **in qualunque dimensione**. In due dimensioni è lento, in venti è spesso l'unica strada.
 
-::: approfondimento Una convalescenza e un solitario
+::: approfondimento Origine del metodo Monte Carlo
 Nel 1946 Stanisław Ulam, costretto a letto da una malattia, giocava a carte da solo e si chiese quale fosse la probabilità di riuscita di un solitario. Il conto delle combinazioni era disperato. Pensò allora di giocarne cento e contare. A Los Alamos lavorava su neutroni che attraversano la materia, un problema con molte variabili e integrali fuori portata: propose a John von Neumann di giocare a caso anche con i neutroni, sui primi calcolatori elettronici. Nicholas Metropolis suggerì il nome, pensando a uno zio di Ulam che chiedeva denaro in prestito perché «doveva proprio andare a Monte Carlo». Oggi lo stesso metodo dà il prezzo di prodotti finanziari, le dosi in radioterapia, la luce nei film d'animazione, dove ogni punto dell'immagine è un integrale su tutti i percorsi che un raggio può fare.
 :::
 
@@ -88,7 +88,7 @@ I due integrali centrali sono $M\bar x$ e $M\bar y$, che valgono zero perché l'
 
 ## Esempi svolti {#esempi}
 
-::: esempio Chi arriva prima in fondo
+::: esempio Momenti d'inerzia e rotolamento
 Un anello, un disco pieno e una sfera, con uguale massa e raggio, rotolano giù da una rampa. Chi vince?
 
 **L'anello.** Tutta la massa sta a distanza $R$: $I=MR^2$.
@@ -100,7 +100,7 @@ Un anello, un disco pieno e una sfera, con uguale massa e raggio, rotolano giù 
 **La gara.** L'accelerazione è $\tfrac{g\sin\alpha}{1+I/(MR^2)}$: la sfera ha $0{,}71\,g\sin\alpha$, il disco $0{,}67$, l'anello $0{,}5$. Massa e raggio si semplificano: conta soltanto come la massa è distribuita.
 :::
 
-::: esempio Incrociarsi sul set
+::: esempio Probabilità di un incontro
 Due attori arrivano in istanti casuali e indipendenti fra le $9$ e le $10$, e ciascuno si ferma un quarto d'ora. Con quale probabilità si vedono?
 
 **Il piano dei casi.** I due arrivi $x$, $y$ in ore sono un punto del quadrato $[0,1]^2$, con densità $1$.
@@ -137,21 +137,21 @@ Cento volte più punti, dieci volte più precisione. Il metodo dichiara da sé l
 
 ## Gli errori tipici {#errori}
 
-::: errore Dividere per l'area quando la densità varia
+::: errore Baricentro con densità variabile
 Il baricentro ha al denominatore la **massa**. Area e massa si scambiano soltanto se il corpo è uniforme.
 :::
 
-::: errore Cercare il baricentro dentro il corpo
+::: errore Baricentro esterno al corpo
 In un anello o in un boomerang sta nel vuoto. È una media di posizioni, e una media può cadere dove manca ogni dato.
 :::
 
-::: errore Sommare momenti d'inerzia attorno ad assi diversi
+::: errore Somma di momenti rispetto ad assi diversi
 I momenti si sommano se l'asse è lo stesso. Prima si portano tutti all'asse comune con il teorema degli assi paralleli.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Il baricentro di un triangolo [base]
+::: esercizio Baricentro di un triangolo [base]
 Trova il baricentro della mensola uniforme di vertici $(0,0)$, $(3,0)$, $(0,3)$.
 >>> soluzione
 **L'area.** $\tfrac92$.
@@ -161,7 +161,7 @@ Trova il baricentro della mensola uniforme di vertici $(0,0)$, $(3,0)$, $(0,3)$.
 **Il punto.** $\bar x=1$, e per simmetria $\bar y=1$: è la media dei tre vertici.
 :::
 
-::: esercizio Un appuntamento più stretto [base]
+::: esercizio Incontro con attesa di dieci minuti [base]
 Rifai il conto dei due attori se ciascuno aspetta dieci minuti.
 >>> soluzione
 **L'evento.** $|x-y|\le\tfrac16$.
@@ -169,7 +169,7 @@ Rifai il conto dei due attori se ciascuno aspetta dieci minuti.
 **La probabilità.** $1-\left(\tfrac56\right)^2=\tfrac{11}{36}=0{,}31$. Dieci minuti sono un sesto dell'ora, e la probabilità è quasi un terzo: si può arrivare prima o dopo.
 :::
 
-::: esercizio Una porta che gira [medio]
+::: esercizio Momento d'inerzia di una porta [medio]
 Una porta uniforme è larga $a$ e ha massa $M$. Trova il momento d'inerzia attorno ai cardini. Verificalo con il teorema degli assi paralleli, sapendo che attorno all'asse centrale è $\tfrac{Ma^2}{12}$.
 >>> soluzione
 **L'integrale.** Con altezza $h$, $\delta=\tfrac M{ah}$: $I=\int_0^h\int_0^ax^2\,\delta\,dx\,dy=\tfrac M{ah}\cdot\tfrac{a^3h}3=\tfrac{Ma^2}3$.
@@ -177,7 +177,7 @@ Una porta uniforme è larga $a$ e ha massa $M$. Trova il momento d'inerzia attor
 **La verifica.** $\tfrac{Ma^2}{12}+M\left(\tfrac a2\right)^2=\tfrac{Ma^2}{12}+\tfrac{3Ma^2}{12}=\tfrac{Ma^2}3$.
 :::
 
-::: esercizio Pesare la Terra a gusci [medio]
+::: esercizio Massa di un pianeta a densità variabile [medio]
 Un modello grossolano dà alla Terra una densità che cala dal centro alla superficie: $\delta=13-10\,\tfrac\rho R$, in tonnellate al metro cubo. Trova la densità media.
 >>> soluzione
 **La massa.** $\int_0^R\left(13-10\tfrac\rho R\right)4\pi\rho^2\,d\rho=4\pi R^3\left(\tfrac{13}3-\tfrac{10}4\right)=4\pi R^3\cdot\tfrac{11}6$.
@@ -187,7 +187,7 @@ Un modello grossolano dà alla Terra una densità che cala dal centro alla super
 **Il confronto.** A metà raggio la densità è $8$. La media è più bassa perché i gusci esterni hanno molto più volume.
 :::
 
-::: esercizio Una palla in dimensione qualunque [avanzato]
+::: esercizio Volume della palla in $d$ dimensioni [avanzato]
 Sia $V_d$ il volume della palla di raggio $1$ in $d$ dimensioni. Calcola in due modi $\int e^{-|\mathbf x|^2}$ su tutto lo spazio e ricava $V_5$. Quale parte del cubo di lato $2$ occupa quella palla?
 >>> soluzione
 **Coordinata per coordinata.** È un prodotto di $d$ campane: $\pi^{d/2}$.
@@ -201,21 +201,21 @@ Sia $V_d$ il volume della palla di raggio $1$ in $d$ dimensioni. Calcola in due 
 
 ## Hai capito? {#domande}
 
-::: domanda Il quoziente giusto
+::: domanda Ascissa del baricentro
 Una lamina ha densità $\delta(x,y)$ variabile. L'ascissa del baricentro è:
 ( ) $\iint x\,dA$ diviso l'area | Vale se la densità è costante.
 (x) $\iint x\,\delta\,dA$ diviso $\iint\delta\,dA$ | Media delle posizioni, pesata con la massa.
 ( ) $\iint x\,\delta\,dA$ diviso l'area | Al denominatore serve la massa totale.
 :::
 
-::: domanda Una pattinatrice
+::: domanda Momento d'inerzia di una pattinatrice
 Una pattinatrice in rotazione stringe le braccia al corpo. Il suo momento d'inerzia:
 ( ) Resta uguale, perché la massa è la stessa. | Conta anche dove sta la massa.
 ( ) Cresce, perché gira più in fretta. | La velocità cresce proprio come conseguenza.
 (x) Cala, perché la massa si avvicina all'asse. | Ogni elemento pesa con il quadrato della distanza.
 :::
 
-::: domanda Quando conviene il caso
+::: domanda Integrali in molte variabili
 Per un integrale in $12$ variabili si preferisce Monte Carlo a una griglia perché:
 ( ) Dà il valore esatto. | Dà una stima con la sua incertezza.
 (x) L'errore cala allo stesso ritmo in ogni dimensione. | Una griglia con dieci punti per lato ne avrebbe mille miliardi.

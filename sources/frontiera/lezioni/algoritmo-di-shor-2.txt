@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una successione troppo lunga da scrivere ¦ A sequence too long to write
+::: problema Stato periodico e successione delle potenze ¦ Periodic state and sequence of powers
 Per scomporre un numero di seicento cifre [basta conoscere il periodo](unit:algoritmo-di-shor-1) delle potenze di una base. Il periodo può avere quasi seicento cifre anche lui: nessuna memoria potrebbe contenere l'elenco delle potenze, e nessuna vita basterebbe a scorrerlo. Come si trova la distanza fra due ripetizioni senza vederne nemmeno una?
 @ To factor a number of six hundred digits [it is enough to know the period](unit:algoritmo-di-shor-1) of the powers of a base. The period may have almost six hundred digits too: no memory could contain the list of the powers, and no lifetime would be enough to go through it. How is the distance between two repetitions found without seeing even one?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio $n=21$ e la base è $2$, con periodo $6$. In alto ci sono gli esponenti rimasti dopo aver letto il secondo registro, in basso le probabilità di leggere il primo dopo la trasformata.
 @ In the laboratory $n=21$ and the base is $2$, with period $6$. At the top there are the exponents left after reading the second register, at the bottom the probabilities of reading the first after the transform.
-::: previsione Cambia la tacca ¦ The notch changes
+::: previsione Invarianza del periodo rispetto alla lettura ¦ Invariance of the period under the reading
 Ripeti la lettura del secondo registro, ed esce un valore diverso. Che cosa cambia nel disegno in basso?
 @ You repeat the reading of the second register, and a different value comes out. What changes in the drawing below?
 ( ) I picchi si spostano di quanto si è spostato il pettine.
@@ -82,7 +82,7 @@ Con $Q\ge n^2$ una lettura del primo registro è, con probabilità almeno del $4
 @ **The same circuit, seen as phase estimation.** Let $U$ be the multiplication by $a$: $U\ket y=\ket{ay\bmod n}$. Applying it $r$ times we return to the start, so its phases are multiples of $\tfrac1r$. The first register commands the powers $U^{2^k}$: it is the [phase estimation](unit:stima-di-fase-2) of $U$, and the reading gives a phase $\tfrac kr$. The second register starts from $\ket1$, which contains all the eigenstates with the same weight.
 In questa veste si vede da dove viene la velocità: le potenze $U^{2^k}$ costano tutte uguale, perché il calcolatore ordinario ha già preparato le costanti.
 @ In this guise one sees where the speed comes from: the powers $U^{2^k}$ all cost the same, because the ordinary computer has already prepared the constants.
-::: approfondimento La lettura che si può omettere ¦ The reading that can be omitted
+::: approfondimento Lettura intermedia facoltativa ¦ Optional intermediate reading
 La lettura del secondo registro aiuta a ragionare e il circuito ne può fare a meno. Se nessuno lo legge, il primo registro si trova in una miscela di pettini con inizi diversi, e ognuno dà gli stessi picchi. La statistica finale è identica. Anche il primo registro si può ridurre: leggendo le cifre una alla volta, come nella [stima con un controllo solo](unit:stima-di-fase-2), i suoi $t$ qubit diventano uno, riusato $t$ volte. Il conto dei qubit è allora dominato dal secondo registro e dallo spazio per moltiplicare.
 @ The reading of the second register helps to reason, and the circuit can do without it. If nobody reads it, the first register is in a mixture of combs with different starts, and each gives the same peaks. The final statistics are identical. The first register can be reduced too: reading the digits one at a time, as in the [estimation with a single control](unit:stima-di-fase-2), its $t$ qubits become one, reused $t$ times. The count of the qubits is then dominated by the second register and by the space for multiplying.
 :::
@@ -99,7 +99,7 @@ $U$ porta $\ket{a^j}$ in $\ket{a^{j+1}}$. Rinominando l'indice si raccoglie un f
 @ **The right start.** Adding, $\tfrac1{\sqrt r}\sum_k\ket{u_k}=\tfrac1r\sum_j\Bigl(\sum_ke^{-2\pi i\,kj/r}\Bigr)\ket{a^j}$. The sum in brackets is $r$ for $j=0$ and zero for the others: $\ket{a^0}=\ket1$ is left. The second register in $\ket1$ is therefore a sum of all the eigenstates with weight $\tfrac1r$. $\square$
 
 # esempi
-::: esempio Quindici, dall'inizio alla fine ¦ Fifteen, from beginning to end
+::: esempio Esecuzione completa per $n=15$ ¦ Complete execution for $n=15$
 $n=15$, $a=7$, otto qubit nel primo registro. Il secondo registro dà $4$. Che cosa resta, e che cosa si può leggere?
 @ $n=15$, $a=7$, eight qubits in the first register. The second register gives $4$. What is left, and what can be read?
 **Il pettine.** Le potenze di $7$ sono $1,7,4,13,1,\dots$: il valore $4$ esce per $x=2,6,10,\dots,254$, cioè $64$ esponenti.
@@ -109,7 +109,7 @@ $n=15$, $a=7$, otto qubit nel primo registro. Il secondo registro dà $4$. Che c
 **La lettura.** $\tfrac{64}{256}=\tfrac14$ e $\tfrac{192}{256}=\tfrac34$ danno $r=4$. Con $128$ si ha $\tfrac12$, e con $0$ nulla: metà delle esecuzioni basta.
 @ **The reading.** $\tfrac{64}{256}=\tfrac14$ and $\tfrac{192}{256}=\tfrac34$ give $r=4$. With $128$ we have $\tfrac12$, and with $0$ nothing: half of the runs are enough.
 :::
-::: esempio Le costanti da preparare ¦ The constants to prepare
+::: esempio Costanti delle moltiplicazioni controllate ¦ Constants of the controlled multiplications
 Per $n=21$, $a=2$ e nove qubit di controllo, scrivi i numeri $a^{2^k}\bmod21$.
 @ For $n=21$, $a=2$ and nine control qubits, write the numbers $a^{2^k}\bmod21$.
 **I primi.** $2$, $4$, $16$, poi $16^2=256\equiv4$.
@@ -119,7 +119,7 @@ Per $n=21$, $a=2$ e nove qubit di controllo, scrivi i numeri $a^{2^k}\bmod21$.
 **La lettura.** Otto elevamenti al quadrato, a mano. Per una chiave di $2048$ bit sono qualche migliaio, e un telefono li fa in un istante.
 @ **The reading.** Eight squarings, by hand. For a key of $2048$ bits they are a few thousand, and a phone does them in an instant.
 :::
-::: esempio Quanti qubit, secondo il manuale ¦ How many qubits, by the book
+::: esempio Numero di qubit per $2048$ bit ¦ Number of qubits for $2048$ bits
 Una chiave ha $2048$ bit. Quanti qubit servono con la ricetta di questa lezione?
 @ A key has $2048$ bits. How many qubits are needed with the recipe of this lesson?
 **Il primo registro.** $Q\ge n^2$ chiede $4096$ qubit.
@@ -175,21 +175,21 @@ Con $15$ il circuito si riduce a cinque scambi controllati, perché le potenze d
 @ With $15$ the circuit reduces to five controlled swaps, because the powers of $2$ return to $1$ at once. For real numbers no multiplication simplifies like this, and a demonstration on $15$ says little about what comes next.
 
 # errori
-::: errore Leggere il primo registro subito ¦ Reading the first register at once
+::: errore Lettura prematura del primo registro ¦ Premature reading of the first register
 Dopo l'elevamento a potenza si leggerebbe un esponente a caso e la sua potenza. È ciò che si ottiene con un dado e una calcolatrice.
 @ After the raising to a power we would read a random exponent and its power. It is what one gets with a die and a calculator.
 :::
-::: errore Lasciare tracce nei qubit di servizio ¦ Leaving traces in the service qubits
+::: errore Residui nei qubit di servizio ¦ Residue in the ancilla qubits
 Le moltiplicazioni usano qubit in più per i riporti. Se alla fine contengono qualcosa che dipende da $x$, gli esponenti smettono di interferire e il pettine non si vede. Vanno [disfatti](unit:porte-a-piu-qubit-3) dopo ogni moltiplicazione.
 @ Multiplications use extra qubits for the carries. If at the end they contain something that depends on $x$, the exponents stop interfering and the comb is not seen. They must be [undone](unit:porte-a-piu-qubit-3) after each multiplication.
 :::
-::: errore Partire con il secondo registro a zero ¦ Starting with the second register at zero
+::: errore Secondo registro inizializzato a zero ¦ Second register initialised to zero
 Per la moltiplicazione lo zero è un punto morto: $a\cdot0=0$, e nessuna potenza compare. Il registro parte da $1$, cioè da $a^0$.
 @ For multiplication zero is a dead point: $a\cdot0=0$, and no power appears. The register starts from $1$, that is from $a^0$.
 :::
 
 # esercizi
-::: esercizio Un altro valore ¦ Another value [base]
+::: esercizio Esponenti compatibili con una lettura ¦ Exponents compatible with a reading [base]
 Nel caso $n=15$, $a=7$ il secondo registro dà $13$. Quali esponenti restano? Cambiano le letture possibili alla fine?
 @ In the case $n=15$, $a=7$ the second register gives $13$. Which exponents are left? Do the possible final readings change?
 >>> soluzione
@@ -199,7 +199,7 @@ Nel caso $n=15$, $a=7$ il secondo registro dà $13$. Quali esponenti restano? Ca
 **Le letture.** Ancora $0,64,128,192$ con probabilità $\tfrac14$. L'inizio $3$ è finito nelle fasi.
 @ **The readings.** Still $0,64,128,192$ with probability $\tfrac14$. The start $3$ has ended up in the phases.
 :::
-::: esercizio Quanti denti ¦ How many teeth [base]
+::: esercizio Numero di termini dello stato periodico ¦ Number of terms of the periodic state [base]
 Con $n=21$, $a=2$ e $Q=512$ il secondo registro dà $8$. Quanti esponenti restano? Vicino a quali letture sono i picchi?
 @ With $n=21$, $a=2$ and $Q=512$ the second register gives $8$. How many exponents are left? Near which readings are the peaks?
 >>> soluzione
@@ -209,7 +209,7 @@ Con $n=21$, $a=2$ e $Q=512$ il secondo registro dà $8$. Quanti esponenti restan
 **I picchi.** $\tfrac{512}6\approx85{,}33$: $0$, $85$, $171$, $256$, $341$, $427$.
 @ **The peaks.** $\tfrac{512}6\approx85.33$: $0$, $85$, $171$, $256$, $341$, $427$.
 :::
-::: esercizio Contare le moltiplicazioni ¦ Counting the multiplications [medio]
+::: esercizio Conteggio delle moltiplicazioni ¦ Counting the multiplications [medio]
 Un numero ha $b$ bit. Il primo registro ne ha $2b$, e una moltiplicazione modulare controllata costa circa $c\,b^2$ porte. Quante porte in tutto? Di quanto cresce il lavoro raddoppiando i bit?
 @ A number has $b$ bits. The first register has $2b$, and a controlled modular multiplication costs about $c\,b^2$ gates. How many gates in all? By how much does the work grow when the bits are doubled?
 >>> soluzione
@@ -219,7 +219,7 @@ Un numero ha $b$ bit. Il primo registro ne ha $2b$, e una moltiplicazione modula
 **Il doppio dei bit.** Otto volte. Con il migliore metodo ordinario conosciuto, passare da $1024$ a $2048$ bit moltiplica il lavoro per circa un miliardo.
 @ **Twice the bits.** Eight times. With the best known ordinary method, going from $1024$ to $2048$ bits multiplies the work by about a billion.
 :::
-::: esercizio Metà periodo dentro lo stato ¦ Half a period inside the state [medio]
+::: esercizio Traslazione di metà periodo ¦ Translation by half a period [medio]
 Il periodo è pari. Dopo aver letto il secondo registro applichi al primo una sola $H$, sul qubit meno significativo, e lo leggi. Che cosa impari? Perché non basta?
 @ The period is even. After reading the second register you apply to the first a single $H$, on the least significant qubit, and read it. What do you learn? Why is it not enough?
 >>> soluzione
@@ -232,7 +232,7 @@ Il periodo è pari. Dopo aver letto il secondo registro applichi al primo una so
 **La lezione.** Il periodo riguarda i rapporti fra tutti i termini. Serve una trasformazione che coinvolga l'intero registro.
 @ **The lesson.** The period concerns the relations among all the terms. A transformation involving the whole register is needed.
 :::
-::: esercizio La moltiplicazione è una porta ¦ Multiplication is a gate [avanzato]
+::: esercizio Unitarietà della moltiplicazione modulare ¦ Unitarity of modular multiplication [avanzato]
 Dimostra che $\ket y\to\ket{ay\bmod n}$ è una trasformazione permessa se $a$ non ha fattori in comune con $n$, e che non lo è altrimenti. Che cosa si fa con le configurazioni $y\ge n$?
 @ Prove that $\ket y\to\ket{ay\bmod n}$ is an allowed transformation if $a$ has no factors in common with $n$, and that it is not otherwise. What is done with the configurations $y\ge n$?
 >>> soluzione
@@ -247,7 +247,7 @@ Dimostra che $\ket y\to\ket{ay\bmod n}$ è una trasformazione permessa se $a$ no
 :::
 
 # domande
-::: domanda Il ruolo della lettura intermedia ¦ The role of the intermediate reading
+::: domanda Funzione della lettura intermedia ¦ Function of the intermediate reading
 Dopo l'elevamento a potenza si legge il secondo registro. Che cosa si ottiene?
 @ After the raising to a power the second register is read. What is obtained?
 (x) Un primo registro con esponenti equidistanti, a distanza $r$. | Sono quelli che danno la stessa potenza.
@@ -257,7 +257,7 @@ Dopo l'elevamento a potenza si legge il secondo registro. Che cosa si ottiene?
 ( ) L'esponente corrispondente a quella potenza. | Ne restano molti, tutti insieme.
 @ The exponent corresponding to that power. | Many are left, all together.
 :::
-::: domanda Da dove viene la velocità ¦ Where the speed comes from
+::: domanda Elevamento a potenza per quadrati ripetuti ¦ Exponentiation by repeated squaring
 Un registro di $4096$ controlli comanda potenze fino a $a^{2^{4095}}$. Perché il circuito non è infinitamente lungo?
 @ A register of $4096$ controls commands powers up to $a^{2^{4095}}$. Why is the circuit not endlessly long?
 ( ) Perché la macchina esegue tutte le potenze insieme. | Le moltiplicazioni sono $4096$, una dopo l'altra.
@@ -267,7 +267,7 @@ Un registro di $4096$ controlli comanda potenze fino a $a^{2^{4095}}$. Perché i
 (x) Perché ogni potenza è una sola moltiplicazione per una costante calcolata prima. | I quadrati ripetuti la trovano su un calcolatore ordinario.
 @ Because each power is a single multiplication by a constant computed beforehand. | Repeated squaring finds it on an ordinary computer.
 :::
-::: domanda Due esecuzioni diverse ¦ Two different runs
+::: domanda Variabilità fra esecuzioni ¦ Variability between runs
 In due esecuzioni il secondo registro dà valori diversi, e il primo dà $85$ e $341$. Si possono usare insieme?
 @ In two runs the second register gives different values, and the first gives $85$ and $341$. Can they be used together?
 (x) Sì: entrambe sono vicine a multipli di $\tfrac Qr$. | La posizione dei picchi dipende soltanto dal periodo.

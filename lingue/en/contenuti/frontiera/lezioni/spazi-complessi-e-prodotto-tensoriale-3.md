@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A matrix too large to exist
+::: problema Application of a matrix without building it
 Twenty two-state systems, joined, are described by $2^{20}$ numbers, about a million. A computer holds them in memory without effort. The matrix of a transformation, however, would have a million rows and a million columns: a thousand billion elements. How do we apply the transformation without ever writing it?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Two gates and a link
+::: previsione Creation of a bound state
 From $(1,0,0,0)$ we apply $H$ to the first system and then a gate that swaps the states of the second when the first is in its second state. The final list is $\tfrac1{\sqrt2}(1,0,0,1)$. Is it a product?
 ( ) Yes, because we started from a product.
 ( ) Yes, of $\tfrac1{\sqrt2}(1,1)$ with itself.
@@ -84,7 +84,7 @@ With $B=I$ it is enough to calculate $AC$: we apply $A$ to each column separatel
 Every vector $\vect{c}$ of a composite system can be written $\vect{c}=\sum_{k=1}^{r}\sigma_k\,\vect{u}_k\otimes\vect{w}_k$, with $\sigma_1\ge\dots\ge\sigma_r>0$, the $\vect{u}_k$ orthonormal to one another and the $\vect{w}_k$ orthonormal to one another. The number $r$ is the rank of the table, and $\vect{c}$ is a product exactly when $r=1$. If $\lVert\vect{c}\rVert=1$, then $\sum\sigma_k^2=1$.
 :::
 
-::: approfondimento How entangled they are
+::: approfondimento Entanglement entropy
 The rank says whether two systems are linked, the values $\sigma_k$ say how much. With $\sigma_1^2=0.999$ and $\sigma_2^2=0.001$ the state is almost a product; with $\sigma_1^2=\sigma_2^2=\tfrac12$ the link is the strongest possible between two two-state systems. The numbers $\sigma_k^2$ add up to $1$ and behave like probabilities, so their spread can be measured with entropy, the same one used for information. The programs that simulate matter exploit this fact: they cut a long chain of particles in two, keep only the largest $\sigma_k$, and describe with few numbers states that would otherwise require more of them than there are atoms on Earth.
 :::
 
@@ -98,7 +98,7 @@ The rank says whether two systems are linked, the values $\sigma_k$ say how much
 
 ## Worked examples {#esempi}
 
-::: esempio Finding the factors
+::: esempio Factorisation of a list of four numbers
 Is the list $(0.36;\;0.48;\;0.48;\;0.64)$ a product of two lists of two?
 
 **The fold.** $\begin{pmatrix}0.36&0.48\\0.48&0.64\end{pmatrix}$. The second row is $\tfrac43$ of the first.
@@ -106,7 +106,7 @@ Is the list $(0.36;\;0.48;\;0.48;\;0.64)$ a product of two lists of two?
 **The factors.** $\vect{b}$ proportional to $(3,4)$, $\vect{a}$ proportional to $\left(1,\tfrac43\right)$, that is also to $(3,4)$. With length one: $(0.6;\;0.8)\otimes(0.6;\;0.8)$.
 :::
 
-::: esempio Six numbers, two ways of folding them
+::: esempio Dependence on the choice of the dimensions
 $\vect{c}=(1,2,2,4,3,6)$ describes two systems. Is it a product if the first has $3$ states and the second $2$? And if the first has $2$ and the second $3$?
 
 **Three by two.** $\begin{pmatrix}1&2\\2&4\\3&6\end{pmatrix}$: proportional rows. $\vect{c}=(1,2,3)\otimes(1,2)$.
@@ -116,7 +116,7 @@ $\vect{c}=(1,2,2,4,3,6)$ describes two systems. Is it a product if the first has
 **The reading.** Being a product concerns the list **together with** the division into systems. The same row of numbers can describe two independent parts or two linked parts, depending on where the border is drawn.
 :::
 
-::: esempio The strongest link
+::: esempio Schmidt decomposition of a maximally bound state
 Find the Schmidt decomposition of $\vect{c}=\tfrac12(1,1,1,-1)$.
 
 **The table.** $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$, with orthogonal rows and $C^{\mathsf T}C=\tfrac12I$.
@@ -172,21 +172,21 @@ for n in (2, 5, 8):
 
 ## Common mistakes {#errori}
 
-::: errore Folding at the wrong length
+::: errore Wrong row length
 The length of each row is the number of states of the **second** system. With equal systems the mistake goes unnoticed; with different systems it ruins everything, as in the example of the six numbers.
 :::
 
-::: errore Conjugating $B$ instead of transposing it
+::: errore Conjugation in place of transposition
 In the rule $ACB^{\mathsf T}$ the plain transpose appears. With complex numbers, using $B^\dagger$ means applying the matrix $\bar B$ to the second system.
 :::
 
-::: errore Deducing independence from zeros in the list
+::: errore Independence inferred from the zeros
 $\tfrac1{\sqrt2}(1,0,0,1)$ has two zeros and is strongly linked; $(0,0,5,-5)$ has two and is a product. What counts is the arrangement in the table.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio From the cell to the place [base]
+::: esercizio Correspondence between indices and position [base]
 The first system has $4$ states, the second $5$. Where in the list is cell $(2,3)$? Which cell occupies place $17$? We count from zero.
 >>> soluzione
 **The place.** $2\cdot5+3=13$.
@@ -194,7 +194,7 @@ The first system has $4$ states, the second $5$. Where in the list is cell $(2,3
 **The cell.** $17=3\cdot5+2$: row $3$, column $2$.
 :::
 
-::: esercizio Applying without a large matrix [base]
+::: esercizio Application of $X\otimes H$ to a table [base]
 Calculate $(X\otimes H)\vect{c}$ for $\vect{c}=(1,1,2,0)$, using the table.
 >>> soluzione
 **The table.** $C=\begin{pmatrix}1&1\\2&0\end{pmatrix}$.
@@ -204,7 +204,7 @@ Calculate $(X\otimes H)\vect{c}$ for $\vect{c}=(1,1,2,0)$, using the table.
 **The columns.** $H$ on each row: $\tfrac1{\sqrt2}\begin{pmatrix}2&2\\2&0\end{pmatrix}$, that is $\sqrt2\,(1,1,1,0)$.
 :::
 
-::: esercizio Looking for the factors [medio]
+::: esercizio Recognition of product lists [medio]
 Which of these lists are products of two two-state systems: $(1,i,i,-1)$; $(1,i,-i,1)$; $(1,i,i,1)$?
 >>> soluzione
 **The first.** $1\cdot(-1)=-1$ and $i\cdot i=-1$: yes. The second row is $i$ times the first, so $(1,i)\otimes(1,i)$.
@@ -214,7 +214,7 @@ Which of these lists are products of two two-state systems: $(1,i,i,-1)$; $(1,i,
 **The third.** $1$ and $i\cdot i=-1$: no.
 :::
 
-::: esercizio Schmidt with different numbers [medio]
+::: esercizio Different Schmidt values [medio]
 Find the Schmidt values of $\vect{c}=\tfrac1{\sqrt{50}}(3,0,4,5)$. Is the link strong or weak?
 >>> soluzione
 **The table.** $\tfrac1{\sqrt{50}}\begin{pmatrix}3&0\\4&5\end{pmatrix}$, the matrix already decomposed in the previous station.
@@ -224,7 +224,7 @@ Find the Schmidt values of $\vect{c}=\tfrac1{\sqrt{50}}(3,0,4,5)$. Is the link s
 **The judgement.** The link exists and is far from the maximum, which would require $0.5$ and $0.5$. The state resembles the product of the first layer, which explains nine tenths of it.
 :::
 
-::: esercizio A swapped vector [avanzato]
+::: esercizio Swap gate and transposition [avanzato]
 The swap gate $S$ sends $\vect{a}\otimes\vect{b}$ to $\vect{b}\otimes\vect{a}$. What does it do to the table? Find its eigenvalues on two two-state systems, with the dimensions of the eigenspaces.
 >>> soluzione
 **The table.** $a_ib_j$ goes to place $(j,i)$: $C$ becomes $C^{\mathsf T}$, and by linearity this holds for every table.
@@ -238,21 +238,21 @@ The swap gate $S$ sends $\vect{a}\otimes\vect{b}$ to $\vect{b}\otimes\vect{a}$. 
 
 ## Did you get it? {#domande}
 
-::: domanda Undoing a link
+::: domanda Invariance of the Schmidt values
 Two systems are in a state with two non-zero Schmidt values. A unitary gate is applied only to the first. Can the state become a product?
 ( ) Yes, choosing the suitable gate. | Any unitary on the first combines the rows preserving the rank.
 (x) No. | The Schmidt values stay the same under every local unitary action.
 ( ) Yes, but only with the $H$ gate. | $H$ is a unitary matrix like the others.
 :::
 
-::: domanda The cost of a gate
+::: domanda Cost of a local gate
 A gate is applied to one two-state system, inside a set of thirty. How many pairs of numbers are modified?
 ( ) Only one. | The touched system is one, and its action is repeated for every state of the others.
 ( ) Thirty. | The numbers of the list are $2^{30}$, many more.
 (x) $2^{29}$ | Every pair joins two cells that differ only in the state of that system.
 :::
 
-::: domanda Proportional rows
+::: domanda Proportional rows and factorisation
 In the table of a state the second row is $i$ times the first, which is non-zero. What do we conclude?
 (x) It is a product, with first factor proportional to $(1,i)$. | $c_{2j}=i\,c_{1j}$: the first row is $\vect{b}$ and the multiples give $\vect{a}$.
 ( ) It is entangled, because a complex number appears. | Complex numbers are allowed as multiples.

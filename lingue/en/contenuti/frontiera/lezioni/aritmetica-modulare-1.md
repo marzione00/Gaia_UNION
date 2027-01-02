@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The last digit of a monstrous number
+::: problema Last digit of a power
 The number $7^{2026}$ has more than seventeen hundred digits. What is the last one?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Five steps at a time
+::: previsione Period of a repeated sum
 On a clock with $12$ hours we start from $0$ and always move forward by $5$. How many different hours are touched before coming back to $0$?
 ( ) $3$
 ( ) $5$
@@ -96,7 +96,7 @@ A number is congruent modulo $9$ to the sum of its digits, because $10\equiv1$ a
 
 ## Worked examples {#esempi}
 
-::: esempio What day it will be
+::: esempio Day of the week after many days
 Today is Monday. What day will it be in $100$ days? And in $10^{20}$?
 
 **The first.** $100=14\cdot7+2$: two days later, Wednesday.
@@ -106,7 +106,7 @@ Today is Monday. What day will it be in $100$ days? And in $10^{20}$?
 **The second.** $10^{20}=(10^6)^3\cdot10^2\equiv2$: Wednesday again.
 :::
 
-::: esempio Divisible by eleven
+::: esempio Divisibility criterion for eleven
 Find a divisibility rule for $11$ and apply it to $918\,082$.
 
 **The idea.** $10\equiv-1\pmod{11}$, hence $10^k\equiv(-1)^k$.
@@ -116,7 +116,7 @@ Find a divisibility rule for $11$ and apply it to $918\,082$.
 **The case.** $2-8+0-8+1-9=-22$, a multiple of $11$. And indeed $918\,082=11\cdot83\,462$.
 :::
 
-::: esempio An equation without solutions
+::: esempio Equation without integer solutions
 Show that $x^2-5y^2=2$ has no integer solutions.
 
 **Look modulo $5$.** The term $5y^2$ disappears, and $x^2\equiv2$ remains.
@@ -160,21 +160,21 @@ The last line recalls that in Python the remainder is always between $0$ and $n-
 
 ## Common mistakes {#errori}
 
-::: errore Reducing the exponent as if it were a base
+::: errore Exponent reduced modulo the base
 The last digit of $3^{12}$ is $1$. Reducing the exponent modulo $10$ would give $3^2$, which ends in $9$. The exponent must be reduced with the length of the cycle, which here is $4$: $12\equiv0$, and $3^0=1$.
 :::
 
-::: errore Cancelling without thinking
+::: errore Simplification of a congruence
 Deducing $x\equiv1$ from $6x\equiv6\pmod{12}$ loses $x=3,5,7,9,11$. Dividing by $c$ requires a condition on $c$ and $n$, which the next lesson makes precise.
 :::
 
-::: errore Being off by one in cycles
+::: errore Off-by-one error in cycles
 From Monday the $1$st to Monday the $15$th $14$ days pass, and the days listed, ends included, are $15$. Before dividing decide what is being counted.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Remainders on the fly [base]
+::: esercizio Computation of remainders [base]
 Calculate the remainder modulo $7$ of: $50$; $-3$; $23\cdot45$; $15^{10}$.
 >>> soluzione
 **The first two.** $1$ and $4$.
@@ -184,7 +184,7 @@ Calculate the remainder modulo $7$ of: $50$; $-3$; $23\cdot45$; $15^{10}$.
 **The power.** $15\equiv1$, hence $1$.
 :::
 
-::: esercizio Night shifts [base]
+::: esercizio Coincidence of two periods [base]
 A nurse works one night every $5$ days, and the first falls on a Tuesday. After how many days will she work a night on a Tuesday again? Will she work nights on every day of the week?
 >>> soluzione
 **The clock.** Seven places, step $5$, with no common divisors: every day is touched.
@@ -194,7 +194,7 @@ A nurse works one night every $5$ days, and the first falls on a Tuesday. After 
 **The order.** Tuesday, Sunday, Friday, Wednesday, Monday, Saturday, Thursday.
 :::
 
-::: esercizio Last digits [medio]
+::: esercizio Last digits of powers [medio]
 Find the last digit of $3^{100}$ and of $2^{77}+3^{77}$, and the remainder of $2^{1000}$ modulo $7$.
 >>> soluzione
 **$3^{100}$.** Cycle $3,9,7,1$, of length $4$; $100\equiv0$: digit $1$.
@@ -204,7 +204,7 @@ Find the last digit of $3^{100}$ and of $2^{77}+3^{77}$, and the remainder of $2
 **Modulo $7$.** $2^3=8\equiv1$, a cycle of length $3$; $1000\equiv1$: remainder $2$.
 :::
 
-::: esercizio The illegible digit [medio]
+::: esercizio Reconstruction of a missing digit [medio]
 In $5?7\,304$ one digit is erased, and we know that the number is divisible by $9$. Which is it? And if we knew it to be divisible by $11$?
 >>> soluzione
 **By $9$.** $5+x+7+3+0+4=19+x\equiv0$: $x=8$.
@@ -214,7 +214,7 @@ In $5?7\,304$ one digit is erased, and we know that the number is divisible by $
 **The check.** $587\,304=9\cdot65\,256$ and $557\,304=11\cdot50\,664$.
 :::
 
-::: esercizio How many loops [avanzato]
+::: esercizio Order of an element in $\mathbb Z_n$ [avanzato]
 Prove that adding $a$ on a clock of $n$ hours the loops are $d$, the greatest common divisor of $a$ and $n$, each of length $\tfrac nd$.
 >>> soluzione
 **When we come back.** From $x$, after $k$ steps we are at $x+ka$. We are back if $n$ divides $ka$.
@@ -228,21 +228,21 @@ Prove that adding $a$ on a clock of $n$ hours the loops are $d$, the greatest co
 
 ## Did you get it? {#domande}
 
-::: domanda Congruent or not
+::: domanda Check of a congruence
 Which congruence is true?
 ( ) $25\equiv11\pmod6$ | The difference is $14$, which leaves a remainder on division by $6$.
 (x) $25\equiv-11\pmod6$ | The difference is $36$, a multiple of $6$.
 ( ) $25\equiv5\pmod6$ | $25$ leaves remainder $1$.
 :::
 
-::: domanda A zero product
+::: domanda Zero product and zero divisors
 Modulo $15$ we have $6\cdot10\equiv0$. What do we conclude?
 ( ) That $6\equiv0$ or $10\equiv0$. | In the integers it would be so; modulo $15$ both are different from zero.
 ( ) That there is a calculation mistake. | $60=4\cdot15$: the calculation is right.
 (x) That a product can vanish even with non-zero factors. | $6$ brings the factor $3$, $10$ the factor $5$.
 :::
 
-::: domanda Where to reduce
+::: domanda Permitted reductions in a power
 To calculate $38^{50}$ modulo $9$ we can:
 (x) Replace $38$ by $2$ and then look for the cycle of $2^k$. | $38\equiv2$, and the cycle of the powers of $2$ modulo $9$ has length $6$.
 ( ) Replace $50$ by $5$, its remainder modulo $9$. | $2^{50}\equiv4$, whereas $2^5\equiv5$.

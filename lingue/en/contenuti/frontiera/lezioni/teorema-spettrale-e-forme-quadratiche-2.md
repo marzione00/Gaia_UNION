@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A beam pulled from every side
+::: problema Principal stress directions
 Inside a beam under load every small cube of material is compressed, pulled and sheared. The forces depend on how the cube is oriented. Engineers know that there is always an orientation in which the shear disappears and only tensions and compressions remain, in three perpendicular directions. How can they be certain without trying all the orientations?
 :::
 
@@ -29,7 +29,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione The axes of a valley
+::: previsione Axes of a quadratic form
 The matrix $\begin{pmatrix}5&2\\2&2\end{pmatrix}$ has eigenvalues $6$ and $1$. An eigenvector for $6$ is $(2,1)$. Which vector is an eigenvector for $1$?
 ( ) $(1,2)$
 (x) $(1,-2)$
@@ -82,7 +82,7 @@ The table holds in every dimension, and replaces the criterion with the determin
 
 Having a basis of eigenvectors also lets us calculate functions of a matrix: $A^k=Q\Lambda^kQ^{\mathsf T}$, and if the eigenvalues are positive or zero there is the square root $\sqrt A=Q\sqrt\Lambda\,Q^{\mathsf T}$, symmetric and with square equal to $A$.
 
-::: approfondimento Why nature offers symmetric matrices
+::: approfondimento Physical origin of symmetry
 The symmetry $a_{ij}=a_{ji}$ often expresses a reciprocity. In a network of springs the force that body $i$ feels when $j$ is moved equals the one that $j$ feels when $i$ is moved, by the principle of action and reaction. In a table of correlations the link between two quantities is the same read from either side. The Hessian is symmetric because the order of the two derivatives is irrelevant. Where reciprocity is missing, as in a system of prey and predators, the matrices are asymmetric, the eigenvalues can be complex, and oscillations and vortices appear that a symmetric matrix would not produce.
 :::
 
@@ -104,7 +104,7 @@ The derivative at $t=0$ is $2\,\vect{v}\cdot A\vect{q}_1$, and it must vanish, b
 
 ## Worked examples {#esempi}
 
-::: esempio Decomposing a matrix
+::: esempio Spectral decomposition
 Write the spectral decomposition of $A=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 
 **The axes.** $\vect{q}_1=\tfrac1{\sqrt5}(2,1)$ with $\lambda_1=6$, $\vect{q}_2=\tfrac1{\sqrt5}(1,-2)$ with $\lambda_2=1$.
@@ -114,7 +114,7 @@ Write the spectral decomposition of $A=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 **The weighted sum.** $\tfrac15\begin{pmatrix}24+1&12-2\\12-2&6+4\end{pmatrix}=\begin{pmatrix}5&2\\2&2\end{pmatrix}$.
 :::
 
-::: esempio The maximum on a sphere
+::: esempio Maximum of a form on the unit sphere
 Among the vectors with $x^2+y^2=1$, which maximises $q=5x^2+4xy+2y^2$? And which minimises it?
 
 **The reading.** It is the form of the previous matrix. The maximum is $6$, at $\pm\tfrac1{\sqrt5}(2,1)$; the minimum is $1$, at $\pm\tfrac1{\sqrt5}(1,-2)$.
@@ -124,7 +124,7 @@ Among the vectors with $x^2+y^2=1$, which maximises $q=5x^2+4xy+2y^2$? And which
 **A use.** Very different problems have this form: the direction in which data vary the most, the slowest vibration of a structure, the minimum energy of a system. In all of them the answer is an extreme eigenvalue.
 :::
 
-::: esempio The square root of a matrix
+::: esempio Symmetric square root
 Find a symmetric matrix whose square is $B=\begin{pmatrix}5&4\\4&5\end{pmatrix}$.
 
 **The eigenvalues.** With $(1,1)$ we get $9$, with $(1,-1)$ we get $1$. The roots are $3$ and $1$.
@@ -136,21 +136,21 @@ Find a symmetric matrix whose square is $B=\begin{pmatrix}5&4\\4&5\end{pmatrix}$
 
 ## Common mistakes {#errori}
 
-::: errore Expecting perpendicular axes from every matrix
+::: errore Orthogonal eigenvectors for every matrix
 $\begin{pmatrix}2&1\\0&1\end{pmatrix}$ has eigenvectors $(1,0)$ and $(1,-1)$, at an angle of $45°$. The theorem requires symmetry. The converse holds too: if a real matrix has an orthonormal basis of eigenvectors, it is symmetric, because $Q\Lambda Q^{\mathsf T}$ coincides with its own transpose.
 :::
 
-::: errore Forgetting to normalise
+::: errore Eigenvectors not normalised
 With the eigenvectors $(2,1)$ and $(1,-2)$ as columns, without dividing by $\sqrt5$, the transpose is not the inverse, and the product turns out five times too large.
 :::
 
-::: errore Believing that any two eigenvectors of the same eigenvalue are perpendicular
+::: errore Orthogonality within the same eigenspace
 For $I$ every vector is an eigenvector, including $(1,0)$ and $(1,1)$. When an eigenvalue is repeated we choose a basis of its space and straighten it with Gram-Schmidt.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The second axis without a system [base]
+::: esercizio Second eigenvector by perpendicularity [base]
 A symmetric $2\times 2$ matrix has eigenvector $(3,-1)$ with eigenvalue $4$ and trace $7$. Find the other eigenvalue and an eigenvector for it.
 >>> soluzione
 **The eigenvalue.** The trace is the sum of the eigenvalues: $7-4=3$.
@@ -158,7 +158,7 @@ A symmetric $2\times 2$ matrix has eigenvector $(3,-1)$ with eigenvalue $4$ and 
 **The eigenvector.** Perpendicular to $(3,-1)$: $(1,3)$.
 :::
 
-::: esercizio Classifying with the eigenvalues [base]
+::: esercizio Classification from the eigenvalues [base]
 A symmetric $3\times 3$ matrix has eigenvalues $4,\,1,\,-2$. Classify the form, find the determinant, the maximum and the minimum on the sphere of radius one.
 >>> soluzione
 **The class.** Different signs: indefinite.
@@ -168,7 +168,7 @@ A symmetric $3\times 3$ matrix has eigenvalues $4,\,1,\,-2$. Classify the form, 
 **The extremes.** Maximum $4$, minimum $-2$. On the sphere of radius $r$ they are multiplied by $r^2$.
 :::
 
-::: esercizio Reconstructing the matrix [medio]
+::: esercizio Matrix from eigenvalues and eigenvectors [medio]
 Find the symmetric matrix with eigenvalue $10$ along $(1,3)$ and eigenvalue $0$ in the perpendicular direction.
 >>> soluzione
 **The projection.** $\tfrac1{10}\begin{pmatrix}1\\3\end{pmatrix}\begin{pmatrix}1&3\end{pmatrix}=\tfrac1{10}\begin{pmatrix}1&3\\3&9\end{pmatrix}$.
@@ -178,7 +178,7 @@ Find the symmetric matrix with eigenvalue $10$ along $(1,3)$ and eigenvalue $0$ 
 **The check.** $A(1,3)=(10,30)$ and $A(3,-1)=(0,0)$.
 :::
 
-::: esercizio A repeated eigenvalue [medio]
+::: esercizio Orthonormal basis with a repeated eigenvalue [medio]
 Find the eigenvalues and an orthonormal basis of eigenvectors of $A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}$.
 >>> soluzione
 **A useful decomposition.** $A=I+J$, with $J$ the matrix of all $1$s. $J(1,1,1)=3(1,1,1)$, and $J$ cancels the vectors with zero sum.
@@ -188,7 +188,7 @@ Find the eigenvalues and an orthonormal basis of eigenvectors of $A=\begin{pmatr
 **The basis.** In the plane we choose $(1,-1,0)$ and, perpendicular to it, $(1,1,-2)$. Normalising: $\tfrac1{\sqrt3}(1,1,1)$, $\tfrac1{\sqrt2}(1,-1,0)$, $\tfrac1{\sqrt6}(1,1,-2)$.
 :::
 
-::: esercizio Two matrices with the same axes [avanzato]
+::: esercizio Commuting symmetric matrices [avanzato]
 $A$ and $B$ are symmetric and $AB=BA$. Prove that if $\vect{q}$ is an eigenvector of $A$ with a simple eigenvalue, it is also an eigenvector of $B$.
 >>> soluzione
 **The calculation.** $A(B\vect{q})=B(A\vect{q})=\lambda B\vect{q}$: $B\vect{q}$ is also an eigenvector of $A$ with the same $\lambda$, or it is zero.
@@ -200,21 +200,21 @@ $A$ and $B$ are symmetric and $AB=BA$. Prove that if $\vect{q}$ is an eigenvecto
 
 ## Did you get it? {#domande}
 
-::: domanda An accusation of error
+::: domanda Real eigenvalues of a symmetric matrix
 A program finds, for a real symmetric matrix, an eigenvalue $2+i$. What do we conclude?
 ( ) It is normal, and $2-i$ appears too. | Complex pairs appear for real matrices without symmetry, such as rotations.
 (x) There is an error. | The eigenvalues of a real symmetric matrix are always real.
 ( ) The matrix has no basis of eigenvectors. | For symmetric matrices the basis always exists.
 :::
 
-::: domanda Where the maximum is
+::: domanda Range of values of a form
 $A$ is symmetric with eigenvalues $7$ and $3$. What values can $\vect{x}\cdot A\vect{x}$ take for $\lVert\vect{x}\rVert=2$?
 ( ) Between $3$ and $7$. | This holds for vectors of length one; doubling the length multiplies the form by four.
 ( ) Between $6$ and $14$. | The form is quadratic: the factor is $2^2$.
 (x) Between $12$ and $28$. | $q(2\vect{u})=4\,q(\vect{u})$.
 :::
 
-::: domanda The heart of the proof
+::: domanda Extremum condition on the sphere
 Why is $A\vect{q}_1$ parallel to $\vect{q}_1$ at the maximum point?
 (x) Because a perpendicular part would allow the form to increase further. | The derivative in direction $\vect{v}$ is $2\,\vect{v}\cdot A\vect{q}_1$: if it were not zero, a small step would make it rise.
 ( ) Because $A$ is invertible. | Invertibility has nothing to do with the argument, and the theorem holds with zero eigenvalues too.

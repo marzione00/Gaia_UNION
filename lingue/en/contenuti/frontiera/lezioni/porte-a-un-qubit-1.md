@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema An operation to do twice
+::: problema Square root of negation
 Look for an operation on a single bit that, done once, does something, and that done twice in a row does exactly NOT: $0$ becomes $1$ and $1$ becomes $0$. How many do you find?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the gate is $\sqrt X$, a quarter turn about $x$. The start is $\ket0$.
 
-::: previsione Twice a half
+::: previsione Composition of two roots
 After the first $\sqrt X$ a reading would give $0$ or $1$ with probability $\tfrac12$. The second $\sqrt X$ is applied without reading. What is found now?
 ( ) Still half and half: chance adds to chance.
 ( ) $0$ three times out of four.
@@ -95,7 +95,7 @@ Here are the gates met most often, read as turns of the [sphere](unit:qubit-2).
 
 $S$ is a square root of $Z$, and $T$ a square root of $S$. On the classical bit these gates look useless: they leave $0$ and $1$ where they are. On the equator they move every point, and that is where their effect comes from.
 
-::: approfondimento The list of instructions
+::: approfondimento Set of native gates
 A machine offers a few real gates, and the others are obtained by composing them. In many processors with superconducting circuits the one-qubit gates are $\sqrt X$, $X$ and the turns about $z$ by any angle. $\sqrt X$ is a microwave pulse of a certain duration and height; $X$ is the same pulse, twice as high. Why these three are enough is explained in the [third lesson](unit:porte-a-un-qubit-3).
 :::
 
@@ -113,7 +113,7 @@ After two steps whoever starts from $0$ is in $0$ with probability $a^2+(1-b)(1-
 
 ## Worked examples {#esempi}
 
-::: esempio Where is the qubit halfway?
+::: esempio Intermediate state and phases
 Compute the state $\sqrt X\ket0$, the probabilities of a reading and the point of the sphere.
 
 **The column.** $\sqrt X\ket0=\tfrac{1+i}2\ket0+\tfrac{1-i}2\ket1$.
@@ -125,7 +125,7 @@ Compute the state $\sqrt X\ket0$, the probabilities of a reading and the point o
 **The reading.** A state with both probabilities equal to $\tfrac12$ still has a definite position. The second gate starts from that position.
 :::
 
-::: esempio What is left of a coin toss
+::: esempio Comparison with a random process
 Two laboratories work on a bit at $0$. The first applies $\sqrt X$ twice. The second, twice, tosses a coin and writes the outcome in place of the bit. Compare the readings.
 
 **After one step.** Both find $1$ in $50\%$ of cases. From these data nobody can tell them apart.
@@ -135,7 +135,7 @@ Two laboratories work on a bit at $0$. The first applies $\sqrt X$ twice. The se
 **The reading.** To tell a gate from a coin a second step is needed. A statistic gathered in a single position leaves unknown what happened before.
 :::
 
-::: esempio What H does to a turn
+::: esempio Conjugation of $X$ by $H$
 We apply $H$, then $X$, then $H$ again. Which gate do we get?
 
 **With the sphere.** $H$ is half a turn about the direction halfway between $x$ and $z$, and it swaps these two axes. The turn about $x$, seen after the swap, is a turn about $z$.
@@ -171,21 +171,21 @@ The column “gate” is the probability of reading $1$: it rises, reaches $1$, 
 
 ## Common mistakes {#errori}
 
-::: errore Taking the square root of X for a coin
+::: errore Root of $X$ mistaken for randomness
 After one $\sqrt X$ the reading is random, and it comes naturally to say that the gate has made the bit random. If that were so the second gate would find a bit already drawn by lot, and the result would stay random. Chance enters with the reading.
 :::
 
-::: errore Looking for “reset to zero” among the gates
+::: errore Reset sought among the gates
 Taking any state to $\ket0$ erases the start, and no turn can do it: two different points of the sphere stay different. Machines reset a qubit by measuring it, and turning it if the outcome is $1$.
 :::
 
-::: errore Believing that Z and S are useless
+::: errore Phase gates believed useless
 Whoever tries $Z$ on $\ket0$ and on $\ket1$ concludes that it does nothing visible. On $\ket+$ the same gate produces $\ket-$, which is the opposite state. A gate is judged on the whole sphere.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio How many can be undone? [base]
+::: esercizio Reversible functions on two bits [base]
 A function turns two bits into two bits. How many functions of this kind are there? How many can be undone?
 >>> soluzione
 **All of them.** The starting configurations are $4$, and for each the arrival is chosen among $4$: $4^4=256$.
@@ -193,7 +193,7 @@ A function turns two bits into two bits. How many functions of this kind are the
 **The reversible ones.** Two different starts must arrive at different places: this is reordering four objects, and the ways are $4!=24$.
 :::
 
-::: esercizio Three times [base]
+::: esercizio Three consecutive roots [base]
 We apply $\sqrt X$ three times to $\ket0$. What is the probability of reading $1$? How many more times must it be applied to return to $\ket0$?
 >>> soluzione
 **The point.** Three quarters of a turn: the point is on the equator again, and the probability is $\tfrac12$.
@@ -201,7 +201,7 @@ We apply $\sqrt X$ three times to $\ket0$. What is the probability of reading $1
 **The return.** A quarter turn is missing: just once. So three applications of $\sqrt X$ undo one $\sqrt X$.
 :::
 
-::: esercizio A third part [medio]
+::: esercizio Cube root of negation [medio]
 Build a gate that, applied three times, gives $X$. Starting from $\ket0$, what is the probability of reading $1$ after one, two and three applications?
 >>> soluzione
 **The gate.** A turn of $60°$ about $x$.
@@ -211,7 +211,7 @@ Build a gate that, applied three times, gives $X$. Starting from $\ket0$, what i
 **The remark.** The probability grows irregularly, the angle uniformly. Whoever looks only at probabilities misses the regularity of the motion.
 :::
 
-::: esercizio Recognizing a gate [medio]
+::: esercizio Discrimination between $Z$ and the identity [medio]
 A box contains $Z$, or the gate that does nothing. You may use the box just once, and put other gates before and after. How do you find out with certainty what it contains?
 >>> soluzione
 **The idea.** On $\ket0$ and $\ket1$ the two gates behave in the same way. A state of the equator is needed.
@@ -219,7 +219,7 @@ A box contains $Z$, or the gate that does nothing. You may use the box just once
 **The circuit.** $H$, the box, $H$, and then we read. If the box does nothing we have $HH=I$, and we read $0$. If it contains $Z$ we have $HZH=X$, and we read $1$.
 :::
 
-::: esercizio How many square roots does NOT have? [avanzato]
+::: esercizio Number of roots of $X$ [avanzato]
 Gates are turns of the sphere, and the common phase does not matter. How many turns, repeated twice, give half a turn about $x$? And how many, repeated twice, put everything back in its place?
 >>> soluzione
 **The axis.** A repeated turn keeps its own axis. If the double turns about $x$, the original turn is about $x$ too.
@@ -231,21 +231,21 @@ Gates are turns of the sphere, and the common phase does not matter. How many tu
 
 ## Did you get it? {#domande}
 
-::: domanda Four equal gates
+::: domanda Order of the root of $X$
 We apply $\sqrt X$ four times in a row to $\ket1$, without reading in between. What does the final reading give?
 (x) $1$, always. | Four quarter turns put every point back in its place.
 ( ) $0$ or $1$ with equal probabilities. | This happens after an odd number of gates.
 ( ) $0$, always. | Half a turn would be needed, that is two gates or six.
 :::
 
-::: domanda An impossible gate
+::: domanda Non-unitary operations
 Which of these operations cannot be a gate?
 (x) The one that takes both $\ket0$ and $\ket1$ to $\ket+$. | Two opposite states would end at the same point, and no turn does that.
 ( ) The one that turns the sphere by an angle of $1°$ about $z$. | A small turn is a gate like the others.
 ( ) The one that swaps $\ket+$ and $\ket-$ and leaves $\ket0$ fixed. | It is $Z$, half a turn about the vertical axis.
 :::
 
-::: domanda Why amplitudes in particular
+::: domanda Complex amplitudes and roots of gates
 What allows $\sqrt X$ to exist on a qubit, when no machine with coins can imitate it?
 ( ) The qubit is faster than the coin. | The running time plays no part in the argument.
 (x) The amplitudes of two paths can have opposite signs and cancel. | Probabilities are positive, and when added they only grow.

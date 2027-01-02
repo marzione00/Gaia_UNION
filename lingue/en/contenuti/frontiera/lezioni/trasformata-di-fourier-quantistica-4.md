@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Adding without carries
+::: problema Addition through phases
 To add two numbers one starts from the units and carries forward. A quantum adder made this way needs extra qubits to hold the carries, and must undo everything at the end. Can we add $6$ to a register without writing any carry, and without a single service qubit?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 In the laboratory the first row shows the hands of $x$, the second how much each is turned to add $b$, the third the result. The qubits go from $3$ to $0$, left to right.
 
-::: previsione Beyond fifteen
+::: previsione Arithmetic modulo the dimension
 With four qubits $x=12$, and you add $b=7$. What number do the hands show at the end?
 ( ) $19$.
 (x) $3$.
@@ -81,7 +81,7 @@ To add a known number $b$ to a register of $n$ qubits the $\mathrm{QFT}$, $n$ ga
 A reading after the transform gives a frequency $y$ with probability $|\hat a_y|^2$. The amplitudes $\hat a_y$, their phases and the complete list of frequencies stay in the state. To estimate a single probability with error $\varepsilon$ about $\tfrac1{\varepsilon^2}$ preparations are needed.
 :::
 
-::: approfondimento Periods in stranger groups
+::: approfondimento Hidden subgroups
 Simon looks for a period among strings of bits, Shor among integers, and in both cases the order in which two shifts are added is irrelevant. The same problem can be posed for permutations, where the order matters. A fast solution would say whether two networks are the same one drawn differently. Decades of attempts have not found it, and the Fourier transform alone, in that case, has been shown to be insufficient. The border between easy and hard periods is one of the open themes of the subject.
 :::
 
@@ -95,7 +95,7 @@ Simon looks for a period among strings of bits, Shor among integers, and in both
 
 ## Worked examples {#esempi}
 
-::: esempio Five plus six
+::: esempio Sum of five and six
 Four qubits, $x=5$, $b=6$. Check the hand of qubit $1$ and that of qubit $0$.
 
 **Qubit 1.** It starts from $\tfrac{10}{16}=\tfrac58$, turns by $\tfrac{12}{16}=\tfrac34$: $\tfrac{11}8$, that is $\tfrac38$. For $x+b=11$ it must be $\tfrac{22}{16}=1+\tfrac38$: right.
@@ -105,7 +105,7 @@ Four qubits, $x=5$, $b=6$. Check the hand of qubit $1$ and that of qubit $0$.
 **The reading.** The carry of the column addition has become the whole turn that is thrown away.
 :::
 
-::: esempio Step six in sixty-four places
+::: esempio Period not dividing the length
 A rhythm of step $6$ in a register of $64$ places gives the reading $53$. What is the step, knowing that it is at most $8$?
 
 **The fraction.** $\tfrac{53}{64}=0.828125$.
@@ -115,7 +115,7 @@ A rhythm of step $6$ in a register of $64$ places gives the reading $53$. What i
 **The reading.** The step is $6$. $64=8^2$ is exactly the length that guarantees a single candidate.
 :::
 
-::: esempio When adding with phases pays
+::: esempio Advantage for repeated additions
 You want to add twenty known numbers, one after the other, to a register of $32$ qubits. How many gates, translating only once?
 
 **The translation.** $\tfrac{32\cdot33}2=528$ gates to go and $528$ to come back.
@@ -173,21 +173,21 @@ The construct `within … apply` translates, turns the hands and translates back
 
 ## Common mistakes {#errori}
 
-::: errore Reading the hands without translating back
+::: errore Omitted inverse transform
 After the rotations the result is in the phases. Measuring at once gives random bits, each $0$ or $1$ evenly. The inverse transform is needed.
 :::
 
-::: errore Using a register as long as the period
+::: errore Register too short for the period
 With $N\approx r$ the peaks are about one place apart and blur together. We need $N\ge r^2$, that is twice the bits: it is the reason why in Shor's algorithm the control register is twice as long as the number to be factored.
 :::
 
-::: errore Expecting a compression of the data
+::: errore Transform understood as compression
 A register of $30$ qubits has a billion transformed amplitudes, and one reading delivers $30$ bits. For images and sounds the whole list is needed, and the ordinary fast transform remains the right tool.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Adding one [base]
+::: esercizio Unit increment [base]
 By how much do the four hands turn to add $1$ on four qubits? And to subtract $1$?
 >>> soluzione
 **Adding.** Qubit $k$ turns by $\tfrac{2^k}{16}$: $\tfrac1{16},\tfrac18,\tfrac14,\tfrac12$ from qubit $0$ to qubit $3$, that is $\sqrt T$, $T$, $S$, $Z$.
@@ -195,7 +195,7 @@ By how much do the four hands turn to add $1$ on four qubits? And to subtract $1
 **Subtracting.** The same angles the other way. For qubit $3$ half a turn is the same in both directions.
 :::
 
-::: esercizio Doubling [base]
+::: esercizio Doubling with a constant [base]
 On four qubits, which $b$ must be added to $x=6$ to have $12$? And to $x=11$ to have $22$? What is read in the second case?
 >>> soluzione
 **The numbers.** $b=6$ and $b=11$.
@@ -203,7 +203,7 @@ On four qubits, which $b$ must be added to $x=6$ to have $12$? And to $x=11$ to 
 **The reading.** $22-16=6$. A fifth qubit is needed in order not to lose the final carry.
 :::
 
-::: esercizio Recognising the step [medio]
+::: esercizio Period from a reading in $256$ places [medio]
 A register of $256$ places contains a rhythm of step at most $16$. The readings $98$ and $118$ come out. Which step explains both?
 >>> soluzione
 **The first.** $\tfrac{98}{256}\approx0.3828$. Within $\tfrac1{512}\approx0.002$ there is $\tfrac5{13}\approx0.3846$.
@@ -213,7 +213,7 @@ A register of $256$ places contains a rhythm of step at most $16$. The readings 
 **The step.** $13$. The register has $16^2$ places, so each reading close to a peak points to a single fraction.
 :::
 
-::: esercizio A controlled addition [medio]
+::: esercizio Controlled addition [medio]
 You want to add $b$ only if a qubit $c$ is $1$. Which gates must be controlled, and which can stay free?
 >>> soluzione
 **The rotations.** The $n$ gates $P$ must be controlled: if $c=0$ no hand turns.
@@ -223,7 +223,7 @@ You want to add $b$ only if a qubit $c$ is $1$. Which gates must be controlled, 
 **The saving.** $n$ controlled gates instead of about $n^2$. It is the move that makes arithmetic inside Shor's algorithm feasible.
 :::
 
-::: esercizio A shift at one stroke [avanzato]
+::: esercizio Search for a hidden translation [avanzato]
 A box, with the output in a suitable state, applies $\ket x\to e^{2\pi i\,sx/N}\ket x$, where $s$ is a hidden integer. Find $s$ with a single question, and prove that the answer is certain.
 >>> soluzione
 **The preparation.** $H$ on all the qubits: $\tfrac1{\sqrt N}\sum_x\ket x$.
@@ -235,21 +235,21 @@ A box, with the output in a suitable state, applies $\ket x\to e^{2\pi i\,sx/N}\
 
 ## Did you get it? {#domande}
 
-::: domanda Where the carries are
+::: domanda Implicit handling of the carries
 In the adder with phases no qubit holds the carries. Where do they end up?
 ( ) In a service qubit hidden in the transform. | The transform acts only on the qubits of the register.
 ( ) They are lost: the sum is approximate. | It is exact, modulo $N$.
 (x) In the whole turns of the hands and in the inverse transform, which recomposes the digits. | An angle beyond one turn starts again.
 :::
 
-::: domanda The length of the register
+::: domanda Register size and maximum period
 You look for a period that can be as large as a thousand. How many qubits do you give to the register to be transformed?
 ( ) A thousand, one for each possible value. | A register of a thousand qubits has $2^{1000}$ places: far more than needed.
 (x) Twenty, because about $1000^2$ places are needed. | In this way a reading identifies a single fraction.
 ( ) Ten, because $2^{10}=1024$. | The peaks would be about one place apart.
 :::
 
-::: domanda The spectrum of a sound
+::: domanda Spectrum of a given signal
 A colleague wants to use the $\mathrm{QFT}$ to compute the spectrum of a recording faster. What is the main objection?
 ( ) The $\mathrm{QFT}$ is less precise. | The precision is the same; what is missing is a way to read the result.
 (x) Loading the samples into the state and reading all the frequencies costs more than the ordinary transform. | The circuit in the middle is fast, input and output are not.

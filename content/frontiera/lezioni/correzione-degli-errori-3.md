@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Domande che litigano
+::: problema Commutatività delle misure di sindrome
 I nove qubit di Shor usano due famiglie di domande molto diverse, sei piccole e due grandi. Vorresti un codice più corto e più ordinato. Le domande, però, vanno scelte con cura. Per esempio $Z_1$ e $X_1$ si [disturbano](unit:osservabili-e-autovalori-3), e la risposta della seconda cancella quella della prima. Come si costruisce un gruppo di domande che si possano fare tutte insieme?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio i sette qubit stanno su un triangolo, e ogni carta è una zona colorata con quattro qubit. In ogni zona ci sono due luci: la prima cerca gli scambi, la seconda i segni.
 
-::: previsione Due scambi
+::: previsione Correzione errata di due scambi
 Vengono colpiti con una $X$ i qubit $3$ e $5$. Quale qubit indicano le tre risposte?
 ( ) Il $3$.
 ( ) Il $5$.
@@ -89,7 +89,7 @@ Una porta **trasversale** agisce separatamente su ogni posto. Se una delle sue p
 
 Il codice di Steane ha trasversali $H$, $S$ e CNOT. Manca la $T$, e [senza $T$](unit:universalita-e-compilazione-4) il calcolo non è universale. Nessun codice sfugge: un teorema del $2009$, di Bryan Eastin ed Emanuel Knill, dice che le porte trasversali di un codice non bastano mai per tutte le altre. La $T$ si ottiene consumando stati preparati a parte, ed è per questo che costa tanto.
 
-::: approfondimento Il triangolo cresce
+::: approfondimento Famiglia dei codici di colore
 Il triangolo di sette qubit è il più piccolo di una famiglia, i **codici a colori**: con $19$ qubit la distanza è cinque, con $37$ è sette. Nel $2021$ un gruppo di Honeywell, oggi Quantinuum, ripeté la correzione più volte di seguito sul codice a sette, mentre il calcolo era in corso. Nell'ottobre del $2026$ lo stesso gruppo ha pubblicato la prova sui tre triangoli, con ioni di bario: l'errore per giro di domande scende da $5{,}5\cdot10^{-4}$ a $3{,}8\cdot10^{-5}$ e poi a circa $5\cdot10^{-6}$. Ogni allargamento lo divide in media per dodici, a patto di accettare un giro molto più lento di quello dei circuiti superconduttori.
 :::
 
@@ -103,7 +103,7 @@ Il triangolo di sette qubit è il più piccolo di una famiglia, i **codici a col
 
 ## Esempi svolti {#esempi}
 
-::: esempio Una lettura completa
+::: esempio Interpretazione di due sindromi
 Le domande sugli scambi rispondono $101$, quelle sui segni $011$. Che cosa è successo, secondo il codice?
 
 **Gli scambi.** $101=5$: una $X$ sul qubit $5$.
@@ -113,7 +113,7 @@ Le domande sugli scambi rispondono $101$, quelle sui segni $011$. Che cosa è su
 **La lettura.** Due errori su qubit diversi, uno per tipo, si riparano entrambi. Se le due letture coincidono, il colpevole è una $Y$.
 :::
 
-::: esempio Come sono fatti gli stati
+::: esempio Stati logici di base
 Scrivi $\ket{0_L}$ e $\ket{1_L}$ del codice di Steane.
 
 **Lo zero.** Le domande di $X$ mescolano fra loro le configurazioni che si ottengono da $0000000$ rovesciando i qubit delle carte. Sono otto: quella nulla, le tre carte, le loro somme.
@@ -123,7 +123,7 @@ Scrivi $\ket{0_L}$ e $\ket{1_L}$ del codice di Steane.
 **L'uno.** Si rovesciano tutte le cifre: $1111111$ e sette configurazioni con tre uni. Per distinguere $0$ da $1$ si leggono tutti i qubit e si guarda se gli uni sono pari o dispari, anche dopo aver corretto un errore.
 :::
 
-::: esempio Quando conviene
+::: esempio Errore residuo e convenienza
 Ogni qubit si rovescia con probabilità $p$. Quanto vale l'errore finale per $p$ piccolo? Fino a quale $p$ conviene?
 
 **Le coppie.** $\tfrac{7\cdot6}2=21$, e tutte ingannano: $21p^2$.
@@ -177,21 +177,21 @@ Gli uni in $\ket{0_L}$ sono $0$ o $4$, quelli in $\ket{1_L}$ $3$ o $7$. Una $S$ 
 
 ## Gli errori tipici {#errori}
 
-::: errore Scegliere domande qualunque
+::: errore Misure di sindrome incompatibili
 Se due domande hanno in comune un numero dispari di qubit, una con $X$ e una con $Z$, la seconda risposta rimescola la prima. Lo stato non è più protetto da nessuna delle due.
 :::
 
-::: errore Togliere la protezione per fare una porta
+::: errore Decodifica per eseguire una porta
 Decodificare, calcolare e codificare di nuovo lascia il dato scoperto proprio mentre lo si tocca. Un errore in quel momento passa inosservato. Le porte si fanno sul dato vestito.
 :::
 
-::: errore Usare lo stesso qubit di servizio per tutto
+::: errore Riuso non protetto di un qubit ausiliario
 Una domanda da quattro qubit si raccoglie con quattro CNOT su un qubit di servizio. Se questo si guasta a metà, l'errore può risalire su più qubit del blocco. I circuiti veri usano accorgimenti, un secondo qubit di guardia o un ordine studiato, perché un guasto resti un guasto solo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre letture [base]
+::: esercizio Sindromi di tre scambi [base]
 Quale sindrome degli scambi danno $X_6$, $X_4$ e $X_7$? Quale qubit indica $001$?
 >>> soluzione
 **Le sindromi.** I numeri in base due: $110$, $100$, $111$.
@@ -199,7 +199,7 @@ Quale sindrome degli scambi danno $X_6$, $X_4$ e $X_7$? Quale qubit indica $001$
 **Il qubit.** $001=1$: il qubit $1$, che sta soltanto sulla terza carta.
 :::
 
-::: esercizio Pari o dispari [base]
+::: esercizio Commutatività di prodotti di Pauli [base]
 $Z_1Z_2Z_3$ e $X_3X_4X_5$ commutano? E $Z_1Z_2Z_3Z_4$ con $X_3X_4X_5X_6$?
 >>> soluzione
 **La prima coppia.** In comune soltanto il $3$: no, anticommutano.
@@ -207,7 +207,7 @@ $Z_1Z_2Z_3$ e $X_3X_4X_5$ commutano? E $Z_1Z_2Z_3Z_4$ con $X_3X_4X_5X_6$?
 **La seconda.** In comune $3$ e $4$: sì.
 :::
 
-::: esercizio Il lato invisibile [medio]
+::: esercizio Operatore logico di peso tre [medio]
 Mostra che $X_1X_2X_3$ non accende nessuna luce e scambia $\ket{0_L}$ con $\ket{1_L}$.
 >>> soluzione
 **Le luci.** Sulla prima carta non c'è nessuno dei tre, sulla seconda ci sono $2$ e $3$, sulla terza $1$ e $3$: sempre un numero pari.
@@ -215,7 +215,7 @@ Mostra che $X_1X_2X_3$ non accende nessuna luce e scambia $\ket{0_L}$ con $\ket{
 **L'effetto.** $\{1,2,3\}$ è il complemento della carta $4,5,6,7$. Rovesciare tutti i qubit e poi quelli della carta equivale a rovesciare $1,2,3$. La carta non ha effetto, quindi resta $X^{\otimes7}$, lo scambio del dato.
 :::
 
-::: esercizio Contare i qubit protetti [medio]
+::: esercizio Numero di qubit logici [medio]
 Un codice con otto qubit ha queste domande: $X$ su tutti e otto, e quattro prodotti di quattro $Z$ indipendenti e compatibili. Quanti qubit protegge? Quante sindromi ha?
 >>> soluzione
 **I qubit.** $8-5=3$.
@@ -225,7 +225,7 @@ Un codice con otto qubit ha queste domande: $X$ su tutti e otto, e quattro prodo
 **La lettura.** Con una sola domanda di $X$ i segni si scoprono, e nessuno può dire dove: per i segni la distanza è due. In compenso il codice ammette una porta con la $T$ su tutti i qubit, ed è usato per preparare gli stati magici.
 :::
 
-::: esercizio Un CNOT fra due blocchi [avanzato]
+::: esercizio CNOT trasversale fra due blocchi [avanzato]
 Due blocchi di Steane contengono due dati. Fai sette CNOT, dal qubit $k$ del primo al qubit $k$ del secondo. Dimostra che sul dato avviene un CNOT.
 >>> soluzione
 **Le configurazioni.** Se il primo blocco è nella configurazione $u$ e il secondo in $v$, i sette CNOT danno $u$ e $u\oplus v$.
@@ -237,21 +237,21 @@ Due blocchi di Steane contengono due dati. Fai sette CNOT, dal qubit $k$ del pri
 
 ## Hai capito? {#domande}
 
-::: domanda Perché vanno d'accordo
+::: domanda Autodualità del codice di Hamming
 Perché le stesse tre carte si possono usare per le $X$ e per le $Z$?
 (x) Perché due carte hanno sempre in comune un numero pari di qubit. | Quattro con sé stessa, due con ognuna delle altre: i segni meno si annullano.
 ( ) Perché $X$ e $Z$ commutano sempre. | Sullo stesso qubit anticommutano.
 ( ) Perché le domande di $X$ si fanno dopo quelle di $Z$. | L'ordine non aiuterebbe domande incompatibili.
 :::
 
-::: domanda La distanza
+::: domanda Distanza e numero di errori correggibili
 Un codice ha distanza $7$. Quanti errori qualunque ripara?
 ( ) Sette. | Sette errori ben disposti possono cambiare il dato senza farsi vedere.
 (x) Tre. | Quattro errori somigliano di più a tre errori dall'altra parte.
 ( ) Sei. | Fino a sei si scoprono; per ripararli bisogna anche riconoscerli.
 :::
 
-::: domanda La porta che manca
+::: domanda Porta $T$ non trasversale
 Nel codice di Steane $H$, $S$ e CNOT si fanno qubit per qubit. Perché non si cerca un codice in cui si possa fare così anche la $T$?
 ( ) Perché servirebbero meno di sette qubit. | Il divieto vale per ogni codice, con qualunque numero di qubit.
 (x) Perché un teorema vieta di averle tutte: chi guadagna la $T$ perde un'altra. | È il risultato di Eastin e Knill.

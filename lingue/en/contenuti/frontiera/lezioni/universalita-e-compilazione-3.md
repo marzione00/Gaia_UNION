@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Eight gates worth one
+::: problema Simplification of a gate sequence
 A program produces this row on two qubits: $H_0$, $\mathrm{CNOT}_{10}$, $H_0$, $T_1$, $\mathrm{CZ}$, $T_1$, $H_1$, $H_1$. Every two-qubit gate errs once in two hundred. Before sending it to the machine, can you write it in a shorter way? How much shorter?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory the starting circuit is at the top, the current one at the bottom. At each step the gates involved in the next move light up.
 
-::: previsione Two distant T
+::: previsione Merging of gates across a CZ
 Between the two $T$ on qubit $1$ there is a CZ. What can be done?
 ( ) Nothing: the CZ keeps them apart.
 (x) Bring them together through the CZ and merge them into an $S$.
@@ -87,7 +87,7 @@ $$\mathrm{CNOT}_{10}\;\parte{z}{T_1}=\parte{z}{T_1}\;\mathrm{CNOT}_{10}\qquad\ma
 The numbers in the circles say which qubit of the program is in each site. For each of the three circuits look for the most suitable machine. “One to all” and “a chain” prepare the same state: which would you write for a machine in a line?
 :::
 
-::: approfondimento How to check that nothing has changed
+::: approfondimento Equivalence checking of circuits
 With few qubits one compares the outputs on all configurations, phases included. With fifty qubits the configurations are a million billion. So one runs the old circuit and then the **inverse** of the new one: if they are equal every state returns to the start. A few states chosen at random are enough to discover a difference almost always, and serious tools add a proof, rule by rule.
 :::
 
@@ -101,7 +101,7 @@ With few qubits one compares the outputs on all configurations, phases included.
 
 ## Worked examples {#esempi}
 
-::: esempio The eight gates, one move at a time
+::: esempio Step-by-step simplification
 Reduce $H_0,\ \mathrm{CNOT}_{10},\ H_0,\ T_1,\ \mathrm{CZ},\ T_1,\ H_1,\ H_1$.
 
 **The T.** The second passes the CZ and merges with the first: $S_1$. Seven gates are left.
@@ -115,7 +115,7 @@ Reduce $H_0,\ \mathrm{CNOT}_{10},\ H_0,\ T_1,\ \mathrm{CZ},\ T_1,\ H_1,\ H_1$.
 **The reading.** The two two-qubit gates were scattered among the others, and neither looked useless. The result shows only after two moves which, by themselves, gain little.
 :::
 
-::: esempio The same state, two circuits
+::: esempio Depth of two equivalent preparations
 To prepare $\tfrac1{\sqrt2}(\ket{00000000}+\ket{11111111})$ on eight qubits one can use a chain of CNOTs, or double at each step the qubits reached. Compare gates and depth.
 
 **The chain.** $7$ CNOTs, each waits for the previous one: depth $7$, plus the $H$.
@@ -125,7 +125,7 @@ To prepare $\tfrac1{\sqrt2}(\ket{00000000}+\ket{11111111})$ on eight qubits one 
 **The reading.** The gates are the same, the time is less than half. The second circuit, however, uses distant qubits: on a machine in a line the swaps eat up the gain.
 :::
 
-::: esempio What shortening is worth
+::: esempio Gain in reliability
 A circuit with $60$ two-qubit gates, each with an error of $0.5\%$, is reduced to $40$. By how much does the probability of success grow? And how many runs are saved to get $1000$ good results?
 
 **The probabilities.** $0.995^{60}\approx74\%$ and $0.995^{40}\approx82\%$.
@@ -194,21 +194,21 @@ Each line is the circuit after a move, preceded by the number of gates. “p” 
 
 ## Common mistakes {#errori}
 
-::: errore Passing by looking only at the wires
+::: errore Commutation inferred from the wires alone
 $T$ passes on the control of a CNOT and is blocked on the target. What counts is the axis on which the other gate acts, wire by wire.
 :::
 
-::: errore Counting all gates in the same way
+::: errore Gates counted with the same weight
 Ten turns about $z$ can cost nothing, a CNOT costs a lot. A circuit with more gates in total and fewer two-qubit gates is almost always better.
 :::
 
-::: errore Forgetting where the qubits ended up
+::: errore Final permutation of the qubits neglected
 After the swaps qubit $3$ may be in site $1$. Whoever reads site $3$ reads another qubit. Tools keep an updated list, and whoever compiles by hand must do the same.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Six gates [base]
+::: esercizio Reduction of six gates [base]
 Shorten $S_1,\ \mathrm{CNOT}_{10},\ X_0,\ S_1,\ X_0,\ \mathrm{CNOT}_{10}$.
 >>> soluzione
 **The X.** Between them there is a gate on the other qubit: they cancel.
@@ -218,7 +218,7 @@ Shorten $S_1,\ \mathrm{CNOT}_{10},\ X_0,\ S_1,\ X_0,\ \mathrm{CNOT}_{10}$.
 **The rest.** $S_1S_1=Z_1$: one gate.
 :::
 
-::: esercizio Does it pass? [base]
+::: esercizio Commutation with a CNOT [base]
 Which of these gates let $\mathrm{CNOT}_{10}$ pass? $Z_1$, $Z_0$, $\sqrt X_0$, $H_1$, $\mathrm{CNOT}_{12}$, $\mathrm{CNOT}_{21}$.
 >>> soluzione
 **Yes.** $Z_1$, on the control about $z$; $\sqrt X_0$, on the target about $x$; $\mathrm{CNOT}_{12}$, which has the same control.
@@ -226,7 +226,7 @@ Which of these gates let $\mathrm{CNOT}_{10}$ pass? $Z_1$, $Z_0$, $\sqrt X_0$, $
 **No.** $Z_0$, on the target about $z$; $H_1$; $\mathrm{CNOT}_{21}$, whose target is the control of the other.
 :::
 
-::: esercizio A swap that costs less [medio]
+::: esercizio Swap absorbed by a CNOT [medio]
 The circuit contains $\mathrm{SWAP}$ between qubits $1$ and $0$ and right after it $\mathrm{CNOT}_{10}$. How many CNOTs are really needed? Write the result and check it on $\ket{01}$.
 >>> soluzione
 **The swap.** It can be written $\mathrm{CNOT}_{10}$, $\mathrm{CNOT}_{01}$, $\mathrm{CNOT}_{10}$, in order of execution. The last one cancels with the one that follows.
@@ -236,7 +236,7 @@ The circuit contains $\mathrm{SWAP}$ between qubits $1$ and $0$ and right after 
 **The test.** With the swap: $01\to10\to11$. With the two CNOTs: $01\to01\to11$.
 :::
 
-::: esercizio Choosing the sites [medio]
+::: esercizio Initial assignment of the qubits [medio]
 A circuit contains CNOTs between the pairs $a$–$b$, $b$–$c$, $b$–$d$, once each. The machine has four sites in a line. How do you arrange the qubits to use the fewest swaps? And if the machine were a star?
 >>> soluzione
 **In a line.** $b$ has three partners and in a line at most two neighbours. With the order $a\,b\,c\,d$ the first two pairs are adjacent, and for $b$–$d$ one swap is enough.
@@ -244,7 +244,7 @@ A circuit contains CNOTs between the pairs $a$–$b$, $b$–$c$, $b$–$d$, once
 **In a star.** $b$ at the centre: no swap. The initial placement can be worth more than all the rules together.
 :::
 
-::: esercizio Crossing with a surprise [avanzato]
+::: esercizio Propagation of $X$ through a CNOT [avanzato]
 Use $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$ and the similar rule for $Z_0$ to move to the end all the $X$ and $Z$ gates of the circuit $X_1,\ \mathrm{CNOT}_{10},\ Z_0,\ H_0,\ \mathrm{CNOT}_{10}$. Why is it convenient to have all the $X$ and $Z$ at the end, if a measurement follows at once?
 >>> soluzione
 **The first CNOT.** $X_1$ crosses it and becomes $X_1X_0$. The circuit is $\mathrm{CNOT}_{10}$, then $X_1$, $X_0$, $Z_0$, $H_0$, $\mathrm{CNOT}_{10}$.
@@ -258,21 +258,21 @@ Use $\mathrm{CNOT}\,X_1=X_1X_0\,\mathrm{CNOT}$ and the similar rule for $Z_0$ to
 
 ## Did you get it? {#domande}
 
-::: domanda Fewer gates, more time
+::: domanda Trade-off between gates and depth
 A circuit goes from $10$ to $8$ gates, and its depth grows from $4$ to $7$. When can the old one be preferable?
 ( ) Never: fewer gates are always better. | Qubits that wait lose their state.
 ( ) When the gates err a lot. | In that case it is better to have fewer.
 (x) When the qubits lose their state quickly, and the gates err little. | The waiting then weighs more than the gates.
 :::
 
-::: domanda The same rule, elsewhere
+::: domanda $T$ gate between two CNOTs
 Between two equal CNOTs there is a $T$ on the **target**. Do the two CNOTs cancel?
 (x) No: $T$ acts along $z$ and the CNOT, on the target, along $x$. | The row CNOT, $T$, CNOT is a real gate, which puts a phase on the parity of the two bits.
 ( ) Yes, but the $T$ becomes $T^\dagger$. | That rule holds for an $X$ surrounding a turn, and here the $X$ depends on the control.
 ( ) Yes, as with the $T$ on the control. | On the control the axes coincide, on the target they do not.
 :::
 
-::: domanda Where the most is gained
+::: domanda Priorities in optimisation
 A program for a machine in a line has ten CNOTs between distant qubits. Where is it best to begin?
 (x) From the initial placement of the qubits. | Every swap avoided is worth three CNOTs.
 ( ) From the $H$ that cancel. | They remove gates that are almost free.

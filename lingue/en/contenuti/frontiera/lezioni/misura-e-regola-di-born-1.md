@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Reading a single digit
+::: problema Reading a single qubit of the register
 A register of three qubits is described by eight amplitudes, one for each configuration from $000$ to $111$. On measuring them all one configuration comes out, and the state is finished. Suppose instead that we measure just one, the leftmost, and get $1$. The other two were not touched. With which amplitudes does the calculation go on?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 The laboratory starts from two qubits with probabilities $37.5\%$, $12.5\%$, $12.5\%$, $37.5\%$ for $00$, $01$, $10$, $11$. Qubit $1$ is the one on the left, qubit $0$ the one on the right.
 
-::: previsione One answer that shifts another
+::: previsione Conditional probabilities between two qubits
 Alone, qubit $0$ would give $1$ half of the time. Qubit $1$ is measured and $1$ comes out. With what probability does qubit $0$ now give $1$?
 ( ) $50\%$: nobody touched it.
 ( ) $37.5\%$
@@ -90,7 +90,7 @@ The measurement gate differs from all the other gates of a circuit.
 
 If the measured qubit is another one, the rule is identical: the configurations are collected according to its digit. For $n$ qubits and digit $k$, which weighs $2^k$, the two piles are the indices $x$ with the $k$-th binary digit equal to $0$ or $1$.
 
-::: approfondimento What really happens?
+::: approfondimento Measurement problem
 The rule says what to expect, and experiments have agreed with it for a century. About what the state **is**, on the other hand, physicists still argue. For some it is a description of the thing, and the measurement is a real jump. For others, Mermin among them, it sums up what the person calculating can expect from the next measurements, and updating it after an answer is natural. For others still all the outcomes occur, each in a different branch. The predictions for the circuits of these stations are the same for everyone.
 :::
 
@@ -104,7 +104,7 @@ The rule says what to expect, and experiments have agreed with it for a century.
 
 ## Worked examples {#esempi}
 
-::: esempio Four cards out of eight
+::: esempio Partial measurement of three qubits
 Three qubits are in the state $\tfrac12\bigl(\ket{000}+\ket{011}+\ket{101}+\ket{110}\bigr)$. Qubit $2$, on the left, is measured and $1$ comes out. What is left? And what can be said about the number of digits equal to $1$?
 
 **The pile.** What remains is $\ket{101}$ and $\ket{110}$, with amplitude $\tfrac12$ each: probability $\tfrac14+\tfrac14=\tfrac12$.
@@ -114,7 +114,7 @@ Three qubits are in the state $\tfrac12\bigl(\ket{000}+\ket{011}+\ket{101}+\ket{
 **The reading.** In all the initial cards the number of $1$s is even, and it stays so in those that remain. A measurement cannot create a configuration that had amplitude zero before.
 :::
 
-::: esempio When the other stays as it was
+::: esempio Measurement of a separable state
 The state is $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqrt2}\bigl(\ket{10}+\ket{11}\bigr)$. What happens to qubit $0$ when qubit $1$ is measured?
 
 **The piles.** $0$ comes out with probability $\tfrac38+\tfrac38=\tfrac34$, and $1$ with $\tfrac14$.
@@ -124,7 +124,7 @@ The state is $\tfrac{\sqrt3}{2\sqrt2}\bigl(\ket{00}+\ket{01}\bigr)+\tfrac1{2\sqr
 **The reading.** The two states $\ket{\phi_0}$ and $\ket{\phi_1}$ coincide: the register is a product, and the answer of one qubit teaches nothing about the other. When they differ, the two qubits are **entangled**, and the station [States of two qubits](unit:sistemi-composti-ed-entanglement-1) deals with that.
 :::
 
-::: esempio A sign that survives
+::: esempio Relative phase after a partial measurement
 From $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}-\ket{11}\bigr)$ qubit $1$ is measured. In which state is qubit $0$ in the two cases? Can the sign be discovered?
 
 **The cases.** With $0$ what remains is $\tfrac{\ket0+\ket1}{\sqrt2}=\ket+$; with $1$ what remains is $\tfrac{\ket0-\ket1}{\sqrt2}=\ket-$. Each happens half of the time.
@@ -165,21 +165,21 @@ The function follows the rule to the letter: it adds the squares of one pile, dr
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting to rescale
+::: errore Omission of the normalisation
 After the measurement the remaining amplitudes have squares that add up to the probability of the outcome, less than $1$. Using them as they are gives probabilities that are too small at the next measurement. We divide by the **square root** of the probability, because it is the amplitudes that are divided.
 :::
 
-::: errore Saying that the qubit “already had” that value
+::: errore Attribution of a pre-existing value
 Had the value been there before, a gate $H$ applied in place of the measurement would see $\ket0$ or $\ket1$, and would always give half and half. Instead from $\ket+$ it gives $\ket0$ with certainty. The difference can be measured.
 :::
 
-::: errore Expecting a physical effect on the other qubit
+::: errore Updating understood as physical action at a distance
 When $1$ comes out and the other qubit goes from $50\%$ to $75\%$, whoever holds only the other qubit, without knowing the answer, goes on seeing half and half. The average of the two piles, $50\%\cdot25\%+50\%\cdot75\%$, is again $50\%$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio The first pile [base]
+::: esercizio Collapse of a correlated pair [base]
 The state is $0.6\ket{00}+0.8\ket{11}$. With what probability does qubit $1$ give $1$? In which state does it leave the register? How uncertain, at that point, is qubit $0$?
 >>> soluzione
 **The probability.** $0.8^2=0.64$.
@@ -189,7 +189,7 @@ The state is $0.6\ket{00}+0.8\ket{11}$. With what probability does qubit $1$ giv
 **The other.** It gives $1$ with certainty: before the measurement it would give $1$ in $64\%$ of cases.
 :::
 
-::: esercizio Measuring the one on the right [base]
+::: esercizio Measurement of the least significant qubit [base]
 The state is $\tfrac12\ket{00}+\tfrac12\ket{01}+\tfrac1{\sqrt2}\ket{10}$. Qubit $0$ is measured. How probable is $0$? Which state remains in that case?
 >>> soluzione
 **The pile.** The configurations with rightmost digit $0$ are $00$ and $10$: $\tfrac14+\tfrac12=\tfrac34$.
@@ -197,7 +197,7 @@ The state is $\tfrac12\ket{00}+\tfrac12\ket{01}+\tfrac1{\sqrt2}\ket{10}$. Qubit 
 **The state.** We divide by $\tfrac{\sqrt3}2$: $\tfrac1{\sqrt3}\ket{00}+\sqrt{\tfrac23}\,\ket{10}$. The squares are $\tfrac13$ and $\tfrac23$.
 :::
 
-::: esercizio Twenty coins to straighten [medio]
+::: esercizio Initialisation by measurement and correction [medio]
 Twenty qubits are in an unknown state. You want to bring them all to $\ket0$. Describe the procedure and count the gates $X$ needed on average if every measurement gives $0$ or $1$ evenly. Without gates $X$, starting afresh until twenty zeros come out, how many attempts would be needed on average?
 >>> soluzione
 **The procedure.** All are measured, and $X$ is applied to those that gave $1$: ten on average.
@@ -205,7 +205,7 @@ Twenty qubits are in an unknown state. You want to bring them all to $\ket0$. De
 **Without corrections** the probability of twenty zeros is $\tfrac1{2^{20}}$: about a million attempts.
 :::
 
-::: esercizio Halving at every question [medio]
+::: esercizio Compatible configurations after each reading [medio]
 A register of $n$ qubits is in the uniform superposition. How many configurations remain after measuring $k$ qubits? With what amplitude each? With $n=10$, how many measurements are needed to come down to at most $8$ configurations?
 >>> soluzione
 **The configurations.** Each measurement keeps half of the pack: $2^{n-k}$ remain.
@@ -215,7 +215,7 @@ A register of $n$ qubits is in the uniform superposition. How many configuration
 **The number.** $2^{10-k}\le2^3$ gives $k\ge7$.
 :::
 
-::: esercizio Measuring later [avanzato]
+::: esercizio Principle of deferred measurement [avanzato]
 A circuit measures qubit $1$ and, if $1$ comes out, applies $X$ to qubit $0$. A second circuit applies $C_{10}$, which flips qubit $0$ when qubit $1$ is $1$, and then measures qubit $1$. Prove, starting from $a_0\ket0\ket{\phi_0}+a_1\ket1\ket{\phi_1}$, that probabilities and final states coincide. Why is this useful to circuit designers?
 >>> soluzione
 **The first.** With probability $|a_0|^2$ we have $\ket0\ket{\phi_0}$; with $|a_1|^2$ we have $\ket1\ket{\phi_1}$ and, after $X$, $\ket1X\ket{\phi_1}$.
@@ -227,21 +227,21 @@ A circuit measures qubit $1$ and, if $1$ comes out, applies $X$ to qubit $0$. A 
 
 ## Did you get it? {#domande}
 
-::: domanda Impossible configurations
+::: domanda Configurations of zero amplitude
 Two qubits are in the state $\tfrac{\ket{01}+\ket{10}}{\sqrt2}$. Qubit $0$ is measured and $1$ comes out. What will qubit $1$ give?
 (x) $0$, with certainty. | The only card with rightmost digit $1$ is $01$.
 ( ) $0$ or $1$ evenly. | That was true before knowing the first answer.
 ( ) $1$, with certainty. | The configuration $11$ has amplitude zero.
 :::
 
-::: domanda A phase in the pile
+::: domanda Preservation of relative phases
 The amplitudes of $\ket{10}$ and $\ket{11}$ are $\tfrac12$ and $-\tfrac12$. Qubit $1$ is measured and $1$ comes out. What becomes of the minus sign?
 (x) It stays: qubit $0$ is in $\ket-$. | The pile keeps the ratios between amplitudes, signs included.
 ( ) It vanishes, because a measurement gives only probabilities. | It vanishes for the measured qubit, the other keeps it.
 ( ) It becomes a negative probability. | Squares stay positive.
 :::
 
-::: domanda Who measured first?
+::: domanda Independence of the measurement order
 Two people hold one qubit each of the same register and measure whenever they like. By comparing thousands of results, can it be discovered who measures first?
 (x) No: the table of the answers is the same in the two orders. | The product of the probabilities is always $|\alpha_{xy}|^2$.
 ( ) Yes, the first gets more random results. | The probabilities of each, taken alone, are the same.

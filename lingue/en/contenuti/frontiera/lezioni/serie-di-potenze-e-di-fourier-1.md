@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Fifty digits by hand
+::: problema Logarithm series and Newton's computation
 In 1665 Cambridge closed because of the plague and Isaac Newton, twenty-two years old, went back to the country. Among the papers of those months there is a calculation of $\ln1.1$ with more than fifty decimal digits, done by adding $0.1-\tfrac{0.1^2}2+\tfrac{0.1^3}3-\dots$ Every term adds about one digit. With the same method $\ln2$ would need a thousand terms to have three of them, and $\ln3$ would escape altogether. What distinguishes these three cases?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione More terms, better?
+::: previsione Series used outside the radius of convergence
 We approximate $\ln3=1.0986$ by putting $x=2$ in $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ What happens as terms are added?
 ( ) the estimate always improves, although slowly
 ( ) it stops near a wrong value
@@ -90,7 +90,7 @@ Differentiating $\tfrac1{1-x}$ we have $\tfrac1{(1-x)^2}=1+2x+3x^2+\dots$ No suc
 
 The series can also be read as a definition. For a function without a name, such as the area under $e^{-x^2}$, the series $x-\tfrac{x^3}3+\tfrac{x^5}{10}-\tfrac{x^7}{42}+\dots$ is its complete record: with it we calculate the value at every point, derive the properties, write the program. Many functions of mathematical physics were born this way, as solutions of an equation written in powers.
 
-::: approfondimento A row of rabbits inside a fraction
+::: approfondimento Generating functions
 A power series can also serve as a cupboard: the coefficients are the drawers and $x$ is only a label that keeps them in order. Put the Fibonacci numbers, $0,1,1,2,3,5,8,\dots$, as coefficients of $F(x)=x+x^2+2x^3+3x^4+5x^5+\dots$ The rule “each is the sum of the two before it” becomes $F(x)=x+xF(x)+x^2F(x)$, and hence $F(x)=\tfrac x{1-x-x^2}$. The infinity of rabbits fits in a fraction. Putting $x=\tfrac1{10}$ we read $\tfrac{10}{89}=0.1123595\dots$: the first digits are $1,1,2,3,5$, then the carries scramble the row. The radius of this series is $0.618$, the inverse of the golden ratio, because the ratio between a number and the previous one tends to $1.618$. These series, called generating functions, count trees, words and roads in the lessons on discrete mathematics.
 :::
 
@@ -108,7 +108,7 @@ The remainder tends to zero for every $x$ between $0$ and $1$, ends included. In
 
 ## Worked examples {#esempi}
 
-::: esempio Pi with five terms
+::: esempio Machin's formula for $\pi$
 The arctangent series at $x=1$ gives $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, extremely slow. John Machin in 1706 used $\tfrac\pi4=4\arctan\tfrac15-\arctan\tfrac1{239}$. How well does it pay?
 
 **The two pieces.** Five terms for $\tfrac15$, two for $\tfrac1{239}$: the arguments are small and the powers collapse.
@@ -118,7 +118,7 @@ The arctangent series at $x=1$ gives $\tfrac\pi4=1-\tfrac13+\tfrac15-\dots$, ext
 **The lesson.** The same function, calculated closer to the centre, costs millions of times less. Machin obtained a hundred decimals with a pen.
 :::
 
-::: esempio An area without an antiderivative
+::: esempio Integral of $\tfrac{\sin x}{x}$
 Calculate $\int_0^1\tfrac{\sin x}x\,dx$.
 
 **The series.** $\tfrac{\sin x}x=1-\tfrac{x^2}{3!}+\tfrac{x^4}{5!}-\tfrac{x^6}{7!}+\dots$, valid everywhere.
@@ -128,7 +128,7 @@ Calculate $\int_0^1\tfrac{\sin x}x\,dx$.
 **The error.** The series has alternating signs and decreasing terms: the error is smaller than the first omitted term, $\tfrac1{9\cdot9!}=3\cdot10^{-7}$.
 :::
 
-::: esempio The energy of a fast body
+::: esempio Series of the relativistic energy
 In relativity the energy of a mass $m$ with speed $v$ is $E=\tfrac{mc^2}{\sqrt{1-v^2/c^2}}$. What remains at ordinary speeds?
 
 **The series.** The binomial with $\alpha=-\tfrac12$ gives $(1-u)^{-1/2}=1+\tfrac u2+\tfrac38u^2+\dots$, for $|u|<1$. Here $u=\tfrac{v^2}{c^2}$, and the radius $1$ says that the formula holds for every speed below that of light.
@@ -170,21 +170,21 @@ About fifty terms near the centre, more than a thousand near the border, for the
 
 ## Common mistakes {#errori}
 
-::: errore Using the series outside the radius
+::: errore Sum assigned to a divergent series
 With $x=2$ in $1+x+x^2+\dots=\tfrac1{1-x}$ we would read $1+2+4+8+\dots=-1$. The fraction makes sense at $2$, the series does not: the equality holds where the series holds.
 :::
 
-::: errore Forgetting to change the radius
+::: errore Radius not updated after a substitution
 In $\tfrac1{1-3x}=\sum3^nx^n$ the condition is $|3x|<1$, so the radius is $\tfrac13$. When substituting, the inequality is transformed too.
 :::
 
-::: errore Believing that a finite radius makes the series useless
+::: errore Series believed useless outside the radius
 The point can almost always be brought back inside. For $\ln3$ we write $\ln3=-\ln\tfrac13=-2\ln\tfrac1{\sqrt3}$, or use $\ln\tfrac{1+y}{1-y}$ with $y=\tfrac12$, which converges well.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Three series by substitution [base]
+::: esercizio Series obtained by substitution [base]
 Write the first four terms and the radius of $\tfrac1{1+3x}$, $e^{-2x}$, $\tfrac x{1-x^2}$.
 >>> soluzione
 **The first.** $1-3x+9x^2-27x^3$, with $R=\tfrac13$.
@@ -194,7 +194,7 @@ Write the first four terms and the radius of $\tfrac1{1+3x}$, $e^{-2x}$, $\tfrac
 **The third.** $x+x^3+x^5+x^7$, with $R=1$.
 :::
 
-::: esercizio How many terms [base]
+::: esercizio Number of terms for a given accuracy [base]
 How many terms of $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ are enough for $\ln1.2$ with error below $10^{-5}$?
 >>> soluzione
 **The ceiling.** $\tfrac{0.2^{n+1}}{n+1}$: for $n=5$ it is $1.1\cdot10^{-5}$, for $n=6$ it is $1.8\cdot10^{-6}$.
@@ -202,7 +202,7 @@ How many terms of $x-\tfrac{x^2}2+\tfrac{x^3}3-\dots$ are enough for $\ln1.2$ wi
 **The result.** Six terms guarantee the precision: $0.182320$, against $0.182322$.
 :::
 
-::: esercizio A sum with the factor n [medio]
+::: esercizio Differentiation of the geometric series [medio]
 Differentiate the geometric series to find $\sum_{n\ge1}n\,x^n$, then calculate $\tfrac12+\tfrac24+\tfrac38+\tfrac4{16}+\dots$
 >>> soluzione
 **The derivative.** $\sum n\,x^{n-1}=\tfrac1{(1-x)^2}$.
@@ -212,7 +212,7 @@ Differentiate the geometric series to find $\sum_{n\ge1}n\,x^n$, then calculate 
 **The value.** At $\tfrac12$: $\tfrac{1/2}{1/4}=2$. It is the mean number of tosses to see the first head.
 :::
 
-::: esercizio A faster series for logarithms [medio]
+::: esercizio Accelerated series for logarithms [medio]
 Subtract the series of $\ln(1+y)$ and $\ln(1-y)$ and use the result to estimate $\ln2$ with three terms.
 >>> soluzione
 **The subtraction.** $\ln\tfrac{1+y}{1-y}=2\left(y+\tfrac{y^3}3+\tfrac{y^5}5+\dots\right)$: the even powers vanish.
@@ -234,21 +234,21 @@ Start from $F(x)=\tfrac x{1-x-x^2}$ and, with partial fractions, find a direct f
 
 ## Did you get it? {#domande}
 
-::: domanda Reading a radius
+::: domanda Convergence from a known point
 A power series with centre $2$ converges at $x=5$. What do we know about $x=0$?
 (x) It converges there too. | $5$ is $3$ away from the centre, so $R\ge3$, and $0$ is $2$ away.
 ( ) It diverges, because $0$ is on the other side. | What counts is the distance from the centre, the same in both directions.
 ( ) Nothing certain. | That would be true for $x=-1$, which is exactly at distance $3$.
 :::
 
-::: domanda Where the limit comes from
+::: domanda Radius of $\tfrac1{5-x}$
 With centre at $0$, the series of $\tfrac1{5-x}$ has radius:
 ( ) $1$ | That is the radius of the geometric series in $x$; here the small quantity is $\tfrac x5$.
 (x) $5$ | $\tfrac1{5-x}=\tfrac15\cdot\tfrac1{1-x/5}$, and the breakdown is at $5$.
 ( ) infinite | The function blows up at $5$, and a series converging there would be finite.
 :::
 
-::: domanda Permitted operations
+::: domanda Term-by-term operations
 Inside the radius of convergence a power series can be differentiated term by term. The radius of the differentiated series:
 ( ) Shrinks, because the factors $n$ appear. | $n$ grows too slowly to counter a power.
 (x) Stays the same. | The series can be differentiated as many times as we like.

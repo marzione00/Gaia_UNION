@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Nove litri al trenta per cento ¦ Nine litres at thirty per cent
+::: problema Miscela di due soluzioni ¦ Mixture of two solutions
 In un laboratorio ci sono due soluzioni di acqua e alcol, una al $20\%$ e una al $50\%$. Servono $9$ litri al $30\%$. Quanti litri si prendono dalla prima e quanti dalla seconda?
 @ A laboratory has two solutions of water and alcohol, one at $20\%$ and one at $50\%$. It needs $9$ litres at $30\%$. How many litres come from the first and how many from the second?
 :::
@@ -33,7 +33,7 @@ C'è anche un secondo modo di leggere lo stesso problema, e conviene averli pres
 # esperimento
 Il laboratorio parte dal sistema $2x+y=5$, $x-y=1$, scritto come tabella: i coefficienti a sinistra della barra, i termini noti a destra. Ogni riga ha la sua retta.
 @ The lab starts from the system $2x+y=5$, $x-y=1$, written as a table: the coefficients on the left of the bar, the constant terms on the right. Each row has its own line.
-::: previsione Che cosa resta fermo ¦ What stays put
+::: previsione Invarianza dell'insieme delle soluzioni ¦ Invariance of the solution set
 Alla seconda riga si aggiunge la prima moltiplicata per $-\tfrac12$. Che cosa resta uguale nel disegno?
 @ The first row multiplied by $-\tfrac12$ is added to the second row. What stays the same in the drawing?
 ( ) Tutte e due le rette, perché l'operazione è lecita.
@@ -120,7 +120,7 @@ Sostituendo in un sistema l'equazione $E_i$ con $E_i+kE_j$, dove $j\neq i$ e $k$
 @ **Proof.** Whoever satisfies $E_i$ and $E_j$ also satisfies $E_i+kE_j$, since equalities are added to equalities: no solution is lost. Conversely, the new system leads back to the old one through a move of the same kind, adding to $E_i+kE_j$ the equation $E_j$ multiplied by $-k$. The same argument, run backwards, shows that no solution has been added. $\square$
 
 # esempi
-::: esempio I nove litri ¦ The nine litres
+::: esempio Sistema di una miscela ¦ System for a mixture
 Risolvere $x+y=9$, $2x+5y=27$.
 @ Solve $x+y=9$, $2x+5y=27$.
 **Una combinazione che elimina $x$.** Dalla seconda equazione si toglie il doppio della prima: $2x+5y-2(x+y)=27-18$, cioè $3y=9$ e $y=3$.
@@ -132,7 +132,7 @@ Risolvere $x+y=9$, $2x+5y=27$.
 **La lettura per colonne.** $6\,(1,2)+3\,(1,5)=(6+3,\;12+15)=(9,27)$.
 @ **The reading by columns.** $6\,(1,2)+3\,(1,5)=(6+3,\;12+15)=(9,27)$.
 :::
-::: esempio Un coefficiente che decide tutto ¦ One coefficient that decides everything
+::: esempio Discussione di un sistema con parametri ¦ Discussion of a system with parameters
 Quante soluzioni ha il sistema $x+2y=3$, $2x+ky=c$, al variare di $k$ e $c$?
 @ How many solutions does the system $x+2y=3$, $2x+ky=c$ have, as $k$ and $c$ vary?
 **La combinazione.** Togliendo dalla seconda il doppio della prima resta $(k-4)\,y=c-6$.
@@ -146,21 +146,21 @@ Quante soluzioni ha il sistema $x+2y=3$, $2x+ky=c$, al variare di $k$ e $c$?
 :::
 
 # errori
-::: errore Contare le equazioni e fermarsi lì ¦ Counting the equations and stopping there
+::: errore Conteggio delle equazioni come criterio ¦ Counting equations as a criterion
 «Due equazioni e due incognite, quindi una soluzione». Il conteggio dà soltanto un'aspettativa. Le equazioni $x+2y=3$ e $2x+4y=6$ sono due sulla carta e una sola nella sostanza; con $2x+4y=7$ al posto della seconda le soluzioni spariscono.
 @ “Two equations and two unknowns, hence one solution.” The count gives only an expectation. The equations $x+2y=3$ and $2x+4y=6$ are two on paper and one in substance; with $2x+4y=7$ in place of the second the solutions disappear.
 :::
-::: errore Leggere $0=0$ come soluzione nulla ¦ Reading $0=0$ as the zero solution
+::: errore Identità $0=0$ letta come soluzione nulla ¦ Identity $0=0$ read as the zero solution
 Quando il calcolo arriva a $0=0$ qualcuno conclude $x=0$ e $y=0$. L'uguaglianza $0=0$ dice che un'equazione era superflua e parla di infinite soluzioni, sempre che le altre siano compatibili. A segnalare l'assenza di soluzioni è invece un'uguaglianza falsa, come $0=1$.
 @ When the calculation reaches $0=0$ some conclude $x=0$ and $y=0$. The equality $0=0$ says that one equation was redundant and points to infinitely many solutions, provided the others are compatible. It is a false equality, such as $0=1$, that signals the absence of solutions.
 :::
-::: errore Controllare una sola equazione ¦ Checking a single equation
+::: errore Verifica di una sola equazione ¦ Check of a single equation
 La coppia $(4,5)$ soddisfa $x+y=9$, e chi si ferma alla prima verifica la accetta. Una soluzione deve passare tutte le equazioni: nella seconda $(4,5)$ dà $8+25=33$, lontano da $27$.
 @ The pair $(4,5)$ satisfies $x+y=9$, and whoever stops at the first check accepts it. A solution must pass every equation: in the second $(4,5)$ gives $8+25=33$, far from $27$.
 :::
 
 # esercizi
-::: esercizio Due biglietti ¦ Two kinds of ticket [base]
+::: esercizio Sistema dei biglietti di un museo ¦ System for museum tickets [base]
 Un museo ha venduto $50$ biglietti fra interi, a $8$ euro, e ridotti, a $5$ euro, incassando $310$ euro. Quanti erano gli interi?
 @ A museum sold $50$ tickets, full price at $8$ euros and reduced at $5$ euros, taking $310$ euros. How many were full price?
 >>> soluzione
@@ -173,7 +173,7 @@ Un museo ha venduto $50$ biglietti fra interi, a $8$ euro, e ridotti, a $5$ euro
 **Il controllo.** $20$ interi e $30$ ridotti: $160+150=310$ euro.
 @ **The check.** $20$ full and $30$ reduced: $160+150=310$ euros.
 :::
-::: esercizio Riconoscere il caso ¦ Recognising the case [base]
+::: esercizio Classificazione di tre sistemi ¦ Classification of three systems [base]
 Senza trovare le soluzioni, di' quante ne hanno i sistemi: a) $3x-y=2$, $6x-2y=4$; b) $3x-y=2$, $6x-2y=5$; c) $3x-y=2$, $x+y=2$.
 @ Without finding the solutions, say how many there are for: a) $3x-y=2$, $6x-2y=4$; b) $3x-y=2$, $6x-2y=5$; c) $3x-y=2$, $x+y=2$.
 >>> soluzione
@@ -186,7 +186,7 @@ Senza trovare le soluzioni, di' quante ne hanno i sistemi: a) $3x-y=2$, $6x-2y=4
 **L'ultimo.** In c) le righe $(3,-1)$ e $(1,1)$ non sono proporzionali, quindi le rette si incontrano in un punto solo, $(1,1)$.
 @ **The last one.** In c) the rows $(3,-1)$ and $(1,1)$ are not proportional, so the lines meet in a single point, $(1,1)$.
 :::
-::: esercizio Raggiungere un bersaglio ¦ Reaching a target [medio]
+::: esercizio Coefficienti di una combinazione lineare ¦ Coefficients of a linear combination [medio]
 Il vettore $(4,7)$ è una combinazione lineare di $(1,2)$ e $(2,3)$? Con quali coefficienti? E di $(1,2)$ e $(2,4)$?
 @ Is the vector $(4,7)$ a linear combination of $(1,2)$ and $(2,3)$? With which coefficients? And of $(1,2)$ and $(2,4)$?
 >>> soluzione
@@ -199,7 +199,7 @@ Il vettore $(4,7)$ è una combinazione lineare di $(1,2)$ e $(2,3)$? Con quali c
 **Il secondo caso.** Il vettore $(2,4)$ è il doppio di $(1,2)$: le combinazioni sono tutte multiple di $(1,2)$. Poiché $(4,7)$ ha il secondo numero diverso dal doppio del primo, resta fuori portata.
 @ **The second case.** The vector $(2,4)$ is twice $(1,2)$: all the combinations are multiples of $(1,2)$. Since the second number of $(4,7)$ is different from twice the first, it stays out of reach.
 :::
-::: esercizio Tre rette ¦ Three lines [medio]
+::: esercizio Concorrenza di tre rette ¦ Concurrence of three lines [medio]
 Per quale valore di $c$ le tre rette $x+y=5$, $x-y=1$ e $2x+3y=c$ passano per uno stesso punto?
 @ For which value of $c$ do the three lines $x+y=5$, $x-y=1$ and $2x+3y=c$ pass through the same point?
 >>> soluzione
@@ -212,7 +212,7 @@ Per quale valore di $c$ le tre rette $x+y=5$, $x-y=1$ e $2x+3y=c$ passano per un
 **La lettura.** Con $c=12$ il sistema di tre equazioni in due incognite ha una soluzione. Con ogni altro valore ne ha zero: le tre rette formano un triangolo, e nessun punto sta su tutte e tre.
 @ **The reading.** With $c=12$ the system of three equations in two unknowns has one solution. With any other value it has none: the three lines form a triangle, and no point lies on all three.
 :::
-::: esercizio Una differenza che si annulla ¦ A difference that vanishes [avanzato]
+::: esercizio Differenza di due soluzioni ¦ Difference of two solutions [avanzato]
 Le terne $(1,2,0)$ e $(3,1,1)$ sono soluzioni di uno stesso sistema $A\vect{x}=\vect{b}$. Trova altre due soluzioni, e una soluzione non nulla di $A\vect{x}=\vect{0}$.
 @ The triples $(1,2,0)$ and $(3,1,1)$ are solutions of the same system $A\vect{x}=\vect{b}$. Find two more solutions, and a non-zero solution of $A\vect{x}=\vect{0}$.
 >>> soluzione
@@ -227,7 +227,7 @@ Le terne $(1,2,0)$ e $(3,1,1)$ sono soluzioni di uno stesso sistema $A\vect{x}=\
 :::
 
 # domande
-::: domanda Due soluzioni esatte ¦ Exactly two solutions
+::: domanda Numero possibile di soluzioni ¦ Possible number of solutions
 Un sistema lineare può avere esattamente due soluzioni?
 @ Can a linear system have exactly two solutions?
 ( ) Sì, se le equazioni sono due. | Il numero di equazioni conta poco. Due soluzioni diverse individuano una retta intera di soluzioni.
@@ -237,7 +237,7 @@ Un sistema lineare può avere esattamente due soluzioni?
 ( ) Sì, quando le rette sono parallele. | Rette parallele e distinte hanno zero punti in comune, e rette coincidenti ne hanno infiniti.
 @ Yes, when the lines are parallel. | Parallel and distinct lines have no points in common, and coinciding lines have infinitely many.
 :::
-::: domanda Righe e colonne ¦ Rows and columns
+::: domanda Interpretazione per righe e per colonne ¦ Row and column interpretation
 Il sistema $A\vect{x}=\vect{b}$ è senza soluzioni. Che cosa si può dire delle colonne di $A$?
 @ The system $A\vect{x}=\vect{b}$ has no solutions. What can be said about the columns of $A$?
 (x) Nessuna loro combinazione lineare dà $\vect{b}$. | È la lettura per colonne: risolvere il sistema significa scrivere $\vect{b}$ come combinazione delle colonne.
@@ -247,7 +247,7 @@ Il sistema $A\vect{x}=\vect{b}$ è senza soluzioni. Che cosa si può dire delle 
 ( ) Sono più numerose delle righe. | Il numero di colonne, da solo, decide poco: $x+y=1$, $x+y=2$ ha due colonne e due righe ed è impossibile.
 @ There are more of them than rows. | The number of columns decides little on its own: $x+y=1$, $x+y=2$ has two columns and two rows and is impossible.
 :::
-::: domanda Dopo la mossa ¦ After the move
+::: domanda Effetto di un'operazione elementare ¦ Effect of an elementary operation
 A una riga si aggiunge un multiplo di un'altra. Quale effetto ha sul sistema?
 @ A multiple of another row is added to a row. What is the effect on the system?
 ( ) Cambia le soluzioni, perché cambia le rette. | Le rette cambiano davvero, e il loro punto comune resta lo stesso.

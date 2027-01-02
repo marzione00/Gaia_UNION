@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Crescere senza affogare
+::: problema Scalabilità dei codici
 Nella lezione sull'[algoritmo di Shor](unit:algoritmo-di-shor-4) servivano migliaia di qubit con errori attorno a uno su dieci miliardi. I qubit di oggi sbagliano una volta su mille. Il codice con sette arriva a due su centomila, e per scendere ancora bisogna aumentare la distanza. Le domande però diventano più lunghe, coinvolgono qubit lontani, e ogni porta in più porta altri errori. Si può crescere quanto si vuole senza che il rimedio diventi il problema?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio $25$ qubit formano un quadrato. Le caselle piene sono le domande che scoprono le $X$, ognuna con la sua luce; quelle tenui scoprono le $Z$. I cerchi segnano i qubit su cui il decodificatore vuole intervenire.
 
-::: previsione Tre errori in diagonale
+::: previsione Tre errori lungo una diagonale
 Una superficie di distanza $5$ ripara due errori qualunque. Ne mettiamo tre, in una fila che si interrompe a un passo dal bordo di sopra e a un passo da quello di sotto. Quale rimedio propone il decodificatore?
 ( ) Ribaltare gli stessi tre qubit.
 (x) Ribaltarne altri due.
@@ -87,7 +87,7 @@ L'esponente è il numero minimo di errori che ingannano il codice. Sotto la sogl
 3. I qubit fisici sono $2d^2-1$. Moltiplica per i qubit logici del calcolo.
 :::
 
-::: approfondimento Dalla carta ai laboratori
+::: approfondimento Realizzazioni sperimentali
 Alla fine del $2024$ il gruppo di Google mostrò tre superfici sullo stesso tipo di circuito, con distanza $3$, $5$ e $7$: l'errore calava ogni volta di $2{,}14$. La più grande, con $101$ qubit, sbagliava lo $0{,}14\%$ dei giri, e il dato viveva $2{,}4$ volte più a lungo del migliore dei suoi componenti. Nella stessa serie una fila di qubit protetta dai soli scambi, lunga $29$, incontrava ogni ora circa un guasto collettivo, che nessun modello di errori indipendenti prevede. È un promemoria: la teoria suppone errori sparsi, e la natura a volte li manda in gruppo.
 
 Altri codici risparmiano qubit chiedendo collegamenti più lunghi. Nel $2024$ un gruppo di IBM descrisse un codice a **bassa densità** che ospita dodici qubit logici, a distanza $12$, in $288$ qubit fisici: con le superfici, a parità di protezione, ne servirebbero quasi tremila. Ogni domanda resta corta, sei qubit, e alcuni sono lontani. Atomi e ioni, che si possono spostare, sono candidati naturali.
@@ -103,7 +103,7 @@ Altri codici risparmiano qubit chiedendo collegamenti più lunghi. Nel $2024$ un
 
 ## Esempi svolti {#esempi}
 
-::: esempio Tre distanze a confronto
+::: esempio Errore logico a tre distanze
 Con domande perfette, l'errore del dato è questo. Dove conviene crescere?
 
 | $p$ | $d=3$ | $d=5$ | $d=7$ |
@@ -120,7 +120,7 @@ Con domande perfette, l'errore del dato è questo. Dove conviene crescere?
 **La lettura.** Lontano dalla soglia la stessa tecnologia, un poco migliore, rende molto di più. Dimezzare $p$ vale quanto raddoppiare $\Lambda$.
 :::
 
-::: esempio Il preventivo
+::: esempio Distanza per un errore logico assegnato
 Alla distanza $7$ l'errore per giro è $1{,}43\cdot10^{-3}$, con $\Lambda=2{,}14$. Quale distanza porta a uno su un milione? Quanti qubit? E con $\Lambda=4$?
 
 **I passi.** Bisogna dividere per $1430$. $2{,}14^9\simeq941$ è poco, $2{,}14^{10}\simeq2014$ basta: dieci passi, $d=27$.
@@ -130,7 +130,7 @@ Alla distanza $7$ l'errore per giro è $1{,}43\cdot10^{-3}$, con $\Lambda=2{,}14
 **Un $\Lambda$ migliore.** $4^5=1024$, $4^6=4096$: sei passi, $d=19$, $721$ qubit. Con lo stesso obiettivo la macchina si dimezza.
 :::
 
-::: esempio Il conto per RSA
+::: esempio Qubit fisici per RSA-$2048$
 Un calcolo chiede $6200$ qubit logici. Con $1457$ qubit fisici ciascuno, quanti sono in tutto? Perché le stime pubblicate arrivano a venti milioni oppure scendono sotto il milione?
 
 **Il prodotto.** $6200\cdot1457\simeq9$ milioni.
@@ -209,21 +209,21 @@ La tabella dei rimedi ha una riga per ogni combinazione di luci: $4096$ per la d
 
 ## Gli errori tipici {#errori}
 
-::: errore Più qubit, più protezione
+::: errore Protezione crescente con i qubit
 Vale soltanto sotto la soglia. Sopra, ogni qubit aggiunto porta più errori di quanti ne aiuta a trovare. La prima domanda da fare a un annuncio è quanto vale $\Lambda$, e se è maggiore di uno.
 :::
 
-::: errore Credere che il decodificatore trovi l'errore vero
+::: errore Errore vero e correzione equivalente
 Trova una spiegazione breve, spesso diversa da quella vera. Se le due differiscono per un anello, il dato è salvo lo stesso. Conta l'attraversamento, e il percorso è indifferente.
 :::
 
-::: errore Confrontare gli errori e dimenticare il tempo
+::: errore Durata del ciclo di correzione trascurata
 Un errore è dato per giro di domande. Un giro dura un milionesimo di secondo nei circuiti superconduttori, e frazioni di secondo negli ioni. Una macchina con errori dieci volte più piccoli e giri centomila volte più lenti può perdere la gara, o vincerla: dipende dal calcolo.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare la superficie [base]
+::: esercizio Parametri di una superficie [base]
 Quanti qubit, quante domande e quanti errori riparabili ha una superficie di distanza $9$?
 >>> soluzione
 **I qubit.** $81$ per il dato e $80$ di servizio, uno per domanda: $161$.
@@ -231,7 +231,7 @@ Quanti qubit, quante domande e quanti errori riparabili ha una superficie di dis
 **Gli errori.** $\tfrac{9-1}2=4$ qualunque.
 :::
 
-::: esercizio Una luce sola [base]
+::: esercizio Sindrome isolata nel reticolo [base]
 Si accende una luce sola, nel mezzo della superficie. Che cosa è successo? Quale rimedio propone il decodificatore?
 >>> soluzione
 **L'errore.** Una fila ha due capi. Se uno solo si vede, l'altro è sul bordo di sopra o di sotto.
@@ -239,7 +239,7 @@ Si accende una luce sola, nel mezzo della superficie. Che cosa è successo? Qual
 **Il rimedio.** La fila più corta dalla luce al bordo più vicino.
 :::
 
-::: esercizio Leggere un esperimento [medio]
+::: esercizio Fattore di soppressione degli errori [medio]
 Con distanza $3$, $5$ e $7$ si misurano errori per giro di $5{,}5\cdot10^{-4}$, $3{,}8\cdot10^{-5}$ e $5\cdot10^{-6}$. Quanto vale $\Lambda$ nei due passi? Quale errore ti aspetti alla distanza $9$, con lo stesso fattore dell'ultimo passo?
 >>> soluzione
 **I passi.** $\tfrac{5{,}5\cdot10^{-4}}{3{,}8\cdot10^{-5}}\simeq14$ e $\tfrac{3{,}8\cdot10^{-5}}{5\cdot10^{-6}}\simeq8$.
@@ -249,7 +249,7 @@ Con distanza $3$, $5$ e $7$ si misurano errori per giro di $5{,}5\cdot10^{-4}$, 
 **La cautela.** Il fattore cala da un passo all'altro. Può essere un'incertezza della misura, oppure il primo segno di errori che il codice ignora.
 :::
 
-::: esercizio Il primo termine [medio]
+::: esercizio Termine dominante dell'errore logico [medio]
 Alla distanza $3$ ingannano $18$ coppie di errori su $36$, alla distanza $5$ ingannano $292$ terne su $2300$. Con $p=1\%$, stima i due errori finali e il loro rapporto.
 >>> soluzione
 **I due valori.** $18\cdot10^{-4}=0{,}18\%$ e $292\cdot10^{-6}=0{,}029\%$. Il conto completo dà $0{,}17\%$ e $0{,}027\%$.
@@ -257,7 +257,7 @@ Alla distanza $3$ ingannano $18$ coppie di errori su $36$, alla distanza $5$ ing
 **Il rapporto.** Circa $6$: è $\Lambda$ a questa probabilità. Con $p=0{,}1\%$ sarebbe circa $62$.
 :::
 
-::: esercizio Tenere insieme un calcolo [avanzato]
+::: esercizio Distanza necessaria per un calcolo lungo [avanzato]
 Un calcolo usa $1000$ qubit logici per $10^9$ giri. Quale errore per qubit e per giro lascia una probabilità di successo di almeno $\tfrac12$? Quale distanza serve con $\varepsilon_7=1{,}43\cdot10^{-3}$ e $\Lambda=4$? Quanti qubit fisici?
 >>> soluzione
 **L'errore.** Le occasioni di sbagliare sono $10^{12}$. $e^{-10^{12}\varepsilon}\ge\tfrac12$ chiede $\varepsilon\le7\cdot10^{-13}$.
@@ -269,21 +269,21 @@ Un calcolo usa $1000$ qubit logici per $10^9$ giri. Quale errore per qubit e per
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa vede il decodificatore
+::: domanda Informazione disponibile al decodificatore
 Una fila di quattro $X$, tutta interna alla superficie, accende quante luci?
 ( ) Quattro, una per errore. | Le caselle fra due errori ne contano due, e restano spente.
 (x) Due, ai capi. | Dove la fila passa, la parità è pari.
 ( ) Nessuna, perché quattro è pari. | Ogni casella conta i suoi vicini: quelle ai capi ne trovano uno.
 :::
 
-::: domanda Sopra la soglia
+::: domanda Comportamento sopra la soglia
 Un gruppo costruisce superfici di distanza $3$, $5$ e $7$, e trova errori del $3\%$, del $3{,}3\%$ e del $3{,}6\%$. Che cosa consigli?
 ( ) Ripetere le domande più di rado. | Gli errori avrebbero più tempo per accumularsi.
 (x) Migliorare porte e misure prima di crescere. | Sono di poco sopra la soglia: un piccolo miglioramento dei componenti inverte la tendenza.
 ( ) Passare alla distanza $9$. | Con $\Lambda<1$ la prossima sarà peggiore.
 :::
 
-::: domanda Dove si risparmia
+::: domanda Strategie per ridurre i qubit fisici
 Per ridurre i qubit fisici di un calcolo, quale di questi progressi aiuta meno?
 (x) Un frigorifero più spazioso. | Permette di metterne di più, e il numero necessario resta lo stesso.
 ( ) Codici che proteggono più qubit insieme. | Dodici qubit logici in $288$ fisici, contro migliaia.

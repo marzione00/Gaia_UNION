@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The forgotten coffee
+::: problema Newton's law of cooling
 A coffee comes out at $90$ degrees in a room at $20$. After five minutes it is at $70$. After ten will it be at $50$? And when will it reach $40$, the temperature at which it is pleasant to drink? Nobody knows the formula for the temperature in advance. Only a rule is known: the hotter the coffee compared with the room, the faster it cools.
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Starting too high
+::: previsione Initial population above equilibrium
 $y'=y(1-y)$ describes a population growing until it fills the available space, here equal to $1$. What happens if we start from $1.5$?
 ( ) it keeps growing
 (x) it falls towards $1$
@@ -88,7 +88,7 @@ Equations are written by translating a sentence. The safest method is a balance:
 
 From the drawing we can also calculate. Starting from a point we follow the slope for a stretch $h$, read the slope again at the point reached, and go on: $y_{n+1}=y_n+h\,f(x_n,y_n)$. It is **Euler's method**, and the laboratory shows it by ticking “Euler steps”.
 
-::: approfondimento An anagram for a discovery
+::: approfondimento Newton's anagram to Leibniz
 In 1676 Newton wrote Leibniz a long letter, in which he declared that he possessed a powerful method without revealing it. To secure priority he inserted an anagram: a row of letters, `6accdae13eff7i3l…`, which rearranged give a Latin sentence. Freely translated, it says that it is useful to solve equations containing quantities and their rates of change. It was the heart of his physics: the laws of motion fix the derivatives, and the motion of the planets is found by solving. Three centuries later weather forecasts, the orbits of probes and the models of an epidemic start from the same idea, with the computer in place of the pen.
 :::
 
@@ -100,7 +100,7 @@ In 1676 Newton wrote Leibniz a long letter, in which he declared that he possess
 
 ## Worked examples {#esempi}
 
-::: esempio When to drink the coffee
+::: esempio Time to reach a given temperature
 $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
 
 **The solution.** $T=20+70e^{-kt}$: it is checked by differentiating, $T'=-70ke^{-kt}=-k(T-20)$, and $T(0)=90$.
@@ -110,7 +110,7 @@ $T'=-k(T-20)$, $T(0)=90$, $T(5)=70$.
 **The answers.** After ten minutes it is at $55.7$ degrees: in the second interval it has lost $14.3$ degrees, less than the $20$ of the first. It reaches $40$ when $e^{-kt}=\tfrac27$, that is after $18.6$ minutes.
 :::
 
-::: esempio From the tap to the equation
+::: esempio Mixing in a tank
 A tank contains $100$ litres of pure water. $2$ litres per minute come in with $30$ grams of salt per litre, the mixture stays uniform, and $2$ litres per minute go out. How much salt is there after a long time?
 
 **The balance.** $60$ grams per minute come in. $2\cdot\tfrac Q{100}=\tfrac Q{50}$ go out. Hence $Q'=60-\tfrac Q{50}$.
@@ -148,21 +148,21 @@ Halving the step halves the error: Euler's is a method of order $1$. The estimat
 
 ## Common mistakes {#errori}
 
-::: errore Looking for a number
+::: errore Solution understood as a number
 The solution of $y'=2y$ is a function, $Ce^{2x}$. Setting $y'=0$ and finding $y=0$ gives only the equilibrium, one of infinitely many solutions.
 :::
 
-::: errore Treating the rate as constant
+::: errore Rate of change believed constant
 The coffee loses $20$ degrees in five minutes, and by proportion it would be at $-10$ after twenty-five. The rate changes together with the temperature, and the proportion holds only for very short times.
 :::
 
-::: errore Forgetting an initial condition
+::: errore Omitted initial condition
 An equation alone describes a family. For a second order equation two data are needed: of a thrown stone we must know where it starts and with what velocity.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Checking [base]
+::: esercizio Verification of a solution [base]
 Check that $y=\tfrac1{1+Ce^{-x}}$ solves $y'=y(1-y)$ and find $C$ if $y(0)=\tfrac1{10}$.
 >>> soluzione
 **The derivative.** $y'=\tfrac{Ce^{-x}}{(1+Ce^{-x})^2}$.
@@ -172,7 +172,7 @@ Check that $y=\tfrac1{1+Ce^{-x}}$ solves $y'=y(1-y)$ and find $C$ if $y(0)=\tfra
 **The constant.** $1+C=10$, hence $C=9$. It is the starting curve of the laboratory.
 :::
 
-::: esercizio Equilibria and arrows [base]
+::: esercizio Equilibria and stability [base]
 Find the equilibria of $y'=y^2-4$, say which are stable and describe what happens to those starting from $1$ and from $3$.
 >>> soluzione
 **The equilibria.** $y=2$ and $y=-2$. The derivative of the right-hand side is $2y$: at $2$ it is $4$, unstable; at $-2$ it is $-4$, stable.
@@ -180,7 +180,7 @@ Find the equilibria of $y'=y^2-4$, say which are stable and describe what happen
 **The two stories.** From $1$ the slope is $-3$: we go down towards $-2$. From $3$ it is $5$, and the growth accelerates without end.
 :::
 
-::: esercizio The limiting speed [medio]
+::: esercizio Terminal velocity of a parachutist [medio]
 A parachutist of $80$ kg falls with air resistance $c\,v^2$, $c=0.25$ kg/m. Write the equation for $v$ and find the limiting speed.
 >>> soluzione
 **The equation.** $80\,v'=80\cdot9.81-0.25\,v^2$.
@@ -190,7 +190,7 @@ A parachutist of $80$ kg falls with air resistance $c\,v^2$, $c=0.25$ kg/m. Writ
 **The stability.** The right-hand side decreases for $v>0$: whoever goes slower accelerates, whoever goes faster slows down. Opening the parachute increases $c$, and the equilibrium moves down.
 :::
 
-::: esercizio One step by hand [medio]
+::: esercizio Two steps of Euler's method [medio]
 For $y'=x-y$ with $y(0)=2$, take two Euler steps with $h=0.5$ and compare with the solution $y=x-1+3e^{-x}$ at $x=1$.
 >>> soluzione
 **The first step.** Slope $0-2=-2$: $y=2-1=1$ at $x=0.5$.
@@ -200,7 +200,7 @@ For $y'=x-y$ with $y(0)=2$, take two Euler steps with $h=0.5$ and compare with t
 **The comparison.** The exact value is $3e^{-1}=1.104$. The error is $0.35$, large: with such long steps the initial slope is used for too long.
 :::
 
-::: esercizio Fishing too much [avanzato]
+::: esercizio Maximum sustainable harvest [avanzato]
 A fish population follows $y'=y(1-y)-c$, where $c$ is the harvest. Study the equilibria as $c$ varies. What happens at $c=\tfrac14$?
 >>> soluzione
 **The equilibria.** $y^2-y+c=0$: $y=\tfrac{1\pm\sqrt{1-4c}}2$.
@@ -212,21 +212,21 @@ A fish population follows $y'=y(1-y)-c$, where $c$ is the harvest. Study the equ
 
 ## Did you get it? {#domande}
 
-::: domanda Reading a field
+::: domanda Slope field of an autonomous equation
 In a slope field all the segments on the same horizontal are parallel. What do we deduce?
 ( ) The slope depends only on $x$. | In that case the segments on the same vertical would be parallel.
 (x) The equation is autonomous. | Along a horizontal only $x$ changes, and the slope ignores it.
 ( ) The solutions are straight lines. | The slope changes going up or down, and the curve bends.
 :::
 
-::: domanda The ending without the formula
+::: domanda Asymptotic behaviour without a formula
 $y'=3-y$ with $y(0)=10$. For $x\to\infty$ the solution tends to:
 ( ) $10$ | That is the starting point, where the slope is $-7$.
 (x) $3$ | It is the only equilibrium, and the right-hand side has derivative $-1$: it attracts.
 ( ) $0$ | At $0$ the slope is $3$: from there we go up again.
 :::
 
-::: domanda Translating a sentence
+::: domanda Mathematical model of a diffusion
 “A rumour spreads in proportion to the encounters between those who know it and those who do not.” With $y$ the fraction of those who know it:
 ( ) $y'=ky$ | Those who do not know are missing: when everyone knows, the spreading must stop.
 ( ) $y'=k(1-y)$ | With $y=0$ nobody could tell it, and yet the derivative would be positive.

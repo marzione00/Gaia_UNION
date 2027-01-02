@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Five hundred and twelve out of a thousand
+::: problema Statistical and systematic deviation
 A circuit should give $1$ half of the time. You run it a thousand times and read $1$ on $512$ occasions. A colleague claims that the machine is unbalanced and that the true probability is $0.53$. Does your datum prove him right, wrong, or is it not enough to decide? And how many runs would be needed?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory twenty research groups run the same circuit, each by itself. Every line is the frequency found by a group, as the runs increase. The band is one typical deviation wide on each side.
 
-::: previsione From three hundred to three thousand
+::: previsione Reduction of the uncertainty
 Going from $300$ to $3000$ runs, by how much does the band narrow?
 ( ) Ten times.
 (x) About three times.
@@ -96,7 +96,7 @@ Care is needed when the comparisons are many: looking at a hundred different out
 
 **Before starting.** The circuit written by the program is translated for the machine: native gates, sites, swaps, shortenings, that is all the work of [Circuit optimisation and routing](unit:universalita-e-compilazione-3). In Qiskit `transpile` does it, with a level from $0$ to $3$ that says how hard to try. Fewer two-qubit gates mean fewer faults, and faults **shift** the frequency, a damage that repetitions do not cure.
 
-::: approfondimento Counting in a quantum way
+::: approfondimento Quantum amplitude estimation
 The law $\tfrac1{\sqrt N}$ holds when every run is separate from the others. If instead the circuit is repeated $N$ times **before** measuring, the amplitudes accumulate, and the error can fall as $\tfrac1N$. It is amplitude estimation, a close relative of Grover's search, which will be met among the algorithms. The price is a circuit $N$ times longer, and so more exposed to faults.
 :::
 
@@ -112,7 +112,7 @@ The runs are independent, and the variances of independent quantities add up: th
 
 ## Worked examples {#esempi}
 
-::: esempio Separating two hypotheses
+::: esempio Runs needed to distinguish two hypotheses
 How many runs are needed to distinguish $0.50$ from $0.53$?
 
 **The criterion.** The two bells must stay apart: two deviations on one side and two on the other, $4\sigma\le0.03$.
@@ -122,7 +122,7 @@ How many runs are needed to distinguish $0.50$ from $0.53$?
 **The reading.** Differences ten times smaller ask for a hundred times as many. Before measuring it is worth asking which difference really matters.
 :::
 
-::: esempio An answer that can be checked
+::: esempio Repetition with a verifiable answer
 An algorithm finds the right key with probability $0.4$, and a key can be tried in a moment. How many runs for a probability of $99.9\%$ of finding it?
 
 **The count.** $0.6^k\le0.001$ gives $k\ge\tfrac{\ln0.001}{\ln0.6}\approx13.5$: $14$ runs are enough.
@@ -130,7 +130,7 @@ An algorithm finds the right key with probability $0.4$, and a key can be tried 
 **The reading.** To estimate that $0.4$ to two digits thousands would be needed. Finding is different from estimating.
 :::
 
-::: esempio An energy in pieces
+::: esempio Uncertainty of a sum of means
 The energy of a small molecule is $0.5\,\langle ZZ\rangle+0.3\,\langle XI\rangle$. The two terms ask for two different circuits. You have $20\,000$ runs: how do you divide them?
 
 **In equal parts.** In the worst case each mean has deviation $\tfrac1{\sqrt{10\,000}}=0.01$. In all $\sqrt{0.5^2+0.3^2}\cdot0.01\approx0.0058$.
@@ -140,7 +140,7 @@ The energy of a small molecule is $0.5\,\langle ZZ\rangle+0.3\,\langle XI\rangle
 **The reading.** Here the gain is small. With hundreds of terms, many of them tiny, the right division saves a large part of the time.
 :::
 
-::: esempio What a better translation is worth
+::: esempio Effect of compilation on the uncertainty
 The program below translates a circuit on five qubits for a machine in a line. At level $0$ it gives $41$ two-qubit gates, at level $3$ it gives $24$. Each errs with probability $0.5\%$. What changes in the result?
 
 **The intact runs.** $0.995^{41}\approx81\%$ against $0.995^{24}\approx89\%$.
@@ -197,21 +197,21 @@ The “equal” column compares the translated circuit with the starting one, si
 
 ## Common mistakes {#errori}
 
-::: errore Curing a shift with repetitions
+::: errore Systematic error and repetitions
 If the machine reads $0.53$ where it should be $0.50$, a million runs will give $0.530$ with great precision. Repetitions reduce the random uncertainty and leave the systematic error untouched.
 :::
 
-::: errore Stopping when the result pleases
+::: errore Stopping conditioned on the result
 Looking at the frequency after each run and stopping as soon as it exceeds $0.5$ almost always guarantees a “yes”. The number of runs is decided beforehand.
 :::
 
-::: errore Declaring impossible an outcome never seen
+::: errore Outcome never observed believed impossible
 Zero times out of a thousand means “probably less than three in a thousand”. For the uncertainty with $f=0$ the formula would give $\sigma=0$, and there it cannot be used.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A deviation to compute [base]
+::: esercizio Standard deviation of a frequency [base]
 An outcome has probability $0.2$. What is the typical deviation with $1600$ runs?
 >>> soluzione
 **The count.** $\sqrt{\tfrac{0.2\cdot0.8}{1600}}=\tfrac{0.4}{40}=0.01$.
@@ -219,7 +219,7 @@ An outcome has probability $0.2$. What is the typical deviation with $1600$ runs
 **The reading.** Two times out of three the frequency falls between $0.19$ and $0.21$, and almost always between $0.18$ and $0.22$.
 :::
 
-::: esercizio The price of a digit [base]
+::: esercizio Cost of greater precision [base]
 With $500$ runs the uncertainty is $2\%$. How many are needed to get to $0.5\%$?
 >>> soluzione
 **The ratio.** The uncertainty must fall by $4$ times, and the runs rise by $4^2=16$.
@@ -227,7 +227,7 @@ With $500$ runs the uncertainty is $2\%$. How many are needed to get to $0.5\%$?
 **The result.** $8000$.
 :::
 
-::: esercizio Compatible or not? [medio]
+::: esercizio Compatibility with a theoretical value [medio]
 In $4000$ runs an outcome appears $1480$ times. The theory predicts $0.40$. Is the datum compatible?
 >>> soluzione
 **The estimate.** $f=0.37$, with $\sigma=\sqrt{\tfrac{0.37\cdot0.63}{4000}}\approx0.0076$.
@@ -237,7 +237,7 @@ In $4000$ runs an outcome appears $1480$ times. The theory predicts $0.40$. Is t
 **The conclusion.** The machine, the circuit or the theory must be revised. Increasing the runs would only confirm the disagreement.
 :::
 
-::: esercizio Never seen [medio]
+::: esercizio Upper limit for an absent outcome [medio]
 In $3000$ runs the outcome `111` never appears. How large can its probability be at most, if a risk of $5\%$ is accepted?
 >>> soluzione
 **The condition.** The probability of never seeing it is $(1-p)^{3000}$, and it must be at least $0.05$.
@@ -245,7 +245,7 @@ In $3000$ runs the outcome `111` never appears. How large can its probability be
 **The count.** $p\le1-0.05^{1/3000}\approx0.001$: one in a thousand, that is about $\tfrac3N$.
 :::
 
-::: esercizio When it is worth stopping [avanzato]
+::: esercizio Useful number of runs [avanzato]
 A machine shifts a probability by $0.01$, always in the same direction. The overall error is estimated with $\sqrt{0.01^2+\sigma^2}$, with $\sigma=\tfrac1{2\sqrt N}$. Compute it for $N=2500$, $10\,000$ and one million. What do you advise?
 >>> soluzione
 **The three values.** $\sigma=0.01$, $0.005$, $0.0005$. The error is $0.0141$, $0.0112$, $0.0100$.
@@ -257,21 +257,21 @@ A machine shifts a probability by $0.01$, always in the same direction. The over
 
 ## Did you get it? {#domande}
 
-::: domanda Ten times more precise
+::: domanda Measurement time and precision
 To have one more decimal digit, how much does the machine time grow?
 ( ) It doubles. | By doubling one gains only about $30\%$.
 (x) A hundred times. | The uncertainty falls as $\tfrac1{\sqrt N}$.
 ( ) Ten times. | Ten times the runs reduce the uncertainty by $3.2$ times.
 :::
 
-::: domanda Two laboratories
+::: domanda Combination of two independent measurements
 One laboratory finds $0.48\pm0.02$, another $0.51\pm0.02$, for the same circuit. What do you conclude?
 ( ) The true probability is $0.495$. | It is the best estimate, and it still has its uncertainty.
 (x) The two results are compatible. | The uncertainty of the difference is $0.02\sqrt2\approx0.028$.
 ( ) One of the two has made a mistake. | The difference, $0.03$, is about what one expects from chance.
 :::
 
-::: domanda Finding or estimating
+::: domanda Difference between search and estimation
 An algorithm returns a factor of a number with probability $\tfrac13$ at each run. How many runs do you advise?
 ( ) Ten thousand, to estimate the probability well. | Nobody is interested in the probability here.
 ( ) A hundred, and the most frequent answer is taken. | It works, and wastes almost all the runs.

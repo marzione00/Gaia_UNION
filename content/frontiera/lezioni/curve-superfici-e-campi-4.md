@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un mulinello posato nell'acqua
+::: problema Rotazione locale di una corrente
 Un fiume scorre dritto, veloce al centro e lento vicino alle rive. Posiamo sull'acqua un piccolo mulinello con quattro pale, libero di girare. Nessun gorgo in vista. Girerà? E se versassimo un colorante, la macchia si allargherebbe o si stringerebbe?
 :::
 
@@ -31,7 +31,7 @@ Le immagini di palazzi e mulinelli hanno due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il mulinello nel fiume dritto
+::: previsione Rotore di un flusso rettilineo
 Il campo $\mathbf F=(y,0)$ scorre in orizzontale, tanto più veloce quanto più $y$ è grande. Un mulinello posato in $(0,1)$:
 ( ) viene trascinato senza girare
 (x) viene trascinato e gira in senso orario
@@ -88,7 +88,7 @@ Due identità vengono dall'uguaglianza delle derivate miste: $\operatorname{rot}
 
 $$T_t=\alpha\,(T_{xx}+T_{yy}+T_{zz}).$$
 
-::: approfondimento Venti equazioni che diventarono quattro
+::: approfondimento Equazioni di Maxwell
 Nel 1865 James Clerk Maxwell pubblicò la teoria dell'elettromagnetismo in venti equazioni con venti incognite, componente per componente. Vent'anni dopo Oliver Heaviside, un ex telegrafista quasi sordo e senza laurea, le riscrisse con divergenza e rotore. Diventarono quattro: le cariche sono sorgenti del campo elettrico; il campo magnetico è senza sorgenti; un campo magnetico che cambia fa girare quello elettrico; correnti e campi elettrici che cambiano fanno girare quello magnetico. Nel vuoto, applicando il rotore due volte, ne esce un'onda che viaggia a $\tfrac1{\sqrt{\mu_0\varepsilon_0}}=299\,792$ chilometri al secondo. I due numeri sotto la radice si misurano in laboratorio con bobine e condensatori, e il risultato è la velocità della luce. Maxwell ne concluse che la luce è un'onda di quei campi. Una buona notazione, in questo caso, ha mostrato a tutti ciò che era già scritto.
 :::
 
@@ -106,7 +106,7 @@ cioè il flusso di $(0,0,R)$ attraverso la faccia superiore, con normale verso l
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanto si pesa sottoterra
+::: esempio Gravità all'interno della Terra
 Per la gravità $\operatorname{div}\mathbf g=-4\pi G\delta$, con $\delta$ la densità. Trovare $g$ dentro un pianeta uniforme di raggio $R$.
 
 **La simmetria.** Su una sfera di raggio $\rho$ il campo è radiale e ha lo stesso modulo ovunque: il flusso è $-4\pi\rho^2g(\rho)$.
@@ -116,7 +116,7 @@ Per la gravità $\operatorname{div}\mathbf g=-4\pi G\delta$, con $\delta$ la den
 **Il senso.** A metà strada verso il centro si pesa la metà, al centro nulla. I gusci esterni sono ininfluenti, qualunque sia il loro spessore: le loro attrazioni si compensano.
 :::
 
-::: esempio Un uragano e la rotazione terrestre
+::: esempio Circolazione di un uragano
 In un uragano a $20°$ di latitudine il vento soffia a $50$ m/s lungo un cerchio di raggio $30$ km. Quanto vale il rotore medio dell'aria all'interno?
 
 **La circolazione.** $2\pi r\,v$, divisa per $\pi r^2$: $\tfrac{2v}r=\tfrac{100}{30\,000}=3{,}3\cdot10^{-3}$ al secondo.
@@ -148,21 +148,21 @@ La media resta $50$: ciò che esce da una cella entra in quella accanto, ed è i
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare il rotore nelle linee curve
+::: errore Rotore dedotto dalla forma delle linee
 La corrente dritta $(y,0)$ ha rotore $-1$, il gorgo con il foro ha rotore zero. Decide il mulinello, che sente le differenze fra una pala e l'altra.
 :::
 
-::: errore Applicare il teorema dove il campo esplode
+::: errore Teorema applicato attorno a una singolarità
 $\tfrac{\mathbf r}{|\mathbf r|^3}$ ha divergenza zero in ogni punto in cui esiste, e flusso $4\pi$ attraverso ogni sfera attorno all'origine. La sorgente è concentrata proprio nel punto escluso.
 :::
 
-::: errore Trattare la divergenza come un vettore
+::: errore Divergenza trattata come vettore
 La divergenza è un numero, il rotore nello spazio è un vettore. Un'espressione come «il rotore della divergenza» è senza significato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Due conti nel piano [base]
+::: esercizio Divergenza e rotore nel piano [base]
 Per $\mathbf F=(x^2y,\;xy^2)$ trova divergenza e rotore. Dove il campo è senza rotazione?
 >>> soluzione
 **La divergenza.** $2xy+2xy=4xy$.
@@ -170,7 +170,7 @@ Per $\mathbf F=(x^2y,\;xy^2)$ trova divergenza e rotore. Dove il campo è senza 
 **Il rotore.** $y^2-x^2$, nullo sulle due rette $y=\pm x$.
 :::
 
-::: esercizio Un flusso senza integrare [base]
+::: esercizio Flusso con il teorema della divergenza [base]
 Trova il flusso uscente di $\mathbf F=(x,2y,3z)$ attraverso la sfera di raggio $2$.
 >>> soluzione
 **La divergenza.** $1+2+3=6$, costante.
@@ -180,7 +180,7 @@ Trova il flusso uscente di $\mathbf F=(x,2y,3z)$ attraverso la sfera di raggio $
 **Un ricordo.** Con $(0,0,z)$ la divergenza è $1$, e il flusso è il volume: è la coincidenza trovata studiando le superfici.
 :::
 
-::: esercizio Un campo senza sorgenti e senza vortici [medio]
+::: esercizio Campo armonico [medio]
 Mostra che $\mathbf F=\nabla(x^2-y^2)$ ha divergenza e rotore nulli. Quale equazione soddisfa un potenziale il cui gradiente ha divergenza zero?
 >>> soluzione
 **Il campo.** $\mathbf F=(2x,-2y)$: divergenza $2-2=0$, rotore $0$.
@@ -190,7 +190,7 @@ Mostra che $\mathbf F=\nabla(x^2-y^2)$ ha divergenza e rotore nulli. Quale equaz
 **La sella.** $x^2-y^2$ è una sella, e dev'essere così: le due curvature hanno somma zero, quindi un massimo o un minimo interno è escluso.
 :::
 
-::: esercizio Il peso in un pianeta vero [medio]
+::: esercizio Gravità con densità variabile [medio]
 Con la densità $\delta=13-10\tfrac\rho R$ dell'esercizio sulla Terra a gusci, trova $g$ a metà strada verso il centro, sapendo che in superficie è $9{,}81$ m/s².
 >>> soluzione
 **La massa interna.** $4\pi R^3\left(\tfrac{13}3x^3-\tfrac{10}4x^4\right)$ con $x=\tfrac\rho R$: per $x=\tfrac12$ è $4\pi R^3\cdot0{,}385$, per $x=1$ è $4\pi R^3\cdot1{,}833$.
@@ -200,7 +200,7 @@ Con la densità $\delta=13-10\tfrac\rho R$ dell'esercizio sulla Terra a gusci, t
 **Il confronto.** Un pianeta uniforme darebbe $4{,}9$. Il nucleo denso tiene alta la gravità ben oltre la superficie.
 :::
 
-::: esercizio Il calore che si allarga [avanzato]
+::: esercizio Nucleo dell'equazione del calore [avanzato]
 Verifica che $T(x,t)=\dfrac1{\sqrt{4\pi\alpha t}}\,e^{-x^2/4\alpha t}$ risolve $T_t=\alpha T_{xx}$ e che il calore totale è $1$ a ogni istante. Quanto tempo serve perché la macchia raddoppi la larghezza?
 >>> soluzione
 **Le derivate.** $T_x=-\tfrac x{2\alpha t}T$ e $T_{xx}=\left(\tfrac{x^2}{4\alpha^2t^2}-\tfrac1{2\alpha t}\right)T$. In $t$: $T_t=\left(\tfrac{x^2}{4\alpha t^2}-\tfrac1{2t}\right)T=\alpha T_{xx}$.
@@ -212,21 +212,21 @@ Verifica che $T(x,t)=\dfrac1{\sqrt{4\pi\alpha t}}\,e^{-x^2/4\alpha t}$ risolve $
 
 ## Hai capito? {#domande}
 
-::: domanda Una scatola nel vento
+::: domanda Flusso di un campo solenoidale
 Un campo ha divergenza zero in tutta una scatola chiusa. Il flusso totale attraverso le sei facce:
 ( ) È zero faccia per faccia. | Un vento uniforme entra da una faccia ed esce da quella opposta.
 (x) È zero in totale. | Tutto ciò che entra esce.
 ( ) Dipende dalla forma della scatola. | Il teorema vale per ogni forma chiusa.
 :::
 
-::: domanda Il segno del rotore
+::: domanda Interpretazione del segno del rotore
 In un punto del mare il rotore della corrente è $-0{,}2$ al secondo. Una boa con le pale, lì:
 ( ) Viene spinta all'indietro. | Il rotore parla di rotazione, la spinta viene dal campo stesso.
 (x) Gira in senso orario. | Il segno meno indica il verso orario, a metà di quella rapidità in radianti.
 ( ) Affonda, perché l'acqua converge. | È la divergenza a dire se l'acqua converge.
 :::
 
-::: domanda Un gradiente che gira
+::: domanda Rotore di un gradiente
 Qualcuno afferma di avere un campo $\mathbf F=\nabla U$, con $U$ liscia, e circolazione $3$ su un cerchio. Che cosa si conclude?
 ( ) È possibile se il cerchio è grande. | La dimensione è irrilevante: su ogni curva chiusa si torna alla stessa quota.
 ( ) È possibile se $U$ ha una sella nel cerchio. | Anche attorno a una sella il giro completo dà zero.

@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una lista che cresce
+::: problema Costo di una lista dinamica
 Una lista in memoria occupa uno spazio fisso. Quando è piena, bisogna prenderne uno più grande e copiarci tutto. Aggiungendo un milione di elementi uno alla volta, quante copie si fanno se ogni volta si aggiunge un solo posto? E se ogni volta si raddoppia?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Un premio che si sconta
+::: previsione Somma scontata di ricompense
 Un programma che impara a giocare riceve un punto a ogni mossa, e dà a ogni punto futuro un peso ridotto dell'$1\%$ per ogni mossa di attesa. Quanto vale per lui giocare per sempre?
 ( ) Infinito
 ( ) $99$ punti
@@ -82,7 +82,7 @@ Se $f$ è una contrazione di $\mathbb R$, o di un intervallo chiuso in sé, ha u
 
 Il teorema garantisce anche la robustezza: un errore commesso a un passo viene ridotto dai passi successivi. Il calcolo si corregge da solo.
 
-::: approfondimento L'importanza di una pagina
+::: approfondimento Algoritmo PageRank
 Il primo motore di ricerca di Google ordinava le pagine con una definizione circolare: una pagina è importante se la collegano pagine importanti. Il cerchio si spezza con un punto fisso. Si immagina un visitatore che con probabilità $0{,}85$ segue un collegamento a caso, e altrimenti salta su una pagina qualunque. L'importanza è la probabilità di trovarlo lì a lungo andare. La regola che aggiorna le probabilità è una contrazione con $q=0{,}85$ nella distanza che somma i valori assoluti delle differenze, quindi il punto fisso esiste, è unico, e si raggiunge da qualunque partenza. L'errore dopo $k$ passi è al più $2\cdot0{,}85^k$: per un milionesimo bastano $90$ passi, per un miliardo di pagine come per dieci. Il salto casuale serve proprio a garantire quel fattore minore di uno.
 :::
 
@@ -94,7 +94,7 @@ Il primo motore di ricerca di Google ordinava le pagine con una definizione circ
 
 ## Esempi svolti {#esempi}
 
-::: esempio La lista che raddoppia
+::: esempio Costo ammortizzato del raddoppio
 Quanto costa in media aggiungere un elemento, se lo spazio raddoppia ogni volta che è pieno?
 
 **Le copie.** Avvengono quando gli elementi sono $1,2,4,8,\dots$ e ne costano altrettante: $1+2+4+\dots+2^k<2\cdot2^k$.
@@ -104,7 +104,7 @@ Quanto costa in media aggiungere un elemento, se lo spazio raddoppia ogni volta 
 **Un posto alla volta.** $1+2+\dots+999\,999\approx 5\cdot 10^{11}$. Un posto in più o mille posti in più danno lo stesso andamento quadratico; serve un fattore, anche $1{,}1$.
 :::
 
-::: esempio Un mutuo
+::: esempio Rata di un mutuo
 $150\,000$ euro al $3\%$ annuo, rate mensili per vent'anni. Quanto vale la rata? Quanti interessi si pagano?
 
 **Il tasso mensile.** $r=0{,}0025$, $n=240$.
@@ -114,7 +114,7 @@ $150\,000$ euro al $3\%$ annuo, rate mensili per vent'anni. Quanto vale la rata?
 **Gli interessi.** $240\cdot831{,}90-150\,000\approx49\,655$ euro, un terzo del debito. Il primo mese $375$ euro della rata sono interessi, l'ultimo mese circa $2$.
 :::
 
-::: esempio Il tasto del coseno
+::: esempio Punto fisso del coseno
 Premendo ripetutamente il tasto $\cos$ di una calcolatrice in radianti, il numero si ferma a $0{,}739085$. Perché?
 
 **La contrazione.** Dopo il primo passo si resta fra $\cos1\approx0{,}54$ e $1$, e lì il coseno avvicina due punti di un fattore al più $\sin1\approx0{,}84$.
@@ -148,21 +148,21 @@ La garanzia è prudente, circa tredici volte l'errore vero, e si calcola senza c
 
 ## Gli errori tipici {#errori}
 
-::: errore Fermarsi quando il passo è piccolo
+::: errore Arresto basato sull'ampiezza del passo
 Con $q=0{,}99$ l'errore può essere $99$ volte l'ultimo passo. Il fattore $\tfrac q{1-q}$ va sempre messo nel conto.
 :::
 
-::: errore Sommare denaro di anni diversi
+::: errore Somma di importi riferiti a date diverse
 Mille euro fra dieci anni e mille euro oggi si confrontano soltanto dopo averli scontati allo stesso istante.
 :::
 
-::: errore Contare i livelli e dimenticare quanto pesano
+::: errore Costo dedotto dalla sola profondità
 Un albero profondo $\log_2n$ può costare $2n$, $n\log_2n$ oppure $2n^2$. Decide il rapporto fra il costo di un livello e quello del precedente.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una rendita senza fine [base]
+::: esercizio Valore attuale di una rendita perpetua [base]
 Quanto vale oggi una rendita di $1000$ euro all'anno, per sempre, con un tasso del $4\%$ e primo versamento fra un anno? Quale parte del valore viene dai primi cinquant'anni?
 >>> soluzione
 **La serie.** $\dfrac{1000}{1{,}04}+\dfrac{1000}{1{,}04^2}+\dots=\dfrac{1000}{0{,}04}=25\,000$ euro.
@@ -170,7 +170,7 @@ Quanto vale oggi una rendita di $1000$ euro all'anno, per sempre, con un tasso d
 **I primi cinquanta.** $25\,000\,(1-1{,}04^{-50})\approx21\,482$: l'$86\%$. L'eternità restante vale il $14\%$.
 :::
 
-::: esercizio Quanti confronti [base]
+::: esercizio Numero di confronti di un ordinamento per fusione [base]
 Per ordinare si divide la lista in due metà, si ordinano, e si fondono con al più $n$ confronti. Quanti confronti per $n=1024$? Quanti ne farebbe un metodo che confronta tutte le coppie?
 >>> soluzione
 **I livelli.** $\log_21024=10$ livelli, ciascuno al più $1024$ confronti: $10\,240$.
@@ -178,7 +178,7 @@ Per ordinare si divide la lista in due metà, si ordinano, e si fondono con al p
 **Tutte le coppie.** $\tfrac{1024\cdot1023}2=523\,776$, cinquanta volte tanti.
 :::
 
-::: esercizio Trovare la mediana [medio]
+::: esercizio Costo lineare della selezione [medio]
 Un algoritmo per la mediana esamina $n$ elementi, ne scarta in media un quarto e ricomincia sui restanti. Quanti elementi esamina in tutto, in media?
 >>> soluzione
 **La serie.** $n+\tfrac34n+\left(\tfrac34\right)^2n+\dots$
@@ -188,7 +188,7 @@ Un algoritmo per la mediana esamina $n$ elementi, ne scarta in media un quarto e
 **Se ne scartasse un centesimo.** $100n$: ancora lineare, con una costante scomoda.
 :::
 
-::: esercizio Un'iterazione da correggere [medio]
+::: esercizio Iterazione priva di contrazione [medio]
 Per risolvere $x^2=5$ qualcuno propone $x_{n+1}=\tfrac5{x_n}$. Perché fallisce? Come la si ripara con una media?
 >>> soluzione
 **Il guasto.** Da $x_0=2$: $2{,}5$, poi $2$, poi $2{,}5$. Applicata due volte la funzione restituisce il punto di partenza: nessuna contrazione.
@@ -198,7 +198,7 @@ Per risolvere $x^2=5$ qualcuno propone $x_{n+1}=\tfrac5{x_n}$. Perché fallisce?
 **Perché è così rapida.** L'errore nuovo è proporzionale al quadrato del precedente. Le cifre giuste raddoppiano a ogni passo.
 :::
 
-::: esercizio Il fattore di crescita [avanzato]
+::: esercizio Scelta del fattore di crescita [avanzato]
 Una lista piena passa da $m$ a $gm$ posti, con $g>1$. Quante copie per elemento si fanno al massimo, a lungo andare? E quanta memoria può restare vuota? Che cosa si sceglie?
 >>> soluzione
 **Le copie.** Se l'ultima copia ha spostato $m$ elementi, le precedenti ne hanno spostati $\tfrac mg,\tfrac m{g^2},\dots$: in tutto $\dfrac m{1-1/g}=\dfrac{g}{g-1}m$. Gli elementi sono almeno $m$, quindi al più $\tfrac g{g-1}$ copie ciascuno.
@@ -210,21 +210,21 @@ Una lista piena passa da $m$ a $gm$ posti, con $g>1$. Quante copie per elemento 
 
 ## Hai capito? {#domande}
 
-::: domanda Il termine che comanda
+::: domanda Termine dominante di una somma geometrica
 $1+3+9+\dots+3^{20}$ vale circa:
 (x) Una volta e mezza $3^{20}$. | $\tfrac{3^{21}-1}2\approx1{,}5\cdot3^{20}$.
 ( ) Venti volte $3^{20}$. | Sarebbe così se i termini fossero tutti grandi quanto l'ultimo.
 ( ) $3^{210}$ | È il prodotto dei termini, perché gli esponenti si sommano.
 :::
 
-::: domanda Una partenza sbagliata
+::: domanda Indipendenza dal valore iniziale
 Un metodo basato su una contrazione parte da un valore molto lontano dalla soluzione. Che cosa accade?
 ( ) Può arrivare a una soluzione diversa. | Il punto fisso di una contrazione è unico.
 ( ) Può divergere. | La distanza dal punto fisso si riduce a ogni passo.
 (x) Arriva alla stessa soluzione, con qualche passo in più. | I passi aggiuntivi crescono come il logaritmo della distanza iniziale.
 :::
 
-::: domanda Raddoppiare o aggiungere mille
+::: domanda Crescita geometrica e crescita aritmetica
 Una lista cresce di mille posti ogni volta che è piena. Per un milione di elementi le copie sono circa:
 ( ) Un milione | Servirebbe una crescita con un fattore fisso.
 (x) Cinquecento milioni | $1000+2000+\dots+999\,000=1000\cdot\tfrac{999\cdot1000}2$: migliora di mille volte, e resta quadratico.

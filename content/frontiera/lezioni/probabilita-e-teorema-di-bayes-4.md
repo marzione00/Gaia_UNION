@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una casella piena
+::: problema Filtro per messaggi indesiderati
 Su cento messaggi ricevuti quaranta sono indesiderati. Nessuna parola basta a riconoscerli: «gratis» compare anche in qualche messaggio onesto, «riunione» in qualche truffa. Come può un programma mettere insieme decine di indizi così deboli e decidere in un millesimo di secondo?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due parole contrarie
+::: previsione Combinazione di due parole
 «Gratis» compare in trenta indesiderati su cento e in due buoni su cento; «riunione» in un indesiderato su cento e in dieci buoni su cento. Un messaggio le contiene entrambe, e gli indesiderati sono quaranta su cento. Quanto è probabile che lo sia?
 ( ) Circa $90\%$: «gratis» è un segnale forte.
 (x) $50\%$.
@@ -82,7 +82,7 @@ Se nascondere un messaggio buono costa $c$ volte più che lasciare passare un in
 | ambulatorio | malattia | sintomi, esami | dipende dalla malattia e dalla cura |
 | tribunale | colpevolezza | prove, testimoni | condannare un innocente |
 
-::: approfondimento Un quadrato di troppo
+::: approfondimento Caso di Sally Clark
 In Inghilterra, alla fine degli anni Novanta, una madre perse due figli nella culla e fu accusata di averli uccisi. Un esperto disse alla giuria che la probabilità di due morti naturali era una su $73$ milioni: aveva elevato al quadrato la stima di una su $8543$ valida per un caso. Gli errori erano due. Le due morti potevano avere una causa familiare comune, quindi il quadrato era illecito. Inoltre quel numero era la probabilità del fatto se l'imputata era innocente, e fu ascoltato come la probabilità che fosse innocente. Anche un doppio omicidio è rarissimo, e il confronto andava fatto fra le due rarità. La Royal Statistical Society protestò pubblicamente nel 2001; la condanna fu annullata nel 2003.
 :::
 
@@ -96,7 +96,7 @@ In Inghilterra, alla fine degli anni Novanta, una madre perse due figli nella cu
 
 ## Esempi svolti {#esempi}
 
-::: esempio Un'impronta in una grande città
+::: esempio Coincidenza di una traccia genetica
 Una traccia genetica coincide con quella di una persona su un milione. In una città di due milioni di abitanti si trova qualcuno che coincide, cercando a caso in un archivio e senza altri indizi. Quanto è probabile che sia la fonte della traccia?
 
 **La folla.** Supponiamo che la fonte abiti in città. Oltre a lei ci si aspetta che coincidano altre $\tfrac{2\,000\,000-1}{1\,000\,000}\approx 2$ persone.
@@ -106,7 +106,7 @@ Una traccia genetica coincide con quella di una persona su un milione. In una ci
 **Il confronto.** «Una su un milione» descrive la rarità della coincidenza. Bastano pochi indizi ordinari, come la presenza sul posto, per portare la quota molto in alto: la prova genetica è fortissima insieme ad altro, debole da sola.
 :::
 
-::: esempio Quando nascondere un messaggio
+::: esempio Soglia di decisione con costi diversi
 Perdere un messaggio buono costa quanto leggere cinquanta indesiderati. Con «gratis» la fiducia è $90{,}9\%$. Conviene nasconderlo?
 
 **La soglia.** Quota maggiore di $50$, cioè probabilità maggiore di $\tfrac{50}{51}\approx 98\%$.
@@ -116,7 +116,7 @@ Perdere un messaggio buono costa quanto leggere cinquanta indesiderati. Con «gr
 **Un altro indizio.** Una seconda parola con fattore $6$ porterebbe la quota a $60$, sopra la soglia.
 :::
 
-::: esempio Cercare nel posto giusto
+::: esempio Ricerca bayesiana di un oggetto disperso
 Una nave ha perso un contenitore: nella zona A con probabilità $0{,}6$, nella B con probabilità $0{,}4$. Ogni giorno si può esplorare una zona, e se il contenitore è lì lo si trova con probabilità $0{,}8$. In quale ordine conviene cercare?
 
 **Il primo giorno.** In A il successo ha probabilità $0{,}48$, in B $0{,}32$: si comincia da A.
@@ -162,21 +162,21 @@ La funzione $\tfrac1{1+e^{-x}}$, che riporta il peso totale a una probabilità, 
 
 ## Gli errori tipici {#errori}
 
-::: errore Contare parole gemelle come indizi separati
+::: errore Parole dipendenti contate separatamente
 «Premio» e «vinci» arrivano spesso insieme. Il filtro ingenuo somma due voti pieni e diventa troppo sicuro. L'ordine fra i messaggi resta di solito buono, e le probabilità dichiarate vanno prese con cautela.
 :::
 
-::: errore Lasciare uno zero nelle stime
+::: errore Stime nulle da dati assenti
 Una parola assente dall'archivio dei buoni avrebbe probabilità zero, e un solo nome proprio condannerebbe qualunque lettera. L'osservazione finta aggiunta a ogni conteggio evita il problema.
 :::
 
-::: errore Presentare la rarità di un fatto come prova di colpa
+::: errore Fallacia del procuratore
 Un fatto raro se l'imputato è innocente può esserlo anche se è colpevole. Conta il rapporto fra le due rarità, e poi la quota di partenza.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre parole [base]
+::: esercizio Prodotto di tre fattori [base]
 Quota di partenza $2:3$. Un messaggio contiene tre parole con fattori $15$, $4$ e $0{,}5$. Quanto è probabile che sia indesiderato?
 >>> soluzione
 **Il prodotto.** $\tfrac23\cdot 15\cdot 4\cdot 0{,}5=20$.
@@ -184,7 +184,7 @@ Quota di partenza $2:3$. Un messaggio contiene tre parole con fattori $15$, $4$ 
 **La probabilità.** $\tfrac{20}{21}\approx 95{,}2\%$.
 :::
 
-::: esercizio Mai visto [base]
+::: esercizio Regola di successione di Laplace [base]
 Un componente ha superato dieci collaudi su dieci. Quale probabilità di guasto al prossimo collaudo dà la regola $\tfrac{k+1}{n+2}$? E dopo cento collaudi superati?
 >>> soluzione
 **Dieci.** Zero guasti: $\tfrac{0+1}{10+2}=\tfrac1{12}\approx 8{,}3\%$.
@@ -192,7 +192,7 @@ Un componente ha superato dieci collaudi su dieci. Quale probabilità di guasto 
 **Cento.** $\tfrac1{102}\approx 1\%$. L'assenza di guasti rassicura in proporzione al numero delle prove, e mai del tutto.
 :::
 
-::: esercizio La soglia di un allarme [medio]
+::: esercizio Soglia ottimale per un allarme [medio]
 Fermare un impianto sano costa $2000$ euro; lasciare in funzione un impianto guasto costa $100\,000$ euro. Da quale probabilità di guasto conviene fermarlo?
 >>> soluzione
 **I due costi medi.** Fermare: $2000\,(1-p)$. Proseguire: $100\,000\,p$.
@@ -202,7 +202,7 @@ Fermare un impianto sano costa $2000$ euro; lasciare in funzione un impianto gua
 **La lettura.** Qui si agisce anche quando il guasto è improbabile, al contrario della posta.
 :::
 
-::: esercizio Le due rarità [medio]
+::: esercizio Confronto fra due spiegazioni rare [medio]
 Un fatto ha probabilità $10^{-6}$ se l'imputato è innocente e $10^{-7}$ se è colpevole. L'accusa dice: «la spiegazione innocente ha una probabilità su un milione». Che cosa dice il rapporto?
 >>> soluzione
 **Il rapporto.** $\tfrac{10^{-7}}{10^{-6}}=\tfrac1{10}$ in favore della colpa: il fatto è dieci volte più atteso se l'imputato è innocente.
@@ -210,7 +210,7 @@ Un fatto ha probabilità $10^{-6}$ se l'imputato è innocente e $10^{-7}$ se è 
 **La conclusione.** La prova scagiona, pur essendo rarissima la spiegazione innocente.
 :::
 
-::: esercizio Due parole gemelle [avanzato]
+::: esercizio Correzione per parole correlate [avanzato]
 Fra gli indesiderati «premio» e «vinci» compaiono sempre insieme, in trenta messaggi su cento; fra i buoni compaiono sempre insieme, in due su cento. Confronta la quota vera e quella del filtro ingenuo per un messaggio che le contiene, partendo da $2:3$.
 >>> soluzione
 **La vera.** Le due parole sono un solo indizio, di fattore $15$: quota $10$, probabilità $90{,}9\%$.
@@ -222,21 +222,21 @@ Fra gli indesiderati «premio» e «vinci» compaiono sempre insieme, in trenta 
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa suppone il filtro
+::: domanda Ipotesi del classificatore ingenuo
 Il filtro ingenuo suppone che le parole siano:
 ( ) Indipendenti nella casella intera. | Se fossero indipendenti lì, le parole tipiche degli indesiderati sarebbero sparse a caso, e inutili.
 (x) Indipendenti dentro ciascuno dei due gruppi. | È l'indipendenza condizionata, che permette di sommare i pesi.
 ( ) Ugualmente frequenti nei due gruppi. | In questo caso ogni peso sarebbe zero.
 :::
 
-::: domanda Costi più alti
+::: domanda Soglia al variare dei costi
 Il costo di perdere un messaggio buono raddoppia. Che cosa cambia?
 ( ) La probabilità che un messaggio sia indesiderato. | Le probabilità descrivono i fatti; i costi riguardano la scelta.
 ( ) I pesi delle parole. | Vengono dai conteggi nell'archivio, che restano uguali.
 (x) La soglia, che raddoppia in quota. | Da $c$ a $2c$: servono indizi più forti per nascondere.
 :::
 
-::: domanda La parola neutra
+::: domanda Parola priva di valore informativo
 «Il» compare in novanta indesiderati su cento e in novanta buoni su cento. Quanto pesa?
 (x) Zero: $\ln 1=0$. | Conta il confronto fra i gruppi, e qui sono uguali.
 ( ) Molto, perché è frequentissima. | La frequenza alta, uguale nei due gruppi, lascia la quota com'era.

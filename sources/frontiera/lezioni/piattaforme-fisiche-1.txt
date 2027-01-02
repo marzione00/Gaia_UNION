@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un frigorifero e un tavolo ¦ A refrigerator and a table
+::: problema Temperatura di lavoro di due tecnologie ¦ Operating temperature of two technologies
 Un processore a circuiti superconduttori lavora a venti millesimi di grado sopra lo zero assoluto, dentro un frigorifero alto come una persona. In un altro laboratorio singoli atomi carichi fanno gli stessi calcoli sopra un tavolo, in un apparecchio a temperatura ambiente. Perché uno ha bisogno del freddo e l'altro no?
 @ A processor made of superconducting circuits works at twenty thousandths of a degree above absolute zero, inside a refrigerator as tall as a person. In another laboratory single charged atoms do the same calculations on a table, in an apparatus at room temperature. Why does one need the cold and the other not?
 :::
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio a sinistra ci sono i due livelli, il calore disegnato alla stessa scala del salto e dieci copie del qubit. A destra la quota che si trova in $\ket1$ da sola, al variare della temperatura.
 @ In the laboratory on the left are the two levels, the heat drawn on the same scale as the jump and ten copies of the qubit. On the right the share found in $\ket1$ by itself, as the temperature varies.
-::: previsione Scaldare senza fine ¦ Heating without end
+::: previsione Limite di alta temperatura ¦ High-temperature limit
 Si scalda sempre di più un sistema a due livelli. A che cosa tende la quota di qubit in $\ket1$?
 @ A two-level system is heated more and more. What does the share of qubits in $\ket1$ tend to?
 ( ) Al $100\%$: il calore spinge tutti in alto.
@@ -96,7 +96,7 @@ La terza e la quarta tirano in direzioni opposte. Per durare a lungo un qubit de
 = | ⟦spin nel silicio¦spin in silicon⟧ | ⟦verso dello spin di un elettrone¦direction of an electron's spin⟧ | $10$–$40$ GHz | ⟦chip sotto $1$ K¦chip below $1$ K⟧ |
 = | ⟦ione o atomo¦ion or atom⟧ | ⟦due livelli iperfini¦two hyperfine levels⟧ | $6{,}8$–$12{,}6$ GHz | ⟦vuoto, trappola o pinzette¦vacuum, trap or tweezers⟧ |
 = | ⟦fotone¦photon⟧ | ⟦due cammini o due polarizzazioni¦two paths or two polarizations⟧ | $193$ THz | ⟦guide di luce su un chip¦light guides on a chip⟧ |
-::: approfondimento Perché l'atomo ignora il caldo ¦ Why the atom ignores the heat
+::: approfondimento Insensibilità degli atomi alla radiazione termica ¦ Insensitivity of atoms to thermal radiation
 Il calore di una stanza è luce, soprattutto infrarossa, con pochissima energia alle frequenze di qualche gigahertz. I due livelli iperfini di un atomo, inoltre, si parlano con quella radiazione in modo debolissimo: lasciati a sé stessi passerebbero da uno all'altro in migliaia di anni. La temperatura della stanza conta quindi poco. Conta quella del **movimento** dell'atomo, perché un atomo che si agita vede i laser in modo diverso da un istante all'altro. Per questo ioni e atomi si raffreddano lo stesso, con la luce, fino a milionesimi di grado, mentre le pareti dell'apparecchio restano tiepide.
 @ The heat of a room is light, mostly infrared, with very little energy at frequencies of a few gigahertz. The two hyperfine levels of an atom, moreover, talk to that radiation extremely weakly: left to themselves they would pass from one to the other in thousands of years. The temperature of the room therefore counts for little. What counts is that of the **motion** of the atom, because an atom that jiggles sees the lasers differently from one instant to the next. That is why ions and atoms are cooled all the same, with light, down to millionths of a degree, while the walls of the apparatus stay lukewarm.
 :::
@@ -110,7 +110,7 @@ Il calore di una stanza è luce, soprattutto infrarossa, con pochissima energia 
 @ **The pumping.** At each cycle whatever is in $\ket1$ stays there with probability $1-q$, and whatever has left does not come back. The cycles are independent: the factors multiply. $\square$
 
 # esempi
-::: esempio Cento qubit pronti ¦ A hundred qubits ready
+::: esempio Stato iniziale di cento qubit ¦ Initial state of a hundred qubits
 Un chip da $5$ gigahertz sta in un frigorifero a $20$ millikelvin, ma i qubit, scaldati dai cavi, si comportano come se fossero a $50$. Quanto spesso cento qubit partono tutti da $\ket0$?
 @ A chip at $5$ gigahertz sits in a refrigerator at $20$ millikelvin, but the qubits, warmed by the cables, behave as if they were at $50$. How often do a hundred qubits all start from $\ket0$?
 **Il rapporto.** $48\cdot\tfrac5{50}=4{,}8$: $p\approx0{,}82\%$.
@@ -120,7 +120,7 @@ Un chip da $5$ gigahertz sta in un frigorifero a $20$ millikelvin, ma i qubit, s
 **Il rimedio.** Leggere e correggere prima di cominciare. Al freddo dichiarato, con $p\approx6\cdot10^{-6}$, come nella lezione sulle [oscillazioni di Rabi](unit:osservabili-e-autovalori-4), il problema sparirebbe.
 @ **The remedy.** Reading and correcting before starting. At the stated cold, with $p\approx6\cdot10^{-6}$, as in the lesson on [Rabi oscillations](unit:osservabili-e-autovalori-4), the problem would vanish.
 :::
-::: esempio Preparare un atomo con la luce ¦ Preparing an atom with light
+::: esempio Pompaggio ottico ¦ Optical pumping
 Un atomo parte a caso fra $\ket0$ e $\ket1$. A ogni ciclo di pompaggio chi è in $\ket1$ arriva in $\ket0$ una volta su tre. Quanti cicli servono per sbagliare meno di una volta su centomila?
 @ An atom starts at random between $\ket0$ and $\ket1$. At each pumping cycle whatever is in $\ket1$ reaches $\ket0$ one time in three. How many cycles are needed to err less than once in a hundred thousand?
 **La condizione.** $\tfrac12\bigl(\tfrac23\bigr)^n<10^{-5}$.
@@ -130,7 +130,7 @@ Un atomo parte a caso fra $\ket0$ e $\ket1$. A ogni ciclo di pompaggio chi è in
 **La lettura.** Lo stato si è fatto più ordinato senza raffreddare nulla. Il disordine è uscito con la luce sparsa in tutte le direzioni.
 @ **The reading.** The state has become more ordered without cooling anything. The disorder has gone out with the light scattered in all directions.
 :::
-::: esempio Scegliere la frequenza ¦ Choosing the frequency
+::: esempio Frequenza di lavoro per uno spin ¦ Operating frequency for a spin
 Uno spin in un campo di un tesla ha $f=28$ gigahertz, e il salto è proporzionale al campo. Si vuole lavorare a un kelvin, dove i frigoriferi sono molto più potenti. Quanto spesso lo spin è sbagliato? Quale campo servirebbe per l'uno per cento?
 @ A spin in a field of one tesla has $f=28$ gigahertz, and the jump is proportional to the field. We want to work at one kelvin, where refrigerators are far more powerful. How often is the spin wrong? What field would be needed for one per cent?
 **A un tesla.** $48\cdot\tfrac{28}{1000}\approx1{,}34$: $p\approx21\%$.
@@ -180,21 +180,21 @@ Dimezzare la temperatura raddoppia l'esponente: passare da una quota dell'uno pe
 @ Halving the temperature doubles the exponent: going from a share of one per cent to one in ten thousand asks only for half the degrees.
 
 # errori
-::: errore Pensare che il freddo serva a tutti ¦ Thinking that everyone needs the cold
+::: errore Basse temperature ritenute necessarie a ogni tecnologia ¦ Low temperature believed necessary for every technology
 Il freddo dei circuiti serve a due cose: rende superconduttore il metallo e lascia vuoto il livello $\ket1$. Un atomo isolato non ha bisogno né dell'una né dell'altra.
 @ The cold of the circuits serves two purposes: it makes the metal superconducting and leaves the level $\ket1$ empty. An isolated atom needs neither.
 :::
-::: errore Prendere la temperatura del frigorifero ¦ Taking the temperature of the refrigerator
+::: errore Temperatura del qubit e temperatura del criostato ¦ Qubit temperature and cryostat temperature
 Il termometro sta sulla piastra di rame. Il qubit è collegato a cavi che arrivano da fuori, e la sua quota in $\ket1$ corrisponde spesso a una temperatura più alta. La si misura sul qubit.
 @ The thermometer is on the copper plate. The qubit is connected to cables that come from outside, and its share in $\ket1$ often corresponds to a higher temperature. It is measured on the qubit.
 :::
-::: errore Confondere preparare e correggere ¦ Confusing preparing with correcting
+::: errore Confusione fra preparazione e correzione ¦ Confusion between preparation and correction
 Preparare lo stato iniziale toglie gli errori di partenza. Quelli che arrivano durante il calcolo chiedono altro, e l'attesa al freddo li peggiorerebbe: cancellerebbe anche il dato.
 @ Preparing the initial state removes the starting errors. Those that come during the computation require something else, and waiting in the cold would make them worse: it would erase the data as well.
 :::
 
 # esercizi
-::: esercizio Sei gigahertz ¦ Six gigahertz [base]
+::: esercizio Popolazione termica a $30$ millikelvin ¦ Thermal population at $30$ millikelvin [base]
 Un qubit da $6$ gigahertz sta a $30$ millikelvin. Quanto vale $\tfrac{hf}{kT}$? Con quale probabilità è in $\ket1$?
 @ A qubit of $6$ gigahertz is at $30$ millikelvin. What is $\tfrac{hf}{kT}$? With what probability is it in $\ket1$?
 >>> soluzione
@@ -204,7 +204,7 @@ Un qubit da $6$ gigahertz sta a $30$ millikelvin. Quanto vale $\tfrac{hf}{kT}$? 
 **La probabilità.** $\tfrac1{1+e^{9{,}6}}\approx6{,}8\cdot10^{-5}$.
 @ **The probability.** $\tfrac1{1+e^{9.6}}\approx6.8\cdot10^{-5}$.
 :::
-::: esercizio Un termometro quantistico ¦ A quantum thermometer [base]
+::: esercizio Temperatura efficace di un qubit ¦ Effective temperature of a qubit [base]
 Un qubit da $5$ gigahertz si trova in $\ket1$ nell'$1\%$ dei casi, dopo una lunga attesa. A quale temperatura è?
 @ A qubit of $5$ gigahertz is found in $\ket1$ in $1\%$ of cases, after a long wait. At what temperature is it?
 >>> soluzione
@@ -214,7 +214,7 @@ Un qubit da $5$ gigahertz si trova in $\ket1$ nell'$1\%$ dei casi, dopo una lung
 **La temperatura.** $\tfrac{48\cdot5}{4{,}6}\approx52$ millikelvin.
 @ **The temperature.** $\tfrac{48\cdot5}{4.6}\approx52$ millikelvin.
 :::
-::: esercizio Leggere e correggere ¦ Reading and correcting [medio]
+::: esercizio Preparazione tramite misura ¦ Preparation by measurement [medio]
 Un qubit è in $\ket1$ nel $2\%$ dei casi. Lo si legge, con un errore di lettura dello $0{,}5\%$ in entrambi i versi, e se esce $1$ si applica una $X$ perfetta. Con quale probabilità alla fine è in $\ket1$?
 @ A qubit is in $\ket1$ in $2\%$ of cases. It is read, with a reading error of $0.5\%$ in both directions, and if $1$ comes out a perfect $X$ is applied. With what probability is it in $\ket1$ at the end?
 >>> soluzione
@@ -227,7 +227,7 @@ Un qubit è in $\ket1$ nel $2\%$ dei casi. Lo si legge, con un errore di lettura
 **In tutto.** $0{,}5\%$: resta l'errore di lettura, qualunque fosse la quota di partenza. Una seconda lettura che conferma lo abbassa ancora.
 @ **In all.** $0.5\%$: what remains is the reading error, whatever the initial share was. A second confirming reading lowers it further.
 :::
-::: esercizio Quale richiesta manca? ¦ Which requirement is missing? [medio]
+::: esercizio Criteri di DiVincenzo ¦ DiVincenzo criteria [medio]
 Tre proposte: a) una moneta su un tavolo, testa o croce; b) una molla con infiniti livelli equidistanti; c) lo spin di un nucleo che ignora tutto, compresi i nostri impulsi. Quale delle cinque condizioni violano?
 @ Three proposals: a) a coin on a table, heads or tails; b) a spring with infinitely many equally spaced levels; c) the spin of a nucleus that ignores everything, including our pulses. Which of the five conditions do they violate?
 >>> soluzione
@@ -240,7 +240,7 @@ Tre proposte: a) una moneta su un tavolo, testa o croce; b) una molla con infini
 **Il nucleo.** La quarta e la quinta: dura moltissimo, e nessuno può farci una porta o leggerlo.
 @ **The nucleus.** The fourth and the fifth: it lasts very long, and nobody can make a gate with it or read it.
 :::
-::: esercizio Il caldo accorcia anche T₁ ¦ Heat shortens T₁ too [avanzato]
+::: esercizio Tempo di rilassamento e temperatura ¦ Relaxation time and temperature [avanzato]
 Con $n=\tfrac1{e^{hf/kT}-1}$, i ritmi sono $\Gamma_\downarrow=\Gamma(n+1)$ e $\Gamma_\uparrow=\Gamma n$. Trova $\tfrac1{T_1}$ e il valore finale di $z$. Quanto diventa un $T_1$ di $100$ microsecondi quando $kT=hf$?
 @ With $n=\tfrac1{e^{hf/kT}-1}$, the rates are $\Gamma_\downarrow=\Gamma(n+1)$ and $\Gamma_\uparrow=\Gamma n$. Find $\tfrac1{T_1}$ and the final value of $z$. What does a $T_1$ of $100$ microseconds become when $kT=hf$?
 >>> soluzione
@@ -255,7 +255,7 @@ Con $n=\tfrac1{e^{hf/kT}-1}$, i ritmi sono $\Gamma_\downarrow=\Gamma(n+1)$ e $\G
 :::
 
 # domande
-::: domanda Che cosa decide ¦ What decides
+::: domanda Rapporto fra frequenza e temperatura ¦ Ratio between frequency and temperature
 Due qubit, uno da $5$ e uno da $10$ gigahertz, sono in due frigoriferi. Il primo è a $20$ millikelvin, il secondo a $40$. Quale parte più spesso sbagliato?
 @ Two qubits, one of $5$ and one of $10$ gigahertz, are in two refrigerators. The first is at $20$ millikelvin, the second at $40$. Which starts wrong more often?
 (x) Sbagliano allo stesso modo. | Conta il rapporto $\tfrac{hf}{kT}$, che è lo stesso.
@@ -265,7 +265,7 @@ Due qubit, uno da $5$ e uno da $10$ gigahertz, sono in due frigoriferi. Il primo
 ( ) Il primo, perché il gradino è più basso. | È anche più freddo.
 @ The first, because the step is lower. | It is also colder.
 :::
-::: domanda Uno ione al caldo ¦ An ion in the warmth
+::: domanda Preparazione di uno ione a temperatura ambiente ¦ Preparation of an ion at room temperature
 I due livelli di uno ione distano $8$ gigahertz, e l'apparecchio è a temperatura ambiente. Come si ottiene $\ket0$?
 @ The two levels of an ion are $8$ gigahertz apart, and the apparatus is at room temperature. How is $\ket0$ obtained?
 ( ) È superfluo: uno ione isolato è sempre in $\ket0$. | Isolato vuol dire che resta com'è, qualunque stato abbia.
@@ -275,7 +275,7 @@ I due livelli di uno ione distano $8$ gigahertz, e l'apparecchio è a temperatur
 (x) Con un laser che eccita soltanto chi è in $\ket1$, ripetuto finché tutti sono in $\ket0$. | Chi arriva in $\ket0$ smette di vedere la luce.
 @ With a laser that excites only what is in $\ket1$, repeated until all are in $\ket0$. | Whatever arrives in $\ket0$ stops seeing the light.
 :::
-::: domanda Il compromesso ¦ The compromise
+::: domanda Compromesso fra isolamento e controllo ¦ Trade-off between isolation and control
 Perché un qubit perfettamente isolato sarebbe inutile?
 @ Why would a perfectly isolated qubit be useless?
 (x) Perché le porte e la lettura passano per lo stesso contatto che porta il rumore. | Senza contatto nessuno può comandarlo.

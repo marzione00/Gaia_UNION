@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Tre scatole
+::: problema Sorgenti con le stesse statistiche
 Tre scatole emettono qubit. La prima lancia una moneta e manda $\ket0$ oppure $\ket1$. La seconda lancia una moneta e manda $\ket+$ oppure $\ket-$. La terza manda sempre $\ket+$. Chiedi a ogni qubit «zero o uno?»: tutte e tre rispondono a metà. Le scatole sono uguali?
 :::
 
@@ -33,7 +33,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio una ricetta ha due stati, ciascuno con il suo angolo dalla verticale, e la frequenza con cui arriva il primo. Il punto verde è la miscela.
 
-::: previsione Metà zero, metà più
+::: previsione Miscela di due stati non ortogonali
 Il primo stato è $\ket0$, il secondo $\ket+$, e arrivano alla pari. Quanto dista il punto dal centro, se il raggio vale $1$?
 ( ) $0$
 ( ) $0{,}5$
@@ -102,7 +102,7 @@ La [sfera degli stati](unit:qubit-2) diventa così una palla piena: sulla superf
 
 **Quanto manca.** Gli autovalori di $\rho$ sono $\tfrac{1\pm\ell}2$. La loro [entropia](unit:entropia-e-informazione-1), in bit, misura la notizia che manca: zero sulla superficie, un bit intero al centro. Per la ricetta «metà $\ket0$, metà $\ket+$» fa $0{,}60$ bit, meno del bit usato per lanciare la moneta: i due stati si somigliano, e una parte del segreto è già persa.
 
-::: approfondimento Tutte le ricette dello stesso piatto
+::: approfondimento Non unicità della scomposizione
 Quante ricette ha una miscela? Per un qubit si vedono: ogni corda che passa per il punto ne dà una con due stati, e poligoni e corpi inscritti nella sfera ne danno con tre, quattro, mille. Erwin Schrödinger lo osservò nel $1936$, e la regola generale dice che due ricette danno la stessa $\rho$ esattamente quando i loro vettori, moltiplicati per $\sqrt{p_i}$, si ottengono gli uni dagli altri con una matrice unitaria. Una sola ricetta è speciale, quella fatta di stati perpendicolari: sono gli autovettori di $\rho$, con gli autovalori come pesi. Al centro anche lei smette di essere speciale, e ogni base va bene.
 :::
 
@@ -118,7 +118,7 @@ Quante ricette ha una miscela? Per un qubit si vedono: ogni corda che passa per 
 
 ## Esempi svolti {#esempi}
 
-::: esempio Zero oppure più
+::: esempio Matrice densità di una miscela
 Una sorgente manda $\ket0$ o $\ket+$ alla pari. Scrivi $\rho$, calcola la purezza e trova la misura con la risposta più prevedibile.
 
 **La matrice.** $\tfrac12\begin{pmatrix}1&0\\0&0\end{pmatrix}+\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix}=\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$.
@@ -128,7 +128,7 @@ Una sorgente manda $\ket0$ o $\ket+$ alla pari. Scrivi $\rho$, calcola la purezz
 **La misura.** Lungo la direzione del punto, a $45°$ dalla verticale: la risposta più probabile esce con probabilità $\tfrac{1+0{,}707}2\approx0{,}854$.
 :::
 
-::: esempio Una sorgente con un difetto
+::: esempio Sorgente con difetto del $6\%$
 Un laboratorio vorrebbe $\ket+$. Nel $6\%$ dei casi esce un qubit completamente a caso. Che cosa si legge lungo $\ket+,\ket-$? E nella base $0,1$?
 
 **Il punto.** $0{,}94\cdot(1,0,0)+0{,}06\cdot(0,0,0)=(0{,}94;0;0)$.
@@ -138,7 +138,7 @@ Un laboratorio vorrebbe $\ket+$. Nel $6\%$ dei casi esce un qubit completamente 
 **La lettura.** Il difetto si vede soltanto facendo la domanda giusta. Un collaudo nella sola base $0,1$ promuoverebbe anche una sorgente che lancia monete.
 :::
 
-::: esempio Indovinare la scatola
+::: esempio Discriminazione fra due sorgenti
 Ricevi un solo qubit, dalla prima scatola oppure dalla terza, con uguale probabilità. Quanto spesso puoi indovinare?
 
 **I punti.** La prima sta nel centro, la terza in $(1,0,0)$: distano $1$.
@@ -188,21 +188,21 @@ Le prime due righe sono identiche in ogni colonna, e lo sarebbero per qualunque 
 
 ## Gli errori tipici {#errori}
 
-::: errore Chiamare miscela una sovrapposizione
+::: errore Sovrapposizione scambiata per miscela
 $\ket+$ risponde a caso alla domanda «zero o uno?», e per questo si dice a volte che è «metà zero e metà uno». Una moneta lo è davvero; $\ket+$ è uno stato preciso, che a un'altra domanda dà sempre la stessa risposta.
 :::
 
-::: errore Sommare i vettori
+::: errore Media dei vettori di stato
 La media di $\ket0$ e $\ket1$, come vettori, darebbe $\tfrac12\ket0+\tfrac12\ket1$, che normalizzato è $\ket+$: un altro stato. Si mescolano le tabelle $\ket\psi\bra\psi$, mai i vettori.
 :::
 
-::: errore Cercare la ricetta vera
+::: errore Ricerca di una scomposizione privilegiata
 Chi ha costruito la scatola conosce la ricetta. Chi riceve i qubit può ricostruire $\rho$ con molte misure e lì si ferma: la domanda «quale corda?» resta senza risposta, anche con infiniti qubit.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre matrici [base]
+::: esercizio Matrici densità elementari [base]
 Scrivi le matrici densità di $\ket1$, di $\ket-$ e di una moneta truccata che manda $\ket0$ nell'$80\%$ dei casi e $\ket1$ negli altri.
 >>> soluzione
 **Gli stati puri.** $\begin{pmatrix}0&0\\0&1\end{pmatrix}$ e $\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}$.
@@ -210,7 +210,7 @@ Scrivi le matrici densità di $\ket1$, di $\ket-$ e di una moneta truccata che m
 **La moneta.** $\begin{pmatrix}0{,}8&0\\0&0{,}2\end{pmatrix}$: il punto è in $z=0{,}6$.
 :::
 
-::: esercizio Dalla matrice alle letture [base]
+::: esercizio Probabilità dalla matrice densità [base]
 $\rho=\begin{pmatrix}0{,}6&0{,}3\\0{,}3&0{,}4\end{pmatrix}$. Con quale probabilità si legge $0$? E $\ket+$? Qual è la purezza?
 >>> soluzione
 **Le letture.** $P(0)=0{,}6$. $x=2\cdot0{,}3=0{,}6$, quindi $P(+)=\tfrac{1{,}6}2=0{,}8$.
@@ -218,7 +218,7 @@ $\rho=\begin{pmatrix}0{,}6&0{,}3\\0{,}3&0{,}4\end{pmatrix}$. Con quale probabili
 **La purezza.** $z=0{,}2$ e $\ell^2=0{,}36+0{,}04=0{,}4$: la purezza è $0{,}7$.
 :::
 
-::: esercizio Un'altra ricetta [medio]
+::: esercizio Scomposizione alternativa di una miscela [medio]
 Il punto di una miscela è $(0{,}6;0;0)$. Trova una ricetta con $\ket+$ e $\ket-$ e una con due stati alla pari.
 >>> soluzione
 **Lungo l'asse.** $p-(1-p)=0{,}6$ dà $p=0{,}8$: $\ket+$ nell'$80\%$ dei casi.
@@ -226,7 +226,7 @@ Il punto di una miscela è $(0{,}6;0;0)$. Trova una ricetta con $\ket+$ e $\ket-
 **Alla pari.** Due punti con $x=0{,}6$ e $z$ opposti: $z=\pm\sqrt{1-0{,}36}=\pm0{,}8$. Sono gli stati a circa $37°$ e $143°$ dalla verticale.
 :::
 
-::: esercizio Tre stati a stella [medio]
+::: esercizio Miscela di tre stati equidistanti [medio]
 Una sorgente manda, con uguale probabilità, tre stati a $0°$, $120°$ e $240°$ dalla verticale. Qual è la matrice densità? Quanta notizia manca?
 >>> soluzione
 **Il punto.** Tre frecce uguali a $120°$ si annullano: il centro.
@@ -234,7 +234,7 @@ Una sorgente manda, con uguale probabilità, tre stati a $0°$, $120°$ e $240°
 **La matrice.** $\tfrac12I$, con un bit di entropia, come lanciare una moneta fra $\ket0$ e $\ket1$. Chi sceglie fra i tre usa $\log_23\approx1{,}58$ bit, e un qubit solo ne può restituire al più uno.
 :::
 
-::: esercizio La regola della distanza [avanzato]
+::: esercizio Discriminazione e distanza fra punti [avanzato]
 Ricevi con uguale probabilità $\rho$ o $\sigma$, con punti $\vect r$ e $\vect s$. Misuri lungo una direzione $\vers n$ di lunghezza $1$ e rispondi $\rho$ se esce $+$. Dimostra che la probabilità migliore di indovinare è $\tfrac12\bigl(1+\tfrac{|\vect r-\vect s|}2\bigr)$.
 >>> soluzione
 **Le due letture.** Con $\rho$ esce $+$ con probabilità $\tfrac{1+\vers n\cdot\vect r}2$, con $\sigma$ esce $-$ con probabilità $\tfrac{1-\vers n\cdot\vect s}2$.
@@ -246,21 +246,21 @@ Ricevi con uguale probabilità $\rho$ o $\sigma$, con punti $\vect r$ e $\vect s
 
 ## Hai capito? {#domande}
 
-::: domanda Due scatole indistinguibili
+::: domanda Equivalenza di due sorgenti
 Una scatola lancia una moneta fra $\ket0$ e $\ket1$, l'altra fra $\ket+$ e $\ket-$. Hai un milione di qubit di ciascuna. Come le distingui?
 ( ) Con un milione di qubit le piccole differenze emergono. | Le differenze sono esattamente zero: nessun numero di prove le ingrandisce.
 (x) In nessun modo. | La matrice densità è la stessa, e ogni probabilità dipende soltanto da lei.
 ( ) Misurando metà dei qubit in una base e metà nell'altra. | In entrambe le basi le due scatole danno metà e metà.
 :::
 
-::: domanda Fuori dalla diagonale
+::: domanda Ruolo degli elementi fuori diagonale
 Due sorgenti hanno la stessa diagonale $\tfrac12,\tfrac12$. La prima ha zero fuori dalla diagonale, la seconda $\tfrac12$. Che cosa le separa?
 ( ) Il numero di qubit emessi al secondo. | La matrice descrive un qubit, qualunque sia il ritmo.
 (x) La risposta lungo $\ket+,\ket-$: a caso per la prima, sempre $\ket+$ per la seconda. | I termini fuori dalla diagonale danno la media di $X$.
 ( ) La probabilità di leggere $0$. | È sulla diagonale, ed è la stessa.
 :::
 
-::: domanda Vicino al centro
+::: domanda Purezza vicino al centro
 Il punto di una miscela è a distanza $0{,}1$ dal centro. Che cosa puoi dire delle sue misure?
 ( ) Esiste comunque una direzione in cui la risposta è certa. | Vale per i punti sulla superficie, gli stati puri.
 (x) Nessuna domanda ha una risposta con probabilità superiore al $55\%$. | La migliore è lungo il punto: $\tfrac{1{,}1}2$.

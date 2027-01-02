@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Otto numeri per tre
+::: problema Parametri di una porta a un qubit
 Una matrice due per due con numeri complessi contiene otto numeri reali. Un giro di una sfera ne chiede tre: due per dire dove punta l'asse, uno per l'angolo. Se una porta è un giro, che cosa fanno gli altri cinque? E dalla matrice come si ricavano l'asse e l'angolo?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio due cursori orientano l'asse e il terzo sceglie l'angolo. Sotto la sfera compare la matrice.
 
-::: previsione Dove si nasconde H?
+::: previsione Asse di rotazione di $H$
 La porta $H$ porta $\ket0$ in $\ket+$ e riporta $\ket+$ in $\ket0$. Qual è il suo giro?
 ( ) Un quarto di giro attorno a $y$.
 (x) Mezzo giro attorno alla direzione a metà fra $x$ e $z$.
@@ -96,7 +96,7 @@ Le porte con un nome portano quasi tutte una fase comune, scelta per avere matri
 
 La fase è innocua finché la porta agisce da sola. Quando un altro qubit decide se eseguirla, la fase comune diventa una differenza fra «eseguita» e «lasciata stare», e si vede. Se ne parla nella stazione sulle [porte a più qubit](unit:porte-a-piu-qubit-2).
 
-::: approfondimento Due giri per tornare davvero
+::: approfondimento Periodicità di 720 gradi
 $R_{\hat n}(360°)=-I$, e soltanto $R_{\hat n}(720°)=I$. Nel $1975$ due gruppi, uno al reattore di Grenoble e uno negli Stati Uniti, divisero un fascio di neutroni in due strade e fecero girare con un campo magnetico lo spin di chi passava per una delle due. Dopo $360°$ le frange erano rovesciate, e tornavano al loro posto dopo $720°$. Il segno che sulla sfera è invisibile compare nel confronto con una strada che non ha girato.
 :::
 
@@ -112,7 +112,7 @@ $$R^\dagger R=\bigl(\cos\tfrac\theta2 I+i\sin\tfrac\theta2\Sigma\bigr)\bigl(\cos
 
 ## Esempi svolti {#esempi}
 
-::: esempio Da una matrice al suo giro
+::: esempio Asse e angolo di una matrice assegnata
 Trova asse e angolo di $U=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}$.
 
 **L'angolo.** La traccia è $\tfrac2{\sqrt2}=\sqrt2$, quindi $\cos\tfrac\theta2=\tfrac1{\sqrt2}$ e $\theta=90°$.
@@ -122,7 +122,7 @@ Trova asse e angolo di $U=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}$.
 **La lettura.** È un quarto di giro attorno a $y$. La matrice assomiglia a quella di $H$, con un segno in un altro posto, e la somiglianza inganna: $H$ è mezzo giro attorno a un altro asse.
 :::
 
-::: esempio Il giro nascosto in due porte
+::: esempio Composizione di $T$ e $H$
 Si applica $T$ e poi $H$. Il risultato è un giro solo: di quale angolo?
 
 **La matrice.** $HT=\tfrac1{\sqrt2}\begin{pmatrix}1&e^{i\pi/4}\\1&-e^{i\pi/4}\end{pmatrix}$, con traccia $\tfrac{1-e^{i\pi/4}}{\sqrt2}$.
@@ -134,7 +134,7 @@ Si applica $T$ e poi $H$. Il risultato è un giro solo: di quale angolo?
 **La lettura.** Due porte con angoli semplici ne danno una con un angolo che nessuna frazione di giro esprime. Ripetendo la coppia ogni arrivo è un punto nuovo, e da questo fatto nasce la possibilità di avvicinarsi a [qualunque porta](unit:universalita-e-compilazione-1).
 :::
 
-::: esempio La fase comune, tolta e rimessa
+::: esempio Fase globale e rotazione di $H$
 Scrivi $H$ come fase per giro puro.
 
 **La traccia.** $\operatorname{tr}H=0$, quindi $\theta=180°$ e il giro è $-i\Sigma$.
@@ -179,21 +179,21 @@ Ogni riga dà l'angolo e le tre componenti dell'asse. $HT$ gira di $148{,}6°$, 
 
 ## Gli errori tipici {#errori}
 
-::: errore Leggere l'angolo intero nella matrice
+::: errore Angolo dimezzato letto come intero
 $R_x(\theta)$ contiene $\cos\tfrac\theta2$. Chi vede $\cos30°$ in una matrice e conclude «giro di $30°$» sbaglia di un fattore due: il giro è di $60°$.
 :::
 
-::: errore Dire che due matrici diverse sono due porte diverse
+::: errore Matrici diverse per la stessa porta
 $Z$ e $R_z(180°)$ hanno numeri diversi e fanno lo stesso giro. Prima di confrontare due porte si toglie la fase comune, dividendo una matrice per l'altra: se tutti i rapporti sono uguali, sul qubit da solo sono la stessa porta.
 :::
 
-::: errore Cercare un asse unico
+::: errore Ambiguità del verso dell'asse
 Il giro di $\theta$ attorno a $\hat n$ e quello di $-\theta$ attorno a $-\hat n$ coincidono. Due programmi possono dare risposte diverse ed essere entrambi corretti.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio È una porta? [base]
+::: esercizio Verifica di unitarietà [base]
 Quali di queste matrici sono unitarie? $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $B=\begin{pmatrix}0&i\\i&0\end{pmatrix}$, $C=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
 >>> soluzione
 **A.** La seconda colonna ha lunghezza $\sqrt2$: no.
@@ -203,7 +203,7 @@ Quali di queste matrici sono unitarie? $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$,
 **C.** Le colonne hanno lunghezza $\tfrac1{\sqrt2}$: no. Con $\tfrac1{\sqrt2}$ al posto di $\tfrac12$ sarebbe $H$.
 :::
 
-::: esercizio Un giro di sessanta gradi [base]
+::: esercizio Rotazione di 60 gradi attorno a $x$ [base]
 Scrivi la matrice di $R_x(60°)$, e calcola la probabilità di leggere $1$ partendo da $\ket0$.
 >>> soluzione
 **La matrice.** $\cos30°\,I-i\sin30°\,X=\tfrac12\begin{pmatrix}\sqrt3&-i\\-i&\sqrt3\end{pmatrix}$.
@@ -211,7 +211,7 @@ Scrivi la matrice di $R_x(60°)$, e calcola la probabilità di leggere $1$ parte
 **La probabilità.** Il numero in basso a sinistra è $-\tfrac i2$, e il suo modulo al quadrato è $\tfrac14$.
 :::
 
-::: esercizio Il giro di una porta sconosciuta [medio]
+::: esercizio Scomposizione di una porta assegnata [medio]
 Trova angolo e asse di $U=\tfrac12\begin{pmatrix}1-i&-1-i\\1-i&1+i\end{pmatrix}$. Controlla dove finisce $\ket0$.
 >>> soluzione
 **L'angolo.** La traccia è $\tfrac12(1-i+1+i)=1$, quindi $\cos\tfrac\theta2=\tfrac12$ e $\theta=120°$.
@@ -221,7 +221,7 @@ Trova angolo e asse di $U=\tfrac12\begin{pmatrix}1-i&-1-i\\1-i&1+i\end{pmatrix}$
 **Il controllo.** $U\ket0=\tfrac{1-i}2(\ket0+\ket1)$, cioè $\ket+$ a meno di una fase. Un terzo di giro attorno alla diagonale manda l'asse $z$ in $x$, $x$ in $y$, $y$ in $z$.
 :::
 
-::: esercizio Dove si vede il segno [medio]
+::: esercizio Osservazione del segno in un interferometro [medio]
 Un fascio si divide in due strade con ampiezze uguali. Sulla prima lo stato gira di un angolo $\theta$ attorno a un asse, sull'altra resta fermo, e poi le strade si ricongiungono. All'inizio lo spin è lungo quell'asse. Quanto vale la probabilità di uscire dalla porta che, senza giro, raccoglie tutto? Per quale angolo è zero?
 >>> soluzione
 **Le ampiezze.** Chi gira riceve $e^{-i\theta/2}$, chi sta fermo riceve $1$. La somma è $\tfrac12(1+e^{-i\theta/2})$.
@@ -231,7 +231,7 @@ Un fascio si divide in due strade con ampiezze uguali. Sulla prima lo stato gira
 **Lo zero.** Si annulla per $\theta=360°$, e torna a $1$ per $720°$: è ciò che si vide con i neutroni.
 :::
 
-::: esercizio Porte che si possono scambiare [avanzato]
+::: esercizio Commutatività di due rotazioni [avanzato]
 Due giri si eseguono uno dopo l'altro, in un ordine oppure nell'altro. Dimostra che il risultato è lo stesso giro della sfera se gli assi coincidono, e che c'è un altro caso, con due mezzi giri attorno ad assi perpendicolari.
 >>> soluzione
 **Stesso asse.** Le due matrici sono combinazioni di $I$ e della stessa $\Sigma$, e quindi si scambiano. Gli angoli si sommano, e la somma non dipende dall'ordine.
@@ -243,21 +243,21 @@ Due giri si eseguono uno dopo l'altro, in un ordine oppure nell'altro. Dimostra 
 
 ## Hai capito? {#domande}
 
-::: domanda Traccia zero
+::: domanda Significato di una traccia nulla
 Una porta ha una matrice con traccia zero. Che cosa si può dire con certezza?
 (x) Che è mezzo giro, attorno a un asse ancora da trovare. | $\cos\tfrac\theta2=0$ vuol dire $\theta=180°$; per l'asse servono gli altri numeri.
 ( ) Che è la porta che non fa nulla. | Quella ha traccia $2$, il valore più grande.
 ( ) Che il suo asse è $z$. | $X$ e $H$ hanno traccia zero e assi diversi.
 :::
 
-::: domanda Due matrici opposte
+::: domanda Porte opposte su un qubit isolato
 Le matrici $U$ e $-U$ agiscono su un qubit isolato. Quale esperimento, su quel qubit, le distingue?
 ( ) Una misura dopo una $H$. | $H$ agisce sullo stato, e il segno resta davanti a tutto.
 (x) Nessuno. | Il segno è una fase comune e scompare da ogni probabilità.
 ( ) Una misura lungo l'asse della porta. | Le probabilità sono uguali lungo qualunque asse.
 :::
 
-::: domanda I punti fermi
+::: domanda Asse determinato dai punti fissi
 Una porta lascia fermi $\ket+$ e $\ket-$, e porta $\ket0$ in $\ket{-i}$. Quale porta può essere?
 (x) $\sqrt X$. | L'asse passa per $\ket+$ e $\ket-$, quindi è $x$; dal polo all'equatore c'è un quarto di giro.
 ( ) $X$. | L'asse è giusto, e l'angolo porterebbe $\ket0$ in $\ket1$.

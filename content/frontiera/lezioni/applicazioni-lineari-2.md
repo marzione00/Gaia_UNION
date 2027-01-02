@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Una radiografia per ricostruire un corpo
+::: problema Informazione perduta in una proiezione
 Una radiografia schiaccia un corpo a tre dimensioni su una lastra piatta. Due oggetti messi uno davanti all'altro si confondono in un'unica macchia. Quanta informazione si perde, esattamente? E quante lastre, prese da direzioni diverse, servono per recuperarla tutta?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due sensori che si parlano
+::: previsione Dimensione del nucleo di due misure
 Uno strumento riceve tre grandezze $(x,y,z)$ e ne restituisce due: $x+y$ e $y+z$. Quali terne danno lettura $(0,0)$?
 ( ) Soltanto $(0,0,0)$.
 ( ) Un numero finito di terne.
@@ -87,7 +87,7 @@ Conviene leggere la tabella anche al contrario. Un sistema con più incognite ch
 
 Quando il nucleo è più grande, le soluzioni di $A\vect{x}=\vect{b}$ formano un pacchetto: trovata una soluzione $\vect{p}$, tutte le altre sono $\vect{p}+\vect{k}$, con $\vect{k}$ nel nucleo. Geometricamente è il nucleo stesso, spostato in $\vect{p}$.
 
-::: approfondimento Quante lastre servono
+::: approfondimento Tomografia
 La tomografia risponde alla domanda iniziale mettendo in fila le equazioni. Ogni raggio che attraversa il corpo misura una somma di densità lungo il suo cammino, cioè una riga di una grande matrice $A$. Con una sola direzione il nucleo è enorme: si può spostare materia lungo il raggio senza cambiare la lastra. Ogni nuova direzione aggiunge righe, e il nucleo si restringe. Quando le direzioni sono abbastanza varie il rango raggiunge il numero di celle in cui si è diviso il corpo, e il nucleo si riduce a zero. In pratica se ne prendono centinaia, più del necessario, per attenuare l'effetto degli errori di misura.
 :::
 
@@ -107,7 +107,7 @@ La tomografia risponde alla domanda iniziale mettendo in fila le equazioni. Ogni
 
 ## Esempi svolti {#esempi}
 
-::: esempio Nucleo e immagine di una matrice
+::: esempio Nucleo e immagine di un'applicazione
 Studiare $T(x,y,z)=(x+y,\;y+z,\;x-z)$.
 
 **La riduzione.** $\begin{pmatrix}1&1&0\\0&1&1\\1&0&-1\end{pmatrix}$: con $R_3\leftarrow R_3-R_1$ e poi $R_3\leftarrow R_3+R_2$ l'ultima riga si azzera. Rango $2$.
@@ -117,7 +117,7 @@ Studiare $T(x,y,z)=(x+y,\;y+z,\;x-z)$.
 **L'immagine.** È generata da $(1,0,1)$ e $(1,1,0)$, ed è il piano $u-v-w=0$: infatti $(x+y)-(y+z)-(x-z)=0$ per ogni ingresso. La terza uscita si ricava dalle prime due.
 :::
 
-::: esempio Tutte le cause di una stessa lettura
+::: esempio Insieme delle preimmagini
 Lo strumento della previsione, $(x+y,\;y+z)$, segna $(5,7)$. Quali ingressi lo hanno prodotto? E quale di loro ha tutte le componenti positive e intere?
 
 **Una soluzione.** Con $y=0$: $(5,0,7)$.
@@ -127,7 +127,7 @@ Lo strumento della previsione, $(x+y,\;y+z)$, segna $(5,7)$. Quali ingressi lo h
 **Quelle accettabili.** Con $y=-t$ intero positivo e $x=5-y>0$: $y=1,2,3,4$. Si trovano $(4,1,6)$, $(3,2,5)$, $(2,3,4)$, $(1,4,3)$. Qui lo strumento si ferma, e per scegliere serve un'informazione esterna o una terza misura.
 :::
 
-::: esempio La derivata dei polinomi
+::: esempio Derivata come applicazione lineare
 La derivata $D:\mathcal P_3\to\mathcal P_3$ è lineare. Quali sono nucleo e immagine?
 
 **Il nucleo.** I polinomi con derivata nulla sono le costanti: dimensione $1$.
@@ -137,7 +137,7 @@ La derivata $D:\mathcal P_3\to\mathcal P_3$ è lineare. Quali sono nucleo e imma
 **La lettura.** È il motivo della costante $C$ negli integrali indefiniti: le primitive di una funzione sono una soluzione più il nucleo della derivata.
 :::
 
-::: esempio La voce che sparisce
+::: esempio Differenza dei canali stereo
 Una registrazione stereo ha due segnali, sinistro e destro. Un vecchio altoparlante li riceve sommati: $T(s,d)=\tfrac12(s+d)$, con $s$ e $d$ i valori nello stesso istante. Che cosa può andare perduto?
 
 **Il nucleo.** $s+d=0$: i segnali uguali e opposti, cioè i multipli di $(1,-1)$. Uno strumento registrato con i due canali in opposizione, per dare un effetto di spazio, in cuffia si sente benissimo e nell'altoparlante tace.
@@ -149,21 +149,21 @@ Una registrazione stereo ha due segnali, sinistro e destro. Un vecchio altoparla
 
 ## Gli errori tipici {#errori}
 
-::: errore Cercare il nucleo nello spazio di arrivo
+::: errore Nucleo cercato nello spazio di arrivo
 Per $T:\mathbb{R}^5\to\mathbb{R}^2$ il nucleo contiene vettori con cinque componenti, l'immagine vettori con due. Confonderli porta a sommare oggetti di natura diversa.
 :::
 
-::: errore Usare la dimensione di arrivo nel bilancio
+::: errore Teorema del rango con la dimensione di arrivo
 La somma delle due dimensioni è quella dello spazio di partenza. Una matrice $2\times 5$ ha nucleo di dimensione almeno $3$, qualunque siano i suoi numeri.
 :::
 
-::: errore Estendere la scorciatoia agli spazi infiniti
+::: errore Iniettività e suriettività in dimensione infinita
 Fra tutti i polinomi la derivata è suriettiva, perché ognuno ha una primitiva, e tuttavia manda le costanti in zero. L'equivalenza fra iniettiva e suriettiva richiede dimensione finita.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Contare dal rango [base]
+::: esercizio Dimensione del nucleo dal rango [base]
 $T:\mathbb{R}^6\to\mathbb{R}^4$ ha immagine di dimensione $3$. Quanto misura il nucleo? $T$ è suriettiva?
 >>> soluzione
 **Il nucleo.** $6-3=3$.
@@ -171,7 +171,7 @@ $T:\mathbb{R}^6\to\mathbb{R}^4$ ha immagine di dimensione $3$. Quanto misura il 
 **La suriettività.** L'immagine ha dimensione $3$ dentro $\mathbb{R}^4$: qualche vettore resta irraggiungibile, quindi no.
 :::
 
-::: esercizio Un nucleo nel piano [base]
+::: esercizio Nucleo e immagine nel piano [base]
 Trova nucleo e immagine di $A=\begin{pmatrix}3&-6\\-1&2\end{pmatrix}$.
 >>> soluzione
 **Il nucleo.** $3x-6y=0$ dà $x=2y$: la retta di $(2,1)$.
@@ -181,7 +181,7 @@ Trova nucleo e immagine di $A=\begin{pmatrix}3&-6\\-1&2\end{pmatrix}$.
 **Il bilancio.** $1+1=2$.
 :::
 
-::: esercizio Un'applicazione su matrici [medio]
+::: esercizio Applicazione su uno spazio di matrici [medio]
 Sulle matrici $2\times 2$ considera $T(M)=M-M^{\mathsf T}$. Trova nucleo, immagine e dimensioni.
 >>> soluzione
 **Il calcolo.** Per $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ si ha $T(M)=\begin{pmatrix}0&b-c\\c-b&0\end{pmatrix}$.
@@ -191,7 +191,7 @@ Sulle matrici $2\times 2$ considera $T(M)=M-M^{\mathsf T}$. Trova nucleo, immagi
 **L'immagine.** I multipli di $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, dimensione $1$. Il bilancio è $3+1=4$.
 :::
 
-::: esercizio Una terza misura [medio]
+::: esercizio Aggiunta di una terza misura [medio]
 Allo strumento che misura $x+y$ e $y+z$ si aggiunge un terzo sensore. Quali di queste letture tolgono ogni ambiguità: $x-z$; $x+z$; $x+2y+z$?
 >>> soluzione
 **Il criterio.** L'ambiguità sta nella direzione $(1,-1,1)$. Il nuovo sensore serve se su di essa dà un valore diverso da zero.
@@ -201,7 +201,7 @@ Allo strumento che misura $x+y$ e $y+z$ si aggiunge un terzo sensore. Quali di q
 **La conclusione.** Va bene soltanto $x+z$. Le altre due sono combinazioni delle misure già presenti: la differenza e la somma.
 :::
 
-::: esercizio Applicare due volte [avanzato]
+::: esercizio Applicazione di quadrato nullo [avanzato]
 $A$ è una matrice $n\times n$ con $A^2=0$. Dimostra che $\operatorname{rg}A\le\tfrac n2$ e trova un esempio in cui vale l'uguaglianza.
 >>> soluzione
 **L'inclusione.** Se $\vect{y}=A\vect{x}$ sta nell'immagine, $A\vect{y}=A^2\vect{x}=\vect{0}$: quindi $\operatorname{Im}A\subseteq\operatorname{Ker}A$.
@@ -213,21 +213,21 @@ $A$ è una matrice $n\times n$ con $A^2=0$. Dimostra che $\operatorname{rg}A\le\
 
 ## Hai capito? {#domande}
 
-::: domanda Comprimere senza perdere
+::: domanda Compressione lineare e perdita di informazione
 Un'applicazione lineare porta $\mathbb{R}^{100}$ in $\mathbb{R}^{30}$. Può essere iniettiva?
 ( ) Sì, se la matrice è scelta bene. | Il nucleo ha dimensione almeno $70$ per qualsiasi matrice.
 (x) No, qualunque sia la matrice. | $\dim\operatorname{Ker}=100-\operatorname{rg}\ge 100-30$. Comprimere si può soltanto se i dati occupano una piccola parte di $\mathbb{R}^{100}$.
 ( ) Dipende dal determinante. | La matrice è $30\times 100$, e il determinante esiste per matrici quadrate.
 :::
 
-::: domanda Due soluzioni diverse
+::: domanda Differenza di due soluzioni e nucleo
 $\vect{p}$ e $\vect{q}$ risolvono entrambi $A\vect{x}=\vect{b}$. Dove sta $\vect{p}-\vect{q}$?
 (x) Nel nucleo. | $A(\vect{p}-\vect{q})=\vect{b}-\vect{b}=\vect{0}$.
 ( ) Nell'immagine. | L'immagine sta nello spazio di arrivo; $\vect{p}-\vect{q}$ appartiene a quello di partenza.
 ( ) È ancora una soluzione. | Lo sarebbe soltanto se $\vect{b}=\vect{0}$.
 :::
 
-::: domanda Una matrice quadrata
+::: domanda Matrice quadrata suriettiva
 $A$ è $4\times 4$ e $A\vect{x}=\vect{b}$ ha soluzione per ogni $\vect{b}$. Che cosa segue?
 ( ) Alcuni $\vect{b}$ hanno infinite soluzioni. | Il nucleo ha dimensione $4-4=0$, quindi manca lo spazio per altre soluzioni.
 (x) La soluzione è unica per ogni $\vect{b}$. | Suriettiva fra spazi di uguale dimensione finita significa anche iniettiva.

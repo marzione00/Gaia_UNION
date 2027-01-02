@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Il passo troppo piccolo ¦ The step that is too small
+::: problema Passo ottimale del rapporto incrementale ¦ Optimal step of the difference quotient
 Per derivare il seno con un programma si calcola $\tfrac{\sin(1+h)-\sin1}h$ con $h$ sempre più piccolo. Con $h=10^{-4}$ l'errore è $4\cdot10^{-5}$, con $h=10^{-8}$ è $3\cdot10^{-9}$. Con $h=10^{-12}$ risale a $4\cdot10^{-5}$. Perché avvicinarsi al limite peggiora il risultato, e qual è il passo migliore?
 @ To differentiate the sine with a program we calculate $\tfrac{\sin(1+h)-\sin1}h$ with smaller and smaller $h$. With $h=10^{-4}$ the error is $4\cdot10^{-5}$, with $h=10^{-8}$ it is $3\cdot10^{-9}$. With $h=10^{-12}$ it goes back up to $4\cdot10^{-5}$. Why does getting closer to the limit make the result worse, and which is the best step?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ With the sheets the compromise is the only road. With formulas we can change method, and a cleverer subtraction reduces the first error without touching the second.
 
 # esperimento
-::: previsione Guardare da due lati ¦ Looking from both sides
+::: previsione Differenza centrale ¦ Central difference
 Invece di $\tfrac{f(x+h)-f(x)}h$ si usa $\tfrac{f(x+h)-f(x-h)}{2h}$. Per $f=\sin$ in $1$ con $h=0{,}1$ il primo sbaglia di $0{,}043$. E il secondo?
 @ Instead of $\tfrac{f(x+h)-f(x)}h$ we use $\tfrac{f(x+h)-f(x-h)}{2h}$. For $f=\sin$ at $1$ with $h=0.1$ the first is wrong by $0.043$. And the second?
 ( ) di circa $0{,}021$, la metà
@@ -82,7 +82,7 @@ L'ultima approssima la derivata seconda ed è il mattone con cui si simulano ond
 @ The last one approximates the second derivative and is the brick with which waves, heat and vibrations are simulated.
 In fisica il secondo ordine ha un nome proprio: **oscillatore armonico**. Se un'energia potenziale $V(x)$ ha un minimo in $x_0$, il termine lineare è zero e $V(x)\approx V(x_0)+\tfrac12V''(x_0)(x-x_0)^2$. È l'energia di una molla con costante $k=V''(x_0)$. Un pendolo, una corda, un ponte, due atomi legati: vicino all'equilibrio sono tutti molle, qualunque sia la legge esatta. Per questo la stessa equazione torna in ogni capitolo di fisica, e per questo il pendolo misura il tempo: finché l'arco è piccolo, il periodo dipende soltanto dalla lunghezza e dalla gravità.
 @ In physics the second order has a name of its own: **harmonic oscillator**. If a potential energy $V(x)$ has a minimum at $x_0$, the linear term is zero and $V(x)\approx V(x_0)+\tfrac12V''(x_0)(x-x_0)^2$. It is the energy of a spring with constant $k=V''(x_0)$. A pendulum, a string, a bridge, two bound atoms: near equilibrium they are all springs, whatever the exact law. This is why the same equation returns in every chapter of physics, and why the pendulum measures time: as long as the arc is small, the period depends only on the length and on gravity.
-::: approfondimento La sottrazione che cancella tutto ¦ The subtraction that cancels everything
+::: approfondimento Cancellazione numerica ¦ Numerical cancellation
 Chiedere a un calcolatore $\tfrac{1-\cos x}{x^2}$ con $x=10^{-8}$ dà zero, mentre il valore giusto è $\tfrac12$. Il coseno differisce da $1$ di $5\cdot10^{-17}$, meno della più piccola differenza rappresentabile, e viene arrotondato a $1$ esatto. Le cifre utili muoiono nella sottrazione: è la **cancellazione**. Il rimedio è riscrivere la stessa quantità in una forma senza sottrazioni, $\tfrac{2\sin^2(x/2)}{x^2}$, che dà $0{,}5$. Per lo stesso motivo le librerie offrono una funzione apposita per $e^x-1$ e una per $\ln(1+x)$: vicino a zero usano lo sviluppo e saltano la sottrazione. Due formule uguali per un matematico possono essere molto diverse per una macchina.
 @ Asking a computer for $\tfrac{1-\cos x}{x^2}$ with $x=10^{-8}$ gives zero, while the right value is $\tfrac12$. The cosine differs from $1$ by $5\cdot10^{-17}$, less than the smallest representable difference, and is rounded to exactly $1$. The useful digits die in the subtraction: it is **cancellation**. The remedy is to rewrite the same quantity in a form without subtractions, $\tfrac{2\sin^2(x/2)}{x^2}$, which gives $0.5$. For the same reason libraries offer a special function for $e^x-1$ and one for $\ln(1+x)$: near zero they use the expansion and skip the subtraction. Two formulas that are equal for a mathematician can be very different for a machine.
 :::
@@ -94,7 +94,7 @@ Chiedere a un calcolatore $\tfrac{1-\cos x}{x^2}$ con $x=10^{-8}$ dà zero, ment
 @ **The best step.** The total error is at most $e(h)=\tfrac{A}2h+\tfrac{2B\varepsilon}h$, with $A=|f''|$ and $B=|f|$. $e'(h)=\tfrac A2-\tfrac{2B\varepsilon}{h^2}=0$ gives $h=2\sqrt{\tfrac{B\varepsilon}A}$: if $A$ and $B$ are similar, it is of the order of $\sqrt\varepsilon=10^{-8}$, and the minimum error has the same size. Half of the sixteen digits is the price of the derivative. $\square$
 
 # esempi
-::: esempio Quanto è lontano l'orizzonte ¦ How far away the horizon is
+::: esempio Distanza dell'orizzonte ¦ Distance to the horizon
 Da un'altezza $h$ sul mare, a che distanza si vede l'orizzonte? Il raggio della Terra è $R=6371$ km.
 @ From a height $h$ above the sea, how far away is the horizon? The radius of the Earth is $R=6371$ km.
 **La formula esatta.** Il raggio visivo è tangente alla sfera: $d=\sqrt{(R+h)^2-R^2}=\sqrt{2Rh+h^2}$.
@@ -104,7 +104,7 @@ Da un'altezza $h$ sul mare, a che distanza si vede l'orizzonte? Il raggio della 
 **I numeri.** Con gli occhi a $1{,}7$ m, $4{,}7$ km. Da un faro di $100$ m, $36$ km. Da un aereo a $10$ km, $357$ km, e la correzione conta soltanto $140$ metri.
 @ **The numbers.** With the eyes at $1.7$ m, $4.7$ km. From a lighthouse of $100$ m, $36$ km. From an aeroplane at $10$ km, $357$ km, and the correction is only $140$ metres.
 :::
-::: esempio Due atomi e una molla ¦ Two atoms and a spring
+::: esempio Approssimazione armonica di un potenziale ¦ Harmonic approximation of a potential
 Due atomi di argon a distanza $r$ hanno energia $V(r)=4\left(\tfrac1{r^{12}}-\tfrac1{r^6}\right)$, in unità adatte. Quale molla li descrive vicino all'equilibrio?
 @ Two argon atoms at distance $r$ have energy $V(r)=4\left(\tfrac1{r^{12}}-\tfrac1{r^6}\right)$, in suitable units. Which spring describes them near equilibrium?
 **L'equilibrio.** $V'(r)=4\left(-\tfrac{12}{r^{13}}+\tfrac6{r^7}\right)=0$ dà $r_0^6=2$, $r_0\approx1{,}122$, con $V(r_0)=-1$.
@@ -140,21 +140,21 @@ La differenza centrale tocca il suo fondo a $h=10^{-5}$ con undici cifre buone; 
 @ The central difference reaches its bottom at $h=10^{-5}$ with eleven good digits; the forward one reaches its own at $h=10^{-8}$, with eight. Beyond the bottom the two methods lose ground together, and no formula can give back the digits that the subtraction has already erased.
 
 # errori
-::: errore Prendere il passo più piccolo possibile ¦ Taking the smallest possible step
+::: errore Riduzione indefinita del passo ¦ Indefinite reduction of the step
 In matematica il limite è per $h\to0$; in un calcolatore l'errore di arrotondamento cresce come $\tfrac1h$. Il passo si sceglie, e di solito è fra $10^{-5}$ e $10^{-8}$.
 @ In mathematics the limit is for $h\to0$; in a computer the rounding error grows like $\tfrac1h$. The step is chosen, and is usually between $10^{-5}$ and $10^{-8}$.
 :::
-::: errore Portare l'approssimazione dove manca di senso ¦ Taking the approximation where it makes no sense
+::: errore Approssimazione usata fuori dal suo dominio ¦ Approximation used outside its domain
 $\sin\theta\approx\theta$ regge per un pendolo che oscilla di dieci gradi. Per una giostra che arriva a novanta il periodo vero è più lungo del $18\%$.
 @ $\sin\theta\approx\theta$ holds for a pendulum swinging by ten degrees. For a fairground ride reaching ninety the true period is $18\%$ longer.
 :::
-::: errore Confondere ordine e precisione ¦ Confusing order and precision
+::: errore Confusione fra ordine e precisione ¦ Confusion between order and accuracy
 Un metodo di ordine $2$ batte uno di ordine $1$ quando $h$ è piccolo. Con un passo grande, su una funzione che oscilla in fretta, può sbagliare di più.
 @ A method of order $2$ beats one of order $1$ when $h$ is small. With a large step, on a function that oscillates quickly, it can be more wrong.
 :::
 
 # esercizi
-::: esercizio Una derivata a mano ¦ A derivative by hand [base]
+::: esercizio Differenza centrale per il logaritmo ¦ Central difference for the logarithm [base]
 Con $\ln2{,}1=0{,}741937$ e $\ln1{,}9=0{,}641854$ stima la derivata del logaritmo in $2$. Prevedi l'errore con la tabella.
 @ With $\ln2.1=0.741937$ and $\ln1.9=0.641854$ estimate the derivative of the logarithm at $2$. Predict the error with the table.
 >>> soluzione
@@ -164,7 +164,7 @@ Con $\ln2{,}1=0{,}741937$ e $\ln1{,}9=0{,}641854$ stima la derivata del logaritm
 **L'errore previsto.** $f'''=\tfrac2{x^3}=\tfrac14$, quindi $\tfrac{0{,}01}6\cdot\tfrac14=0{,}000417$. Il valore vero è $\tfrac12$: torna.
 @ **The predicted error.** $f'''=\tfrac2{x^3}=\tfrac14$, hence $\tfrac{0.01}6\cdot\tfrac14=0.000417$. The true value is $\tfrac12$: it agrees.
 :::
-::: esercizio Interessi e regola del settanta ¦ Interest and the rule of seventy [base]
+::: esercizio Regola del settanta ¦ Rule of seventy [base]
 Un capitale cresce del $r\%$ l'anno. Usa $\ln(1+x)\approx x$ per mostrare che raddoppia in circa $\tfrac{70}r$ anni. Quanto sbaglia la regola al $2\%$ e al $10\%$?
 @ A capital grows by $r\%$ a year. Use $\ln(1+x)\approx x$ to show that it doubles in about $\tfrac{70}r$ years. How wrong is the rule at $2\%$ and at $10\%$?
 >>> soluzione
@@ -174,7 +174,7 @@ Un capitale cresce del $r\%$ l'anno. Usa $\ln(1+x)\approx x$ per mostrare che ra
 **I confronti.** Al $2\%$: $35$ contro $35{,}0$. Al $10\%$: $7$ contro $7{,}27$, perché $\ln1{,}1=0{,}0953$ è più piccolo di $0{,}1$.
 @ **The comparisons.** At $2\%$: $35$ against $35.0$. At $10\%$: $7$ against $7.27$, because $\ln1.1=0.0953$ is smaller than $0.1$.
 :::
-::: esercizio Una seconda derivata dai dati ¦ A second derivative from data [medio]
+::: esercizio Accelerazione da posizioni misurate ¦ Acceleration from measured positions [medio]
 Un'auto viene ripresa ogni mezzo secondo: posizioni $10{,}0$, $16{,}2$, $23{,}4$ metri. Stima velocità e accelerazione nell'istante centrale. Se ogni posizione ha un'incertezza di $5$ cm, quanto è affidabile l'accelerazione?
 @ A car is filmed every half second: positions $10.0$, $16.2$, $23.4$ metres. Estimate speed and acceleration at the central instant. If every position has an uncertainty of $5$ cm, how reliable is the acceleration?
 >>> soluzione
@@ -187,7 +187,7 @@ Un'auto viene ripresa ogni mezzo secondo: posizioni $10{,}0$, $16{,}2$, $23{,}4$
 **L'incertezza.** Nel caso peggiore il numeratore sbaglia di $4\cdot0{,}05=0{,}2$ m, e l'accelerazione di $0{,}8$ m/s². Per la velocità l'errore è al massimo $0{,}1$ m/s. Derivare due volte amplifica il rumore dei dati.
 @ **The uncertainty.** In the worst case the numerator is wrong by $4\cdot0.05=0.2$ m, and the acceleration by $0.8$ m/s². For the speed the error is at most $0.1$ m/s. Differentiating twice amplifies the noise of the data.
 :::
-::: esercizio Sottrazioni pericolose ¦ Dangerous subtractions [medio]
+::: esercizio Riscrittura di una differenza di radici ¦ Rewriting a difference of roots [medio]
 Per $x$ grande $\sqrt{x+1}-\sqrt x$ perde cifre. Riscrivila senza sottrazioni e trova come va a zero.
 @ For large $x$ the quantity $\sqrt{x+1}-\sqrt x$ loses digits. Rewrite it without subtractions and find how it goes to zero.
 >>> soluzione
@@ -200,7 +200,7 @@ Per $x$ grande $\sqrt{x+1}-\sqrt x$ perde cifre. Riscrivila senza sottrazioni e 
 **Un esempio.** Per $x=10^{16}$ il valore è $5\cdot10^{-9}$; la sottrazione diretta dà zero, perché $10^{16}+1$ e $10^{16}$ hanno la stessa scrittura nella macchina.
 @ **An example.** For $x=10^{16}$ the value is $5\cdot10^{-9}$; the direct subtraction gives zero, because $10^{16}+1$ and $10^{16}$ are written the same way in the machine.
 :::
-::: esercizio Due stime ne fanno una migliore ¦ Two estimates make a better one [avanzato]
+::: esercizio Estrapolazione di Richardson ¦ Richardson extrapolation [avanzato]
 Sia $D(h)$ la differenza centrale. Mostra che $\dfrac{4D(h/2)-D(h)}3$ ha errore dell'ordine di $h^4$. Prova con $\sin$ in $1$ e $h=0{,}1$.
 @ Let $D(h)$ be the central difference. Show that $\dfrac{4D(h/2)-D(h)}3$ has an error of the order of $h^4$. Try with $\sin$ at $1$ and $h=0.1$.
 >>> soluzione
@@ -215,7 +215,7 @@ Sia $D(h)$ la differenza centrale. Mostra che $\dfrac{4D(h/2)-D(h)}3$ ha errore 
 :::
 
 # domande
-::: domanda La valle dell'errore ¦ The valley of the error
+::: domanda Errore totale in funzione del passo ¦ Total error as a function of the step
 Riducendo $h$ da $10^{-9}$ a $10^{-11}$ l'errore di una derivata numerica in avanti aumenta. Quale errore domina?
 @ Reducing $h$ from $10^{-9}$ to $10^{-11}$ the error of a forward numerical derivative increases. Which error dominates?
 ( ) Il troncamento. | Quello è proporzionale a $h$ e diminuisce.
@@ -225,7 +225,7 @@ Riducendo $h$ da $10^{-9}$ a $10^{-11}$ l'errore di una derivata numerica in ava
 ( ) Un errore di programmazione. | Il comportamento è previsto: viene dal numero finito di cifre.
 @ A programming error. | The behaviour is expected: it comes from the finite number of digits.
 :::
-::: domanda Perché tutto somiglia a una molla ¦ Why everything resembles a spring
+::: domanda Universalità dell'approssimazione armonica ¦ Universality of the harmonic approximation
 Vicino a un punto di equilibrio stabile l'energia si approssima con una parabola perché:
 @ Near a point of stable equilibrium the energy is approximated by a parabola because:
 ( ) Le forze in natura sono lineari. | Quasi nessuna lo è, lontano dall'equilibrio.
@@ -235,7 +235,7 @@ Vicino a un punto di equilibrio stabile l'energia si approssima con una parabola
 ( ) L'attrito rende trascurabili gli altri termini. | L'approssimazione vale anche senza attrito.
 @ Friction makes the other terms negligible. | The approximation holds without friction too.
 :::
-::: domanda Scegliere il metodo ¦ Choosing the method
+::: domanda Ordine del metodo e riduzione dell'errore ¦ Order of the method and error reduction
 Un metodo ha errore $h$, un altro $h^2$, con costanti simili. Dimezzando il passo:
 @ One method has error $h$, another $h^2$, with similar constants. Halving the step:
 ( ) Entrambi gli errori si dimezzano. | Vale per il primo.

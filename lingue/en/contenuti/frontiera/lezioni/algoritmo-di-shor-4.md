@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Twenty-one, thirty years later
+::: problema Experimental demonstrations and their limits
 Shor's algorithm dates from 1994. In 2001 a machine factored $15$, in 2012 another factored $21$, with circuits shortened on purpose for those numbers. The RSA keys in use have $2048$ bits, that is $617$ digits. Is there reason to worry?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 The laboratory compares the work needed for an RSA key with the best ordinary method and with Shor's algorithm. The quantum durations count Toffoli gates run one after the other on already corrected qubits.
 
-::: previsione Doubling the key
+::: previsione Effect of doubling the key
 An administrator proposes to defend against it by moving from $2048$-bit keys to $4096$-bit keys. By how much does the work of someone using Shor's algorithm lengthen?
 ( ) By billions of times.
 ( ) By $2048$ times.
@@ -85,7 +85,7 @@ They are estimates on machines that do not exist, with precise assumptions on th
 If data must stay secret for $s$ years, changing the systems takes $m$ years, and the machine arrives in $q$ years, then with $s+m>q$ it is already late: part of the messages recorded today will be read while still important.
 :::
 
-::: approfondimento The new locks
+::: approfondimento Post-quantum cryptography
 Secret-key ciphers hold, because against them only [the search](unit:algoritmo-di-grover-4) is left. Public-key ones must be replaced with problems in which nobody has found a hidden period, such as certain [lattices of points](unit:crittografia-su-reticoli-1) in many dimensions. In August 2024 NIST published the first three standards, one for exchanging keys and two for signing. On 30 December 2026 it brought the calendar forward: the most common elliptic curves forbidden in its standards after 2027, RSA discouraged after 2028, every vulnerable system to be abandoned by 2032. A [later lesson](unit:standard-e-migrazione-post-quantum-1) explains how these reckonings are made. The new systems run on today's computers, without any quantum machine.
 :::
 
@@ -97,7 +97,7 @@ Secret-key ciphers hold, because against them only [the search](unit:algoritmo-d
 
 ## Worked examples {#esempi}
 
-::: esempio A 2048-bit key
+::: esempio Resources for a $2048$-bit key
 With the 2019 formulas, how many logical qubits and how many Toffoli? How long does it take at a hundred thousand Toffoli per second?
 
 **The qubits.** $3\cdot2048=6144$, about $6200$ with the small corrections.
@@ -107,7 +107,7 @@ With the 2019 formulas, how many logical qubits and how many Toffoli? How long d
 **The duration.** $2.6\cdot10^4$ seconds, a little more than seven hours. A hundred thousand per second is the speed imagined for superconducting machines; with ions or atoms they would be hundreds of times slower, and the hours would become months.
 :::
 
-::: esempio Medical records
+::: esempio Long-term confidentiality
 A hospital keeps records that must stay confidential for $30$ years, and takes $8$ years to change its systems. When should it start, if the machine arrived in $20$ years?
 
 **The calculation.** $s+m=38$, greater than $20$: with that prediction it should have started $18$ years ago.
@@ -117,7 +117,7 @@ A hospital keeps records that must stay confidential for $30$ years, and takes $
 **The reading.** The date of the machine is uncertain. The duration of the secret and that of the change are known, and are enough to decide.
 :::
 
-::: esempio A small logarithm
+::: esempio Discrete logarithm modulo $23$
 Modulo $23$, with $g=5$ of period $22$, $y=8$. The machine gives the pair $k=3$, $l=4$. What is $x$?
 
 **The equation.** $3x+4\equiv0\pmod{22}$, that is $3x\equiv18$.
@@ -170,21 +170,21 @@ The two speeds in the table are plausible orders of magnitude, and change the du
 
 ## Common mistakes {#errori}
 
-::: errore Measuring the danger by the largest number factored
+::: errore Progress measured by the factored number
 The demonstrations on $15$ and $21$ used simplified circuits, often already knowing the period. With that trick any number can be “factored”, even one of thousands of digits. What counts are corrected qubits and reliable gates.
 :::
 
-::: errore Confusing real and logical qubits
+::: errore Confusion between physical and logical qubits
 A machine with six thousand real qubits is very far from breaking a key. Hundreds or thousands are needed for each logical qubit, and they must err less than a certain threshold.
 :::
 
-::: errore Putting it off because the machine does not exist yet
+::: errore Postponement of the migration
 Messages can be recorded today and read tomorrow. For long-lived secrets the date that counts is that of the interception.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Longer keys [base]
+::: esercizio Resources for $3072$ and $4096$ bits [base]
 With the approximate formulas, how many Toffoli are needed for $3072$ bits? How many times more than for $2048$?
 >>> soluzione
 **The gates.** $0.3\cdot3072^3\approx8.7\cdot10^9$.
@@ -192,7 +192,7 @@ With the approximate formulas, how many Toffoli are needed for $3072$ bits? How 
 **The ratio.** $1.5^3=3.375$. The logical qubits grow by half: $9216$.
 :::
 
-::: esercizio From hours to days [base]
+::: esercizio Duration and speed of the Toffoli gates [base]
 The 2025 estimate uses $6.5\cdot10^9$ Toffoli. How many per second does a duration of five days correspond to?
 >>> soluzione
 **The seconds.** $5\cdot86\,400=432\,000$.
@@ -200,7 +200,7 @@ The 2025 estimate uses $6.5\cdot10^9$ Toffoli. How many per second does a durati
 **The rate.** $\tfrac{6.5\cdot10^9}{432\,000}\approx15\,000$ per second. Fewer qubits, more gates, more time: it is a deliberate trade.
 :::
 
-::: esercizio How few errors [medio]
+::: esercizio Required logical error rate [medio]
 A computation uses $1400$ logical qubits for $6.5\cdot10^9$ steps. What is the largest error of a logical qubit per step for the probability of reaching the end without faults to be at least $\tfrac12$?
 >>> soluzione
 **The occasions for error.** $1400\cdot6.5\cdot10^9=9.1\cdot10^{12}$.
@@ -210,7 +210,7 @@ A computation uses $1400$ logical qubits for $6.5\cdot10^9$ steps. What is the l
 **The distance.** The best real qubits err around $10^{-3}$: correction must gain ten orders of magnitude.
 :::
 
-::: esercizio The margin [medio]
+::: esercizio Time margin for the migration [medio]
 A company signs updates for cars that stay on the road for $15$ years, and takes $4$ years to change the signature system. What happens if the machine arrives in $12$ years? Is the risk the same as for someone protecting a secret?
 >>> soluzione
 **The calculation.** $15+4=19>12$: the cars sold up to $4$ years from now would meet the machine while still on the road.
@@ -220,7 +220,7 @@ A company signs updates for cars that stay on the road for $15$ years, and takes
 **The right question.** Can the cars already sold be updated? If the key is written in a fixed component, the calculation is the same as for secrets.
 :::
 
-::: esercizio The two-dimensional period [avanzato]
+::: esercizio Two-dimensional period of the discrete logarithm [avanzato]
 Modulo $11$, $g=2$ has period $10$, and $y=9$. Find $x$ with $f(s,t)=2^s9^{-t}$ by looking for two pairs with the same value. Why can an ordinary machine not do this with large numbers?
 >>> soluzione
 **The values.** $9^{-1}\equiv5$, because $9\cdot5=45\equiv1$. $f(0,0)=1$, and $f(s,1)=2^s\cdot5$: we need $2^s\equiv9$.
@@ -232,21 +232,21 @@ Modulo $11$, $g=2$ has period $10$, and $y=9$. Find $x$ with $f(s,t)=2^s9^{-t}$ 
 
 ## Did you get it? {#domande}
 
-::: domanda How progress is measured
+::: domanda Indicators of progress
 Which news would bring closest the day when an RSA key can be broken?
 ( ) A machine with ten thousand real qubits without correction. | After a few thousand gates the result is noise.
 ( ) An experiment that factors a hundred-digit number with a simplified circuit. | With the period already known it can be done with a few qubits.
 (x) A hundred logical qubits that work for long with very rare errors. | It would show that correction works, and it is the missing part.
 :::
 
-::: domanda Which ones hold
+::: domanda Replacement priorities
 Which of these systems must be replaced first with a quantum machine in mind?
 ( ) A system of long passwords. | There too only the search is left.
 (x) A key exchange on an elliptic curve that protects long-lived secrets. | The discrete logarithm falls to Shor, and the traffic can be recorded today.
 ( ) A secret-key cipher of $256$ bits. | Grover's search leaves it safe.
 :::
 
-::: domanda Shorter keys, smaller machine
+::: domanda Elliptic curves and RSA compared
 A $256$-bit elliptic-curve key and a $3072$-bit RSA key are considered equivalent against ordinary machines. And against a quantum machine?
 ( ) They are equivalent there too. | The equivalence holds for ordinary methods, which grow in a different way.
 ( ) RSA falls first, because it is older. | The age of the system is irrelevant.

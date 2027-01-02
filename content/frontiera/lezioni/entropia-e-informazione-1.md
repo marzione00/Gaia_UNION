@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Indovinare un numero
+::: problema Domande binarie e logaritmo
 Penso un numero fra $1$ e $100$ e rispondo soltanto sì o no. Quante domande ti servono, nel caso peggiore? E se sapessi che nove volte su dieci penso il $7$, che cosa chiederesti per prima?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Una moneta truccata
+::: previsione Informazione di una moneta sbilanciata
 Una moneta dà testa nove volte su dieci, e tu lo sai. Quanta informazione porta in media ogni lancio, rispetto a una moneta equa che ne porta un bit?
 ( ) Un bit: i risultati possibili sono sempre due.
 ( ) Circa $0{,}9$ bit.
@@ -77,7 +77,7 @@ Due fatti orientano ogni calcolo. L'entropia è compresa fra zero e $\log_2n$, d
 
 La tabella mostra la differenza fra sorpresa ed entropia. Nel deserto la pioggia, quando arriva, sorprende di $6{,}6$ bit. La previsione del tempo laggiù, in media, insegna pochissimo.
 
-::: approfondimento Da dove viene la parola
+::: approfondimento Origine del termine entropia
 Claude Shannon introdusse questa misura nel 1948, studiando i telefoni della Bell. La stessa formula era comparsa settant'anni prima nella fisica di Boltzmann e di Gibbs, dove conta i modi microscopici in cui può presentarsi un gas: da lì il nome. Il legame è sostanziale. L'entropia di un gas, divisa per una costante, è l'informazione che manca a chi ne conosce soltanto temperatura, volume e pressione. Shannon ci aggiunse una lettura operativa, sorprendente per i fisici: quel numero è la quantità minima di cifre con cui descrivere il risultato, e la terza lezione della stazione lo dimostra.
 :::
 
@@ -89,7 +89,7 @@ Claude Shannon introdusse questa misura nel 1948, studiando i telefoni della Bel
 
 ## Esempi svolti {#esempi}
 
-::: esempio Otto macchine, un guasto
+::: esempio Ricerca di un guasto con il minor numero di prove
 Uno di otto calcolatori si è guastato. L'esperienza dà probabilità $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac1{16}$ ai primi quattro e $\tfrac1{64}$ a ciascuno degli altri. Quante verifiche servono in media, se ogni verifica può escludere un gruppo intero?
 
 **Senza usare l'esperienza.** Otto casi, tre dimezzamenti: sempre $3$ verifiche.
@@ -99,7 +99,7 @@ Uno di otto calcolatori si è guastato. L'esperienza dà probabilità $\tfrac12$
 **La strategia.** Si controlla il primo, poi il secondo, il terzo, il quarto; se sono tutti sani restano quattro casi uguali, e bastano altre due verifiche. Media: $2$. Sapere dove si rompono le macchine fa risparmiare un terzo del lavoro.
 :::
 
-::: esempio Dodici monete e una bilancia
+::: esempio Problema delle dodici monete
 Fra dodici monete identiche una è falsa, più leggera o più pesante. Con una bilancia a due piatti, quante pesate servono almeno?
 
 **Che cosa si cerca.** Dodici monete per due possibilità: $24$ casi, $\log_224\approx 4{,}58$ bit.
@@ -139,21 +139,21 @@ La frase usa alcune lettere più di altre e resta sotto il massimo. La seconda r
 
 ## Gli errori tipici {#errori}
 
-::: errore Confondere entropia e disordine
+::: errore Entropia confusa con disordine
 Una scrivania sommersa di carte può avere entropia bassissima per chi sa dove si trova ogni foglio. La grandezza appartiene a una distribuzione di probabilità, cioè a uno stato di conoscenza.
 :::
 
-::: errore Contare i casi e fermarsi lì
+::: errore Logaritmo del numero di casi
 $\log_2n$ vale soltanto con casi equiprobabili. Con probabilità diverse è un limite superiore, spesso molto lontano: una moneta che dà testa novantanove volte su cento ha due casi e $0{,}08$ bit.
 :::
 
-::: errore Scambiare i bit con le cifre di un file
+::: errore Bit di informazione e cifre binarie
 Un file può occupare otto milioni di cifre binarie e contenere poca informazione, per esempio un'immagine tutta nera. La stessa parola indica una cifra e una unità di misura.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Tre sorprese [base]
+::: esercizio Informazione di tre eventi [base]
 Quanti bit di sorpresa portano eventi di probabilità $\tfrac18$, $\tfrac1{1000}$ e $1$?
 >>> soluzione
 **I tre valori.** $3$ bit; $\log_21000\approx 9{,}97$ bit; $0$ bit.
@@ -161,7 +161,7 @@ Quanti bit di sorpresa portano eventi di probabilità $\tfrac18$, $\tfrac1{1000}
 **Un riferimento utile.** Mille è quasi $2^{10}$: ogni fattore mille vale circa dieci bit.
 :::
 
-::: esercizio Il bollettino meteo [base]
+::: esercizio Entropia di una previsione meteorologica [base]
 Sole, nuvole, pioggia e neve hanno probabilità $\tfrac12$, $\tfrac14$, $\tfrac18$, $\tfrac18$. Calcola l'entropia e trova una strategia di domande che la raggiunga.
 >>> soluzione
 **L'entropia.** $\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot3+\tfrac18\cdot3=1{,}75$ bit.
@@ -169,7 +169,7 @@ Sole, nuvole, pioggia e neve hanno probabilità $\tfrac12$, $\tfrac14$, $\tfrac1
 **Le domande.** «C'è il sole?», «è nuvoloso?», «piove?». Ognuna divide in due parti ugualmente probabili ciò che resta, e la media è $1{,}75$.
 :::
 
-::: esercizio Nove monete [medio]
+::: esercizio Ricerca di una moneta falsa fra nove [medio]
 Fra nove monete una è falsa e più leggera. Quante pesate servono almeno? Trova la strategia.
 >>> soluzione
 **Il limite.** $\tfrac{\log_29}{\log_23}=2$ pesate.
@@ -179,7 +179,7 @@ Fra nove monete una è falsa e più leggera. Quante pesate servono almeno? Trova
 **La seconda.** Una moneta contro una, dentro il terzetto trovato.
 :::
 
-::: esercizio Domande per un dado [medio]
+::: esercizio Strategia ottimale di domande per un dado [medio]
 Un dado ha entropia $2{,}585$ bit. Trova la strategia di domande con la media più bassa e confrontala con l'entropia. Perché resta uno scarto?
 >>> soluzione
 **La strategia.** «È maggiore di $3$?» lascia tre facce. Fra tre facce si chiede di una: con probabilità $\tfrac13$ si finisce subito, altrimenti serve una domanda in più. Media: $1+\tfrac13\cdot1+\tfrac23\cdot2=\tfrac83\approx 2{,}667$.
@@ -187,7 +187,7 @@ Un dado ha entropia $2{,}585$ bit. Trova la strategia di domande con la media pi
 **Lo scarto.** Tre facce uguali si dividono soltanto in una e due: la domanda è sbilanciata e porta meno di un bit. Indovinando molti dadi insieme lo scarto per dado si riduce quanto si vuole.
 :::
 
-::: esercizio Aspettare una testa [avanzato]
+::: esercizio Entropia di una legge geometrica [avanzato]
 Si lancia una moneta fino alla prima testa, e si vuole sapere quanti lanci sono serviti. Calcola l'entropia per una moneta equa. Poi, per una moneta con probabilità di testa $0{,}1$, trova la prima domanda più utile.
 >>> soluzione
 **Moneta equa.** $P(N=k)=2^{-k}$ ha sorpresa $k$: $H=\sum_kk\,2^{-k}=2$ bit. I valori possibili sono infiniti e l'entropia è finita.
@@ -201,21 +201,21 @@ Si lancia una moneta fino alla prima testa, e si vuole sapere quanti lanci sono 
 
 ## Hai capito? {#domande}
 
-::: domanda La domanda migliore
+::: domanda Domanda di massima informazione
 Fra le domande da sì o no, quale insegna di più in media?
 ( ) Quella con una risposta quasi certamente «no». | Il «sì» sorprenderebbe molto e capita di rado: la media è bassa.
 (x) Quella con «sì» e «no» ugualmente probabili. | Vale un bit intero, il massimo per due risposte.
 ( ) Quella che riguarda più valori possibili. | Conta la probabilità totale di quei valori, qualunque sia il loro numero.
 :::
 
-::: domanda Raddoppiare i casi
+::: domanda Entropia e numero di casi
 Un'urna passa da $64$ a $128$ palline tutte diverse. L'entropia dell'estrazione:
 ( ) Raddoppia. | Passa da $6$ a $7$: il logaritmo trasforma i raddoppi in somme.
 ( ) Resta uguale. | I casi equiprobabili sono aumentati.
 (x) Cresce di un bit. | Serve una domanda in più per dimezzare una volta in più.
 :::
 
-::: domanda Chi è più sorpreso
+::: domanda Dipendenza dalle conoscenze iniziali
 Due persone aspettano lo stesso risultato. Una conosce i dati dell'ultimo mese, l'altra no. Per chi l'entropia è maggiore?
 (x) Di solito per chi sa meno. | In media i dati riducono l'incertezza; le probabilità descrivono la conoscenza di ciascuno.
 ( ) È uguale: il risultato è lo stesso. | È uguale il risultato, sono diverse le probabilità assegnate.

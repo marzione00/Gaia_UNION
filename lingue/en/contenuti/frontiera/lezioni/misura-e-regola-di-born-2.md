@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema Rotating light with holes
+::: problema Transmission through successive filters
 The light coming out of a screen is polarized vertically, and you would like it horizontal. You have only polarizing filters, which can do just one thing: take light away. A horizontal filter takes it all away. With a filter at $45°$ in front a quarter gets through. How many filters are needed to rotate it by $90°$ losing less than ten per cent?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 Photons polarized at $0°$ meet filters at $30°$, $60°$ and $90°$, in this order.
 
-::: previsione Three filters instead of two
+::: previsione Insertion of an intermediate filter
 With two filters, at $45°$ and at $90°$, $25\%$ of the photons come out. With the three filters how many come out?
 ( ) Less than $25\%$, because there is one more obstacle.
 ( ) $25\%$
@@ -90,7 +90,7 @@ $$p_k=\bra\psi P_k\ket\psi,\qquad \ket\psi\ \longrightarrow\ \frac{P_k\ket\psi}{
 
 Now a projector may also have rank greater than one, that is project onto a whole plane. Measuring the left qubit of a pair means using $P_0=\ket0\bra0\otimes I$ and $P_1=\ket1\bra1\otimes I$: these are the two piles of cards. Such a question is less indiscreet, and leaves intact everything it does not ask.
 
-::: approfondimento A footnote
+::: approfondimento Historical origin of the rule
 Max Born proposed in $1926$ that the wave function gave the probability of a collision. In the text he wrote that the probability was the amplitude itself. In a note added while correcting the proofs he specified: its square. That note earned him the Nobel prize of $1954$. Thirty years after Born's article, Andrew Gleason proved that, from three dimensions up, the square is the only rule that assigns consistent probabilities to all bases.
 :::
 
@@ -104,7 +104,7 @@ Max Born proposed in $1926$ that the wave function gave the probability of a col
 
 ## Worked examples {#esempi}
 
-::: esempio The same coin, two questions
+::: esempio Probabilities in two bases
 The state is $\ket\psi=0.6\ket0+0.8\ket1$. What are the probabilities in the basis $\ket0,\ket1$? And in the basis $\ket+,\ket-$? And if the sign of the second term were minus?
 
 **First basis.** $0.36$ and $0.64$: a lot of uncertainty.
@@ -114,7 +114,7 @@ The state is $\ket\psi=0.6\ket0+0.8\ket1$. What are the probabilities in the bas
 **With the minus sign.** In the first basis nothing changes. In the second $p_+=\tfrac{0.04}2=0.02$: the answer is turned upside down.
 :::
 
-::: esempio Sunglasses in front of a screen
+::: esempio Polarised lenses in front of a screen
 Polarized sunglasses let vertical light through. One screen emits light polarized at $45°$, another horizontal light. How much reaches the eyes? And on tilting the head by $20°$ in front of the second?
 
 **The first.** $\cos^245°=50\%$: the screen can be seen, darker.
@@ -124,7 +124,7 @@ Polarized sunglasses let vertical light through. One screen emits light polarize
 **The reading.** This is why some screens meant for outdoors emit light at $45°$: they stay readable with sunglasses both upright and sideways.
 :::
 
-::: esempio A question about parity
+::: esempio Parity measurement of two qubits
 Two qubits are in $\tfrac12\bigl(\ket{00}+\ket{01}+\ket{10}+\ket{11}\bigr)$. We ask only whether the two digits are equal, without asking what they are. With what probability is the answer yes, and what is left?
 
 **The projector.** $P=\ket{00}\bra{00}+\ket{11}\bra{11}$ keeps two configurations: $\tfrac14+\tfrac14=\tfrac12$.
@@ -171,17 +171,17 @@ Every filter forgets the former direction: in the program one line is enough, `d
 From the probabilities $0.36$ and $0.64$ in the basis $\ket0,\ket1$ it is impossible to derive those in the basis $\ket+,\ket-$: the amplitudes are needed, with their signs. The example gives $98\%$ or $2\%$ depending on the sign.
 :::
 
-::: errore Confusing the angle of light with that of the sphere
+::: errore Polarisation angle and Bloch angle
 Two perpendicular polarizations form $90°$ in space and $180°$ on the Bloch sphere. In the formula $\cos^2\vartheta$ the angle is the one between the vectors; with the angle on the sphere we write $\cos^2\tfrac\theta2$.
 :::
 
-::: errore Believing that a filter lets through the photons that are “already right”
+::: errore Filter understood as a selection
 If it were a selection, after a filter at $45°$ none of the vertical ones could pass a horizontal one. Instead half pass. The filter gives a new direction to whatever crosses it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio One in five [base]
+::: esercizio Probabilities in the Hadamard basis [base]
 The state is $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Compute the probabilities in the basis $\ket0,\ket1$ and in the basis $\ket+,\ket-$. Which of the two questions has the more predictable answer?
 >>> soluzione
 **First basis.** $\tfrac15$ and $\tfrac45$.
@@ -191,7 +191,7 @@ The state is $\tfrac1{\sqrt5}\bigl(\ket0+2\ket1\bigr)$. Compute the probabilitie
 **The comparison.** The second: one guesses right nine times out of ten against eight.
 :::
 
-::: esercizio Four filters [base]
+::: esercizio Transmission through four filters [base]
 Photons at $0°$ cross filters at $20°$, $40°$, $60°$ and $90°$. Which step stops the most? How many come out, as a percentage?
 >>> soluzione
 **The steps.** $20°$, $20°$, $20°$ and $30°$. With $\cos^220°\approx0.883$ and $\cos^230°=0.75$, the last is the strictest.
@@ -199,7 +199,7 @@ Photons at $0°$ cross filters at $20°$, $40°$, $60°$ and $90°$. Which step 
 **At the exit.** $0.883^3\cdot0.75\approx 0.516$, $52\%$. With four equal steps of $22.5°$ it would be $53\%$.
 :::
 
-::: esercizio A projector written out [medio]
+::: esercizio Matrix of a projector [medio]
 Write the matrix $P=\ket+\bra+$, check that $P^2=P$, apply it to $\ket0$ and derive from it the probability and the final state. What does $I-P$ give?
 >>> soluzione
 **The matrix.** $P=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$, and $P^2=\tfrac14\begin{pmatrix}2&2\\2&2\end{pmatrix}=P$.
@@ -209,7 +209,7 @@ Write the matrix $P=\ket+\bra+$, check that $P^2=P$, apply it to $\ket0$ and der
 **$I-P$** is $\ket-\bra-$, the projector of the other answer.
 :::
 
-::: esercizio Three answers [medio]
+::: esercizio Measurement of a three-level system [medio]
 A system with three basis states is in $\tfrac13(2,-1,2)$. It is measured in the basis $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt2}(1,-1,0)$, $(0,0,1)$. Check that it is an orthonormal basis and compute the three probabilities.
 >>> soluzione
 **The basis.** The lengths are $1$; the products are $\tfrac12(1-1)=0$, $0$ and $0$.
@@ -219,7 +219,7 @@ A system with three basis states is in $\tfrac13(2,-1,2)$. It is measured in the
 **The probabilities.** $\tfrac1{18}$, $\tfrac9{18}$, $\tfrac49=\tfrac8{18}$. The sum is $1$.
 :::
 
-::: esercizio A circuit for parity [avanzato]
+::: esercizio Circuit for the parity measurement [avanzato]
 To the two qubits of the example a third is added, on the right, in the state $\ket0$. Two controlled gates are applied with the third as target, one with the first as control and one with the second, and only the third is measured. Show that the answer is the parity, and that the other two stay in the state predicted by the projector. Why is measuring the two qubits and then comparing the answers different?
 >>> soluzione
 **The gates.** They send $\ket{xy}\ket0$ to $\ket{xy}\ket{x\oplus y}$. The state becomes $\tfrac12\bigl(\ket{00}+\ket{11}\bigr)\ket0+\tfrac12\bigl(\ket{01}+\ket{10}\bigr)\ket1$.
@@ -231,21 +231,21 @@ To the two qubits of the example a third is added, on the right, in the state $\
 
 ## Did you get it? {#domande}
 
-::: domanda Removing an obstacle
+::: domanda Removal of the intermediate filter
 Vertical light crosses a filter at $45°$ and a horizontal one. The first is removed. What happens to the outgoing light?
 ( ) It doubles, because the filter at $45°$ stopped half of it. | That filter stopped half of the light, and made the other half able to pass.
 (x) It disappears completely. | The horizontal filter now meets vertical light, perpendicular to it.
 ( ) It stays the same. | It goes from a quarter to zero.
 :::
 
-::: domanda Two bases for the same state
+::: domanda Incomplete information from a single basis
 A state gives $50\%$ and $50\%$ in the basis $\ket0,\ket1$. What will it give in the basis $\ket+,\ket-$?
 ( ) Again $50\%$ and $50\%$. | It holds for $\ket i$, and other states give different answers.
 (x) It depends on the phase between the two amplitudes. | The probabilities in one basis do not reveal it.
 ( ) Certainly $\ket+$. | It holds for $\ket+$, and $\ket-$ gives the opposite.
 :::
 
-::: domanda Asking less
+::: domanda Projectors of rank greater than one
 A projector has rank $2$ on a space of dimension $4$. If that is the answer, what is known about the state afterwards?
 ( ) It is completely determined by the answer. | This holds for a projector of rank $1$.
 ( ) Nothing, because the measurement is incomplete. | Two of the four dimensions have been excluded.

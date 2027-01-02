@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A measurement error in two directions
+::: problema Error on a cylindrical volume
 A cylindrical tank has radius $5$ metres and height $10$. The radius is measured with an error of up to $5$ centimetres, the height with one of up to $10$. How wrong can the volume be? For one variable the answer is the tangent line. With two we need a plane, and before using it we must know when a surface has one.
 :::
 
@@ -31,7 +31,7 @@ The analogy of the tile has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Ten times closer
+::: previsione Order of the tangent-plane error
 For a smooth surface the tangent plane at distance $0.1$ from the point is wrong by $0.02$. At distance $0.01$ it is wrong by about:
 ( ) $0.002$
 (x) $0.0002$
@@ -89,7 +89,7 @@ Polynomials, exponentials, sines, and everything obtained by composing them away
 
 The differential is the tool of estimates. For small changes $\Delta f\approx f_x\,\Delta x+f_y\,\Delta y$: every variable contributes on its own, and the contributions add up. The error of the approximation is of second order.
 
-::: approfondimento What a magnification preserves
+::: approfondimento Jacobian matrix
 A function sending the plane into the plane, $(x,y)\mapsto(u,v)$, has four partial derivatives, which sit in a matrix: the **Jacobian**. From very close the transformation resembles that matrix, and everything we know about linear maps becomes useful for curved ones: the determinant says by how much areas expand, the eigenvalues whether a fixed point attracts or repels. Geographical maps are an ancient example. Mercator's, from 1569, stretches the regions far from the equator, and at every point its Jacobian is a multiple of a rotation: small shapes and the angles of the compass are preserved, areas are not. Gauss proved in 1827 that a map without any distortion is impossible, because the curvature of the sphere can be measured while staying on the surface, and a sheet has none.
 :::
 
@@ -103,7 +103,7 @@ To each bracket we apply the mean value theorem for one variable: the first is $
 
 ## Worked examples {#esempi}
 
-::: esempio The tank
+::: esempio Differential of the volume of a cylinder
 $V=\pi r^2h$ with $r=5$, $h=10$, errors $\Delta r=0.05$ and $\Delta h=0.1$.
 
 **The partials.** $V_r=2\pi rh=314$, $V_h=\pi r^2=78.5$.
@@ -113,7 +113,7 @@ $V=\pi r^2h$ with $r=5$, $h=10$, errors $\Delta r=0.05$ and $\Delta h=0.1$.
 **Where to invest.** The radius weighs twice as much, although it is measured better. In relative terms $\tfrac{\Delta V}V\approx2\tfrac{\Delta r}r+\tfrac{\Delta h}h=2\%+1\%$: the exponent becomes a multiplier.
 :::
 
-::: esempio A root from memory
+::: esempio Estimate of a root by the differential
 Estimate $\sqrt{3.02^2+3.97^2}$ without a calculator.
 
 **The convenient point.** $f=\sqrt{x^2+y^2}$ at $(3,4)$ is $5$; $f_x=\tfrac x f=0.6$, $f_y=\tfrac y f=0.8$.
@@ -123,7 +123,7 @@ Estimate $\sqrt{3.02^2+3.97^2}$ without a calculator.
 **The estimate.** $4.988$. The true value is $4.98812$, a difference of one ten-thousandth.
 :::
 
-::: esempio A limit denied and one proved
+::: esempio Existence of limits in two variables
 Study at $(0,0)$ the functions $f=\tfrac{x^2y}{x^4+y^2}$ and $g=\tfrac{x^2y}{x^2+y^2}$.
 
 **The first, along lines.** With $y=mx$ we have $\tfrac{mx}{x^2+m^2}\to0$: every line gives zero.
@@ -164,21 +164,21 @@ The first passes the exam. The cone does not, with any plane. The third is the m
 
 ## Common mistakes {#errori}
 
-::: errore Deducing continuity from the partials
+::: errore Continuity inferred from the partial derivatives
 In one variable differentiable implies continuous. In two the partials may exist and the function jump: differentiability is needed, or continuous partials.
 :::
 
-::: errore Checking a limit only along lines
+::: errore Limit checked along lines only
 $\tfrac{x^2y}{x^4+y^2}$ gives zero on every line and $\tfrac12$ on the parabola. Roads serve to refute; to confirm we need a bound.
 :::
 
-::: errore Using the plane far from the point
+::: errore Tangent plane used far from the point
 For the tank with an error of one metre on the radius the differential gives $314$ cubic metres, the exact calculation $346$. The second order grows with the square.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Writing a tangent plane [base]
+::: esercizio Equation of a tangent plane [base]
 Find the tangent plane to $z=x^2+3xy$ at $(1,2)$ and use it to estimate $f(1.1;\,1.9)$.
 >>> soluzione
 **The plane.** $f=7$, $f_x=2x+3y=8$, $f_y=3x=3$: $z=7+8(x-1)+3(y-2)$.
@@ -186,7 +186,7 @@ Find the tangent plane to $z=x^2+3xy$ at $(1,2)$ and use it to estimate $f(1.1;\
 **The estimate.** $7+0.8-0.3=7.5$. The exact value is $1.21+6.27=7.48$.
 :::
 
-::: esercizio Relative errors [base]
+::: esercizio Propagation of relative errors [base]
 Resistance is measured as $R=\tfrac VI$, with $V$ uncertain by $2\%$ and $I$ by $3\%$. How large can the relative uncertainty on $R$ be?
 >>> soluzione
 **The differential.** $\Delta R\approx\tfrac{\Delta V}I-\tfrac{V\,\Delta I}{I^2}$.
@@ -194,7 +194,7 @@ Resistance is measured as $R=\tfrac VI$, with $V$ uncertain by $2\%$ and $I$ by 
 **In relative terms.** Dividing by $R$: $\tfrac{\Delta R}R\approx\tfrac{\Delta V}V-\tfrac{\Delta I}I$. In the worst case the two errors have opposite signs and add up: $5\%$.
 :::
 
-::: esercizio Two limits at the origin [medio]
+::: esercizio Limits at the origin [medio]
 Study for $(x,y)\to(0,0)$ the functions $\tfrac{x^2-y^2}{x^2+y^2}$ and $\tfrac{x^3+y^3}{x^2+y^2}$.
 >>> soluzione
 **The first.** Along the $x$ axis it is $1$, along the $y$ axis it is $-1$: there is no limit.
@@ -202,7 +202,7 @@ Study for $(x,y)\to(0,0)$ the functions $\tfrac{x^2-y^2}{x^2+y^2}$ and $\tfrac{x
 **The second.** In polar form it is $r(\cos^3\theta+\sin^3\theta)$, at most $2r$ in absolute value: it tends to $0$.
 :::
 
-::: esercizio The normal to a surface [medio]
+::: esercizio Normal vector to a surface [medio]
 The sphere $x^2+y^2+z^2=14$ passes through $(1,2,3)$. Find a perpendicular vector and the tangent plane at that point.
 >>> soluzione
 **The idea.** The sphere is a level surface of $F=x^2+y^2+z^2$, and the gradient is perpendicular to the levels.
@@ -212,7 +212,7 @@ The sphere $x^2+y^2+z^2=14$ passes through $(1,2,3)$. Find a perpendicular vecto
 **The plane.** $1(x-1)+2(y-2)+3(z-3)=0$, that is $x+2y+3z=14$.
 :::
 
-::: esercizio All directions, and no plane [avanzato]
+::: esercizio Directional derivatives without differentiability [avanzato]
 For $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calculate the derivative in every direction at the origin and show that $g$ is not differentiable there.
 >>> soluzione
 **The directions.** Along $\mathbf u=(\cos\theta,\sin\theta)$: $g(t\mathbf u)=t\cos^2\theta\sin\theta$, hence $D_{\mathbf u}g=\cos^2\theta\sin\theta$. They all exist.
@@ -224,21 +224,21 @@ For $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calculate the derivative in every dir
 
 ## Did you get it? {#domande}
 
-::: domanda What the criterion guarantees
+::: domanda Differentiability criterion
 $f_x$ and $f_y$ are continuous in the whole plane. Then:
 (x) $f$ is differentiable everywhere, and hence continuous too. | It is the recognition criterion.
 ( ) $f$ coincides with its tangent plane. | That holds only for first degree functions.
 ( ) $f$ is continuous, and for differentiability something more is needed. | Continuous partials are enough for both.
 :::
 
-::: domanda Refuting a limit
+::: domanda Refutation of a limit
 We find two curves through the origin along which $f$ tends to $1$ and to $1.001$. We conclude that:
 ( ) The limit is about $1$. | A limit is a single number, and here there are two candidates.
 (x) There is no limit. | Two roads with different values are enough, however close the values are.
 ( ) More roads are needed to decide. | To refute, two are enough.
 :::
 
-::: domanda The weight of an exponent
+::: domanda Exponents and relative error
 The period of a pendulum is $T=2\pi\sqrt{\tfrac\ell g}$. An error of $1\%$ on $\ell$ produces on $T$ an error of about:
 ( ) $1\%$ | That would hold for direct proportionality.
 (x) $0.5\%$ | The exponent of $\ell$ is $\tfrac12$, and multiplies the relative error.

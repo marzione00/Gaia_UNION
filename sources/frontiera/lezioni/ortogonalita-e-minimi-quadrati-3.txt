@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Una retta per quattro punti che non vogliono allinearsi ¦ A line for four points that refuse to line up
+::: problema Retta ottimale per quattro punti ¦ Optimal line for four points
 Quattro misure danno i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$. La teoria prevede una retta $y=q+mx$. Nessuna retta passa per tutti e quattro. Quale scegliere, e con quale procedimento che funzioni anche con mille punti e dieci incognite?
 @ Four measurements give the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$. Theory predicts a line $y=q+mx$. No line passes through all four. Which should we choose, and with what procedure that also works with a thousand points and ten unknowns?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A contribution may be almost a repetition. Then the new part is tiny, and rounding spoils it: this is the weak point of the method.
 
 # esperimento
-::: previsione Quale retta vince ¦ Which line wins
+::: previsione Confronto fra rette candidate ¦ Comparison of candidate lines
 Per i punti $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, quale retta rende minima la somma dei quadrati degli scarti verticali?
 @ For the points $(1,1)$, $(2,3)$, $(3,2)$, $(4,5)$, which line minimises the sum of the squared vertical residuals?
 ( ) $y=\tfrac43x-\tfrac13$, che passa per il primo e l'ultimo punto.
@@ -91,7 +91,7 @@ Leggendo il procedimento al contrario, ogni $\vect{a}_k$ è una combinazione di 
 @ | QR | $R\hat{\vect{x}}=Q^{\mathsf T}\vect{b}$, from the bottom up | numerical calculation, almost dependent columns |
 Il modello può contenere qualunque funzione nota, purché le incognite vi compaiano in modo lineare. $y=a+bx+cx^2$ e $y=a+b\cos t+c\sin t$ si trattano allo stesso modo della retta: ogni funzione diventa una colonna di $A$.
 @ The model may contain any known function, provided the unknowns appear in it linearly. $y=a+bx+cx^2$ and $y=a+b\cos t+c\sin t$ are treated in the same way as the line: every function becomes a column of $A$.
-::: approfondimento Perché i programmi preferiscono QR ¦ Why programs prefer QR
+::: approfondimento Stabilità numerica della fattorizzazione QR ¦ Numerical stability of the QR factorisation
 Formare $A^{\mathsf T}A$ sembra innocuo e costa precisione. Se due colonne sono quasi uguali, per esempio $(1,1)$ e $(1,\,1+\varepsilon)$ con $\varepsilon=10^{-9}$, nella matrice $A^{\mathsf T}A$ la differenza compare come $\varepsilon^2=10^{-18}$, più piccola di quanto un numero ordinario di un calcolatore possa registrare accanto a $2$. La matrice diventa singolare per il programma, benché le colonne siano indipendenti. La fattorizzazione QR lavora direttamente su $A$, dove la differenza vale ancora $10^{-9}$ e si vede bene.
 @ Forming $A^{\mathsf T}A$ seems harmless and costs precision. If two columns are almost equal, for example $(1,1)$ and $(1,\,1+\varepsilon)$ with $\varepsilon=10^{-9}$, in the matrix $A^{\mathsf T}A$ the difference appears as $\varepsilon^2=10^{-18}$, smaller than what an ordinary computer number can record next to $2$. The matrix becomes singular for the program, although the columns are independent. The QR factorisation works directly on $A$, where the difference is still $10^{-9}$ and can be seen clearly.
 :::
@@ -105,7 +105,7 @@ Formare $A^{\mathsf T}A$ sembra innocuo e costa precisione. Se due colonne sono 
 @ **With QR.** Substituting $A=QR$ in the normal equations and using $Q^{\mathsf T}Q=I$: $R^{\mathsf T}R\hat{\vect{x}}=R^{\mathsf T}Q^{\mathsf T}\vect{b}$. $R$ is invertible, because its diagonal contains the lengths $\lVert\vect{v}_k\rVert\neq 0$, and cancelling $R^{\mathsf T}$ leaves $R\hat{\vect{x}}=Q^{\mathsf T}\vect{b}$. $\square$
 
 # esempi
-::: esempio La retta dei quattro punti ¦ The line of the four points
+::: esempio Retta dei minimi quadrati ¦ Least-squares line
 Trovare $q$ ed $m$ per i punti del problema.
 @ Find $q$ and $m$ for the points of the problem.
 **Le somme.** $n=4$, $\sum x=10$, $\sum x^2=30$, $\sum y=11$, $\sum xy=1+6+6+20=33$.
@@ -115,7 +115,7 @@ Trovare $q$ ed $m$ per i punti del problema.
 **Il risultato.** $q=0$, $m=1{,}1$. Gli scarti $-0{,}1$; $0{,}8$; $-1{,}3$; $0{,}6$ hanno somma $0$, e pesati con $x$ danno $-0{,}1+1{,}6-3{,}9+2{,}4=0$.
 @ **The result.** $q=0$, $m=1.1$. The residuals $-0.1$; $0.8$; $-1.3$; $0.6$ add up to $0$, and weighted by $x$ they give $-0.1+1.6-3.9+2.4=0$.
 :::
-::: esempio Raddrizzare tre vettori ¦ Straightening three vectors
+::: esempio Ortogonalizzazione di tre vettori ¦ Orthogonalisation of three vectors
 Applicare Gram e Schmidt a $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
 @ Apply Gram-Schmidt to $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
 **Il primo.** $\vect{v}_1=(1,1,0)$, con $\vect{v}_1\cdot\vect{v}_1=2$.
@@ -127,7 +127,7 @@ Applicare Gram e Schmidt a $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
 **Le lunghezze alla fine.** $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt6}(1,-1,2)$, $\tfrac1{\sqrt3}(-1,1,1)$. Rimandare le radici all'ultimo passo evita la maggior parte degli errori.
 @ **The lengths at the end.** $\tfrac1{\sqrt2}(1,1,0)$, $\tfrac1{\sqrt6}(1,-1,2)$, $\tfrac1{\sqrt3}(-1,1,1)$. Postponing the roots to the last step avoids most of the errors.
 :::
-::: esempio Una parabola fra cinque punti ¦ A parabola among five points
+::: esempio Adattamento di una parabola ¦ Fitting a parabola
 Trovare la migliore $y=a+cx^2$ per $x=-2,-1,0,1,2$ e $y=9,3,1,2,10$.
 @ Find the best $y=a+cx^2$ for $x=-2,-1,0,1,2$ and $y=9,3,1,2,10$.
 **Le colonne.** $(1,1,1,1,1)$ e $(4,1,0,1,4)$.
@@ -137,7 +137,7 @@ Trovare la migliore $y=a+cx^2$ per $x=-2,-1,0,1,2$ e $y=9,3,1,2,10$.
 **La soluzione.** Sottraendo il doppio della prima: $14c=31$, $c\approx 2{,}21$ e $a=5-2c\approx 0{,}57$. Gli scarti, circa $-0{,}43$; $0{,}21$; $0{,}43$; $-0{,}79$; $0{,}57$, hanno segno alterno: la forma scelta va bene.
 @ **The solution.** Subtracting twice the first: $14c=31$, $c\approx 2.21$ and $a=5-2c\approx 0.57$. The residuals, about $-0.43$; $0.21$; $0.43$; $-0.79$; $0.57$, have mixed signs: the chosen form is suitable.
 :::
-::: esempio Una marea con due sole incognite in più ¦ A tide with only two extra unknowns
+::: esempio Modello sinusoidale di una marea ¦ Sinusoidal model of a tide
 Il livello dell'acqua in un porto viene letto ogni tre ore: $2{,}0$; $3{,}4$; $4{,}0$; $2{,}6$ metri. Il ciclo dura dodici ore. Trovare la migliore $y=a+b\cos\omega t+c\sin\omega t$, con $\omega t=0°,90°,180°,270°$.
 @ The water level in a harbour is read every three hours: $2.0$; $3.4$; $4.0$; $2.6$ metres. The cycle lasts twelve hours. Find the best $y=a+b\cos\omega t+c\sin\omega t$, with $\omega t=0°,90°,180°,270°$.
 **Le colonne.** $(1,1,1,1)$, $(1,0,-1,0)$, $(0,1,0,-1)$. Sono ortogonali a due a due, quindi ogni incognita si trova da sola, con una proiezione.
@@ -186,21 +186,21 @@ QR: 0.0 1.1
 ```
 
 # errori
-::: errore Moltiplicare per l'inversa di una matrice rettangolare ¦ Multiplying by the inverse of a rectangular matrix
+::: errore Inversa di una matrice rettangolare ¦ Inverse of a rectangular matrix
 $A$ ha più righe che colonne, quindi è priva di inversa, e la scrittura $\hat{\vect{x}}=A^{-1}\vect{b}$ è senza significato. L'oggetto invertibile è $A^{\mathsf T}A$.
 @ $A$ has more rows than columns, so it has no inverse, and writing $\hat{\vect{x}}=A^{-1}\vect{b}$ is meaningless. The invertible object is $A^{\mathsf T}A$.
 :::
-::: errore Togliere le proiezioni sui vettori sbagliati ¦ Removing the projections onto the wrong vectors
+::: errore Proiezioni sui vettori non ortogonalizzati ¦ Projections on the non-orthogonalised vectors
 In Gram e Schmidt si sottraggono le proiezioni sui $\vect{v}_j$ già raddrizzati. Usando gli $\vect{a}_j$ di partenza, ancora storti, il risultato non è ortogonale.
 @ In Gram-Schmidt we subtract the projections onto the already straightened $\vect{v}_j$. Using the original $\vect{a}_j$, still slanted, the result is not orthogonal.
 :::
-::: errore Rendere lineare un modello senza pensarci ¦ Making a model linear without thinking
+::: errore Linearizzazione logaritmica e pesi ¦ Logarithmic linearisation and weights
 Per $y=ae^{kx}$ si passa spesso ai logaritmi, $\ln y=\ln a+kx$. Il calcolo diventa lineare, e gli scarti che si rendono minimi sono quelli dei logaritmi: i valori piccoli di $y$ acquistano molto peso.
 @ For $y=ae^{kx}$ one often moves to logarithms, $\ln y=\ln a+kx$. The calculation becomes linear, and the residuals being minimised are those of the logarithms: the small values of $y$ acquire great weight.
 :::
 
 # esercizi
-::: esercizio Una retta per tre punti ¦ A line for three points [base]
+::: esercizio Retta per tre punti ¦ Line for three points [base]
 Trova la retta dei minimi quadrati per $(0,1)$, $(1,2)$, $(2,6)$.
 @ Find the least squares line for $(0,1)$, $(1,2)$, $(2,6)$.
 >>> soluzione
@@ -213,7 +213,7 @@ Trova la retta dei minimi quadrati per $(0,1)$, $(1,2)$, $(2,6)$.
 **La retta.** $m=2{,}5$, $q=0{,}5$. Scarti: $0{,}5$; $-1$; $0{,}5$.
 @ **The line.** $m=2.5$, $q=0.5$. Residuals: $0.5$; $-1$; $0.5$.
 :::
-::: esercizio Raddrizzare due vettori ¦ Straightening two vectors [base]
+::: esercizio Ortogonalizzazione di due vettori ¦ Orthogonalisation of two vectors [base]
 Applica Gram e Schmidt a $(3,4)$ e $(5,10)$.
 @ Apply Gram-Schmidt to $(3,4)$ and $(5,10)$.
 >>> soluzione
@@ -226,7 +226,7 @@ Applica Gram e Schmidt a $(3,4)$ e $(5,10)$.
 **Il risultato.** $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$.
 @ **The result.** $\vect{q}_2=\left(-\tfrac45,\tfrac35\right)$.
 :::
-::: esercizio Un sistema impossibile ¦ An impossible system [medio]
+::: esercizio Sistema incompatibile ai minimi quadrati ¦ Inconsistent system by least squares [medio]
 Trova la soluzione ai minimi quadrati di $x=1$, $y=2$, $x+y=6$.
 @ Find the least squares solution of $x=1$, $y=2$, $x+y=6$.
 >>> soluzione
@@ -239,7 +239,7 @@ Trova la soluzione ai minimi quadrati di $x=1$, $y=2$, $x+y=6$.
 **Gli scarti.** $(-1,-1,1)$. Le tre equazioni si dividono il disaccordo in parti uguali: la somma prevista era $3$, quella misurata $6$.
 @ **The residuals.** $(-1,-1,1)$. The three equations share the disagreement in equal parts: the expected sum was $3$, the measured one $6$.
 :::
-::: esercizio La retta passa per il baricentro ¦ The line passes through the centroid [medio]
+::: esercizio Passaggio per il baricentro ¦ Passage through the centroid [medio]
 Mostra che la retta dei minimi quadrati passa sempre per il punto $(\bar x,\bar y)$ delle medie.
 @ Show that the least squares line always passes through the point $(\bar x,\bar y)$ of the means.
 >>> soluzione
@@ -252,7 +252,7 @@ Mostra che la retta dei minimi quadrati passa sempre per il punto $(\bar x,\bar 
 **Un uso.** Misurando le $x$ a partire dalla loro media, $\sum x_i=0$ e il sistema si separa: $q=\bar y$ e $m=\tfrac{\sum x_iy_i}{\sum x_i^2}$. Le due colonne sono diventate ortogonali.
 @ **A use.** Measuring the $x$ values from their mean, $\sum x_i=0$ and the system separates: $q=\bar y$ and $m=\tfrac{\sum x_iy_i}{\sum x_i^2}$. The two columns have become orthogonal.
 :::
-::: esercizio La matrice che proietta ¦ The matrix that projects [avanzato]
+::: esercizio Matrice di proiezione ¦ Projection matrix [avanzato]
 Sia $A$ a colonne indipendenti. Scrivi la matrice $\Pi$ che porta $\vect{b}$ nella sua proiezione sullo spazio colonna, e mostra che $\Pi^2=\Pi$ e $\Pi^{\mathsf T}=\Pi$.
 @ Let $A$ have independent columns. Write the matrix $\Pi$ that takes $\vect{b}$ to its projection onto the column space, and show that $\Pi^2=\Pi$ and $\Pi^{\mathsf T}=\Pi$.
 >>> soluzione
@@ -270,7 +270,7 @@ Sia $A$ a colonne indipendenti. Scrivi la matrice $\Pi$ che porta $\vect{b}$ nel
 :::
 
 # domande
-::: domanda Che cosa dicono gli scarti ¦ What the residuals say
+::: domanda Ortogonalità degli scarti ¦ Orthogonality of the residuals
 Il vettore degli scarti di una soluzione ai minimi quadrati è sempre:
 @ The vector of the residuals of a least squares solution is always:
 ( ) Nullo. | Lo è soltanto quando il sistema ha una soluzione esatta.
@@ -280,7 +280,7 @@ Il vettore degli scarti di una soluzione ai minimi quadrati è sempre:
 ( ) Ortogonale a $\vect{b}$. | $\vect{r}\cdot\vect{b}=\lVert\vect{r}\rVert^2$, nullo soltanto se $\vect{r}=\vect{0}$.
 @ Orthogonal to $\vect{b}$. | $\vect{r}\cdot\vect{b}=\lVert\vect{r}\rVert^2$, zero only if $\vect{r}=\vect{0}$.
 :::
-::: domanda Due colonne uguali ¦ Two equal columns
+::: domanda Colonne dipendenti nel modello ¦ Dependent columns in the model
 In un modello due colonne di $A$ coincidono. Che cosa succede alla soluzione ai minimi quadrati?
 @ In a model two columns of $A$ coincide. What happens to the least squares solution?
 ( ) Non esiste. | Il punto più vicino esiste sempre; manca l'unicità delle incognite che lo producono.
@@ -290,7 +290,7 @@ In un modello due colonne di $A$ coincidono. Che cosa succede alla soluzione ai 
 (x) Ce ne sono infinite. | Si può spostare peso da una colonna all'altra senza cambiare $A\vect{x}$.
 @ There are infinitely many. | Weight can be moved from one column to the other without changing $A\vect{x}$.
 :::
-::: domanda Quale modello è lineare ¦ Which model is linear
+::: domanda Modelli lineari nei parametri ¦ Models linear in the parameters
 Per quale modello si possono scrivere direttamente le equazioni normali nelle incognite $a$ e $b$?
 @ For which model can the normal equations in the unknowns $a$ and $b$ be written directly?
 (x) $y=a\sin x+b\ln x$ | Le incognite moltiplicano funzioni note: le colonne sono $\sin x_i$ e $\ln x_i$.

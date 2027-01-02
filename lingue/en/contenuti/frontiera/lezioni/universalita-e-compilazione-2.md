@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A single gate for two qubits
+::: problema Controlled gates from a single type of CNOT
 Your machine can make any turn on one qubit and, between two qubits, only the CNOT. One algorithm asks for a controlled $\sqrt X$, another for a controlled turn of $7°$, a third for a gate with two controls. Can you build them all? And if the control is at $0$, how do you guarantee that nothing at all happens?
 :::
 
@@ -31,7 +31,7 @@ The analogy has two limits.
 
 In the laboratory a controlled gate is taken apart into three pieces, C, B and A, separated by two CNOTs. One advances a step at a time. The filled dot follows the target, the circle marks where the whole gate would send it.
 
-::: previsione The control at zero
+::: previsione Action with the control at zero
 With the control at $0$ the CNOTs are silent. Where is the target at the end?
 ( ) In the circle, as with the control at $1$.
 ( ) Halfway.
@@ -96,7 +96,7 @@ These are five two-qubit gates. Taking the controlled $V$ apart in turn and canc
 
 With twenty qubits a gate chosen at random is already out of reach. The useful algorithms are the exceptions, with short circuits for reasons that must be discovered one by one.
 
-::: approfondimento Errors just add up
+::: approfondimento Additivity of errors
 Replacing many gates with approximate versions raises the fear of an avalanche. The [distance](unit:universalita-e-compilazione-1) gives a guarantee: if every gate $V_k$ is at distance $\varepsilon_k$ from the wanted one $U_k$, the whole circuit is at distance at most $\varepsilon_1+\varepsilon_2+\cdots$. No later gate can enlarge an error, because gates preserve lengths.
 :::
 
@@ -114,7 +114,7 @@ $$A\,(XBX)\,C=R_z(\varphi)\,R_y(\theta)\,R_z\bigl(\tfrac{\varphi+\lambda}2+\tfra
 
 ## Worked examples {#esempi}
 
-::: esempio A controlled turn about y
+::: esempio Controlled rotation about $y$
 Write controlled $R_y(60°)$ with CNOTs and one-qubit turns.
 
 **The angles.** $\varphi=\lambda=0$, $\theta=60°$, no phase.
@@ -126,7 +126,7 @@ Write controlled $R_y(60°)$ with CNOTs and one-qubit turns.
 **The check.** At $0$: $-30°+30°=0°$. At $1$ the first turn is reversed: $30°+30°=60°$.
 :::
 
-::: esempio A controlled phase
+::: esempio Controlled phase gate
 Controlled $P(\alpha)$ multiplies by $e^{i\alpha}$ only the configuration $\ket{11}$. Write it with two CNOTs and three gates $P$.
 
 **The idea.** For two bits $x+y-(x\oplus y)=2xy$ holds. So a phase proportional to $xy$ is obtained from phases on $x$, on $y$ and on their difference.
@@ -136,7 +136,7 @@ Controlled $P(\alpha)$ multiplies by $e^{i\alpha}$ only the configuration $\ket{
 **The reading.** With $\alpha=90°$ the three gates are $T$, $T$ and $T^\dagger$: a controlled $S$ costs three $T$.
 :::
 
-::: esempio The budget of an addition
+::: esempio Cost of an adder
 An adder uses $60$ Toffolis and $100$ CNOTs. How many CNOTs and how many $T$ do they become?
 
 **The CNOTs.** $60\cdot6+100=460$.
@@ -190,21 +190,21 @@ The amplitude is $1$ in every line, so the circuit is really the Toffoli, with n
 
 ## Common mistakes {#errori}
 
-::: errore Controlling the pieces instead of the CNOTs
+::: errore Control applied to the local gates
 $A$, $B$ and $C$ always act, and have no need of the control. Whoever controls all three ends up with three controlled gates in place of one.
 :::
 
-::: errore Forgetting the common phase
+::: errore Phase omitted on the control
 Without $P(\alpha)$ on the control the circuit realises controlled $e^{-i\alpha}U$. The table of bits is the same, the interferences are not. For controlled $H$, which has $\alpha=90°$, an $S$ is missing.
 :::
 
-::: errore Thinking that every gate has a short circuit
+::: errore Short circuits expected for every gate
 “Universal” promises a circuit and is silent about its length. For almost all gates on $20$ qubits hundreds of billions of CNOTs would be needed.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A controlled turn about z [base]
+::: esercizio Controlled rotation about $z$ [base]
 Write controlled $R_z(80°)$ with two CNOTs and two turns. Check the two values of the control.
 >>> soluzione
 **The circuit.** $R_z(40°)$, CNOT, $R_z(-40°)$, CNOT.
@@ -212,7 +212,7 @@ Write controlled $R_z(80°)$ with two CNOTs and two turns. Check the two values 
 **The check.** With the control at $0$: $40°-40°=0°$. At $1$ the $X$ reverses the second turn: $40°+40°=80°$.
 :::
 
-::: esercizio A control at zero [base]
+::: esercizio CNOT with negated control [base]
 You want a CNOT that acts when the control is at $0$. How do you build it? And a Toffoli that acts when the controls are $a=1$ and $b=0$?
 >>> soluzione
 **The CNOT.** $X$ on the control, CNOT, $X$ on the control.
@@ -220,7 +220,7 @@ You want a CNOT that acts when the control is at $0$. How do you build it? And a
 **The Toffoli.** $X$ on $b$ only, before and after.
 :::
 
-::: esercizio A controlled S [medio]
+::: esercizio Controlled $S$ gate [medio]
 Write the circuit of controlled $S$ with two CNOTs and three gates among $T$ and $T^\dagger$, and follow the phase for the four configurations.
 >>> soluzione
 **The circuit.** $T$ on both; CNOT; $T^\dagger$ on the target; CNOT.
@@ -230,7 +230,7 @@ Write the circuit of controlled $S$ with two CNOTs and three gates among $T$ and
 **The result.** Only $\ket{11}$ receives $90°$, that is the factor $i$: it is controlled $S$.
 :::
 
-::: esercizio How much precision per gate? [medio]
+::: esercizio Allocation of the error among the gates [medio]
 A circuit has $2000$ approximate gates, all with the same distance $\varepsilon$ from the ideal ones. We want no final probability to change by more than $0.01$. Which $\varepsilon$ is sufficient?
 >>> soluzione
 **The whole circuit.** The total distance is at most $2000\,\varepsilon$, and the probability changes by at most twice that: $4000\,\varepsilon$.
@@ -240,7 +240,7 @@ A circuit has $2000$ approximate gates, all with the same distance $\varepsilon$
 **The remark.** This is the worst case, in which all the errors push the same way. Usually things go much better.
 :::
 
-::: esercizio Three controls [avanzato]
+::: esercizio $X$ gate with three controls [avanzato]
 Build a gate $X$ with three controls $a$, $b$, $c$ in two ways: with one service qubit at $\ket0$ and three Toffolis; and without service qubits, imitating the circuit of the Toffoli. Which gate do you need in the second case?
 >>> soluzione
 **With the service qubit.** Toffoli from $a,b$ to $s$; Toffoli from $s,c$ to the target; Toffoli from $a,b$ to $s$, which cleans it.
@@ -252,21 +252,21 @@ Build a gate $X$ with three controls $a$, $b$, $c$ in two ways: with one service
 
 ## Did you get it? {#domande}
 
-::: domanda The role of the two X
+::: domanda Removal of a CNOT from the decomposition
 In the circuit with $A$, $B$ and $C$, what happens if the second CNOT is removed?
 ( ) Nothing: the first has already reversed $B$. | $B$ is reversed only if the $X$ appears on both sides.
 (x) With the control at $1$ an extra $X$ is left, and the gate is wrong. | $XBX$ reverses the turns of $B$; $BX$ alone adds half a turn.
 ( ) With the control at $0$ the pieces stop cancelling. | At $0$ the CNOTs do not act, and $ABC=I$ stays true.
 :::
 
-::: domanda The same table of bits
+::: domanda Equivalence on basis states only
 A circuit takes every configuration where the Toffoli takes it. Can it be used in its place inside an algorithm?
 ( ) Yes, always. | The table of bits ignores signs and phases.
 (x) Only after checking the phases too. | A sign on one row changes the interferences.
 ( ) No, never. | If the phases are equal too it is the same gate.
 :::
 
-::: domanda A random gate
+::: domanda Cost of an arbitrary gate on many qubits
 Someone proposes to realise a gate chosen at random on $20$ qubits. What is the main obstacle?
 ( ) With CNOTs and one-qubit turns some gates are unreachable. | The set is universal: the circuit exists.
 (x) An immense number of CNOTs would be needed. | At least $2.7\cdot10^{11}$, by counting the parameters.

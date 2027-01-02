@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A sprinkler in the middle of the field
+::: problema Volume under a radial function
 A sprinkler wets a field equally in every direction: at distance $r$ it gives $e^{-r^2}$ centimetres of water. How much comes out in all? In $x$ and $y$ we have to integrate $e^{-x^2-y^2}$, and no antiderivative helps. And yet the drawing is made of circles: can a grid of squares really be the right choice?
 :::
 
@@ -31,7 +31,7 @@ The analogy of the rubber sheet has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione Near and far from the centre
+::: previsione Area of two polar cells
 Two polar cells have the same $dr=0.4$ and $d\theta=30°$. One is centred at distance $0.2$, the other at distance $1.8$. The second is larger by a factor of:
 ( ) $3$
 (x) $9$
@@ -80,7 +80,7 @@ Two signs suggest a change. One comes from the region: discs, rings, wedges call
 
 **A check always at hand.** With $f=1$ the formula must give the area of the region. For the disc of radius $R$ in polar coordinates $\int_0^{2\pi}\int_0^Rr\,dr\,d\theta=\pi R^2$; for the ellipse with semi-axes $a$ and $b$, which is the image of the disc of radius one, the factor $ab\,r$ gives $\pi ab$. A wrong determinant is found out in one line. A composition rule holds too: making two changes one after the other the factors multiply, and going back the factor is the inverse, as happens with the determinants of matrices.
 
-::: approfondimento Why precisely the bell
+::: approfondimento Characterisation of the Gaussian function
 The sprinkler trick, made popular by Poisson, looks like a stroke of luck: the product of two equal bells, $e^{-x^2}e^{-y^2}$, depends only on the distance. John Herschel in 1850 and James Clerk Maxwell in 1860 realised that the argument can be turned round. If the horizontal and vertical errors of shots at a target are independent, and if no direction is privileged, then their law **must** be a bell. Maxwell applied the reasoning to the velocities of the molecules of a gas, obtaining the distribution that bears his name without following a single collision. The function that makes the integral easy is the same one that symmetry imposes, and it is symmetry that makes the integral easy.
 :::
 
@@ -102,7 +102,7 @@ The factor $r$, a gift of the cell, is what was missing to have an antiderivativ
 
 ## Worked examples {#esempi}
 
-::: esempio The water of the sprinkler
+::: esempio Gaussian integral in polar coordinates
 With $r$ in metres and $e^{-r^2}$ in centimetres, how much water falls within the first metre, and how much in all?
 
 **Within R.** $2\pi\int_0^Re^{-r^2}r\,dr=\pi\left(1-e^{-R^2}\right)$.
@@ -110,7 +110,7 @@ With $r$ in metres and $e^{-r^2}$ in centimetres, how much water falls within th
 **The numbers.** In all $\pi$ centimetres times square metres, that is $31.4$ litres. Within the first metre $63\%$, $19.9$ litres.
 :::
 
-::: esempio A paraboloid dome
+::: esempio Volume under a paraboloid
 Find the volume between $z=4-x^2-y^2$ and the plane $z=0$.
 
 **The region.** The roof touches the ground on $x^2+y^2=4$: a disc of radius $2$.
@@ -120,7 +120,7 @@ Find the volume between $z=4-x^2-y^2$ and the plane $z=0$.
 **The check.** The cylinder containing it has volume $16\pi$: the dome fills half of it, as Archimedes already knew.
 :::
 
-::: esempio A parallelogram
+::: esempio Integral over a parallelogram
 $D$ is given by $0\le x+y\le2$, $0\le x-y\le1$. Calculate $\iint_D(x+y)^2e^{x-y}\,dA$.
 
 **The variables.** $u=x+y$, $v=x-y$, hence $x=\tfrac{u+v}2$, $y=\tfrac{u-v}2$.
@@ -161,21 +161,21 @@ The numbers are the errors. In polar cells the error is divided by four at every
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting the r
+::: errore Omission of the factor $r$
 $\int_0^{2\pi}\int_0^2dr\,d\theta=4\pi$ looks like the area of a disc of radius $2$, by chance. With radius $3$ it would give $6\pi$ instead of $9\pi$. The area element is $r\,dr\,d\theta$.
 :::
 
-::: errore Using the determinant of the inverse map
+::: errore Determinant of the inverse transformation
 With $u=x+y$, $v=x-y$ the determinant of $(u,v)$ with respect to $(x,y)$ is $-2$; the one needed, of $(x,y)$ with respect to $(u,v)$, is its inverse. A quick check: the unit square in $u,v$ corresponds to a smaller area.
 :::
 
-::: errore Transforming the function and leaving the region
+::: errore Region not transformed
 The limits must be rewritten in the new variables. The square $[0,1]\times[0,1]$ in polar coordinates has an awkward border, $r=\tfrac1{\cos\theta}$: sometimes it is a sign that it was better to stay in $x$ and $y$.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio An integral over a disc [base]
+::: esercizio Integral of $x^2+y^2$ over a disc [base]
 Calculate $\iint_D(x^2+y^2)\,dA$ over the disc of radius $3$.
 >>> soluzione
 **In polar coordinates.** $\int_0^{2\pi}\int_0^3r^2\cdot r\,dr\,d\theta$.
@@ -183,7 +183,7 @@ Calculate $\iint_D(x^2+y^2)\,dA$ over the disc of radius $3$.
 **The calculation.** $2\pi\cdot\tfrac{81}4=\tfrac{81\pi}2=127.2$.
 :::
 
-::: esercizio A wedge of a ring [base]
+::: esercizio Area of an annular sector [base]
 Find the area of the region $1\le r\le2$, $0\le\theta\le\tfrac\pi3$.
 >>> soluzione
 **The calculation.** $\tfrac\pi3\int_1^2r\,dr=\tfrac\pi3\cdot\tfrac32=\tfrac\pi2$.
@@ -191,7 +191,7 @@ Find the area of the region $1\le r\le2$, $0\le\theta\le\tfrac\pi3$.
 **The check.** The whole ring has area $4\pi-\pi=3\pi$, and the wedge is a sixth of it, because $\tfrac\pi3$ is a sixth of a turn.
 :::
 
-::: esercizio Target shooting [medio]
+::: esercizio Rayleigh distribution [medio]
 The horizontal and vertical errors of a shot are independent, each with density $\tfrac1{\sqrt{2\pi}}e^{-x^2/2}$, in centimetres. With what probability do we hit within $1$ cm of the centre? Which circle collects half of the shots?
 >>> soluzione
 **The joint density.** $\tfrac1{2\pi}e^{-r^2/2}$.
@@ -201,7 +201,7 @@ The horizontal and vertical errors of a shot are independent, each with density 
 **Half.** $e^{-R^2/2}=\tfrac12$: $R=\sqrt{2\ln2}=1.18$ cm.
 :::
 
-::: esercizio The volume of the ball [medio]
+::: esercizio Volume of the sphere in polar coordinates [medio]
 In polar coordinates the half ball of radius $R$ is the volume under $z=\sqrt{R^2-r^2}$. Find the volume of the ball. Then find it again with spherical coordinates.
 >>> soluzione
 **With polar coordinates.** $2\cdot2\pi\int_0^R\sqrt{R^2-r^2}\,r\,dr=4\pi\Big[-\tfrac13(R^2-r^2)^{3/2}\Big]_0^R=\tfrac43\pi R^3$.
@@ -211,7 +211,7 @@ In polar coordinates the half ball of radius $R$ is the volume under $z=\sqrt{R^
 **Worth noticing.** In spherical coordinates the ball is a box, and the integral splits into three factors: the turn, the height, the distance from the centre.
 :::
 
-::: esercizio How much a function can blow up [avanzato]
+::: esercizio Convergence near a singularity [avanzato]
 For which $\alpha$ does $\iint_{r\le1}\dfrac{dA}{r^\alpha}$ converge? Compare with $\int_0^1\tfrac{dx}{x^\alpha}$, and predict what happens in three dimensions.
 >>> soluzione
 **In polar coordinates.** $2\pi\int_0^1r^{1-\alpha}\,dr$, which converges for $1-\alpha>-1$, that is $\alpha<2$.
@@ -223,21 +223,21 @@ For which $\alpha$ does $\iint_{r\le1}\dfrac{dA}{r^\alpha}$ converge? Compare wi
 
 ## Did you get it? {#domande}
 
-::: domanda Doubling the distance
+::: domanda Dependence of the area on the radius
 A polar cell with fixed $dr$ and $d\theta$ is moved to twice the distance from the centre. Its area:
 ( ) Stays the same. | What stays the same is its picture in the $(r,\theta)$ plane.
 (x) Doubles. | The arc $r\,d\theta$ doubles, the thickness $dr$ stays.
 ( ) Becomes four times larger. | That would happen if the thickness doubled too.
 :::
 
-::: domanda A negative determinant
+::: domanda Absolute value of the determinant
 In a change of variables $\det J=-3$ everywhere. In the double integral we must put the factor:
 ( ) $-3$ | It would give a negative area.
 (x) $3$ | The sign says that the map turns the sheet over; areas are multiplied by three.
 ( ) $\tfrac13$ | It is the factor of the inverse transformation.
 :::
 
-::: domanda From the double bell to the single one
+::: domanda Gaussian integral on a line
 The volume under $e^{-x^2-y^2}$ over the whole plane is $\pi$. The area under $e^{-x^2}$ over the whole line is:
 ( ) $\tfrac\pi2$ | Dividing by two would suppose that the volume is a sum.
 ( ) $\pi$ | It is the square of what we are looking for.

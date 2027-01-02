@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema The temperature felt by someone walking
+::: problema Derivative along a path
 In a hall the temperature $T(x,y)$ depends on the place. A person crosses the hall following a trajectory $(x(t),y(t))$, and a thermometer in their pocket shows a number that changes in time. At what rate? The hall is still, the person moves: the rate depends on both the slope of the field and the velocity.
 :::
 
@@ -31,7 +31,7 @@ The analogy of prices has two limits.
 
 ## The guided experiment {#esperimento}
 
-::: previsione A saddle that does not look like one
+::: previsione Saddle point with positive pure derivatives
 $f=x^2+3xy+y^2$. Along the $x$ axis it is a parabola going up, along the $y$ axis too. What is the origin?
 ( ) a minimum, because it goes up in both directions
 ( ) a maximum
@@ -93,7 +93,7 @@ The quadratic term is $\tfrac12(f_{xx}h^2+2f_{xy}hk+f_{yy}k^2)$: a quadratic for
 | slope of a curve $F=0$ | $-F_x/F_y$ |
 | curvature in the direction $\mathbf u$ | $\mathbf u^TH\,\mathbf u$ |
 
-::: approfondimento An equality physicists use in the dark
+::: approfondimento Maxwell relations
 The free energy $F(T,V)$ of a gas depends on temperature and volume, and its derivatives are the entropy, $S=-F_T$, and the pressure, $p=-F_V$. Schwarz's theorem says that $F_{TV}=F_{VT}$, that is $\tfrac{\partial S}{\partial V}=\tfrac{\partial p}{\partial T}$. On the left there is a quantity no instrument measures, on the right one that is read by heating a closed vessel with a pressure gauge. James Clerk Maxwell published four equalities of this kind in 1871, and engineers still use them to compile steam tables. A fact of pure analysis, that the order of differentiation is irrelevant, makes it possible to know one thing by measuring another.
 :::
 
@@ -105,7 +105,7 @@ The free energy $F(T,V)$ of a gas depends on temperature and volume, and its der
 
 ## Worked examples {#esempi}
 
-::: esempio The thermometer in the pocket
+::: esempio Temperature change along a trajectory
 $T(x,y)=20+0.5x-0.1y^2$ in degrees, with $x$ and $y$ in metres. We pass through $(2,3)$ with velocity $(1,\,0.5)$ metres per second.
 
 **The field.** $\nabla T=(0.5,\,-0.2y)=(0.5,\,-0.6)$ degrees per metre.
@@ -115,7 +115,7 @@ $T(x,y)=20+0.5x-0.1y^2$ in degrees, with $x$ and $y$ in metres. We pass through 
 **If the hall warms up too.** With $T(x,y,t)$ a third road is added, $\tfrac{\partial T}{\partial t}$. Meteorologists and fluid dynamicists call the sum the material derivative: it is the rate felt by whoever moves with the air.
 :::
 
-::: esempio A slope without solving for y
+::: esempio Implicit differentiation
 The curve $x^3+y^3=6xy$ passes through $(3,3)$. What is the tangent?
 
 **The function.** $F=x^3+y^3-6xy$: $F_x=3x^2-6y=9$, $F_y=3y^2-6x=9$.
@@ -125,7 +125,7 @@ The curve $x^3+y^3=6xy$ passes through $(3,3)$. What is the tangent?
 **Where the method stops.** At the origin $F_x=F_y=0$: the curve crosses itself, and there is no single tangent.
 :::
 
-::: esempio A second approximation
+::: esempio Second-order Taylor polynomial
 Approximate $f=e^x\ln(1+y)$ near $(0,0)$ up to second order.
 
 **The derivatives.** $f_x=0$, $f_y=1$; $f_{xx}=0$, $f_{xy}=1$, $f_{yy}=-1$.
@@ -159,21 +159,21 @@ At every round the two equations are replaced by their tangent planes and a line
 
 ## Common mistakes {#errori}
 
-::: errore Forgetting a road
+::: errore Neglected contribution in the chain rule
 For $f(x,y)$ with $y=x^2$ the total derivative is $f_x+2x\,f_y$. Writing only $f_x$ keeps $y$ fixed, while it moves with $x$.
 :::
 
-::: errore Losing the sign in the implicit function
+::: errore Sign in implicit differentiation
 $y'=-\tfrac{F_x}{F_y}$: the minus sign comes from moving a term to the other side. For the circle $x^2+y^2=1$ we obtain $-\tfrac xy$, which in the first quadrant goes down, as it must.
 :::
 
-::: errore Judging curvature from the axes alone
+::: errore Curvature judged from the axes alone
 $f_{xx}>0$ and $f_{yy}>0$ leave open the possibility of a saddle. The determinant $f_{xx}f_{yy}-f_{xy}^2$ decides.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio A chain from two sides [base]
+::: esercizio Derivative of a composite function [base]
 $z=x^2y$ with $x=\cos t$, $y=\sin t$. Calculate $\tfrac{dz}{dt}$ with the chain rule and check by substituting first.
 >>> soluzione
 **The chain.** $2xy(-\sin t)+x^2\cos t=-2\cos t\sin^2t+\cos^3t$.
@@ -181,7 +181,7 @@ $z=x^2y$ with $x=\cos t$, $y=\sin t$. Calculate $\tfrac{dz}{dt}$ with the chain 
 **The check.** $z=\cos^2t\sin t$, with derivative $-2\cos t\sin^2t+\cos^3t$. They agree.
 :::
 
-::: esercizio The four second derivatives [base]
+::: esercizio Hessian matrix and Schwarz's theorem [base]
 Calculate the Hessian of $f=x^3y+y^2$ and check Schwarz. What is it at $(1,2)$?
 >>> soluzione
 **The first ones.** $f_x=3x^2y$, $f_y=x^3+2y$.
@@ -191,7 +191,7 @@ Calculate the Hessian of $f=x^3y+y^2$ and check Schwarz. What is it at $(1,2)$?
 **At the point.** $\begin{pmatrix}12&3\\3&2\end{pmatrix}$, with determinant $15$.
 :::
 
-::: esercizio A gas that heats up and expands [medio]
+::: esercizio Pressure change of a gas [medio]
 For one mole of ideal gas $p=\tfrac{RT}V$. At an instant $T=300$ K grows by $2$ K/s and $V=0.025$ m³ grows by $10^{-4}$ m³/s. Does the pressure rise or fall? ($R=8.314$)
 >>> soluzione
 **The two roads.** $p'=\tfrac RV\,T'-\tfrac{RT}{V^2}\,V'$.
@@ -201,7 +201,7 @@ For one mole of ideal gas $p=\tfrac{RT}V$. At an instant $T=300$ K grows by $2$ 
 **The balance.** $p'=266$ Pa/s: it rises, because heating prevails over expansion.
 :::
 
-::: esercizio Differentiating in polar form [medio]
+::: esercizio Gradient in polar coordinates [medio]
 With $x=r\cos\theta$, $y=r\sin\theta$ express $f_r$ and $\tfrac1rf_\theta$ by means of $f_x$ and $f_y$, and show that $f_r^2+\tfrac1{r^2}f_\theta^2=|\nabla f|^2$.
 >>> soluzione
 **The chain.** $f_r=f_x\cos\theta+f_y\sin\theta$; $f_\theta=-f_xr\sin\theta+f_yr\cos\theta$.
@@ -211,7 +211,7 @@ With $x=r\cos\theta$, $y=r\sin\theta$ express $f_r$ and $\tfrac1rf_\theta$ by me
 **The sum.** Squaring, the mixed terms cancel and $f_x^2+f_y^2$ remains. The length of a vector is the same in every orthonormal basis.
 :::
 
-::: esercizio Travelling waves [avanzato]
+::: esercizio Wave equation [avanzato]
 Show that $u(x,t)=g(x-ct)+h(x+ct)$, with $g$ and $h$ any smooth functions, solves $u_{tt}=c^2u_{xx}$. What do the two pieces represent?
 >>> soluzione
 **In x.** $u_x=g'+h'$, $u_{xx}=g''+h''$.
@@ -223,21 +223,21 @@ Show that $u(x,t)=g(x-ct)+h(x+ct)$, with $g$ and $h$ any smooth functions, solve
 
 ## Did you get it? {#domande}
 
-::: domanda Counting the roads
+::: domanda Number of contributions in the chain rule
 $w$ depends on $x,y,z$, and each depends on $s$ and $t$. How many terms does $\tfrac{\partial w}{\partial s}$ have?
 ( ) Two. | Those are the final variables, $s$ and $t$; the terms correspond to the intermediate ones.
 (x) Three. | One for each intermediate variable through which $s$ acts.
 ( ) Six. | Those are the roads in total, counting also those of $t$.
 :::
 
-::: domanda Schwarz's theorem
+::: domanda Symmetry of mixed derivatives
 A student calculates $f_{xy}=2x$ and $f_{yx}=2y$ for a polynomial. What do we conclude?
 ( ) The polynomial violates the theorem. | Polynomials have continuous derivatives of every order.
 (x) There is an error in the calculations. | The two mixed derivatives must coincide: the comparison is a free check.
 ( ) Both are fine, it depends on the order. | For functions this regular the order is irrelevant.
 :::
 
-::: domanda Where the curve is vertical
+::: domanda Points with a vertical tangent
 For the curve $F(x,y)=0$, at a point $F_y=0$ and $F_x\neq0$. Then:
 ( ) The curve has a horizontal tangent. | That happens when it is $F_x$ that is zero.
 ( ) Near the point there is no curve. | The point is regular: it is enough to swap the roles of the variables.

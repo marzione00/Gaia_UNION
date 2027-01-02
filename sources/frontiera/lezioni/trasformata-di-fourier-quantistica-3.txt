@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un miliardo per un miliardo ¦ A billion by a billion
+::: problema Riduzione della matrice a poche porte ¦ Reduction of the matrix to few gates
 La matrice della trasformata su $30$ qubit ha un miliardo di righe e un miliardo di colonne, e nessuno zero. Scritta come elenco di numeri occuperebbe più memoria di tutti i calcolatori di una nazione. Quante porte servono per eseguirla?
 @ The matrix of the transform on $30$ qubits has a billion rows and a billion columns, and no zeros. Written as a list of numbers it would take more memory than all the computers of a nation. How many gates are needed to run it?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio il circuito agisce su un numero $x$ di quattro bit. A destra di ogni filo c'è la sua cifra, che a un certo punto diventa una lancetta. Il secondo cursore elimina le rotazioni fra qubit lontani.
 @ In the laboratory the circuit acts on a number $x$ of four bits. On the right of each wire is its digit, which at some point becomes a hand. The second slider removes the rotations between distant qubits.
-::: previsione Chi diventa lancetta per primo ¦ Which becomes a hand first
+::: previsione Ordine di trattamento dei qubit ¦ Order of treatment of the qubits
 Il circuito comincia dal qubit $3$, il più alto. Potrebbe cominciare dal qubit $0$?
 @ The circuit starts from qubit $3$, the highest. Could it start from qubit $0$?
 ( ) Sì, l'ordine dei qubit è indifferente.
@@ -88,7 +88,7 @@ Tenendo le rotazioni a distanza minore di $c$, lo stato finale dista da quello e
 :::
 **Se si legge subito dopo.** Quando la trasformata è l'ultima cosa prima della misura, le porte controllate spariscono del tutto. Un controllo si può misurare prima, invece che dopo, senza cambiare le probabilità. Basta allora leggere un qubit, e usare il bit ottenuto per decidere **a voce** quali rotazioni applicare ai successivi. Restano porte su un qubit solo e decisioni prese da un calcolatore ordinario: è la forma che usano le macchine vere, e la useremo per [leggere una fase](unit:stima-di-fase-2).
 @ **If we read right after.** When the transform is the last thing before the measurement, the controlled gates disappear altogether. A control can be measured before, instead of after, without changing the probabilities. It is then enough to read a qubit, and use the bit obtained to decide **ordinarily** which rotations to apply to the next ones. What is left are single-qubit gates and decisions taken by an ordinary computer: it is the form that real machines use, and we shall use it to [read a phase](unit:stima-di-fase-2).
-::: approfondimento La parentela con la trasformata veloce ¦ The kinship with the fast transform
+::: approfondimento Relazione con l'algoritmo di Cooley e Tukey ¦ Relation to the Cooley-Tukey algorithm
 L'algoritmo veloce di Cooley e Tukey divide un elenco in pari e dispari, trasforma le due metà e le ricombina con $\tfrac N2$ moltiplicazioni. Lo fa $n$ volte, per un totale di circa $\tfrac12Nn$ moltiplicazioni. Il circuito quantistico è la stessa ricetta: ogni livello corrisponde a una $H$ con le sue rotazioni. La differenza sta nel fatto che una porta su un qubit agisce in un colpo su tutte le $\tfrac N2$ coppie di ampiezze, e così ogni livello costa al più $n$ porte.
 @ The fast algorithm of Cooley and Tukey divides a list into even and odd, transforms the two halves and recombines them with $\tfrac N2$ multiplications. It does so $n$ times, for a total of about $\tfrac12Nn$ multiplications. The quantum circuit is the same recipe: each level corresponds to an $H$ with its rotations. The difference is that a gate on one qubit acts at one stroke on all the $\tfrac N2$ pairs of amplitudes, and so each level costs at most $n$ gates.
 :::
@@ -103,7 +103,7 @@ L'algoritmo veloce di Cooley e Tukey divide un elenco in pari e dispari, trasfor
 = $$\sum_{d=c}^{n-1}(n-d)\frac\pi{2^d}\le n\pi\sum_{d=c}^\infty\frac1{2^d}=\frac{2\pi n}{2^c}.\qquad\square$$
 
 # esempi
-::: esempio Undici, porta per porta ¦ Eleven, gate by gate
+::: esempio Esecuzione del circuito per $x=11$ ¦ Execution of the circuit for $x=11$
 $x=11=1011_2$ su quattro qubit. Segui la lancetta del qubit $3$.
 @ $x=11=1011_2$ on four qubits. Follow the hand of qubit $3$.
 **La H.** $x_3=1$: la lancetta va a $\tfrac12$.
@@ -113,7 +113,7 @@ $x=11=1011_2$ su quattro qubit. Segui la lancetta del qubit $3$.
 **Il risultato.** $\tfrac12+\tfrac18+\tfrac1{16}=\tfrac{11}{16}$, che è la lancetta del qubit $0$ nella forma a prodotto. Uno scambio la porta lì.
 @ **The result.** $\tfrac12+\tfrac18+\tfrac1{16}=\tfrac{11}{16}$, which is the hand of qubit $0$ in the product form. A swap takes it there.
 :::
-::: esempio Quante porte si tagliano ¦ How many gates are cut
+::: esempio Trasformata approssimata su $4096$ qubit ¦ Approximate transform on $4096$ qubits
 Per un registro di $4096$ qubit, quante rotazioni controllate ha la trasformata esatta? E tenendo le distanze minori di $25$?
 @ For a register of $4096$ qubits, how many controlled rotations does the exact transform have? And keeping the distances smaller than $25$?
 **L'esatta.** $\tfrac{4096\cdot4095}2=8\,386\,560$.
@@ -123,7 +123,7 @@ Per un registro di $4096$ qubit, quante rotazioni controllate ha la trasformata 
 **L'errore.** Al più $\tfrac{2\pi\cdot4096}{2^{25}}\approx7{,}7\cdot10^{-4}$. Con l'uno per cento delle porte si ottiene lo stesso stato, a meno di un millesimo.
 @ **The error.** At most $\tfrac{2\pi\cdot4096}{2^{25}}\approx7.7\cdot10^{-4}$. With one per cent of the gates the same state is obtained, within a thousandth.
 :::
-::: esempio Una lettura senza porte a due qubit ¦ A reading without two-qubit gates
+::: esempio Trasformata semiclassica ¦ Semiclassical transform
 Tre qubit, trasformata inversa e poi misura. Come si evitano i controlli?
 @ Three qubits, inverse transform and then measurement. How are the controls avoided?
 **Il primo.** Si comincia dal qubit la cui lancetta è $0{,}x_0$: una $H$, una lettura, e si conosce $x_0$.
@@ -176,21 +176,21 @@ La colonna dell'errore dà la distanza nel caso peggiore, sempre sotto il limite
 @ The error column gives the distance in the worst case, always below the bound of the law. With eight qubits the saving is minimal: for an error below a tenth almost all the rotations are needed. It pays to cut long registers, where the tiny rotations are the great majority.
 
 # errori
-::: errore Dimenticare gli scambi ¦ Forgetting the swaps
+::: errore Scambi finali omessi ¦ Final swaps omitted
 Senza scambi le lancette sono giuste e i fili rovesciati: la lettura esce con i bit in ordine inverso. Va bene ometterli, purché si rovesci il numero letto.
 @ Without swaps the hands are right and the wires reversed: the reading comes out with the bits in reverse order. It is fine to omit them, provided the number read is reversed.
 :::
-::: errore Scrivere l'angolo in giri e usarlo in radianti ¦ Writing the angle in turns and using it in radians
+::: errore Giri e radianti ¦ Turns and radians
 A distanza $d$ la lancetta avanza di $\tfrac1{2^{d+1}}$ di **giro**, cioè di $\tfrac\pi{2^d}$ radianti. Chi mette $\tfrac{2\pi}{2^d}$ usa il doppio dell'angolo giusto: con due qubit la $S$ diventa una $Z$.
 @ At distance $d$ the hand advances by $\tfrac1{2^{d+1}}$ of a **turn**, that is by $\tfrac\pi{2^d}$ radians. Whoever puts $\tfrac{2\pi}{2^d}$ uses twice the right angle: with two qubits the $S$ becomes a $Z$.
 :::
-::: errore Tenere le rotazioni minuscole per scrupolo ¦ Keeping the tiny rotations out of scruple
+::: errore Rotazioni trascurabili conservate ¦ Negligible rotations kept
 Ogni porta porta anche il suo errore. Una rotazione di un milionesimo eseguita con un errore di un millesimo peggiora il risultato: tagliarla è più preciso che tenerla.
 @ Every gate also brings its own error. A rotation of one millionth run with an error of one thousandth makes the result worse: cutting it is more precise than keeping it.
 :::
 
 # esercizi
-::: esercizio Il circuito su due qubit ¦ The circuit on two qubits [base]
+::: esercizio Circuito su due qubit ¦ Circuit on two qubits [base]
 Scrivi il circuito per $n=2$ e applicalo a $\ket{01}$. Confronta con la colonna $x=1$ della matrice.
 @ Write the circuit for $n=2$ and apply it to $\ket{01}$. Compare with the column $x=1$ of the matrix.
 >>> soluzione
@@ -203,7 +203,7 @@ Scrivi il circuito per $n=2$ e applicalo a $\ket{01}$. Confronta con la colonna 
 **Il confronto.** Svolgendo: $\tfrac12(1,i,-1,-i)$, che è la seconda colonna.
 @ **The comparison.** Expanding: $\tfrac12(1,i,-1,-i)$, which is the second column.
 :::
-::: esercizio Contare ¦ Counting [base]
+::: esercizio Conteggio delle porte ¦ Gate count [base]
 Quante $H$, quante rotazioni controllate e quanti scambi servono per $n=10$? E per $n=100$?
 @ How many $H$, how many controlled rotations and how many swaps are needed for $n=10$? And for $n=100$?
 >>> soluzione
@@ -213,7 +213,7 @@ Quante $H$, quante rotazioni controllate e quanti scambi servono per $n=10$? E p
 **Cento.** $100$, $\tfrac{100\cdot99}2=4950$, $50$. La matrice avrebbe $2^{200}$ numeri.
 @ **A hundred.** $100$, $\tfrac{100\cdot99}2=4950$, $50$. The matrix would have $2^{200}$ numbers.
 :::
-::: esercizio Dove tagliare ¦ Where to cut [medio]
+::: esercizio Scelta della distanza di taglio ¦ Choice of the cut-off distance [medio]
 Per $n=20$ vuoi un errore sotto $0{,}01$. Quale taglio garantisce il risultato secondo la legge? Quante rotazioni restano?
 @ For $n=20$ you want an error below $0.01$. Which cut guarantees the result according to the law? How many rotations are left?
 >>> soluzione
@@ -223,7 +223,7 @@ Per $n=20$ vuoi un errore sotto $0{,}01$. Quale taglio garantisce il risultato s
 **Le rotazioni.** Distanze da $1$ a $13$: $\sum(20-d)=13\cdot20-91=169$ su $190$. Con pochi qubit il risparmio è piccolo; cresce con $n$, perché il taglio aumenta soltanto come il logaritmo.
 @ **The rotations.** Distances from $1$ to $13$: $\sum(20-d)=13\cdot20-91=169$ out of $190$. With few qubits the saving is small; it grows with $n$, because the cut only increases like the logarithm.
 :::
-::: esercizio Che cosa si esegue insieme ¦ What runs together [medio]
+::: esercizio Profondità del circuito ¦ Depth of the circuit [medio]
 Nel circuito su quattro qubit la $H$ del qubit $2$ può partire prima che siano finite le rotazioni del qubit $3$. Quando, esattamente? Trova la profondità del circuito su $n$ qubit, senza scambi.
 @ In the circuit on four qubits the $H$ of qubit $2$ can start before the rotations of qubit $3$ are finished. When, exactly? Find the depth of the circuit on $n$ qubits, without swaps.
 >>> soluzione
@@ -236,7 +236,7 @@ Nel circuito su quattro qubit la $H$ del qubit $2$ può partire prima che siano 
 **La profondità.** L'ultimo a finire è il qubit $0$: $2n-1$. Le porte crescono come $n^2$, il tempo soltanto come $n$.
 @ **The depth.** The last to finish is qubit $0$: $2n-1$. The gates grow as $n^2$, the time only as $n$.
 :::
-::: esercizio Misurare prima ¦ Measuring first [avanzato]
+::: esercizio Misura anticipata dei controlli ¦ Early measurement of the controls [avanzato]
 Dimostra che misurare il controllo di una $P(\varphi)$ controllata prima della porta, e applicare $P(\varphi)$ soltanto se è uscito $1$, dà le stesse probabilità che eseguire la porta e misurare il controllo dopo.
 @ Prove that measuring the control of a controlled $P(\varphi)$ before the gate, and applying $P(\varphi)$ only if $1$ came out, gives the same probabilities as running the gate and measuring the control afterwards.
 >>> soluzione
@@ -251,7 +251,7 @@ Dimostra che misurare il controllo di una $P(\varphi)$ controllata prima della p
 :::
 
 # domande
-::: domanda L'ordine del circuito ¦ The order of the circuit
+::: domanda Ordine delle rotazioni e delle porte di Hadamard ¦ Order of the rotations and Hadamard gates
 Perché le rotazioni sul qubit più alto vengono prima delle $H$ sugli altri?
 @ Why do the rotations on the highest qubit come before the $H$ on the others?
 ( ) Perché il qubit più alto è il più fragile. | L'ordine dipende dal contenuto dei qubit, qualunque sia la loro qualità.
@@ -261,7 +261,7 @@ Perché le rotazioni sul qubit più alto vengono prima delle $H$ sugli altri?
 ( ) Per ridurre la profondità. | L'ordine inverso darebbe un'altra trasformazione.
 @ To reduce the depth. | The reverse order would give another transformation.
 :::
-::: domanda Il prezzo del taglio ¦ The price of the cut
+::: domanda Errore introdotto dal taglio ¦ Error introduced by the cut-off
 Togliendo le rotazioni a distanza $20$ o più, che cosa si perde?
 @ By removing the rotations at distance $20$ or more, what is lost?
 ( ) I bit più bassi della lettura. | Le letture sono quasi identiche, in tutte le cifre.
@@ -271,7 +271,7 @@ Togliendo le rotazioni a distanza $20$ o più, che cosa si perde?
 ( ) La possibilità di trasformare le sovrapposizioni. | Il circuito resta lineare, e lievemente diverso.
 @ The possibility of transforming superpositions. | The circuit stays linear, and slightly different.
 :::
-::: domanda Trasformata e misura ¦ Transform and measurement
+::: domanda Semplificazioni prima della misura ¦ Simplifications before the measurement
 La trasformata è l'ultima operazione prima di leggere. Che cosa permette di togliere le porte a due qubit?
 @ The transform is the last operation before reading. What allows the two-qubit gates to be removed?
 ( ) Il fatto che i qubit sono indipendenti. | In generale lo stato da trasformare è intrecciato.

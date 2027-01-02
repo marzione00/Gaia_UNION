@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un errore di misura in due direzioni
+::: problema Errore su un volume cilindrico
 Un serbatoio cilindrico ha raggio $5$ metri e altezza $10$. Il raggio è misurato con un errore fino a $5$ centimetri, l'altezza con uno fino a $10$. Di quanto può sbagliare il volume? Per una variabile la risposta è la retta tangente. Con due serve un piano, e prima di usarlo occorre sapere quando una superficie ne possiede uno.
 :::
 
@@ -31,7 +31,7 @@ L'analogia della piastrella ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Dieci volte più vicino
+::: previsione Ordine dell'errore del piano tangente
 Per una superficie liscia il piano tangente a distanza $0{,}1$ dal punto sbaglia di $0{,}02$. A distanza $0{,}01$ sbaglia di circa:
 ( ) $0{,}002$
 (x) $0{,}0002$
@@ -89,7 +89,7 @@ Polinomi, esponenziali, seni, e tutto ciò che si ottiene componendoli lontano d
 
 Il differenziale è lo strumento delle stime. Per piccole variazioni $\Delta f\approx f_x\,\Delta x+f_y\,\Delta y$: ogni variabile contribuisce per conto suo, e i contributi si sommano. L'errore dell'approssimazione è di secondo ordine.
 
-::: approfondimento Che cosa conserva un ingrandimento
+::: approfondimento Matrice jacobiana
 Una funzione che manda il piano nel piano, $(x,y)\mapsto(u,v)$, ha quattro derivate parziali, che stanno in una matrice: la **jacobiana**. Da molto vicino la trasformazione somiglia a quella matrice, e tutto ciò che si sa delle applicazioni lineari diventa utile per quelle curve: il determinante dice di quanto si dilatano le aree, gli autovalori se un punto fisso attrae o respinge. Le carte geografiche ne sono un esempio antico. Quella di Mercatore, del 1569, stira le regioni lontane dall'equatore, e in ogni punto la sua jacobiana è un multiplo di una rotazione: le forme piccole e gli angoli della bussola si conservano, le aree no. Gauss dimostrò nel 1827 che una carta senza alcuna deformazione è impossibile, perché la curvatura della sfera si misura restando sulla superficie, e un foglio ne è privo.
 :::
 
@@ -103,7 +103,7 @@ A ogni parentesi si applica il teorema del valor medio per una variabile: la pri
 
 ## Esempi svolti {#esempi}
 
-::: esempio Il serbatoio
+::: esempio Differenziale del volume di un cilindro
 $V=\pi r^2h$ con $r=5$, $h=10$, errori $\Delta r=0{,}05$ e $\Delta h=0{,}1$.
 
 **Le parziali.** $V_r=2\pi rh=314$, $V_h=\pi r^2=78{,}5$.
@@ -113,7 +113,7 @@ $V=\pi r^2h$ con $r=5$, $h=10$, errori $\Delta r=0{,}05$ e $\Delta h=0{,}1$.
 **Dove investire.** Il raggio pesa il doppio, pur essendo misurato meglio. In termini relativi $\tfrac{\Delta V}V\approx2\tfrac{\Delta r}r+\tfrac{\Delta h}h=2\%+1\%$: l'esponente diventa un moltiplicatore.
 :::
 
-::: esempio Una radice a memoria
+::: esempio Stima di una radice con il differenziale
 Stimare $\sqrt{3{,}02^2+3{,}97^2}$ senza calcolatrice.
 
 **Il punto comodo.** $f=\sqrt{x^2+y^2}$ in $(3,4)$ vale $5$; $f_x=\tfrac x f=0{,}6$, $f_y=\tfrac y f=0{,}8$.
@@ -123,7 +123,7 @@ Stimare $\sqrt{3{,}02^2+3{,}97^2}$ senza calcolatrice.
 **La stima.** $4{,}988$. Il valore vero è $4{,}98812$, con uno scarto di un decimillesimo.
 :::
 
-::: esempio Un limite negato e uno dimostrato
+::: esempio Esistenza di limiti in due variabili
 Studiare in $(0,0)$ le funzioni $f=\tfrac{x^2y}{x^4+y^2}$ e $g=\tfrac{x^2y}{x^2+y^2}$.
 
 **La prima, lungo le rette.** Con $y=mx$ si ha $\tfrac{mx}{x^2+m^2}\to0$: ogni retta dà zero.
@@ -164,21 +164,21 @@ La prima supera l'esame. Il cono no, con qualunque piano. La terza è la più is
 
 ## Gli errori tipici {#errori}
 
-::: errore Dedurre la continuità dalle parziali
+::: errore Continuità dedotta dalle derivate parziali
 In una variabile derivabile implica continua. In due le parziali possono esistere e la funzione saltare: serve la differenziabilità, o parziali continue.
 :::
 
-::: errore Controllare un limite soltanto lungo le rette
+::: errore Limite verificato soltanto lungo rette
 $\tfrac{x^2y}{x^4+y^2}$ dà zero su ogni retta e $\tfrac12$ sulla parabola. Le strade servono a smentire; per confermare serve una maggiorazione.
 :::
 
-::: errore Usare il piano lontano dal punto
+::: errore Piano tangente usato lontano dal punto
 Per il serbatoio con un errore di un metro sul raggio il differenziale dà $314$ metri cubi, il conto esatto $346$. Il secondo ordine cresce con il quadrato.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Scrivere un piano tangente [base]
+::: esercizio Equazione di un piano tangente [base]
 Trova il piano tangente a $z=x^2+3xy$ in $(1,2)$ e usalo per stimare $f(1{,}1;\,1{,}9)$.
 >>> soluzione
 **Il piano.** $f=7$, $f_x=2x+3y=8$, $f_y=3x=3$: $z=7+8(x-1)+3(y-2)$.
@@ -186,7 +186,7 @@ Trova il piano tangente a $z=x^2+3xy$ in $(1,2)$ e usalo per stimare $f(1{,}1;\,
 **La stima.** $7+0{,}8-0{,}3=7{,}5$. Il valore esatto è $1{,}21+6{,}27=7{,}48$.
 :::
 
-::: esercizio Errori relativi [base]
+::: esercizio Propagazione degli errori relativi [base]
 La resistenza si misura come $R=\tfrac VI$, con $V$ incerto del $2\%$ e $I$ del $3\%$. Quanto può essere l'incertezza relativa su $R$?
 >>> soluzione
 **Il differenziale.** $\Delta R\approx\tfrac{\Delta V}I-\tfrac{V\,\Delta I}{I^2}$.
@@ -194,7 +194,7 @@ La resistenza si misura come $R=\tfrac VI$, con $V$ incerto del $2\%$ e $I$ del 
 **In relativo.** Dividendo per $R$: $\tfrac{\Delta R}R\approx\tfrac{\Delta V}V-\tfrac{\Delta I}I$. Nel caso peggiore i due errori hanno segno opposto e si sommano: $5\%$.
 :::
 
-::: esercizio Due limiti nell'origine [medio]
+::: esercizio Limiti nell'origine [medio]
 Studia per $(x,y)\to(0,0)$ le funzioni $\tfrac{x^2-y^2}{x^2+y^2}$ e $\tfrac{x^3+y^3}{x^2+y^2}$.
 >>> soluzione
 **La prima.** Lungo l'asse $x$ vale $1$, lungo l'asse $y$ vale $-1$: il limite manca.
@@ -202,7 +202,7 @@ Studia per $(x,y)\to(0,0)$ le funzioni $\tfrac{x^2-y^2}{x^2+y^2}$ e $\tfrac{x^3+
 **La seconda.** In polari è $r(\cos^3\theta+\sin^3\theta)$, in valore assoluto al massimo $2r$: tende a $0$.
 :::
 
-::: esercizio La normale a una superficie [medio]
+::: esercizio Vettore normale a una superficie [medio]
 La sfera $x^2+y^2+z^2=14$ passa per $(1,2,3)$. Trova un vettore perpendicolare e il piano tangente in quel punto.
 >>> soluzione
 **L'idea.** La sfera è una superficie di livello di $F=x^2+y^2+z^2$, e il gradiente è perpendicolare ai livelli.
@@ -212,7 +212,7 @@ La sfera $x^2+y^2+z^2=14$ passa per $(1,2,3)$. Trova un vettore perpendicolare e
 **Il piano.** $1(x-1)+2(y-2)+3(z-3)=0$, cioè $x+2y+3z=14$.
 :::
 
-::: esercizio Tutte le direzioni, e nessun piano [avanzato]
+::: esercizio Derivate direzionali senza differenziabilità [avanzato]
 Per $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calcola la derivata in ogni direzione nell'origine e mostra che $g$ non è differenziabile lì.
 >>> soluzione
 **Le direzioni.** Lungo $\mathbf u=(\cos\theta,\sin\theta)$: $g(t\mathbf u)=t\cos^2\theta\sin\theta$, quindi $D_{\mathbf u}g=\cos^2\theta\sin\theta$. Esistono tutte.
@@ -224,21 +224,21 @@ Per $g=\tfrac{x^2y}{x^2+y^2}$, $g(0,0)=0$, calcola la derivata in ogni direzione
 
 ## Hai capito? {#domande}
 
-::: domanda Che cosa garantisce il criterio
+::: domanda Criterio di differenziabilità
 $f_x$ e $f_y$ sono continue in tutto il piano. Allora:
 (x) $f$ è differenziabile ovunque, e quindi anche continua. | È il criterio di riconoscimento.
 ( ) $f$ coincide con il suo piano tangente. | Vale soltanto per le funzioni di primo grado.
 ( ) $f$ è continua, e per la differenziabilità serve altro. | Le parziali continue bastano per entrambe.
 :::
 
-::: domanda Smentire un limite
+::: domanda Confutazione di un limite
 Si trovano due curve per l'origine lungo le quali $f$ tende a $1$ e a $1{,}001$. Si conclude che:
 ( ) Il limite è circa $1$. | Un limite è un numero solo, e qui i candidati sono due.
 (x) Il limite manca. | Due strade con valori diversi bastano, per quanto vicini siano i valori.
 ( ) Servono altre strade per decidere. | Per smentire ne bastano due.
 :::
 
-::: domanda Il peso di un esponente
+::: domanda Esponenti ed errore relativo
 Il periodo di un pendolo è $T=2\pi\sqrt{\tfrac\ell g}$. Un errore dell'$1\%$ su $\ell$ produce su $T$ un errore di circa:
 ( ) $1\%$ | Varrebbe per una proporzionalità diretta.
 (x) $0{,}5\%$ | L'esponente di $\ell$ è $\tfrac12$, e moltiplica l'errore relativo.

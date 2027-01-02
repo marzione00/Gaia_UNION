@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Dividere per una matrice ¦ Dividing by a matrix
+::: problema Equazione matriciale e inversa ¦ Matrix equation and inverse
 Con i numeri l'equazione $5x=20$ si risolve dividendo per $5$. Un sistema lineare ha la stessa faccia, $A\vect{x}=\vect{b}$. Si può «dividere per $A$»? Quali regole dell'algebra dei numeri restano vere per le matrici, e quali cadono?
 @ With numbers the equation $5x=20$ is solved by dividing by $5$. A linear system has the same look, $A\vect{x}=\vect{b}$. Can we “divide by $A$”? Which rules of the algebra of numbers remain true for matrices, and which fall?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ A code can be deciphered or it cannot. With measured numbers there is a middle ground: an almost zero determinant admits an inverse on paper, and in the calculation it magnifies every error.
 
 # esperimento
-::: previsione Quando il quadrato sparisce ¦ When the square disappears
+::: previsione Annullamento del determinante ¦ Vanishing of the determinant
 La matrice $\begin{pmatrix}2&1\\1&d\end{pmatrix}$ ha $d$ variabile. Per quale valore di $d$ il quadrato unitario si riduce a un segmento?
 @ The matrix $\begin{pmatrix}2&1\\1&d\end{pmatrix}$ has a variable $d$. For which value of $d$ does the unit square reduce to a segment?
 ( ) $d=0$
@@ -108,7 +108,7 @@ Dalle tre proprietà discendono tutte le altre. Le più usate dicono come si com
 @ | two equal rows, or a zero row | it equals $0$ |
 | matrice triangolare | è il prodotto degli elementi sulla diagonale |
 @ | triangular matrix | it is the product of the elements on the diagonal |
-::: approfondimento Una formula con tutte le permutazioni ¦ A formula with all the permutations
+::: approfondimento Formula di Leibniz ¦ Leibniz formula
 Dalle tre proprietà si ricava anche una formula esplicita. Per una matrice $3\times 3$ è una somma di sei prodotti, ciascuno con un elemento per riga e uno per colonna: tre con il segno più e tre con il segno meno, secondo il numero di scambi che servono per rimettere in ordine le colonne. Per $n$ righe gli addendi sono $n!$, uno per ogni permutazione. Con $n=4$ sono $24$, con $n=10$ già più di tre milioni. La formula è utile per ragionare: mostra che il determinante dipende con continuità dagli elementi, e che una matrice di numeri interi ha determinante intero. Per calcolare si usano le mosse sulle righe.
 @ The three properties also yield an explicit formula. For a $3\times 3$ matrix it is a sum of six products, each with one element per row and one per column: three with a plus sign and three with a minus sign, according to the number of swaps needed to put the columns back in order. For $n$ rows the terms are $n!$, one for each permutation. With $n=4$ there are $24$, with $n=10$ already more than three million. The formula is useful for reasoning: it shows that the determinant depends continuously on the elements, and that a matrix of whole numbers has a whole determinant. For calculation the moves on rows are used.
 :::
@@ -132,7 +132,7 @@ Con $\operatorname{rg}A=n$ ogni sistema $A\vect{x}=\vect{e}_j$ ha una soluzione 
 @ With $\operatorname{rg}A=n$ every system $A\vect{x}=\vect{e}_j$ has a unique solution; the $n$ solutions, placed as columns, form a matrix $B$ with $AB=I$. Also $BA=I$: indeed $A(BA-I)=(AB)A-A=0$, and every column of $BA-I$ solves $A\vect{x}=\vect{0}$, which has only the zero solution. Conversely, if $A$ is invertible, from $A\vect{x}=\vect{0}$ follows $\vect{x}=A^{-1}\vect{0}=\vect{0}$, so there are no free unknowns and $\operatorname{rg}A=n$. $\square$
 
 # esempi
-::: esempio Un'inversa e un sistema ¦ An inverse and a system
+::: esempio Inversa e soluzione di un sistema ¦ Inverse and solution of a system
 Trovare l'inversa di $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ e risolvere $A\vect{x}=(1,4)$.
 @ Find the inverse of $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ and solve $A\vect{x}=(1,4)$.
 **Il determinante.** $3\cdot 2-5\cdot 1=1$.
@@ -142,7 +142,7 @@ Trovare l'inversa di $A=\begin{pmatrix}3&5\\1&2\end{pmatrix}$ e risolvere $A\vec
 **La soluzione.** $\vect{x}=A^{-1}(1,4)=(2-20,\;-1+12)=(-18,11)$. Controllo: $-54+55=1$ e $-18+22=4$.
 @ **The solution.** $\vect{x}=A^{-1}(1,4)=(2-20,\;-1+12)=(-18,11)$. Check: $-54+55=1$ and $-18+22=4$.
 :::
-::: esempio Un determinante tre per tre con le mosse ¦ A three by three determinant with moves
+::: esempio Determinante con operazioni elementari ¦ Determinant by elementary operations
 Calcolare $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
 @ Calculate $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
 **Le mosse.** $R_2\leftarrow R_2-2R_1$ e $R_3\leftarrow R_3-R_1$ conservano il determinante e danno le righe $(0,1,2)$ e $(0,-2,-2)$. Con $R_3\leftarrow R_3+2R_2$ la terza diventa $(0,0,2)$.
@@ -150,7 +150,7 @@ Calcolare $\det\begin{pmatrix}1&2&3\\2&5&8\\1&0&1\end{pmatrix}$.
 **La lettura.** La matrice è triangolare, con $1$, $1$, $2$ sulla diagonale: il determinante è $2$. Il solido costruito sulle tre righe ha volume $2$.
 @ **The reading.** The matrix is triangular, with $1$, $1$, $2$ on the diagonal: the determinant is $2$. The solid built on the three rows has volume $2$.
 :::
-::: esempio L'inversa di un prodotto ¦ The inverse of a product
+::: esempio Inversa di una composizione ¦ Inverse of a composition
 Se $A$ e $B$ sono invertibili, chi è l'inversa di $BA$?
 @ If $A$ and $B$ are invertible, what is the inverse of $BA$?
 **Il ragionamento.** Chi ha infilato le calze e poi le scarpe si toglie prima le scarpe. Per annullare «prima $A$, poi $B$» si annulla prima $B$: la candidata è $A^{-1}B^{-1}$.
@@ -159,7 +159,7 @@ Se $A$ e $B$ sono invertibili, chi è l'inversa di $BA$?
 @ **The verification.** $(A^{-1}B^{-1})(BA)=A^{-1}(B^{-1}B)A=A^{-1}IA=I$.
 :::
 
-::: esempio Una matrice che conta i cammini ¦ A matrix that counts paths
+::: esempio Potenze della matrice di adiacenza ¦ Powers of the adjacency matrix
 Tre rifugi sono collegati da sentieri: dal primo si va al secondo e al terzo, dal secondo al terzo, dal terzo al primo. In quanti modi si va da un rifugio a un altro con due tappe esatte?
 @ Three mountain huts are linked by paths: from the first one goes to the second and to the third, from the second to the third, from the third to the first. In how many ways can one go from one hut to another in exactly two stages?
 **La tabella.** Si scrive $1$ nella riga $i$, colonna $j$, quando un sentiero va da $i$ a $j$: $A=\begin{pmatrix}0&1&1\\0&0&1\\1&0&0\end{pmatrix}$.
@@ -172,21 +172,21 @@ $$A^2=\begin{pmatrix}1&0&1\\1&0&0\\0&1&1\end{pmatrix}.$$
 :::
 
 # errori
-::: errore Semplificare senza chiedere il permesso ¦ Cancelling without permission
+::: errore Cancellazione di un fattore non invertibile ¦ Cancellation of a non-invertible factor
 Da $AB=AC$ si conclude $B=C$ soltanto se $A$ è invertibile, moltiplicando a sinistra per $A^{-1}$. Con $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ le matrici $B=\begin{pmatrix}1&1\\2&2\end{pmatrix}$ e $C=\begin{pmatrix}1&1\\5&7\end{pmatrix}$ danno lo stesso prodotto.
 @ From $AB=AC$ we conclude $B=C$ only if $A$ is invertible, multiplying on the left by $A^{-1}$. With $A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ the matrices $B=\begin{pmatrix}1&1\\2&2\end{pmatrix}$ and $C=\begin{pmatrix}1&1\\5&7\end{pmatrix}$ give the same product.
 :::
-::: errore Sviluppare il quadrato come con i numeri ¦ Expanding the square as with numbers
+::: errore Quadrato di una somma di matrici ¦ Square of a sum of matrices
 $(A+B)^2$ è $A^2+AB+BA+B^2$. I due termini centrali si riuniscono in $2AB$ soltanto quando le matrici si scambiano.
 @ $(A+B)^2$ is $A^2+AB+BA+B^2$. The two middle terms merge into $2AB$ only when the matrices commute.
 :::
-::: errore Portare fuori un fattore una volta sola ¦ Taking out a factor only once
+::: errore Determinante di un multiplo scalare ¦ Determinant of a scalar multiple
 Moltiplicare per $k$ tutta la matrice significa moltiplicare per $k$ ogni riga. Quindi $\det(kA)=k^n\det A$: per una matrice $3\times 3$ raddoppiata il determinante diventa otto volte più grande, come il volume di un cubo con lo spigolo doppio.
 @ Multiplying the whole matrix by $k$ means multiplying every row by $k$. Hence $\det(kA)=k^n\det A$: for a doubled $3\times 3$ matrix the determinant becomes eight times larger, like the volume of a cube with a doubled edge.
 :::
 
 # esercizi
-::: esercizio Dimensioni compatibili ¦ Compatible sizes [base]
+::: esercizio Dimensioni compatibili con il prodotto ¦ Dimensions compatible with the product [base]
 $A$ è $2\times 3$, $B$ è $3\times 4$, $C$ è $4\times 2$. Quali prodotti di due matrici esistono e quali dimensioni hanno?
 @ $A$ is $2\times 3$, $B$ is $3\times 4$, $C$ is $4\times 2$. Which products of two matrices exist and what are their sizes?
 >>> soluzione
@@ -199,7 +199,7 @@ $A$ è $2\times 3$, $B$ è $3\times 4$, $C$ è $4\times 2$. Quali prodotti di du
 **Gli altri.** $BA$, $CB$, $AC$ chiedono numeri uguali dove ce ne sono di diversi: $4$ e $2$, $2$ e $3$, $3$ e $4$.
 @ **The others.** $BA$, $CB$, $AC$ require equal numbers where there are different ones: $4$ and $2$, $2$ and $3$, $3$ and $4$.
 :::
-::: esercizio Invertibile o no ¦ Invertible or not [base]
+::: esercizio Invertibilità al variare di un parametro ¦ Invertibility as a parameter varies [base]
 Per quali $k$ la matrice $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ è invertibile?
 @ For which $k$ is the matrix $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ invertible?
 >>> soluzione
@@ -209,7 +209,7 @@ Per quali $k$ la matrice $\begin{pmatrix}k&4\\1&k\end{pmatrix}$ è invertibile?
 **La condizione.** Si annulla per $k=2$ e $k=-2$. Per ogni altro valore la matrice è invertibile.
 @ **The condition.** It vanishes for $k=2$ and $k=-2$. For every other value the matrix is invertible.
 :::
-::: esercizio Determinanti senza conti ¦ Determinants without calculation [medio]
+::: esercizio Proprietà del determinante ¦ Properties of the determinant [medio]
 Si sa che $\det A=5$, con $A$ di dimensione $3\times 3$. Trova $\det(2A)$, $\det(A^2)$, $\det(A^{-1})$ e il determinante della matrice ottenuta scambiando le prime due righe di $A$.
 @ We know that $\det A=5$, with $A$ of size $3\times 3$. Find $\det(2A)$, $\det(A^2)$, $\det(A^{-1})$ and the determinant of the matrix obtained by swapping the first two rows of $A$.
 >>> soluzione
@@ -225,7 +225,7 @@ Si sa che $\det A=5$, con $A$ di dimensione $3\times 3$. Trova $\det(2A)$, $\det
 **Lo scambio.** Il segno cambia: $-5$.
 @ **The swap.** The sign changes: $-5$.
 :::
-::: esercizio Una matrice che soddisfa un'equazione ¦ A matrix that satisfies an equation [medio]
+::: esercizio Inversa da un'equazione polinomiale ¦ Inverse from a polynomial equation [medio]
 La matrice $A$ soddisfa $A^2-3A+I=0$. Mostra che è invertibile e scrivi $A^{-1}$ senza conoscere $A$.
 @ The matrix $A$ satisfies $A^2-3A+I=0$. Show that it is invertible and write $A^{-1}$ without knowing $A$.
 >>> soluzione
@@ -238,7 +238,7 @@ La matrice $A$ soddisfa $A^2-3A+I=0$. Mostra che è invertibile e scrivi $A^{-1}
 **Un esempio.** $\begin{pmatrix}1&1\\1&2\end{pmatrix}$ ha traccia $3$ e determinante $1$, e soddisfa l'equazione. La sua inversa è $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$, che è proprio $3I-A$.
 @ **An example.** $\begin{pmatrix}1&1\\1&2\end{pmatrix}$ has trace $3$ and determinant $1$, and satisfies the equation. Its inverse is $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$, which is exactly $3I-A$.
 :::
-::: esercizio Un determinante che ricorda le radici ¦ A determinant that remembers the roots [avanzato]
+::: esercizio Determinante di Vandermonde ¦ Vandermonde determinant [avanzato]
 Mostra che $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(c-b)$.
 @ Show that $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)(c-b)$.
 >>> soluzione
@@ -256,7 +256,7 @@ Mostra che $\det\begin{pmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{pmatrix}=(b-a)(c-a)
 :::
 
 # domande
-::: domanda Dal lato giusto ¦ On the correct side
+::: domanda Posizione dell'inversa nel prodotto ¦ Position of the inverse in the product
 $A$ è invertibile e $AX=B$. Quanto vale $X$?
 @ $A$ is invertible and $AX=B$. What is $X$?
 (x) $A^{-1}B$ | Si moltiplica a sinistra: $A^{-1}AX=X$, e a destra resta $A^{-1}B$.
@@ -266,7 +266,7 @@ $A$ è invertibile e $AX=B$. Quanto vale $X$?
 ( ) $\dfrac{B}{A}$ | La scrittura è ambigua, perché confonde $A^{-1}B$ con $BA^{-1}$, che di solito sono diverse.
 @ $\dfrac{B}{A}$ | The notation is ambiguous, because it confuses $A^{-1}B$ with $BA^{-1}$, which are usually different.
 :::
-::: domanda Righe proporzionali ¦ Proportional rows
+::: domanda Determinante con righe proporzionali ¦ Determinant with proportional rows
 In una matrice $4\times 4$ la terza riga è il doppio della prima. Che cosa se ne deduce?
 @ In a $4\times 4$ matrix the third row is twice the first. What follows?
 ( ) Il determinante vale $2$. | Raccogliendo il $2$ restano due righe uguali, e il determinante è $2\cdot 0$.
@@ -276,7 +276,7 @@ In una matrice $4\times 4$ la terza riga è il doppio della prima. Che cosa se n
 (x) La matrice è priva di inversa. | Con $R_3\leftarrow R_3-2R_1$ compare una riga nulla: determinante zero e rango minore di $4$.
 @ The matrix has no inverse. | With $R_3\leftarrow R_3-2R_1$ a zero row appears: zero determinant and rank less than $4$.
 :::
-::: domanda Somma e inversa ¦ Sum and inverse
+::: domanda Invertibilità di una somma ¦ Invertibility of a sum
 $A$ e $B$ sono invertibili. Che cosa è vero per $A+B$?
 @ $A$ and $B$ are invertible. What is true of $A+B$?
 ( ) È invertibile, con inversa $A^{-1}+B^{-1}$. | Già con i numeri $\tfrac12+\tfrac13$ è diverso da $\tfrac15$.

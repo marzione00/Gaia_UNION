@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un segreto ben tenuto ¦ A well-kept secret
+::: problema Stato di una parte di coppia intrecciata ¦ State of one part of an entangled pair
 Ada e Bruno hanno due qubit nello stato $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Dello stato si sa tutto: è scritto qui, senza monete né sorgenti difettose. Ada ha soltanto il suo qubit. Quale stato ha?
 @ Ada and Bruno have two qubits in the state $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$. Everything is known about the state: it is written here, with no coins and no faulty sources. Ada has only her own qubit. What state does it have?
 :::
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 # esperimento
 Nel laboratorio la coppia è $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$. Bruno sceglie una direzione e misura: le due frecce sono gli stati che restano ad Ada, uno per ogni risposta. Il punto verde è ciò che Ada ha finché Bruno tace.
 @ In the laboratory the pair is $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$. Bruno chooses a direction and measures: the two arrows are the states left to Ada, one for each answer. The green point is what Ada has as long as Bruno says nothing.
-::: previsione Bruno cambia strumento ¦ Bruno changes instrument
+::: previsione Scelta dello strumento remoto ¦ Choice of the remote instrument
 Con il legame al massimo, Bruno passa dalla direzione $0°$ alla direzione $90°$. Come cambia la quota di $0$ che legge Ada?
 @ With the bond at its maximum, Bruno goes from direction $0°$ to direction $90°$. How does the share of $0$ read by Ada change?
 ( ) Passa dal $100\%$ al $50\%$.
@@ -105,7 +105,7 @@ Con le monete ordinarie accade il contrario: chi sa tutto della coppia sa tutto 
 4. Ricava il punto, la lunghezza $\ell$ e i pesi $\tfrac{1\pm\ell}2$.
 @ Obtain the point, the length $\ell$ and the weights $\tfrac{1\pm\ell}2$.
 :::
-::: approfondimento Metà di venti qubit ¦ Half of twenty qubits
+::: approfondimento Stati ridotti di un sistema casuale ¦ Reduced states of a random system
 Prendi venti qubit in uno stato puro scelto a caso e guardane dieci. Quanto sono ignoti? Al massimo dieci bit. Don Page calcolò nel $1993$ la media: circa $9{,}28$ bit, cioè il massimo meno $0{,}72$. Più il sistema è grande, più ogni sua metà somiglia al puro caso, anche se l'intero è uno stato preciso. È uno dei modi in cui si spiega perché un pezzo di materia isolato appaia caldo e disordinato a chi ne osserva una parte.
 @ Take twenty qubits in a pure state chosen at random and look at ten of them. How unknown are they? At most ten bits. Don Page computed the average in $1993$: about $9.28$ bits, that is the maximum minus $0.72$. The larger the system, the more each half of it resembles pure chance, even though the whole is a definite state. It is one of the ways of explaining why an isolated piece of matter looks hot and disordered to whoever observes a part of it.
 :::
@@ -121,7 +121,7 @@ Prendi venti qubit in uno stato puro scelto a caso e guardane dieci. Quanto sono
 @ **Equal entropies.** With the singular values $M=\sigma_0u_0v_0^{\mathsf T}+\sigma_1u_1v_1^{\mathsf T}$. Then $MM^\dagger$ has eigenvalues $\sigma_0^2,\sigma_1^2$, and Bruno's matrix, $M^{\mathsf T}M^*$, the same ones. $\square$
 
 # esempi
-::: esempio Una coppia sbilanciata ¦ An unbalanced pair
+::: esempio Stato ridotto di una coppia sbilanciata ¦ Reduced state of an unbalanced pair
 La coppia è $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Trova $\rho_A$ e l'entropia. Poi Bruno misura lungo $\ket+,\ket-$: che cosa riceve Ada?
 @ The pair is $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Find $\rho_A$ and the entropy. Then Bruno measures along $\ket+,\ket-$: what does Ada receive?
 **La metà.** Righe $(\tfrac{\sqrt3}2,0)$ e $(0,\tfrac12)$: $\rho_A=\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$, entropia $0{,}81$ bit.
@@ -131,7 +131,7 @@ La coppia è $\tfrac{\sqrt3}2\ket{00}+\tfrac12\ket{11}$. Trova $\rho_A$ e l'entr
 **La lettura.** Sono i due stati a $\pm60°$, che alla pari danno $z=\tfrac12$: di nuovo $\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$. Sono le due ricette della lezione precedente, e Bruno sceglie quale usare.
 @ **The reading.** They are the two states at $\pm60°$, which half and half give $z=\tfrac12$: again $\begin{pmatrix}\tfrac34&0\\0&\tfrac14\end{pmatrix}$. They are the two recipes of the previous lesson, and Bruno chooses which to use.
 :::
-::: esempio Tre termini ¦ Three terms
+::: esempio Stato ridotto con tre termini ¦ Reduced state with three terms
 $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Trova $\rho_A$, la lunghezza e il legame.
 @ $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Find $\rho_A$, the length and the bond.
 **La matrice.** Righe $\tfrac1{\sqrt3}(1,1)$ e $\tfrac1{\sqrt3}(1,0)$: $\rho_A=\tfrac13\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
@@ -141,7 +141,7 @@ $\ket\Psi=\tfrac{\ket{00}+\ket{01}+\ket{10}}{\sqrt3}$. Trova $\rho_A$, la lunghe
 **Il legame.** $C=2\bigl|0-\tfrac13\bigr|=\tfrac23$, e $\tfrac59+\tfrac49=1$. L'entropia è $0{,}55$ bit.
 @ **The bond.** $C=2\bigl|0-\tfrac13\bigr|=\tfrac23$, and $\tfrac59+\tfrac49=1$. The entropy is $0.55$ bits.
 :::
-::: esempio Uno scarto dimenticato ¦ Forgotten garbage
+::: esempio Perdita di coerenza da un residuo di calcolo ¦ Loss of coherence from computational residue
 Un circuito porta $\ket+$ in $\tfrac{\ket0\ket{s_0}+\ket1\ket{s_1}}{\sqrt2}$, dove $s$ è un qubit di servizio che nessuno guarda più, e $\braket{s_0}{s_1}=\tfrac12$. Che cosa resta del qubit principale?
 @ A circuit takes $\ket+$ to $\tfrac{\ket0\ket{s_0}+\ket1\ket{s_1}}{\sqrt2}$, where $s$ is a service qubit nobody looks at any more, and $\braket{s_0}{s_1}=\tfrac12$. What remains of the main qubit?
 **La matrice.** Diagonale $\tfrac12,\tfrac12$, e fuori $\tfrac12\braket{s_1}{s_0}=\tfrac14$.
@@ -195,21 +195,21 @@ Le quote delle due risposte cambiano con la direzione di Bruno. La media resta, 
 @ The shares of the two answers change with Bruno's direction. The average stays, row after row, the one written above.
 
 # errori
-::: errore Usare l'intreccio per telefonare ¦ Using entanglement to make a phone call
+::: errore Segnalazione tramite intreccio ¦ Signalling through entanglement
 «Bruno misura e all'istante lo stato di Ada diventa $\ket0$ oppure $\ket1$.» Vero per chi conosce la risposta di Bruno. Ada, che la ignora, ha la stessa matrice densità di prima, e nessuna misura le dice che è successo qualcosa.
 @ “Bruno measures and at once Ada's state becomes $\ket0$ or $\ket1$.” True for whoever knows Bruno's answer. Ada, who does not, has the same density matrix as before, and no measurement tells her that anything has happened.
 :::
-::: errore Assegnare un vettore a ogni qubit ¦ Assigning a vector to each qubit
+::: errore Vettore di stato attribuito a un singolo qubit ¦ State vector attributed to a single qubit
 In un registro intrecciato la domanda «in quale $\ket\psi$ è il qubit $3$?» ha risposta soltanto se quel qubit è separato da tutti gli altri. Negli altri casi la risposta è una matrice densità.
 @ In an entangled register the question “in which $\ket\psi$ is qubit $3$?” has an answer only if that qubit is separate from all the others. In the other cases the answer is a density matrix.
 :::
-::: errore Ricostruire l'intero dalle parti ¦ Rebuilding the whole from the parts
+::: errore Ricostruzione dell'intero dalle parti ¦ Reconstruction of the whole from the parts
 $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ e $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$ hanno le stesse due metà, entrambe $\tfrac12I$, e sono stati perpendicolari. Le matrici ridotte dicono tutto delle parti e tacciono sul confronto.
 @ $\tfrac{\ket{00}+\ket{11}}{\sqrt2}$ and $\tfrac{\ket{00}-\ket{11}}{\sqrt2}$ have the same two halves, both $\tfrac12I$, and are perpendicular states. The reduced matrices say everything about the parts and keep silent about the comparison.
 :::
 
 # esercizi
-::: esercizio Righe e righe ¦ Rows and rows [base]
+::: esercizio Traccia parziale di uno stato assegnato ¦ Partial trace of a given state [base]
 $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, nell'ordine $00,01,10,11$. Trova $\rho_A$.
 @ $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, in the order $00,01,10,11$. Find $\rho_A$.
 >>> soluzione
@@ -219,7 +219,7 @@ $\ket\Psi=\tfrac1{\sqrt{10}}(2,1,1,2)$, nell'ordine $00,01,10,11$. Trova $\rho_A
 **La matrice.** Diagonale $\tfrac5{10},\tfrac5{10}$, fuori $\tfrac{2+2}{10}$: $\rho_A=\begin{pmatrix}0{,}5&0{,}4\\0{,}4&0{,}5\end{pmatrix}$.
 @ **The matrix.** Diagonal $\tfrac5{10},\tfrac5{10}$, off it $\tfrac{2+2}{10}$: $\rho_A=\begin{pmatrix}0.5&0.4\\0.4&0.5\end{pmatrix}$.
 :::
-::: esercizio Che cosa legge Ada ¦ What Ada reads [base]
+::: esercizio Probabilità locali lungo due assi ¦ Local probabilities along two axes [base]
 Per lo stato dell'esercizio precedente, con quale probabilità Ada legge $\ket+$? Quanto vale il legame?
 @ For the state of the previous exercise, with what probability does Ada read $\ket+$? What is the bond?
 >>> soluzione
@@ -229,7 +229,7 @@ Per lo stato dell'esercizio precedente, con quale probabilità Ada legge $\ket+$
 **Il legame.** $z=0$ e $\ell=0{,}8$, quindi $C=\sqrt{1-0{,}64}=0{,}6$. Con il determinante: $2\cdot\tfrac{4-1}{10}=0{,}6$.
 @ **The bond.** $z=0$ and $\ell=0.8$, so $C=\sqrt{1-0.64}=0.6$. With the determinant: $2\cdot\tfrac{4-1}{10}=0.6$.
 :::
-::: esercizio Purificare una moneta ¦ Purifying a coin [medio]
+::: esercizio Purificazione di una miscela ¦ Purification of a mixture [medio]
 Una sorgente manda $\ket0$ nel $90\%$ dei casi e $\ket1$ negli altri. Scrivi una coppia in uno stato puro di cui il suo qubit sia una metà. Quanto è legata?
 @ A source sends $\ket0$ in $90\%$ of cases and $\ket1$ in the others. Write a pair in a pure state of which its qubit is one half. How bound is it?
 >>> soluzione
@@ -242,7 +242,7 @@ Una sorgente manda $\ket0$ nel $90\%$ dei casi e $\ket1$ negli altri. Scrivi una
 **Altre risposte.** Girando il secondo qubit con una porta qualunque si ottengono altre purificazioni, tutte con la stessa metà.
 @ **Other answers.** By turning the second qubit with any gate we get other purifications, all with the same half.
 :::
-::: esercizio Tre qubit ¦ Three qubits [medio]
+::: esercizio Perdita di un qubit di uno stato GHZ ¦ Loss of one qubit of a GHZ state [medio]
 Nello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ si perde il qubit di destra. Quale matrice densità resta agli altri due? È uno stato intrecciato?
 @ In the state $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ the right-hand qubit is lost. What density matrix is left to the other two? Is it an entangled state?
 >>> soluzione
@@ -252,7 +252,7 @@ Nello stato $\tfrac{\ket{000}+\ket{111}}{\sqrt2}$ si perde il qubit di destra. Q
 **L'intreccio.** È svanito. Una moneta e due copie del suo risultato danno la stessa matrice: i due qubit sono concordi, come due fotocopie.
 @ **The entanglement.** It has vanished. A coin and two copies of its result give the same matrix: the two qubits agree, like two photocopies.
 :::
-::: esercizio Il punto sta fermo ¦ The point stays still [avanzato]
+::: esercizio Invarianza dello stato ridotto ¦ Invariance of the reduced state [avanzato]
 Bruno misura la sua metà di $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$ lungo una direzione a $\beta$ gradi dalla verticale. Trova le quote delle due risposte e gli stati di Ada, e verifica che la media è $(0,\cos\theta)$ nel piano $x,z$.
 @ Bruno measures his half of $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11}$ along a direction $\beta$ degrees from the vertical. Find the shares of the two answers and Ada's states, and check that the average is $(0,\cos\theta)$ in the $x,z$ plane.
 >>> soluzione
@@ -267,7 +267,7 @@ Bruno misura la sua metà di $\cos\tfrac\theta2\ket{00}+\sin\tfrac\theta2\ket{11
 :::
 
 # domande
-::: domanda Sapere tutto e niente ¦ Knowing everything and nothing
+::: domanda Entropia del tutto e delle parti ¦ Entropy of the whole and of the parts
 Una coppia di Bell è in uno stato puro. Quanti bit mancano a chi conosce l'intera coppia? E a chi ha soltanto una metà?
 @ A Bell pair is in a pure state. How many bits are missing to whoever knows the whole pair? And to whoever has only one half?
 (x) Zero, e uno. | L'intero ha entropia nulla, ogni metà è nel centro della palla.
@@ -277,7 +277,7 @@ Una coppia di Bell è in uno stato puro. Quanti bit mancano a chi conosce l'inte
 ( ) Due, e uno. | Due bit mancherebbero se le due metà fossero monete indipendenti.
 @ Two, and one. | Two bits would be missing if the two halves were independent coins.
 :::
-::: domanda Un segnale da Bruno ¦ A signal from Bruno
+::: domanda Impossibilità di trasmettere con sole coppie ¦ Impossibility of transmitting with pairs alone
 Bruno vuole mandare un bit ad Ada. Hanno mille coppie di Bell. Per dire «uno» misura tutte le sue metà lungo $z$, per dire «zero» lungo $x$. Funziona?
 @ Bruno wants to send Ada a bit. They have a thousand Bell pairs. To say “one” he measures all his halves along $z$, to say “zero” along $x$. Does it work?
 ( ) Sì, con un numero di coppie più grande. | La differenza è zero, qualunque sia il numero.
@@ -287,7 +287,7 @@ Bruno vuole mandare un bit ad Ada. Hanno mille coppie di Bell. Per dire «uno» 
 (x) No: in entrambi i casi ogni qubit di Ada è a caso. | $\rho_A=\tfrac12I$ resta uguale qualunque cosa faccia Bruno.
 @ No: in both cases each of Ada's qubits is random. | $\rho_A=\tfrac12I$ stays the same whatever Bruno does.
 :::
-::: domanda Il difetto nascosto ¦ The hidden defect
+::: domanda Diagnosi di una perdita di coerenza ¦ Diagnosis of a loss of coherence
 Un qubit che dovrebbe essere in $\ket+$ ha matrice densità $\tfrac12I$. Quale spiegazione è compatibile?
 @ A qubit that should be in $\ket+$ has density matrix $\tfrac12I$. Which explanation is compatible?
 (x) Si è intrecciato al massimo con qualcosa che non controlliamo. | Metà di una coppia di Bell ha proprio questa matrice.

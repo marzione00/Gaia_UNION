@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Sedici lancette o quattro?
+::: problema Descrizione compatta di uno stato trasformato
 Lo stato $\mathrm{QFT}\ket3$ su quattro qubit ha sedici termini, ciascuno con la propria fase: sedici lancette, che avanzano di $\tfrac3{16}$ di giro da un termine all'altro. Per descriverlo servono davvero sedici numeri? E per costruirlo, sedici porte?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 Nel laboratorio in alto ci sono le sedici fasi di $\mathrm{QFT}\ket x$, una per termine. In basso le quattro lancette dei qubit. Scegliendo un termine $y$ si accendono in arancio le lancette dei qubit che in $y$ valgono $1$.
 
-::: previsione La ruota più veloce
+::: previsione Fase del qubit più significativo
 Il qubit $3$ ha una lancetta che può stare in due sole posizioni, $0$ e $\tfrac12$ giro. Da che cosa dipende?
 ( ) Dal bit più alto di $x$.
 (x) Dal bit più basso di $x$: pari o dispari.
@@ -86,7 +86,7 @@ $$\frac{\ket0+e^{2\pi i\,x\,2^k/2^n}\ket1}{\sqrt2}.$$
 
 **Attenzione alle sovrapposizioni.** Il prodotto vale per un singolo $\ket x$. La trasformata di una sovrapposizione è una somma di prodotti, e in generale è intrecciata: un ritmo diventa un pettine, che non si scrive come qubit separati.
 
-::: approfondimento Due volte, quattro volte
+::: approfondimento Potenze della trasformata
 Applicando la trasformata due volte si ottiene $\ket x\to\ket{-x}$, dove $-x$ è $N-x$ e lo zero resta fermo: il registro viene letto a rovescio. Quattro applicazioni riportano alla partenza. Una matrice con $\mathrm{QFT}^4=I$ può avere soltanto quattro autovalori, $1,-1,i,-i$. La trasformata di Fourier è quindi una specie di quarto di giro, che porta dalle posizioni alle frequenze, dalle frequenze alle posizioni cambiate di segno, e così via.
 :::
 
@@ -104,7 +104,7 @@ Ogni fattore riguarda un qubit solo: vale $1$ se $y_k=0$, e $e^{2\pi i\,x2^k/2^n
 
 ## Esempi svolti {#esempi}
 
-::: esempio Le lancette di undici
+::: esempio Fasi dei qubit per $x=11$
 $x=11=1011_2$ su quattro qubit. Scrivi le quattro lancette.
 
 **Qubit 0.** $\tfrac{11}{16}=0{,}1011_2$.
@@ -116,7 +116,7 @@ $x=11=1011_2$ su quattro qubit. Scrivi le quattro lancette.
 **La lettura.** Da una lancetta alla successiva cade il bit più a sinistra. Le lancette di $11$ e di $3$ coincidono sui qubit $1$, $2$ e $3$: i due numeri differiscono per il bit che pesa $8$, e lo vede soltanto il qubit $0$.
 :::
 
-::: esempio Una fase, sommando
+::: esempio Calcolo di una singola fase
 Per $x=3$ trova la fase del termine $\ket{1010}$ di $\mathrm{QFT}\ket3$ in due modi.
 
 **Con la definizione.** $y=10$: $\tfrac{3\cdot10}{16}=\tfrac{30}{16}=1+\tfrac78$. La fase è $\tfrac78$ di giro.
@@ -126,7 +126,7 @@ Per $x=3$ trova la fase del termine $\ket{1010}$ di $\mathrm{QFT}\ket3$ in due m
 **La lettura.** Il secondo modo usa due addendi già pronti, e funziona allo stesso modo per qualunque termine.
 :::
 
-::: esempio Quanto occupa la matrice
+::: esempio Memoria occupata dalla matrice
 La matrice della trasformata su $20$ qubit ha $2^{20}$ righe e altrettante colonne. Quanta memoria serve per scriverla? E per la forma a prodotto di una colonna?
 
 **La matrice.** $2^{40}\approx1{,}1\cdot10^{12}$ numeri complessi da $16$ byte: quasi $18$ mila miliardi di byte.
@@ -175,21 +175,21 @@ La matrice scritta con la definizione, il prodotto di lancette e la porta pronta
 
 ## Gli errori tipici {#errori}
 
-::: errore Credere che la trasformata intrecci sempre
+::: errore Intreccio attribuito a ogni trasformata
 Da un $\ket x$ solo escono qubit indipendenti. L'intreccio compare quando in entrata c'è una sovrapposizione, e in quel caso il circuito lo crea o lo scioglie.
 :::
 
-::: errore Scambiare QFT e inversa
+::: errore Confusione fra trasformata e inversa
 Differiscono per il verso delle lancette. Sulle letture di un ritmo la differenza sparisce, perché le probabilità sono uguali; quando invece si vuole ritrovare $x$ da $\mathrm{QFT}\ket x$ la trasformata sbagliata dà $N-x$.
 :::
 
-::: errore Numerare i qubit al contrario
+::: errore Numerazione inversa dei qubit
 Il qubit $0$ porta tutti i bit di $x$, il più alto soltanto l'ultimo. Libri e programmi usano ordini diversi: conviene provare con $x=1$ e guardare quale qubit ha la lancetta a mezzo giro.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una colonna di quattro [base]
+::: esercizio Trasformata su quattro posti [base]
 Scrivi $\mathrm{QFT}_4\ket2$ e riconosci i due qubit che lo compongono.
 >>> soluzione
 **La colonna.** $\tfrac12(1,-1,1,-1)$: $\tfrac12\bigl(\ket{00}-\ket{01}+\ket{10}-\ket{11}\bigr)$.
@@ -197,7 +197,7 @@ Scrivi $\mathrm{QFT}_4\ket2$ e riconosci i due qubit che lo compongono.
 **I qubit.** Il qubit $0$ ha lancetta $\tfrac24=\tfrac12$: $\ket-$. Il qubit $1$ ha $\tfrac44=1$, cioè zero: $\ket+$. Il prodotto è $\ket+\ket-$.
 :::
 
-::: esercizio Dalle lancette al numero [base]
+::: esercizio Ricostruzione del numero dalle fasi [base]
 Su quattro qubit le lancette sono, dal qubit $3$ al qubit $0$: $0$, $\tfrac12$, $\tfrac14$, $\tfrac58$. Quanto vale $x$?
 >>> soluzione
 **Dal qubit 0.** $\tfrac x{16}=\tfrac58$: $x=10$.
@@ -205,7 +205,7 @@ Su quattro qubit le lancette sono, dal qubit $3$ al qubit $0$: $0$, $\tfrac12$, 
 **Il controllo.** $\tfrac{20}{16}\to\tfrac14$, $\tfrac{40}{16}\to\tfrac12$, $\tfrac{80}{16}\to0$. Le altre lancette ripetono parti della prima.
 :::
 
-::: esercizio Quando coincidono [medio]
+::: esercizio Coincidenza con la trasformata di Hadamard [medio]
 Trova un $x\neq0$ per cui $\mathrm{QFT}\ket x$ è uguale a $H^{\otimes n}$ applicata a un numero della base. Quale numero?
 >>> soluzione
 **La condizione.** Tutte le lancette devono stare a $0$ o a $\tfrac12$. La più esigente è quella del qubit $0$: $\tfrac x{2^n}=\tfrac12$, cioè $x=2^{n-1}$.
@@ -215,7 +215,7 @@ Trova un $x\neq0$ per cui $\mathrm{QFT}\ket x$ è uguale a $H^{\otimes n}$ appli
 **Il numero.** Solo il qubit $0$ è in $\ket-$: è $H^{\otimes n}\ket{0\cdots01}$. La trasformata di $\ket{10\cdots0}$ e le $H$ su $\ket{0\cdots01}$ danno lo stesso stato, a segni alterni.
 :::
 
-::: esercizio Il circuito che legge [medio]
+::: esercizio Lettura della trasformata un qubit alla volta [medio]
 Hai molte copie di $\mathrm{QFT}\ket x$ e puoi misurare un qubit alla volta, ciascuno nella base $\ket+,\ket-$. Quale bit di $x$ si trova con certezza misurando il qubit $n-1$? Perché con gli altri serve qualcosa in più?
 >>> soluzione
 **Il qubit più alto.** La lancetta è $0{,}x_0$: $\ket+$ se l'ultimo bit è $0$, $\ket-$ se è $1$. La misura lo rivela.
@@ -225,7 +225,7 @@ Hai molte copie di $\mathrm{QFT}\ket x$ e puoi misurare un qubit alla volta, cia
 **Il rimedio.** Conoscendo già $x_0$, si gira la lancetta indietro di $\tfrac{x_0}4$: resta $0{,}x_1$, e la misura è di nuovo certa. Continuando così si legge tutto $x$, una cifra per volta.
 :::
 
-::: esercizio Quattro autovalori [avanzato]
+::: esercizio Autovalori della trasformata [avanzato]
 Dimostra che $\mathrm{QFT}^4=I$ e che gli autovalori sono fra $1,-1,i,-i$. Per $N=2$ quali compaiono?
 >>> soluzione
 **Quattro volte.** $\mathrm{QFT}^2$ porta $\ket x$ in $\ket{-x}$, con i numeri contati modulo $N$. Ripetendo, $\ket{-(-x)}=\ket x$.
@@ -237,21 +237,21 @@ Dimostra che $\mathrm{QFT}^4=I$ e che gli autovalori sono fra $1,-1,i,-i$. Per $
 
 ## Hai capito? {#domande}
 
-::: domanda Una colonna della matrice
+::: domanda Numero di angoli indipendenti
 Perché per descrivere $\mathrm{QFT}\ket x$ bastano $n$ angoli?
 (x) Perché la fase di ogni termine è la somma delle lancette dei suoi qubit accesi. | Lo stato è un prodotto di $n$ qubit.
 ( ) Perché le altre fasi sono tutte zero. | Sono quasi tutte diverse da zero.
 ( ) Perché dopo la misura restano $n$ bit. | La forma a prodotto vale prima di qualunque misura.
 :::
 
-::: domanda Cambiare un bit
+::: domanda Dipendenza delle fasi dal bit più alto
 Cambi il bit **più alto** di $x$. Quali lancette di $\mathrm{QFT}\ket x$ si muovono?
 (x) Soltanto quella del qubit $0$, di mezzo giro. | Le altre fanno giri interi in più.
 ( ) Soltanto quella del qubit più alto. | Quella dipende dal bit più basso di $x$.
 ( ) Tutte, di quantità diverse. | Accade cambiando il bit più basso.
 :::
 
-::: domanda La trasformata sbagliata
+::: domanda Doppia applicazione della trasformata
 A $\mathrm{QFT}\ket5$, su quattro qubit, applichi di nuovo la QFT invece dell'inversa. Che cosa leggi?
 (x) $11$. | Due trasformate portano $x$ in $16-x$.
 ( ) $5$, perché le probabilità non cambiano. | Qui cambia il posto in cui sta l'ampiezza.

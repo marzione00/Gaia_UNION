@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Un tavolo che traballa
+::: problema Equilibrio di un tavolo a quattro gambe
 Un tavolo quadrato con quattro gambe uguali traballa su un pavimento irregolare. Prima di cercare un cartoncino, prova a ruotarlo. Entro un quarto di giro c'è sempre una posizione in cui tutte le gambe toccano terra. Come si può esserne certi senza conoscere il pavimento?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Due temperature uguali
+::: previsione Temperature uguali in punti antipodali
 Lungo l'equatore, in questo istante, esistono due punti diametralmente opposti con la stessa temperatura?
 ( ) È possibile, per coincidenza.
 (x) Sì, sempre.
@@ -78,7 +78,7 @@ Ogni ipotesi è necessaria, e la tabella mostra che cosa si perde.
 
 Dal teorema degli zeri discende un risultato sui punti fissi: una funzione continua da $[a,b]$ in $[a,b]$ ne ha almeno uno. Basta applicare il teorema a $g(x)=f(x)-x$, che è positiva o nulla in $a$ e negativa o nulla in $b$. Le contrazioni ne avevano uno solo e un metodo per trovarlo; qui si sa soltanto che c'è.
 
-::: approfondimento L'asino indeciso
+::: approfondimento Paradosso di Buridano
 La continuità ha anche un risvolto scomodo. Un dispositivo deve decidere fra due uscite, $0$ e $1$, in base a un ingresso che varia con continuità, e deve farlo entro un tempo fissato. Se il suo stato dopo quel tempo dipende in modo continuo dall'ingresso, e per ingressi bassi vale $0$, per ingressi alti $1$, allora esiste un ingresso per cui vale $\tfrac12$: il dispositivo è ancora indeciso. Gli ingegneri elettronici conoscono il fenomeno con il nome di metastabilità, e lo incontrano ogni volta che un segnale arriva nell'istante in cui un circuito lo sta leggendo. Eliminarlo è impossibile. Si può renderlo raro, aspettando un po' di più: la probabilità di restare indecisi si dimezza a ogni breve attesa. È la versione moderna dell'asino di Buridano, fermo fra due mucchi di fieno identici.
 :::
 
@@ -92,7 +92,7 @@ La continuità ha anche un risvolto scomodo. Un dispositivo deve decidere fra du
 
 ## Esempi svolti {#esempi}
 
-::: esempio Isolare le soluzioni
+::: esempio Separazione delle soluzioni di un'equazione
 Quante soluzioni ha $e^x=3x$, e dove stanno?
 
 **I segni.** $f(x)=e^x-3x$: $f(0)=1$, $f(1)\approx-0{,}28$, $f(2)\approx1{,}39$.
@@ -102,7 +102,7 @@ Quante soluzioni ha $e^x=3x$, e dove stanno?
 **Al più due.** $e^x$ è una curva che piega sempre verso l'alto, e una retta la taglia al massimo in due punti. La bisezione dà $0{,}6191$ e $1{,}5121$.
 :::
 
-::: esempio Dividere una torta storta
+::: esempio Bisezione di un'area
 Una torta ha forma irregolare. Esiste sempre un taglio diritto verticale che la divide in due parti di area uguale? E in una direzione qualsiasi?
 
 **La grandezza che varia.** $A(x)$, l'area a sinistra del taglio in $x$: passa da $0$ all'area totale $T$.
@@ -112,7 +112,7 @@ Una torta ha forma irregolare. Esiste sempre un taglio diritto verticale che la 
 **La conclusione.** Per qualche $x$ vale $\tfrac T2$. Lo stesso in ogni direzione, e con un ragionamento in più si possono dividere a metà due torte con un taglio solo.
 :::
 
-::: esempio Una soglia che crea ingiustizie
+::: esempio Effetti di una soglia discontinua
 Un'agevolazione da $1000$ euro spetta a chi guadagna fino a $20\,000$ euro. Che cosa accade vicino alla soglia, e come si corregge?
 
 **Il salto.** Chi guadagna $20\,001$ euro ne ha $999$ in meno di chi ne guadagna $20\,000$: il reddito finale è discontinuo e, attraversando la soglia, scende.
@@ -157,21 +157,21 @@ Con una griglia troppo larga due soluzioni vicine si nascondono a vicenda. Nessu
 
 ## Gli errori tipici {#errori}
 
-::: errore Dedurre che mancano zeri da due segni uguali
+::: errore Segni uguali e assenza di zeri
 $x^2-1$ è positiva in $-2$ e in $2$, e si annulla due volte. Il teorema funziona in un verso solo.
 :::
 
-::: errore Applicare il teorema a una funzione che esplode
+::: errore Teorema applicato a una funzione discontinua
 $\tfrac1x$ è negativa in $-1$ e positiva in $1$, senza alcuno zero. La bisezione si fermerebbe vicino a $0$ annunciando una soluzione falsa: conviene controllare che $|f|$ sia piccolo.
 :::
 
-::: errore Cercare il massimo dove può mancare
+::: errore Massimo su un dominio non compatto
 Su un intervallo aperto o illimitato l'esistenza va verificata. Un programma di ottimizzazione che insegue $\arctan x$ corre verso destra per sempre.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Dove cambia segno [base]
+::: esercizio Esistenza di uno zero e passi di bisezione [base]
 Dimostra che $x^5+x-3$ ha uno zero fra $1$ e $2$. Quanti passi di bisezione servono per tre decimali?
 >>> soluzione
 **I segni.** $1+1-3=-1$ e $32+2-3=31$; il polinomio è continuo.
@@ -179,7 +179,7 @@ Dimostra che $x^5+x-3$ ha uno zero fra $1$ e $2$. Quanti passi di bisezione serv
 **I passi.** $2^{-n}<0{,}0005$ dà $n=11$.
 :::
 
-::: esercizio Massimo e minimo [base]
+::: esercizio Esistenza di massimo e minimo [base]
 Quali funzioni hanno massimo sull'intervallo indicato? $x^2$ su $[-1,2]$; $\tfrac1x$ su $(0,1]$; $x^2$ su $(-1,2)$; $\sin x$ su $\mathbb R$.
 >>> soluzione
 **Sì.** La prima, $4$ in $x=2$. L'ultima, $1$, infinite volte: le ipotesi mancano e il massimo c'è lo stesso.
@@ -187,7 +187,7 @@ Quali funzioni hanno massimo sull'intervallo indicato? $x^2$ su $[-1,2]$; $\tfra
 **No.** $\tfrac1x$ è illimitata. $x^2$ su $(-1,2)$ si avvicina a $4$ senza raggiungerlo.
 :::
 
-::: esercizio Grado dispari [medio]
+::: esercizio Zeri dei polinomi di grado dispari [medio]
 Dimostra che ogni polinomio reale di grado dispari ha almeno uno zero reale. Perché per il grado pari è falso?
 >>> soluzione
 **Gli estremi.** Comanda $a_nx^n$ con $n$ dispari: i limiti a $+\infty$ e a $-\infty$ sono infiniti di segno opposto.
@@ -197,7 +197,7 @@ Dimostra che ogni polinomio reale di grado dispari ha almeno uno zero reale. Per
 **Il grado pari.** I due infiniti hanno lo stesso segno: $x^2+1$ resta sopra l'asse.
 :::
 
-::: esercizio Un tratto lungo un'ora [medio]
+::: esercizio Corda universale applicata a una corsa [medio]
 Un corridore percorre $24$ km in due ore. Dimostra che esiste un'ora esatta di corsa in cui ha percorso esattamente $12$ km.
 >>> soluzione
 **La funzione.** $g(t)=s(t+1)-s(t)$, per $t$ fra $0$ e $1$: la strada fatta nell'ora che comincia in $t$.
@@ -207,7 +207,7 @@ Un corridore percorre $24$ km in due ore. Dimostra che esiste un'ora esatta di c
 **La conclusione.** $g$ è continua, quindi vale $12$ in qualche istante.
 :::
 
-::: esercizio Invertire una funzione [avanzato]
+::: esercizio Monotonia di una funzione continua iniettiva [avanzato]
 $f$ è continua e iniettiva su $[a,b]$. Dimostra che è strettamente monotona, e che l'inversa è continua.
 >>> soluzione
 **Monotona.** Sia $f(a)<f(b)$. Se per qualche $x<y$ fosse $f(x)>f(y)$, si troverebbero tre punti con il valore di mezzo più alto o più basso degli altri due. Un'altezza intermedia verrebbe allora assunta due volte, contro l'iniettività.
@@ -221,21 +221,21 @@ $f$ è continua e iniettiva su $[a,b]$. Dimostra che è strettamente monotona, e
 
 ## Hai capito? {#domande}
 
-::: domanda Leggere due segni
+::: domanda Conclusioni da un cambio di segno
 $f$ è continua, $f(0)=3$ e $f(5)=-1$. Quale affermazione è certa?
 ( ) $f$ ha un solo zero fra $0$ e $5$. | Ne ha almeno uno; possono essere tre, o infiniti.
 ( ) $f$ è decrescente. | Può salire e scendere molte volte.
 (x) $f$ assume il valore $2$ da qualche parte. | $2$ sta fra $-1$ e $3$.
 :::
 
-::: domanda Un massimo che manca
+::: domanda Assenza di massimo su un intervallo aperto
 Perché $f(x)=x$ su $(0,1)$ è priva di massimo?
 (x) L'estremo $1$ è escluso dall'intervallo. | I valori si avvicinano a $1$ e nessun punto lo realizza.
 ( ) È illimitata. | Sta tutta fra $0$ e $1$.
 ( ) È discontinua. | È continua: a mancare è l'ipotesi sull'intervallo.
 :::
 
-::: domanda Il risultato di un programma
+::: domanda Bisezione applicata a una funzione con asintoto
 La bisezione restituisce $x=1{,}5708$ per la funzione $\tan x$ fra $1$ e $2$. È uno zero?
 ( ) Sì, perché il segno cambia. | Cambia attraverso un asintoto: la continuità manca.
 (x) No: in $\tfrac\pi2$ la funzione esplode. | Il segno cambia passando per l'infinito, e $|\tan x|$ vicino a quel punto è enorme.

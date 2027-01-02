@@ -5,7 +5,7 @@ applica: formalismo esempi esercizi
 approfondisci: dimostrazione
 
 # problema
-::: problema Un conto che sorprende ¦ A surprising sum
+::: problema Errore di arrotondamento in una somma ¦ Rounding error in a sum
 In quasi tutti i linguaggi di programmazione `0.1 + 0.2 == 0.3` risponde «falso». Il calcolatore sbaglia? E se un conto così semplice dà un errore, come ci si può fidare di una previsione del tempo?
 @ In almost every programming language `0.1 + 0.2 == 0.3` answers “false”. Is the computer wrong? And if such a simple calculation gives an error, how can we trust a weather forecast?
 :::
@@ -27,7 +27,7 @@ L'analogia ha due limiti.
 @ By hand we add digits when they are needed. The machine has fifty-three binary digits for every step, and those lost in a step are lost forever.
 
 # esperimento
-::: previsione Aggiungere uno a un numero enorme ¦ Adding one to an enormous number
+::: previsione Assorbimento di un addendo piccolo ¦ Absorption of a small addend
 Con la doppia precisione usata da quasi tutti i programmi, quanto fa $(10^{16}+1)-10^{16}$?
 @ With the double precision used by almost all programs, what is $(10^{16}+1)-10^{16}$?
 ( ) $1$
@@ -86,7 +86,7 @@ $$\parte{a}{3}+\parte{b}{4\,e^{i\pi/3}}=\parte{c}{6{,}08\,e^{i\,34{,}7°}}$$
 :::
 Derivare rispetto al tempo significa moltiplicare per $i\omega$, cioè girare di un quarto e allungare. Le equazioni di un circuito diventano così divisioni fra numeri complessi.
 @ Differentiating with respect to time means multiplying by $i\omega$, that is a quarter turn and a stretch. The equations of a circuit thus become divisions between complex numbers.
-::: approfondimento Un decimo di secondo ¦ A tenth of a second
+::: approfondimento Accumulo di errori nel caso di Dhahran ¦ Accumulation of errors in the Dhahran case
 Nel febbraio 1991 una batteria antimissile a Dhahran mancò il bersaglio, e ventotto persone morirono. L'orologio del sistema contava decimi di secondo e li moltiplicava per $\tfrac1{10}$, tagliato a ventitré cifre binarie dopo la virgola. L'errore su ogni decimo era di $9{,}5\cdot 10^{-8}$ secondi. Dopo cento ore di funzionamento, tre milioni e seicentomila decimi, il ritardo era di $0{,}34$ secondi, e in quel tempo un missile percorre più di mezzo chilometro. L'inchiesta indicò anche l'altra metà della causa: una parte del programma era stata corretta e un'altra no, così i due errori avevano smesso di compensarsi. Nel conto finale un arrotondamento minuscolo, ripetuto senza che nessuno ne seguisse la somma, era diventato una distanza.
 @ In February 1991 an anti-missile battery at Dhahran missed its target, and twenty-eight people died. The clock of the system counted tenths of a second and multiplied them by $\tfrac1{10}$, cut off at twenty-three binary digits after the point. The error on every tenth was $9.5\cdot 10^{-8}$ seconds. After a hundred hours of operation, three million six hundred thousand tenths, the delay was $0.34$ seconds, and in that time a missile covers more than half a kilometre. The inquiry also pointed to the other half of the cause: one part of the program had been corrected and another had been left as it was, so that the two errors no longer cancelled. In the final reckoning a tiny rounding, repeated without anyone following its sum, had become a distance.
 :::
@@ -100,7 +100,7 @@ Nel febbraio 1991 una batteria antimissile a Dhahran mancò il bersaglio, e vent
 @ **The sum of phasors.** $\operatorname{Re}(Z_1e^{i\omega t})+\operatorname{Re}(Z_2e^{i\omega t})=\operatorname{Re}\big((Z_1+Z_2)e^{i\omega t}\big)$, because the real part of a sum is the sum of the real parts. $\square$
 
 # esempi
-::: esempio Una radice che perde le cifre ¦ A root that loses its digits
+::: esempio Cancellazione numerica in un'equazione di secondo grado ¦ Numerical cancellation in a quadratic equation
 Risolvere $x^2-10^8x+1=0$ in doppia precisione.
 @ Solve $x^2-10^8x+1=0$ in double precision.
 **La formula solita.** Le radici sono $\tfrac{10^8\pm\sqrt{10^{16}-4}}2$. La grande esce giusta, $10^8$. La piccola esce $7{,}45\cdot 10^{-9}$.
@@ -110,7 +110,7 @@ Risolvere $x^2-10^8x+1=0$ in doppia precisione.
 **Il rimedio.** Si calcola prima la radice grande, poi la piccola come $\tfrac1{x_1}$. Tutte le cifre sono giuste.
 @ **The remedy.** We calculate the large root first, then the small one as $\tfrac1{x_1}$. All the digits are right.
 :::
-::: esempio Due altoparlanti fuori passo ¦ Two loudspeakers out of step
+::: esempio Somma di onde con i fasori ¦ Sum of waves with phasors
 Due onde della stessa frequenza hanno ampiezze $3$ e $4$, e la seconda è in anticipo di $60°$. Che cosa si sente?
 @ Two waves of the same frequency have amplitudes $3$ and $4$, and the second is ahead by $60°$. What is heard?
 **I fasori.** $3+4\left(\tfrac12+i\tfrac{\sqrt3}2\right)=5+2\sqrt3\,i$.
@@ -120,7 +120,7 @@ Due onde della stessa frequenza hanno ampiezze $3$ e $4$, e la seconda è in ant
 **La fase.** $\arctan\tfrac{2\sqrt3}5\approx 34{,}7°$. Senza i complessi servono tre formule di addizione e un sistema.
 @ **The phase.** $\arctan\tfrac{2\sqrt3}5\approx 34.7°$. Without complex numbers we need three addition formulas and a system.
 :::
-::: esempio Un filtro ¦ A filter
+::: esempio Risposta di un filtro ¦ Response of a filter
 Un segnale di pulsazione $\omega$ attraversa un filtro che lo moltiplica per $\tfrac1{1+i\omega\tau}$, con $\tau=1$ ms. Che cosa accade a $\omega=1000$ e a $\omega=10\,000$ radianti al secondo?
 @ A signal of angular frequency $\omega$ passes through a filter that multiplies it by $\tfrac1{1+i\omega\tau}$, with $\tau=1$ ms. What happens at $\omega=1000$ and at $\omega=10\,000$ radians per second?
 **La prima.** $\omega\tau=1$: $\tfrac1{1+i}$ ha modulo $\tfrac1{\sqrt2}\approx 0{,}71$ e angolo $-45°$.
@@ -156,21 +156,21 @@ for k in (4, 8, 12, 15):
 ```
 
 # errori
-::: errore Confrontare due numeri di macchina con l'uguale ¦ Comparing two machine numbers with equality
+::: errore Uguaglianza esatta fra numeri di macchina ¦ Exact equality between machine numbers
 Si chiede se sono vicini: `abs(a - b) <= 1e-9 * max(abs(a), abs(b))`. In Python c'è `math.isclose`. L'uguaglianza esatta va bene per gli interi.
 @ We ask whether they are close: `abs(a - b) <= 1e-9 * max(abs(a), abs(b))`. In Python there is `math.isclose`. Exact equality is fine for integers.
 :::
-::: errore Tenere il denaro in virgola mobile ¦ Keeping money in floating point
+::: errore Importi monetari in virgola mobile ¦ Monetary amounts in floating point
 Dieci centesimi hanno infinite cifre in base due. Un milione di addebiti da $0{,}10$ euro, sommati in macchina, danno $100\,000{,}0000013$. I programmi contabili usano numeri interi di centesimi o numeri decimali.
 @ Ten cents have infinitely many digits in base two. A million charges of $0.10$ euros, added in the machine, give $100\,000.0000013$. Accounting programs use whole numbers of cents or decimal numbers.
 :::
-::: errore Sommare le ampiezze delle onde ¦ Adding the amplitudes of waves
+::: errore Somma diretta delle ampiezze ¦ Direct sum of the amplitudes
 Due onde di ampiezza $3$ e $4$ possono dare qualunque ampiezza fra $1$ e $7$. Si sommano le frecce, e la lunghezza dipende dall'angolo.
 @ Two waves of amplitude $3$ and $4$ can give any amplitude between $1$ and $7$. The arrows are added, and the length depends on the angle.
 :::
 
 # esercizi
-::: esercizio Quante cifre ¦ How many digits [base]
+::: esercizio Cifre decimali significative ¦ Significant decimal digits [base]
 Quante cifre decimali significative corrispondono a $53$ cifre binarie? E qual è il più grande $N$ per cui tutti gli interi fino a $N$ sono rappresentati esattamente?
 @ How many significant decimal digits correspond to $53$ binary digits? And what is the largest $N$ for which all integers up to $N$ are represented exactly?
 >>> soluzione
@@ -180,7 +180,7 @@ Quante cifre decimali significative corrispondono a $53$ cifre binarie? E qual �
 **Gli interi.** $2^{53}=9\,007\,199\,254\,740\,992$. Il successivo cade fra due tacche.
 @ **The integers.** $2^{53}=9\,007\,199\,254\,740\,992$. The next one falls between two marks.
 :::
-::: esercizio Tre fasori ¦ Three phasors [base]
+::: esercizio Sistema trifase ¦ Three-phase system [base]
 Tre tensioni di ampiezza uguale hanno fasi $0°$, $120°$ e $240°$. Quanto vale la loro somma in ogni istante?
 @ Three voltages of equal amplitude have phases $0°$, $120°$ and $240°$. What is their sum at every instant?
 >>> soluzione
@@ -190,7 +190,7 @@ Tre tensioni di ampiezza uguale hanno fasi $0°$, $120°$ e $240°$. Quanto vale
 **L'uso.** È il motivo per cui una linea elettrica trifase equilibrata può fare a meno del filo di ritorno.
 @ **The use.** It is the reason why a balanced three-phase power line can do without the return wire.
 :::
-::: esercizio Riscrivere per salvare le cifre ¦ Rewriting to save the digits [medio]
+::: esercizio Riformulazione contro la cancellazione ¦ Reformulation against cancellation [medio]
 Per $x=10^{-8}$ la formula $\tfrac{1-\cos x}{x^2}$ in doppia precisione dà $0$. Quanto vale davvero? Trova una forma stabile.
 @ For $x=10^{-8}$ the formula $\tfrac{1-\cos x}{x^2}$ in double precision gives $0$. What is its true value? Find a stable form.
 >>> soluzione
@@ -203,7 +203,7 @@ Per $x=10^{-8}$ la formula $\tfrac{1-\cos x}{x^2}$ in doppia precisione dà $0$.
 **Il valore.** Praticamente $\tfrac12$.
 @ **The value.** Practically $\tfrac12$.
 :::
-::: esercizio Il passo migliore ¦ The best step [medio]
+::: esercizio Passo ottimale per una derivata numerica ¦ Optimal step for a numerical derivative [medio]
 Per stimare una derivata si usa $\tfrac{f(x+h)-f(x)}h$. L'errore della formula è circa $h$, quello di arrotondamento circa $\tfrac uh$ con $u=10^{-16}$. Quale $h$ conviene, e quante cifre si ottengono?
 @ To estimate a derivative we use $\tfrac{f(x+h)-f(x)}h$. The error of the formula is about $h$, that of rounding about $\tfrac uh$ with $u=10^{-16}$. Which $h$ is best, and how many digits do we get?
 >>> soluzione
@@ -216,7 +216,7 @@ Per stimare una derivata si usa $\tfrac{f(x+h)-f(x)}h$. L'errore della formula �
 **La sorpresa.** Con $h=10^{-13}$ l'errore risale a un millesimo: un passo più piccolo peggiora il risultato.
 @ **The surprise.** With $h=10^{-13}$ the error climbs back to one thousandth: a smaller step makes the result worse.
 :::
-::: esercizio L'ordine di una somma ¦ The order of a sum [avanzato]
+::: esercizio Ordine degli addendi ed errore ¦ Order of the addends and error [avanzato]
 Si sommano $n$ numeri positivi in macchina. Dimostra che, a parità di numeri, conviene partire dai più piccoli, e spiega il ruolo della somma a coppie.
 @ $n$ positive numbers are added in the machine. Prove that, with the same numbers, it pays to start from the smallest, and explain the role of pairwise summation.
 >>> soluzione
@@ -231,7 +231,7 @@ Si sommano $n$ numeri positivi in macchina. Dimostra che, a parità di numeri, c
 :::
 
 # domande
-::: domanda Perché un decimo è scomodo ¦ Why one tenth is awkward
+::: domanda Frazioni rappresentabili in base due ¦ Fractions representable in base two
 Perché $0{,}1$ è arrotondato in macchina e $0{,}375$ no?
 @ Why is $0.1$ rounded in the machine and $0.375$ is not?
 ( ) Perché $0{,}375$ ha più cifre. | Contano le cifre in base due.
@@ -241,7 +241,7 @@ Perché $0{,}1$ è arrotondato in macchina e $0{,}375$ no?
 ( ) Perché $0{,}1$ è troppo piccolo. | Numeri molto più piccoli, come $2^{-100}$, sono esatti.
 @ Because $0.1$ is too small. | Much smaller numbers, such as $2^{-100}$, are exact.
 :::
-::: domanda Dove si perdono le cifre ¦ Where digits are lost
+::: domanda Operazioni a rischio di cancellazione ¦ Operations at risk of cancellation
 Quale operazione può distruggere quasi tutte le cifre giuste in un colpo?
 @ Which operation can destroy almost all the correct digits at a stroke?
 ( ) Moltiplicare due numeri molto grandi. | L'errore relativo di un prodotto è circa la somma dei due: resta piccolo.
@@ -251,7 +251,7 @@ Quale operazione può distruggere quasi tutte le cifre giuste in un colpo?
 (x) Sottrarre due numeri quasi uguali. | Le cifre comuni spariscono, e l'errore resta della grandezza di prima.
 @ Subtracting two almost equal numbers. | The common digits disappear, and the error keeps its former size.
 :::
-::: domanda La derivata di un'onda ¦ The derivative of a wave
+::: domanda Derivata di un fasore ¦ Derivative of a phasor
 Un'onda ha fasore $Z$. Il fasore della sua derivata è:
 @ A wave has phasor $Z$. The phasor of its derivative is:
 (x) $i\omega Z$ | Derivando $e^{i\omega t}$ esce il fattore $i\omega$: un quarto di giro in anticipo, ampiezza per $\omega$.

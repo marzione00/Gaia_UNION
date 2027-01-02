@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## The problem {#problema}
 
-::: problema A name in the wrong directory
+::: problema Search in an unordered list
 You have a phone number and a directory sorted by surname, with a million entries. You want to know whose number it is. The order is of another kind, and every line is as likely as the others to be the right one. How many lines must you look at?
 :::
 
@@ -33,7 +33,7 @@ The analogy has two limits.
 
 The laboratory shows the amplitudes of sixteen cases, one column per case. A step has two times: the box changes the sign of the solution, then all the columns flip about their average, the dashed line. The second time is called **inversion about the mean**.
 
-::: previsione Too many steps
+::: previsione Excess of iterations
 With sixteen cases and one solution, after three steps we read the solution with probability $96\%$. What happens if we do three more?
 ( ) The probability rises a little more.
 ( ) It stays the same: the maximum has been reached.
@@ -81,7 +81,7 @@ $$R=H^{\otimes n}\bigl(2\ket{0\cdots0}\bra{0\cdots0}-I\bigr)H^{\otimes n}.$$
 
 The sign on all-off is built with $X$ on every wire, a $Z$ with $n-1$ controls, and $X$ on every wire again. It produces the opposite sign, that is minus on $\ket{0\cdots0}$ only, and the difference is a common phase.
 
-::: approfondimento The phone directory, honestly
+::: approfondimento Limits of the database example
 The example of the directory is found everywhere, and it misleads. The box must also answer when $x$ is a superposition of all the lines, so the whole directory must be in a memory readable by quantum gates. Loading it takes a million operations, and at that point one might as well search while loading. The algorithm is useful when $f(x)$ is **computed**: “does this key decrypt the message?”, “does this timetable satisfy all the constraints?”. There the cases exist only as numbers, and no list has to be loaded.
 :::
 
@@ -97,7 +97,7 @@ $$R\ket\psi=2\sqrt N\,m\ket u-\ket\psi=\sum_x\bigl(2m-a_x\bigr)\ket x.\qquad\squ
 
 ## Worked examples {#esempi}
 
-::: esempio Four cases, one step
+::: esempio Search among four cases
 With $N=4$ and one solution, follow the amplitudes for one step.
 
 **The start.** All $\tfrac12$.
@@ -109,7 +109,7 @@ With $N=4$ and one solution, follow the amplitudes for one step.
 **The reading.** A single question, and the answer is certain. With face-down cards $2.25$ are needed on average.
 :::
 
-::: esempio Eight cases
+::: esempio Search among eight cases
 With $N=8$, what probability do we have after one, two and three steps?
 
 **First step.** Starting amplitude $a=\tfrac1{\sqrt8}$, average after the sign $\tfrac{7a-a}8=\tfrac34a$. The solution goes to $\tfrac32a+a=\tfrac52a$, the others to $\tfrac32a-a=\tfrac12a$. Probability $\tfrac{25}4\cdot\tfrac18=\tfrac{25}{32}\approx78\%$.
@@ -119,7 +119,7 @@ With $N=8$, what probability do we have after one, two and three steps?
 **Third step.** The others are $\tfrac14a-\tfrac12a=-\tfrac14a$, and the average after the sign is $\tfrac{-7/4-11/4}8a=-\tfrac9{16}a$. The solution goes to $\tfrac{11}4a-\tfrac98a=\tfrac{13}8a$: probability $\tfrac{169}{512}\approx33\%$. It was better to stop at two.
 :::
 
-::: esempio A six-digit code
+::: esempio Search for a six-digit code
 A program checks whether a six-digit code is valid, and only one is. How many runs of the check are needed, in the two ways?
 
 **Ordinary.** A million codes: on average $500\,000$ trials.
@@ -168,21 +168,21 @@ The probabilities of the first steps are those of the example, $\tfrac{25}{32}$,
 
 ## Common mistakes {#errori}
 
-::: errore Doing a few more steps to be safe
+::: errore Iterations added for safety
 An ordinary search improves with every attempt. Here the probability rises and then falls: the number of steps must be computed before starting.
 :::
 
-::: errore Measuring at every step to see whether it is over
+::: errore Measurement after every iteration
 The reading destroys the state, and we start over. Reading after every single step gives each time a probability of about $\tfrac9N$: again a number of questions proportional to $N$ is needed.
 :::
 
-::: errore Thinking that the box contains the solution
+::: errore Oracle believed to hold the solution
 The box can **recognise**. Whoever writes the program that checks a sudoku does not know the solution, and the program recognises it when it sees it.
 :::
 
 ## Exercises {#esercizi}
 
-::: esercizio Flipping four numbers [base]
+::: esercizio Inversion about the mean [base]
 The amplitudes are $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. What do they become after the flip about the mean? And flipping again?
 >>> soluzione
 **The average.** It is zero: each amplitude goes to its opposite, $-\tfrac12,-\tfrac12,\tfrac12,\tfrac12$.
@@ -190,7 +190,7 @@ The amplitudes are $\tfrac12,\tfrac12,-\tfrac12,-\tfrac12$. What do they become 
 **Again.** The average is still zero, and we go back to the start. With half of the cases good the search is useless, because the probability stays $\tfrac12$ at every step.
 :::
 
-::: esercizio How many steps [base]
+::: esercizio Number of iterations and size [base]
 Estimate the steps $\tfrac\pi4\sqrt N$ for $n=10$, $n=30$ and $n=40$ qubits. By how much do they grow when two qubits are added?
 >>> soluzione
 **The values.** $\sqrt{2^{10}}=32$: about $25$. $\sqrt{2^{30}}=32\,768$: about $25\,700$. $\sqrt{2^{40}}=1\,048\,576$: about $824\,000$.
@@ -198,7 +198,7 @@ Estimate the steps $\tfrac\pi4\sqrt N$ for $n=10$, $n=30$ and $n=40$ qubits. By 
 **Two more qubits.** The cases are multiplied by four, the steps by two.
 :::
 
-::: esercizio Four solutions out of sixteen [medio]
+::: esercizio Iteration with four solutions [medio]
 With $N=16$ and four solutions, compute the amplitudes after one step. What do this case and the one with $N=4$ have in common?
 >>> soluzione
 **After the sign.** Twelve amplitudes $\tfrac14$ and four $-\tfrac14$: average $\tfrac{3-1}{16}=\tfrac18$.
@@ -208,7 +208,7 @@ With $N=16$ and four solutions, compute the amplitudes after one step. What do t
 **In common.** The share of solutions, a quarter. The steps depend on that, whatever the number of cases.
 :::
 
-::: esercizio Reading after every step [medio]
+::: esercizio Strategies with intermediate measurements [medio]
 Compare, for $N=10^6$ and one solution, two strategies: repeating “one step and one reading” until the solution is found, or doing $785$ steps and one reading. How many questions on average? After one step the probability is about $\tfrac9N$.
 >>> soluzione
 **One step at a time.** On average $\tfrac N9\approx111\,000$ repetitions of one question. It is nine times better than drawing lots, which needs a million on average.
@@ -216,7 +216,7 @@ Compare, for $N=10^6$ and one solution, two strategies: repeating “one step an
 **All together.** $785$ questions, and the probability of failing is about one in a million. Amplitudes add up only as long as nobody looks.
 :::
 
-::: esercizio Does a step lead back? [avanzato]
+::: esercizio Inverse of the Grover iteration [avanzato]
 Let $G=RO$ be a search step. Find the circuit that undoes it. Then explain why $G$ is never its own inverse, if the share of solutions differs from $0$, $\tfrac12$ and $1$.
 >>> soluzione
 **The inverse.** $R$ and $O$ undo themselves: $(RO)^{-1}=OR$, that is first the flip and then the box.
@@ -228,21 +228,21 @@ Let $G=RO$ be a search step. Find the circuit that undoes it. Then explain why $
 
 ## Did you get it? {#domande}
 
-::: domanda What makes the solution grow
+::: domanda Amplification through the mean
 After the box the solution has a negative amplitude. Why does the flip raise it?
 (x) Because it is below the average, and ends up above by the same amount. | It goes to $2m+a_s$, more than before.
 ( ) Because the flip recognises the solution. | It treats all the cases in the same way.
 ( ) Because the flip removes all the signs. | An amplitude above twice the average becomes negative.
 :::
 
-::: domanda Two more qubits
+::: domanda Scaling of the cost with the number of bits
 A problem goes from $20$ to $22$ bits, with a single solution. How do the questions change?
 ( ) They stay almost the same for the quantum machine. | They grow as the root of $N$.
 ( ) They double for both machines. | The ordinary ones are multiplied by four.
 (x) Four times as many for the ordinary one, twice for the quantum one. | $N$ is multiplied by four, $\sqrt N$ by two.
 :::
 
-::: domanda Which problem is suitable
+::: domanda Problems suited to quantum search
 For which task is Grover's search suitable?
 ( ) Finding a word in a paper book. | The book would first have to be copied into a quantum memory.
 ( ) Finding a surname in a sorted directory. | By halving the list about twenty ordinary steps are enough for a million entries.

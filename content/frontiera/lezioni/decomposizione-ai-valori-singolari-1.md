@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Quale direzione si allunga di più?
+::: problema Direzione di massimo allungamento
 Uno scorrimento inclina le figure senza cambiarne l'area. Alcune frecce si allungano, altre si accorciano. Lo scorrimento non è una matrice simmetrica, e il teorema spettrale tace. Esistono comunque due direzioni speciali, e in che cosa sono speciali?
 :::
 
@@ -29,7 +29,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Lo scorrimento e il cerchio
+::: previsione Immagine del cerchio sotto uno scorrimento
 Lo scorrimento $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ conserva le aree. Che cosa diventa il cerchio di raggio uno?
 ( ) Un cerchio, perché l'area è la stessa.
 (x) Un'ellisse, con i semiassi che hanno prodotto $1$.
@@ -85,7 +85,7 @@ Il massimo allungamento $\sigma_1$ si chiama **norma** della matrice e si scrive
 | utili per | applicare la matrice molte volte | capire che cosa fa una volta |
 | se $A$ è simmetrica | $\lambda_i$ | $|\lambda_i|$ |
 
-::: approfondimento Una freccia lunga dopo un passo, corta dopo cento
+::: approfondimento Crescita transitoria e autovalori
 Autovalori e valori singolari possono raccontare storie opposte. La matrice $\begin{pmatrix}0{,}5&10\\0&0{,}5\end{pmatrix}$ ha un solo autovalore, $0{,}5$: applicandola cento volte ogni vettore svanisce. Eppure il suo primo valore singolare supera $10$, quindi al primo passo una freccia può diventare dieci volte più lunga. Un sistema può dunque essere stabile a lungo andare e pericoloso subito, come un'influenza che passa da sola dopo una febbre altissima. Chi progetta ponti, aerei o reti elettriche guarda entrambe le liste.
 :::
 
@@ -101,7 +101,7 @@ Autovalori e valori singolari possono raccontare storie opposte. La matrice $\be
 
 ## Esempi svolti {#esempi}
 
-::: esempio Lo scorrimento in numeri
+::: esempio Valori singolari di uno scorrimento
 Calcolare i valori singolari di $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 
 **La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}$, con traccia $3$ e determinante $1$.
@@ -111,7 +111,7 @@ Calcolare i valori singolari di $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.
 **I valori singolari.** $\sigma_1=\tfrac{\sqrt5+1}2\approx 1{,}618$ e $\sigma_2=\tfrac{\sqrt5-1}2\approx 0{,}618$: i loro quadrati sono proprio $\tfrac{3\pm\sqrt5}2$. Il prodotto è $\tfrac{5-1}4=1$, cioè $\det A$.
 :::
 
-::: esempio Una matrice con numeri tondi
+::: esempio Calcolo per una matrice di ordine due
 Trovare valori e vettori singolari di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 
 **La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}25&20\\20&25\end{pmatrix}$: autovalori $45$ lungo $(1,1)$ e $5$ lungo $(1,-1)$.
@@ -123,7 +123,7 @@ Trovare valori e vettori singolari di $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.
 **Il confronto.** Gli autovalori sono $3$ e $5$. La freccia che viene allungata di più, $(1,1)$, supera entrambi: diventa $6{,}71$ volte più lunga.
 :::
 
-::: esempio Dallo spazio al piano
+::: esempio Applicazione dallo spazio al piano
 Per $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ trovare i valori singolari e la direzione che sparisce.
 
 **La strada breve.** Conviene la matrice più piccola: $AA^{\mathsf T}=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, con autovalori $3$ e $1$. Quelli diversi da zero sono gli stessi di $A^{\mathsf T}A$.
@@ -135,21 +135,21 @@ Per $A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}$ trovare i valori singolari e la
 
 ## Gli errori tipici {#errori}
 
-::: errore Prendere gli autovalori di $A$ al posto dei valori singolari
+::: errore Autovalori scambiati per valori singolari
 Coincidono soltanto per matrici simmetriche con autovalori maggiori o uguali a zero. Per lo scorrimento gli autovalori sono $1$ e $1$, i valori singolari $1{,}618$ e $0{,}618$.
 :::
 
-::: errore Dimenticare la radice quadrata
+::: errore Radice quadrata omessa
 Gli autovalori di $A^{\mathsf T}A$ sono i quadrati dei valori singolari. Un controllo veloce: il prodotto dei $\sigma_i$ deve essere $|\det A|$, e la somma dei quadrati deve essere la somma dei quadrati di tutti gli elementi di $A$.
 :::
 
-::: errore Pensare che le colonne siano gli assi dell'ellisse
+::: errore Colonne scambiate per assi dell'ellisse
 Le colonne sono le immagini di $\vect{e}_1$ ed $\vect{e}_2$, due punti qualsiasi dell'ellisse. Diventano gli assi soltanto quando sono perpendicolari fra loro.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Matrici diagonali [base]
+::: esercizio Valori singolari di matrici diagonali [base]
 Trova i valori singolari di $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ e di una rotazione.
 >>> soluzione
 **La diagonale.** $A^{\mathsf T}A$ ha $9$ e $4$: $\sigma_1=3$, $\sigma_2=2$. Il segno meno finisce nel vettore sinistro, $\vect{u}_2=(0,-1)$.
@@ -157,7 +157,7 @@ Trova i valori singolari di $\begin{pmatrix}3&0\\0&-2\end{pmatrix}$ e di una rot
 **La rotazione.** $R^{\mathsf T}R=I$: entrambi valgono $1$. Il cerchio resta un cerchio.
 :::
 
-::: esercizio Tutto il calcolo [base]
+::: esercizio Valori e vettori singolari completi [base]
 Trova i valori singolari di $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e verifica con il determinante.
 >>> soluzione
 **La matrice simmetrica.** $A^{\mathsf T}A=\begin{pmatrix}5&3\\3&5\end{pmatrix}$, autovalori $8$ e $2$.
@@ -165,7 +165,7 @@ Trova i valori singolari di $\begin{pmatrix}2&2\\-1&1\end{pmatrix}$ e verifica c
 **I valori.** $2\sqrt2$ e $\sqrt2$, con prodotto $4$. Infatti $\det A=2+2=4$.
 :::
 
-::: esercizio La somma dei quadrati [medio]
+::: esercizio Norma di Frobenius [medio]
 Dimostra che la somma dei quadrati degli elementi di $A$ è uguale a $\sigma_1^2+\sigma_2^2+\dots$.
 >>> soluzione
 **La diagonale.** L'elemento $(j,j)$ di $A^{\mathsf T}A$ è $\sum_ia_{ij}^2$, la somma dei quadrati della colonna $j$.
@@ -175,7 +175,7 @@ Dimostra che la somma dei quadrati degli elementi di $A$ è uguale a $\sigma_1^2
 **Gli autovalori.** La traccia è anche la somma degli autovalori, cioè $\sum\sigma_i^2$.
 :::
 
-::: esercizio Quanto cresce un errore [medio]
+::: esercizio Amplificazione di un errore relativo [medio]
 Un calcolo applica $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ a un vettore noto con un errore lungo al massimo $0{,}01$. Quanto può essere grande l'errore sul risultato? E quanto piccolo, come minimo, se l'errore iniziale è esattamente $0{,}01$?
 >>> soluzione
 **Il massimo.** $\sigma_1\cdot0{,}01=3\sqrt5\cdot0{,}01\approx 0{,}067$, quando l'errore è lungo $(1,1)$.
@@ -183,7 +183,7 @@ Un calcolo applica $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$ a un vettore noto co
 **Il minimo.** $\sigma_2\cdot0{,}01\approx 0{,}022$, quando è lungo $(1,-1)$.
 :::
 
-::: esercizio Le due liste a confronto [avanzato]
+::: esercizio Confronto fra autovalori e valori singolari [avanzato]
 Dimostra che per ogni autovalore reale $\lambda$ di una matrice quadrata si ha $\sigma_n\le|\lambda|\le\sigma_1$.
 >>> soluzione
 **L'autovettore.** Sia $\vect{x}$ di lunghezza uno con $A\vect{x}=\lambda\vect{x}$. Allora $\lVert A\vect{x}\rVert=|\lambda|$.
@@ -195,21 +195,21 @@ Dimostra che per ogni autovalore reale $\lambda$ di una matrice quadrata si ha $
 
 ## Hai capito? {#domande}
 
-::: domanda Un valore singolare nullo
+::: domanda Significato di un valore singolare nullo
 Una matrice $2\times 2$ ha $\sigma_1=4$ e $\sigma_2=0$. Che cosa diventa il cerchio?
 ( ) Un cerchio di raggio $4$. | Servirebbero due valori uguali a $4$.
 (x) Un segmento lungo $8$. | L'asse corto si riduce a zero, e quello lungo va da $-4$ a $4$.
 ( ) Un punto. | Accadrebbe con entrambi i valori nulli, cioè per la matrice zero.
 :::
 
-::: domanda Le frecce giuste
+::: domanda Proprietà dei vettori singolari destri
 Che cosa distingue i vettori singolari destri dalle altre coppie di frecce perpendicolari?
 ( ) Mantengono la propria direzione. | Questa è la proprietà degli autovettori.
 (x) Le loro immagini sono ancora perpendicolari. | Per una matrice generica con due valori singolari diversi e non nulli, succede soltanto a quella coppia.
 ( ) Mantengono la propria lunghezza. | La lunghezza cambia, e diventa $\sigma_1$ e $\sigma_2$.
 :::
 
-::: domanda Trasporre
+::: domanda Valori singolari della trasposta
 Come sono i valori singolari di $A^{\mathsf T}$ rispetto a quelli di $A$?
 (x) Gli stessi, a parte eventuali zeri in più o in meno. | Nella definizione $A$ e $A^{\mathsf T}$ hanno ruoli simmetrici: si scambiano $\vect{u}$ e $\vect{v}$.
 ( ) Gli inversi. | Sarebbe il caso di $A^{-1}$, quando esiste.

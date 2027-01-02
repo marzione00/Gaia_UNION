@@ -8,7 +8,7 @@ approfondisci: dimostrazione
 ---
 ## Il problema {#problema}
 
-::: problema Le ruote che girano all'indietro
+::: problema Aliasing nelle riprese cinematografiche
 Nei film le ruote di una diligenza sembrano a volte ferme, a volte girano al contrario, mentre i cavalli corrono in avanti. Un registratore musicale, se il suono contiene frequenze troppo alte, ne inventa di basse che nessuno ha suonato. Sono lo stesso errore. Che cosa si perde quando si guarda un fenomeno continuo soltanto a istanti separati, e quando invece si perde niente?
 :::
 
@@ -31,7 +31,7 @@ L'analogia ha due limiti.
 
 ## L'esperimento guidato {#esperimento}
 
-::: previsione Il ricciolo vicino al salto
+::: previsione Fenomeno di Gibbs
 Con molte armoniche la somma copia quasi ovunque l'onda quadra, che vale al massimo $1$. Accanto al salto la somma supera $1$ di un poco. Con cento armoniche quel superamento:
 ( ) è cento volte più piccolo che con una
 ( ) sparisce del tutto
@@ -84,7 +84,7 @@ Con $N$ campioni la ricetta ha $N$ ingredienti, e si chiama **trasformata discre
 | derivata | l'armonica $n$ si moltiplica per $n$ |
 | calore in un anello | l'armonica $n$ si smorza come $e^{-n^2kt}$ |
 
-::: approfondimento Un algoritmo scoperto due volte
+::: approfondimento Trasformata veloce di Fourier
 Nel 1965 James Cooley e John Tukey pubblicarono la trasformata veloce. Una delle spinte veniva dalla guerra fredda: per vietare gli esperimenti nucleari sotterranei bisognava riconoscerli dai sismogrammi, e servivano analisi di frequenza rapide su molti strumenti. Il metodo si diffuse in pochi anni in ogni laboratorio. Più tardi si scoprì che Gauss lo aveva usato attorno al 1805 per interpolare l'orbita di un asteroide, due anni prima della memoria di Fourier, in un manoscritto in latino pubblicato dopo la sua morte e rimasto a lungo inosservato. L'idea è dividere i campioni in pari e dispari, trasformare le due metà e ricomporle: la stessa strategia dell'ordinamento per fusione. La versione quantistica di questa trasformata sta al centro dell'algoritmo di Shor.
 :::
 
@@ -96,7 +96,7 @@ Nel 1965 James Cooley e John Tukey pubblicarono la trasformata veloce. Una delle
 
 ## Esempi svolti {#esempi}
 
-::: esempio Quanta onda in poche armoniche
+::: esempio Energia delle prime armoniche
 Che parte dell'energia dell'onda quadra sta nelle prime tre armoniche diverse da zero?
 
 **Il totale.** La media di $f^2$ è $1$.
@@ -106,7 +106,7 @@ Che parte dell'energia dell'onda quadra sta nelle prime tre armoniche diverse da
 **Il risultato.** Il $93{,}3\%$ dell'energia in tre numeri. Il restante $6{,}7\%$ è sparso su infinite frequenze, e tiene dritti gli spigoli.
 :::
 
-::: esempio Il calore cancella i dettagli
+::: esempio Equazione del calore su un anello
 In un anello di metallo la temperatura $u(x,t)$ obbedisce a $u_t=k\,u_{xx}$. All'inizio $u=10\sin x+4\sin5x$. Come evolve?
 
 **Un'armonica alla volta.** Si prova $u=c(t)\sin nx$: l'equazione diventa $c'=-n^2k\,c$, con soluzione $c(t)=c(0)e^{-n^2kt}$.
@@ -148,21 +148,21 @@ Le due note emergono con ampiezze vicine a $1$ e a $0{,}5$. Il rumore, che nel t
 
 ## Gli errori tipici {#errori}
 
-::: errore Campionare esattamente al doppio
+::: errore Campionamento alla frequenza limite
 Con $f_s=2f$ si può cadere sempre negli zeri dell'onda e registrare silenzio. La condizione è stretta, $f_s>2B$, e in pratica si lascia un margine.
 :::
 
-::: errore Filtrare dopo avere campionato
+::: errore Filtro applicato dopo il campionamento
 Una frequenza ripiegata cade fra quelle buone, con lo stesso aspetto. Il filtro va messo prima del campionatore.
 :::
 
-::: errore Aggiungere armoniche per togliere il ricciolo
+::: errore Armoniche aggiunte contro il picco di Gibbs
 Il picco di Gibbs resta alto $0{,}18$ con qualunque numero di armoniche. Si attenua abbassando gradualmente le ultime invece di troncarle di colpo, e accettando un salto meno ripido.
 :::
 
 ## Esercizi {#esercizi}
 
-::: esercizio Una nota inventata [base]
+::: esercizio Frequenza apparente di un ultrasuono [base]
 Un ultrasuono di $30$ kHz arriva a un convertitore che campiona a $44{,}1$ kHz senza filtro. Quale nota si registra?
 >>> soluzione
 **Il controllo.** $44{,}1<2\cdot30$: i campioni sono troppo radi.
@@ -170,7 +170,7 @@ Un ultrasuono di $30$ kHz arriva a un convertitore che campiona a $44{,}1$ kHz s
 **La frequenza apparente.** $|30-44{,}1|=14{,}1$ kHz, ben udibile. Il filtro d'ingresso serve a questo.
 :::
 
-::: esercizio Una somma dall'energia [base]
+::: esercizio Somma dei reciproci dei quadrati dispari [base]
 Applica Parseval all'onda quadra e trova $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
 >>> soluzione
 **L'identità.** $1=\tfrac12\cdot\tfrac{16}{\pi^2}\left(1+\tfrac19+\tfrac1{25}+\dots\right)$.
@@ -178,7 +178,7 @@ Applica Parseval all'onda quadra e trova $1+\tfrac1{3^2}+\tfrac1{5^2}+\dots$
 **La somma.** $\tfrac{\pi^2}8\approx1{,}2337$.
 :::
 
-::: esercizio Un filtro che ammorbidisce [medio]
+::: esercizio Effetto di un filtro sulla regolarità [medio]
 Un circuito attenua la frequenza $n$ del fattore $\tfrac1{\sqrt{1+n^2}}$. Riceve l'onda quadra $\tfrac4\pi\sum\tfrac{\sin nx}n$ con $n$ dispari. Confronta la terza armonica con la prima, prima e dopo.
 >>> soluzione
 **Prima.** Il rapporto è $\tfrac13=33\%$.
@@ -188,7 +188,7 @@ Un circuito attenua la frequenza $n$ del fattore $\tfrac1{\sqrt{1+n^2}}$. Riceve
 **Dopo.** $\tfrac13\cdot\tfrac{0{,}316}{0{,}707}=15\%$. Le ampiezze calano ora circa come $\tfrac1{n^2}$, e i salti sono diventati rampe: l'uscita somiglia a un'onda triangolare.
 :::
 
-::: esercizio Quando resta una sola onda [medio]
+::: esercizio Decadimento selettivo delle armoniche [medio]
 Nell'anello dell'esempio l'inizio è $u=\sin x+\sin3x$. Dopo quanto tempo la terza armonica è l'$1\%$ della prima?
 >>> soluzione
 **Il rapporto.** $\tfrac{e^{-9kt}}{e^{-kt}}=e^{-8kt}$.
@@ -196,7 +196,7 @@ Nell'anello dell'esempio l'inizio è $u=\sin x+\sin3x$. Dopo quanto tempo la ter
 **Il tempo.** $8kt=\ln100$, quindi $kt=0{,}576$. In quel momento la prima vale ancora $e^{-0{,}576}=0{,}56$: ogni distribuzione di temperatura, prima di spegnersi, diventa una sinusoide.
 :::
 
-::: esercizio Il conto della trasformata veloce [avanzato]
+::: esercizio Complessità della trasformata veloce [avanzato]
 Mostra che la trasformata di $N$ campioni si ottiene da due trasformate di $\tfrac N2$ campioni, e che il costo soddisfa $T(N)=2T\left(\tfrac N2\right)+cN$. Quanto vale $T(N)$ per $N=2^m$?
 >>> soluzione
 **Pari e dispari.** $X_k=\sum_js_{2j}\,w^{2jk}+w^k\sum_js_{2j+1}\,w^{2jk}$, con $w=e^{-2\pi i/N}$.
@@ -208,21 +208,21 @@ Mostra che la trasformata di $N$ campioni si ottiene da due trasformate di $\tfr
 
 ## Hai capito? {#domande}
 
-::: domanda Raccogliere energia
+::: domanda Errore quadratico e numero di armoniche
 Si tengono $N$ armoniche di un'onda. Passando a $N+1$, lo scarto quadratico medio:
 ( ) Può crescere, se la nuova armonica è sbagliata. | Il coefficiente di Fourier è il migliore possibile, al peggio zero.
 (x) Cala o resta uguale. | Si toglie la quantità $\tfrac12(a_{N+1}^2+b_{N+1}^2)$, che è positiva o nulla.
 ( ) Si dimezza. | Dipende da quanta energia sta nella nuova armonica.
 :::
 
-::: domanda La ruota ferma
+::: domanda Ruota apparentemente ferma
 Un film ha $24$ fotogrammi al secondo. Una ruota con $8$ raggi uguali appare ferma. Quale velocità è compatibile?
 ( ) Soltanto zero. | Una rotazione che riporta un raggio sul vicino è invisibile.
 (x) $3$ giri al secondo. | Fra due fotogrammi la ruota fa $\tfrac3{24}=\tfrac18$ di giro, e ogni raggio prende il posto del successivo.
 ( ) $4$ giri al secondo. | In un fotogramma farebbe un sesto di giro, che con $8$ raggi si vede.
 :::
 
-::: domanda Che cosa si può buttare
+::: domanda Regolarità e compressione
 Una fotografia di un cielo sfumato si comprime molto meglio di una pagina di testo stampato, con lo stesso metodo a frequenze. Perché?
 ( ) Il cielo ha meno pixel. | A parità di dimensioni il numero di pixel è lo stesso.
 ( ) Il testo ha più colori. | Di solito ne ha due.
